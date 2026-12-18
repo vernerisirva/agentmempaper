@@ -192,6 +192,7 @@ class ProviderFailures(unittest.TestCase):
             self.assertNotIn(SECRET, json.dumps(report))
         report, results = walk([RoleModels(finish='content_filter') for _ in range(4)] + [RoleModels()])
         self.assertEqual(len(results), 5)
+        self.assertEqual([r.execution['outcome'] for r in results[:4]], ['protocol_failure'] * 4)
         self.assertEqual(report['assessment']['promoted'], 1)
         self.assertEqual(classify(403, {'metadata': {'limit_source': 'openrouter_key_limit'}}, 'openrouter'), 'billing')
 

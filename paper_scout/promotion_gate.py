@@ -249,6 +249,10 @@ def _before_connect(exc):
             and isinstance(cause.reason, (socket.gaierror, ConnectionRefusedError)))
 
 
+class _ContentRejection(ValueError):
+    """A filtered completion cannot satisfy the scientific response contract."""
+
+
 class _RejectedResponse(HttpRequestError):
     """The POST succeeded at transport level but the provider returned an error."""
 
@@ -286,6 +290,9 @@ def call_model(role, settings, context, payload, client, calls, run_id, *, final
             raw = _post(settings, payload, client)
             retry = 'connection_retry_received_response'
         return _validate_response(role, settings, context, raw, call, run_id)
+    except _ContentRejection:
+        category = 'content_rejected'
+        raise
     except _RejectedResponse as exc:
         call['error_kind'] = 'provider_error'
         category = exc.category
@@ -360,12 +367,12 @@ def _validate_response(role, settings, context, raw, call, run_id):
     finish = choice.get('finish_reason')
     call['finish_reason'] = finish if finish in ('stop', 'length', 'content_filter', 'tool_calls', 'error') else None
     if finish == 'content_filter':
-        raise _RejectedResponse(settings, 'content_rejected')
+        raise _ContentRejection('provider withheld completion')
     if call['finish_reason'] != 'stop':
         raise ValueError('missing, truncated or abnormal completion')
     message = choice['message']
     if message.get('refusal'):
-        raise _RejectedResponse(settings, 'content_rejected')
+        raise _ContentRejection('provider withheld completion')
     if message.get('tool_calls'):
         raise ValueError('refusal or unexpected tool call')
     content = message['content']

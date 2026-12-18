@@ -639,6 +639,12 @@ def resume_adjudication(deferred, http=None):
         raise ValueError('deferred request coverage differs from the primary request')
     previous = {'deferred_at': deferred.assessed_at, 'kind': plan.pop('deferred_kind'),
                 'reason': plan.pop('deferred_reason'), 'calls': receipt['calls'][1:]}
+    if adjudicator_settings.provider == 'google':
+        # With the reversed role order Google is making a new judgment. Keep
+        # any earlier generation declaration with its archived attempts.
+        previous['generation'] = receipt['generation']
+        receipt['generation'] = dict(receipt['generation'], hidden_reasoning='not_retained',
+                                     google_reasoning_effort=GOOGLE_REASONING_EFFORT)
     for key in ('budget_stop', 'error_type'):
         if key in receipt:
             previous[key] = receipt.pop(key)

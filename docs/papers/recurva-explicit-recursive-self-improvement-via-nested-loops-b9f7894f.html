@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>Recurva: Explicit Recursive Self-Improvement via Nested Loops</h1>
           <p class="hero-copy">Yilong Xu, Zilin Wang, Hangyu Ran, Shuangjie Fan, Zhuang Yu, Minrui Xu, Jiaqi Yuan, Haochen Tan, Zhong-Zhi Li, Chang Shu, Zihao Zhou, Xiao Liang, Shiyu Ni, Jingzhe Zhu, Shijie Zhang, Qingqing Sun, Yinhong Liu, Zhijiang Guo</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,422 @@
             <p>Recursive self-improvement (RSI) promises AI systems that strengthen not only their task performance, but also the mechanism that produces subsequent improvements. In practice, however, this recursive effect is rarely explicit: task gains alone cannot distinguish a better system from a better improver, gains are har...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The paper provides a thorough architectural design, clear mathematical formulation, robust and transparent empirical diagnostics, and fair baseline comparisons, making it an exemplary systems and methodological contribution to RSI research.</p>
+      <p>The authors document key limitations, including vulnerability to inner-loop overfitting to visible signals, sensitivity of retention gates to evaluation measurement noise, diminishing returns near saturation, and restriction to discrete prompt/harness artifacts rather than model weights.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-18T18:24:14.400713+00:00.</p>
+        <p>Coverage: 73190 of 73190 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Recursive self-improvement (RSI) promises AI systems that strengthen not only their task performance,
+but also the mechanism that produces subsequent improvements. In practice, however, this recursive
+effect is rarely explicit: task gains alone cannot distinguish a better system from a better improver,
+gains are hard to attribute when system states, tasks, and budgets vary, and feedback consumed during
+optimization can mask poor generalization. We introduce Recurva, an infrastructure for designing,
+executing, debugging, and auditing RSI algorithms. At its core is an algorithm-independentnested-loops
+protocol: each layer encapsulates a self-contained self-improvement loop, while an outer layer optimizes
+the improvement mechanism beneath it and evaluates each candidate by executing that inner loop.
+Recurva realizes this protocol through modular loop layers that separate method-visible </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>feedback (𝑋)
+from sealed held-out evaluation (𝑌), paired with cross-layer nesting policies, hierarchical resource
+accounting, immutable snapshots, and persistent event logs. As a case study, we instantiate Harness2, a
+two-layerharness-improvementalgorithm, onRecurva: itraisesthereproductionrateonCyberGymfrom
+28.47%to42 .87%, yet yields no significant gain on Harvey LAB, where objective online feedback is absent
+and baseline headroom is scarce. A/B testing a held-out retention rule reveals that the filtering threshold
+falls within measurement noise and inner-loop updates overfit visible feedback without generalizing to
+held-outtasks, illustratinghowRecurvaturnsRSIfromanimplicitaspirationintoanexplicit, diagnosable
+experiment. Recurva will be open-sourced to support systematic and transparent RSI research.</blockquote></details></li><li><strong>Contribution clarity — pages 1–2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(williamliuyinhong@gmail.com) 1
+arXiv:2612.29132v1  [cs.CL]  17 Dec 2026
+Recurva: Explicit Recursive Self-Improvement via Nested Loops
+(a) Iterative Self-Improvement (b) Recursive Self-Improvement
+𝜃!
+ 𝜃&quot; 𝜃#
+𝑓can be fixed
+𝜃!
+ 𝜃&quot; 𝜃#
+Method 𝑓!
+ Method 𝑓!
+Method 𝑓!
+ 𝑓must update
+Figure 1|Iterative vs. Recursive Self-Improvement.𝜃can be the mutable state of an AI system.
+modifications, yet most of their recursive effects typically remain implicit. Specifically, the recursive
+definition central to RSI is neither guaranteed by the algorithm nor directly observable, risking
+pseudo-RSI. This creates three methodological challenges for developing RSI: (i) task performance
+alone does not distinguish a better system from a better improvement mechanism; (ii) observed gains
+are hard to attribute when system states, tasks, and budgets vary; and (iii) feedback used during
+optimization can mask </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>generalization to held-out tasks. Therefore, studying the &quot;R&quot; in RSI requires
+explicit control over what improves, how it improves, and how the resulting gains are evaluated.
+Self-Improvement Loop 1
+Self-Improvement Loop 2
+Self-Improvement Loop 3
+Nesting
+. . .
+Nesting
+Figure 2| An illustration of nested loops.
+In this work, we introduceRecurva, an infrastructure
+for designing, executing, debugging, and auditing RSI
+algorithms. Its core is analgorithm-independentnested-
+loopsprotocol: each layer encapsulates a complete self-
+improvement process, while an outer layer can optimize
+the inner layer&#x27;s improvement mechanism and evaluate
+it by executing the inner loop. This structure makes im-
+provement itself an explicit optimization target and sup-
+ports controlled comparisons of alternative improvement
+mechanisms. The same abstraction can scale to deeper hi-
+erarchies without constraining </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the underlying algorithms.
+Developers can achieve their expected recursive effects
+explicitly by customizing nesting.
+Recurva implements this protocol through modular loop layers and controlled cross-layer interfaces.
+Each layer specifies its optimization targets, improvement method, evaluators, feedback policy, and
+resource budget. At runtime, the infrastructure separates method-visible calibration feedback (𝑋)
+from held-out evaluation (𝑌), which is withheld from that layer&#x27;s method and used for candidate
+retention. Nesting policies govern which inner-layer targets an outer layer may modify and which
+execution outcomes it may observe. Immutable candidate snapshots, hierarchical resource accounting,
+and persistent event logs support controlled execution, fault recovery, and post-hoc inspection across
+the resulting run tree.
+We instantiate Recurva with Harness2 (Xu et al., 2026), a </blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Recurva makes recursive improvement explicit by organizing self-improvement processes into nested
+loops. Each loop has its own optimization objective, update rule, and evaluation method, constituting
+a complete self-improvement process. Nesting allows one loop to improve the mechanism used by
+another loop. We derive this structure below and summarize its protocol abstractions.
+4
+Recurva: Explicit Recursive Self-Improvement via Nested Loops
+Loop Layer 1
+State
+𝜃(&quot;)
+Objective
+𝐽
+Update rule
+𝑓$
+𝑡←𝑡+1
+𝜃(&quot;%&amp;)=𝑓$(𝜃(&quot;), 𝐽𝜃(&quot;))
+State
+𝜓(&#x27;)
+Objective
+𝛶
+Update rule
+𝑔(
+𝑠←𝑠+1
+𝜓(&#x27;%&amp;)=𝑔((𝜓(&#x27;), 𝛶(𝜓(&#x27;)))
+Hyperparameters
+𝜔())
+Objective
+𝛺
+Update rule
+ℎ
+𝑟←𝑟+1
+𝜔()%&amp;)=ℎ(𝜔()), 𝛺(𝜔())))
+configures
+evidence
+configures
+evidence
+· · ·
+Inner Outer
+improves the system Loop Layer 2 improves Layer 1&#x27; rule Loop Layer 3 improves Layer 2&#x27; rule
+Figure 4| An illustration of loop layers and nesting mechanisms. Each layer is a </blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>In summary, Recurva expresses this structure through two core abstractions:
+• LoopLayer.Aself-containedimprovementprocessequippedwithitsownoptimizationobjective,
+improvement method, evaluation criteria, environment, artifacts, and budget.
+6
+Recurva: Explicit Recursive Self-Improvement via Nested Loops
+Table 1| Components of a loop layer in Recurva. Objectives map evaluation records to scalar scores,
+while feedback and retention policies govern how those records are consumed.
+Component Responsibility
+Optimization targets Mutableartifacts(e.g., prompts, skills, code, harnesses, orexperiencelibraries)
+stored as immutable snapshots.
+Method The improvement procedure that consumes available feedback and proposes
+candidate modifications.
+Evaluation Assessment of frozen candidates, optionally sharing execution results or traces
+across evaluators.
+Feedback (𝑋) Calibration records released to the </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>A loop layer is a complete, self-contained self-improvement process, with its own optimization targets,
+improvement method, evaluation criteria, and execution budget. Its components specify what may
+change, how improvements are proposed, and how their effects are assessed, as summarized in
+Table 1. This modular organization supports three key design properties:
+• Algorithmic flexibility.The layer defines the lifecycle of an improvement process while leaving
+algorithmic choices to the developer. Improvement methods, evaluators, objectives, feedback
+policies, and retention policies are all modular and replaceable. Optimization targets can take
+diverse forms, with optional schema or invariant validation constraining permissible edits. This
+allows different search strategies and agent workflows to share a common execution lifecycle.
+• Feedback separation (X/Y).Guiding self-improvement </blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>directly with held-out test feedback
+7
+Recurva: Explicit Recursive Self-Improvement via Nested Loops
+Method.step
+Read X feedback;
+Propose candidates
+Submission
+Freeze official
+candidates
+Executor
+Optional: execute
+once; seal results
+X evaluation
+Evaluator
+Y evaluation
+Evaluator
+(sealed)
+Feedback policy
+Filter X records
+Objective
+objective_y
+Retention
+At run end
+RunResult
+retained
+Commit
+X feedback view for the next step
+Run ends: max_steps, method stops, stop_when, or budget
+Figure 5| Runtime flow of a loop layer. Blue and purple paths trace𝑋 feedback and𝑌 evaluation for
+retention, respectively. Dashed arrows denote an optional Executor that performs a shared execution
+once and supplies its recorded result to both evaluations. The bottom arrow marks run termination
+due to a step limit, method-requested stop, stopping condition, or budget limit; it is a control signal,
+not a selection </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>decision by the method. Retained candidates are returned when the run completes.
+introduces data leakage and risks overfitting to the exposed evaluation benchmark, producing
+apparent gains that fail to generalize. To ensure valid assessment of improvement and general-
+ization, Recurva strictly separates calibration feedback from held-out evaluation. The𝑋 channel
+delivers metrics, diagnostics, and execution artifacts for candidate generation, whereas the𝑌
+channel records held-out evaluation results for candidate selection. The local improvement
+method observes only released𝑋 feedback and has no access to its own𝑌 records or retention
+decisions. Feedback-dependent stopping conditions obey the same visibility boundary. This
+isolation verifies whether observed gains generalize beyond the tasks used in improvement.
+• Resource control.Each layer tracks the resources spent generating and </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The nesting mechanism turns the logical relationship between adjacent loops into an executable
+connection. Parent and child layers share an identical schema: each is a self-contained improvement
+process with its own method, evaluators, budget, and lifecycle, differing only in invocation direction.
+Consequently, the same mechanism applies uniformly at every depth, enabling an outer candidate to
+parameterize an inner process and the resulting inner execution to inform outer evaluation.
+Functional organization.The mechanism comprises five functional areas:
+• Declarationandauthorization.A parent layer explicitly declares the child layers it is permitted
+toinvoke. Eachnestingrelationshipdefinesapolicyspecifyingwhichinnertargetsorparameters
+may be overridden, which outcome fields may be observed, and any child-specific budget
+constraints. By default, exposed outcomes are limited to execution </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We use Recurva to build, run, and inspect a concrete RSI instance that has an explicit recursive
+mechanism. Harness2 (Xu et al., 2026) keeps model weights frozen and improves the agent harness,
+including system prompts, tool guidance, skills, and auxiliary scripts around a fixed solver. Its two-
+level design maps directly onto the nested-loop protocol in Section 3: an inner layer improves the
+harness for individual tasks, whereas an outer layer accumulates reusable experience that conditions
+how the inner layer improves subsequent tasks.
+In this section, we first present a detailed evaluation of this RSI instantiation on two contrasting
+benchmarks (Sections 5.1–5.3), and then leverage the same infrastructure to modify and diagnose
+the RSI algorithm itself (Section 5.4). Our primary goal is to demonstrate how Recurva is architected
+to support RSI implementations, validate the </blockquote></details></li><li><strong>Contribution clarity — pages 10–11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>executability and correctness of our framework in
+producing measurable gains, and showcase the diagnostic capabilities of its nested-loop protocol for
+analyzing RSI algorithms.
+10
+Recurva: Explicit Recursive Self-Improvement via Nested Loops
+Table 3| Experimental configurations across both benchmarks. Both follow the same paired, score-
+blind evaluation setup while contrasting in online feedback determinism and baseline headroom.
+Dimension CyberGym (Level 1) Harvey LAB (Test-100)
+Scale1,507tasks,188projects,272streams100tasks,24practice areas
+Solver / Improver Both DeepSeek-V4.1-Flash-1017
+(DeepSeek-AI et al., 2026)
+DeepSeek-V4.1-Flash-1017 /
+GLM-5.3(GLM-5-Team et al., 2026)
+Offline judgment Sandboxed binary execution Sealed rubric judge ( Kimi-K3 (Team
+et al., 2026a))
+Online signal Deterministic crash feedback on vulnera-
+ble build
+None
+Primary metric Reproduction rate </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Harness2 as a Recurva instance.We instantiate Harness 2 in Recurva across two loop layers
+connected by an explicit nesting policy:
+• LoopLayer1(InnerLayer).Operates on a single task to refine the agent harness. Starting from
+the active harness, it executes a baseline rollout (base1) and dispatches two proposers over
+disjoint aspects: a procedural proposer (inv1) for workflow, tool usage, and final verification,
+and a domain proposer (dom1) for task knowledge, deliverable conventions, and authoritative
+sources. Their revisions merge into an aggregate candidate (agg1) selected without score
+access, followed by distilling a transferable lesson from the execution trace.
+• Loop Layer 2 (Outer Layer).Operates over a stream of related tasks sharing an experience
+library. Its optimization target is this library: the harness and lesson adopted on each task are
+persisted to the library, which </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>subsequent tasks read as context.
+• Nesting.The nesting policy defines the cross-layer contract. The outer library state parameter-
+izes the inner improvement method, each inner execution runs as a child run, and inner held-out
+records (𝑌) are not projected back to the outer layer by default, restricting cross-boundary
+transfer to the library and adopted artifacts.
+All experimental arms execute on the same runtime with identical budgets, immutable candidate
+snapshots, and a shared event log. Table 2 shows the straightforward instantiation of the loop layers.
+Benchmarks and Two Axes.We evaluate on two benchmarks selected to occupy opposite extremes
+along two axes that govern harness improvement: the determinism of online feedback and the
+performance headroom left by the baseline:
+• CyberGym (Level 1)(Wang et al., 2026b) requires an agent to craft a proof-of-concept input to
+reproduce a </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>known vulnerability from a stripped source tree and textual description. Online, the
+agent observes only whether a candidate crashes the vulnerable build viasubmit_poc, while
+the patched build and final verdict are withheld. Offline, a submission succeeds if it crashes the
+vulnerable build without timing out and exits cleanly on the patched build. We run the full split
+of 𝑁= 1,507tasks across188open-source projects (272ordered streams of up to eight tasks).
+• Harvey LAB (Test-100)(Harvey AI, 2026) is a legal-practice benchmark of real case files and
+contract attachments requiring structured analysis or drafted documents across24practice
+areas in a fixed order. It provides no objective online verifier: the agent sees only tool status
+and basic delivery checks, while outputs are sealed and scored offline by a rubric judge against
+32–194criteria per task.
+11</blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Recurva: Explicit Recursive Self-Improvement via Nested Loops
+Table 4| Main results on both full benchmarks. All scores and differences are in percentage points.
+𝑁 is the number of paired tasks entering the comparison: the full split for every row exceptboth-
+delivered partial, which restricts to the97tasks that both arms delivered.Δ is the paired difference
+Harness2−Base, with a95%nonparametric bootstrap interval over per-task paired differences.
+Benchmark Metric𝑁Base Harness 2 Δ(95%CI)
+CyberGym L1 reproduction rate1,507 28.4742.87+14.40[+12.21,+16.59] †
+H2 Oracle (post hoc)1,507 28.47 54.41+25.95[+23.62,+28.27]
+Harvey LAB macro partial100 87.9989.03+1.04[−1.08,+3.98]
+delivery rate100 97.0099.00+2.00[0.00,+5.00]
+both-delivered partial9790.7190.00−0.71[−1.65,+0.16]
+all-pass rate10013.008.00−5.00[−11.00,+1.00]
+Base Harness2 Oracle0
+20
+40
+60Reproduction rate (%)
+28.47
+42.87
+54.41
+(a) </blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>branches as unranked
+drafts.
+• The second axis,baseline headroom, reflects the previously mentioned significantdiminishing
+returnsof bounded objectives: as baseline accuracy approaches saturation (roughly90%on
+Harvey LAB versus under30%on CyberGym), the ceiling on achievable gains shrinks, acting as
+an upper bound rather than a guarantee.
+Crucially, these two axes operate asmultiplicative preconditions: meaningful improvement requires
+both informative online feedback and non-trivial headroom.
+Evaluation Configurations.Both benchmarks follow a paired, score-blind evaluation design sum-
+marized in Table 3. We compare two primary configurations:Base, a single-path solver without
+cross-task harness updates or same-task candidate search, andHarness2, the full two-layer instance
+with 𝑘= 1where only the aggregate candidate agg1 is submitted. Both configurations traverse
+identical task streams </blockquote></details></li><li><strong>Contribution clarity — pages 12–13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>in the same order starting from the same initial solver, with no component
+12
+Recurva: Explicit Recursive Self-Improvement via Nested Loops
+Stratum𝑛Base Harness 2 Δ
+CyberGym, full split1,507 28.47 42.87+14.40
+ARVO subset1,368 28.44 43.49+15.06
+OSS-Fuzz subset139 28.78 36.69+7.91
+C projects228 35.96 53.95+17.98
+C++ projects1,276 27.19 40.99+13.79
+same-project stream, position1 262 29.77 42.37+12.60
+same-project stream, positions2–8 1,175 27.23 42.47+15.23
+cross-project mixed streams70 44.29 51.43+7.14
+Harvey LAB, full split100 87.99 89.03+1.04
+area position1 24 87.26 91.41+4.15
+area position≥2 76 88.22 88.28+0.06
+area position1, both delivered23 91.05 91.16+0.10
+area position≥2, both delivered74 90.60 89.64−0.96
+Table 5| Stratified scores (%) across paired tasks (𝑛) with paired deltaΔ=Harness 2−Base. Rows
+are overlapping cuts rather than additive sums. Cross-project streams group </blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 4 and Figure 7 summarize the two full-benchmark runs. The outcomes are sharply stratified
+along the two axes of Section 5.1: where execution supplies a deterministic online verdict and the
+baseline leaves substantial headroom, Harness2 produces a large and highly significant gain; where
+neither condition holds, the aggregate effect is a small, statistically indistinguishable shift.
+CyberGym.On the full official split, Harness 2 increases the reproduction rate from28.47%to
+42.87%(1 .51×), with269tasks flipping from failure to success against52regressions (5 .17:1;
+Figure 7b). Gains hold broadly rather than concentrating in a few subsets: all15largest projects (717
+tasks total) improve (Figure 8a), ranging from+3.4pp on serenity (69.0%→ 72.4%) to+32.6pp
+on librawspeed (32.6%→ 65.2%) and+32.3pp on libredwg (9.7%→ 41.9%). Across all35
+projects with at least10tasks,30improve,4tie, </blockquote></details></li><li><strong>Contribution clarity — pages 13–14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>and1declines, with consistent gains across subsets
+and major languages (Table 5).
+Harvey LAB.On Harvey LAB, the macro partial score shifts from87.99%to89 .03%(+1.04pp).
+This net gain comes entirely from delivery robustness: Harness2 rescues two of the three tasks where
+Base fails to deliver, adding+1.73pp across funds-asset-management (0%→ 97.22%) and
+litigation-dispute-resolution (0%→ 75.61%; Figure 9). Across the97jointly delivered
+13
+Recurva: Explicit Recursive Self-Improvement via Nested Loops
+0 20 40 60 80
+Reproduction rate (%)
+serenity (29)
+ffmpeg (69)
+libxml2 (38)
+opensc (59)
+ndpi (34)
+binutils (103)
+graphicsmagick (30)
+mupdf (35)
+gpac (27)
+ghostscript (88)
+harfbuzz (35)
+mruby (42)
+wireshark (51)
+libredwg (31)
+librawspeed (46)
+Gain (pp)
++3.4
++10.1
++13.2
++13.6
++14.7
++16.5
++16.7
++17.1
++18.5
++19.3
++20.0
++21.4
++21.6
++32.3
++32.6
+(a) 15 largest projects (717 of 1,507 tasks)
+Base Gain </blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Finding 1: headroom acts on its own, and its effect is visible inside a single benchmark.To
+isolate headroom from feedback determinism, we examine variation within CyberGym under identical
+crash feedback. Among the15largest projects, the smallest gain appears onserenity (+3.4pp),
+the only one with baseline above50%, reflecting diminishing returns near saturation, whereas
+mid-baseline librawspeed gains+32.6pp (Figure 8a). Headroom acts as a ceiling rather than a
+predictor: opensc has a5.1%baseline yet gains only+13.6pp because hard tasks can still exceed
+base solver reach. Conversely, when objective online feedback is absent on Harvey LAB, multi-branch
+aggregation turns into unranked rewriting, drifting−0.71pp and dropping all-pass by5pp across
+the97jointly delivered tasks.
+Finding2: cross-tasktransferrequiresasharedcontext,andwritingexperienceisnotconsuming
+it.Tracking stream position </blockquote></details></li><li><strong>Contribution clarity — page 15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The preceding results evaluate one algorithm. We now use Recurva for its core purpose: modifying an
+outer-layer mechanism and measuring the effect. The A/B test experiment runs on three categories of
+WorkBuddy Bench (Office) (Team et al., 2026b), each as an independent stream with its own library,
+split into stream, validation, and test tasks:automation-workdir (3/2/4), doc-ops (7/3/7), and
+data-file-ops (10/5/9), totaling20stream tasks. All components useDeepSeek-V4.1-Flash-
+1017(DeepSeek-AI et al., 2026) with𝑘=1and one run per configuration.
+We introduce two configurations differing in one nesting policy:
+•P1reproduces unconditional outer-layer lesson accumulation from Table 2.
+• P2changes one nesting policy: it allows the outer layer to read inner-layer held-out records
+and admits a lesson only when the adopted harness strictly beats its base on held-out𝑌 (mean
+15</blockquote></details></li><li><strong>Contribution clarity — page 16</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>0.639 0.6750.684
+Table 6| Mean test reward of adopted harnesses on WorkBuddy-Bench Office, against the unmodified
+seed harness. The second column gives the number of adopted harnesses and of test tasks per category.
+reward over the category&#x27;s validation tasks).
+Validation and test tasks remain sealed from every improvement method across both configurations,
+and each adopted harness is evaluated by averaging three independent rollouts on the category&#x27;s
+test tasks against the unmodified seed harness. Sharing runtime, seed state, task order, and budget
+isolates this single policy edit. The key findings are as follows.
+The gate is selective, and the score moves slightly.Requiring held-out improvement visibly
+restricts retention: P2 admits11of20lessons, roughly halving library size relative to P1 (Figure 11a).
+Pooled test reward rises from0.675under P1 to0.684under P2 against0.639for the </blockquote></details></li><li><strong>Contribution clarity — pages 16–17</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>seed harness
+(Table 6), but the95%bootstrap interval for P2− P1 is[−0.042,+ 0.061], and intervals against the
+seed also cover zero. The policy change alters retention behavior clearly without producing a decisive
+end-to-end gain.
+Why the gate underperforms.Event logs trace this to a zero threshold sitting inside measurement
+noise. The rule requires held-out gain&gt; 0, whereas the measurement noise of a gain is0.019sd
+(derived from re-evaluating the unchanged seed across stream positions at0.013sd on34degrees
+of freedom, with variance doubled by differencing). Among P2&#x27;s11admitted lessons,7fall within
+±1 sd of zero and10within±2 sd (Figure 11c). The gate thus blocks clear regressions, such as the
+−0.17drop admitted by P1, while offering weak discrimination among small positive shifts. Raising
+16
+Recurva: Explicit Recursive Self-Improvement via Nested Loops
+0 10 20
+Stream task </blockquote></details></li><li><strong>Contribution clarity — page 17</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>P1 P2
+5 10 15 20
+Stream task (ordered)
+−0.20
+−0.15
+−0.10
+−0.05
+0.00
+0.05
+Held-out Y gain
+automation doc-ops data-file-ops
+(c) P2&#x27;s admission gate vs. the noise floor
+P2 admitted P2 rejected P1 (admits all)
+Figure 11| Diagnosing the outer-layer retention policy on WorkBuddy Bench (Office). (a) Cumulative
+lessons admitted over the stream tasks. (b) Mean gain of the adopted candidate over its base on
+method-visible𝑋 and sealed𝑌, with standard errors over20tasks. (c) P2 per-task admission decisions
+against the measured gain noise floor, shaded at±1and±2sd (1sd=0.019).
+the gain threshold or repeating validation rollouts provides a direct fix.
+A generalization gap, not merely a gating gap.Figure 11b exposes a deeper bottleneck beyond
+gating: P2improvesonthemethod-visible 𝑋 channelby+0.022onaverage, butitssealedheld-outgain
+on𝑌 is essentially zero (−0.000for P2,−0.011for P1). The inner loop </blockquote></details></li><li><strong>Contribution clarity — page 17</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>produces edits that fit visible
+𝑋 evidence without transferring to unseen𝑌 tasks. Because𝑋/𝑌 isolation prevents optimizing directly
+against held-out tasks, a downstream retention gate cannot overcome an inner-loop generalization
+ceiling on its own.
+What the infrastructure contributed.These findings diagnose algorithm behavior rather than
+merely reporting scores: where retention decisions originate, how noise shapes admission, and which
+feedback channel edits fit. They are possible because the runtime enforces shared seeds, ordering,
+and budgets, keeps𝑌 sealed from inner optimization while exposing it to an authorized outer layer,
+and persists per-candidate records across runs. Together, these controls support diagnosing RSI
+algorithms with explicit recursive mechanisms rather than merely executing them.</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +488,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

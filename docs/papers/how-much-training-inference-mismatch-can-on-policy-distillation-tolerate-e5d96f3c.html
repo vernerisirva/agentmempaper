@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>How Much Training-Inference Mismatch Can On-Policy Distillation Tolerate?</h1>
           <p class="hero-copy">Cong Yu, Ziting Wang, Songlin Jiang, Sitong Zhang, Chengliang Chai, Youhe Jiang, Eiko Yoneki, Tuo Shi</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,432 @@
             <p>On-policy distillation (OPD) trains a student language model on its own responses, guided by a fixed teacher. Generating these responses is expensive, so systems use quantized inference and asynchronous rollouts to reduce the cost. Both, however, introduce training-inference mismatch between the rollout engine and t...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The paper provides an exceptionally well-scoped, rigorously pre-registered empirical investigation into training-inference mismatch in on-policy distillation. The methodology is clearly specified, and the claims are solidly backed by robust empirical measurements and comprehensive sensitivity analyses.</p>
+      <p>The authors transparently report that the empirical budget bracket ([0.184, 0.39] nats/token) was calibrated specifically on the 7B student, runs lasted 200 steps, NVFP4 was evaluated via emulation, and most configurations relied on single full-training runs with problem-level bootstrap intervals.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-18T18:41:50.923582+00:00.</p>
+        <p>Coverage: 134789 of 134789 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>On-policy distillation (OPD) trains a student language model on its own responses, guided by a fixed teacher.
+Generating these responses is expensive, so systems use quantized inference and asynchronous rollouts to reduce
+the cost. Both, however, introduce training–inference mismatch between the rollout engine and the model being
+trained. Such mismatch can destabilize reinforcement learning (RL), but its effects on OPD remain unclear. This
+paper investigates how much mismatch OPD tolerates, where its effects arise, and how training systems can use
+this tolerance. Measuring all mismatch sources on one scale, we examine quantization across three student–teacher
+pairs, with additional tests of weight staleness and injected noise on one pair. OPD tolerates substantial mismatch
+without meaningful loss of training quality but degrades at higher levels, revealing an empirical mismatch </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>covers three student–teacher pairs from two
+model families, with 1.5B, 3B and 7B students. Each stu-
+dent is distilled for 200 steps from an RL-fine-tuned version
+of itself. On the 7B pair, we train 17 rollout configurations
+(§4.2): six quantized ones from three production recipes,
+five with different degrees of asynchrony, four with different
+levels of weight noise, and two combining quantization with
+asynchrony; the 1.5B and 3B pairs add three and two FP8
+runs. Our contributions are as follows:
+• A methodology for quantifying OPD&#x27;s mismatch bud-
+get(§3.1, §3.2, §5.1, §5.2). We define a common mis-
+match measure and a procedure for finding OPD&#x27;s mis-
+match budget. On the 7B student, OPD preserves training
+quality at over 200 times the standard engine&#x27;s mismatch
+and fails at about twice that level; under the same engines,
+two RL methods break at about 12 and 60 times. Both
+mismatch and </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>its effects vary across students.
+• An admission check that takes minutes(§3.3, §5.3,
+§5.4). Decisions fixed before training matched all eight
+tested outcomes, five from the offline check, checking
+six configurations in 24 minutes on one GPU. Within the
+budget, FP8 KV caches provide at least 1.93 times BF16&#x27;s
+capacity, while FP8 with asynchrony reaches synchronous
+training&#x27;s final held-out KL 1.62 times sooner.
+• An analysis of OPD&#x27;s tolerance and its limits(§5.5 and
+§6). We analyze why OPD tolerates mismatch differently
+from RL. Mismatch perturbs every OPD update but leaves
+its goal of matching the teacher unchanged. Its impact
+grows late in training, and runs beyond the observed bud-
+get fail. Under configurations OPD tolerates, uncorrected
+RL breaks in five of six runs. Per-token corrections can
+prevent these RL failures but do not improve OPD: the
+prefix-shift error they cannot </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>address grows 5.3 times
+from a passing to a failing noise level, versus 2.1 times
+for per-token error.</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Let q denote the rollout engine&#x27;s next-token distribution and
+pθ the current student distribution used by the trainer. As
+shown in Figure 2 (top), we measure mismatch between
+these distributions on the prefixes visited by the engine.
+They may differ because of inference numerics, quantiza-
+tion, or stale weights. The trainer recomputes the student&#x27;s
+log-probabilities and the advantage in Eq. (1); therefore,
+the engine changes which tokens and prefixes are used for
+training, not the advantage assigned to a given token at a
+given prefix.
+At training step n, we measure mismatch over theNn tokens
+sampled by the engine:
+dn = 1Nn Xt logq(y t |y &lt;t)−logp θ(yt |y &lt;t).(2)
+This estimates the expected per-token KL(q∥p θ) over the
+prefixes visited by the engine, innats per token. An expected
+value of zero means the two distributions agree at those
+prefixes. When rollouts use stale weights, q is </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We call the mismatch that OPD can tolerate without a mean-
+ingful loss in training quality itsmismatch budget. To char-
+acterize it, we train the same student with different rollout
+configurations and compare their outcomes against astan-
+dard runusing the standard engine.
+For a held-out problem x, let Kx(c) denote the student&#x27;s
+per-token KL to the teacher at the evaluation checkpoint
+after training with configuration c, and let Kx(0) denote
+the corresponding value for the standard run. All students
+are evaluated using the standard engine, rather than their
+training rollout engine. We report the mean held-out KL as
+K(c) =|H| −1 Px∈H Kx(c) over the held-out set H. To
+judge relative degradation, we divide the mean per-problem
+change in held-out KL by the standard run&#x27;s mean:
+∆(c) =
+P
+x∈H
 
-        <ul></ul>
+Kx(c)−K x(0)
+
+P
+x∈H Kx(0) = K(c)K(0) −1.(3)
+A positive ∆(c) indicates worse agreement with the </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>teacher.
+We classify a run as failing when ∆(c) reaches a predefined
+quality threshold τ and a paired statistical test detects a
+difference; §4.3 specifies the values and test.
+Let Pτ and Fτ be the tested runs that pass and fail this
+rule. When the passing and failing levels are ordered, we
+characterize the observed transition by anempirical budget
+bracket:
+Bemp(τ) =
+
+max
+c∈Pτ
+D(c),min
+c∈Fτ
+D(c)
+
+.(4)
+Figure 2 (top right) illustrates this bracket: each dot repre-
+sents a training run that passes or fails the quality rule. The
+bracket locates the transition in the tested configurations; it
+does not guarantee that every engine below its upper bound
+will preserve quality. Its value depends on the student, train-
+ing setup, and quality threshold.</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Locating a budget requires full training runs, but repeating
+them for every new rollout configuration is expensive. We
+therefore use a lightweightadmission check(Figure 2, bot-
+tom) to screen new candidates after a student&#x27;s budget has
+been characterized. A candidate engine c generates a small
+set of responses, and the standard BF16 engine re-scores
+thesame tokensusing the same student weights. For the M
+sampled tokens, we compute
+bD(c) = 1M Xt [logq c(yt |y &lt;t)−logq 0(yt |y &lt;t)],(5)
+where qc and q0 are the candidate and standard engines&#x27;
+token distributions. This is an offline estimate of their per-
+token difference on the candidate&#x27;s visited prefixes. It is only
+a proxy for D(c): the standard engine is not numerically
+identical to the trainer, and mismatch may change as the
+student trains.
+We set an admission line L using known passing runs and
+apply a safety margin α &gt;1 to the </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We specify how we evaluate training quality, classify rollout
+configurations for the empirical mismatch budget in §3.2,
+and calibrate the admission check in §3.3.
+Held-out KL evaluation.We evaluate Kx(c) and ∆(c) on
+530 held-out math problems from AIME24 (MAA, 2024)
+and MATH-500 (Hendrycks et al., 2021; Lightman et al.,
+2024). At each evaluation checkpoint, responses are gener-
+ated by the standard BF16 engine; the student and teacher
+score the same tokens. We compare each configuration with
+the standard run at the same training step. As defined in
+Eq. (3), ∆(c) is the relative change in mean held-out KL;
+the bootstrap interval resamples problems.
+Primary quality rule.We set the quality threshold to τ=
+0.20, well above the observed run-to-run variation of at
+most 1.5% in final held-out KL (§5.1). For scale, standard
+training on the 7B student reduces mean held-out KL from
+0.0965 to </blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>0.0481; a 20% increase in the final value would
+undo about one fifth of this gain. A configuration fails if
+∆(c)≥τ and the 95% problem-paired bootstrap interval
+for its KL gap from the standard run excludes zero. The rule
+was fixed before the runs it evaluates (App. B).
+Secondary accuracy rule.We also evaluate mean accuracy
+on AIME24, AIME25, and the non-overlapping subset of
+AMC23, using 16 samples per problem at step 200. Accu-
+racy is secondary because OPD optimizes teacher agreement
+rather than this accuracy measure directly. A run fails this
+rule if accuracy drops by at least five percentage points and
+the 95% interval for the difference excludes zero. Typical
+intervals are about ±2 points wide. Only the primary quality
+rule determinesB emp(τ).
+Admission-check settings.We use three settings for the
+How Much Mismatch Can On-Policy Distillation Tolerate?
+admission check in </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We measure the 7B student&#x27;s tolerance by training with
+quantized, stale-weight, and noisy rollout engines and com-
+paring their mismatch D(c) and held-out KL with standard
+BF16 under the primary quality rule (§4.3). Figure 3 shows
+18 runs of 16 configurations, two run twice; repeated runs
+differ in final KL by at most 1.5% (App. B.5).
+(1)OPD tolerates substantial mismatch(Figure 3; App. Ta-
+ble 6). All twelve configurations with D(c)≤
+0.184 nats/token, over 200 times the standard engine&#x27;s
+D(0) = 0.0008 , pass with ∆(c) between −5.0% and
++6.4%. Under the same engines, REINFORCE and GRPO
+break at about 12 and 60 times D(0) (§5.5). Even the two
+highest passing levels finish within 0.5% of the standard
+run&#x27;s held-out KL.
+(2)Larger mismatch degrades quality(Figure 3; App. Ta-
+ble 6). Both noise runs at D(c)≈0.39 fail with
+∆(c)≈+23% , giving the empirical bracket Bemp(0.20) =
+[0.184,0.39] </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>nats/token, not an exact failure threshold. The
+three every-layer quantized configurations, with the first
+layer&#x27;s KV cache also in FP8, reach D(c) = 0.56–0.68, fail
+with ∆(c) = +54%–+60%, and lose 3–5 accuracy points;
+under every-layer FP8, rollout answers are almost never
+correct from the start (Figure 1). The bracket depends on
+the quality rule: atτ= 0.25it is[0.39,0.56](App. B.1).
+(3)The measure compares different mismatch sources(Fig-
+ure 3). Passing and failing levels are broadly consistent
+across quantization and weight noise. Staleness of up to
+eight versions yields only D(c) = 0.0028 , far below the
+failure range. Neither bit width nor staleness alone captures
+the resulting mismatch.
+Insight.A common mismatch measure helps character-
+ize tolerance across rollout optimizations, but the observed
+budget is specific to the student and quality rule.</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We examine whether the 7B findings transfer to the 1.5B
+and 3B students by comparing FP8-induced mismatch and
+training quality. We also vary precision across components
+on the 7B student. These tests do not establish complete
+budget brackets for the smaller students.
+(1)Similar mismatch need not imply similar quality loss
+(App. Table 7). Two every-layer FP8 recipes on the 1.5B
+student yield D(c) = 0.36 –0.39 over steps 1–100, versus
+0.65–0.69 for comparable 7B quantization, yet the 1.5B
+runs finish with ∆(c) = +420% to +479% and about 11
+points lower accuracy; 7B weight-noise runs at a similar
+mismatch of 0.39 have ∆(c)≈+23% . Because both model
+and mismatch source differ, this comparison does not isolate
+model tolerance; it argues against transferring the 7B budget
+without calibration. Keeping the 1.5B student&#x27;s first-layer
+KV cache in BF16 avoids the observed degradation (∆(c) </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We compare pre-run mismatch estimates bD(c) and admis-
+sion decisions with full-training outcomes, then assess the
+check&#x27;s cost and pilot-derived parameters (§4.3).
+(1)All eight preselected decisions match the observed out-
+comes(Figure 4; App. Table 7). Of the nine trained config-
+urations in Figure 4, all eight with decisions fixed before
+full training, five from the offline check, match the primary
+quality rule. On the 7B student, retaining first-layer BF16
+KV cache passes while quantizing it to FP8 fails; offline
+estimates fall at bD(c)≤0.030 or ≥0.408 . The boundary
+L/α≈0.27 lies between these groups, so the check is
+W16A16
+BF16
+W8A16
+FP8
+W8A8
+FP8
+W8A8
+INT8
+W4A16
+INT4
+W4A8
+INT4
+W4A4
+NVFP4
+Weight and activation precision
+10−3
+10−2
+10−1
+100
+Offline estimate
+(nats/token)
+KV cache: FP8, every layer
+KV cache: FP8, first layer in BF16
+KV cache: BF16
+admission line / safety </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We measure throughput, KV-cache capacity, and time-to-
+quality on the 7B student using quality-preserving rollout
+configurations. Throughput is optimizerupdates per hour
+relative to synchronous BF16, excluding warm-up and asyn-
+chronous drain-only steps (App. B.3). We also benchmark
+a separate memory-bound batch.
+(1)Asynchrony helps until the trainer becomes the bottle-
+neck(Figure 6; App. Table 8). Throughput rises with stale-
+ness k and levels off at 1.62× and 1.59× for k= 4 and 8;
+all runs pass and finish within 3% of the standard held-out
+KL. In synchronous training, the trainer waits for rollouts
+and teacher scores (App. Figure 10); from k= 2 on, this
+wait is at most three seconds, and training limits throughput
+to about 55 updates/hour. FP8 combined with k= 4,8
+gives 1.63× and 1.55×, close to asynchrony alone, because
+generation is off the critical path.
+(2)FP8 weights improve </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We test whether configurations tolerated by OPD also pre-
+serve RL training quality by comparing GRPO and REIN-
+FORCE with their respective standard-engine baselines (Fig-
+ure 8); prior work reports RL mismatch sensitivity (Zhong
+et al., 2026; Liu et al., 2025a).
+Setup.Both RL methods train the 7B student with a 0/1 re-
+ward for a correct boxed answer, without a teacher. Follow-
+ing a scaled-down JustRL recipe (He et al., 2025a), each step
+uses 16 problems and eight responses per problem, learn-
+ing rate 10−6, and no KL penalty or importance correction.
+GRPO (Shao et al., 2024) normalizes within each group and
+takes two updates per step; REINFORCE (Williams, 1992;
+Ahmadian et al., 2024) uses raw reward. Each method runs
+200 steps with four OPD rollout configurations and its own
+standard engine. A runbreaksif held-out DAPO accuracy
+on 1,000 problems drops at least five points, or if </blockquote></details></li><li><strong>Contribution clarity — pages 8–9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>entropy or
+response length collapses with held-out confirmation. These
+criteria were fixed in advance. Neither standard RL run
+improves held-out accuracy measurably by step 100, so we
+assess failure rather than learning gains (App. B.2).
+(1)REINFORCE breaks under all three OPD-passing con-
+figurations(Figure 8). With weight noise at 0.097 ( σ=
+0.15), its reward reaches zero and held-out accuracy falls 21
+points by step 200. With NVFP4 and first-layer BF16 KV
+cache, responses hit the length limit and accuracy falls 59
+points. With FP8 keeping the first and last layers in BF16,
+How Much Mismatch Can On-Policy Distillation Tolerate?
+0 100 200
+Training step
+0.00
+0.25
+0.50
+0.75Training accuracy
+(a) Weight noise,
+σ = 0.15
+0 100 200
+Training step
+(b) NVFP4, first layer&#x27;s
+KV cache in BF16
+0 100 200
+Training step
+(c) FP8, first and last
+layers in BF16
+0 100 200
+Training step
+(d) FP8 on </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>OPD&#x27;s target explains part of its tolerance; the drift&#x27;s sign
+does not. Per-token corrections do not help OPD, and un-
+der weight noise part of the error comes from the prefixes
+(partial responses) that the engine reaches.
+(1)The error vanishes at the teacher.At one prefix, let
+δ=q−p θ be the engine&#x27;s deviation andA= logp T −logp θ
+the teacher–student log ratio over the vocabulary. In the
+gradient with respect to the logitsz, mismatch adds
+gzbias =δ⊙A−p θ (δ⊤A),
+
+gzbias
+
+1 ≤2∥δ∥ 1 ∥A∥∞. (7)
+It vanishes as the student approaches the teacher, whatever
+the engine. With a constant reward R in place of A, as
+in REINFORCE, the error is R δ, which need not shrink.
+With the engine fixed, the expected OPD gradient is exactly
+that of 12 Eq[(logp θ −logp T )2] (App. D.2), so matching
+the teacher stays a stationary point whatever the engine.
+This needs the advantage computed from the trainer&#x27;s </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>KL ends 6.5% and 6.9% below the standard
+run&#x27;s (App. Table 12).
+(4)Neither tested correction helps OPD.Score centering
+(Marek &amp; Ryabinin, 2026b) removes the drift, but under
+noise at mismatch 0.055 and 0.097 it leaves held-out KL
+2.3% to 3.7% above uncentered OPD&#x27;s. At 0.097, truncated
+importance sampling raises held-out KL by 2.9% and 7.0%
+at steps 100 and 200, and FP8 on every layer still fails.
+(5)Part of the error comes from the prefixes the engine
+reaches.We split the update&#x27;s error into two parts (Figure 9;
+App. D.3): T , theper-token error, from the engine&#x27;s dif-
+ferent next-token probabilities at the prefixes it visits, and
+S, theprefix shift, from visiting different prefixes than the
+standard engine. Both parts grow from a passing noise level
+(0.097, σ= 0.15 ) to the failing one (0.39, σ= 0.325 ). At
+the untrained student, S grows more: 5.3 times against 2.1
+in our main split, </blockquote></details></li><li><strong>Contribution clarity — pages 9–10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>and more in every way of splitting. Per-
+How Much Mismatch Can On-Policy Distillation Tolerate?
+prompt
+trainer engine
+next token, at each prefix
+Per-token error ( )
+per-token corrections act here
+rollout engine
+standard engine
+≈ trainer
+Prefix shift ( )
+per-token corrections cannot act here
+Weight noise on the engine; size relative to the on-policy update
+= 0.15: training passes = 0.325: training fails
+per-token error ( )
+prefix shift ( )
+0.198
+0.417 ×2.1
+0.098
+0.517 ×5.3
+Figure 9. Two ways mismatch adds error to OPD&#x27;s update.
+Boxes are tokens; the rollout engine&#x27;s response (purple) leaves
+the standard engine&#x27;s (blue) at the fork.Bottom: the size of T and
+Sat the untrained student, to scale.
+token corrections act only on T . Only reweighting whole
+responses reaches S, and by our estimate that needs about
+1027 responses per effective sample even at our smallest
+noise (App. D.1), so </blockquote></details></li><li><strong>Contribution clarity — page 18</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>B PRE-REGISTRATION
+This appendix gives the rules behind the main text&#x27;s verdicts.
+Each experiment entered a dated, append-only plan before
+its jobs ran, except the 30-step check without the draft head
+(Table 10).</blockquote></details></li><li><strong>Contribution clarity — page 20</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Each configuration is trained once, except four trained twice,
+so every verdict is provisional; each pair is reported as a
+range, never pooled. Repeats of the standard and combined
+runs, which only save checkpoints more often, end at step
+200 at a held-out KL of 0.047643 against 0.048103 (1.0%
+lower) and 0.047602 against 0.048322 (1.5% lower). Re-
+peats at 0.097 and 0.39 nats/token with a second rollout seed
+differ from their first runs by under 1 point of relative held-
+out KL at steps 100 and 200. The synchronous standard run
+took 5.8 and 6.0 hours in two runs, the second saving six
+more checkpoints.</blockquote></details></li><li><strong>Contribution clarity — page 20</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>These decisions, taken with data in hand, change what the
+paper reports.
+• The pilot.The study&#x27;s hypotheses, its 200-step length, its
+production recipes and four constants (the offset&#x27;s size,
+the admission line and its safety margin, the largest noise
+level) were chosen with a 100-step pilot&#x27;s data (App. F).
+• GRPO and REINFORCE.The learning condition was
+dropped after the standard runs were read; the engines
+were chosen after OPD&#x27;s results at them, and the noise
+level after REINFORCE collapsed at it under an earlier
+recipe.
+• Later runs.After the fifteen original runs of Table 6 were
+read, we added second runs at 0.097 and 0.39, a level at
+0.184 nats/token, and the correction, prefix-shift and first-
+layer measurements, each with readings fixed before its
+jobs, except that the first-layer predictions knew an earlier,
+unrecorded measurement and one correction check was
+loosened from a </blockquote></details></li><li><strong>Contribution clarity — page 25</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>0.0063−0.01[−2.14,+2.07]−1.53[−4.06,+1.02]+0.71pass / pass
+Model Optimizer FP8‡ 0.0099−1.60[−3.42,+0.24]−0.45[−3.09,+2.21]+0.88pass / pass
+plus a staleness of 8 versions 0.0118−1.79[−4.19,+0.63]+0.45[−2.40,+3.32] – pass / pass
+Model Optimizer NVFP4∗ 0.0485−0.01[−2.06,+2.06]−5.04[−7.51,−2.57]+1.18pass / pass
+Weight noise
+σ= 0.06650.0547+5.27[+3.08,+7.50]+6.35[+3.52,+9.15]−0.30pass / pass
+σ= 0.150.0968+0.48[−1.47,+2.52]+0.26[−2.31,+2.85]+0.58pass / pass
+second run¶ 0.0968+0.07[−1.87,+2.06]−0.53[−3.29,+2.17]−1.37pass / pass
+σ= 0.2340.1841+2.89[+0.68,+5.16]−0.51[−2.98,+1.97]+0.64pass / pass
+σ= 0.3250.3931+19.54[+16.97,+22.11]+23.28[+19.92,+26.60]−0.66pass /fail
+second run¶ 0.3928+19.51[+17.09,+21.96]+23.69[+20.50,+26.89]−1.41pass /fail
+Quantized engines, every layer
+Model Optimizer NVFP4∗ 0.5633+41.87[+39.22,+44.62]+59.66[+55.92,+63.47]−5.21 §† fail/fail
+Model Optimizer FP8 </blockquote></details></li><li><strong>Contribution clarity — page 28</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>I LIMITATIONS
+We study reverse-KL OPD with the single-sample estimator
+of Eq. (1), on math.
+• One run per configuration.Intervals resample problems,
+not runs, so verdicts are provisional; repeated configura-
+tions differ by 1.0% and 1.5% in held-out KL (App. B.5).
+The second runs at 0.097 and 0.39, and most likely the
+FP8 run with weights up to 4 versions old, used a newer
+GPU driver without a control run, so that run&#x27;s speed
+ratios include any driver difference (App. G).
+• One main pair.The budget, 0.184 to 0.39 nats/token, is
+our 7B student&#x27;s, and no run lies inside it. Our teacher is
+an RL fine-tune of the student; a pair farther apart may
+have a smaller budget. The 1.5B student&#x27;s budget is not
+located, one Llama-3.2-3B run detects only held-out KL
+rises of 14 to 20% or more, and no training result covers
+Qwen3, whose 4B student failed our check that plain OPD
+trains on it.
+• Length, </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +498,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

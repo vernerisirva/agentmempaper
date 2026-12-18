@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../../index.html">Research feed</a> <a href="../../most-cited.html">Most cited</a> <a href="../../trending.html">Trending AI &amp; LLM</a> <a href="../../leaderboard.html">Popularity leaderboard</a> <a href="../../coverage.html">Coverage</a> <a href="../../archive.html">Archive</a> <a href="../../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment · <a href="../../papers/from-autoresearch-to-continual-autoresearch-do-agents-learn-across-tasks-e8ca6b89.html">Current research card and receipt</a></p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>From AutoResearch to Continual AutoResearch: Do Agents Learn Across Tasks?</h1>
           <p class="hero-copy">Jeremy Qin, Ruizhi Deng, Mohamed Osama Ahmed, Frederick Tung, Leo Feng</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,224 @@
             <p>Autoresearch has shown that agents can autonomously write code, run experiments, and iteratively improve machine learning solutions. Yet most evaluations start a new agent session from scratch for each new problem, making them costly and leaving unclear whether agents can retain and apply prior insights when adaptin...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The study offers strong, sound empirical evidence on a clearly scoped question in continual agentic R&amp;D. The paired experimental controls and metric decompositions are exemplary and clearly distinguish between candidate discovery and final selection failure modes.</p>
+      <p>The authors frankly address limitations including stream lengths (3-5 tasks), per-task wall-clock limits (30 minutes), coupling between model capabilities and native CLI scaffolds, and the need for future exploration in multi-agent settings and memory-compaction schemes.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-18T18:35:46.112323+00:00.</p>
+        <p>Coverage: 87116 of 87116 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>T1 → T2 →…TK
+Activate current task
+Visible workspace
+Train + dev data
+Development scorer
+Artifact contract
+Matched task, model,
+environment, and budget
+CLI agent
+Inspect
+hypothesis
+Run
+candidate
+Score &amp;
+save
+artifacts
+Budget
+left?
+yes: iterate
+no
+Final artifact
+Private test
+evaluator
+Hidden scores
+Record metrics
+Outcome · initial
+Efficiency · errors
+Stream
+finished?
+no
+Stateful
+Resume session
+Retain state
+Stateless
+Fresh session
+No prior state
+Next task
+same stream
+yes
+Paired
+analysis
+next task in the ordered stream
+Figure 1:Overview of CONTINUALAUTORESEARCH.Stateful and stateless agents process the
+same ordered task stream under matched environments, and per-task budgets. Each task consists of
+an autoresearch loop, but only the stateful agent retains experience across tasks. Private evaluation of
+final artifacts enables paired measurement of cross-task gains in performance, and </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>tabular AutoML.
+• We evaluate five frontier CLI agents on held-out performance, initial-solution quality and
+research efficiency. Persistent state improves mean fixed-budget research efficiency for
+all five agents by helping them produce strong solutions sooner, but these gains do not
+consistently translate into better final outcomes.
+• We find that task-relevant insights change initialization and search behavior, but do not
+consistently improve final performance through interventions with matched agent-authored
+insights, shuffled insights, and no memory. Retaining relevant knowledge and using it
+effectively are therefore separate capabilities.</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We formulate continual AI R&amp;D as an ordered sequence of research tasks T= (T 1, . . . , TK). A
+task Ti consists of a task description and instructions, training and development data, and a fixed
+wall-clock budget Bi. Within Bi, the agent can experiment without restrictions. The agent can submit
+multiple solutions and need to select a final one before the budget expires. All submissions are then
+evaluated on a hidden test set after the run. To prevent the agent from reward hacking, intermediate
+submissions test scores are hidden. The environment does not provide a specific harness for planning
+or memory management. Agents operate through their native CLI interfaces and can modify files,
+execute code, and inspect visible feedback autonomously. Models and budget values are specified in
+the experimental setup described in Section 5.</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We use different metrics for different tasks following their original setup. This includes accuracy, F1
+for classification, RMSE for time series, and R2 for symbolic regression. Following the normalized-
+score approach used by SELA [Chi et al., 2024], we normalize each metric between [0,1] , where
+higher is better. This transformation allows aggregate gains to be comparable across task families and
+allows the framework to include tasks with different evaluation metrics. Let m denote a raw metric
+value andµits metric type. The transformation is:
+r(m;µ) =
+
+
+
+m, µ∈ {Accuracy,F1},
+(1 +m) −1, µ= RMSE,
+2−min{m,1}
+−1
+, µ=R 2.
+(1)
+Accuracy and F1 are already bounded between 0 and 1, so they are left unchanged. RMSE is a
+lower-is-better metric that can take on any positive real value; (1 +m) −1 maps zero error to one
+and larger errors toward zero. RMSE is standardized using the standard </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>respec-
+tively measure the quality of the final solution, the quality of the agent&#x27;s initial solution, and its ability
+to find and explore strong solutions efficiently within the task budget. For aggregate results, we first
+average gains within each task stream and then average across streams.
+Final performance alone does not reveal how prior experience changes the research process. In
+practice, agents run under limited time and compute budgets, making both the quality of their first
+solution and the speed at which they explore other strong solutions important. We define initialization
+quality as the hidden-test reward of the first valid submission and use the corresponding initialization
+gain ∆initi to compare the two settings. To measure efficiency over the full budget, the evaluator
+scores every valid submission after the run and tracks the best reward achieved by each point in </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>time.
+For setting c, let rijc be the hidden reward of attempt j completed at time tijc, and let Bi be the task
+budget. The normalized area under this best-so-far curve defines the fixed-horizon search utility:
+Ui,c = 1Bi
+Z Bi
+0
+max
+j:tijc ≤t
+rijc dt.(3)
+Before the first valid submission, we set the curve to zero. If a run ends early, its last value is carried
+to the end of the budget. Higher utility therefore means that better solutions are found earlier: the
+metric jointly captures solution quality and time of discovery. We setM searchi,c =U i,c and call ∆searchi
+the time-convergence gain. Our primary transfer metric is its mean over i= 2, . . . , K; initialization
+and outcome gains provide complementary views of the first valid and final selected solutions. The
+curve is constructed only after the run and is never shown to the agent in case it tries to reward hack.</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We evaluate five frontier agents via their native CLI harnesses: Sonnet 4.6 and Opus 5 through Claude
+Code, GPT-5.4 and GPT-5.6-Sol through Codex, and Kimi K3 through OpenCode. The evaluation
+covers four task domains and nine task families, each of which contains three to five tasks. The task
+budget Bi is set to default to 30 minutes unless otherwise specified. For each ordered stream, we
+compare a stateful run with reset runs using the same exact setup. To assess run-to-run variability, we
+repeated the matched stateful–reset comparison three times for GPT-5.6-Sol (Appendix Figure 4).
+Outcome and initialization gains varied by at most 0.75 points, and time-convergence gains by at
+most 7.14, both small relative to the aggregate effects. Since repeating the full benchmark is costly,
+all other comparisons use a single matched run pair.</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Mean time-convergence gain is positive for all five agents: +21.3 normalized reward points for Kimi
+K3, +20.9 for Sonnet 4.6, +7.5 for Opus 5, +6.1 for GPT-5.6-Sol, and +3.0 for GPT-5.4 (Table 2).
+Time-convergence measures fixed-budget research efficiency using the highest hidden-test reward
+generated by each submission within the budget, with hidden scores computed post hoc. This metric
+measures both speed and quality: a solution contributes more the higher its reward and the earlier
+it is produced. The reward trajectories (Figure 2 show that persistent agents produce higher reward
+solutions sooner, while reset agents often close the gap near the deadline. To determine how long this
+advantage persists, we compare the best reward achieved at 25%, 50%, 75%, and 100% of the budget
+(Appendix Table 8). Stateful execution leads for all five agents at 25% and 50%, but the mean gap
+decreases </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>from +24.0 points at 25% to +1.2 at the deadline, where only two agents remain positive.
+Persistence therefore only shows consistent advantage early in the research process. On the controlled
+synthetic streams, this advantage increases with task position (Figure 11). For all models except
+Sonnet 4.6, the mean advantage across the synthetic task families is larger on every later task than on
+Task 1, suggesting that accumulated experience becomes more useful as the stream progresses.
+To determine what drives the time-convergence gains, Table 7 reports time to the first valid solution,
+first-solution quality, valid candidate counts, and gains after controlling for candidate count and
+first-solution latency. Stateful execution reaches the first valid solution sooner for every agent, with
+the largest reductions for Kimi K3 (9.2 minutes) and Sonnet 4.6 (8.6 minutes). It also produces </blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>fewer
+valid candidates for four of five agents. The gain is then not explained by producing more candidates;
+6
+Table 2: Model-level results over 32 transfer tasks per agent. Reset outcome is the family-balanced
+mean final reward under reset execution. Gains are stateful-minus-reset normalized reward points
+reported as mean [median]. Win rates report the family-balanced fraction of tasks on which stateful
+execution outperforms reset execution.
+Model Statelessoutcome Outcomegain Init.gain Time-conv.gain Outcomewin rate Init.win rate
+Opus 5 79.9 -0.9 [+0.0] +1.3 [+0.5] +7.5 [+10.3] 34.3% 46.3%
+GPT-5.6-Sol 80.5 -0.8 [+0.2] -1.0 [+1.2] +6.1 [+7.4] 59.3% 69.4%
+Kimi K3 73.1 +0.4 [+2.0] +1.8 [+2.0] +21.3 [+27.5] 62.0% 64.8%
+Sonnet 4.6 70.3 +7.6 [+1.3] +7.0 [+7.0] +20.9 [+20.6] 66.7% 75.0%
+GPT-5.4 72.9 +0.2 [-0.2] +3.0 [+3.1] +3.0 [+2.0] 51.9% 75.0%
+invalid, unchanged, or lower-reward submissions </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>do not improve the best-so-far curve. First-solution
+quality is also higher for four agents, most clearly Sonnet 4.6 ( +6.8 points) and GPT-5.4 (+3.7).
+Sonnet benefits from both faster initialization and a stronger first solution, whereas Kimi&#x27;s large
+full-budget gain is driven mainly by reaching its first valid solution sooner.
+Matching candidate counts reduces the gain for every agent. Sonnet keeps a +6.5-point advantage,
+Kimi K3 and GPT-5.4 retain smaller gains, and Opus 5 and GPT-5.6-Sol fall near zero. Starting each
+trajectory at its first valid solution produces the same pattern, although this control still preserves
+differences in first-solution quality. Under a stricter control that also subtracts each run&#x27;s first-valid
+reward, the gain becomes negative for every agent (Appendix B.1). Persistent state therefore improves
+research efficiency by producing a valid solution sooner or </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>by producing a stronger first solution. The
+current results do not show a general improvement in optimization after initialization.</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Final outcome gains are less consistent than time-convergence gains. Sonnet 4.6 is the only agent
+with a substantial mean final outcome gain, at +7.6 points. Kimi K3 and GPT-5.4 remain near zero
+at +0.4 and +0.2 points, while GPT-5.6-Sol and Opus 5 decline by −0.8 and −0.9 points. We also
+report outcome win rate which is the proportion of transfer tasks on which the stateful final solution
+outperforms the reset solution. Unlike outcome gain, it measures the consistency of transfer across
+tasks rather than its average magnitude. It ranges from34.3%for Opus to66.7%for Sonnet.
+Faster search also does not necessarily improve the final solution. A reset run may reach a solution
+of comparable quality later in the task budget, or an agent may generate a strong candidate and
+select a weaker one that overfits. We measure the latter with selection regret: the best hidden reward
+generated during a </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To separate explicit knowledge transfer from uninterrupted session state, we run a memory ablation on
+the Energy-systems stream with three conditions: matched memory, shuffled memory, and no memory.
+Every task starts with a fresh agent session, and information can transfer only through insight cards.
+These cards are agent-authored summaries of earlier experiments that record claims, supporting
+evidence, confidence, scope, recommended actions, and failure conditions. In the matched-memory
+condition, before each task, the agent receives the full set of cards accumulated from earlier tasks in
+the same stream. In the shuffled-memory condition, it follows a similar setup, but the cards come
+from an unrelated stream. In the no-memory condition, it receives no cards. Comparing matched with
+shuffled memory tests whether the relevance of the transferred content matters, while comparison
+with no </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>memory tests the effect of providing cards at all.
+Relevant cards don&#x27;t consistently result in gains. Compared with shuffled cards, matched cards
+improve initialization for Opus 5 (+2.6 points), GPT-5.4 (+5.9), and GPT-5.6-Sol (+3.9), but reduce
+time-convergence for all three. Sonnet shows the reverse pattern where initialization declines by 2.9
+points while time-convergence improves by 25.6. Final matched-versus-shuffled outcome effects are
+small for Sonnet, Opus, and GPT-5.4, and negative for GPT-5.6-Sol. Matched and shuffled cards also
+produce comparable final gains over no memory for Sonnet and GPT-5.4. These results show that
+relevant information about prior experiments affect initialization and search efficiency but do not
+consistently improve final performance. (Appendix B.5).
+The logged agent traces also illustrate how persistent memory change agent behavior. Stateful </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We evaluate each model through its native CLI scaffold, so stateful and reset comparisons are matched
+within each agent, but cross-agent differences may reflect both the model and its scaffold. Our
+ablations also remain limited in scope. Future work should separately test insights, code, transcripts,
+and execution state, together with explicit mechanisms for selecting or forgetting memories. More
+broadly, our streams contain only three to five tasks with 30-minute budgets. It would be interesting
+to scale to streams with hundred of tasks, or with tasks that require much longer time budget such as
+LLM post-training like PostTrainBench [Rank et al., 2026] who are of the order of 10 hours. These
+experiments would test further mechanisms that are less studied in our work such as compaction, etc.
+Another interesting direction along this line of work is to study continual learning in a </blockquote></details></li><li><strong>Contribution clarity — page 21</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We show that time-convergence does not increase by simply increasing the number of submissions.
+In fact, after the first valid solution, a new candidate changes the best-so-far curve only if it improves
+hidden reward. Instead, the metric rewards both producing a solution sooner while still being a
+strong one. The candidate-matched and post-first controls in Table 7 deliberately remove parts of this
+fixed-budget estimand to identify its mechanism. They show that Sonnet retains a clear advantage
+after both controls, whereas the large Kimi gain and the smaller Opus and GPT-5.6-Sol gains arise
+primarily from producing their first valid solutions sooner.
+Table 7: Decomposition and robustness of time-convergence gains over 32 transfer tasks per agent.
+Time to first valid solution and valid candidate counts are family-balanced per-task means reported
+as stateful/reset (S/R). First-solution </blockquote></details></li><li><strong>Contribution clarity — page 23</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>therefore change when progress occurs, but do not provide a consistent advantage at
+either shorter or longer horizons.
+Table 13: Matched-minus-shuffled difference in the best hidden reward achieved by each budget
+checkpoint on the four transfer-eligible Energy-system tasks. Values are normalized reward points;
+positive values favor matched memory. The best-so-far reward is zero before the first valid submission.
+Agent 25% 50% 75% 100%
+Opus 5 -51.8 -18.6 +3.0 +1.6
+GPT-5.6-Sol -14.1 -53.3 -35.3 -3.6
+Sonnet 4.6 +29.2 +46.0 +15.2 -0.2
+GPT-5.4 -15.3 +4.4 +0.3 -0.1
+Mean -13.0 -5.4 -4.2 -0.6
+Matched cards improve final outcome over no memory by +14.7 points for Sonnet and +5.0 for
+GPT-5.4, but shuffled cards show gains of +14.9 and +4.8 points. For Opus and GPT-5.6-Sol,
+matched-versus-no-memory outcome gains are near zero. The no-memory comparison therefore does
+not establish a </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -94,7 +302,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

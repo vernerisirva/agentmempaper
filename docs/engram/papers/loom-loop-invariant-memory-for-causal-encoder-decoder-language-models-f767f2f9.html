@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../../index.html">Research feed</a> <a href="../../most-cited.html">Most cited</a> <a href="../../trending.html">Trending AI &amp; LLM</a> <a href="../../leaderboard.html">Popularity leaderboard</a> <a href="../../coverage.html">Coverage</a> <a href="../../archive.html">Archive</a> <a href="../../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment · <a href="../../papers/loom-loop-invariant-memory-for-causal-encoder-decoder-language-models-c5707ea9.html">Current research card and receipt</a></p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>LooM: Loop-Invariant Memory for Causal Encoder-Decoder Language Models</h1>
           <p class="hero-copy">Lele Yang, Muxi Diao, Zhonghao Yan, Jiankang Chen, Bin Wen, Tingting Gao, Wentao Zhang, Kongming Liang, Zhanyu Ma, Weiran Xu</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,454 @@
             <p>Looped Transformers increase effective depth by re-executing shared layers, but three limitations hinder their adoption: memory grows with the loop count, compute can only be adjusted in whole-block steps, and the loop count is hard to change after training. We propose LooM (Loop-invariant Memory), which addresses e...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The manuscript presents an inventive, logically sound, and empirically verified architectural design that effectively solves KV-cache ballooning in looped Transformers. The experimental rigor, exhaustive control experiments, and nuanced ablation analyses meet all scientific criteria for publication.</p>
+      <p>The authors explicitly disclose that testing was conducted on a single 204M architecture with 5B tokens under one pretraining seed, without non-looped FLOP-matched baselines, and using single-sequence reference latency rather than optimized serving infrastructure.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-18T18:43:03.872150+00:00.</p>
+        <p>Coverage: 65649 of 65649 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Looped Transformers increase effective depth
+by re-executing shared layers, but three limi-
+tations hinder their adoption: memory grows
+with the loop count, compute can only be ad-
+justed in whole-block steps, and the loop count
+is hard to change after training. We propose
+LooM (Loop-invariant Memory), which ad-
+dresses each in turn. In a causal encoder–
+decoder (CED), LooM loops only the decoder
+layers after the first, which read a global mem-
+ory written once per token, and each of them
+publishes the key-value (KV) entry for a to-
+ken only on its first visit, so the cache does
+not grow with the loop count. These layers
+loop independently, providing every budget
+from 3 to 21 layer executions per token, and
+one model trained on randomly sampled bud-
+gets covers all of them without a router. With
+enough loops, LooM outperforms a single-pass
+baseline trained on the same data on </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Looped Transformers apply the same stack of lay-
+ers repeatedly to each token&#x27;s hidden state, increas-
+ing effective depth without adding parameters (De-
+hghani et al., 2019; Geiping et al., 2025; Zhu et al.,
+2025b; He et al., 2026; Chen et al., 2026a). This
+added depth improves performance: looped mod-
+els rival much larger standard models (Zhu et al.,
+2025b) and scale test-time computation in latent
+space (Geiping et al., 2025). However, three lim-
+itations hinder their wider adoption. (1)Memory
+grows with the loop count.In a looped Trans-
+former, the same layers both build the context
+∗Equal contribution. †Project lead. ‡Corresponding author.
+and refine each token&#x27;s state, so every loop writes
+new key–value (KV) entries. With a standard KV
+cache, as in Ouro, memory therefore grows lin-
+early with the number of loops (Zhu et al., 2025b;
+Conchello Vendrell et al., 2026). (2)Compute </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>can
+only be adjusted coarsely.Looped language mod-
+els typically repeat a whole block of layers (Geip-
+ing et al., 2025; Zhu et al., 2025b; Bae et al., 2025b;
+Liang et al., 2026), so budgets come in multiples
+of that block and none lies below one full pass.
+(3)The loop count is hard to change after train-
+ing.A model trained at one loop count degrades
+when run with fewer loops (Section 5.1). Varying
+compute therefore usually requires a learned router
+or halting policy (Graves, 2016; Banino et al., 2021;
+Raposo et al., 2024; Bae et al., 2025b; Zhu et al.,
+2025b) or loop conditioning (Jeddi et al., 2026).
+To address these limitations, we propose LooM
+(Loop-invariant Memory), with one design for each.
+(1) In a causal encoder–decoder (CED) (DeepSeek-
+AI, 2026), the encoder and the first decoder layer
+write the global memory once per token, and LooM
+loops only the remaining decoder layers, </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>which we
+call reader layers. Each reader layer writes (pub-
+lishes) a token&#x27;s local KV entry only on its first
+visit, so the cache does not grow with the loop
+count (Figure 1). (2) Each reader layer loops inde-
+pendently, zero to four times, so one model offers
+every budget from 3 to 21 decoder calls (layer ex-
+ecutions) per token; publish-once keeps the cache
+unchanged even when a layer is skipped. (3) Dur-
+ing training, each update samples a budget and then
+a random path, that is, how many times each reader
+layer runs, with that many calls, so the model learns
+to run at every budget. At inference we fix one path
+per budget, chosen on validation data, and need no
+router.
+Trained on 5B tokens, the resulting 204M-
+parameter model beats a single-pass model trained
+on the same data from 11 calls on. At 21 calls its
+test cross-entropy is 0.020 nats lower and its zero-
+1
+arXiv:2611.06835v1  </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Random-Depth&#x27;s locked paths at three budgets. Every visit re-reads global memory (left), but only a layer&#x27;s first
+visit publishes the token&#x27;s local KV entry (right); publishing arrows are drawn for the 21-call path only. (b) D2,
+standing for any of D2–D6: a later token reads one local entry per earlier token however often the layer ran, so the
+cache (after a 128-token prompt) is the same on every path. CSA2 modes are defined in Section 3.1.
+shot average 0.79 points higher at the same cache
+size. (Table 2).
+Our contributions are:
+• Loop-invariant memory.We loop only the
+reader layers of a CED and publish each local KV
+entry once, so the cache does not grow with the
+loop count, even when layers loop independently
+or are skipped (Section 3.2).
+• Layer-level loops in one router-free model.
+Each reader layer loops independently, giving
+budgets from 3 to 21 calls in steps of one layer </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Our backbone adopts the causal encoder–decoder
+structure of DeepSeek-V4.1-Flash (DeepSeek-AI,
+2026), using dense FFNs. It also keeps that
+model&#x27;s mHC and CSA2 components, and each
+attention layer runs in one of CSA2&#x27;s three modes
+(DeepSeek-AI, 2026).Fullcomputes the layer&#x27;s
+own KV entries and Top-K retrieval support;Rein-
+dexreuses the KV but recomputes the support;
+Reusetakes both from the latest layer that com-
+puted them. Among the six encoder layers, layers
+1–2 use sliding-window attention, layers 3 and 5
+run in Full mode, and layers 4 and 6 run in Reuse
+mode. Among the six decoder layers, layer 1 runs
+in Full mode, layers 3 and 5 run in Reindex mode,
+and layers 2, 4, and 6 run in Reuse mode. Figure 1
+labels every block with its mode, and Appendix A
+gives the remaining architecture details.
+Decoder memory has two forms. Global atten-
+tion reads an uncompressed KV bank and </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>indexer
+keys, both built by the encoder and the first decoder
+layer from the final encoder representation. Local
+attention reads a causal sliding-window history of
+width 128, which each decoder layer keeps for it-
+self. Once the global bank is built, decoder layers
+2–6 act as reader layers: at every visit they attend to
+the same bank and update their hidden states. Lay-
+ers 3 and 5 also reselect Top-128 entries at each
+visit but add no global entries.
+A token&#x27;s path is d= (1, d2, . . . , d6). Decoder
+layer 1 runs once, and each of decoder layers 2–6
+runs zero to four times in a row. Decoder layers 3
+and 5 must run at least once because their Reindex
+mode has to produce new Top-K support. These
+constraints give 2,000 legal paths. We loop each
+reader layer separately, rather than the decoder as
+a unit, for three reasons. Looping the unit allows
+only four budgets (6, 11, 16 and 21 calls), </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Publish-once gives the two memory pathways sepa-
+rate write rules. Global memory is complete before
+any decoder layer starts looping, so no loop ever
+writes to it. Local memory holds one KV entry per
+token in each decoder layer, and each execution of
+a layer on a token is a visit.
+Consider a token t with d2 = 4, so that decoder
+layer 2 visits t four times, and assume that its global
+memory M≤t is complete before the first visit. All
+four visits update the hidden state of t. The first
+visit also publishes the token&#x27;s local KV entry, that
+is, writes it to the cache where later tokens can read
+it. The other three visits recomputet&#x27;s query, which
+can shift its attention over the stored keys and val-
+ues, but write no new entry. When token t+ 1later
+reads its history at decoder layer 2, it therefore
+finds one local KV entry for token t, whether de-
+coder layer 2 visited t once or four times. </blockquote></details></li><li><strong>Contribution clarity — pages 3–4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Looping
+3
+changes the hidden state used by the current token&#x27;s
+computation and leaves unchanged the number of
+entries that later tokens can read. A skipped de-
+coder layer publishes no entry of its own and reuses
+the most recent preceding publication; an indexing
+layer may change its retrieval support at each visit
+without writing new entries to global memory.
+Cache size.After a prefix of T tokens, the per-
+sistent cache holds two parts: the global banks,
+written once per token by the encoder and decoder
+layer 1, and a sliding window of at most W= 128
+local entries in each of the 12 layers. Ignoring data
+type and metadata overhead, its size is
+P
+j nj(T)k j| {z }
+global banks
++ P12ℓ=1 min(T, W)klocℓ| {z }
+local windows
+,(3)
+where bank j stores nj(T) positions of kj bytes
+and layer ℓ stores klocℓ bytes per local entry. Nei-
+ther term depends on the path: global memory is
+complete before </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>any loop, and each layer publishes
+one local entry per token however often it runs. A
+3-call and a 21-call path therefore store the same
+number of bytes. The stored values depend on the
+execution path, since a different path changes what
+later layers publish, but the cache layout and the
+bound do not.
+A single cache layout therefore serves every
+compute budget. Rebuilding memory after looped
+reading would instead require running the looped
+decoder layers over every prompt position (Appen-
+dices C and D).</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Publish-once lets the loop count vary without
+changing the cache layout, so we train a single
+model across loop counts withRandom-Depth,
+and compare it againstSelf-Distilled, a control
+that adds a full-depth teacher. Both sample
+depths independently of token content, unroll each
+update to its largest sampled depth, and mask the
+unexecuted repetitions. Losses and schedules for
+both recipes are in Appendix A.
+Random-Depthsamples a budget and then a
+path of that budget, and it neither trains nor exe-
+cutes a router. It draws
+B∼π, d∼Unif{d:C(d) =B},(4)
+where π puts 1/16 of its mass on budgets 3–10,
+3/16 on 11–16 and 3/4 on 17–21, uniformly within
+each interval. The schedule is fixed for the whole
+run and gives 17.19 expected calls per token: three
+quarters of sampled paths fall in the 17–21 interval
+against 6.25% at ten calls or fewer.
+Self-Distilledsamples a legal budget and path,
+runs </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Budget
+After training, inference needs one path for each
+number of calls. For each budget B∈ {3, . . . ,21},
+we select one static path on validation data, lock it
+before testing, and use it for all tokens.
+The search runs in three stages, on 16, 128 and
+512 validation samples. The first stage scores all
+2,000 paths and keeps four candidates per exact
+cost, and the next two stages narrow these to two
+candidates and then one. Because only the first
+stage is exhaustive, a locked path is the best found,
+not a guaranteed optimum (Appendix A).</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Models and controls.Table 1 lists every run.
+All looped models except grouped memory are
+LooM models: they share the looped read stage
+and the publish-once cache of Section 3 and differ
+only in how decoder depth is set during training.
+Random-Depth is our main multi-budget model
+(Section 3.3). Each remaining run isolates one
+factor against it. Single-pass and Fixed4 hold the
+decoder at 6 and 21 calls, separating the effect
+of looping from the effect of depth sampling; Self-
+Distilled changes which paths are trained, so it tests
+how the training distribution shapes low budgets;
+the planner (Section 3.5) replaces the static path
+with a learned router, so it measures what token-
+dependent allocation adds; and grouped memory
+keeps Fixed4&#x27;s schedule but writes context mem-
+ory at several decoder layers, so it isolates where
+memory is written.
+Training.All runs share a 204M-parameter </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>back-
+bone and are trained from scratch on 5B valid tar-
+get tokens of FineWeb-Edu (Penedo et al., 2024)
+with the same seed, batching and optimizer sched-
+ule, so every comparison is matched in parameters
+and training data (Appendix K; configuration in
+Table 6). They are not matched in training com-
+pute: a looped update runs more decoder calls than
+a single-pass one, and the looped runs used 2.9–
+4.7×the single-pass run&#x27;s GPU-hours.
+Language modeling.We report token-weighted
+test CE on 2,048 held-out sequences, with paired
+document-bootstrap intervals over 7,836 segments.
+Perplexity (PPL) isexp(CE).
+Downstream and long-context evaluation.The
+pre-specified standard suite is LAMBADA (Pa-
+perno et al., 2016), HellaSwag (Zellers et al.,
+2019), PIQA (Bisk et al., 2020), WinoGrande
+(Sakaguchi et al., 2020), ARC-Easy and ARC-
+Challenge (Clark et al., 2018), plus WikiText-2
+word perplexity </blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>This section first reads the main results (Table 2):
+quality, cache size and downstream accuracy. It
+then examines the role of the training depth distri-
+bution, the compute cost of additional loops, what
+the repeated reads contribute, whether tokens need
+different depths, and long-context evaluation after
+64K continuation. Except where we state native
+routing, every model uses one validation-locked
+static path per budget.
+5
+Cache Test Zero-shot accuracy (%)↑PPL↓
+Model Calls (KiB) CE↓LAMB. HellaS. PIQA WinoG. ARC-E ARC-CAvgLAMB. Wiki-2
+Single-pass (no loop) 6 364.1 3.0506 20.1 30.4 62.6 50.7 51.6 25.4 40.15 180.4 43.20
+LooM, Fixed4 21 364.1 3.0465 21.2 30.3 61.3 50.7 52.5 24.8 40.14 173.2 42.75
+LooM, Self-Distilled 6 364.1 3.0640 20.8 30.5 61.8 51.5 51.0 24.3 39.98 168.6 43.60
+21 364.1 3.0456 20.9 30.7 62.2 51.4 50.8 23.9 39.98 154.1 42.59
+LooM, Planner† 17.96 364.1 3.0355 21.4 31.0 61.6 </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>51.9 53.0 24.1 40.52 153.9 42.63
+LooM, Random-Depth 6 364.1 3.1941 15.8 30.5 62.6 51.4 51.8 25.3 39.57 292.6 52.47
+11 364.1 3.0465 21.3 31.1 62.8 51.5 52.8 25.6 40.86 148.3 43.03
+16 364.1 3.0316 21.6 31.2 62.8 52.3 53.1 25.4 41.09 138.2 42.16
+21 364.1 3.0307 21.6 31.2 62.7 52.2 52.7 25.2 40.94 134.4 42.04
+Table 2: Main results. All models are 204M-parameter CEDs trained on the same data and updates; LooM rows
+differ only in training recipe and use one validation-locked static path per budget (†native routing, 17.96 calls on
+average). Cache is measured after a 128-token prompt; CE is in nats per token. Zero-shot scores are accuracy (%),
+normalized for HellaSwag and ARC-C. As several tasks are near chance, only CE, Avg and PPL are marked (bold
+red: best; underlined blue: second). CE at all budgets: Figure 2.
+3
+4
+5
+(a)
+ LooM, Fixed4 (shortened paths)
+LooM, Planner (static paths)
+LooM, </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Budgets
+We first ask whether LooM, by repeating the read
+stage, improves on one ordinary forward pass, and
+whether a single checkpoint can do so across loop
+counts. Table 2 gathers the answer. Two controls
+frame it: the single-pass model shows what the
+same backbone reaches at six calls, and Fixed4 is
+trained only on the full 21-call loop and is evaluated
+on shortened paths. One LooM checkpoint, trained
+with Random-Depth, covers 3–21 calls and beats
+the six-call single-pass model starting at 11 calls,
+by 0.020 nats at 21.
+Quality.The crossing lies between 10 and 11
+calls (Figure 2b), and the 0.020-nat gain at 21
+calls is a 2.0% reduction in perplexity. CE falls
+by 0.0158 nats from 11 to 21 calls and is nearly flat
+from 16 calls on, so most of the gain from extra
+budget arrives early. Below 11 calls both multi-
+budget recipes trail the single-pass model, which is
+trained for exactly six. </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Self-Distilled is the stronger
+recipe at that low end, at the cost of a full-depth
+teacher during training, and Random-Depth from
+11 calls on.
+One checkpoint versus a fixed loop.Fixed4
+shows what training across loop counts adds.
+Trained only on its 21-call loop, it degrades
+when shortened (Figure 2a), and on that
+same path Random-Depth is 0.0158 nats better
+([−0.0164,−0.0151] ). Random-Depth at 11 calls
+already matches Fixed4 at 21: both reach 3.0465, a
+difference of+0.00003([−0.00065,+0.00071]).
+Cache.Every row of Table 2 stores the same
+364.1 KiB after a 128-token prompt, across models
+and across Random-Depth&#x27;s budgets, as Eq. (3)
+predicts. Section 5.3 covers their compute cost.
+Downstream accuracy.The zero-shot columns
+follow the CE frontier. At 21 calls Random-Depth
+improves the six-task average over the single-pass
+model by 0.79 points ([+0.05,+1.54] ) and lowers
+LAMBADA </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Extra Depth Buys
+Spreading the training samples evenly across bud-
+gets yields a model whose quality barely responds
+to depth. Random-Depth concentrates them on the
+deployable range and gains twelve times more from
+the same extra calls.
+Random-Depth&#x27;s schedule is deep-heavy (Sec-
+tion 3.3). Its quality is likewise strong at high
+budgets and weak at low ones (Figure 2). The cor-
+respondence alone does not establish cause: weak
+low-budget paths could reflect a cost intrinsic to
+shallow execution rather than too few shallow train-
+ing samples. Self-Distilled and a uniform-budget
+control separate the two by changing the trained
+paths (Appendix B).
+Shallow execution carries no intrinsic penalty.
+At three calls Self-Distilled reaches 3.1570 where
+Random-Depth reaches 4.3787 (Figure 2a), on the
+same architecture, data and updates; a uniform-
+budget control shows the same effect (Table 7).
+The </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Persistent Memory
+Extra loops increase compute while leaving cache
+size unchanged; rebuilding memory inside the loop
+enlarges the cache without improving quality.
+The cache is independent of the loop count at
+longer prompts too: after 512- and 2,048-token
+prompts it is 550.8 and 1,297.8 KiB, respectively,
+on both the 3- and 21-call paths.
+The cost of extra loops therefore falls on com-
+pute. At batch size one, reference decode latency
+grows from 44.74 ms at 3 calls to 112.54 ms at
+21 calls, whereas 65K-token prefill grows by
+only 3.2% (Table 3; Appendix C). Relative to
+the six-call single-pass model, Random-Depth&#x27;s
+21-call gain requires 99.1% higher reference
+decode latency (56.52 to 112.54 ms) and 73.3%
+more matrix FLOPs (6.305 to 10.929 GFLOP
+per token). Because Random-Depth reaches
+Fixed4&#x27;s 21-call quality at 11 calls, this smaller
+budget reduces latency by 33.3% and matrix
+FLOPs by </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Repeated reads both refine the hidden state and re-
+retrieve memory: freezing the first visit&#x27;s retrieval
+selections costs 0.0114 nats.
+Re-executing a decoder layer can change a to-
+ken&#x27;s computation in two ways. Each visit up-
+dates the token&#x27;s hidden state, and each visit selects
+which memory entries to read. We measure these
+two effects separately.
+Repeated reads refine the hidden state. The first
+visit of each layer makes the largest update, and
+later visits make smaller ones, in Random-Depth
+and the planner alike (Figure 4b).
+Repeated reads also re-retrieve memory. For
+decoder layer 3, the first- and fourth-visit Top-
+K sets have Jaccard similarity 0.54 overall and
+0.30 beyond position 2,048, and 32% of the fourth
+visit&#x27;s global attention falls on entries the first visit
+did not select. To test whether this re-retrieval
+matters for quality, we freeze each layer&#x27;s first-
+visit </blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>selections and reuse them on all later visits.
+This intervention costs Random-Depth 0.0114 nats
+([0.0106,0.0122] ), so later visits gain quality from
+the entries they newly select.
+7
+Decode, 128-token prompt Prefill (ms)
+Calls Path ms/token GFLOP/token Test CE↓4,096 65,536
+3 (1,0,1,0,1,0) 44.74 5.381 4.3787 82.2 3,134.6
+6 (1,1,1,1,1,1) 56.52 6.305 3.1941 94.3 3,145.6
+11 (1,2,2,2,2,2) 75.07 7.847 3.0465 112.2 3,171.6
+16 (1,4,3,3,2,3) 93.15 9.387 3.0316 128.4 3,194.5
+21 (1,4,4,4,4,4) 112.54 10.929 3.0307 147.3 3,233.7
+Table 3: Cost of Random-Depth&#x27;s locked paths at batch size one on one NVIDIA H800 GPU with a Python reference
+implementation (medians of 24 decode and five prefill runs). Prefill columns use 4,096- and 65,536-token prompts.
+Full measurements are in Appendix C.
+Prompt LooM Grouped Ratio LooM saves
+1,024 0.75 1.19 1.58×37%
+4,096 2.19 3.94 1.80×44%
+16,384 7.93 14.93 </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Do tokens need different depths? At 4K, one static
+path per budget nearly matches the tested linear
+planner; after 64K continuation, native routing has
+a small advantage.
+Deployable routing at 4K.Compared within
+one checkpoint, the planner&#x27;s native routing at
+17.96 calls is only 0.00051 nats better than its own
+static 18-call path. Table 8 reports four ways of
+replacing native routing, on two calibrated planner
+continuations (Appendix F):
+• Static pathgives every token one validation-
+selected path per cap.
+• Static splitkeeps each token&#x27;s native total but
+replaces its layer split with a validation-selected
+path of equal total.
+• Mean totalskeeps native splits but gives each
+token its document&#x27;s mean total.
+•Shuffled totalspermutes totals per document.
+At caps 11–21, static path and static split change
+CE by less than 10−3. At cap 21, mean totals costs
+only 0.00013–0.00014 nats and </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The preceding comparisons use the 4K training
+context. Random-Depth, the single-pass model
+and the planner then receive the same 600-update
+continuation, including 360 updates at 64K.
+Language modeling.Random-Depth keeps
+lower PG19 perplexity than the single-pass model
+at every evaluated length from 4K to 64K, and
+every interval excludes zero (Table 5). The gap
+narrows with length, from 0.0218 nats at 4K to
+0.0068 at 64K.
+Retrieval.We apply identical answer-format fine-
+tuning to each model and evaluate on three needle-
+in-a-haystack tasks (Appendix I). Random-Depth
+reaches 67.33% accuracy against 61.33% for the
+single-pass model, a gain of 6.0 points with in-
+terval [+1.33,+10.33] . On these 300 questions,
+Random-Depth matches the planner.</blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Our evidence comes from one 204M-parameter
+backbone, 5B training tokens and one seed, so we
+cannot say how the gains move with scale; latency
+is likewise a batch-size-one reference measurement,
+not optimized serving throughput. The baselines
+are matched in parameters and data but not in com-
+pute: no non-looped model is given the FLOPs of a
+21-call path, and the whole-decoder loop that keeps
+per-loop caches is a preliminary, partly trained run
+(Appendix E).</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +520,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

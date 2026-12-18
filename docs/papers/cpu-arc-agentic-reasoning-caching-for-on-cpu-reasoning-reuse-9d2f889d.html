@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>CPU-ARC: Agentic Reasoning Caching for on-CPU Reasoning Reuse</h1>
           <p class="hero-copy">Peter Belcak, Greg Heinrich, Saurav Muralidharan, Shizhe Diao, Pavlo Molchanov</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,310 @@
             <p>Large language models reinvent the wheel all the time. They conflate task-solving with the execution of the solutions, which forces them to solve every problem from scratch. We show that once a task has been reasoned through, the application of its solution to a new problem instance can be done very efficiently and...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The manuscript presents a fully articulated system and methodology, supported by extensive quantitative benchmark experiments, rigorous perturbation ablation pipelines, and full cost accounting across multiple standard evaluations.</p>
+      <p>The authors clearly acknowledge that one-time cache construction adds 12-84x overhead relative to a single source invocation (requiring break-even volume), target model generalization depends on fine-tuning coverage, and automatic generalization across structurally distinct tasks remains unaddressed.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-18T18:51:37.508546+00:00.</p>
+        <p>Coverage: 84232 of 84232 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>format conversion, classification, or summarization, and
+only where needed. Leveraging ObservationO2, we choose to parametrize the code in a way that allows it to
+be re-used for all problems that areequirationalto the problem solved in the original transcript (i.e., can be
+solved using the same reasoning). Further, we choose to produce code in such a manner that does not rely on
+fixed variable, parameter, and function names but on their natural language descriptions and examples, thus
+allowing for a liberal re-use of all logical components of previously cached logic in all semantically equivalent
+scenarios, no matter how phrased, structured, or parameterized.
+Agentic reasoning caching is a hybrid of monolithic and modular SLC because it decomposes the logic of an
+LLM conversation into a network of modules –semantic functions– that can be re-used individually and also
+provides their </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>composition into a single function that can be used to solve the problem cached. Because of
+the semantic functions&#x27; wide parametrization, ARCs are robust to logically valid parametric perturbations
+of the problem. Since every ARC entry is stored as code, ARCs are fully explainable and correctible upon
+human or AI inspection. Since ARCs are stored as code using only SLMs, they are cheap to maintain and use
+since they rely mostly on CPU execution. They are further relatively cheap to build, coming at 12-84x the
+cost of the original reasoning.
+defserve(request):
+try:
+result = cache.use(request)
+ifresultis notFalse:
+returnresult
+exceptCacheInvocationError:
+pass
+returnllm(request)
+Figure 1⋃︀ Gated use of an agentic reason-
+ing cache. The cache is tried first; on a
+miss or error, the request falls through to
+the full LLM.
+Agentic reasoning caching is particularly suitable for agentic
+systems </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Let 𝒮,ℬ,𝒯 be the source, builder, and target language model, respectively, and𝒜 be an answering oracle that
+answers all queries correctly. Here, the source𝒮 is the capable, expensive model whose intelligence we aim to
+cache; the builderℬ is the model that analyzes𝒮&#x27;s reasoning transcripts and constructs cache entries; and
+the target 𝒯 is the small, cost-efficient model on which caches are to execute at inference time. Additionally,
+in some places we make use of LM judges𝒥, which are simply language models tasked with verifying the
+correctness and faithfulness of intermediate and final outputs throughout construction and evaluation. Let
+𝑞{︃●1,● 2, . . . ,●𝑛}︃be a query template with𝑛parameters.
+Let𝑞{︃𝑜}︃be a query instance submitted for caching with𝑜being a specific value vector for𝑞&#x27;s parameters.
+Assume that 𝒜{︃𝑞{︃𝑜}︃}︃ exists, meaning that 𝑞{︃𝑜}︃ is solvable. Observe that there exists </blockquote></details></li><li><strong>Contribution clarity — pages 3–4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>a set of parameter
+vectorsΠsuch that for all 𝜋∈ Π, 𝑞{︃𝜋}︃ is equirational to 𝑞{︃𝑜}︃. This is because at the very least,𝑞{︃𝑜}︃ is
+3
+CPU-ARC: Agentic Reasoning Caching for on-CPU Reasoning Reuse
+equirational to itself.
+Agentic reasoning caching is based on the following two assumptions:
+A1 For every𝑞{︃𝑜}︃ that is solvable there exists a program𝑝{︃●1,● 2, . . . ,●𝑛}︃ with access to an SLM such that
+𝑝{︃𝜋}︃=𝒜{︃𝑞{︃𝜋}︃}︃for all𝜋∈Π.
+A2𝑝{︃● 1,● 2, . . . ,●𝑛}︃can be constructed byℬfrom knowing𝑞{︃𝑜}︃and𝒮{︃𝑞{︃𝑜}︃}︃.
+AssumptionA1effectively amounts to the belief that every solvable problem is solvable with a combination
+of code and a small language model in a way that extends to all equirational variants of the problem.
+AssumptionA2expresses the belief that it is possible to encode into 𝑝 by some language model ℬ the
+intelligence in 𝒮 required to solve𝑞{︃𝑜}︃ and its equirational variants using𝑞{︃𝑜}︃ </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>and its output under𝒮 as
+starting points.
+Agentic reasoning caching is the embodiment of the above assumptions. Implementing AssumptionA1, we
+ask the builder model to analyze source model conversation transcripts to be cached to find which parts
+(together with their ranges of validity) of their inputs can be varied without requiring substantive changes to
+the reasoning. Further implementing AssumptionA2, we ask the builder model to comprehend the source
+transcript and construct a program that can solve the problem posed in the original query considering the
+above-found input parts as parameters that can be varied. To ensure maximal robustness and cache coverage,
+we insist that the program is a rich composition of independently invokable units representing logical steps
+that constitute the reasoning process, which we call semantic functions. An agentic reasoning cache is then a
+set of </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>semantic functions combined with a many-to-one map of problem instances to the natural language
+descriptions of the semantic functions that can solve the respective instances.
+The remainder of this section describes the semantic functions that constitute programs𝑝 (Section 2.1) and
+the cache construction (Section 2.2.1) and invocation (Section 2.2.2) processes.</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Asemantic functionis an executable abstraction representing one logical step of the source reasoning trace,
+designed to be maximally reusable across semantically equivalent contexts. They are the matter of which
+agentic reasoning caching is made up. In our implementation, it is simply a Python callable that takes a
+Contextobject and returns a dictionary mapping natural-language descriptions to values:
+𝑓∶Context/leftr⫯g⊸tl⫯ne→dict[str, Any].
+Unlike conventional functions whose inputs, outputs, and callees are referenced by fixed identifiers, semantic
+functions reference everything by natural-language descriptions and examples. This enables semantic discovery:
+a caller need not know the callee&#x27;s name, only a description of what it does, and a callee need not know
+the names of its inputs, only their descriptions. This design allows any component of a previously cached
+computation to be </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Given a query instance𝑞{︃𝑜}︃ and the source model&#x27;s transcript𝒮{︃𝑞{︃𝑜}︃}︃, the builder modelℬ constructs the
+program 𝑝 through five phases: input–output isolation, decomposition, parameter recognition, planning, and
+implementation.
+Phase 1: Input-output isolation. ℬ extracts the user input from the query and isolates the expected
+output (the final answer or result) from the transcript𝒮{︃𝑞{︃𝑜}︃}︃. This separation grounds the subsequent
+phases: the user input drives parameter identification in Phase 3, while the expected output serves as the
+correctness reference against which candidate implementations are tested in Phase 5.
+Phase 2: Decomposition. ℬ analyzes the transcript 𝒮{︃𝑞{︃𝑜}︃}︃ and decomposes the reasoning into a
+hierarchical list of logical operations. Each operation is described imperatively, naming the basic individual
+inputs it consumes (values, entities, relationships, </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>existing registry for semantically equivalent functions and
+inspects their source code to assess whether they can be reused directly or adapted. It then writes the
+candidate function body using the runtime primitives described in Section 2.1. The candidate is validated
+syntactically and via static analysis of narration quality, checking that narration calls are present and that
+their number is commensurate with the function&#x27;s control-flow complexity.ℬ then tests the candidate by
+dispatching it with the original parameters and comparing its output against the corresponding fragment
+of the transcript, validated by a judge𝒥. On success, the function is registered in the cache. On failure,
+ℬ receives structured feedback (error messages, judge critiques, stack traces) and rewrites the candidate
+accordingly.
+Once all individual functions are registered,ℬ tests the root function end-to-end in </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>two stages. In the first
+stage (correctness), the root function is dispatched with the original parameters𝑜 and its output is judged
+by 𝒥 against both the transcript and the golden label. In the second stage (extraction robustness), a real
+invocation is simulated:𝒯 extracts parameters from the raw user input, the root function is dispatched with
+the extracted parameters, and the output is judged by𝒥. This extraction round-trip is repeated𝑁 times to
+test robustness to variance in the extraction process.
+On completion, the root function and its entry-point descriptions are registered in the cache&#x27;s vector-indexed
+registries. Both the generic input template𝑞{︃●1,● 2, . . . ,●𝑛}︃ and the original user input𝑞{︃𝑜}︃ are registered as
+entry points, enabling retrieval by semantic similarity at invocation time.</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Although invocation already replaces𝒮 with the cheaper𝒯 , it still relies on vector-similarity search at every
+do() and load() call to resolve function names and parameter bindings at runtime. Once a cache has matured
+(e.g., its function registry is stable and no further entries are expected), these dynamic lookups can be resolved
+statically. ARCs can be compiled using static resolution by traversing the semantic function network, replacing
+each do() dispatch with a direct Python function call to the resolved callee, and replacing eachload() with
+a direct dictionary lookup on the caller&#x27;s payload, producing a self-contained Python module that requires no
+embedding engine and no vector store at execution time.
+The benefit of this is twofold. First, compiled caches execute faster because every semantic search is eliminated
+and replaced by𝑂{︃1}︃ name-based dispatch, reducing invocation </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>larger, and finetuned Llama 3.2 1B [8] on the resulting data. The finetuned
+1B-parameter model proved sufficient for the target role, and we began using it as𝒯 in subsequent runs.
+Section D describes the data collection, synthetic augmentation, and training procedure in detail.
+The iterative construction process naturally tolerates an imperfect𝒯 : because the builder observes invocation
+outputs and can adjust the language model calls in semantic functions accordingly, transient errors from
+a weaker target model are corrected over successive rounds rather than propagated silently. We believe a
+1B-parameter target is adequate for the majority of agentic reasoning caches, and future work could push the
+boundary further to models with only hundreds of millions of parameters, such as those in the IBM Granite 4
+family [9].
+We further note that in situations when the cache is being built in </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Correctness.To evaluate how well the logic of cache entries aligns with the benchmark ground truth and
+source model reasoning, we measure two quantities. Firstly, we measuregolden label alignment: the fraction
+of benchmark problems for which the cache produces the correct answer as determined by the benchmark&#x27;s
+golden label. Secondly, we measuretranscript answer alignment: the fraction of problems for which LM
+judges assess the cache&#x27;s answer as semantically equivalent to the source model&#x27;s answer. The former captures
+absolute performance; the latter captures fidelity to𝒮. Close alignment between𝒮 and the cache on both
+metrics would indicate that the cache faithfully reproduces the source model&#x27;s reasoning and as such is a good
+replacement for the intelligence of the source model on the problems given. A large gap in which the cache
+underperforms 𝒮 against the golden label would signal </blockquote></details></li><li><strong>Contribution clarity — pages 8–9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>that the cache construction has lost information. Note
+that because the source model&#x27;s reasoning can be at odds with golden labels at times, looking at both of
+these measured qualities in conjunction with the source model&#x27;s performance on that benchmark allows us
+to analyze whether the model favors the ground truth golden labels or the source model&#x27;s reasoning when
+8
+CPU-ARC: Agentic Reasoning Caching for on-CPU Reasoning Reuse
+building the cache entries.
+Perturbation robustness.Agentic reasoning caches are designed to generalize beyond the singleton problem
+instance used during construction despite seeing only the original query𝑞{︃𝑜}︃ and the source model&#x27;s reasoning
+trace 𝒮{︃𝑞{︃𝑜}︃}︃. We evaluate this generalization through three progressively stronger perturbation testing
+modes, building on the terminology introduced in Section 2:phrasal(equiparametric) testing, which varies
+only the </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>wording of the question;parametric(equiphrasal) testing, which varies only the parameter values; and
+combined(equisubstantive) testing, which varies both simultaneously. The generation and judging procedures
+for each mode are described in Section 3.2.
+Cost.We report three cost figures per benchmark problem, all computed from retail API pricing (including
+prompt-cache write and read rates where applicable):
+•Source cost: the cost of the original𝒮solve that produces the transcript to be cached.
+•Builder cost: the cost of constructing the cache entry from the transcript usingℬ.
+• Target cost: the cost of invoking the cache on a query, comprising only𝒯 calls and deterministic
+execution.
+The ratio of target cost to source cost quantifies the per-invocation savings; the builder cost divided by the
+source cost quantifies the one-time construction overhead.</blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Perturbation testing is applied only to benchmark problems for which the cache already produces the correct
+answer according to the golden label. In other words, to be considered for robustness testing, cache entries
+need not agree with the source model&#x27;s transcript answer, only with the ground truth. This selection criterion
+ensures that the substance being perturbed is known to be correctly handled by the cache, so that any
+degradation observed under perturbation can be attributed to a lack of robustness rather than to a pre-existing
+correctness failure. Foreshadowing the results, a secondary benefit is that the set of golden-matching samples
+is, in our evaluation, typically larger than the set of transcript-matching samples, yielding more test material.
+Every perturbation mode follows a three-stage pipeline. Let𝒢 denote the generator model that produces
+perturbation candidates (in </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>our experiments, 𝒢=𝒮 ), 𝒥𝐺 the generation judges that validate candidate
+perturbations, and 𝒥𝑇 ⊂𝒥 the testing judges that evaluate cache outputs against ground truth golden labels
+or golden-passing narrations.
+PT1 Candidate generation. 𝒢 produces a set of candidate perturbations of the original problem𝑞{︃𝑜}︃:
+rephrasings, reparameterizations, or both, depending on the mode.
+PT2 Validation judging.The generation judges 𝒥𝐺 evaluate each candidate to verify that it is a faithful
+perturbation rather than an artifact of hallucination or reasoning error by𝒢. Candidates that fail any
+judge are discarded. The specific validation criteria differ between phrasal and parametric perturbations
+and are described below.
+PT3 Result evaluation.Each accepted candidate is run through the cache. The testing judges𝒥𝑇 then
+evaluate the cache&#x27;s output against the appropriate ground truth for that </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>candidate.
+Phrasal perturbation (equiparametric).Generation.Given a problem 𝑞{︃𝑜}︃ for which the cache is correct,
+𝒢 produces candidate rephrasings of𝑞{︃𝑜}︃ while holding all parameter values in𝑜 fixed. Each candidate must
+express the substantively same question in sufficiently different phrasing.
+Validation. 𝒥𝐺 evaluate each candidate against three criteria: (i) all parameter values from𝑜 are preserved
+exactly, (ii) the phrasing is sufficiently different from the original, and (iii) the substance of the question is
+unchanged. Only candidates that pass all judges in𝒥𝐺 unanimously are accepted. This filters out rephrasings
+that inadvertently alter parameter values or the meaning of the question due to generator hallucination.
+Evaluation.The cache is invoked on each accepted variant and its output is evaluated by𝒥𝑇 against the
+golden label: because the parameters have not changed, the </blockquote></details></li><li><strong>Contribution clarity — pages 9–10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>correct answer is the same as for the original
+problem instance.
+Parametric perturbation (equiphrasal).Generation.Given a problem 𝑞{︃𝑜}︃ for which the cache is correct,
+𝒢 decomposes the source reasoning into logical steps, identifies the parameters and their valid ranges and
+9
+CPU-ARC: Agentic Reasoning Caching for on-CPU Reasoning Reuse
+constraints withinΠ, and generates candidate parameter vectors𝜋′ ≠𝑜 that respect all identified constraints.
+The phrasing template𝑞{︃●}︃ is held fixed throughout. Alongside each candidate,𝒢 produces two narrations:
+the original narration, which traces the solution of𝑞{︃𝑜}︃ and arrives at the known golden answer, and the final
+narration, which traces the solution of𝑞{︃𝜋′}︃under the new parameter values and arrives at a proposed new
+answer.Validation. 𝒥𝐺 verify that (i) the question structure is preserved, (ii) at least one parameter value
+has actually </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>changed, (iii) all domain constraints are satisfied, (iv) the original narration correctly reproduces
+the known golden answer for𝑞{︃𝑜}︃, and (v) the final narration is logically consistent and arrives at a coherent
+answer for 𝑞{︃𝜋 ′}︃. Criterion (iv) serves as a calibration check: if𝒢 cannot correctly re-derive the known answer
+for the original instance, its reasoning about the perturbed instance is not trustworthy, and the candidate is
+discarded. This filters out reparameterizations that violate domain constraints or contain reasoning errors
+introduced by𝒢.Evaluation.Because parameter values have changed, the golden label of the original instance
+no longer applies. The cache is invoked on each accepted variant𝑞{︃𝜋 ′}︃ and its output is compared by𝒥𝑇
+against the answer from thefinal narration, which serves as the ground truth for the perturbed instance.
+Combined perturbation </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(equisubstantive).Combined testing is a two-stage pipeline that applies both
+perturbation modes in sequence. Stage 1 generates, validates, and evaluates phrasal variants as described above.
+Stage 2 takes each accepted phrasal variant and applies parametric perturbation, with its own generation,
+validation, and evaluation done independently of the first stage. The result is a set of variants that differ
+from 𝑞{︃𝑜}︃ in both phrasing and parameter values. Each stage has its own independent judging committee.
+Combined testing is the strongest robustness evaluation: it exercises the cache&#x27;s ability to handle novel
+formulations of novel instances simultaneously.</blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We evaluate on six benchmarks spanning competition mathematics, graduate-level science, grade-school
+reasoning, and multidisciplinary knowledge.
+• MATH-500.A set of 500 competition-style mathematics problems drawn from high-school and
+undergraduate competitions [10]. Problems range from algebra and number theory to geometry and
+combinatorics.
+• AIME 2024, 2025, 2026.Problems from the American Invitational Mathematics Examination across
+three consecutive years [11, 12, 13]. AIME problems are significantly harder than MATH-500, requiring
+multi-step reasoning and creative problem solving.
+• GPQA Diamond.The Diamond subset of the graduate-level Google-Proof Q&amp;A (GPQA) bench-
+mark [14], comprising expert-written science questions in physics, chemistry, and biology that are
+designed to be unsearchable and require graduate-level domain knowledge.
+• GSM8K.A benchmark of approximately 8,000 </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>grade-school math word problems [15] that test multi-
+step arithmetic reasoning. Despite the elementary subject matter, the benchmark is useful for evaluating
+whether cache construction preserves basic reasoning chains.
+• MMLU-Pro.An extended version of the Massive Multitask Language Understanding benchmark [16]
+with harder, reasoning-focused questions across diverse academic disciplines.
+• SciBench.A collection of science problems drawn from university-level textbooks [17] in physics,
+chemistry, and mathematics, requiring both domain knowledge and quantitative reasoning.
+We evaluate on mathematical and science benchmarks not because we intend the agentic reasoning caches to
+be used on such problems, but because these problems are generally considered to be difficult enough to be
+used to assess model intelligence. The rationale of this evaluation is then that if our agentic reasoning </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>caching
+methodology can successfully cache the intelligence required to solve these problems, and these are commonly
+used proxies to model intelligence, then by extension of maxima, it should be able to cache all intelligence in
+the appropriate domains.</blockquote></details></li><li><strong>Contribution clarity — pages 10–11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Models.The source model 𝒮 and the builder modelℬ are both Claude Opus 4.5 with extended thinking
+enabled at a budget of 4096 tokens. The target model𝒯 was first Claude Haiku 4.5 and then Llama 3.2 1B as
+described in Section 2.2.4, both being small, cost efficient, and run at temperature0.0.
+10
+CPU-ARC: Agentic Reasoning Caching for on-CPU Reasoning Reuse
+Table 2⋃︀ Results across benchmarks.SAcc: source model accuracy (transcript vs. golden label);CAcc: cache
+accuracy (cache vs. golden label);Fidelity: cache–source agreement (cache vs. transcript). Perturbation
+columns report pass rates for phrasal, parametric, and combined iso-substantive rewrites. Cost columns show
+average per-sample cost at retail API prices;Build×=builder/source cost;Savings ×=source/cache cost.
+See Section C for per-role token usage.
+Correctness (%) Perturbation (%) Avg. Cost ($/sample) Multipliers
+Benchmark SAcc </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>CAcc Fidelity Phrasal Param. Combined Source Builder Cache Build×Savings×
+MATH-500 98.6 98.8 99.6 96.7 94.5 91.6 0.0388 1.1818 0.0004 30.5 88.7
+AIME &#x27;24 100.0 100.0 100.0 96.0 99.3 95.1 0.1101 1.4198 0.0004 12.9 262.4
+AIME &#x27;25 83.3 93.3 90.0 98.4 91.2 93.4 0.1203 1.4517 0.0004 12.1 291.1
+AIME &#x27;26 90.0 96.7 90.0 97.9 90.9 90.8 0.1197 1.5477 0.0004 12.9 281.4
+GPQA Diamond 83.8 83.8 98.5 93.8 93.9 94.0 0.0708 1.7781 0.0019 25.1 38.1
+GSM8K 98.5 98.0 99.5 96.2 94.2 92.5 0.0101 0.8481 0.0006 83.7 16.3
+MMLU-Pro 88.0 89.0 100.0 95.7 96.7 91.9 0.0345 1.4084 0.0015 40.8 22.9
+SciBench 85.2 88.2 99.4 97.5 98.8 96.4 0.0434 1.2572 0.0005 29.0 83.0
+Embedding and retrieval.Semantic search during cache invocation (Section 2.2.2) uses Embedding
+Gemma [18] (a roughly 300M-parameter model) to produce 768-dimensional text embeddings for alldo()
+and load() dispatch, indexed via a FAISS flat index for </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>CPU-based similarity lookup. Compiled caches
+(Section 2.2.3) bypass the embedding engine entirely.
+Perturbation generation.The generator 𝒢 is Claude Opus 4.5, identical to𝒮. The generation judges𝒥𝐺
+are a committee of 2 Claude Opus 4.5 instances and the testing judges𝒥𝑇 are a committee of 2 Claude Opus
+4.5 instances, each with extended thinking enabled. Acceptance requires unanimity within each committee.
+Cache construction.Construction proceeds per-sample: each query instance𝑞{︃𝑜}︃ is built in an isolated, self-
+contained cache, which simplifies debugging and error attribution. Immediately upon successful construction,
+the per-sample cache is merged into a master cache that accumulates the entries of all processed samples.
+The master cache is the artifact that serves queries at invocation time; the per-sample caches are retained
+only as diagnostic artifacts.</blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>All costs in Table 2 use March 2026 API rates for cost accounting. The source and builder models (Claude
+Opus 4.5) are priced at $5.00/M input tokens, $25.00/M output tokens, $6.25/M cache-write tokens, and
+$0.50/M cache-read tokens. The builder&#x27;s multi-turn implementation loop is prompt-cached, so the majority
+of its input tokens are served from cache at the cache-read rate, significantly reducing builder costs relative to
+a naïve implementation without caching. For cost accounting, calls to the finetuned Llama 3.2 1B model in
+the target, extractor, and converter roles are valued at $0.023/M input tokens and $0.194/M output tokens,
+with no prompt-cache discount. The &quot;cache cost&quot; column is the sum of target, extractor, and converter costs
+incurred at invocation time.</blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Correctness.We observe that cache accuracy (CAcc) matches or exceeds source accuracy (SAcc) on seven
+of the eight benchmarks. The improvement is most pronounced on the competition mathematics problems of
+AIME, where the cache achieves 93.3% vs. the source&#x27;s 83.3% on AIME &#x27;25 and 96.7% vs. 90.0% on AIME &#x27;26.
+We attribute this to cases where the source model reasons correctly and its reasoning is therefore used to
+produce a correct cache entry, but a small computational or logical error in the final steps leads the source
+model to an imprecise answer, whereas the cache executes the same reasoning as deterministic code and avoids
+such slips. The sole exception is GSM8K, where the cache (98.0%) trails the source (98.5%) by a narrow
+margin. Fidelity (the rate at which the cache agrees with the source transcript) is consistently high, exceeding
+98% on six of eight benchmarks and reaching 100% </blockquote></details></li><li><strong>Contribution clarity — pages 11–12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>on MMLU-Pro. Even where fidelity is lower (AIME &#x27;25
+and &#x27;26 at 90.0%), the cache retains the ability to produce golden-correct answers when the transcript answer
+is itself incorrect.
+11
+CPU-ARC: Agentic Reasoning Caching for on-CPU Reasoning Reuse
+Robustness.Across all benchmarks and perturbation modes, cache entries handle at least 90% of pertur-
+bations correctly (the lowest observed rate is 90.8% for combined perturbations on AIME &#x27;26). Phrasal
+perturbation rates match or exceed parametric rates on four of the eight benchmarks, indicating that the
+parameter extraction and reasoning logic are generally more robust to surface-level reformulations than to
+changes in the underlying parameter values. Combined perturbation testing is the most demanding mode and
+yields the lowest rates in six of eight benchmarks, as expected.
+Cost.We note that builder costs range from12 × to84 × the source </blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>invocation cost. This multiplier is
+characteristically lower for difficult problems where the source model&#x27;s reasoning is long but the resulting
+computation is straightforward to execute (e.g.12–13× for AIME), and higher for simpler problems where the
+source model responds briefly but the cache still requires full construction (e.g.84× for GSM8K). Conversely,
+the savings multiplier at invocation time ranges from16× to291 ×, with considerably higher savings on difficult
+competition mathematics (AIME:262–291×) where the source model&#x27;s per-query cost is highest. Even on
+simple benchmarks such as GSM8K, the cache delivers a16× cost reduction per invocation. In absolute
+terms, cache invocation costs are uniformly low across all benchmarks ($0.0004–$0.0019 per sample), owing
+to the use of a small finetuned open-source target model. Let𝐵 denote the one-time builder cost,𝑆 the
+source cost per </blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>query, and𝐶 the cache cost per invocation. For𝑆&gt;𝐶 , the break-even point is𝐵⇑{︃𝑆−𝐶}︃
+invocations, rounded up to the next whole invocation; the Build× multiplier 𝐵⇑𝑆 approximates this when𝐶
+is negligible relative to𝑆. Using the reported cost multipliers, ARCs for AIME problems pay for themselves
+after approximately 13 neighbourhood invocations, while GSM8K requires approximately 90.</blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>construction stage (Section 2.2.1) and the natural-language intent-style
+descriptions of semantic functions and their parameters, enables a great deal of reuse once a cache grows
+sufficiently large. While the problem of generalizing multiple similar but not identical semantic functions into
+one coherent, more general semantic function is not addressed by this work, we believe that beyond a certain
+point agentic reasoning caches could overtake a large proportion of workloads from large language models
+simply by densely populating the domains of most intense interest by their users while growing at a sublinear
+rate in proportion to the number of input samples. This would be applicable to domains that do not require a
+great deal of creativity and are instead focused on the execution of particular instructions.
+It is beyond the scope of this work, but we foresee that applying agentic </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +376,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>COVENANT: Natural-Language Workflow Compilation for Aligned Agent Execution</h1>
           <p class="hero-copy">Jincheng Wang, Min Zheng, Tao Wei</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,537 @@
             <p>Large language model (LLM) agents are increasingly entrusted with natural-language workflow instructions (e.g., retail-payment policies) that specify not only what outcome to achieve, but also which steps, branches, and tool interactions are permitted. When these instructions are supplied as prompt context, however,...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The manuscript addresses an important challenge in LLM agent workflow execution with a principled compiler-based approach, rigorous formalization, thorough empirical validation across diverse base models and interfaces, and transparent disclosure of failure modes.</p>
+      <p>The authors document key limitations, including the lack of an end-to-end soundness guarantee for the initial natural language extraction pass, the potential for verifier errors, regression on multi-reservation airline tasks, and increased runtime latency.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-18T18:41:23.823889+00:00.</p>
+        <p>Coverage: 53003 of 53003 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Large language model (LLM) agents are increasingly en-
+trusted with natural-language workflow instructions (e.g.,
+retail-paymentpolicies)thatspecifynotonlywhatoutcometo
+achieve, but also which steps, branches, and tool interactions
+arepermitted.Whentheseinstructionsaresuppliedasprompt
+context, however, the model retains control over both proce-
+dureselectionandstepexecution.Asinteractionsaccumulate,
+anagentcanskiprequiredsteps,takeunsupportedbranches,or
+execute a valid step with unsupported arguments or effects—
+a failure mode we callworkflow misalignment. In this work,
+we propose COVENANT, a compiler-and-interpreter archi-
+tectureforworkflow-alignedagentexecution.Ourkeyinsight
+istotreatworkflowinstructionsassourceprogramsratherthan
+prompts. COVENANT converts the instructions into a work-
+flow abstract syntax tree (WAST) and lowers it to a workflow
+control-flow graph (WCFG). At runtime, </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>a controller inter-
+prets the WCFG one node at a time, checks each proposal
+against requirements extracted from the instructions before
+committing controller state or advancing the graph, and re-
+turnsdiagnosticfeedbackforrepair.ToevaluateCOVENANT,
+we use 120 cases from three existing benchmarks, spanning
+seven workflow scenarios. Compared with state-of-the-art
+LLMagents,COVENANTimprovesbenchmarksuccessfrom
+50.00% to 83.33% and reduces the workflow-misalignment
+failure rate from 42.50% to 15.83% (62.75% relative). These
+results show that COVENANT substantially mitigates work-
+flowmisalignment,movingLLM-agentalignmentbeyondiso-
+lated prompt following toward reliable execution of complex
+and multi-step workflows.</blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>and unrestricted natural language; requiring users
+to translate them into prescribed representations introduces
+substantialauthoringandmaintenancecosts,limitingthedi-
+rect applicability of existing methods. This work therefore
+asks:Given workflow instructions written in natural lan-
+guage, how can we ensure that an LLM agent&#x27;s execution
+trace remains aligned with them?
+To address this issue, our key observation is that work-
+flow instructions, although written in free-form natural lan-
+guage,usuallyencodeprogram-likeproceduralstructure,in-
+cluding ordered steps, branch conditions, and execution re-
+quirements. Inspired by traditional compilation (Aho et al.
+2006; Lattner and Adve 2004), we therefore treat workflow
+instructions as source programs and proposeCOVENANT,
+acompiler-and-interpreterarchitectureforworkflow-aligned
+agent execution. As Figure 1 shows, an offline compiler </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>first
+processesrawworkflowinstructionstoconstructaworkflow
+abstract syntax tree (WAST), then lowers the WAST into a
+workflow control-flow graph (WCFG). At runtime, a con-
+troller interprets the WCFG one node at a time, asks the
+target LLM agent to execute the active node, and checks the
+result against requirements extracted from the instructions.
+The controller advances only after the result passes; other-
+wise, it returns diagnostic feedback for repair. Controller-
+ownedtraversaltargetstracemisalignment,whilenode-level
+checking targets execution misalignment.
+We evaluate COVENANT across seven real-world work-
+flow scenarios. Example scenarios include multi-turn
+arXiv:2607.25400v1  [cs.AI]  28 Jul 2026</blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>GLM-5 Team 2026), COVENANT raises benchmark
+success from 50.00% to 83.33% and reduces the workflow-
+misalignment failure rate from 42.50% to 15.83% (62.75%
+relative reduction).
+In summary, our contributions are:
+•To the best of our knowledge, COVENANT is the first
+system to address natural-language workflow misalign-
+ment issues. We formulate natural-language workflow
+alignment as an agent–environment trace-completeness
+problem (§2).
+•We introduce COVENANT, which adapts compilation
+theory to natural-language workflows, then uses a con-
+troller to interpret the compiled artifact and supervise
+execution.
+•Weprovideasystematicevaluationoverdiverseagentsys-
+tems and base LLMs in seven workflow scenarios. The
+results show that COVENANT generalizes across real-
+world workflow instructions written in free-form natu-
+rallanguage,reducingtheworkflow-misalignmentfailure
+rate by 62.75% (§5).</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>this work, we define workflow alignment
+as follows.
+Definition 1 (Workflow Alignment)GivenWandI, the
+execution induced by policyπand environmentEnvis
+workflow-alignedif and only if
+τπ,Env(W, I)∈ T(W, I).(4)
+Otherwise, the execution isworkflow-misaligned.
+Inthiswork,weassumethattheenvironmentEnvisbenign
+and trusted: given an action and its arguments, it faithfully
+executes the requested operation and returns the resulting
+feedback. Under this assumption, violating the alignment
+requirement in Equation 4 indicates a failure of policyπ.
+We refer to a change in the permitted procedural path as
+tracemisalignmentandanincorrectrealizationofaselected
+step asexecution misalignment; Appendix H provides the
+detailed characterization and controlled stress analysis.</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Workflow instructions encode program-like procedures, but
+asking an LLM to reinterpret and orchestrate the complete
+procedure at runtime permits execution drift. Inspired by
+traditional compilation (Aho et al. 2006; Lattner and Adve
+2004),COVENANTinsteadtreatstheinstructionsasasource
+program. Its offline compiler constructs aworkflow abstract
+syntax tree(WAST) that makes actions, guards, and their
+hierarchy explicit, then lowers it to aworkflow control-flow
+graph(WCFG). Executable and decision nodes represent
+workflow steps and guards, while directed edges encode
+permitted transitions. The resulting WCFG is analogous to
+graph-structured workflow bytecode interpreted by the run-
+time controller (Figure 1).
+Offline Compilation
+Offline compilation first reconstructs the instruction hierar-
+chy as a WAST and then lowers it to a WCFG. Figure </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>parsing, and syntax-
+directed construction (Aho et al. 2006). COVENANT re-
+tainsthisthree-passorganizationbutadaptsittoinstructions
+withoutfixedtokenclassesoracompletegrammar;Figure3
+shows the intermediate artifacts.Lexical analysisuses lay-
+out rules to split the document at headings, numbered steps,
+and paragraph boundaries, then a schema-constrained LLM
+labels each chunk by procedural role.Grammar parsing
+treats Figure 2 as an output grammar and extracts ordered
+actions, guards, and their explicit alternatives from each re-
+tained chunk.Syntax-directed constructiondeterministi-
+cally maps actions tostepnodes, guarded alternatives to
+branchnodes,andsourceordertoseq,leavingunresolved
+associations explicit. The LLM therefore supplies local se-
+manticinterpretation,whilethecompilercontrolsglobaltree
+assembly.
+StageII:WCFGLoweringThecompiler&#x27;sloweringstage
+converts the tree into a </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>control-flow graph. In Figure 3, the
+S1 branch becomes a location decision followed by two
+action blocks; both paths join before the S2 weather-tool
+block, which is followed by the S3 return block. In general,
+each ordered action maps to ablock, a guard becomes a
+decisionwith true and false successors, and amerge
+reconnects the two branches before their next shared state-
+ment.Requiredfinaloutputsbecomefieldsofanexitnode.
+Algorithm 1 in Appendix A gives the complete recursive
+construction.
+This lowering is path preserving: every entry-to-exit path
+in the WCFG corresponds to a path in the WAST, and ev-
+ery WAST path is preserved in the WCFG. Consequently,
+if the WAST contains only control paths permitted by the
+workflowinstructions,thegeneratedWCFGalsocontainsno
+invalid control path, thereby aligning its control paths with
+theworkflow-permittedtracesinT(W, I)fromDefinition1.</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>At runtime, workflow alignment reduces to two questions:
+doesexecutionfollowaWCFGpath,andiseachvisitednode
+executed correctly? Acting as an interpreter, the controller
+addresses the first by owning graph traversal and the second
+bycheckingnode-boundinstructionrequirementsbeforeac-
+cepting a result. Failed checks trigger diagnostic feedback
+and repair without advancing the graph.
+Controller-Guided WCFG Execution
+Thecontrollerownstheactive-nodecursorandexposesonly
+that node&#x27;s task, relevant interaction historyht, supporting
+instructions, and response schema to the target agent. The
+agent still follows policyπ, but this bounded context con-
+fines its current execution to the prescribed action. For an
+environment action, the proposala′t and returned observa-
+tiono t+1 extendh t according to Equation 2; the structured
+result may also contain a state update, evidence, and branch
+choice. The </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>controller advances only after acceptance, so
+rejection leaves the cursor and committed state unchanged.
+Appendix C details the controller algorithm with a running
+example.
+Runtime Verification and Repair.During offline compila-
+tion,COVENANTbindsinstructionconstraintsandevidence
+or effect obligations to WCFG nodes assemantic proper-
+ties. Protocol checks validate the controller–agent exchange,
+whilepropertychecksvalidatetheproposedaction,stateup-
+date, or output. Failure retains the current node and supplies
+repair feedback; success commits the result before traversal
+advances, and exhausted retries block execution. Controller-
+owned traversal therefore targets trace misalignment, while
+the verify–repair–commit boundary targets execution mis-
+alignment.AppendixDliststhepropertiesandtheirenforce-
+ment guarantees.</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The evaluation follows the two-part argument developed
+above: first establish whether the complete system improves
+task correctness and workflow alignment, then examine
+where the difference comes from and what it costs. We or-
+ganize this analysis around four research questions (RQs).
+RQ1asks whether COVENANT improves end-to-end task
+correctness and reduces workflow-misalignment failures for
+thesameagentinterfaceandbasemodel.RQ2asksinwhich
+evaluation scenarios the gains and regressions occur and
+whether they arise from trace or execution misalignment.
+RQ3studies the compiler, controller, and checking mecha-
+nisms through diagnostic variants.RQ4measures execution
+cost. The primary correctness metric isbenchmark-native
+task success: a binary pass or fail assigned by each bench-
+mark&#x27;s official evaluator.</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Ourevaluationuses120casesfromGuideBench,ToolSand-
+box, and tau-bench, organized into seven workflow scenar-
+ios spanning conditional rules, argument canonicalization,
+insufficientinformation,multipleuserturns,statedependen-
+cies, airline, and retail (Diao et al. 2025; Lu et al. 2024; Yao
+et al. 2024). We retain each benchmark&#x27;s official evaluator;
+AppendixEreportsthescenariocompositionandintegration
+protocols.
+We evaluate five agent interfaces—plain prompting, Re-
+Act (Yao et al. 2023), Claude Code, OpenClaw, and Her-
+mes Agent—with five base models: GLM-5.1, GLM-5.2,
+MiniMax-M2.7, Kimi-K2.7-Code, and DeepSeek-V4-Pro.
+Each of the resulting 25 paired cells runs the same cases
+with the target agent alone and with COVENANT control-
+ling that agent. The base model is fixed within each pair,
+so the comparison measures system effectiveness under a
+fixed model rather than equal compute. </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Appendix E details
+execution modes, failure handling, and frozen artifacts.
+RQ1: Overall Effectiveness
+We answer RQ1 from two complementary perspectives. Ta-
+ble 1 measures whether COVENANT improves end-to-end
+taskcorrectness,whileFigure4measureswhetheritreduces
+failuresthatthesavedexecutionevidenceattributestowork-
+flow misalignment.
+COVENANT improves all 25 paired cells. The strongest
+configuration, Hermes Agent with GLM-5.1, solves
+100/120 cases (83.33%), versus 60/120 (50.00%) without
+COVENANT. Across 3,000 paired instances, success rises
+from 1,296 (43.20%) to 2,193 (73.10%), a gain of 29.90
+points.Becausethesamecasesrecuracrosscells,thisaggre-
+gate is descriptive rather than a set of independent observa-
+tions.
+The lower panel places these paired results be-
+side FlowAgent, NLAH/LinguaClaw, MermaidFlow, and
+AgentSOP(Shietal.2025;Panetal.2026;Zhengetal.2025;
+Strands Agents 2026). </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Their five-model means range from
+24.67%to43.00%,leaving40.33–58.66pointgapsfromthe
+best COVENANT result. Although these are unpaired ref-
+erence gaps, they show the value of combining free-form
+workflow compilation with controller-owned traversal and
+node-levelchecking,ratherthanonlygeneratingorexecuting
+a structured workflow. Appendix E documents unsupported
+cases and adapter scope.
+To determine whether the corrected outcomes reflect
+alignment, GLM-5.1 labels each native failure as trace mis-
+alignment, execution misalignment, or unsupported attribu-
+tion. Theworkflow-misalignment failure rateis the frac-
+tion of all executions receiving either misalignment label;
+Appendix E gives the acceptance and bootstrap protocols.
+Across 3,000 executions per mode, this rate falls from
+51.03% (1,531) to 22.60% (678), a 55.72% relative </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>reduc-
+tion.Theclustered-bootstrap95%intervalforthe28.43-point
+absolutereductionis21.73–35.27points.Figure4showsre-
+ductionsforeveryagentfamilyandall25agent–modelcells.
+RQ2: Scenario-Level Results and Misalignment
+Analysis
+Following the trace/execution distinction in Appendix H,
+RQ2 locates the aggregate gain across scenarios and fail-
+ure types. Native task success improves most in state depen-
+dency (+65.75 points), canonicalization (+46.95), and retail
+(+38.45); airline is the only negative scenario (−4.00). Fig-
+ure 5 reports each misalignment class over all executions in
+a scenario, aggregated across the 25 agent–model cells.
+COVENANT lowers the attributed misalignment rate in
+six of seven scenarios. The largest reductions occur in
+state dependency (95.25% to 32.00%) and canonicalization
+(62.95% to 14.32%), where the task-success gains are also
+largest. Across all scenarios, the </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>trace-misalignment rate
+falls from 12.93% to 5.60%, a 56.70% relative reduction,
+while the execution-misalignment rate falls from 38.10% to
+17.00%, a 55.38% relative reduction. The decomposition
+also identifies a remaining traversal weakness: in multiple-
+user-turn tasks, execution misalignment decreases substan-
+tially but trace misalignment rises from 4.21% to 9.26%.
+Airline is the only negative scenario. Although trace mis-
+alignment falls from 5.75% to 3.25%, execution misalign-
+ment rises from 28.75% to 36.75%; correspondingly, 73
+paired instances succeed only for the target agent, whereas
+57 succeed only with COVENANT. The regression is con-
+centrated: five tasks account for 62 of the 73 target-only
+successes (84.93%), andairline_0029regresses in 24
+of 25 agent–model cells. This task requires cancelling every
+qualifying single-passenger reservation, but the saved traces
+frequently </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>show COVENANT cancelling only one reserva-
+tion, leaving another obligation unresolved, or mishandling
+mandatory confirmation. These cases expose a limitation of
+the current mediated Airline integration: its workflow does
+notexplicitlyrepresentrepeatedmulti-reservationclosureor
+policy-dependent refusal and transfer conditions. It there-
+forereducespatherrorsbutcanstopafterpartialcompletion
+or continue under an inapplicable policy, increasing errors
+within selected steps.
+RQ3: Diagnostic Mechanism Analysis
+COVENANT&#x27;s offline audit accepts all 120 generated
+WCFGs and rejects all 600 deterministically corrupted
+graphs, showing that malformed artifacts fail the checked
+invariants before runtime. Table 2 then compares four run-
+time configurations using Claude Code with GLM-5.1 on
+85 cases.Controller + FlowAgent PDLexposes actions
+whoseAPIpreconditionsholdbutletstheagentselectamong
+them (Shi </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>et al. 2025);WCFG + controllerowns traversal
+but disables property checks and repair;Full COVENANT
+enables both.
+Dependency-only control raises success from 40.00%
+to 42.35%; controller-owned WCFG traversal raises it to
+70.59%, and property checking with repair further raises
+it to 74.12%. The largest gain therefore comes from ex-
+plicit traversal, with a further 3.53-point checking gain. The
+FlowAgent-PDL row is a controlled hybrid rather than the
+officialresultinTable1;becausethevariantsspantwoimple-
+mentation versions, we treat them as design evidence rather</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Agent Interface Base Model Mean∆/Gap
+GLM-5.1 GLM-5.2 MiniMax Kimi DeepSeek
+Paired evaluation:Target Agent/COVENANT + Target Agent
+Prompting 44.17/77.5047.50/80.0036.67/69.1741.67/80.0040.83/68.33 +32.83
+ReAct 44.17/79.1746.67/80.8342.50/72.5045.83/75.8336.67/68.33 +32.17
+Claude Code 49.17/75.8348.33/82.5036.67/65.8351.67/74.1740.83/65.83 +27.50
+OpenClaw 45.83/82.5046.67/82.5032.50/61.6747.50/77.5040.83/68.33 +31.83
+Hermes 50.00/83.3347.50/82.5033.33/54.1749.17/59.1733.33/60.00 +25.17
+Single-only workflow systems:Target Agent only; reference = best COVENANT (83.33)
+FlowAgent 32.50 24.17 20.00 33.33 20.00+57.33
+NLAH/LinguaClaw 46.67 23.33 19.17 25.00 20.83+56.33
+MermaidFlow 25.00 27.50 23.33 24.17 23.33+58.66
+Agent SOP 43.33 50.00 47.50 28.33 45.83+40.33
+Table 1: Official benchmark task success (%) on 120 cases from three existing benchmarks. Paired rows report mean paired∆.
+For </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>single-only systems, Gap is the best COVENANT cell (83.33%) minus the baseline&#x27;s five-model mean; it is not a paired
+effect.
+Prompting ReAct Claude Code OpenClaw Hermes Overall
+0
+10
+20
+30
+40
+50
+60
+70Misalignment-failure rate (%)
+53.0 51.7 49.3 52.7 48.5 51.0
+22.3 21.2 23.3 22.2 24.0 22.6
+-57.9% -59.0% -52.7% -57.9% -50.5% -55.7%
+Target agent COVENANT + target agent
+Figure 4: Workflow-misalignment failure rates aggregated across five base models. GLM-5.1 is used only to annotate failed
+traces.Errorbarsare95%bootstrapintervalsclusteredbyworkflowcase;percentagesaboveeachgrouparerelativereductions.
+Variant Success∆from prior
+Base Claude Code 34/85 (40.00%) reference
+Controller+FlowAgentPDL 36/85 (42.35%) +2.35
+WCFG + controller 60/85 (70.59%) +28.24
+Full COVENANT
+(WCFG + controller
++ property checking) 63/85 (74.12%) +3.53
+Table 2: Runtime representation and control analysis with
+Claude </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Code and GLM-5.1.
+than causal estimates.
+RQ4: Cost
+Figure 6 reports normalized overhead over the same 3,000
+paired instances.
+COVENANT raises model calls from 8.94 to 11.26 per
+case (1.26×) and wall time from 145.31 to 359.84 seconds
+(2.48×): controlled execution adds modest model calls but
+greater orchestration latency.
+Limitationsandthreatstovalidity.COVENANTdoesnot
+yet guarantee faithful natural-language compilation, and its
+semantic verifiers may err. Appendix F details these bound-
+aries and the scope of the controlled tests.</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>A WAST-to-WCFG Construction
+Algorithm 1 gives the deterministic lowering procedure.
+Lowerreturns a subtree entry and its fall-through nodes,
+whileLinkconnects them to the surrounding sequence or
+branch merge.TaskandAttachStateAccesssupply exe-
+cutable operations and state metadata.
+Algorithm 1Deterministic lowering from a WAST to a
+WCFG
+Require:normalized WASTAwith root treeT
+Ensure:WCFGG
+1:G← ⟨N=∅, E=∅,Σ(A)⟩
+2:s←NewEntry(G);x←NewExit(G,OutputSlots(A))
+3:(h, F)←Lower(T, G)
+4:AddEdge(G, s, h)
+5:Link(G, F, x)
+6:AttachStateAccess(G, A);returnG
+7:functionLower(t, G)
+8:ift=seq(t 1, . . . , tk)then
+9:(h, F)←Lower(t 1, G)
+10:fori= 2tokdo
+11:(h i, Fi)←Lower(t i, G)
+12:Link(G, F, h i)
+13:F←F i
+14:end for
+15:return(h, F)
+16:else ift=step(e 1, . . . , em)then
+17:v←NewBlock(G,Task(t))
+18:return(v,{v})
+19:else
+20:(g, t T, tF?)←Fields(t)
+21:d←NewDecision(G, g);m←NewMerge(G)
+22:(h T, FT)←Lower(t T, </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>but it must not invent an action order or branch
+outcome that the workflow forbids. It is a semantic property
+oftheWASTconstruction,notaconsequenceofgraph-shape
+validation.
+Theorem 1 (Lowering Path Preservation)For any nor-
+malized WASTA W and inputI, Algorithm 1 produces a
+WCFGG W such that
+PI (GW ) =L I (AW ).(6)
+Proof.We prove the stronger recursive invariant that, when-
+everLower(t, G) = (h, F), the projected paths fromhto
+the fall-through setFare exactlyL(t). For astep, the
+algorithm creates one block labeled byTask(t), so the in-
+variant holds directly. For aseq, the algorithm links every
+fall-through node oft i only to the entry oft i+1. By the
+induction hypothesis, its paths are therefore exactly the con-
+catenationL(t 1)· · · L(tk).Forabranch,thenewdecision
+has exactly one true edge and one false edge. Each edge en-
+tersthecorrespondingrecursivelyloweredsubtree,andboth
+subtrees </blockquote></details></li><li><strong>Contribution clarity — pages 8–9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>reconnect only at the new merge node; when the
+false subtree is absent, the false edge goes directly to that
+merge. Erasing the decision and merge structure while re-
+taining the selected edge yields exactly the two alternatives
+inL(t). Finally, adding the global entry and exit nodes and
+attaching state access do not change the projected language.
+ThusP(G W ) =L(A W ); filtering both sides by the same
+guards gives Equation 6.□
+Theorem 2 (WCFG Path Soundness)If the frontend sat-
+isfies Equation 5, then every feasible path of the generated
+WCFG is permitted by the source workflow at the control-
+flow level:
+PI (GW )⊆ctrl W (T(W, I)).(7)
+Proof.Substitute Equation 6 into the frontend-soundness
+premise in Equation 5.□
+Theorem 2 establishes path-level alignment, but not yet
+the full membership condition in Definition 1. A </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the failed checks as repair feedback.
+Only an accepted result is committed before traversal ad-
+vances to &quot;return weather.&quot;
+Algorithm 2Controller-guided WCFG execution with veri-
+fication and repair
+Require:compiledWCFG W, workflowW, inputI, policyπ, en-
+vironmentEnv, retry budgetb
+Ensure:realized interaction trace and outputy, orBlocked
+1:h← ⟨I⟩;X← ∅;c←Entry(WCFG W )
+2:whiletruedo
+3:ifcis an entry or merge nodethen
+4:c←UniqueSuccessor(c,WCFG W )
+5:else
+6:j←0;accepted←0;f eedback← ∅
+7:whilej≤bandaccepted= 0do
+8:u←BuildRequest(c, X, h, f eedback)
+9:(r, h)←RunNodeAgent(π,Env, W, u, h)
+10:(r, F)←ParseAndProtocolChecks(c, r, X)
+11:ifF=∅then
+12:P←Properties(c)
+13:F←SemanticChecks(c, P, r, X, h)
+14:end if
+15:ifF=∅then
+16:accepted←1
+17:else
+18:Discard(r.patch);f eedback←F;j←j+ 1
+19:end if
+20:end while
+21:ifaccepted= 0then
+22:return(h,Blocked)
+23:end if
+24:X←X ▷ ◁ r.patch{commit only after all </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Workload composition.The 120 cases are grouped by
+workflowsettingandofficialscoringprocedure.GuideBench
+contributes15price-rulecases,whichstresswhetheraruleis
+applied only under its stated conditions. ToolSandbox con-
+tributes argument canonicalization (19 cases), insufficient
+information (17), multiple user turns (19), and state depen-
+dency(16).Tau-benchcontributesairline(16)andretail(18),
+bothofwhichrequireeverystatechangetofollowbenchmark
+policy.WeretainGuideBench&#x27;slabelcomparison,ToolSand-
+box&#x27;s scenario evaluator, and tau-bench&#x27;s environment re-
+ward.
+Paired agents and models.Anagent interfaceis the
+prompting and tool-execution shell through which a base
+model receives and performs a task. The five interfaces
+are plain prompting, ReAct, Claude Code, OpenClaw, and
+Hermes Agent; the five models are GLM-5.1, GLM-5.2,
+MiniMax-M2.7, Kimi-K2.7-Code, and DeepSeek-V4-Pro.
+Each </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>interface–model cell runs all 120 cases once with the
+target agent alone and once with COVENANT controlling
+it.COVENANTaddscompiler,controller,andverifiercalls,
+so the pair fixes the base model but not compute. We rerun
+model-service failures such as timeouts or unavailable end-
+points and merge replacement runs by case identifier. All 25
+cells have zero unresolved service failures and retain official
+evaluator outputs and execution traces.
+Execution modes and artifacts.GuideBench uses fused
+execution, in which one structured model call receives the
+full compiled graph. ToolSandbox and tau-bench use me-
+diated execution: an adapter derives a pending action from
+the task, transcript, and tool schema, checks the proposal,
+and passes an accepted action to the benchmark environ-
+ment. These adapters include benchmark-specific </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>argument
+normalization,validation,andproposal-repairrules.Table1
+therefore evaluates the complete integrations rather than the
+reusable controller in isolation. COVENANT runs use fixed
+WAST and WCFG artifacts generated during development;
+the evaluation does not independently establish that compi-
+lation preserves every source requirement.
+Workflow-misalignmentannotation.Foreveryexecution
+that fails its native evaluator, GLM-5.1 receives the saved
+execution record and assigns trace misalignment, execution
+misalignment,ornosupportedattributionunderAppendixH.
+We accept a misalignment label only at confidence at least
+0.8 and with no review flag; ambiguous failures remain in
+the denominator but not the numerator. Target-agent and
+COVENANT executions use the same prompt, taxonomy,
+acceptance rule, and denominator. Confidence intervals use
+10,000 cluster-bootstrap resamples with seed </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The natural-language frontend does not provide an end-to-
+endsoundnessguaranteethateveryWASTandWCFGfaith-
+fully captures its source instructions; semantic validation of
+this compilation step remains future work. Semantic veri-
+fication is also selective: some properties are retained only
+for audit, and an LLM verifier can reject a correct result
+or accept an incorrect one. Theorem 3 therefore establishes
+controller-state admission rather than end-to-end semantic
+correctness.
+Theablationcombinestwosavedimplementationversions
+and shows a small checking gain on 85 cases but a small
+loss on all 120, so it provides design evidence rather than a
+clean causal estimate. The controlled stress tests isolate two
+structural pressures but do not represent all dependencies in
+production workflows.
+G Per-Scenario Results and Misalignment
+Analysis
+All 25 paired cells have zero unresolved model-service </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>fail-
+ures after case-level replacement. Across their 3,000 paired
+instances, both settings pass 1,112 and both fail 623; the re-
+maining outcomes are 1,081 recoveries and 184 regressions
+underthedefinitionsinRQ2.Table4reportsthecorrespond-
+ing cell-level gains.
+H Workflow Misalignment
+Under the benign-environment assumption in Section 2, the
+environment may faithfully execute awrongaction, but it
+does not itself introduce the deviation. Inspection of policy
+failures reveals two recurring manifestations. Intrace mis-
+alignment, the policy drifts to the wrong procedural path by
+selecting an unsupported branch, skipping a required step,
+or changing the intended order. In Figure 1, the user already
+provides&quot;GrandCanyon,&quot;buttheagenttakesthebranchthat
+triestoresolvethelocationagain.Inexecutionmisalignment,
+the procedural path is appropriate but the policy executes a
+selected step </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +603,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

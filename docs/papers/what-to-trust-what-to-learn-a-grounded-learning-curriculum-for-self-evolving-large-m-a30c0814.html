@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>What to Trust, What to Learn: A Grounded Learning Curriculum for Self-Evolving Large Multimodal Models</h1>
           <p class="hero-copy">Ritesh Thawkar, Sara Ghaboura, Omkar Thawakar, Salman Khan, Fahad Shahbaz Khan, Jorma Laaksonen, Rao Muhammad Anwer</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,338 @@
             <p>In the self-evolving paradigm of large multimodal models, a Proposer and a Solver derived from a shared backbone cooperate in a closed training loop: the Proposer generates questions from visual input, and the Solver&#x27;s most frequent answer serves as a self-defined &quot;golden label&quot;. This avoids human labels but raises...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The manuscript addresses a recognized vulnerability in unsupervised self-evolving multimodal models with solid analytical diagnosis, formal formulation, and clean experimental execution. Ablations, controls (including compute-matched and frozen controls), and robustness analyses (addressing potential token-truncation artifacts) are executed rigorously.</p>
+      <p>The authors thoroughly discuss key limitations, including the reliance on a detector pretrained on COCO with ~11% noisy/false detections, restriction to existential relational spatial questions, probe overfitting risks, and the inability to handle absent objects or counting without additional external modules.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-18T18:37:24.432008+00:00.</p>
+        <p>Coverage: 106362 of 106362 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>In the self-evolving paradigm of large multimodal models, a Proposer and a Solver derived from a shared
+backbone cooperate in a closed training loop: the Proposer generates questions from visual input, and the
+Solver&#x27;s most frequent answer is treated as a self-defined &quot;golden label&quot;. This avoids human labels but raises
+a fundamental question:how is self-evolution steered, and can its self-rewarding signal be trusted?We
+identify two failure modes:Proposer bias, where question rewards favor invalid or unhelpful tasks, and
+Solver bias, where agreement-based supervision reinforces shared errors as self-generated ground truth.
+Across seven checkpoints on POPE and HallusionBench, unanimous errors account for 14.5% to 76.7% of
+wrong majority answers, while entropy-targeted question rewards can further increase invalid questions. We
+proposea grounded learning curriculumthat separates what to </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>trust from what to learn. A frozen detector
+grounds candidate questions in visual evidence and constructs supported answer sets in place of Solver
+consensus. The Solver learns from the full supported set, while the Proposer earns credit only when matched
+trial updates yield greater Solver progress on separate probe images. No task-specific question-answer
+labels, teacher model, or answer judge are used, preserving the self-evolving setting while grounding its
+signals in visual evidence. On eleven standard benchmarks, our curriculum raises Qwen3.5-9B&#x27;s average
+accuracy from 75.58% to 78.61%, with the largest gains on CV-Bench (+4.85) and MMBench (+4.80).
+The same curriculum improves Qwen2.5-VL-7B and Qwen3-VL-8B, with average gains of +2.88 and
++2.60 points, respectively, showing consistent gains across backbones. Most of the performance gain comes
+from the evidence-grounded targets, </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>modes and our grounded learning curriculum. Left (Proposer bias):Uncertainty-
+based rewards can favor trivial, ambiguous, or invalid questions with low teaching value.Center (Solver bias):Repeated Solver
+samples often agree on the same visual mistake, causing majority-vote supervision to reinforce incorrect pseudo-labels.Right (Our
+approach):Our curriculum grounds candidate questions in detected visual evidence and trains the Solver on detector-supported
+answer sets while crediting the Proposer by measured progress.
+Following EvoLMM&#x27;s protocol [40], we draw five answers per question over seven checkpoints on POPE [ 22] and
+HallusionBench [11]. When the majority answer is wrong, all five agree on it in 14.5% to 76.7% of cases. These
+unanimous errors look maximally reliable, so agreement-based training rewards them, a failure we callSolver bias
+(Section 3.1). The question signal fails </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>differently: an invalid or ambiguous question also produces disagreement,
+and training a Proposer on an entropy reward raises the share of invalid questions from 20.8% to 36.5% on synthetic
+scenes with checkable answers (Section 3.2), which we callProposer bias. Both failures come from asking the Solver&#x27;s
+own answers to do two jobs. Ourgrounded learning curriculumseparates them: it takeswhat to trustfrom the visual
+evidence of a frozen detector, which can flag a unanimous error that no vote count can, andwhat to learnfrom measured
+progress, with no task-specific question-answer labels, teacher model or answer judge.
+What to trust.A frozen object detector locates the objects in each image, and a fixed compiler turns these detections
+into spatial questions such as &quot;Which object is entirely to the left of the chair and above the table?&quot; Every category
+whose boxes satisfy both relations </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>enters thesupported answer set, and the Solver, which sees only the image and the
+question, learns to raise the total probability of this set rather than commit to one arbitrary answer.
+What to learn.We briefly train two copies of the current Solver on two candidate question batches and credit the
+Proposer for the batch that improves the Solver more on separate probe images. At inference, only the Solver runs,
+without the detector.
+We instantiate the curriculum with an RT-DETRv2 detector [30] and Qwen3.5-9B on natural images and validate it on
+five further models. Training uses no question-answer annotations, but the detector is pretrained with supervision, and
+about 11% of its supported claims are false under COCO annotations (Section 5.4).Our contributions are:
+• Diagnosing the two biases.We show that no score computed only from vote counts can separate a unanimous
+error from a </blockquote></details></li><li><strong>Contribution clarity — pages 2–3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>unanimous success, that such errors are common across model families, and that entropy rewards
+increase invalid question generation (Section 3).
+• A grounded learning curriculum.The Solver learns detector-supported answer sets instead of its own agreement,
+and the Proposer, choosing among verified questions, is credited for the progress they produce, so an invalid or
+ambiguous question cannot earn credit by confusing the Solver (Section 4).
+2
+• Evidence, not agreement, drives the Solver&#x27;s gain.On the same questions, evidence targets improve the
+eleven-benchmark average by 2.43 points more than majority-vote labels, which repeat every confident error of
+the base model (Section 5.3).
+• Learning what to teach adds a smaller further gain.A progress-credited Proposer improves the eleven-
+benchmark average over a frozen Proposer by 1.30 points (95% CI [0.80,1.80] ) and over an entropy-credited </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Vote counts cannot flag unanimous errors.Any score computed only from vote counts gives two unanimous questions
+the same value whether the shared answer is right or wrong, so its tie-aware AUC for separating unanimous errors
+from unanimous successes is exactly 1/2. This covers majority voting, consensus-fraction rewards and entropy, but not
+verifiers that use the answer&#x27;s identity or other evidence from the image.
+Such errors are common.In aunanimous error, all N= 5 answers parse, agree and are wrong. Across seven
+checkpoints from Qwen2.5-VL, Qwen3.5, InternVL3.5 and LLaV A-OneVision on POPE and HallusionBench [2, 11, 20,
+22, 35, 45], unanimous errors make up 14.5% to 76.7% of wrong majority answers (Figure 2a, Appendix B). Conversely,
+on our 1,839 in-domain questions (Section 5.1), 69 of the 454 unanimous Qwen3.5-9B answers (15.2%) are wrong.
+VisPlay reports the resulting drift: its </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Entropy does not measure validity.EvoLMM rewards questions whose answer entropy ˆ︁HN =− ∑︁a h(a) logh(a)
+is intermediate, ˆ︁RN = exp[−( ˆ︁HN −0.9) 2/(2·0.35 2)]. A valid hard question, an invalid premise, several acceptable
+answers, and a plain Solver error can all produce the same answer distribution. With five samples, the entropy reward
+pays questions with the most scattered answers 5.5 times their expected value under the true answer distribution
+(Appendix C.1).
+4</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>3: Overview of the grounded learning curriculum. (1)A frozen RT-DETRv2 detector identifies objects in an unlabeled
+image I, and a fixed compiler constructs candidate questions q with detector-supported answer sets W(I, q).(2)The Proposer πϕ
+scores each candidate from the image and question alone, without seeing W , and samples two batches B0, B1.(3)Two identical
+Solver copies take two updates on their respective batch, and U0, U1 measure the resulting gain in supported-set log-probability on
+separate probe images.(4)The Proposer is credited with ∆ =U 0 −U 1, while an independent fair coin picks the continuing Solver
+branch.Bottom:The Solver maximizes the total probability of answers in W , which is used only during training while the Solver
+runs alone at inference.
+Entropy training raises invalidity.On rendered scenes where validity is known exactly (a valid question parses and
+has </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>For each unlabeled image I, a frozen RT-DETRv2 detector [30] returns object categories and boxes, and a deterministic
+compiler builds questions from a relational grammar. Each question asks for the category of an object that satisfies two
+relations, one horizontal and one vertical, to one or two named anchors, for example, an object entirely left of the chair
+and above the table, where both relations must hold for thesameobject. The compiler checks the relations against the
+detections and collects every category with a complete witness (a detected box that satisfies both relations) into the
+supported set W(I, q). Questions without support are dropped, and questions with several supported answers keep all of
+them. The Solver sees only the unchanged image and question and answers with a category name, never seeing the
+boxes, witnesses or W (Appendix D gives the grammar and thresholds, and </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Let ℓθ(a|I, q) be the log-probability of the complete answer a including its end-of-message token. The Solver
+maximizes the probability of the supported event,
+LS(I, q) =−sθ(I, q), s θ(I, q) = log
+∑︂
+a∈W(I,q)
+expℓ θ(a|I, q),(2)
+so any supported answer satisfies the target, and none is chosen arbitrarily. This is the marginal likelihood of partial-label
+learning [8], with a candidate set from executable visual checks instead of the Solver&#x27;s own agreement. An erroneous
+supported answer still receives credit, and because support is incomplete, lowering LS need not raise the probability of
+valid answers outsideW(Appendix D), so we always evaluate the Solver&#x27;s raw decoded answers.
+In our instantiation only 75 of the 851 teaching questions have more than one supported answer, so the objective reduces
+to ordinary likelihood for most questions and shows only a minor aggregate effect over </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The Proposer has its own parametersϕ and scores each candidate question independently by its YES-minus-NO log-odds
+under a fixed usefulness prompt that contains only the image and that question. A softmax over the compiled menu M
+gives the policy πϕ(q|I, M) . Each training window draws four teaching images with their compiled menus, and we
+sample two batches B0, B1 of one question per image. Both branches start from identical Solver, optimizer and random
+states, take two Solver updates, and are scored on the same 64 held-out probes P, one supported question on each of 64
+separate photographs:
+Ub = 1|P| ∑︂(I,q)∈P [︁sθb (I, q)−s θ(I, q)]︁.(3)
+With∆ =U 0 −U 1 treated as a constant, the Proposer minimizes
+LP =− ∆2 [︂ ∑︂q∈B0 logπ ϕ(q|I q, Mq)− ∑︂q∈B1 logπ ϕ(q|I q, Mq)]︂,(4)
+whose negative gradient is an unbiased estimate of the gradient of expected two-update probe progress given the </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>current
+Solver (Appendix D.4, where the applied step is clipped AdamW, and Algorithm S1 gives the full window loop). A fair
+coin, not the higher utility, decides which branch the Solver continues from (the other is discarded), so training follows
+the sampled policy. Credit therefore depends on whether a batch improves the Solver onotherimages, not on how much
+it confuses the Solver: an invalid or ambiguous question earns nothing unless it produces progress.
+Because the Proposer chooses among two to four verified candidates per image, it cannot earn credit with an invalid
+question, but the small menu also bounds how far selection can move the curriculum. With menus of five and seven
+verified candidates per image, the learned Proposer&#x27;s advantage over a frozen one grows (Appendix G.3).
+Learning-progress teachers are established [10, 38]. Our contribution is to measure progress against </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>round-5 checkpoint evaluated once with our
+pipeline in a separate run from Qwen3-VL-8B Base. Benchmarks: MMMU [ 50], A-OKVQA [36], MMStar [4], MMBench [28],
+RWQA (RealWorldQA) [47], AI2D [19], ChartQA [31], MathVista [29], POPE [22], HallB (HallusionBench) [11], and CV-Bench
+[41].
+General Chart Math Hallucination Spatial
+Model Method MMMU A-OKVQA MMStar MMBench RWQA AI2D ChartQA MathVista POPE HallB CV-Bench
+Qwen2.5
+VL-7B
+Base 51.78 66.57 62.33 83.08 70.07 82.90 86.40 69.00 88.16 69.51 80.17
+EvoLMM† 52.01 – – – 69.9 83.41 86.70 70.52 88.4 – –
+VisPlay† 38.27 – – – 69.67 – – – – 92.32 –
+Ours
+54.85
+±0.92
+68.95
+±0.37
+65.38
+±0.26
+87.54
+±0.47
+73.16
+±0.51
+85.40
+±0.11
+86.84
+±0.65
+72.27
+±0.29
+89.57
+±0.31
+72.84
+±0.15
+84.87
+±0.26
+Qwen3
+VL-8B
+Base 60.56 65.64 65.33 85.14 70.59 83.74 84.92 60.60 88.63 71.82 86.72
+MM-Zero‡ 61.22 65.61 64.93 84.97 69.67 83.74 84.24 62.30 88.32 70.98 86.63
+CVPD† – – – </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>86.10 71.07 84.63 – – – – 88.27
+VISE† 52.69 – – 85.46 70.03 84.10 85.41 – 90.32 – –
+Ours
+63.81
+±1.40
+67.49
+±0.46
+68.33
+±0.29
+89.29
+±0.51
+72.98
+±0.28
+86.32
+±0.09
+85.24
+±0.34
+62.93
+±0.32
+90.21
+±0.27
+74.52
+±0.18
+91.22
+±0.33
+Qwen3.5
+9B
+Base 64.11 64.50 70.87 83.51 75.56 85.36 86.12 53.80 89.28 72.13 86.16
+Ours
+67.52
+±1.03
+66.69
+±0.51
+74.07
+±0.25
+88.31
+±0.42
+78.47
+±0.35
+88.01
+±0.08
+86.52
+±0.56
+57.93
+±0.30
+90.88
+±0.21
+75.29
+±0.18
+91.01
+±0.42</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Models and arms.The main backbone is Qwen3.5-9B, while Qwen2.5-VL-7B and Qwen3-VL-8B [ 1, 2, 35] (three
+seeds each), along with InternVL3.5-8B, LLaV A-OneVision-7B, and Gemma3-12B-IT [9, 20, 45] (one seed each), test
+generality. Solver and Proposer are separate LoRA roles on one backbone, trained for 8,000 Solver updates on 851
+detector-supported questions from 256 photographs, with 64 separate photographs as probes. No benchmark answer
+enters targets or credit. On Qwen3.5-9B, a frozen-Proposer arm keeps the initial selection policy, starts from identical
+weights, optimizer, and random states, and trains the Solver in the same way, but never updates the Proposer. It is
+therefore supervised fine-tuning on detector-derived answers to a fixed question distribution, like SpatialVLM&#x27;s data [3],
+and our gain over it isolates the contribution of the learned Proposer. Learning the Proposer adds </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>about 10% wall-clock
+over this arm (77 s against 70 s per window, Appendix D.4).
+Evaluation.In-domainaccuracy measures the taught skill: the same grammar compiles 1,839 held-out questions from
+the 267 of 2,048 COCO val2017 images with detector support (teaching and probes use COCO unlabeled2017), and we
+score the Solver&#x27;s raw answers against COCO&#x27;s human annotations, counting an answer wrong when they cannot resolve
+it. We report mean accuracy and its standard deviation over three seeds for our Qwen runs. Raw gains are differences
+between the reported mean accuracies. For paired in-domain comparisons, we resolve uncertain answers conservatively
+across arms (Appendix D.5). Benchmarks use deterministic parsers, no model judge and, for Qwen3.5-9B, thinking
+disabled, so its scores sit below the official thinking-mode results [35]. Of the eleven main benchmarks, MMMU and
+A-OKVQA were used </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>In-domain.After 8,000 Solver updates, mean accuracy on Qwen3.5-9B rises from 69.82% to 84.63%, a raw gain of
++14.81percentage points. Most of this gain occurs in the first 1,000 updates (Table S5).
+Standard benchmarks.On Qwen3.5-9B, the eleven-benchmark average increases from 75.58 to 78.61 (Table 1). The
+largest gains occur on CV-Bench (+4.85) and MMBench (+4.80), whose spatial and object-relation questions resemble
+the taught ones, whereas ChartQA, which the question grammar never covers, changes by only +0.40 points. Part of the
+MathVista gain reflects fewer truncated answers (Appendix E). With a 2,048-token limit or a direct-answer prompt,
+the gains remain (MathVista +3.02 to +3.07, MMBench +3.55 to +4.62, CV-Bench +4.56 to +4.58), as the short
+limit accounts for about 1.1 points on MathVista and answer format for about 1.3 on MMBench (Table S9). Figure 5
+7</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 2: Generalization of the grounded learning curriculum across additional model families.We evaluate InternVL3.5-8B
+[45], LLaV A-OneVision-7B [20], and Gemma3-12B-IT [ 9] before and after 8,000 Solver updates (single seed, our curriculum
+highlighted in green). Our method consistently improves every model on every benchmark by +1.80 to +5.35 points, raising
+seven-benchmark averages by +2.97, +3.83, and +3.76 points, respectively. Both Base and Ours follow the evaluation protocol of
+Table 1 (greedy decoding, thinking disabled, deterministic parsers, and Table S4 limits), so absolute scores may differ from published
+technical reports. HallB reports question accuracy (aAcc).
+Model MMMU MMStar MMBench RWQA AI2D MathVista HallB Avg.
+InternVL3.5-8B 57.44 66.53 82.39 63.92 82.25 71.10 68.45 70.30
++ Ours 61.60 69.55 85.59 66.62 84.41 74.85 70.25 73.27
+LLaV A-OneVision-7B 47.22 57.33 80.93 </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>green).
+Detector-supported evidence targets drive the largest gain, raising accuracy from 69.82% to 82.29% in-domain and 75.58% to 77.31%
+on the eleven-benchmark average even with a frozen Proposer, while paired-progress credit adds a further consistent improvement
+over frozen, uniform, and entropy-credited Proposers. In-domain denotes accuracy on 1,839 held-out questions (Section 5.1), and
+Avg. denotes the eleven-benchmark mean (Table 1). Per-window cost (four AMD MI250X GCDs per run on LUMI) is 77 s for
+progress credit, 70 s for a frozen Proposer, and 38 s for single-branch fine-tuning.
+Solver target Proposer credit In-domain Avg. CV-Bench MMBench MathVista POPE
+Base model — 69.82 75.58 86.16 83.51 53.80 89.28
+Agreement Entropy (EvoLMM) 72.00 75.99 87.47 85.09 56.07 88.66
+Agreement Progress 72.41 76.18 87.78 85.34 55.90 88.87
+Evidence Frozen 82.29 77.31 88.81 86.31 56.83 </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>89.86
+Evidence Uniform 82.16 77.19 88.64 86.18 56.73 89.79
+Evidence Entropy 80.90 77.21 88.58 86.36 56.67 89.74
+Evidence Progress (ours) 84.63 78.61 91.01 88.31 57.93 90.88
+at 72.00% after 500 updates and reach 72.41% after 8,000 (Figure 4a, Table S5). Evidence targets raise in-domain
+accuracy to 84.63% (+12.22 raw) and lift the eleven-benchmark mean by +2.43 points (76.18% → 78.61%, Table 3).
+Continuing from the same 256-update checkpoints with a frozen Proposer confirms this target effect in every seed
+(+7.79±1.26 paired in-domain at 500 updates and +10.31±1.18 at 8,000, Table S6). Even with a frozen Proposer,
+evidence targets recover 12.47 of the 14.81-point raw in-domain gain (69.82% → 82.29%) and 1.73 of the 3.03-point
+benchmark gain (75.58%→77.31%).
+Proposer credit (what to learn).With evidence targets fixed, learning which verified questions to teach adds a smaller,
+consistent </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>gain when rewarded for measured Solver progress. Over a frozen Proposer, paired-progress credit adds
++2.30±0.90 paired points in-domain (82.29% → 84.63% raw, 95% t-interval [0.06,4.54] ) and +1.30±0.20 on
+benchmarks (77.31% → 78.61%, 95% t-interval [0.80,1.80] ) at 8,000 updates, widening from +0.40 at 128 updates
+(Figure 4b, Table S5). Uniform selection over the same menus matches frozen selection (82.16% in-domain, 77.19%
+benchmarks), whereas entropy credit (as in EvoLMM) staysbelowfrozen at every checkpoint (80.90% vs. 82.29%
+in-domain and 1.40 points behind ours on benchmarks), and six alternative development designs likewise failed to beat
+frozen or uniform selection (Appendix G.5).
+Compute and menu-size controls.First, doubling single-branch frozen-Proposer fine-tuning to 16,000 updates to
+match wall-clock time (84.4 h vs. 85.6 h) yields only 82.67% in-domain and 77.37% on </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>benchmarks, leaving our loop
+ahead by +1.92±0.38 paired in-domain and +1.24±0.12 benchmark points (Appendix G.4, Table S13). Second,
+expanding menus from K= 3 to K= 5 and K= 7 verified candidates widens the paired margin over frozen
+(+2.21→+2.86→+3.44 , Appendix G.3, Table S12), showing that our main 2-to-4-candidate menus bound rather
+than inflate the curriculum benefit.
+Set objective.Replacing the full supported-set marginal likelihood with a single uniformly sampled supported answer
+changes in-domain accuracy by only +0.08±0.84 points after 8,000 updates ( +0.00±0.90 after 500 updates,
+Appendix F.1, Table S6). This minor aggregate difference is expected because only 75 of the 851 teaching questions
+(8.8%) have more than one supported answer under our spatial grammar. Keeping the set objective costs nothing on
+single-answer items while avoiding arbitrary penalization of valid </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Why evidence targets help (breaking Solver bias).Agreement training fails when all five base-model draws agree
+on the same wrong label, certifying that mistake as ground truth (Section 3.1). Across the 69 held-out questions with
+unanimous base errors at 500 updates (Figure S3, Appendix F.2), the detector supports a different answer on 44 items.
+There, agreement training repeats the wrong label in every prediction, whereas evidence training corrects 36% of them
+(47 of 132 answers across three seeds). On the remaining 25 items where the detector shares the Solver&#x27;s error (e.g.,
+mistaking a tennis-ball basket for a chair in Figure S3g), nearly all predictions remain wrong (96% for evidence, 100%
+for agreement). External grounding does not need to be error-free: although 10.9% of detector-supported claims (239 of
+2,191, affecting 220 of 1,839 sets) are false under COCO annotations, detector </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>dispersed Solver answers on verified menus often reflect multi-answer items rather than high teaching
+value (Section 3.2). Evaluating 8,000-update checkpoints on 758fresh probesfrom 107 unseen images confirms that
+most of the advantage transfers beyond the 64 reward probes ( +2.07±0.65 vs. +3.65±0.90 percentage points of
+detector-supported accuracy over frozen, Appendix G.2, Table S11), with the narrower gap indicating mild probe
+overfitting (Section 6).
+Skill transfer and compositionality.External gains concentrate on detector-verifiable spatial and relational tasks such
+as CV-Bench (+4.85, with 28 unanimously corrected vs. 15 lost items across six 5,000-update runs, Appendix F.3)
+and MMBench ( +4.80), while out-of-grammar ChartQA barely moves ( +0.40). Qualitative examples in Figure 5
+(and Figure S4) show that 2D object-relation grounding transfers to relative positioning and </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The evidence inherits the detector&#x27;s annotated pretraining and is fallible and incomplete, and the grammar covers only
+existential spatial conjunctions over object categories, which limits gains to the skills it teaches. COCO validation was
+used in developing the detector, and our development cohorts are not fresh confirmation data. The bias studies measure
+unanimous errors, executable invalidity and local update effects, not long-run harm. Most of the gain comes from the
+evidence targets, which detector-supervised fine-tuning with a frozen Proposer already obtains, whereas the learned
+Proposer adds less (+1.30 on the benchmark average). It selects among only two to four compiled candidates per image,
+its effect on unseen compositions is not distinguishable from zero (Appendix F.2), and its credit is measured on a fixed
+set of 64 probes, which it could overfit. On fresh probes that were </blockquote></details></li><li><strong>Contribution clarity — pages 10–11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>never used to reward the Proposer, its advantage
+shrinks but remains (Appendix G.2), and rotating probe sets during training is a natural extension. Richer grammars
+would also give larger menus, leaving the learned Proposer more room to choose, as our menu-size experiment suggests
+(Appendix G.3). Three-seed standard deviations are rough, and we do not compare against a matched self-judging
+baseline.
+Beyond object detection.The curriculum needs only a component outside the Solver that can tell which answers the
+10
+image supports. The detector witnesses spatial relations, which is why chart reading barely moves. Other skills call for
+OCR, a chart parser, a depth estimator for 3D relations [3], a segmenter for counting and absent objects (which POPE
+tests but our positive-only grammar cannot ask about), or a program executor for geometry [51]. Several could run side
+by side, with the </blockquote></details></li><li><strong>Contribution clarity — page 18</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>probe progress,
+not the clipped Adam step, and progress on fixed detector-derived probes can overfit. The frozen control performs
+identical branch work, probes and commitment. Measured on Qwen3.5-9B with four AMD MI250X Graphics Compute
+Dies (GCDs) per run on LUMI, a window takes 77 s with progress credit, 70 s with a frozen Proposer, and 38 s for
+single-branch fine-tuning (85.6, 77.8, and 42.2 h per 8,000-update run). Learning the Proposer adds about 10%, while
+the paired trial roughly doubles the cost of single-branch fine-tuning. Probe scoring is teacher-forced, with no generation.
+At equal wall-clock, single-branch fine-tuning remains clearly behind our method (Appendix G.4). Algorithm S1 gives
+the full loop, and Figure S2 follows one logged window.</blockquote></details></li><li><strong>Contribution clarity — pages 24–25</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>and lowers the MMBench
+24
+Table S9: Robustness of Qwen3.5-9B gains under larger token budgets and direct-answer prompting.Accuracy (%) is averaged
+over three seeds (∆: Ours minus Base). Gains persist under a 2,048-token limit and a 16-token direct-answer prompt, confirming
+they are not merely due to shorter outputs.
+MathVista MMBench CV-Bench
+Setting Base Ours∆Base Ours∆Base Ours∆
+Limits of Table S4 53.80 57.93+4.1383.51 88.31+4.8086.16 91.01+4.85
+2,048-token limit 64.60 67.67+3.0784.11 88.73+4.6286.85 91.43+4.58
+Direct-answer prompt 65.00 68.02+3.0286.17 89.72+3.5586.95 91.51+4.56
+gain to+3.55, so about a quarter of that gain reflects answer format.
+G Proposer Analyses
+This appendix analyzes the learned Proposer: which questions it selects (Appendix G.1), whether its advantage holds on
+probes never used to reward it (Appendix G.2), how it depends on the number of candidates per image </blockquote></details></li><li><strong>Contribution clarity — page 26</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>77.26
+Single-branch, frozen Proposer 16,000 84.4 82.67 77.37
+Ours (paired progress) 8,000 85.6 84.63 78.61
+Ours−single-branch, 16,000 updates (paired)+1.92±0.38 +1.24±0.12</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +404,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>Look Ahead, Speak Once: Latent Reasoning Distilled from Privileged Solver Plans for Long-Horizon Visual Puzzles</h1>
           <p class="hero-copy">Amirhossein Abaskohi, Yuhang He, Neel Joshi, Peter West, Giuseppe Carenini, Vibhav Vineet</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,464 @@
             <p>Vision-language agents solve long-horizon visual puzzles better when they reason before acting, but explicit reasoning incurs thousands of tokens per move, and fine-tuning agents to write out their reasoning generalizes poorly. Latent reasoning is far cheaper, yet it is unclear what latent steps should contain, and...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The manuscript presents a sound, well-controlled, and thoroughly ablated exploration of distilling planning knowledge into continuous latent spaces. Experimental protocols incorporate strict seed separation between train and evaluation sets to prevent data leakage, and the final benchmark evaluations rely strictly on closed-loop task success rather than circular automated evaluators.</p>
+      <p>The authors explicitly delineate the key constraints, including reliance on exact symbolic game engines and solvers during training, the discrete grid-world puzzle domain, fixed latent depth and memory sizing, and model scales limited between 3B and 9B parameters.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-18T18:34:07.396230+00:00.</p>
+        <p>Coverage: 119126 of 119126 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Vision-language agents solve long-horizon visual puzzles
+better when they reason before acting, but explicit rea-
+soning incurs thousands of tokens per move, and fine-
+tuning agents to write out their reasoning generalizes
+poorly. Latent reasoning is far cheaper, yet it is un-
+clear what latent steps should contain, and agents often
+ignore them. In puzzles and games, however, the cor-
+rect reasoning is available during training: the game en-
+gine knows the true state, and an exact solver knows the
+optimal plan. We introducePLAR, whichdistills this
+privileged reasoner into the latent reasoning of a vi-
+sual agent. Each group of latents is trained to decode
+the board after one more planned move, forming a multi-
+step lookahead. A latent bottleneck, an attention mask
+that lets the action attend only to the latents, forces the
+agent to act through it. For puzzles that show the full
+board </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>replace written lookahead, however, the
+latents must hold the right content, and the agent must
+actually use them, which latent reasoning models often
+do not [49]. Our key observation is that in puzzles and
+games,the correct reasoning is available during train-
+ing. The engine knows the true state and an exact solver
+the optimal plan; together they form aprivileged reasoner
+that reasons through the boards along that plan. We in-
+troduce PLAR, which distills this reasoner into the la-
+tents of a visual agent (Fig. 2). Each group of latents is
+trained to decode the exact board after one more planned
+move, so the latent chain becomes a multi-step looka-
+head along the solver&#x27;s plan. The boards and plan are
+used only as training targets and are never given to the
+agent at test time, as in learning using privileged infor-
+mation [7, 48], whereas prior methods supervise latents
+with text </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>multi-step
+lookahead;(2)alatent bottleneckthat makes the latents
+necessary at no extra cost, together with evidence that la-
+tents are bypassed without it; and(3)a three-phase recipe
+of distillation, latent memory and reinforcement learning,
+evaluated on seven puzzle types and five models from
+three model families, with analyses showing that, with
+the same number of latents, the gains come from looking
+ahead.</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>An episode is a puzzle instance with engine states t at
+movet. The agent observes a rendered screenshoto t and
+a text contextx t with the rules of the puzzle, a legend for
+the rendering, the move counter and its last few actions
+with their outcomes. It outputs one actiona t, and the
+episode ends when the puzzle is solved or a move limit is
+reached. In the memory puzzles, the full board is shown
+only on the first screen and the agent must remember it
+when solving.
+During training, and only then, we have access to the
+engine and an exact solver (breadth-first search, A ∗, or a
+closed form, depending on the puzzle). Together they
+form the privileged reasoner. From any states t they
+give the symbolic boardb t ∈ {1, . . . , C}H×W , a grid
+that records for each cell one ofCcell types (e.g., wall,
+floor, box or player in Sokoban, the tile number in a
+sliding puzzle, on or off in Lights Out), </blockquote></details></li><li><strong>Contribution clarity — pages 3–4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>including cells
+thato t does not show. They also give an optimal plan
+3
+a∗t,1, a∗t,2, . . .; the boardsbt,j after the firstjplanned
+moves (bt,0 =b t; the solved board repeats once the plan
+ends); the distance to the goald ∗t ; and a flagδ t for states
+from which the puzzle can no longer be solved. Follow-
+ing learning using privileged information [7, 48], these
+signals exist only during training; the deployed policy
+πθ(at |o t, xt)sees what a player sees.</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The reasoner&#x27;s steps are the boardsb t,0, . . . , bt,k along
+its optimal plan, each distilled into the latent group of
+the same index. Small heads read each group summary
+through a shared trunkq j = GELU(Azj +β)and predict
+theboardb t,j cell by cell, themovea ∗t,j that leads into it,
+and thedistanceto the goald ∗t,j = max(d∗t −j,0)as
+a class; a fourth head onz 0 predicts thedead-endflag
+δt. One agent and one set of heads serve all puzzle types
+and board sizes: each puzzle type owns a disjoint range
+of cell classes and actions, and logits outside the current
+range are masked. Boards are padded to a common size
+for batching, and padded cells have no target, so the loss
+covers only real cells. The distillation loss is:
+Ldistill =
+k∑︂
+j=0
+(︂
+λb
+∑︁
+c CE
+(︁ˆbj,c, bt,j[c])︁ +λ a CE(︁ˆaj, a∗t,j)︁
++λ d CE
+(︁ ˆdj, d∗t,j)︁)︂ +λ δ BCE(︁ˆδ, δt)︁,
+(2)
+where each term is averaged over its valid </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Supervising the latents does not make the agent use them.
+With full attention, the action tokens can read the screen-
+shot directly, and the latents become an optional side
+computation. We observed exactly this:without a bot-
+tleneck, success was the same for every number of rea-
+soning steps we tried. Latent visual reasoning models
+show the same failure: their latents are largely ignored
+when the answer can be recovered from the input [49].
+We therefore change only the attention mask of the
+action. WithPprompt positions, an action token at po-
+sitionqattends to positionponly ifP≤p≤q, that is,
+to the latents, the action prefix and the earlier tokens of
+the same action (an action can span several tokens), but
+not to the image or the text; the latents still attend to the
+full prompt. Since this holds at every layer, the action
+depends ono t andx t only through the latents&#x27; </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The contextx t lists previous actions, but not what ear-
+lier screens showed. In the memory puzzles this informa-
+tion is gone fromo t: a maze whose map is shown only
+on the first screen and afterwards only in a small win-
+dow around the agent, or a card-matching game whose
+cards are shown face up once and then turned face down.
+Phase 2 adds a state that persists across moves.
+Memory vectors.We insertM≤mmemory vectors
+Mt ∈R M×d as input embeddings between the prompt
+and the latents. The first move uses a learned initial mem-
+oryM 1, and each move writes the next memory from its
+firstMlatents,
+Mt+1[r] =ψr
+(︁
+h(t)r )︁, r= 1, . . . , M,(3)
+whereψ r has the same form as the latent input map in
+Eq. (1), with its own parameters and slot embeddingr.
+We useM= 2, so the memory is written from all of
+group0. The bottleneck also covers the memory: the
+action cannot attend toM t, so the memory acts </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Phases 1 and 2 imitate the reasoner on states from the
+solver&#x27;s episodes, perturbed by random moves, so the
+agent never learns from the consequences of its own
+moves. Phase 3 removes the reasoner and optimizes suc-
+cess directly with GRPO [36]. For each newly gener-
+ated training puzzle, the agent playsG=8episodes as at
+test time, carrying its memory and computing its latents
+deterministically, but sampling its actions. Episodeire-
+ceivesr i = 1if the puzzle is solved within the move limit
+andr i = 0otherwise, and each of its moves receives the
+advantageA i =
+(︁
+ri −mean(r)
+)︁
+/
+(︁
+std(r) +ϵ
+)︁
+; puzzles
+where allGepisodes get the same reward contribute no
+gradient. We maximize ∑︁t Ai logπ θ(at |o t, xt,M t)
+over the action tokens only, with one update per batch
+of rollouts, so the importance ratio is1and clipping is
+inactive; we use no KL penalty. As in phase 2, each
+episode is </blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Tasks and evaluation.We evaluate on seven puz-
+zle families seen only as screenshots: Sokoban, the slid-
+ing puzzle (3×3and4×4), Lights Out, Tower of Hanoi,
+mazes, and two memory puzzles of our own, a maze
+shown in full only on the first screen and a card-matching
+game whose cards are face up only once. The fully visi-
+ble families are standard reasoning testbeds [11, 40]: the
+sliding puzzle and Lights Out followFifteenandFlip
+from Simon Tatham&#x27;s collection, on which PUZZLES
+is built [11], and Sokoban levels are generated by re-
+verse play [34]. All are implemented with exact solvers
+and rendered as images. Test puzzles use seeds1000to
+1099in every set, so all methods play the same puz-
+5
+zles; training puzzles use seeds from10 6 on (phase 3
+from4·10 6), excluding any identical to a test puzzle. Be-
+sides unseen puzzles from the training distribution, we
+test onhardersets with longer </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>10latents per move. Phase 1
+trains for two epochs on 74k solver moves from the five
+fully visible families (about 4.6k steps at batch size 32,
+learning rate2·10 −4); in 20% of the moves the executed
+move is random, so the data also covers recovering from
+mistakes. Phase 2 starts from phase 1 and trains for one
+epoch on 98k moves from all seven families, grouped
+into 28k windows of up to four consecutive moves (about
+0.9k steps at batch size 32 windows, learning rate10 −4).
+Phase 3 starts from phase 2 and runs GRPO [36] for
+60 iterations, each playing 32 newly generated puzzles
+8 times at temperature1(15.4k episodes in total), with
+reward 1 for solving the puzzle and 0 otherwise (learn-
+ing rate5·10 −6). Each model is trained with seeds17,
+137and1009. Training uses six RTX 6000 Ada GPUs
+(48 GB), about62GPU-hours per seed for the 4B agent;
+refer to Appendix B for all </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>hyperparameters.
+Baselines.All baselines use the same data, backbone
+and LoRA as PLAR and differ only in how the agent
+reasons before acting.Action-onlyfine-tuning predicts
+the solver&#x27;s move directly. Two baselines reason in text:
+atext world modelwrites the current board and the next
+planned moves with their boards before acting, as in
+V AGEN and SPA [8, 50], and aseparate world model
+writes the same text for a second policy model that acts
+on it, in the spirit of imagine-then-plan agents [25]. Three
+baselines reason in10latents per move, like PLAR: la-
+tents trained only by the action loss, akin to pause to-
+kens [13]; Coconut [17], which replaces the written rea-
+soning with latents stage by stage; andvisual-feature la-
+tents, which keep our bottleneck but predict the vision en-
+coder&#x27;s features of future screens instead of exact boards,
+following MIRAGE and Dwell [24, 54]. See </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>PLAR is the best way to think before acting.On
+puzzles like those seen in training, all trained methods
+are within a few points of each other: the training data
+is fit equally well with or without reasoning, and the
+differences appear on the harder puzzles, which mea-
+sure whether the agent learned to plan or only to imitate
+(Tab. 1). There,PLAR improves over action-only fine-
+tuning by 6 to 11 points and over the strongest alter-
+native by 4 to 6 points, winning in every family and on
+every harder set except one tie at the ceiling; its gain
+over action-only fine-tuning holds for all five models we
+train (Tab. 2). Thinking without training is no substitute:
+with almost 4k thinking tokens per move, the untrained
+base models solve only 3 to 6% of the harder puzzles,
+less than a tenth of what PLAR reaches with ten la-
+tents, and larger budgets change little (see Appendix G).
+Writing the </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>lookahead out hurts.The text world
+model is trained on exactly the boards and plans that su-
+pervise our latents, yet itfalls below action-only fine-
+tuning in every family, while generating about50×
+more reasoning per move; moving the written prediction
+into a separate world model recovers only a few points.
+We attribute this to compounding errors: written boards
+grow with the board size, and one wrong cell early in the
+text misleads the rest of the plan and the action condi-
+tioned on it, whereas the latents carry the same lookahead
+in ten positions and arenever committed to a symbol.
+Privileged targets, the bottleneck and the lookahead
+are all necessary.Removing any one of them erases
+most of the gain. Without privileged targets, the bottle-
+neck forces the action through vectors that were never
+taught to hold anything useful, and the agent falls below
+action-only fine-tuning. </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Without the bottleneck,the an-
+swer reads the screenshot directly and bypasses the la-
+tents; Coconut, whose answer also sees the input, stays
+close to action-only for the same reason, and its accu-
+racy does not change with the number of latent steps
+(Sec. 4.3). Without lookahead, ten latents that describe
+only the current board are barely better than none. La-
+tents that predict visual features of future screens keep
+the bottleneck and the lookahead and are the strongest al-
+ternative, which confirms that supervising latents with the
+future helps; the remaining gap to PLAR, largest on the
+11×11mazes, shows thatexact boards from the priv-
+ileged reasoner are better targets than pooled image
+features, which blur the cell-level details a plan depends
+on. The ranking is identical in all three families, with
+the smallest margins for GLM-4.1V , the strongest base
+model and closest to the </blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>ceiling.
+6
+Qwen3-VL-4B Gemma 4 E4B GLM-4.1V-9B
+Method Reasoning per move (Qwen / Gemma / GLM) Train Harder Train Harder Train Harder
+No training
+Base model, thinking (4k budget) 4,026 / 3,578 / 3,891 tokens 18.5 4.4 14.0 3.3 23.2 6.4
+No reasoning
+Action-only fine-tuning none 87.5 49.1 83.8 44.0 91.0 62.0
+Written reasoning
+Text world model [8, 50] 486 / 512 / 454 tokens 86.5 32.1 83.3 27.7 90.2 49.9
+Separate world model + policy [25] 524 / 548 / 506 tokens + a second model 86.3 35.6 83.7 30.6 89.7 52.3
+Latent reasoning
+Coconut [17] 10 latents 88.2 51.7 85.2 46.4 90.8 64.0
+Visual-feature latents [24, 54] 10 latents 88.8 54.0 86.0 49.7 91.3 64.1
+Ablations ofPLAR
+PLAR w/o privileged targets (action loss only) 10 latents 88.2 39.6 85.0 35.4 90.7 55.0
+PLAR w/o bottleneck 10 latents 87.7 47.0 85.2 44.1 91.3 60.9
+PLAR w/o lookahead (current board only,k=0) 10 latents 88.3 51.3 85.0 46.1 91.2 </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Lookahead, not latent count.PLAR gives the agent
+ten extra positions per move, so its gains could come
+from the extra computation rather than from what the la-
+tents imagine. We separate the two by keeping ten latents
+per move and changing only how far they look ahead; re-
+fer to Appendix E for the full results with other numbers
+of latents. Moving them from the current board to four
+future boards adds 5 to 9 points on the harder puzzles in
+all three families, whereas spending all ten on the current
+board is barely better than no latents at all. The number
+of latents tells the opposite story: doubling the latents per
+step from two to four adds less than a point, andfive la-
+tents that look ahead outperform ten that do notin ev-
+ery family, by 3 to 6 points. The benefit therefore comes
+fromwhat the latents are trained to predict, not from
+how many there are. Deep lookahead with one </blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>latent
+per step helps the longest puzzles but hurts the largest
+boards, where one vector must hold a whole board; four
+steps of two latents balance both.
+7
+Harder puzzles (7 sets) Memory puzzles (4 sets)
+Action-only PLAR Action-only PLAR
+Model FT + RL Phase 1 Phase 2 Phase 3 FT + RL Phase 1 No carry Reset Phase 2 Phase 3
+Qwen3-VL-4B 49.1 52.9 59.6 60.1 66.715.5 21.0 16.0 34.3 32.0 71.5+37.2 75.8
+Gemma 4 E4B 44.0 47.9 54.9 55.4 63.412.3 18.5 13.0 30.3 31.0 67.3+37.0 71.3
+GLM-4.1V-9B 62.0 64.1 68.0 68.6 72.420.8 25.7 21.3 41.5 37.5 79.0+37.5 81.5
+Qwen2.5-VL-3B 36.0 39.9 47.3 48.0 57.38.3 15.5 9.5 24.3 24.0 60.0+35.7 66.3
+Qwen3.5-4B 51.6 54.9 61.1 61.7 67.417.0 22.5 17.5 36.5 33.3 74.0+37.5 77.5
+Table 2.Memory and learning from play across five models.Success rate (%), averaged over sets and three training seeds. FT:
+fine-tuning on solver actions; + RL: followed by phase-3 GRPO. FT and </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>predict fu-
+ture screen features do improve with depth, but about half
+as steeply as PLAR, consistent with Sec. 4.2: imagin-
+ing the future helps, and imagining it exactly helps more.
+Without any lookahead group, PLAR falls below action-
+only fine-tuning, because the bottleneck leaves the action
+only the two latents that describe the current board;its
+accuracy is produced by the lookahead, not by fine-
+tuning alone.
+What the latents encode.To see what the latents hold,
+we decode every group with the training-time heads dur-
+ing closed-loop play. In the example of Fig. 3, the de-
+coded moves reproduce the solver&#x27;s plan, the decoded
+current board is exact, and the few errors are walls far
+from the box in later steps; in this example the decoded
+moves remain correct even beyond the trained depth (Ap-
+pendix E). Over many episodes, the action equals the first
+move of the decoded latent plan </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>in more than 92% of the
+decisions on every puzzle, in and out of the training dis-
+tribution, for Qwen3-VL-4B:the agent acts on its la-
+tent plan. On the harder puzzles, the decoded boards are
+less often exact and the planned move is less often opti-
+mal, while the action still follows it.Failures can there-
+fore arise from both errors in the latent plan and oc-
+casional deviations from it; learning from the agent&#x27;s
+own play reduces these deviations(refer to Sec. 4.4).</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Latent memory across moves.In the memory puzzles,
+the full maze or all card faces are shown only on the first
+screen, so an agent that reasons only about the current
+screen
+decision 0 (full view)
+ decision 3
+ decision 7
+memory
+carried
+all visible
+ 15/16 hidden right
+ 17/19 hidden right
+memory
+reset
+all visible
+ 7/16 hidden right
+ 9/19 hidden right
+Figure 5.What the latent memory keeps.An unseen memory
+maze, shown in full only on the first screen. Rows 2 and 3: the
+board decoded from the latents on the same screens, with the
+memory carried and reset; dark corners mark hidden cells, red
+frames wrong ones. With memory the agent reaches the goal in
+8 moves; after a reset it fails. Full episode in Appendix F.
+screen cannot solve them. Herelookahead alone does
+not help: phase 1, trained like action-only fine-tuning on
+fully visible puzzles only, performs on par with it. Carry-
+ing a few </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>not on the screen. Fully visible puzzles are unaffected.
+Learning from its own play.Phase 3 removes the priv-
+ileged reasoner and trains the agent only on whether it
+solves new puzzles. This improves the harder puzzles in
+all five models, and no test set gets worse. The same re-
+inforcement learning helps action-only fine-tuning about
+half as much, and on the memory puzzles adds only 5 to
+7 points to it, far below what the latent memory gives:
+the latent plan and memory are what reinforcement
+learning builds on. Reading the latents again shows
+how. After reinforcement learning, the planned move is
+optimal as often as before, but the action departs from
+the latent plan in about half as many moves, 3.4% instead
+of 6.4% on the harder puzzles for Qwen3-VL-4B. Rein-
+forcement learning does not improve the plan;it teaches
+the agent to act on it, which matters most on long puz-
+zles where a </blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>last ten actions with whether each was
+valid, and the result of its last action (Fig. 7). It must end
+its reply withAction: &lt;action&gt;. An invalid or
+unparsable action counts as a move and leaves the board
+unchanged. The episode ends when the puzzle is solved
+or the move limit of the set is reached; a Sokoban dead
+end does not end it, and the agent is not told about it.
+Seeds and leakage.The test puzzles of every set use
+seeds1000to1099, so all models and methods play ex-
+actly the same puzzles. Seeds1000to1199and2000to
+2199are reserved for evaluation and development. Train-
+ing puzzles for phases 1 and 2 use seeds from106 on, and
+phase-3 puzzles seeds from4·106 on. A training puzzle is
+removed if its initial board equals the initial board of any
+reserved puzzle of the same type, under any of the config-
+urations, where two sliding puzzles or Lights Out levels
+14</blockquote></details></li><li><strong>Contribution clarity — page 18</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>single set, the standard
+deviation over seeds is mostly below 5 points, as expected
+for 100 puzzles per set, and it is smallest near the ceiling.
+Averages over sets vary much less: the harder-set average
+varies by less than one point across seeds even for the
+ablations, for example47.0±1.0without the bottleneck,
+39.6±0.4without privileged targets and32.1±0.7for
+the text world model (Qwen3-VL-4B).
+Per-set results.PLAR has the best result on every
+harder set in every family (Tab. 7), except onsokoban7
+for Gemma 4 and GLM-4.1V , where the best latent meth-
+ods are within half a point of each other near the ceil-
+ing. In Tab. 8, phase 3 improves on phase 2 or matches
+it on every one of the eleven sets for all five models, and
+the memory controlsNo carryandResetare within about
+one point of phase 2 on the fully visible harder sets while
+staying far below it on the memory sets.
+18</blockquote></details></li><li><strong>Contribution clarity — page 20</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>latent group with the training-time heads at
+every move (Fig. 11 and Tab. 12); the phase-1 agent plays
+the fully visible sets and the phase-2 agent the memory
+sets. In every one of the 15 sets, covering all seven puzzle
+types,the action equals the first move of the decoded
+planin 92 to 96% of the moves. This holds whether or
+not the planned move is optimal: how often it is optimal
+varies widely across puzzles and sets, from 44% to 92%,
+but the action follows the plan in every case, so the latents
+are what the agent acts on. On the training distribution,
+the decoded current board is exact in 93 to 98% of the
+moves; boards decoded further ahead are exact less of-
+ten, since a single wrong cell makes a board inexact, but
+more than 90% of the cells are right at every depth in
+every set we decode. On the harder sets with longer so-
+lutions, exact boards are rarer beyond the first step, </blockquote></details></li><li><strong>Contribution clarity — page 26</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Limitations. (1) Privileged reasoner.PLAR assumes
+that, during training, an engine exposes the true state and
+a solver returns optimal plans; this holds for puzzles and
+games, where both come at no cost, and the reasoner is
+needed only to create training targets, never at test time.
+(2) Scope of the evaluation.Our tasks are rendered puz-
+zles with a discrete action space and a symbolic state that
+can be written as a grid, which is what allows exact tar-
+gets for every latent group; graphical user interfaces and
+natural images have richer states, and we leave them to
+future work.(3) Model scale.We study models from
+3B to 9B parameters from three families, trained with
+LoRA, which is the range where small agents struggle
+most to anticipate the consequences of their moves.(4)
+Fixed depth and memory size.The lookahead depth is
+chosen at test time rather than by the agent, and the mem-
+ory </blockquote></details></li><li><strong>Contribution clarity — pages 26–27</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>has a fixed size of two vectors, which suffices for our
+memory puzzles.
+Future directions. (1) Approximate privileged rea-
+soners.The most direct extension is to agents that act
+on graphical interfaces, where the environment&#x27;s inter-
+nal state, such as the document object model of a web
+page or the accessibility tree of an application, plays the
+role of the board, and the effect of an action on that state
+can be recorded during training. Unlike our solvers, such
+reasoners give partial or noisy targets, which raises the
+question of how accurate the targets of each latent group
+must be for the lookahead to help, and whether a few ex-
+act steps are worth more than many approximate ones.
+26
+0 128 256 512 1k 2k 4k 8k
+Thinking tokens per move
+0
+20
+40
+60
+80
+100Success (%)
+Sokoban
+0 128 256 512 1k 2k 4k 8k
+Thinking tokens per move
+Sliding puzzle
+0 128 256 512 1k 2k 4k 8k
+Thinking tokens per </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +530,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

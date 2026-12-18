@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>Rethinking Exploration in Online RL with Diffusion-Based Robot Policies</h1>
           <p class="hero-copy">Zeeshan Khan, Javier Alejandro Lopetegui Gonzalez, Paul Pacaud, Shizhe Chen, Cordelia Schmid</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,310 @@
             <p>Reinforcement learning (RL) offers a promising approach to post-training diffusion-based generalist robot policies through interaction. However, exploration spans a high-dimensional space across denoising steps, action chunks, and task episodes, making useful behavioral variations difficult to discover. Guided by an...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The study offers strong empirical rigor, clear technical formulation, and comprehensive cross-domain evaluations spanning simulated grippers, multi-finger hands, and physical robot deployments.</p>
+      <p>The authors identify that multi-task joint adapter training yields somewhat lower performance than training task-specific adapters, pointing to interference across tasks.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-18T18:35:11.985425+00:00.</p>
+        <p>Coverage: 82640 of 82640 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>perturbations across these levels creates
+a high-dimensional exploration space, yet these perturba-
+tions can have markedly different effects on the executed
+behavior and task outcome. This makes exploration chal-
+lenging particularly under sparse rewards, where a single
+success or failure signal provides limited guidance for dis-
+covering useful variations.
+To understand how exploration at the three levels af-
+fects task performance, we first investigate inference-time
+scaling of a pretrained robot policy (Section 3.2) and iden-
+tify design choices that produce effective behavioral varia-
+tion, as illustrated in Figure 1. Building on these insights,
+we introduce PACE-GRPO, Persistent Action perturba-
+tions for Concentrated Exploration, for online RL based
+on GRPO. PACE-GRPO combines three complementary
+components: i)output-space perturbationkeeps denois-
+ing deterministic and injects </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>noise directly into the final
+action output, avoiding attenuation by subsequent denois-
+ing steps; ii)temporally coherent perturbationshares one
+offset per action dimension within and across consecutive
+action chunks, reducing exploration dimensionality while
+maintaining a consistent perturbation direction; and iii)win-
+dowed explorationconfines perturbations to a short inter-
+val within each episode, with its placement guided by task-
+specific priors. These components structure where, how,
+and when exploration occurs to support effective policy im-
+provement from sparse feedback.
+We evaluate PACE-GRPO with two generalist policies,
+the W AM Cosmos Policy [19] and the VLAπ 0.5 [3], on
+RoboCasa [31], LIBERO-Plus [10], DexSuite [14] and a
+real UR5 robot. We show that PACE-GRPO significantly
+outperforms recent RL post-training methods such as Flow-
+GRPO [28], DSRL [44] andπ RL [6]. </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Building on these findings, PACE-GRPO combines
+output-space perturbation, temporal offset sharing, and win-
+dowed exploration (Fig. 2). We use a GRPO-style up-
+date, motivated by the effectiveness of GRPO in language
+models [41] and image generators [28]. The following de-
+scribes exploration, rollout collection, policy optimization,
+and joint training across tasks.
+Structured action perturbations.For each exploring roll-
+out, we sample one Gaussian vectorϵon a set of selected
+action dimensionsA, withϵ d ∼ N(0,1)ford∈ Aand zero
+elsewhere. We define an exploration window ofLconsecu-
+tive decisions starting atP:
+W(P) ={P, . . . , P+L−1}.(2)
+The same vector is added to every executed action within
+this window:
+at,h =µ θ,h(ot) +c t,h,(3)
+ct,h =σϵI[t∈ W(P)], h= 1, . . . , He.(4)
+Here,σcontrols the perturbation scale. Denoising re-
+mains deterministic, and the policy continues to </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>rollouts succeed
+or all fail, and train on the mixed groups only.
+Action scoring and gradient computation.Since the
+same offset is added to every executed action in a chunk,
+we score the chunk mean over these actions, ¯ak,t =
+H −1e ∑︁h ak,t,h. At collection, window decisions satisfy
+¯ak,t = ¯µθold (ok,t) +σϵ k,whereθ old denotes the collection
+policy and the bar denotes averaging over theH e executed
+actions. Thus, chunk averaging preserves the sampled off-
+set and its scaleσ.
+To avoid backpropagating through the full denoising
+chain, we cacheu k,t, the partially denoised chunk fed to
+the final denoising step underθ old, and recompute only that
+step. Let ˜︁µθ,k,t = ˜︁µθ(ok,t;u k,t)∈R He×D denote the exe-
+cuted portion of the recomputed chunk, and ¯˜︁µθ,k,t its mean.
+At each window decision we define the Gaussian score
+sθ,k,t = 1|A| ∑︂d∈A logN (︁¯ak,t,d; ¯˜︁µθ,k,t,d, σ2)︁ .(6)
+This score </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>measures agreement between the predicted
+and executed chunk means on the perturbed dimensions.
+Collected actions, observations, and cached inputs are held
+fixed and gradients flow through the final network call only.
+Policy update.We define the surrogate likelihood ratio
+ρk,t = exp(sθ,k,t −s θold,k,t),(7)
+with both scores evaluated on the same collected action, ob-
+servation, and cached input.
+Using the group-relative advantages from Eq. (5), we
+maximize a critic-free, GRPO-inspired objective [41] with
+clipping [40] and reference regularization:
+J(θ) = ˆ︁Ek≥1, t∈W
+[︂
+min
+(︁
+ρk,tAk,clip(ρ k,t,1−δ,1 +δ)A k
+)︁]︂
+− βHeD ˆ︁Ek≥0, t∈W[︂⃦⃦˜︁µθ,k,t − ˜︁µref,k,t ⃦⃦2F ]︂.(8)
+Here,δis the clipping range, andβcontrols regulariza-
+tion. Advantages and old-policy scores remain fixed dur-
+ing optimization. Both empirical expectations average over
+retained groups and window decisions only.
+The reference </blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>and
+6
+Table 2.Comparison with RGB-based state-of-the-art policies
+on RoboCasa.We report the average success rate across three
+seeds for all24tasks.
+Method A vg. SR (%)
+UWM [54] 60.8
+π0 [4] 62.5
+GR00T-N1.5 [32] 64.1
+Video Policy [24] 66.0
+FLARE [53] 66.4
+π0.5 [3] 65.8
+Cosmos Policy [19] (reported) 67.1
+Cosmos Policy (reproduced) 66.3 ±1.3
+Cosmos Policy + PACE-GRPO 75.5 ±0.7
+π0.5 (reproduced) 66.1±0.6
+π0.5 + PACE-GRPO78.6±1.2
+Table 3.Comparison with RL methodson Cosmos Policy and
+π0.5 in the eight-task RoboCasa setting, starting from the same
+base policy. Mean success rate (%);∆: gain over the base policy.
+Cosmos Policyπ 0.5
+Method Explores in Success∆Success∆
+Base policy – 39.3 – 45.8 –
++ DSRL [44] initial noise 38.6−0.747.8 + 2.0
++π RL [6] denoising chain – – 50.9+5.1
++ Flow-GRPO [28] denoising chain 38.1−1.248.2+2.4
++ PACE-GRPO action output 54.3+15.055.9+10.1
+Table 4.Ablationson Cosmos </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Policy andπ 0.5 in the 8-task Robo-
+Casa setting. Each row changes one component of PACE-GRPO
+and keeps the rest of the recipe. Average success rate (%);∆: dif-
+ference from PACE-GRPO. †First20decisions for Cosmos Pol-
+icy, first32forπ 0.5.
+Cosmos Policyπ 0.5
+Variant A vg. SR (%)∆A vg. SR (%)∆
+PACE-GRPO 54.3 – 55.9 –
+Output-space→in-chain perturbations 20.1−34.247.1−8.8
+Persistent offset→white noise 43.7−10.649.4−6.5
+Persistent offset→offset per chunk 48.8−5.551.3−4.6
+Window→first20/32decisions † 50.4−3.952.0−3.9
+γ= 0.998 10/16 forπ 0.5 to match discounting per control
+step. We sample exploration windows from task-specific
+priors estimated using rescue rates on training scenes.</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We compare with prior methods on all24RoboCasa tasks.
+To limit computational cost, we conduct RL baseline com-
+parisons and ablations on the eight hard tasks described in
+Section 3.2.
+RL optimization details.Each RL update collects544
+rollouts from32new scenes before group filtering. Both
+policies are trained for40updates in the eight-task setting
+and96updates in the24-task setting. We select evaluation
+checkpoints using held-out validation success. Tasks with
+more base-policy failures receive more training scenes.
+Evaluation protocol.Following Cosmos Policy, we eval-
+uate on50scenes per task for each of three evaluation
+seeds, for a total of150episodes per task. Evaluation uses
+kitchens-layout and object instances not seen during RL
+training. Cosmos Policy executes16actions per chunk at
+evaluation andπ 0.5 executes5.
+Comparison with state-of-the-art methods.Table 2 re-
+ports mean </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>success across all24RoboCasa tasks. Rela-
+tive to our reproduced baselines, PACE-GRPO improves
+Cosmos Policy from66.3%to75.5%andπ 0.5 from66.1%
+to78.6%, gains of9.2and12.5percentage points, respec-
+tively. The adaptedπ 0.5 achieves the highest average suc-
+cess rate. These results show that even strong imitation-
+trained policies benefit substantially from RL post-training,
+without additional expert demonstrations. The gains are
+achieved with a single LoRA adapter per policy, trained
+jointly across all24tasks. We show per task results for the
+joint training setting in Appendix B.2. For both policies, the
+improvement is consistent across most of the tasks.
+Comparison with prior RL methods.We compare
+PACE-GRPO with three prior methods that cover distinct
+ways of applying RL to diffusion and flow policies (Tab. 3):
+DSRL [44], which steers a frozen policy through its start-
+ing noise with </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>an off-policy actor-critic; Flow-GRPO [28],
+a critic-free method that applies GRPO with sparse task re-
+wards to noise injected in the sampling chain; andπ RL [6],
+which fine-tunes the policy with PPO, an on-policy actor-
+critic method. DSRL and Flow-GRPO are evaluated on
+both base policies in the joint eight-task setting, andπ RL
+additionally onπ 0.5. All methods are trained for the same
+number of RL updates. With Cosmos Policy, neither DSRL
+nor Flow-GRPO improves over the base policy, whereas
+PACE-GRPO gains15.0percentage points.
+Withπ 0.5, DSRL and Flow-GRPO improve marginally
+over the base policy, whereas with Cosmos Policy neither
+brings any improvement. This contrast matches the attenu-
+ation pattern in our analysis: Cosmos Policy strongly at-
+tenuates in-chain perturbations (Section 3.2), whereas in
+π0.5 the starting noise and the in-chain noise transfer more
+strongly to the </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>included in the
+24-task setting. Bold: best result with a single shared adapter.
+Method RL tasks Hard 8 Other 16 All 24
+Base policy – 39.3 79.9 66.3
++ PACE-GRPO 854.380.9 72.0
++ PACE-GRPO 24 51.987.3 75.5
++ PACE-GRPO24×160.4 92.1 81.5
+with the same ranking for both policies. Forperturbation
+placement, replacing output-space offsets with noise at ev-
+ery denoising step produces the largest drop:34.2percent-
+age points for Cosmos Policy and8.8forπ 0.5. Forper-
+turbation structure, we replace the persistent offset shared
+across PACE-GRPO&#x27;s exploration window with either in-
+dependent noise at each action step (&quot;white noise&quot;) or an
+offset shared within each chunk but resampled at every de-
+cision (&quot;offset per chunk&quot;). Both replacements reduce suc-
+cess for both policies, with a smaller drop for the latter, cor-
+responding to a more structured perturbation. Forexplo-
+ration timing, we </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Setup.LIBERO-Plus [10] evaluates policies trained on
+LIBERO [27] under seven perturbation dimensions: cam-
+era viewpoint, robot initial state, language instruction, light-
+Table 6.LIBERO-Plus results by perturbation dimension.Suc-
+cess rates (%) before (Base) and after RL with PACE-GRPO.
+Each row reports success on episodes with the indicated pertur-
+bation; &quot;All&quot; pools all10,030evaluation episodes.∆: change
+with respect to Base.
+Cosmos Policyπ 0.5
+PerturbationBase + PACE-GRPO∆Base + PACE-GRPO∆
+Camera 73.3 86.6+13.373.2 80.9+7.7
+Robot 55.4 75.0+19.676.6 82.0+5.4
+Language 89.5 92.3+2.887.1 89.1+2.0
+Light 98.4 99.8+1.497.2 97.3+0.1
+Background 86.8 92.4+5.696.1 97.9+1.8
+Noise 87.6 94.4+6.886.7 90.9+4.2
+Layout 85.0 86.9+1.986.5 87.6+1.1
+All81.489.1+7.785.288.6+3.4
+Table 7.DexSuite results on the nine Allegro tasks.Average
+success rates (%) before (Base) and after RL with </blockquote></details></li><li><strong>Contribution clarity — pages 8–9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>in Sec. C. Each benchmark episode is evaluated
+once, and overall success pools all10,030episodes.
+Results.Table 6 shows that PACE-GRPO raises over-
+all success from81.4%to89.1%for Cosmos Policy and
+from85.2%to88.6%forπ 0.5. Both policies achieve higher
+success across all seven perturbation dimensions, with the
+largest gains on robot initial state and camera viewpoint
+which hold the lowest zero-shot performance. For the rest
+of the axes with stronger zero-shot performance, PACE-
+GRPO post-training increases success rate as well. Both
+also improve across all four task suites (Tab. S4), with the
+largest gains on Goal and Long for Cosmos Policy and on
+Long forπ 0.5.
+8
+6-DoF UR5 arm
++ WSG50 gripper
+RGB camera
+Orbbec Femto Mega
+(a) Robot setup
+ (b) Real-to-sim reconstruction
+Figure 4.Real-to-sim setup.(a) The UR5 setup. (b) Matched initial observations from the real world (top) and the </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Setup.We evaluate PACE-GRPO on the nine Allegro-
+hand tasks of DexSuite [14], a dexterous manipulation sim-
+ulation benchmark. Starting from policies fine-tuned on the
+benchmark&#x27;s50expert demonstrations per task, we train
+one adapter across all nine tasks. Both policies use80RL it-
+erations, each collecting rollouts from36scenes with16ex-
+ploration rollouts per scene. Exploration perturbs both arm
+and hand action dimensions. We evaluate the final check-
+point using50scenes per task for each of three evaluation
+seeds, for a total of150episodes per task.
+Results.Table 7 shows that PACE-GRPO increases mean
+success from66.5%to82.9%for Cosmos Policy and from
+58.2%to71.6%forπ 0.5. Dexterous manipulation re-
+quires coordinated arm-and-hand control and introduces ad-
+ditional hand degrees of freedom into the exploration space.
+The gains on both policies show that our structured explo-
+ration </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>rates (%), with
+task-completion scores (%) in parentheses, over10trials per task
+for each SFT and RL-adapted policy. RL is performed entirely in
+simulation. The final row averages the three tasks.
+Cosmos Policyπ 0.5
+TaskSFT + PACE-GRPO SFT + PACE-GRPO
+Banana in box 50.0 (55.0) 90.0 (95.0) 40.0 (50.0) 80.0 (85.0)
+Stack three cubes 10.0 (40.0) 30.0 (72.5) 10.0 (17.5) 10.0 (40.0)
+Fruits on plates 20.0 (43.3) 60.0 (73.3) 0.0 (15.0) 20.0 (27.5)
+Mean26.7 (46.1)60.0 (80.3)16.7 (27.5)36.7 (50.8)
+interface as the real robot. Robot and object renders are
+composited over a background from real recordings. Fig-
+ure 4b compares real and simulated initial observations for
+the three tasks.
+One LoRA adapter per policy is trained jointly on six
+grasp-and-place stages: one banana placement, two cube
+placements, and three fruit placements. Each RL episode
+covers a single stage, with earlier placements </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>completion score ofn/N. We report the completion score
+over the10trials, expressed as a percentage.
+Results.Table 8 shows that RL performed entirely in simu-
+lation raises mean real-world full-task success from26.7%
+to60.0%for Cosmos Policy and from16.7%to36.7%for
+π0.5. Mean task-completion scores increase on all three
+tasks for both policies. Forπ 0.5, cube-stacking completion
+improves even though full-task success remains unchanged.
+Figure 1 illustrates grasp correction on the real robot. Addi-
+tional details and qualitative examples are provided in Ap-
+pendix E.</blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>digital twins also transfer to a physical UR5 arm.
+Limitations.Although PACE-GRPO improves average
+performance across multiple tasks, training with more tasks
+yields smaller gains than focused adaptation: on the24
+RoboCasa tasks, the shared Cosmos Policy adapter reaches
+75.5%, against81.5%for one adapter per task. Adaptive
+task sampling and exploration budgets may help balance
+task coverage and improvement.
+LLM Usage Statement
+LLM-based tools (ChatGPT, Claude Code) were used to
+edit and refine author-written text, and to assist with exper-
+iment analysis and data preparation. They also generated
+parts of the code and figures, which the authors reviewed
+and edited. They were not used for research ideas, hypothe-
+ses, claims or conclusions. The authors take full responsi-
+bility for all content.</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +376,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

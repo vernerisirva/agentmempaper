@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>Reducing Batch Makespan for LLM Agent Workloads through Inference-Environment Coordination</h1>
           <p class="hero-copy">Wei Feng, Meiling Chen, Boxiao Chen, Lu Liu, Bin Zi, Libin Ye, Xingyu Lu, Lei Xu, Jun Zhou</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,225 @@
             <p>Efficient batch execution of agent tasks is critical to LLM training and development workflows, including benchmark evaluation, synthetic-data generation, and RL rollouts. Since these tasks alternate between LLM inference and environment interaction, we present coordinated optimizations to reduce batch makespan, the...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The manuscript addresses an impactful systems efficiency problem in batched LLM agent execution with concrete, principled engineering solutions. The experimental methodology is rigorous, featuring both ablation replay and live deployment across standard benchmarks without circularity or evaluation integrity concerns.</p>
+      <p>The authors explicitly discuss system trade-offs, including the concentration of tail duration on longer trajectories under decoupled admission, the heuristic nature of the continuous capacity model, and the scope limited to batch makespan rather than strict single-turn SLOs.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-18T18:47:51.720775+00:00.</p>
+        <p>Coverage: 79506 of 79506 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>load. Under constrained
+environment capacity, we decouple sample admission from environment execution and
+introduce Chain-Advancing Action Scheduling (CAAS), which prioritizes long chains using
+observed progress to shorten the batch tail. Controlled replay combines actual inference
+with recorded environment responses and durations for ablations of individual optimiza-
+tions. Live evaluations with Ling-3.0-Flash and Ling-3.1-Flash on the BFCL, SWE-bench
+Multilingual, WideSearch, and MCP-Atlas benchmarks demonstrate makespan reductions
+of 10.4%–65.0%, while evaluation scores remain aligned. Furthermore, these methods have
+been successfully applied to training and evaluation workflows for the Ling-3.x model
+series, accelerating the model-development cycle.
+Date:November 11, 2026
+Correspondence:sing.lxy@antgroup.com</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>guides allocation and sample concurrency, complemented by LBCH routing for affinity–load
+balance and routing-prefix scheduling for timely cross-turn reuse.</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>controls improve stage overlap, while CAAS effectively advances long execution chains to
+shorten the batch tail.</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Under the continuous capacity model, joint residency is limited by the pool that can support fewer
+trajectories. Reallocating memory from the other pool to this limiting pool increases the joint
+capacity until both pools support the same number of trajectories. Setting Ckv(r; D) =C state(r)
+gives
+Mkv(r)
+Fkv(D) = Mstate(r)Fstate , (5)
+which yields the balancing target
+rbal(D) = Fstate
+Fkv(D) = SstatecstateLkv(D)c kv . (6)
+At this balancing ratio, the two pools support the same number of trajectories, and the joint capacity
+simplifies to
+C(rbal(D);D) = MFkv(D) +Fstate . (7)
+This balancing ratio may not be optimal in practice, since the workload-wide mean KV-cache
+footprint may not reflect the cache demand of the trajectories active at a given time. Optional local
+calibration can identify a better-performing nearby ratio. We useˆr to denote the selected cache ratio,
+which can be either the </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>inference efficiency. We
+adapt consistent hashing with bounded loads (Mirrokni et al., 2016) to per-turn inference routing.
+LBCH uses a shared trajectory label for affinity and current in-flight request counts for load control.
+This routing method requires every inference request in trajectory k to carry the same trajectory
+label κk. Let W denote the worker set and W=|W | its size. These workers are organized on a
+hash ring R, and κk is hashed to a position on R. The first worker clockwise from that position is
+defined as the home worker h(κk) of trajectory k. Let L(w) denote the number of in-flight inference
+requests assigned to worker w that are either queued or running, and let Ltot = ∑w∈W L(w). A
+worker is eligible when
+L(w)≤ Ltot +1W α, (9)
+where the +1 term accounts for the request currently being assigned, and α≥ 1 is the load-bound
+factor. Values above 1 permit controlled load </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>δq ∈ {0, 1},
+initialized to 1 when the request is created. During scoring, requests whose labels belong to A
+form the first tier. The operator PrefixHit(C, q) returns the maximum prefix-match length for q
+in C, measured in tokens. For each first-tier request with δq = 1, the scheduler queries C via
+PrefixHit(C, q), records the resulting value as ℓ(q), and sets δq to 0; when δq = 0, the recorded ℓ(q)
+is reused. For requests with κ(q)/∈ A, the scheduler skips the prefix-cache query. The priority key
+is defined as
+p(q) =
+(
+(0,−ℓ(q),t queue(q)),κ(q)∈ A,
+(1, 0,t queue(q)),κ(q)/∈ A.
+The operator Sort↑lex(Q, p) orders the requests in Q by ascending lexicographic order of their
+priority keys p(q). In this ordering, the first component places requests with labels in A ahead of
+the others, the second ranks those requests by decreasing prefix-hit length, and the third preserves
+queue-entry order </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>inference turn. With hyperparametersB&gt;0 and∆ I &gt;0, we define
+gj =
+ aj
+B
 
-        <ul></ul>
+, (13)
+¯τj = 1nj
+nj
+∑
+m=1
+τm, (14)
+cj =
+ ¯τj/∆I . (15)
+Here gj groups jobs by arrival time, while cj discretizes their observed mean inference duration.
+When jobjjoins the pending queue, CAAS assigns it the priority key
+pE(j) =
+
+gj,−n j,c j,e j
+
+, (16)
+where ej is a globally increasing entry sequence. Each job&#x27;s key remains fixed while it waits, and
+pending jobs are sorted in ascending lexicographic order. The ordering first protects jobs in earlier
+arrival bands through gj, then prioritizes deeper revealed chains through −nj. Within the same
+band and depth, cj provides a coarse tie breaker favoring a shorter estimated inference return, with
+ej resolving remaining ties in FCFS order. A smaller B favors arrival order, whereas a larger B gives
+chain depth more influence. Duration bucketing reduces noise in the </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Real-world environment interactions vary with network conditions, provider load, rate limits,
+retries, and response drift, making repeatable comparisons across system configurations difficult.
+To support controlled comparisons, we combine actual model inference with recorded environ-
+ment responses and service durations from historical agent trajectories. Replay runs within each
+comparison use the same initial messages, stage sequences, per-turn target output lengths, and
+recorded environment responses and durations.
+Figure 2 illustrates the turn-by-turn replay of a trajectory. At each inference turn, the input consists
+of the initial user message followed, in execution order, by model responses generated in preceding
+replay turns and recorded environment responses released earlier in the replay. A deployed
+SGLang service performs actual inference, generating the same number of output </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>tokens as the
+corresponding historical turn. If an environment stage follows, the trajectory waits for an available
+execution slot and then pauses for the recorded job duration. The framework subsequently appends
+the recorded environment response to the context, making the next inference turn ready.
+No environment actions execute during replay. Stage dependencies and environment durations
+remain fixed, while inference latency and cache reuse arise from actual serving. The replay timeline
+includes measured inference times, recorded environment durations, and queueing delays under
+the selected admission limits, execution capacity, and scheduling policies. Batch makespan is the
+elapsed time until all trajectories complete. Replay therefore measures execution efficiency rather
+than semantic correctness, as generated text need not reproduce the recorded action.
+All replay experiments use </blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We evaluate the joint effect of cache allocation and sample admission on a single TP4 worker with
+FCFS scheduling. Using Equation 6, we obtain rbal = 0.09 for SWE, rbal = 2.26 for BFCL, and
+rbal = 0.10 for WideSearch. The corresponding reference concurrency, Cref =⌊C(r bal; D)⌋, is 98,
+859, and 98, respectively. We perform a grid search over cache ratios and sample-concurrency limits
+around these model-derived reference points. Figure 3 summarizes the resulting makespans.
+Joint operating region.Under FCFS scheduling, the model-derived operating points yield
+makespans close to the best measured values across all three workloads, leaving only modest
+room for further improvement through local search. The analytical capacity model abstracts away
+allocation granularity and runtime fragmentation. Nevertheless, these results show that it provides
+a simple yet effective heuristic for jointly </blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We compare FCFS, SGLang&#x27;s native longest prefix match (LPM) and depth-first search weighting
+(DFS-weight), and routing-prefix scheduling on a single TP4 worker using the same inference-only
+workloads. We fix the cache ratio at the model-derived balanced allocation and vary sample
+concurrency to evaluate scheduling performance under low, moderate, and high cache pressure.
+Policy settings are provided in Appendix A.1.
+Performance under cache pressure.Figure 6 compares complete-batch makespans. At low
+concurrency, makespans are generally close across scheduling policies, consistent with limited cache
+competition and little queueing, leaving relatively few opportunities to benefit from reordering
+requests. At the two highest tested concurrency levels, all three cache-aware policies achieve shorter
+makespans than FCFS across the three workloads. Together with the cache-reuse </blockquote></details></li><li><strong>Contribution clarity — page 16</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We compare SGLang&#x27;s native cache-aware routing (CA), native consistent hashing (CH), and LBCH
+on two TP4 workers using the same inference-only workloads. All workers use routing-prefix
+scheduling, and the cache ratio and sample-concurrency limit are kept fixed across routing policies
+within each workload. The workload-specific configurations and policy parameters are listed in
+Appendix A.1.
+Batch makespan and cache reuse.Figure 8 shows that LBCH achieves the shortest measured
+makespan on all three workloads, with reductions of 1.5%–13.6% relative to CA and 1.9%–3.8%
+relative to CH. Figure 9 compares cache reuse and new-prefill work. Cache reuse rates are similar
+across policies within each workload (98.4%–98.8% on SWE, 86.2%–87.2% on BFCL, and 95.2%–
+95.7% on WideSearch), and LBCH does not consistently minimize new-prefill work. Therefore,
+similar cache reuse does not necessarily </blockquote></details></li><li><strong>Contribution clarity — page 18</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Using the replay framework in Section 5.1, we evaluate capacity separation and CAAS under
+constrained environment-execution capacity on historical trajectories from MCP-Atlas (Bandi et al.,
+2026), whose tasks rely on external MCP services that may degrade under high concurrency or
+encounter upstream rate limits. The inference deployment uses two TP4 workers with routing-
+prefix scheduling and LBCH. Guided by the capacity model in Section 3.1, we use CS = 50 as the
+inference-side admission setting. To isolate the effect of capacity separation, we compare unified
+admission (CS =C E) with decoupled admission at CS ∈ {10, 25, 50} for environment-execution
+limits of CE ∈ {3, 5}, both with FCFS job scheduling. We then compare CAAS with FCFS atCS = 50
+under the same CE, changing only job ordering while keeping the inference configuration and
+recorded workload unchanged. Configuration details </blockquote></details></li><li><strong>Contribution clarity — page 20</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We conduct live evaluations on BFCL, SWE, WideSearch, and MCP-Atlas using Ling-3.0-Flash
+(124B total and 5.1B active parameters) (Ling Team, 2026a) and Ling-3.1-Flash (560B total and 25B
+active parameters) (Ling Team, 2026b). We omit BFCL-v4 for Ling-3.1-Flash, as scores are nearly
+saturated and we no longer use this benchmark in model development. The two models use two
+TP4 workers on eight H20 GPUs and two TP8 workers on sixteen H20 GPUs, respectively. Within
+each model–workload comparison, we fix the checkpoint, task set, sampling parameters, and
+hardware, varying only cache allocation, sample concurrency, inference scheduling and routing,
+and, for MCP-Atlas, capacity separation and environment-job scheduling. Live makespan includes
+all samples and retry time, with no exclusion of samples that are retried or ultimately fail. For
+BFCL, SWE, and WideSearch, we tune sample concurrency </blockquote></details></li><li><strong>Contribution clarity — pages 20–21</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Baseline-2 304.1 1102.8 11.5 80.4 15.9 12.0 86.0
+Opt 185.1 1045.7 11.0 98.3 16.2 3.3 88.33
+WideSearch Baseline 459.9 415.7 25.0 83.2 8.8 1.7 78.6
+Opt 359.1 430.0 25.1 80.7 17.6 2.5 78.1
+20
+Table 2 reports mean makespan, token counts, cache reuse, worker-load imbalance, and evaluation
+scores over three runs per configuration for the first three workloads, where environment-execution
+capacity is sufficient and does not constrain sample admission. For Ling-3.0-Flash, the optimized
+configuration reduces mean makespan by 28.1% on BFCL, 10.4% on SWE, and 37.5% on WideSearch
+relative to their original baselines. For Ling-3.1-Flash, the corresponding reductions are 20.9% on
+SWE and 21.9% on WideSearch. These results demonstrate that the proposed optimizations scale
+effectively to larger models while still achieving substantial makespan reductions. Stochastic model
+sampling and environment </blockquote></details></li><li><strong>Contribution clarity — pages 21–22</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Opt-FCFS 140.5 12.5 49.8 54.4 80.9
+Opt-CAAS 128.5 11.5 35.3 38.6 81.3
+For MCP-Atlas, Table 3 reports mean results over three 500-task runs per configuration, evaluating
+the integrated inference and environment optimizations under constrained environment capacity.
+Relative to the unified-admission baseline, inference-side optimizations and capacity separation
+(Opt-FCFS) reduce mean makespan from 466.1 to 168.2 minutes (63.9%) for Ling-3.0-Flash and
+from 333.5 to 140.5 minutes (57.9%) for Ling-3.1-Flash, with environment capacity unchanged for
+21
+each model. Mean in-flight inference calls increase from 1.2 to 7.3 for Ling-3.0-Flash and from 1.6 to
+12.5 for Ling-3.1-Flash, consistent with more inference work being available while other trajectories
+await environment interaction.
+Compared with Opt-FCFS, Opt-CAAS further reduces mean makespan by 3.1% for Ling-3.0-Flash
+and 8.5% for </blockquote></details></li><li><strong>Contribution clarity — page 22</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Ling-3.0-Flash and Ling-3.1-Flash, respectively,
+compared with 10.1 and 7.9 under the baseline. When matched by task ID, the Opt-CAAS tail tasks
+also require more turns in baseline runs. This difference helps explain why Opt-CAAS can finish
+the batch much earlier while taking longer to complete its final 5%, so L5 alone should not be used
+to compare overall execution efficiency across different admission policies.
+Across the evaluated model–benchmark combinations, evaluation scores remain aligned between
+the baseline and optimized configurations, indicating that the efficiency gains do not come at the
+expense of response quality.</blockquote></details></li><li><strong>Contribution clarity — page 22</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Although this work focuses on batch makespan in LLM training and development workflows,
+its underlying principles may extend to other agent workloads. For example, in personal-agent
+services, workload-aware cache allocation, RP scheduling, and LBCH routing could preserve
+cross-turn reuse while supporting concurrent users. These mechanisms could reduce prefix recom-
+putation and shorten the prefill component of TTFT. Reducing redundant prefill may also help
+reduce TPOT by leaving more capacity for ongoing decoding. Separating sample admission from
+environment-execution capacity could let ready trajectories use GPUs while others wait for tools
+or external services. In workflows with parallel subagents, the chain-advancing principle behind
+CAAS could inform tool-job scheduling to advance subagents that delay downstream aggregation
+or overall task completion.
+Many directions remain for </blockquote></details></li><li><strong>Contribution clarity — page 25</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table A1 lists the inference-only workloads. The SWE replay set contains 289 trajectories because only
+successful historical executions were collected; failed executions were excluded. Selected SWE trajectories
+have long contexts and deep chains; BFCL lengths vary substantially and include single-turn trajectories to
+evaluate our methods on short trajectories; WideSearch repeatedly invokes inference for broad information
+seeking (Khandpur et al., 2025; Patil et al., 2025; Wong et al., 2025). Replay measures execution efficiency for
+these recorded workloads; it does not evaluate semantic correctness or cover all failures and retries.
+Table A1Historical inference-only replay workloads. Output totals are from the routing replay runs. Live task counts are
+reported separately in Table A2.</blockquote></details></li><li><strong>Contribution clarity — page 25</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Environment-capacity settings.MCP-Atlas (Bandi et al., 2026) tasks depend on external MCP services,
+which may degrade under high concurrency or encounter upstream rate limits such as HTTP 429 errors. The
+runner configuration referenced for these experiments defaulted to five concurrent tasks.1 This motivates
+evaluating constrained environment-execution settings, rather than assuming that environment capacity
+grows with inference capacity. We report results atCE ∈ {3, 5}.
+Replay configuration.Section 5.3 uses 495 successful historical trajectories with recorded environment
+responses and job service times. Two TP4 workers use a cache ratio of r= 0.14, routing-prefix scheduling,
+and LBCH routing. CAAS uses a time-band width of B= 30 seconds and an inference-duration bucket width
+of∆ I =1 second. Compared replay runs keep the model, hardware, and recorded workload fixed.</blockquote></details></li><li><strong>Contribution clarity — pages 25–26</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Both models enable thinking mode and use a maximum context length of 256K tokens in the live experiments.
+Table A2 summarizes the task sets and operating points.
+For MCP-Atlas, the baseline uses unified admission with CS =C E = 3. Both Opt variants use the same
+inference configuration and decoupled admission at CS = 50 while retaining CE = 3. They differ only in
+FCFS versus CAAS environment dispatch.
+For the live evaluations in Section 5.4, to use the same load-balance criteria for CA and LBCH, CA sets
+balance_abs_threshold=0 and balance_rel_threshold=1.6666667, while LBCH uses α= 1.25. Live CAAS
+uses the same parameters as the replay experiments:B=30 seconds and∆ I =1 second.
+1See the official MCP-Atlas runner configuration, tool-serving guidance, and Slack API rate limits.
+25
+Table A2Live task sets and operating points. All baseline cache ratios are 0.9. B1 and B2 denote SWE Baseline-1 </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -94,7 +303,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

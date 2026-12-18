@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>WebSearchActions: Harnessing Site Search Endpoints for Agentic and Federated Search</h1>
           <p class="hero-copy">Michael Dinzinger, Saber Zerhoudi, Michael Granitzer</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,213 @@
             <p>LLM agents increasingly search on their own while they solve a task, which is known as agentic search. They usually query one general web search engine, although many websites run their own search, which reaches pages that the general engine misses. We propose to use these site search engines for federated search ov...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The manuscript presents an original, well-executed, and clearly scoped contribution to open-web federated and agentic search. The benchmark and data are released under permissive licenses, methods are described with sufficient technical precision, and the evaluation features appropriate controls and human calibration.</p>
+      <p>The authors transparently report limitations, including reliance on Common Crawl&#x27;s English bias, reliance on LLM annotations and query generation, validation of only 1.6% of declared endpoints, and absence of end-to-end multi-site result merging in agent applications.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-18T18:36:19.331138+00:00.</p>
+        <p>Coverage: 23161 of 23161 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>LLM agents increasingly search on their own while they solve a
+task, which is known as agentic search. They usually query one
+general web search engine, although many websites run their own
+search, which reaches pages that the general engine misses. We
+propose to use these site search engines for federated search over
+the open web and to find them through SearchAction markup from
+schema.org, with which a website declares a URL template for its
+own search. To the best of our knowledge, we are the first to use
+this markup as a source of search endpoints for federated search. As
+a first step, we build WebSearchActions from the latest Web Data
+Commons release (2024), a registry of 7,941,993 declared endpoints
+on 6,713,767 domains, and we test and describe with an LLM a
+core of 130,484 sites with a working endpoint. Web search misses
+much of their content: on average, 64% of a site&#x27;s own </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>top-10 search
+results are missing from Brave web search restricted to that site.
+We also release a benchmark for site selection, the federated-search
+task of choosing the right site for an information need, with 586
+queries and validated LLM relevance labels. On it, an LLM reranker
+reaches an nDCG@10 of 0.669, while the word-matching baseline
+BM25 reaches only 0.276.
+CCS Concepts
+•Information systems→Information retrieval.
+Keywords
+Site Search, schema.org, SearchAction, Federated Search, AI Agents</blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Preprint Michael Dinzinger, Saber Zerhoudi, and Michael Granitzer
+and removed that feature in November 2024 [9], but the markup
+remains on the web, and Web Data Commons (WDC) extracts it
+from the Common Crawl web archive [13, 24]. To the best of our
+knowledge, we are the first to use this markup as a source of search
+endpoints for federated search. We see this as a first step towards
+truly federated search over the open web and make three contribu-
+tions:
+• WebSearchActions, a registry of 7.9 million declared site
+search endpoints, with a validated core of 130k working and
+annotated sites (Sections 3 and 4).1
+• Asite-selection benchmarkwith 586 queries, whose rele-
+vance labels come from LLM judges that we validate against
+human and Claude Opus labels, together with a tool that
+judges new runs (Section 5).2
+• A publicsearch serviceon the registry. 3 On its website, a
+person states a </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Source and extraction.We start from the SearchAction subset of
+the latest WDC schema.org release (2024), which WDC extracted
+from the October 2024 Common Crawl [24]. From its 2,194 files we
+extract 10,081,308 SearchAction records, each with its URL template,
+the website URL and the declared language (inLanguage).
+Global de-duplication.Many records describe the same endpoint,
+so we group them intosites. A site is one pair of a registrable
+domain and a normalised template, where the registrable domain
+is the part of a host name that an owner can register (such as
+example.co.uk), as given by the public-suffix list. We skip 434,155
+records without a usable template and group the rest into 7,941,993
+sites on 6,713,767 registrable domains. We release this full registry
+as declared, without fetching the endpoints.
+Core selection.We validate and annotate acoreof two sets of
+sites. Thepopularset </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>holds sites whose registrable domain is in
+the Tranco top 1M [ 11], a research ranking of the most popular
+domains. Because platform domains carry thousands of sites, we
+keep at most three sites per domain (those with the most records),
+which leaves 186,776 sites. Therandomset is a uniform sample of
+50,000 sites, drawn with a fixed seed. The two sets share 1,187 sites,
+so the core has 235,589 sites. Claims about the full registry use only
+this uniform sample.
+Stage 1: endpoint test.For each core site, the crawler fetches the
+homepage and the template filled with the test query websearch-
+actions. It obeys robots.txt (RFC 9309) on every redirect hop and
+skips sites whose robots.txt cannot be reached. An endpointworks
+if both requests end in HTTP 200 after at most five redirects.
+Stage 2: annotation.For each site with a working endpoint, the
+LLM gemma4-31b-it (temperature 0) reads the </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>record together with
+the homepage title, meta description and main text, and returns
+a genre, topics, items, search steps and a short description, all
+in English (Figure 1 shows an excerpt). The genre comes from
+a fixed list of 26 labels. We map the 4 answers outside the list to
+the matching label. The 130,484 sites whose annotation is complete
+form thevalidated core.</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>WebSearchActions: Harnessing Site Search Endpoints for Agentic and Federated Search Preprint
+Table 2: Largest genres (top four per core set) and declared
+languages of the validated core, in % of the 31,574 random
+and 99,515 popular sites.
+Genre Rand. Pop. Language Rand. Pop.
+Business 16.9 9.2 English 35.9 43.3
+Shops 9.5 9.4 German 8.2 4.8
+Education 4.5 10.5 French 7.3 4.3
+Technology 1.9 9.7 Spanish 5.2 4.5
+Home &amp; trades 7.5 1.1 Other 25.3 19.9
+Health 7.3 3.7 None 18.1 23.1
+of the declared endpoints work (95% CI [62.7, 63.6], Table 1). The
+largest loss comes from sites whose robots.txt returns an error or
+no response. Once the crawler may fetch the search URL, the site
+nearly always answers: 31,574 of 33,707 random sites (93.7%) return
+HTTP 200. HTTP 200 is, however, a lower bar than a working
+search: 20 of the 100 sites in the coverage sample below ignore the
+query.</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>A site&#x27;s own search is only worth querying if it finds content that
+a web search engine does not. To test this, for 100 random sites,
+we sent the same queries to the site&#x27;s own search and to the Brave
+Search API restricted to the site with the site: operator, and we
+compared the site&#x27;s top 10 results with Brave&#x27;s top 20. We could
+read the result pages of 62 of these sites. On average, 64% (95%
+CI 56–71%) of a site&#x27;s results do not appear in Brave&#x27;s results, and
+60% (52–68%, 61 sites) with queries that an LLM wrote in the site&#x27;s
+language.</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The benchmark has 586 queries. 300 of them are real English queries:
+all 75 of TREC FedWeb 2014 [ 5] and 225 ORCAS-I queries [ 1, 4]
+that are not navigational, that is, they do not name a site. The
+other 286 are information needs in 44 languages, which gemma4-
+31b-it wrote from the homepage text of held-out sites. For such a
+need, we exclude all sites on the registrable domain of its source
+site, so that a selector cannot simply find the source again. Each
+Table 3: Site selection: nDCG@10 with 95% bootstrap confi-
+dence intervals in brackets (leading zero dropped), per core
+set or query source;𝑛is the number of scored queries.
+Slice (𝑛) Popularity BM25 Dense Rerank
+All (583) 0.193[.176,.212]0.276[.256,.299]0.503[.480,.527]0.669[.650,.689]
+Popular (581) 0.199[.182,.217]0.272[.250,.295]0.506[.484,.528]0.662[.644,.682]
+Random (507) </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>0.276[.251,.301]0.276[.252,.301]0.507[.479,.533]0.649[.623,.673]
+Real (298) 0.217[.193,.243]0.287[.259,.314]0.476[.449,.506]0.677[.653,.701]
+Generated (285) 0.168[.145,.194]0.264[.233,.298]0.531[.497,.566]0.661[.632,.690]
+site is represented by a short document: the homepage title and
+meta description together with the LLM annotation (Section 3 and
+Figure 1).
+We compare four selectors.BM25[ 19] ranks sites by word
+matching (𝑘1 = 1.2,𝑏= 0.75, no stemming).Denseretrieval em-
+beds queries and site documents as vectors with Octen-Embedding-
+8B [15] and ranks sites by cosine similarity.Rerankre-scores the
+union of the BM25 and dense top 50 with the LLM reranker Qwen3-
+Reranker-4B [26]. The baselinePopularityorders the BM25 top
+50 by Tranco rank, unranked sites last. All selectors use library
+defaults, and none is tuned on the benchmark.</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We judge apool: the top 10 of the four selectors and of the six runs
+with other site representations at the end of this section, 33,075
+query–site pairs in total. Three open-weight LLM judges from three
+model families (gpt-oss-120b, DeepSeek-V4-Flash, Mistral-Medium-
+3.5) rate each pair on a 0–3 scale; the final label is the grade that
+at least two judges give, or else the median. None of the judges
+is the annotation model. Our main measure is nDCG@10, which
+rewards relevant sites near the top of the ranking (gain2ℓ− 1for
+labelℓ). A site outside the pool counts as not relevant, which can
+only lower the score of a run that was not pooled. We give 95%
+bootstrap confidence intervals over queries and compare runs with
+two-sided paired randomization tests, with the Holm correction
+when several runs are compared with one baseline. We skip queries
+without any relevant judged site, leaving 583 </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>of 586.
+We check these labels against two independent references on a
+fixed sample of pooled pairs: Claude Opus 5.5 with the same prompt
+labels 200 pairs, and an IR expert labels 100 of them. The judge
+majority agrees with Opus at a quadratic-weighted Cohen&#x27;s𝜅 of
+0.812 [0.765, 0.848] and with the expert at 0.685 [0.573, 0.787]. Both
+values pass 0.6, a common bar for substantial agreement, and the
+judges agree with the expert more than Opus does (0.600). Because
+the annotation feeds both the selectors and the judges, a judge could
+reward its wording rather than the site&#x27;s content, but Opus labels
+100 pairs from the raw homepage as it does from the annotation
+(𝜅=0.949, as high as two runs with the same view, 0.930).</blockquote></details></li><li><strong>Contribution clarity — pages 3–4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 3 shows a clear order: rerank is best, followed by dense,
+BM25 and popularity. Each step from BM25 to dense and from
+dense to rerank is significant on both core sets (𝑝&lt; 0.001, paired
+randomization test, one comparison each). On the real queries,
+3
+Preprint Michael Dinzinger, Saber Zerhoudi, and Michael Granitzer
+whose wording gemma4-31b-it cannot share with its annotations,
+the order is the same. BM25 fails mainly on vocabulary mismatch,
+for example on non-English queries against English annotations
+(0.197 vs 0.319).
+The order holds when a single judge replaces the majority label
+(rerank 0.650 to 0.690) and when we keep only one site per popular
+domain. A run left out of the pool loses 0.040 to 0.127 nDCG@10,
+so new runs need the judging tool that we release.
+Site representation.The LLM annotation pays off. With raw home-
+page text instead (title, meta description, first 1,500 </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>characters of
+the main text), nDCG@10 falls by 0.079 for dense and by 0.088 for
+rerank. With query-based sampling [2], which describes a site by
+the results of two probe queries to its search (only 57.8% of sites
+return any), it falls by 0.147 and 0.180. All drops are significant
+(𝑝Holm &lt;0.001), and BM25 changes least (0.015 and 0.040).</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>A vailability.The registry, the benchmark (queries, site documents,
+runs, judgments and judge prompt) and the code are on Hugging
+Face under CC BY 4.0 and on GitHub under the MIT licence. The
+licence covers our own work. The search service uses the BM25
+selector, the fastest one. Releases are versioned, and we plan to
+rebuild the registry from each new WDC release. The code fills in
+the real queries from the original TREC FedWeb and ORCAS-I files.
+Ethical use.Our crawl obeys robots.txt and sends at most one
+request per second to each host, and agents that query many sites
+should do the same. Result pages are third-party content, so agents
+should treat their text as data, not as instructions. The release holds
+no page body text and no data about visitors, and owners can ask
+us to remove their site.
+Limitations.Common Crawl and WDC favour English (42.7%
+of pages [3]), and the registry </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>inherits this bias. LLMs write the
+annotations, the generated queries and the labels. Opus found 88%
+of genres and 98% of descriptions fully right on 100 random sites,
+but the generated queries are not checked. The coverage gap rests
+on one web search engine (Brave).</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>WebSearchActions is a first step towards truly federated search
+over the open web: it turns the SearchAction markup that websites
+declare into a registry of site search endpoints that agents can
+select and call. Site search is worth calling, since on average 64% of
+a site&#x27;s top results are missing from site-restricted web search, and
+choosing the right site is hard for word matching (nDCG@10 0.276)
+but much easier for an LLM reranker (0.669). The step is small: we
+validate and describe only 1.6% of the declared sites, and we do
+not yet merge results across sites or measure what agents gain. In
+future work, we will extend validation and annotation to the full
+registry, merge results and evaluate agents end to end, and we hope
+to start a discussion about federated site search.</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +279,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

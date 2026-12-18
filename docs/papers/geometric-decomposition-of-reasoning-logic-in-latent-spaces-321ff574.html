@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>Geometric Decomposition of Reasoning Logic in Latent Spaces</h1>
           <p class="hero-copy">Ziwen Zhao, Haowei He, Shuangyong Song, Menglin Yang</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,459 @@
             <p>Latent chain-of-thought (CoT) reasoning methods train LLMs to reason with continuous latent states, reducing language CoT tokens to a small fixed budget. However, many latent reasoning methods rely solely on outcome-rewarding objectives which mainly supervise whether the latent chain reaches an answer state while gi...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The manuscript presents a rigorous theoretical and empirical analysis of geometric collapse in continuous latent reasoning, introducing an effective and well-motivated auxiliary loss. The experimental design includes appropriate baselines, ablation studies, and diverse architectural tests, meeting standards for scientific publication.</p>
+      <p>The authors clearly acknowledge that internal latent reasoning steps cannot yet be faithfully decoded back into coherent explanatory natural language text. They also discuss edge cases where leading singular values are nearly degenerate, and the dependency on minimum chain lengths (r &gt;= 2) for the orthogonal objective.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-18T18:36:37.396573+00:00.</p>
+        <p>Coverage: 103095 of 103095 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Latent chain-of-thought (CoT) reasoning methods train LLMs to reason with contin-
+uous latent states, reducing language CoT tokens to a small fixed budget. However,
+many latent reasoning methods rely solely onoutcome-rewarding objectiveswhich
+mainly supervise whether the latent chain reaches an answer state while giving little
+guidance to the reasoning space itself. In this paper, we study latent reasoning from
+the perspective ofglobal reasoning geometry. Based on compact singular value
+decomposition, we introduce ageometric decompositionof the latent reasoning
+chain, separating the reasoning space into the principal direction and the orthogonal
+subspace. We empirically connect the two geometric objects with different aspects
+of reasoning logic: the principal direction is associated with the core logical form,
+while the orthogonal subspace is associated with semantic transitional logic </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>in
+reasoning. Furthermore, we propose ageometric decomposition-based auxiliary
+objectivefor distillation-based latent reasoning. It aligns the latent reasoning chain
+with the language CoT&#x27;s principal direction, and uniformly expands the latent
+reasoning chain in the orthogonal subspace. We theoretically and empirically show
+that outcome-rewarding models can lead to ill-conditioned reasoning as interme-
+diate states converge to an &quot;ideal exit&quot; in the reasoning space, which harms the
+reasoning ability on difficult problems. In contrast, our geometric decomposition-
+based objective alleviates the latent chain convergence, expands the orthogonal
+subspace and provides richer reasoning information for answer decoding. Ex-
+periments on Llama 3 and Qwen 3 models show 12.7%–35.5% average Pass@1
+relative improvements over outcome-rewarding methods on difficult mathematical
+reasoning settings, </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Preliminary.Latent reasoning replaces the discrete language CoT with a sequence of continuous
+latent states. Starting from the question, the model performs fixed K≥2 latent forward passes and
+obtains an ordered sequence of latent reasoning states Z= (z 1, . . . , zK). We call this alatent chain.
+Let its row matrix form be Z= [z ⊤1 ;. . .;z⊤K]∈R K×d. We also define the latent chain for original
+language CoT following Li et al. (2025a); Wen et al. (2026); Alvarez &amp; Baheri (2026): we split the
+CoT text into sentences, and take the mean-pooled latent states of tokens in the k-th sentence as zk.
+This treats natural language sentences as coherent logical units for the following empirical studies.
+Geometric Decomposition.Prior work suggests that the link between reasoning logic and rep-
+resentation geometry, including the intrinsic dimension, curvature and spectrum (Lee et al., 2025;
+Zhou et </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>al., 2026; Li et al., 2025c), is a central question for understanding and improving reasoning.
+Motivated by this view, we use the spectrum of a latent chain to analyze the geometry of latent
+reasoning, and introduce the following decomposition.
+Main takeaway: geometric decomposition of the latent reasoning chain
+By compact SVD on the centered row matrix of the latent chain Z−1 K ¯z⊤ =UΣV ⊤ =∑︁r
+i=1 σiuiv⊤i , where ¯z:=∑︁Kk=1 zk/K, 1K is the all-one vector, r is the rank of the centeredmatrix, and σ1 ≥ · · · ≥σr &gt;0 are the singular values, we decompose the reasoning space
+V ⊂Rd into theprincipal directionV → and itsorthogonal (complement) subspaceV ⊥:
+V=V → ⊕ V⊥,V → := span{v1},V ⊥ := span{v2, . . . , vr}={a∈ V:v ⊤1 a= 0}(1)
+Next, we empirically analyze the connection between geometric decomposition and reasoning logic.</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The principal direction V → captures the direction along which the latent chain moves the most in the
+reasoning space. We discuss some relative details in §E.1. We conjecture that the principal direction
+represents the &quot;main reasoning thread&quot;, which is the overall reasoning logic that can be shared
+by a group of similar problems, and it is expected to be less sensitive to shallow, logic-unrelated
+perturbations such as scenarios, numbers and entities. At the same time, different reasoning threads
+can induce different principal directions, even when they solve the same set of questions.
+We conduct a mathematical reasoning experiment to demonstrate the connection above. For each
+question sample, we first perturb its shallow semantics (scenarios, numbers and entities) and construct
+10 questions thathave different answers but can be solved with the same deduction process. We also
+design two </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>different reasoning templates that can both solve these 10 questions correctly. An example
+is shown in Table 1. We construct three question groups from GSM8K (Cobbe et al., 2021), and mix
+them with another 100 unrelated questions from the dataset. Finally, we apply principal component
+analysis (PCA) to the embeddings of all samples jointly, and visualize the reasoning subspaces of the
+selected question groups. To compensate for possible bias introduced by dimensionality reduction,
+we also report themean resultant length(MRL) (Rayleigh, 1880), which measures how strongly the
+principal vectors concentrate around a certain direction in the original high-dimensional space.
+Figure 2(a) shows the latent chains and their principal directions under reasoning template 1. Within
+each question group, the principal directions are highly parallel, while the control group is scattered in
+3</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>chain clusters with the same questions but different reasoning templates.
+Two principal-direction clusters point toward different directions whose angular separation varies
+across question groups. See§B.1 for more results.
+the latent space. The MRL of each question group is also much higher than that of the control group,
+showing that the principal vectors concentrate around a common direction. We thus suggest thatthe
+direction can be connected with the reasoning logic shared within each group.Figure 2(b) further
+adds the latent chains under reasoning template 2. Although the two sets of chains correspond to the
+same questions and answers, the two principal-direction clusters point toward different directions.
+Such separation reflects to the difference between the two reasoning logic, further supporting our
+suggestion above.
+These results empirically connect the principal direction </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The orthogonal subspace V ⊥ is the orthogonal complement of V →. While V → captures the core
+logical form of a latent chain, V ⊥ can be viewed as carrying residual reasoning logic beyond it.
+It may include linguistic transitions between reasoning steps such as scenario grounding, strategy
+shifts and self-correction. Prior work suggests that such reflective ability is important for open-ended
+reasoning (Lee et al., 2026; Cheng et al., 2026). Despite not being included in the logical form, the
+semantic logic in the orthogonal subspace may also affect how the reasoning process unfolds.
+To investigate which semantic logic contributes to the displacement inV ⊥, we embed correct language
+CoTs generated by different models on MATH (Hendrycks et al., 2021), and measure the orthogonal
+displacement of each local reasoning step. Inspired by Dong et al. (2026); Wen et al. (2026); Lee
+et al. (2026), </blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>we manually group sentence-level logical pivots into five types:
+4
+Preprint
+#CoT
+steps
+Clarification Inference Transition Verification Conclusion
+Clarification Inference Transition Verification Conclusion
+5
+24
+43
+62
+81
+100Orthogonal displacement
+Top 10%
+Top 30%
+Top 50%
+All
+Bottom 50%
+Bottom 30%
+Bottom 10%
+12.0% 6.9% 40.6% 11.1% 29.5%
+14.5% 7.7% 30.8% 19.4% 27.6%
+19.6% 11.4% 24.7% 20.4% 24.0%
+21.0% 22.2% 15.7% 20.3% 20.8%
+22.2% 30.9% 8.4% 20.2% 18.3%
+21.2% 33.3% 6.8% 18.7% 20.1%
+21.6% 32.2% 3.3% 15.9% 26.9%
+(a) (b)497 525 370 480 491 Orthogonal displacement
+Figure 3: Different semantic logic types have different orthogonal displacement (MATH;
+ Llama
+3.1-8B-Instruct).(a)Distribution of orthogonal displacement grouped by logical pivots. Transitions
+have the highest median, and inferences cluster at lower values.(b)A closer look: proportion of
+pivots among reasoning steps with different </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>levels of orthogonal displacement. From the top 10% to
+the bottom 10%, transition pivots decrease from 40.6% to 3.3%, while inference pivots increase from
+6.9% to 32.2%. This indicates that semantic transitions play a more important role in the orthogonal
+subspace than inferences. See§B.2 for more results.
+• Clarification: steps that restate the goal or ground the current condition in the problem statement,
+including sentences with &quot;I need to&quot;, &quot;the question is&quot;, and &quot;looking at&quot;.
+• Inference: steps that derive a new intermediate consequence or carry out calculation, including
+sentences with &quot;now&quot;, &quot;let me calculate&quot;, &quot;so we have&quot;, and &quot;this means&quot;.
+•Transition: steps that redirect the reasoning path, including sentences with &quot;but&quot; and &quot;however&quot;.
+• Verification: steps that check, verify, or correct a previous derivation, including sentences with
+&quot;check&quot;, &quot;double-check&quot;, &quot;verify&quot;, and </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>&quot;make sure&quot;.
+• Conclusion: the final steps that produce the answer,e.g., &quot;I think that&#x27;s it&quot;, &quot;the answer should
+be&quot;, and &quot;now produce final answer&quot;.
+Figure 3 reports the statistical results. It indicates that different semantic logic types show different
+magnitudes of displacement in V ⊥. An obvious example is thattransition, which often redirects
+to another reasoning branch, has the strongest orthogonal displacement; whileinference, which
+is more tightly tied to the logical form, has the weakest displacement. This suggestsa positive
+association between the orthogonal subspace and semantic transitions in reasoning. Although it
+is hard to assign each logic type to a specific orthogonal direction, this result indicates that orthogonal
+exploration in latent chains should not be overlooked for complex reasoning.</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>latent chain. For both Latent-LM with or without
+answer distillation, the spectral masses are dominated byλ 1 whileλ 2–λ5 are strongly suppressed.
+give little guidance on the latent reasoning process. As a result, the model struggles to understand the
+reasoning space, which may end up taking the easy way out:intermediate reasoning states crowd
+near an exit that leads to the answer space.
+We first theoretically show that any differentiable, convex outcome-based latent SFT objective pushes
+intermediate latent states toward an &quot;ideal exit&quot;. The latent chain converges near this point, which
+geometrically appears as a crowding of intermediate states around the exit.
+Theorem 3.1(Training-time convergence of latent chain).Assume for every sample x, there exists a
+unique ideal &lt;CoT-Exit&gt; state e:= arg min z L(z) with ∇zL(e) = 0. That is, the training loss
+L(z) tends to make the latent chain Z= </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(z i)Ki=1, K≥2 end at e before entering the answer space.
+If L(z) is differentiable and convex over each latent state z∈R d, and its gradient is Lg-Lipschitz
+continuous for any zi, zj ∈ Z ∪ {e}, namely ∥∇zL(zi)− ∇zL(zj)∥ ≤Lg∥zi −z j∥, then, under a
+first-order linear approximation to the Transformer architecture:
+(1) For anyz k ̸=e,k= 2, . . . , Kwe have
+∥z(t+1)k −e∥ 2 ≤ ∥z(t)k −e∥ 2 −η
+(︃ 2
+Lg
+−η
+)︃
+∥∇zL(z(t)k )∥2
+⏞ ⏟⏟ ⏞
+≥0
+(3)
+where the learning rate0&lt; η &lt;2/Lg.
+(2) Theℓ 2 distance from each statez k, k̸= 1toeconverges to zero as training steps increase.
+See §A.1 for the proof. Note that we do not include the&lt;CoT-Entrance&gt; state z1 in the statements
+since z1 is mainly determined by the question rather than the reasoning process. Under the condition
+in Theorem 3.1, both Latent-LM and answer distillation losses push latent states toward e. This exit
+does not necessarily map to the </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>correct answer anchor; see§B.3 for more analyses of this issue.
+We capture the latent state trajectories of models fine-tuned by (1) Latent-LM and (2) Latent-
+LM + answer distillation for fixed training steps in Figure 4. They indicate that, except for
+&lt;CoT-Entrance&gt;, the latent states crowd inside a very small neighborhood.
+Spectral collapse.The convergence of the latent chain indicates a collapsed reasoning space. It has
+large spectral mass along the entrance-to-exit direction, while the masses in the orthogonal directions
+are strongly suppressed. The theorem below quantifies the extremely long-tailed orthogonal spectrum.
+Theorem 3.2(Collapse of the orthogonal subspace).Let Z be a latent chain that converges to the
+ideal &lt;CoT-Exit&gt; state e, with ∥zk −e∥ ≤εfor k= 2, . . . , Kwhere 0≤ε &lt;∥z 1 −e∥ . Denote
+the average state by ¯z:= 1K ∑︁Kk=1 zk, the covariance matrix by Cov(Z) := 1K </blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>∑︁Kk=1(zk −¯z)(zk −
+¯z)⊤, and its eigenvalues byλ 1 ≥λ 2 ≥ · · · ≥0. Then we have
+∑︂
+i≥2
+λi ≤ Kε 2
+(∥z1 −e∥ −ε)2 λ1 (4)
+See §A.2 for the proof. Figure 4 shows the spectrum of outcome-rewarding latent reasoning: the
+spectral masses are dominated by λ1 while the remaining eigenvalues λ2–λ5 are strongly suppressed.
+6
+Preprint
+Geometrically, the chain is almost straightened, implying that the model tries to jump to a conclusion
+from the first latent step, instead of a step-by-step reasoning. This could harm the expressivity of
+reasoning models especially on difficult problems.</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To tackle the issues in outcome-rewarding SFT, we utilize geometric decomposition for a more
+geometrically interpretable self-distillation objective. We first discuss the two aims of the proposed
+method, and then show how they are naturally combined into a single spectral objective.
+1st aim: principal direction alignment. This aimaligns the student&#x27;s exploration strength on the
+teacher&#x27;s principal direction. Specifically, it matches the student&#x27;s spectral mass along teacher&#x27;s
+principal direction to that of the teacher itself. The purpose is twofold. (1) It encourages the student
+latent states toward the direction associated with the main reasoning thread. (2) Rather than forcing
+the student&#x27;s principal direction to match the teacher&#x27;s, aligning principal spectral masses leaves room
+for student&#x27;s exploration in orthogonal directions, which will be explained in the 2nd aim.
+We first </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>compute the centralized compact SVD as Zt −1 Kt ¯z⊤t =U tΣtV⊤t and Zs −1 Ks ¯z⊤s =
+UsΣsV⊤s . Then, the teacher&#x27;sprincipal spectral massis defined as:
+m→t := λt,1tr(Σ2t )/Kt +ε 1 (5)
+where λt,1 is the largest eigenvalue of teacher covariance and ε1 is a small constant in case of very
+short CoT samples. Denote by λ→s,t :=v ⊤t,1 VsΣ2sV⊤sKs vt,1 the eigenvalue of the student covarianceprojected to the teacher&#x27;s principal direction. Then, theeffective principal spectral massof Zs
+projected toZ t is
+m→s→t := λ→s,ttr(Σ2s)/Ks +ε 1 (6)
+And the alignment loss is defined between the two spectral masses:
+L→ :=m →t log m→tm→s→t ≡ −m→t logm →s→t (7)
+where the equivalent form drops the teacher-only term m→t logm →t as teacher gradients are stopped.
+2nd aim: orthogonal subspace uniformization(for r≥2 samples only). Unlike the 1st aim,
+we do not align the student&#x27;s orthogonal subspace to the teacher&#x27;s </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>as its orthogonal masses are
+less stable and may introduce noise. Instead, weuniformly expand the student chain over the
+effective dimensions in the teacher&#x27;s orthogonal subspace. Specifically, we use the same form
+as the alignment loss but align the student&#x27;s orthogonal spectral masses with a uniform target. This
+encourages the student chain to explore more dimensions and counteracts spectral collapse.
+We first define thetarget spectral massesby distributing the remaining masses equally over the r−1
+effective dimensions:
+m⊥t,1 =m ⊥t,2 =· · ·=m⊥t,r−1 := 1−m →tr−1 (8)
+and define the student&#x27;seffective orthogonal spectral masses m⊥s→t,i as the eigenvalues
+λ⊥s→t,1, . . . , λ⊥s→t,r−1 of the student covariance projected to the teacher&#x27;s orthogonal subspace
+(I−v t,1v⊤t,1) VsΣ2sV⊤sKs (I−v t,1v⊤t,1), that is,
+m⊥s→t,i := λ⊥s→t,itr(Σ2s)/Ks +ε 1 +ε 2 (9)
+whereε 2 is a small constant in case of </blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>zeroλ ⊥s→t,i. Thus, the orthogonal uniformization loss is
+L⊥ :=
+r−1∑︂
+i=1
+m⊥t,i log m⊥t,im⊥s→t,i ≡ −r−1∑︂i=1 m⊥t,i logm ⊥s→t,i (10)
+7
+Preprint
+Overall geometric decomposition objective.We normalize the spectral masses to form two
+probability distributions in the effective dimensions of the teacher space:
+qt := [m→t , m⊥t,1, . . . , m⊥t,r−1], q s := [m→s→t, m⊥s→t,1, . . . , m⊥s→t,r−1](11)
+We then combine the two aims into a simple Kullback–Leibler (KL) distribution matching objective:
+LGD :=L → +L ⊥ =m →t log m→tm→s→t + r−1∑︂i=1 m⊥t,i log m⊥t,im⊥s→t,i ≡D KL(qt∥qs) (12)
+This form follows the standard KL-based distillation (Hinton et al., 2015), so it can be directly used
+as a geometry-aware auxiliary loss without introducing new architectures.
+SFT procedure.During latent SFT, we use LGD as an auxiliary loss for Latent-LM, replacing
+outcome-rewarding distillation losses such as answer </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>distillation. The total loss is
+L=L LM +αL Latent-LM +βL GD (13)
+where LLM is the teacher&#x27;s causal language modeling loss over both the CoT and the answer tokens,
+LLatent-LM is the student loss over answer tokens only, and LGD distills the teacher-chain geometry
+to the student.αandβare coefficients of the two student objectives.
+Training proceeds in five steps. (1) We process each question with its ground-truth CoT and answer
+to compute LLM and extract the teacher chain. (2) Starting from the question, the student performs
+K latent reasoning steps. At each intermediate step, a learnable projector maps the latent state to the
+next input, without decoding into text. (3) The student decodes the answer and computes LLatent-LM.
+(4) Compact SVD is applied to the centered teacher and student chains for LGD. (5) Losses are
+weighted and backpropagated. Gradients from LLatent-LM and LGD propagate </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>answer anchor receives inadequate information about the reasoning space as the latent
+states carry almost only one dimension of it. Conversely, LGD expands the orthogonal directions
+which enrich the information carried by the chain. To formalize, we introduce thecoding rate(Yu
+et al., 2020) in information theory, which estimates the average number of bits needed to encode
+finite samples up to a distortion level ϵ. The following theorem shows that a uniform orthogonal
+spectrum maximizes the coding rate.
+Theorem 3.3(Uniform orthogonal spectrum maximizes coding rate).Define the coding rate of Z as
+R(Z, ϵ) :=12 log det(︃Ir + dKϵ 2 Σ2)︃ (14)
+where the distortion ϵ &gt;0. When the total spectral mass tr(Σ2)/K and the principal spectral mass
+m→ = λ1tr(Σ2)/K are fixed,R(Z, ϵ)is maximized ifλ 2 =· · ·=λr.
+See §A.3 for the proof. This indicates that LGD makes the latent chain carry more information </blockquote></details></li><li><strong>Contribution clarity — pages 8–9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Setup.We mainly use MATH (Hendrycks et al., 2021) and the first 10% subset of NuminaMath-
+CoT (Li et al., 2024a) for mathematical reasoning SFT. Both datasets contain more than 10× longer
+8
+Preprint
+Table 2: Main results. &quot;Latent-LM&quot; refers to the self-distillation-based latent reasoning model with
+textual LM loss for the teacher and Latent-LM loss (2) for the student. Best latent reasoning results
+are inbold. See§C.2 for more results.
+MATH NuminaMath-CoT (10%) CommonsenseQA-CoT
+Pass@1↑Avg. #{T}↓EFF↑Pass@1↑Avg. #{T}↓EFF↑Pass@1↑Avg. #{T}↓EFF↑
+Llama 3.2-1B-Instruct
+CoT-SFT12.18 231.6 0.05 6.41 130.8 0.05 68.06 41.9 1.62
+Latent-LM8.30 6 1.38 12.82 6 2.14 67.73 6 11.29
++ answer distill (Shen et al., 2025)8.02 6 1.34 12.82 6 2.14 67.16 6 11.19
++ answer distill + step decode (Wei et al., 2026)7.58 6 1.26 11.54 6 1.92 67.49 6 11.25
++ principalL → (7) 9.62 6 1.60 14.10 6 2.35 66.83 6 11.14
++ </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>orthogonalL ⊥ (10) 9.10 6 1.52 12.82 6 2.14 72.07 6 12.01
++L GD (12) 9.74 6 1.62 14.10 6 2.35 73.14 6 12.19
+Llama 3.1-8B-Instruct
+CoT-SFT36.04 498.1 0.07 19.23 565.2 0.03 52.25 53.2 0.98
+Latent-LM11.54 6 1.92 14.10 6 2.35 71.66 6 11.94
++ answer distill (Shen et al., 2025)6.40 6 1.07 12.82 6 2.1483.87613.98
++ answer distill + step decode (Wei et al., 2026)5.68 6 0.95 12.82 6 2.14 81.16 6 13.53
++ principalL → (7) 9.54 6 1.59 15.38 6 2.56 71.83 6 11.97
++ orthogonalL ⊥ (10) 10.36 6 1.73 19.23 6 3.21 71.74 6 11.96
++L GD (12) 12.92 6 2.15 19.23 6 3.21 82.31 6 13.72
+Qwen 3-0.6B
+CoT-SFT19.66 287.3 0.07 25.64 345.3 0.07 64.37 58.8 1.09
+Latent-LM9.72 6 1.62 16.67 6 2.78 61.75 6 10.29
++ answer distill (Shen et al., 2025)10.12 6 1.69 19.23 6 3.21 59.62 6 9.94
++ principalL → (7) 11.18 6 1.86 19.23 6 3.21 61.75 6 10.29
++ orthogonalL ⊥ (10) 11.30 6 1.88 15.38 6 2.56 62.49 6 10.42
++L GD (12) 11.62 6 </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>1.94 20.51 6 3.42 63.64 6 10.61
+Qwen 3-8B
+CoT-SFT54.10 398.1 0.14 33.33 442.5 0.08 80.92 55.9 1.45
+Latent-LM27.06 6 4.51 29.49 6 4.92 80.34 6 13.39
++ answer distill (Shen et al., 2025)26.64 6 4.44 28.21 6 4.70 77.81 6 12.97
++ principalL → (7) 20.02 6 3.34 28.21 6 4.70 80.84 6 13.47
++ orthogonalL ⊥ (10) 22.04 6 3.67 26.92 6 4.49 80.34 6 13.39
++L GD (12) 27.62 6 4.60 34.62 6 5.77 81.24 6 13.54
+language CoTs compared with GSM8K. We also evaluate CommonsenseQA (Talmor et al., 2019)
+with ground-truth CoT provided by Shen et al. (2025) for non-mathematical scenarios.
+We evaluate our geometric decomposition-based objective under the self-distillation framework from
+CODI (Shen et al., 2025) and SIM-CoT (Wei et al., 2026). We follow their configurations unless
+otherwise stated, including 6 fixed latent states, LoRA fine-tuning (Hu et al., 2022), the colon token
+in &quot;The answer is:&quot; as the answer </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>observe the following:
+(1)Latent SFT with LGD consistently outperforms outcome-rewarding methods on mathe-
+matical reasoning. LGD improves over Latent-LM and CODI&#x27;s answer distillation by relatively
+12.7%/35.5% on MATH and21.7%/22.3% on NuminaMath-CoT on average. On CommonsenseQA,
+our method reaches the best performance for 3 out of 4 models, suggesting that its geometric advan-
+tage is not limited to mathematical reasoning.
+(2)All latent reasoning models show strong reasoning token efficiency. CoT-SFT often requires
+hundreds of reasoning tokens for better performance, which leads to much lower token efficiency.
+In contrast, latent reasoning models significantly surpass CoT-SFT in token efficiency, suggesting
+much more efficient inference and a lower token cost. Although latent reasoning with LGD still
+underperform explicit CoT, it reaches the best token efficiency among all baselines </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>direction similarity and more diverse chain geometry. See§C.6 for more results.
+(3)Two aims are better than one.Only using L→ may leave latent chain convergence unaddressed,
+and only using L⊥ may not provide a stable reasoning progress. As a result, neither separate
+component gives consistent improvements likeL GD does.</blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>λ1 λ2 λ3 λ4 λ5
+Latent-LM
++LGD, Ours
+4.9×
+11×
+64×
+267×
+25×
+Latent chain spectrum
+100
+101
+102
+103
+104
+Figure 6: Comparison of
+the latent chain spectrum
+(MATH;
+ Llama 3.1-
+8B-Instruct).
+To further inspect the reasoning geometry, we apply PCA to the teacher
+and student chains jointly and visualize them. Some examples are shown
+in Figure 5. We also report the absolute cosine similarity between the
+teacher and student principal directions. Latent-LM and answer distilla-
+tion both show a clear convergence pattern: the latent states collapse into
+an almost straight line which is nearly orthogonal to the teacher principal
+direction. Instead, LGD produces latent chains with richer orthogonal
+structure, as well as making the student principal direction more aligned
+with the teacher. Figure 6 further compares the overall spectrum of la-
+tent chains. With orthogonal subspace uniformization, LGD </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>AIUSE STATEMENT
+This work used the
+ GPT-5 family (OpenAI, 2025), mainly including GPT-5.4, 5.5, and 5.6, as
+research assistants. We list the respective roles of the authors and AI in Table 3. We declare that
+none of the contributions in this work were made solely by AI; all AI-assisted outputs were reviewed,
+verified and revised by the authors; the authors take full responsibility for every part of this paper.
+Table 3: Use of generative AI in this work.
+Activity What the authorsMAINLYdid What AIONLYdid What AI didNOTdoin the slightest
+Research
+ideation
+• Origination of all insights stated in the</blockquote></details></li><li><strong>Contribution clarity — page 17</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Theorem 3.1(Training-time convergence of latent chain).Assume for every sample x, there exists a
+unique ideal &lt;CoT-Exit&gt; state e:= arg min z L(z) with ∇zL(e) = 0. That is, the training loss
+L(z) tends to make the latent chain Z= (z i)Ki=1, K≥2 end at e before entering the answer space.
+If L(z) is differentiable and convex over each latent state z∈R d, and its gradient is Lg-Lipschitz
+continuous for any zi, zj ∈ Z ∪ {e}, namely ∥∇zL(zi)− ∇zL(zj)∥ ≤Lg∥zi −z j∥, then, under a
+first-order linear approximation to the Transformer architecture:
+(1) For anyz k ̸=e,k= 2, . . . , Kwe have
+∥z(t+1)k −e∥ 2 ≤ ∥z(t)k −e∥ 2 −η
+(︃ 2
+Lg
+−η
+)︃
+∥∇zL(z(t)k )∥2
+⏞ ⏟⏟ ⏞
+≥0
+(15)
+where the learning rate0&lt; η &lt;2/Lg.
+(2) Theℓ 2 distance from each statez k, k̸= 1toeconverges to zero as training steps increase.
+Proof.(1) By the first-order property of convex functions:
+L(e)≥ L(zk) +⟨∇ zL(zk),e−z k⟩ ⇒ ⟨∇zL(zk), zk −e⟩ </blockquote></details></li><li><strong>Contribution clarity — page 18</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Theorem 3.2(Collapse of the orthogonal subspace).Let Z be a latent chain that converges to the ideal
+&lt;CoT-Exit&gt; state e, with ∥zk −e∥ ≤εfor k= 2, . . . , Kwhere 0≤ε &lt;∥z 1 −e∥ . Denote the
+average state by ¯z:= 1K ∑︁Kk=1 zk, the covariance matrix by Cov(Z) := 1K ∑︁Kk=1(zk −¯z)(zk −¯z)⊤,and its eigenvalues byλ 1 ≥λ 2 ≥ · · · ≥0. Then we have
+∑︂
+i≥2
+λi ≤ Kε 2
+(∥z1 −e∥ −ε)2 λ1 (24)
+Proof. Let ¯z2:K := 1K−1 ∑︁Kk=2 zk be the average state excluding &lt;CoT-Entrance&gt;. The covari-
+ance ofZcan be decomposed as
+Cov(Z) = K−1K 2 (z1 −¯z2:K )(z1 −¯z2:K )⊤⏞ ⏟⏟ ⏞
+&lt;CoT-Entrance&gt;,rank=1
++ 1K
+K∑︂
+k=2
+(zk −¯z2:K )(zk −¯z2:K )⊤
+⏞ ⏟⏟ ⏞
+Z\&lt;CoT-Entrance&gt;
+(25)
+Both terms are positive semi-definite. Thus,
+λ1 ≥
+(︃ z1 −¯z2:K
+∥z1 −¯z2:K ∥
+)︃⊤
+Cov(Z)
+(︃ z1 −¯z2:K
+∥z1 −¯z2:K ∥
+)︃
+(26)
+≥ K−1K 2
+(︃ z1 −¯z2:K
+∥z1 −¯z2:K ∥
+)︃⊤
+(z1 −¯z2:K )(z1 −¯z2:K )⊤
+(︃ z1 −¯z2:K
+∥z1 −¯z2:K ∥
+)︃
+(27)
+= K−1K 2 ∥z1 −¯z2:K ∥2 (28)
+So </blockquote></details></li><li><strong>Contribution clarity — page 19</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Theorem 3.3(Uniform orthogonal spectrum maximizes coding rate).Define the coding rate of Z as
+R(Z, ϵ) :=12 log det(︃Ir + dKϵ 2 Σ2)︃ (41)
+where the distortion ϵ &gt;0. When the total spectral mass tr(Σ2)/K and the principal spectral mass
+m→ = λ1tr(Σ2)/K are fixed,R(Z, ϵ)is maximized ifλ 2 =· · ·=λr.
+Proof.Sinceλ i =σ 2i /K, the coding rate can be written as
+R(Z, ϵ) =12 log det(︃Ir + dKϵ 2 Σ2)︃ = 12 log r∏︂i=1 (︃1 + dλiϵ2 )︃ (42)
+Because both the total spectral mass and the principal spectral massm→ are fixed, λ1 and the residual
+spectral sum ∑︁ri=2 λi = 1−m→m→ λ1 are also fixed. Thus, we can decompose the coding rate into theprincipal and the orthogonal parts:
+R(Z, ϵ) =12 log (︃1 + dλ1ϵ2 )︃⏞ ⏟⏟ ⏞
+constant
++ 12
+r∑︂
+i=2
+log
+(︃
+1 + dλi
+ϵ2
+)︃
+(43)
+So maximizing R(Z, ϵ)is equivalent to optimizing the second term of the RHS. In this case, R(Z, ϵ)
+is strictly concave with respect to the orthogonal </blockquote></details></li><li><strong>Contribution clarity — page 25</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Tables 8 and 9 report quantitative results trained on GSM8K-Aug and evaluated on GSM8K-Aug and
+GSM8K-Hard, respectively. Unlike our results in Table 2, Latent-LM with only LGD performs worse
+than with outcome-rewarding objectives. We attribute this to two factors. First, the training set of
+GSM8K has only K= 2.6 reasoning steps on average, leaving LGD skipped on many short samples
+as the orthogonal subspace is only defined on chains with r≥2 ,i.e., K≥3 . Second, GSM8K-
+Aug compresses semantic logic in language CoT and only keeps arithmetic expressions, further
+limiting the ability of the proposed method to capture reasoning logic. Despite the two limitation
+factors, they mainly affect short, simple samples. With the compensation of answer distillation, LGD
+remains effective on longer and more complex samples. This complementarity explains why their
+combination achieves the best Pass@1. </blockquote></details></li><li><strong>Contribution clarity — page 25</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>PCCoT (Wu et al., 2025) is a self-distillation-based latent reasoning model that uses Jacobi iteration
+to update all latent states in parallel at each iteration, reducing the number of sequential forward
+passes required for latent reasoning.
+As PCCoT is fully compatible with our geometric decomposition objective, we apply LGD to PCCoT
+to explore its effectiveness in parallel latent reasoning. Following PCCoT&#x27;s implementation details,
+we do not use a projection MLP and use the Smooth-L1 loss for answer distillation. We use 24 latent
+states and 3 extra Jacobi iterations for both settings. Table 10 shows that adding LGD improves
+Pass@1 and EFF on all three models. This indicates our proposed objective also works well with
+parallel latent updates, improving reasoning performance while retaining low inference overhead for
+much longer reasoning chains.
+25</blockquote></details></li><li><strong>Contribution clarity — page 30</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>A key limitation of this work is that the understanding of reasoning logic in latent reasoning models
+remains difficult to verify directly in text. To the best of our knowledge, existing stepwise decoding
+methods such as Wei et al. (2026) decode only mathematical expressions and therefore do not
+reveal semantic logic. The two methods that decode latent states into language CoTs (Shen et al.,
+2026; Zhao et al., 2026) are designed mainly in vision-language settings. More importantly, these
+decoding methods do not guarantee that CoT text decoded from adjacent latent states forms coherent
+reasoning logic. Thus, decoding approaches that disentangle logical form from semantic logic are still
+underexplored for latent reasoning. Consequently, the geometric decomposition currently serves as a
+geometric interpretation of our proposed method; our empirical studies indicate its </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +525,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

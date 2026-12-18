@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>How Complete Must an Environment Be to Train a Capable GUI Agent?</h1>
           <p class="hero-copy">Jingxing Wang, Teng Wang, Xingyu Lou, Zihan Guo, Jun Wang, Weiwen Liu, Weinan Zhang, Jianghao Lin</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,427 @@
             <p>Graphical user interface (GUI) agents are widely trained in executable GUI environments. To lower cost, build environments in batches, and reduce manual effort, each work trades away part of the environment through its construction choices. We describe these choices along three dimensions: reward coverage, the goal-...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The study provides clear conceptual decomposition, exceptionally thorough ablation and mechanism experiments, and well-contextualized empirical validation that explains a non-intuitive finding (why pruning features can improve agent performance). The evidence solidly supports all derived conclusions without unsupported generalizations.</p>
+      <p>The authors explicitly note that experiments are conducted using a single base model (Qwen3-VL-4B-Instruct) within a single simulator platform (MobileGym), and that future work remains to explore transitions modification while preserving alternative task routes.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-18T18:53:31.229059+00:00.</p>
+        <p>Coverage: 60163 of 60163 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Graphical user interface (GUI) agents are widely trained
+in executable GUI environments. To lower cost, build envi-
+ronments in batches, and reduce manual effort, each work
+trades away part of the environment through its construction
+choices. We describe these choices along three dimensions:
+reward coverage, the goal-reaching trajectories the verifier
+rewards; data coverage, the application data the agent is
+exposed to beyond what the task reads or writes; and feature
+coverage, the application features beyond what the task uses.
+Existing works set each dimension on engineering grounds,
+but they do not measure its effect on training. How complete
+must an environment be to train a capable agent, and along
+which dimensions? In MobileGym, we adjust each dimen-
+sion separately, train Qwen3-VL-4B-Instruct, and evaluate
+every policy in the original full environment. A verifier that
+rewards </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>only one reference path lowers success by 10.53
+points, and removing unneeded records also lowers suc-
+cess. Pruning unneeded features instead raises success from
+51.61% to 56.13%, entirely on tasks whose environments
+it left unchanged. The gain reverses when each episode is
+weighted equally and vanishes when only episodes on the
+pruned tasks are balanced. Without pruning, length weight-
+ing there reinforces long detour successes that erode skills on
+other tasks. Following these findings, we build MobileGym-
+Lite, which keeps reward and data coverage complete and
+prunes unneeded features. It outperforms Full in the full
+environment (55.48% versus 51.61% success) with lower
+construction cost.</blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>not need but should keep
+reward and data coverage relatively complete.Follow-
+ing this strategy, we build MobileGym-Lite. It omits 87
+template–module pairs across 72 of 192 training templates,
+removing 14.05% of the application source lines per pruned
+task on average, while keeping nearby navigation. Lite
+reaches 55.48% success in the full environment, 3.87 points
+above Full.
+Our contributions are threefold. (1) We propose the first
+three-dimensional taxonomy of completeness in GUI envi-
+ronment construction: reward coverage, data coverage, and
+feature coverage. We measure how lowering each affects
+training and explain the result with a mechanism experiment.
+(2) We derive a construction strategy from these findings as
+a methodology for building GUI environments. (3) We build
+MobileGym-Lite with this strategy, and it trains a stronger
+agent than the full environment.</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Environment model.We model a GUI environment as
+a POMDP (S,A, T, R,Ω). A state s∈ Sholds the appli-
+cation data and interface state. The policy receives only a
+screenshot o= Ω(s) and emits a GUI action a∈ A, and T
+is the application&#x27;s response. A task specifies an instruction
+x, an initial state s0, and a native goal check Vx, from which
+R is derived. A builder authors three parts per task, each
+defining one dimension: the verifier defines R, the applica-
+tion data form s0, and the features define T . Ω renders the
+state andAis fixed by the device.
+Controlled variants.Each experiment group adjusts one
+dimension, keeps the other two as in Full, and is evaluated
+with the original R, records, and functions. The reduction
+is assigned per task template, a family of instructions and
+initial states instantiated by a seed, so the rule stays fixed
+as task instances vary. Each reduction is built </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Reward coverage.Reward coverage is how many goal-
+reaching trajectories, those that T carries from s0 to a state
+satisfying Vx, receive reward. To lower it, we restrict reward
+to a reference operation sequencec x:
+rpath(τ, x) =1[Vx(τ) = 1]1[M(τ, cx) = 1],(1)
+where M matches ordered semantic operations, route, and
+target identity, with limited motor fallbacks. One reference
+covers each training template. Private DOM annotations
+identify operations for matching, while the policy observes
+only screenshots (Appendix B).
+The group keeps s0 and T : all actions remain reachable
+and divergence leaves the episode running, so every route
+stays executable and only the set of rewarded paths shrinks.
+This is how reference-matching procedures lower reward
+coverage in practice: a trajectory can satisfy the goal and
+still receive zero reward.
+Data coverage.Data coverage is how manyrecordsthe </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>en-
+vironment holds beyond those the task reads or writes, such
+as unrelated alarms or messages. Record filtering lowers it:
+R0, R1, and R2 retain protected records and at most zero,
+one, or two unrelated records per reviewed list, changing
+78 of the 192 training templates. Protected records cover
+both branches of a conditional instruction, answer-relevant
+records, alternative entrances, and shared helpers. Retained
+rows keep their order and identities.
+The group keeps R and T . Because it protects every
+record a solution reads or writes, every route to the goal and
+every function on the retained rows remain.
+Feature coverage.Feature coverage is how manyfunc-
+tions, operations in T whose controls Ω renders, the envi-
+ronment implements beyond those the task uses, such as the
+stopwatch. Functional pruning lowers it with task-specific
+masks that disable dispensable function modules, such </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>as
+the stopwatch or Moments. F0 disables all reviewed dis-
+pensable modules for a template, while F1 retains ⌈K/2⌉
+of its K candidate modules by a stable hash. F0 affects 78
+templates, with 127 template–module disablements across
+Clock, Notes, Calendar, and WeChat. Masks keep a function
+whenever the task needs it: alarm tasks lose the world-clock
+entrance while world-time tasks retain it. Cross-application
+tasks combine profile rules and protect shared helpers, and
+replay and state checks verify the retained operations. Tem-
+plates without a reviewed rule use Full, and Appendix B lists
+all nine profiles.</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Training.We train Qwen3-VL-4B-Instruct on a dedicated
+MobileGym research split. A pass comprises 16 outer steps
+of 12 tasks and eight rollouts per task, with learning rate
+10−6 and temperature 0.7. Due to the page limit, we defer
+the remaining settings to Appendix A.
+Evaluation.The 155 evaluation templates include 132 ID
+templates with new task instances and 23 template-OOD
+templates. We train and evaluate under seeds 42, 43, and 44,
+which yield 465 evaluation episodes per model, run at tem-
+perature zero with a fixed simulator clock. Success requires
+goal satisfaction and valid termination, and we also report
+goal satisfaction alone. We report the mean over the three
+seeds at step 16, and Tab. S1 in Appendix A gives its mean
+and standard deviation across seeds. Evaluating in Full tests
+whether a policy trained in a reduced variant can operate
+when the original records and controls are </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 1.Lowering reward coverage.Full-environment success
+over 465 instances.
+Training Success (%) Successes
+Base 38.71 180
+Full 51.61 240
+Path-restricted 41.08 191
+Reference-matching rewards are widely used to train GUI
+agents, offline and online, because they are dense and hard to
+exploit (Sec. 1). Single-path reward tests whether accepting
+one anticipated solution costs a policy that explores on its
+own.
+Under group-relative advantage, a rejected success can
+be pushed down. At step 11 of alarm deletion, six roll-
+outs delete the alarm through its edit sheet and one uses
+long-press selection. All seven succeed in three actions,
+and only the long-press path matches the reference. With
+one failure in the group, each edit-sheet success receives
+advantage −0.354 and the reference-path success +2.475.
+Native goal reward on the same samples gives all seven suc-
+cesses +0.354. Since the </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>seven successes share length and
+outcome, the sign reversal comes entirely from the accepted
+path set. When every success in a group is rejected, the
+restricted reward instead erases the success/failure contrast
+(Appendix B).
+The restricted policy finishes 10.53 points below Full:
+191 versus 240 successes out of 465 (Tab. 1). Narrowing the
+rewarded paths therefore discards successful experience and
+penalizes valid alternatives, even though every path remains
+executable. A training environment should cover all feasible
+solution paths to provide the right learning signal.</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Record filtering tests whether fewer unrelated records make
+learning easier. Every filtering level instead ends below
+Full (Tab. 2): at step 16, R0, R1, and R2 reach 47.96%,
+47.31%, and 49.68% against Full&#x27;s 51.61%, drops of 3.66,
+4.30, and 1.93 points. At step 8 all three lead Full, with
+45.59%, 46.88%, and 48.82% against 43.44%, but this early
+advantage reverses by the endpoint. The loss lies on the
+132 templates seen in training, where R0, R1, and R2 solve
+180, 182, and 188 of 396 instances against 198 for Full. On
+Table 2.Lowering data coverage.Full-environment success (%).
+R0/R1/R2 keep at most zero/one/two unrelated records per list.
+Seen/Unseen give step 16 successes on templates inside/outside the
+training set.
+Condition Step8 Step16 Seen /396 Unseen /69
+Full 43.44 51.61 198 42
+R0 45.59 47.96 180 43
+R1 46.88 47.31 182 38
+R2 48.82 49.68 188 43
+unseen templates they match Full </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Functional pruning tests whether removing dispensable func-
+tions costs training. It does the opposite (Tab. 3): F0 reaches
+261/465 successes (56.13%) against 240/465 (51.61%) for
+Full, a 4.52-point gain. F1, which keeps roughly half of the
+candidate functions, reaches 242/465.
+Table 3.Lowering feature coverage.Success (%) over 465 full-
+environment instances.
+Environment Step8 Step12 Step16
+Full 43.44 46.45 51.61
+F0 44.95 48.17 56.13
+F1 48.17 41.29 52.04</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The F0 gain lies entirely outside the tasks F0 modified. We
+partition evaluation by the F0 masks (Fig. 2) into 61 affected
+templates, whose training environments F0 pruned; 71 un-
+modified templates, trained in identical environments under
+Full and F0; and 23 templates unseen in training. Full and
+F0 solve 97 and 96 of 183 affected instances, so pruning
+brings no net gain on the pruned tasks themselves. On the
+213 unmodified instances, F0 raises successes from 101 to
+128, while on unseen templates successes fall from 42 to 37.
+The net gain of 21 successes thus comes from tasks whose
+environments F0 never changed. These templates belong to
+applications outside the four pruned ones, so their instruc-
+tions and interfaces are identical in Full and F0: pruning
+functions in some applications improves the agent on others.
+The recovered successes often replace loops and step-
+limit failures: </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The F0 gain on unchanged tasks implies that pruning acts
+through the shared policy&#x27;s updates. Pruning changes train-
+ing trajectories even with a fixed task set and terminal reward.
+Episode i contains Ti valid GUI responses and receives a ter-
+minal group-relative advantage Ai, copied to each response.
+Each response can contain multiple text tokens. Under re-
+sponse averaging, the episode&#x27;s raw coefficient exposure is
+proportional toT iAi.
+Twelve responses repeat an advantage four times as often
+as three, for either sign (Fig. 3, left). By changing the screens
+and actions the policy visits, function masks can change how
+much each episode contributes to training.
+We test this route by weighting each valid response in
+episodeiby
+wi = CTi , C= 1N
+NX
+j=1
+Tj.(2)
+Here N counts episodes with at least one valid response.
+For the token-averaged response objective ℓit, this changes
+aggregation </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We cross the training environment (Full or F0) with episode
+weighting (response averaging or episode balancing). Each
+arm restores the same F0 step 12 model and optimizer state
+and processes steps 13–16: 19 function-pruned templates
+and 29 other templates. The retention set contains 51 origi-
+nally unmodified templates practiced by step 12 and absent
+from every tail. Evaluating the step-12 start and the four
+endpoints measures what survives further updates on other
+tasks.
+Each continuation samples its own trajectories on the
+same remaining task sequence. Comparing F0 with Full
+within each weighting condition gives two environment gaps,
+and their difference measures the interaction. Within an en-
+vironment, the two arms share start state, task sequence, and
+optimizer settings, and differ only in whether Ti multiplies
+each advantage, so the interaction is the effect of length
+weighting on </blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the environment gap. Omitting the retention
+templates from every tail makes this a test of capability un-
+der updates on other tasks. A final success can reflect either
+a preserved solution or a newly acquired one, so we also
+compare each instance with its outcome at the common start.
+These paired transitions separate preserved capability from
+indirectly acquired successes.
+Episode weighting changes the effect of the training envi-
+ronment (Tab. 4 and Fig. 3). On the 153 primary instances,
+the F0-minus-Full success gap is +11.76 points under re-
+sponse averaging and −6.54 points under episode balancing.
+Their difference is +18.30 points:
+(80−62)−(70−80)
+153 ×100≈18.30.(4)
+5
+Figure 3.Episode weighting changes the environment effect.Left: response averaging gives longer episodes more advantage-bearing
+terms, and episode balancing removes this dependence with weights C/Ti. Right: four </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Retained and new successes.Under response averaging,
+F0 nearly preserves the target success count through late
+training. The step-12 start succeeds on 81/153 targets; F0
+ends with 80 and Full with 62. Full loses 24 initial successes
+and gains five, whereas F0 loses 15 and gains 14, so F0&#x27;s
+18-success lead splits into nine more preserved and nine
+more newly solved instances. Under episode balancing, Full
+ends with 80 and F0 with 70, and Full&#x27;s ten-success lead
+splits into eight more preserved and two more newly solved
+instances. The environment ordering therefore reverses in
+preserved capability as well as in the combined endpoint
+count (Appendix E).
+Advantage sign of long episodes.F0 does not help by
+producing shorter episodes. The response-averaged Full
+and F0 tails solve 142 and 141 of 384 training episodes,
+and F0 generates more GUI responses (4196 versus 3997).
+What differs is the </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>80 +18
+Episode balancing 80 70−10
+BalanceA i &lt;0only 66 80 +14
+BalanceA i &gt;0only 64 81 +17
+Balance affected only 79 80 +1
+Balance other only 64 71 +7
+those functions removed, F0 has fewer such successes, and
+its long episodes are mostly failures. The same policy serves
+every application, so reinforced detours can reach tasks it
+already solves: in Full, 21 of the 24 lost successes become
+loops.
+Source of Full&#x27;s loss.Two partial forms of balancing lo-
+cate this effect (Tab. 5). Balancing one advantage sign leaves
+the gap nearly intact: balancing negative episodes moves
+Full from 62 to 66 and leaves F0 at 80, and balancing pos-
+itive episodes gives 64 and 81. Balancing both signs on
+the 19 affected templates alone, with C averaged over their
+episodes and response averaging on the other 29, closes the
+gap to +1. Full rises from 62 to 79, recovering 17 of the 18
+successes that full balancing </blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>restores, while F0 stays at 80.
+The reverse split, which balances the 29 other templates and
+response-averages the affected ones, leaves Full at 64 and
+6
+lowers F0 to 71, a +7 gap.Full&#x27;s retention loss thus comes
+from length weighting on the pruned tasks, and removing
+it requires balancing both signs there.Response-averaged
+F0 does not depend on this weighting: pruning helps by
+removing the episodes whose length weighting causes Full&#x27;s
+loss, not by adding a training signal of its own. F0&#x27;s drop
+under full balancing comes from the other templates instead,
+so it does not bear on the F0 gain.
+Examples and other explanations.Paired trajectories il-
+lustrate how the interaction appears in behavior. For a Rail-
+way ticket-price query, response-averaged F0 and balanced
+Full retrieve an order and answer in three actions, while the
+other two arms loop on date selection. A Reading privacy-
+setting </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The study gives one rule per dimension. (1)Keep reward
+coverage complete:the verifier rewards any trajectory that
+passes the native goal check. (2)Keep data coverage com-
+plete:the environment retains every application record.
+(3)Lower feature coverage selectively:a builder prunes
+dispensable functions and evaluates the pruned environment
+together with its training objective, since Sec. 5 shows that
+the objective decides whether pruning preserves learned ca-
+pabilities.</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Selective pruning.Following this strategy, MobileGym-
+Lite rewards any trajectory that passes the native goal check,
+retains every application record, and prunes dispensable
+functions.
+It removes dispensable functions but keeps nearby navi-
+gation and shared operations. Starting from F0, it restores
+world-clock access for alarm tasks, Calendar settings for
+date-tool tasks, and profile editing for WeChat communica-
+tion tasks. Alarm tasks thus keep the alarm and world-clock
+tabs but lose stopwatch and timer entrances, and communi-
+cation tasks keep profile editing but lose Moments. These
+restorations affect 36 templates, six of which then retain all
+functions. Appendix B specifies all profiles and restorations.
+Table 6.Narrow late clipping.Both branches of a row start from
+the same model and optimizer state at the split step. W/N give
+step 16 successes under wide/narrow clipping </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>thereafter, and ∆ is
+N minus W in points.
+Environment Split step W /465 N /465∆pp
+Full 8 240 238 -0.43
+F0 8 261 262 +0.22
+Lite 8 250 258 +1.72
+Savings.Lite omits 87 template–module pairs across 72 of
+the 192 training templates: for these tasks, the correspond-
+ing functions need not be provided. Measured in lines of
+code, the application source a pruned task needs shrinks by
+14.05% on average over these 72 templates. Building in this
+style also costs less: we had Codex rebuild ten MobileGym
+applications, including WeChat and Bilibili, once completely
+in MobileGym&#x27;s style and once implementing only the func-
+tions the main task templates use, close to F0, and the second
+rebuild used about 33% fewer tokens. On nine fixed screens,
+visible control nodes drop from 126 to 117, a 7.14% reduc-
+tion (F0: 113), while keeping the world-clock tab and the
+WeChat profile entrance (Fig. 4). Lite keeps </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>missing WeChat entrances.
+Table 7.MobileGym-Lite in the full environment.Success (%)
+over 465 instances. Both runs share settings through step 8; Lite
+narrows the importance-ratio clip thereafter (Sec. 6.3).
+Environment Step8 Step12 Step16
+Full 43.44 46.45 51.61
+Lite 51.40 52.04 55.48</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Success.Pruning speeds up learning (Tab. 7). Full and
+Lite train under the same settings through step 8, and Lite
+already solves 239 of 465 instances against Full&#x27;s 202, close
+to Full&#x27;s step-16 result of 240. At step 16, with W→N8,
+Lite reaches 258/465 successes (55.48%), 18 more than Full
+(51.61%).
+Where the gain lies.Lite gains in all three evaluation
+groups: one success on the 183 affected instances, 12 on the
+213 unmodified ones, and five on the 69 unseen-template
+ones. It solves 35 instances on which Full loops or exhausts
+the action budget, while introducing 14 such failures.
+Why Lite.F0 reaches 261 successes, three more than Lite.
+We release Lite because it prunes more conservatively: it
+restores three modules next to the tasks&#x27; own navigation and
+disables 87 rather than 127 template–module pairs, and its
+gain holds in every evaluation group, whereas F0 loses five
+successes on </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>This study turns environment construction from engineering
+trade-offs into measured decisions, because the dimensions
+differ in what a reduction removes. Leaving valid solutions
+unrewarded removes training signal and penalizes valid alter-
+natives, and filtered records cost success where they return at
+deployment, whereas unneeded features mainly add detours.
+A builder should therefore keep reward and data coverage
+complete and can lower feature coverage, spending the saved
+effort on more applications and tasks.
+The mechanism adds two criteria for judging a reduced
+environment. Its gain appears on unmodified tasks, so a
+multi-task environment should be judged by what the agent
+retains on other tasks, not only by what it learns on the
+reduced ones. The gain also depends on episode weighting,
+so a pruned environment should be judged together with its
+training objective.
+Our </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>reward-coverage study narrows the rewarded trajecto-
+ries but keeps the transitions T ; removing alternative routes
+from T while keeping every task solvable is left open. We
+use one base model and one simulator, and replication across
+starting policies and simulators is the next step.</blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table S1.Step-16 success across seeds.Mean ± standard devia-
+tion over seeds 42, 43, and 44, in points. Clipping follows Tab. S4.
+Environment Clip Success (%)
+Full W51.61±1.02
+LiteW→N 8 55.48±0.96
+F0W→N 8 56.34±0.99
+This supplement provides task and evaluation defini-
+tions (Sec. A), construction rules (Sec. B), complete re-
+sults (Sec. C), interface measurements (Sec. D), episode-
+weighting analysis (Sec. E), alternative mechanism checks
+(Sec. F), and paired examples (Sec. G).
+A. Tasks and Evaluation
+The study uses 192 training templates and 155 evaluation
+templates. The overlap contains 132 templates, evaluated
+with newly sampled instances, and the remaining 23 evalua-
+tion templates form the template-OOD set. Each template
+specifies an instruction, initial state, action budget, and exe-
+cutable goal checks.
+Environment labels identify available records/functions,
+and training </blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>OOD All
+Step-12 start – 81 83 105 36 224
+Full Response 62 71 89 31 191
+F0 Response 80 85 106 43 234
+Full Episode 80 79 105 37 221
+F0 Episode 70 82 97 40 219
+Table S9.Transitions on the primary retention set.The common
+start has 81 successes and 72 failures. Kept plus new gives the
+endpoint success count, and Loops counts initial successes ending
+in loops.
+Tail env. Weighting Kept /81 New Lost Loops
+Full Response 57 5 24 21
+F0 Response 66 14 15 7
+Full Episode 69 11 12 4
+F0 Episode 61 9 20 7
+retains 57 and gains five. The largest difference in lost-
+success outcomes is looping: 21 for Full and seven for F0.
+Balancing changes Full&#x27;s retained count to 69 and F0&#x27;s to</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +493,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

@@ -1,8 +1,9 @@
 """Synthetic transports exercise the production gate, queue, billing and health summary."""
+from contextlib import redirect_stdout
 from dataclasses import replace
 from datetime import date
 import hashlib
-from io import BytesIO
+from io import BytesIO, StringIO
 import json
 from pathlib import Path
 import socket
@@ -76,7 +77,8 @@ def walk(models):
         return candidate, document, selected, replace(seed, source_content_hash=digest)
 
     with patch.object(cli, 'PaperStore', return_value=store), patch.object(cli, 'assess_and_store_candidate', run), \
-            patch('test_conditional_adjudication.fixture', distinct_fixture):
+            patch('test_conditional_adjudication.fixture', distinct_fixture), redirect_stdout(StringIO()):
+        # GitHub interprets simulated ::warning:: lines even inside unit tests.
         cli._assess_selected(summary.candidates, configs, budget, metrics, {track: summary})
     metrics.budget = budget.to_dict()
     return metrics.to_dict(), results
@@ -116,7 +118,9 @@ class ProviderFailures(unittest.TestCase):
             (root / 'discovery-assessment.json').write_text(json.dumps(report))
             with patch.dict('os.environ', {'GITHUB_STEP_SUMMARY': str(root / 'summary'),
                                            'GITHUB_OUTPUT': str(root / 'outputs'), 'RUN_ASSESSMENT': 'true'}):
-                write_health(root)
+                with redirect_stdout(StringIO()) as output:
+                    write_health(root)
+                self.assertIn('::warning::', output.getvalue())
             summary = (root / 'summary').read_text()
             self.assertIn('**partial**', summary)
             self.assertIn(TARGET, summary)

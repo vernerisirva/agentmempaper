@@ -41,7 +41,7 @@ class RejectedRetry(RoleModels):
         self.payloads.append(payload)
         body = self.data if isinstance(self.data, bytes) else json.dumps(self.data).encode()
         error = HTTPError(url, self.status, "rejected", {}, BytesIO(body))
-        with patch("paper_scout.http.urlopen", side_effect=error):
+        with patch("paper_scout.http._post", side_effect=error):
             return HttpClient(retries=1).post_json(url, payload, headers)
 
 
@@ -77,7 +77,7 @@ class AssessmentRecovery(unittest.TestCase):
         for status, reason in [(429, "provider_rate_limited"), (503, "scientific_provider_unavailable"),
                                (400, "provider_configuration_error")]:
             budget = RunBudget()
-            result = gate(RejectedRetry({"error": {"code": status}, "usage": {"cost": 0}}, status), budget=budget)
+            result = gate(RejectedRetry({"error": {"code": status, "message": "Unsupported parameter"}, "usage": {"cost": 0}}, status), budget=budget)
             self.assertEqual(budget.stopped_reason, reason)
             self.assertEqual(_role_usage(result)["unknown_cost_calls"], 0)
 
@@ -167,4 +167,4 @@ class AssessmentRecovery(unittest.TestCase):
         self.assertEqual(assessment_health(report, requested=True), ("degraded", "unknown_model_cost"))
         report["cost"]["unknown_cost_calls"] = 0
         self.assertEqual(assessment_health(report, requested=True)[0], "completed")
-        self.assertEqual(assessment_health(report, requested=True, failed=True)[0], "degraded")
+        self.assertEqual(assessment_health(report, requested=True, failed=True)[0], "failed")

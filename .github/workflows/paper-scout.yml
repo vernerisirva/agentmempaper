@@ -30,6 +30,10 @@ on:
         description: "Deploy the reviewed committed site without discovery or assessment"
         type: boolean
         default: false
+      assessment_only:
+        description: "Recover assessment from the saved queue without repeating discovery (requires run_assessment)"
+        type: boolean
+        default: false
       run_assessment:
         description: "Run the bounded scientific-assessment stage (scheduled runs always do)"
         type: boolean
@@ -76,6 +80,12 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      - name: Validate assessment recovery mode
+        if: ${{ inputs.assessment_only && (!inputs.run_assessment || inputs.deploy_only || inputs.import_arxiv || inputs.allow_state_initialize) }}
+        run: |
+          echo "::error::Assessment recovery requires run_assessment and an existing state. Disable deploy_only, import_arxiv and allow_state_initialize."
+          exit 1
+
       - name: Check out repository
         uses: actions/checkout@v4
         with:
@@ -154,7 +164,7 @@ jobs:
           python -m paper_scout monitor --paper-id="$PAPER_ID" | tee research-monitor.log
 
       - name: Screen broad research listings
-        if: ${{ !inputs.deploy_only && !inputs.import_arxiv }}
+        if: ${{ !inputs.deploy_only && !inputs.import_arxiv && !inputs.assessment_only }}
         env:
           SEMANTIC_SCHOLAR_API_KEY: ${{ secrets.SEMANTIC_SCHOLAR_API_KEY }}
         run: |
@@ -164,14 +174,14 @@ jobs:
           }
 
       - name: Collect public research attention
-        if: ${{ !inputs.deploy_only && !inputs.import_arxiv }}
+        if: ${{ !inputs.deploy_only && !inputs.import_arxiv && !inputs.assessment_only }}
         continue-on-error: true
         run: |
           set -o pipefail
           python -m paper_scout collect-attention | tee research-attention.log
 
       - name: Run discovery and metadata update
-        if: ${{ !inputs.deploy_only && !inputs.import_arxiv }}
+        if: ${{ !inputs.deploy_only && !inputs.import_arxiv && !inputs.assessment_only }}
         env:
           SEMANTIC_SCHOLAR_API_KEY: ${{ secrets.SEMANTIC_SCHOLAR_API_KEY }}
           OPENALEX_MAILTO: ${{ secrets.OPENALEX_MAILTO }}
@@ -301,11 +311,13 @@ jobs:
 
       - name: Build public site
         if: ${{ !inputs.deploy_only }}
+        env:
+          OFFLINE: ${{ inputs.assessment_only && '--offline' || '' }}
         run: |
           set -o pipefail
-          python -m paper_scout build-site --track agent_memory | tee paper-scout-build-site-agent-memory.log
-          python -m paper_scout build-site --track deep_research | tee paper-scout-build-site-deep-research.log
-          python -m paper_scout build-site --track engram | tee paper-scout-build-site-engram.log
+          python -m paper_scout build-site $OFFLINE --track agent_memory | tee paper-scout-build-site-agent-memory.log
+          python -m paper_scout build-site $OFFLINE --track deep_research | tee paper-scout-build-site-deep-research.log
+          python -m paper_scout build-site $OFFLINE --track engram | tee paper-scout-build-site-engram.log
 
       - name: Report discovery and assessment flow
         if: ${{ !inputs.deploy_only }}
@@ -447,5 +459,5 @@ jobs:
       - name: Check scientific assessment health
         if: ${{ !inputs.deploy_only && env.RUN_ASSESSMENT == 'true' && (steps.health.outcome == 'failure' || steps.health.outputs.issue == 'true') }}
         run: |
-          echo "::error::Scientific assessment degraded or unexpectedly skipped. See the assessment health summary before retrying."
+          echo "::error::Scientific assessment failed, degraded or unexpectedly skipped. See the assessment health summary before retrying."
           exit 1

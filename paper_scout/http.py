@@ -12,9 +12,19 @@ from dataclasses import dataclass, field
 from typing import ClassVar
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode, urlsplit
-from urllib.request import Request, urlopen
+from urllib.request import HTTPRedirectHandler, Request, build_opener, urlopen
 
 LOGGER = logging.getLogger(__name__)
+
+
+class _NoRedirect(HTTPRedirectHandler):
+    def redirect_request(self, *args, **kwargs):
+        # A redirect could forward credentials or turn a failed follow-up GET
+        # into what looks like a pre-dispatch failure of the original POST.
+        return None
+
+
+_post = build_opener(_NoRedirect).open
 
 
 class HttpRequestError(RuntimeError):
@@ -63,12 +73,15 @@ class HttpClient:
                     headers={"User-Agent": "paper-scout/0.1", **(headers or {})},
                     method=method,
                 )
-                with urlopen(request, timeout=self.timeout_seconds) as response:
+                send = _post if method == 'POST' and request.has_header('Authorization') else urlopen
+                with send(request, timeout=self.timeout_seconds) as response:
                     self._last_request_at = time.monotonic()
                     return response.read().decode("utf-8")
             except (HTTPError, URLError, TimeoutError, IncompleteRead, ConnectionError) as exc:
                 last_error = exc
-                LOGGER.warning("HTTP %s failed on attempt %s/%s for %s: %s", method, attempt, self.retries, url, exc)
+                LOGGER.warning("HTTP %s failed on attempt %s/%s for %s (%s, status %s)",
+                               method, attempt, self.retries, urlsplit(url).hostname,
+                               _classify_request_error(exc), getattr(exc, 'code', None))
                 if isinstance(exc, HTTPError) and urlsplit(url).netloc == "export.arxiv.org":
                     if exc.code in (429, 503):
                         delay = retry_after_seconds(exc.headers.get("Retry-After"))
@@ -84,7 +97,7 @@ class HttpClient:
                         pause = max(pause, 5.0 * attempt)
                     time.sleep(pause)
         kind = _classify_request_error(last_error)
-        message = str(last_error) if last_error else "unknown request failure"
+        message = kind if method == 'POST' else str(last_error)
         raise HttpRequestError(kind, url, f"request failed after {self.retries} attempts: {message}",
                                status_code=last_error.code if isinstance(last_error, HTTPError) else None,
                                retry_after_seconds=retry_after_seconds(last_error.headers.get("Retry-After"))
@@ -142,7 +155,7 @@ def retry_after_seconds(value: str | None) -> float | None:
         return None
     try:
         return max(0.0, float(int(value)))
-    except ValueError:
+    except (ValueError, OverflowError):
         try:
             date = parsedate_to_datetime(value)
             if date.tzinfo is None:

@@ -1,0 +1,151 @@
+"""Provider failures. Only local labels and numeric measurements leave the parser."""
+from collections import Counter
+from dataclasses import dataclass, field
+import hashlib
+from http.client import HTTPException
+import json
+import re
+from urllib.error import HTTPError
+
+from paper_scout.promotion_protocol import MODEL_PROVIDERS, PROVIDERS
+
+
+def error_body(exc, provider):
+    """Read once, from the pinned completion endpoint only. Never log the body."""
+    error = exc.__cause__
+    if (not isinstance(error, HTTPError) or error.code != exc.status_code
+            or error.geturl() != PROVIDERS[provider]['base_url'] + '/chat/completions'):
+        return {}
+    try:
+        with error:
+            raw = error.read(65537)
+        data = json.loads(raw) if len(raw) <= 65536 else None
+    except (OSError, ValueError, RecursionError, HTTPException, AttributeError):
+        return {}
+    if isinstance(data, list) and len(data) == 1:  # Google compatibility API
+        data = data[0] if provider == 'google' else None
+    return data if isinstance(data, dict) and isinstance(data.get('error'), dict) else {}
+
+
+def _category(detail):
+    if not isinstance(detail, dict):
+        return None
+    # ErrorInfo and BadRequest details are often more specific than INVALID_ARGUMENT.
+    entries = detail.get('details')
+    entries = [v for v in entries if isinstance(v, dict)] if isinstance(entries, list) else []
+    codes = {s.upper() for s in (detail.get('status'), detail.get('code'),
+                                  *(v.get('reason') for v in entries)) if isinstance(s, str)}
+    message = detail.get('message')
+    msg = message.lower()[:4096] if isinstance(message, str) else ''
+    if (codes & {'API_KEY_INVALID', 'API_KEY_EXPIRED', 'UNAUTHENTICATED', 'INVALID_API_KEY'}
+            or re.search(r'api key (?:not valid|expired|is invalid)|invalid api key|invalid credential', msg)):
+        return 'invalid_credentials'
+    if (codes & {'BILLING_DISABLED', 'BILLING_NOT_ACTIVE', 'INSUFFICIENT_CREDITS'}
+            or re.search('insufficient credits|billing (?:is )?(?:disabled|required)', msg)):
+        return 'billing'
+    if codes & {'RESOURCE_EXHAUSTED', 'QUOTA_EXCEEDED', 'RATE_LIMIT_EXCEEDED'} or 'quota exceeded' in msg:
+        return 'quota'
+    if codes & {'PERMISSION_DENIED', 'SERVICE_DISABLED', 'API_KEY_SERVICE_BLOCKED'} or 'user location is not supported' in msg:
+        return 'access_denied'
+    if re.search(r'\bmodels?\b.{0,150}(?:not found|does not exist|not supported|decommissioned)', msg):
+        return 'model_unavailable'
+    if (codes & {'CONTEXT_LENGTH_EXCEEDED', 'INPUT_TOO_LONG'}
+            or re.search(r'input token count.{0,50}exceed|maximum context length|context (?:window|length) exceeded|'
+                         r'prompt (?:is )?too long|request (?:entity|payload) (?:size )?(?:too large|exceed)', msg)):
+        return 'context_limit'
+    if codes & {'CONTENT_FILTER', 'CONTENT_POLICY_VIOLATION', 'SAFETY'} or 'blocked for safety' in msg:
+        return 'content_rejected'
+    fields = [v.get('field') for entry in entries if isinstance(entry.get('fieldViolations'), list)
+              for v in entry['fieldViolations'] if isinstance(v, dict)]
+    if (any(isinstance(f, str) and f.startswith(('response_format', 'generation_config.response_schema',
+                                               'generationConfig.responseSchema')) for f in fields)
+            or re.search(r'invalid (?:json )?schema|(?:response_format|response_schema|json_schema).{0,80}(?:invalid|not supported)', msg)):
+        return 'invalid_schema'
+    if (codes & {'UNSUPPORTED_PARAMETER', 'UNKNOWN_PARAMETER'}
+            or re.search(r'unknown name "|unsupported (?:parameter|argument)|unrecognized request argument|'
+                         r'(?:reasoning_effort|temperature|max_tokens).{0,60}(?:not supported|unsupported)', msg)):
+        return 'unsupported_parameter'
+    if 'invalid json payload' in msg or 'malformed json' in msg:
+        return 'malformed_request'
+    if codes & {'UNAVAILABLE', 'INTERNAL', 'DEADLINE_EXCEEDED'}:
+        return 'temporary_outage'
+    return None
+
+
+def classify(status, detail, provider):
+    if status in (401, 402, 429):
+        return {401: 'invalid_credentials', 402: 'billing', 429: 'rate_limited'}[status]
+    if status is None or status == 408 or status >= 500:
+        return 'temporary_outage'
+    category = _category(detail)
+    if status == 403:
+        return category if category in {'quota', 'billing', 'invalid_credentials', 'content_rejected'} else 'access_denied'
+    if status == 404:
+        return 'model_unavailable'
+    if category:
+        return category
+    if status == 413:
+        return 'context_limit'
+    if provider == 'openrouter' and isinstance(detail, dict) and isinstance(detail.get('metadata'), dict):
+        raw = detail['metadata'].get('raw')
+        if isinstance(raw, str) and len(raw) <= 65536:
+            try:
+                raw = json.loads(raw)
+            except (ValueError, RecursionError):
+                raw = None
+        if isinstance(raw, dict):
+            category = _category(raw.get('error'))
+            if category:
+                return category
+    return 'ambiguous_request' if status in (400, 422, 200) else 'configuration'
+
+
+@dataclass
+class ProviderHealth:
+    """Per-walk breaker. Independent successes on the other provider cannot reset it."""
+    streak: dict = field(default_factory=dict)
+    counts: Counter = field(default_factory=Counter)
+    examples: list = field(default_factory=list)
+
+    def observe(self, call, context, payload, category, retry):
+        provider = call['provider']
+        if call['status'] == 'success':
+            self.streak.pop(provider, None)
+        if not category and not retry:
+            return None
+        category = category or 'connection_recovered'
+        identifier = context.canonical_id
+        if not re.fullmatch(r'arxiv:[0-9]{4}\.[0-9]{4,5}', identifier):
+            identifier = 'paper-' + hashlib.sha256(identifier.encode()).hexdigest()[:16]
+        event = dict(provider=provider, model=call['model'] if call['model'] in MODEL_PROVIDERS else 'unknown',
+                     manuscript=identifier, http_status=call.get('http_status'), category=category,
+                     request_bytes=len(json.dumps(payload).encode()),
+                     estimated_input_tokens=(len(json.dumps(payload, ensure_ascii=False)) + 3) // 4,
+                     retry=retry or 'not_replayed', attempt=call['attempt'])
+        call['diagnostic'] = event
+        self.counts[category] += 1
+        if len(self.examples) < 8:
+            self.examples.append(event)
+        else:
+            self.examples[-1] = event  # retain the terminal event, too
+        # A first adjudicator contract failure may still be repaired by its
+        # existing blind retry. Never open the circuit between those two calls.
+        if (category in {'ambiguous_request', 'invalid_response'}
+                or category == 'contract_failure' and (call['kind'] == 'primary' or call['attempt'] > 1)):
+            sources = self.streak.setdefault(provider, set())
+            sources.add(context.source_hash)
+            if len(sources) >= 3:
+                return 'provider_circuit_open'
+        elif category in {'rate_limited', 'quota'}:
+            return 'provider_rate_limited'
+        elif category == 'temporary_outage':
+            return 'scientific_provider_unavailable'
+        elif category == 'no_endpoints':
+            if call['attempt'] == 1:
+                return 'provider_route_unavailable'
+        elif category not in {'context_limit', 'content_rejected', 'connection_recovered', 'connection_blocked', 'contract_failure'}:
+            return 'provider_configuration_error'
+        return None
+
+    def summary(self):
+        return {'counts': dict(self.counts), 'examples': self.examples}

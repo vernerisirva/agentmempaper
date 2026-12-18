@@ -6,8 +6,9 @@ import json
 import logging
 import os
 import re
-from time import monotonic
-from urllib.error import HTTPError
+import socket
+from time import monotonic, sleep
+from urllib.error import URLError
 from urllib.parse import urlsplit
 import uuid
 
@@ -23,6 +24,7 @@ from paper_scout.promotion_protocol import (
     ADJUDICATION_POLICY, CONDITIONAL_GATE_VERSIONS, DEFERRED_OUTCOME, adjudication_mode, audit_sample, context_from_dict, disagreement,
     validate_deferred_receipt,
 )
+from paper_scout.provider_errors import ProviderHealth, classify, error_body
 from paper_scout.quality_models import QualityEvidence
 from paper_scout.manuscript_coverage import validate_assessment_coverage
 from paper_scout.quality_llm import _reported_usage
@@ -67,7 +69,8 @@ def role_settings(model):
     base_url = next((os.environ[name] for name in spec['base_url_env']
                      if os.environ.get(name, '').strip()), spec['base_url']).rstrip('/')
     # An exact host match keeps one provider's credential off another's endpoint.
-    if urlsplit(base_url).hostname != spec['host']:
+    parsed = urlsplit(base_url)
+    if parsed.scheme != 'https' or parsed.netloc != spec['host'] or parsed.query or parsed.fragment:
         raise ValueError('pinned scientific model requires its own provider host')
     return RoleSettings(provider=provider, model=model, api_key=api_key, base_url=base_url)
 
@@ -204,24 +207,10 @@ def _billing(provider, usage):
             'billing_cost': 'UNKNOWN'}
 
 
-def _record_router_error(call, exc, payload):
-    """Keep billing evidence, never the error text, upstream body, or credentials."""
-    error = exc.__cause__
-    if (not isinstance(error, HTTPError) or error.code != exc.status_code
-            or error.geturl() != PROVIDERS['openrouter']['base_url'] + '/chat/completions'):
-        return
-    try:
-        with error:
-            raw = error.read(65537)
-        if len(raw) > 65536:
-            return
-        data = json.loads(raw)
-    except (OSError, ValueError, RecursionError):
-        return
-    if not isinstance(data, dict) or not isinstance(data.get('error'), dict):
-        return
-    detail = data['error']
-    if detail.get('code') != error.code:
+def _record_router_error(call, data, payload):
+    """The classifier cannot establish a charge or imply a free rejection."""
+    detail = data.get('error', {})
+    if not detail or detail.get('code') != call['http_status']:
         return
     call['usage'] = _reported_usage(data)
     call['billing'] = _billing('openrouter', call['usage'])
@@ -229,7 +218,7 @@ def _record_router_error(call, exc, payload):
     # services can cost money. Recognize only an explicit pre-routing refusal
     # of this plain text request. A bare HTTP status or missing usage never suffices.
     message = detail.get('message')
-    if (error.code == 404 and isinstance(message, str)
+    if (call["http_status"] == 404 and isinstance(message, str)
             and re.match(r'^No endpoints found\b', message, re.I)
             and not (set(data) - {'error', 'user_id'})
             and not (set(detail) - {'code', 'message', 'metadata'})
@@ -244,8 +233,7 @@ def _record_router_error(call, exc, payload):
         call['error_kind'] = 'no_endpoints'
 
 
-def call_model(role, settings, context, payload, client, calls, run_id):
-    budget = active_run_budget.get()
+def _check_dispatch(budget, role, settings, calls, payload):
     if budget is not None:
         budget.check_dispatch_day()
         if settings.provider == "openrouter":
@@ -253,6 +241,11 @@ def call_model(role, settings, context, payload, client, calls, run_id):
             prices = payload['provider']['max_price']
             if prices == TIGHT_PRICES and settings.model == ADJUDICATOR_MODEL:
                 budget.check_tight_route(settings.model, prices, retry=any(c['kind'] == role for c in calls))
+
+
+def call_model(role, settings, context, payload, client, calls, run_id):
+    budget = active_run_budget.get()
+    _check_dispatch(budget, role, settings, calls, payload)
     call = {'kind': role, 'model': settings.model, 'provider': settings.provider,
             'context_id': context.context_id,
             'attempt': 1 + sum(c['kind'] == role for c in calls),
@@ -262,43 +255,85 @@ def call_model(role, settings, context, payload, client, calls, run_id):
     calls.append(call)
     timed = settings.provider == 'openrouter' and budget is not None
     started = monotonic() if timed else None
+    health = budget.provider_health if budget is not None else ProviderHealth()
+    category = retry = None
     try:
-        return _send_and_validate(role, settings, context, payload, client, call, run_id)
-    finally:
-        if started is not None:
-            budget.record_router_response(call, monotonic() - started)
-
-
-def _send_and_validate(role, settings, context, payload, client, call, run_id):
-    try:
-        raw = client.post_json(settings.base_url + '/chat/completions', payload,
-                               headers={'Authorization': 'Bearer ' + settings.api_key})
+        try:
+            raw = _post(settings, payload, client)
+        except HttpRequestError as exc:
+            # One retry only for a proven pre-connect failure. Never replay a
+            # timeout, reset, HTTP response or request of uncertain delivery.
+            cause = exc.__cause__
+            if not (isinstance(cause, URLError) and exc.status_code is None
+                    and isinstance(cause.reason, (socket.gaierror, ConnectionRefusedError))):
+                raise
+            sleep(1)
+            retry = 'blocked_before_dispatch'
+            _check_dispatch(budget, role, settings, calls[:-1], payload)
+            retry = 'connection_retry_failed'
+            raw = _post(settings, payload, client)
+            retry = 'connection_retry_received_response'
+        return _validate_response(role, settings, context, raw, call, run_id)
     except HttpRequestError as exc:
+        data = error_body(exc, settings.provider)
         call.update(http_status=exc.status_code, error_kind=exc.kind)
         if settings.provider == 'openrouter':
-            _record_router_error(call, exc, payload)
+            _record_router_error(call, data, payload)
+        category = ('no_endpoints' if call['error_kind'] == 'no_endpoints' else
+                    call.pop('_envelope_category', None) or classify(exc.status_code, data.get('error'), settings.provider))
         raise
+    except ResponseContractError:
+        category = 'contract_failure'
+        raise
+    except CostCeilingExceeded:
+        if retry != 'blocked_before_dispatch':
+            raise
+        # The connection never opened and dispatch was refused before retry.
+        calls.pop()
+        timed = False
+        category = 'connection_blocked'
+        raise
+    except Exception:
+        category = 'invalid_response'
+        raise
+    finally:
+        if timed:
+            budget.record_router_response(call, monotonic() - started)
+        stop = health.observe(call, context, payload, category, retry)
+        if budget is not None and stop and not budget.stopped_reason:
+            budget._stop(stop)
+
+
+def _post(settings, payload, client):
+    return client.post_json(settings.base_url + '/chat/completions', payload,
+                            headers={'Authorization': 'Bearer ' + settings.api_key})
+
+
+def _validate_response(role, settings, context, raw, call, run_id):
     response = json.loads(raw)
     if not isinstance(response, dict):
         raise ValueError('invalid response envelope')
     call['usage'] = _reported_usage(response)
     call['billing'] = _billing(settings.provider, call['usage'])
-    if settings.provider == 'openrouter':
+    if settings.provider == 'openrouter' and not response.get('error'):
         for field in ('provider', 'id'):
             value = response.get(field)
             if isinstance(value, str) and re.fullmatch(r'[\w .:/-]{1,128}', value):
                 call['openrouter_' + field] = value
     error = response.get("error")
-    if isinstance(error, dict) and str(error.get("code", "")).isdigit():
-        call.update(http_status=int(error['code']), error_kind='provider_error')
-        raise HttpRequestError("http", settings.base_url, "provider rejected completion", status_code=int(error["code"]))
+    if isinstance(error, dict):
+        code = str(error.get('code', ''))
+        status = int(code) if re.fullmatch('[45][0-9]{2}', code) else 200
+        call['_envelope_category'] = classify(status, error, settings.provider)
+        raise HttpRequestError("provider_error", settings.base_url, "provider rejected completion", status_code=status)
     if error or response.get('model') != settings.model:
         raise ValueError('provider error or wrong returned model')
     choices = response.get('choices')
     if not isinstance(choices, list) or len(choices) != 1:
         raise ValueError('expected exactly one completion')
     choice = choices[0]
-    call['finish_reason'] = choice.get('finish_reason')
+    finish = choice.get('finish_reason')
+    call['finish_reason'] = finish if finish in ('stop', 'length', 'content_filter', 'tool_calls', 'error') else None
     if call['finish_reason'] != 'stop':
         raise ValueError('missing, truncated or abnormal completion')
     message = choice['message']
@@ -321,20 +356,6 @@ def _send_and_validate(role, settings, context, payload, client, call, run_id):
     call['status'] = 'success'
     call['attempt_binding_sha256'] = attempt_binding(call, run_id)
     return value
-
-
-def _stop_for_http(exc, call):
-    budget = active_run_budget.get()
-    if budget is not None:
-        if exc.status_code in {402, 429}:
-            budget._stop("provider_rate_limited")
-        elif exc.status_code == 404 and call.get('error_kind') == 'no_endpoints':
-            if call['attempt'] == 1:
-                budget._stop("provider_route_unavailable")
-        elif exc.status_code is None or exc.status_code >= 500 or exc.status_code == 408:
-            budget._stop("scientific_provider_unavailable")
-        elif 400 <= exc.status_code < 500:
-            budget._stop("provider_configuration_error")
 
 
 def _adjudicate(settings, context, coverage, client, receipt):
@@ -371,8 +392,7 @@ def _try_adjudicate(settings, context, coverage, client, receipt, canonical_id):
         # failure. Reached at the retry, after a billed attempt, it is technical and
         # counts against the bounded retry budget like any other failed adjudication.
         return None, ('budget' if len(receipt['calls']) == before else 'technical', str(exc))
-    except HttpRequestError as exc:
-        _stop_for_http(exc, receipt['calls'][-1])
+    except HttpRequestError:
         return None, ('technical', 'adjudicator_transport_failure')
     except Exception as exc:  # noqa: BLE001 - never a scientific verdict; bounded by the retry budget.
         receipt['error_type'] = type(exc).__name__
@@ -443,7 +463,13 @@ def assess_promotion(candidate, selected, seed, mode, http=None):
     if mode in {'off', 'deterministic'}:
         return pending('not_assessed', 'Independent scientific assessments have not been performed.')
     try:
-        settings = settings_from_env()
+        try:
+            settings = settings_from_env()
+        except ValueError:
+            budget = active_run_budget.get()
+            if budget is not None:
+                budget._stop("provider_configuration_error")
+            raise
         if settings is None:
             return pending('not_assessed', 'Independent scientific model configuration is unavailable.')
         primary_settings, adjudicator_settings = settings
@@ -520,8 +546,7 @@ def assess_promotion(candidate, selected, seed, mode, http=None):
     except CostCeilingExceeded as exc:
         receipt["budget_stop"] = str(exc)
         return pending('not_assessed', 'Daily spending allowance unavailable before the next request.')
-    except HttpRequestError as exc:
-        _stop_for_http(exc, receipt['calls'][-1])
+    except HttpRequestError:
         return pending('transport_failure', 'A scientific model call failed; technical review pending.')
     except Exception as exc:
         # No output repair, scientific negative verdict or exposure of provider response/key.

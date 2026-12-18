@@ -72,20 +72,27 @@ def assessment_health(assessment, *, requested, skip=None, failed=False):
     if not requested:
         return "not_requested", "discovery_only"
     if failed:
-        return "degraded", "assessment_step_failed"
+        return "failed", "assessment_step_failed"
     if not assessment:
         return "skipped", skip or "assessment_metrics_missing"
+    work = assessment["assessment"]
+    severity = "degraded" if work["papers_successfully_assessed"] else "failed"
     cost = assessment["cost"]
     if cost["unknown_cost_calls"] or cost["unattributed_calls"]:
-        return "degraded", "unknown_model_cost"
+        return severity, "unknown_model_cost"
     reason = assessment["budget"]["stopped_reason"]
     if reason and reason not in {"daily_paper_limit_reached", "run_paper_limit_reached",
                                  "openrouter_ceiling_reached", "openrouter_projection_exceeds_ceiling"}:
-        return "degraded", reason
-    if not assessment["assessment"]["papers_successfully_assessed"]:
+        return severity, reason
+    attempted = work.get("papers_attempted", 0)
+    if not work["papers_successfully_assessed"]:
+        if attempted:
+            return "failed", "no_completed_assessments"
         return "skipped", reason or "no_completed_assessments"
     if cost.get("route_rejections_before_inference"):
         return "degraded", "route_rejection"
+    if attempted > work["papers_successfully_assessed"]:
+        return "partial", "incomplete_assessments"
     return "completed", reason or "walk_finished"
 
 
@@ -95,14 +102,28 @@ def write_health(tmp):
     reason = "credential_preflight_failed" if os.environ.get("PREFLIGHT_OK") == "false" else skip.get("reason")
     status, reason = assessment_health(assessment, requested=os.environ.get("RUN_ASSESSMENT") == "true",
                                        skip=reason, failed=os.environ.get("ASSESS_OUTCOME") == "failure")
-    issue = (status in {"degraded", "skipped"} and reason not in {
+    issue = (status in {"failed", "degraded", "skipped"} and reason not in {
         "no_eligible_batch", "daily_paper_limit_reached", "run_paper_limit_reached",
         "openrouter_ceiling_reached", "openrouter_projection_exceeds_ceiling"})
     message = f"Scientific assessment **{status}** ({reason})"
     (tmp / "assessment-health.json").write_text(json.dumps({"status": status, "reason": reason}))
-    print(("::warning::" if issue else "::notice::") + message)
+    print(("::warning::" if issue or status == "partial" else "::notice::") + message)
     with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as summary:
         print("### " + message, file=summary)
+        if assessment:
+            work = assessment["assessment"]
+            health = assessment["budget"].get("provider_health", {})
+            print(f"{work.get('papers_attempted', 0)} attempted, {work['papers_successfully_assessed']} completed, "
+                  f"{work.get('promoted', 0)} promoted, {work.get('skipped_before_model', 0)} skipped before dispatch.",
+                  file=summary)
+            if health.get("counts"):
+                print("\nProvider events (tokens estimated at four input characters per token)", file=summary)
+                print(", ".join(f"{key} × {count}" for key, count in sorted(health["counts"].items())), file=summary)
+                print("\n|Paper|Provider and model|Status|Category|Bytes|Est. tokens|Role attempt|Retry|\n"
+                      "|---|---|---|---|---|---|---|---|", file=summary)
+                for event in health["examples"]:
+                    print("|{manuscript}|{provider} {model}|{http_status}|{category}|{request_bytes}|"
+                          "{estimated_input_tokens}|{attempt}|{retry}|".format(**event), file=summary)
     with open(os.environ["GITHUB_OUTPUT"], "a") as output:
         print("issue=" + str(issue).lower(), file=output)
 

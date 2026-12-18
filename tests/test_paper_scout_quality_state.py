@@ -96,7 +96,7 @@ class PaperScoutQualityStateTest(unittest.TestCase):
                 result = assess_and_store_candidate(config, store, candidate, key, classification, stats=stats)
             self.assertEqual(result.assessment_scope, "title_and_abstract")
             self.assertEqual(result.confidence, "low")
-            self.assertTrue(any("TLS unavailable" in item for item in stats.extraction_failures))
+            self.assertTrue(any("RuntimeError" in item for item in stats.extraction_failures))
 
     def test_manual_curation_override_and_pinned_precedence_are_auditable(self):
         with tempfile.TemporaryDirectory() as tmpdir:

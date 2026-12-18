@@ -595,7 +595,7 @@ def _operational_assess(args: argparse.Namespace, parser: argparse.ArgumentParse
                                 budget.openrouter_spend_usd, daily_budget.utc_day(), budget.total_assessed,
                                 hold=bool(metrics.unknown_cost_calls or metrics.unattributed_calls))
     except Exception as exc:  # noqa: BLE001 - the metrics record must survive any failure.
-        logging.getLogger(__name__).warning("Operational assessment run aborted: %s", exc)
+        logging.getLogger(__name__).warning("Operational assessment run aborted: %s", type(exc).__name__)
         metrics.technical_failures += 1
         return finish(1)
     return finish(0)
@@ -710,7 +710,7 @@ def _assess_selected(selected, configs, budget, metrics, summaries=None) -> None
                 curation_path=config.curation_path, stats=stats)
         except Exception as exc:  # noqa: BLE001 - retain metrics and fail closed on unknown spend.
             logging.getLogger(__name__).warning("Operational assessment failed for %s: %s",
-                                                canonical_id, exc)
+                                                canonical_id, type(exc).__name__)
             metrics.papers_attempted += 1
             metrics.technical_failures += 1
             metrics.retry_eligible_failures += 1

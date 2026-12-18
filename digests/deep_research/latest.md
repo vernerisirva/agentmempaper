@@ -1,18 +1,18 @@
 # Latest Paper Scout Digest
 
-Latest daily digest: [2026-12-17](2026-12-17.md).
+Latest daily digest: [2026-12-18](2026-12-18.md).
 
-# Paper Scout Digest - 2026-12-17
+# Paper Scout Digest - 2026-12-18
 
 ## Run Summary
 
-- **Run ID:** 178
-- **Candidates fetched:** 138
-- **New unique papers:** 127
-- **Relevant:** 17
+- **Run ID:** 179
+- **Candidates fetched:** 136
+- **New unique papers:** 123
+- **Relevant:** 18
 - **Maybe relevant:** 7
-- **Irrelevant:** 114
-- **Source summary:** arxiv: 38, openalex: 100, semantic_scholar: 0
+- **Irrelevant:** 111
+- **Source summary:** arxiv: 36, openalex: 100, semantic_scholar: 0
 
 ## Source Warnings
 
@@ -28,94 +28,132 @@ Latest daily digest: [2026-12-17](2026-12-17.md).
 
 ## Highly Relevant
 
-### [Emergent Effective Physics Inside Frozen Neural World Models](https://arxiv.org/abs/2612.25794v1)
+### [daVinci-Searcher: Eliciting Deep Research Capabilities Data Efficiently](https://arxiv.org/abs/2612.29038v1)
 
-- **Authors:** Teng Cao, Yu Deng, Kristian Kersting
-- **Date:** 2026-12-16
+- **Authors:** Yikun Wang, Zhen Huang, Xuefeng Li, Chenglin Li, Shijie Xia, Pengfei Liu
+- **Date:** 2026-12-17
 - **Source:** arxiv
-- **Relevance:** relevant (93/100)
-- **Reason:** Studies AI-scientist or scientific-discovery agents.
-- **Tags:** ai-scientist, deep-research-agents
-- **Abstract summary:** If an AI scientist lived inside a frozen world model, what physics would it discover---and could it tell when the simulator was lying? Across five recurrent, Transformer, and diffusion paradigms, we pair an exact Bayesian laboratory with blind scientists. We show that a world model's engineering choices silently bec...
+- **Relevance:** relevant (91/100)
+- **Reason:** Studies autonomous or deep research agents.
+- **Tags:** deep-research-agents
+- **Abstract summary:** Deep research agents are increasingly important for solving complex, information-intensive tasks that require sustained search and evidence integration, and training on synthetic trajectories has enabled open-source agents to achieve performance competitive with proprietary systems. We ask: Can a small set of high-q...
 
-### [Kosmos analysis reports and trajectories for the microProteomEx study (18 runs)](https://doi.org/10.5281/zenodo.25297527)
+### [Goal-Driven Autonomous Optical Experimentation via a Self-Recursive Hardware-Software Harness](https://arxiv.org/abs/2611.04481v1)
 
-- **Authors:** Shuchang Zhao, Yiu Angela, Andrew D. White, Samuel G. Rodriques, Ludovico Mitchener, Kiryl D. Piatkevich
-- **Date:** 2026-12-15
-- **Source:** openalex
-- **Relevance:** relevant (93/100)
-- **Reason:** Studies AI-scientist or scientific-discovery agents.
-- **Tags:** ai-scientist, deep-research-agents
-- **Abstract summary:** This deposit contains the complete output of all 18 Kosmos runs performed for the study "Super-Resolution Visual ProteomEx for Hard Tissues and Clinical Samples" (microProteomEx). Kosmos (version 0.2.1; Mitchener et al., arXiv:2511.02824) is an AI scientist that performs iterative cycles of data analysis, literature...
-
-### [Opportunities, Challenges, and Future Trends in AI-Driven Academic and Scientific Research](https://doi.org/10.5281/zenodo.25301902)
-
-- **Authors:** Vasudha S. Nandanwar
-- **Date:** 2026-12-18
-- **Source:** openalex
-- **Relevance:** relevant (93/100)
-- **Reason:** Studies AI-scientist or scientific-discovery agents.
-- **Tags:** ai-scientist, deep-research-agents
-- **Abstract summary:** Artificial Intelligence (AI)—particularly machine learning, deep learning, and large language models (LLMs)—is fundamentally reshaping how academic and scientific research is conducted. From automated literature synthesis and hypothesis generation to protein structure prediction and autonomous experimentation, AI ac...
-
-### [PharmAgents2: Towards Autonomous End-to-End Drug Discovery](https://arxiv.org/abs/2611.07653v1)
-
-- **Authors:** Haichuan Tan, Bowen Gao, Tao Huang, Jiaxin Tan, Xin Hong, Baoguo Yao, et al.
-- **Date:** 2026-11-05
+- **Authors:** Tianxing Zhu, Huacheng Lu, Ming Liu, Malte Hillebrand
+- **Date:** 2026-11-03
 - **Source:** arxiv
 - **Relevance:** relevant (25/100)
 - **Reason:** Peripheral candidate: mentions research, but not autonomous research agents or citation-grounded workflows.
 - **Tags:** untagged
-- **Abstract summary:** Drug discovery requires continuous scientific decision-making across a vast research space. We introduce PharmAgents2, an autonomous system for end-to-end drug discovery that combines knowledge-enhanced decision-making with organized large-scale exploration. Paper2Skill extracts transferable scientific decision know...
+- **Abstract summary:** We propose goal-driven self-recursive optical research in which agents use physical evidence to revise the hardware, software, models, and protocols used to pursue a scientific goal. The framework can be instantiated with different stimulus systems and measurement devices. We formalize its updates and derive a relat...
 
-### [PharmAgents2: Towards Autonomous End-to-End Drug Discovery](https://arxiv.org/abs/2611.07653v1)
+### [Inter-Agent Influence: Evaluating Persuasion, Deception, and Coercion in Multi-Agent Systems](https://arxiv.org/abs/2611.04556v1)
 
-- **Authors:** Haichuan Tan, Bowen Gao, Tao Huang, Jiaxin Tan, Xin Hong, Baoguo Yao, et al.
-- **Date:** 2026-11-05
+- **Authors:** Chandler Smith, Qi Guo, Cecilia Elena Tilli, Sophia Hatz, David Demitri Africa, Patricia Paskov, et al.
+- **Date:** 2026-11-03
 - **Source:** openalex
 - **Relevance:** relevant (25/100)
 - **Reason:** Peripheral candidate: mentions research, but not autonomous research agents or citation-grounded workflows.
 - **Tags:** untagged
-- **Abstract summary:** Drug discovery requires continuous scientific decision-making across a vast research space. We introduce PharmAgents2, an autonomous system for end-to-end drug discovery that combines knowledge-enhanced decision-making with organized large-scale exploration. Paper2Skill extracts transferable scientific decision knowledge from public sources and, together with expert-developed skills, supports research decisions. S...
+- **Abstract summary:** The deployment of AI agents in multi-agent settings enables inter-agent influence, whereby agents can strategically steer each other's behaviour towards an intended outcome. Such capabilities pose novel risks, as malicious agents could direct others towards harmful actions. In this work we investigate three such capabilities - persuasion, deception, and coercion - across five realistic evaluation environments and...
 
-### [Recursively Self-Improving Electromagnetic Spectrum Agents: Architecture and Operation](https://arxiv.org/abs/2611.09318v1)
+### [Self-Improvements in Modern Agentic Systems: A Survey](https://arxiv.org/abs/2607.13104v2)
 
-- **Authors:** Baolin Chong, Dongfang Xu, Qiaosi Wang, Fuhui Zhou, Qihui Wu
-- **Date:** 2026-11-06
+- **Authors:** Zhe Ren, Yimeng Chen, Dandan Guo, Guowei Rong, Tonghui Li, R. B. Xiong, et al.
+- **Date:** 2026-07-14
 - **Source:** arxiv
 - **Relevance:** relevant (25/100)
 - **Reason:** Peripheral candidate: mentions research, but not autonomous research agents or citation-grounded workflows.
 - **Tags:** untagged
-- **Abstract summary:** Electromagnetic spectrum agents (ESAs) must contend with changing environments and task requirements during sustained autonomous operation, yet their existing capabilities may not remain suitable for new operating conditions. This article proposes recursively self-improving electromagnetic spectrum agents (RSI-ESAs)...
+- **Abstract summary:** Self-improving autonomous agents are moving from research prototypes to deployed systems. The primary goal is controllable evolution, or adaptation, from experience with minimal or even no human input. This survey frames modern self-improving agents as adaptive systems that convert experience into accumulated capability gains. We offer a system-level framework that represents a modern agent as a configuration coup...
 
-### [SmartBloch-Agent: An Agentic Framework for Automated MRI Sequence Design and Optimization](https://arxiv.org/abs/2611.09413v1)
+### [Assurance-Conditioned Continuous Authorization for Autonomous AI Agents](https://arxiv.org/abs/2611.05632v1)
 
-- **Authors:** Jiakai Yang, Haoye Zheng, Yixiao Yue, Qinqin Yang, Zhong Chen, Shuhui Cai, et al.
-- **Date:** 2026-11-06
-- **Source:** openalex
-- **Relevance:** relevant (25/100)
-- **Reason:** Peripheral candidate: mentions research, but not autonomous research agents or citation-grounded workflows.
-- **Tags:** untagged
-- **Abstract summary:** Magnetic resonance imaging (MRI) pulse sequences organize radiofrequency excitation, gradient encoding, and signal acquisition, determining magnetization evolution and image formation. Sequence research requires translating imaging objectives into executable protocols meeting physical and acquisition constraints, refined via physical simulation, signal reconstruction, and scientific evaluation. Sequence constructi...
-
-### [Agent-R$^2$: Scaling Agents for Realistic Productivity Work via Real-Source Data Synthesis](https://arxiv.org/abs/2611.08219v1)
-
-- **Authors:** Teng Pan, Zixuan Wang, Yuchen Yan, Qifei Wu, Yao Chen, Yingqi Qu, et al.
-- **Date:** 2026-11-05
+- **Authors:** Mehdi Shajari
+- **Date:** 2026-11-03
 - **Source:** openalex
 - **Relevance:** relevant (10/100)
 - **Reason:** Does not clearly address autonomous research agents or AI-assisted scientific discovery workflows.
 - **Tags:** untagged
-- **Abstract summary:** Large language models have made rapid progress in agentic reasoning and tool use, raising expectations for agents that can take over realistic productivity work from humans. However, current agents still struggle to finish such tasks, where success requires following long-horizon professional workflows, understanding heterogeneous file contexts, and producing usable deliverables under fine-grained requirements. A...
+- **Abstract summary:** Autonomous software agents can act through tools, delegate work, and change their models or execution environments while earlier authorizations remain in flight. We present Assurance-Conditioned Continuous Authorization (ACCA), an approach designed to be harness-independent, for maintaining operational authority according to currently justified assurance. It distinguishes evidence validity from contextual applicab...
 
-## Maybe Relevant
+### [Autonomous agents for electricity-system planning](https://arxiv.org/abs/2611.05911v1)
 
-### [Codar-Bio-Bench: Evaluating Autonomous Agents on Open-Ended Bioinformatics Studies with Evidence-Grounded Multimodal Scoring](https://arxiv.org/abs/2612.25928v1)
+- **Authors:** Yoon Pyo Lee, Samrendra Roy, Jay Phil Yoo, Kazuma Kobayashi, Souvik Chakraborty, Syed Bahauddin Alam
+- **Date:** 2026-11-04
+- **Source:** openalex
+- **Relevance:** relevant (10/100)
+- **Reason:** Does not clearly address autonomous research agents or AI-assisted scientific discovery workflows.
+- **Tags:** untagged
+- **Abstract summary:** Planning electricity systems requires repeated decisions that connect regional resources, investment, operation and network constraints. Here we present an autonomous planning framework that carries prepared regional scenarios through proposal, numerical evaluation, feedback interpretation, redesign and final plan selection. Agents propose investment bounds, storage operating conditions and feeder interventions, i...
 
-- **Authors:** Zhangchi Feng, Yangyifei Luo, Zhuoxiao Yang, Yuen Zeng, Wenhao Fang, Peilin Li, et al.
-- **Date:** 2026-12-16
-- **Source:** arxiv
-- **Relevance:** maybe (45/100)
-- **Reason:** Review candidate: research-adjacent system, but the agentic research workflow evidence is limited.
-- **Tags:** citation-grounding
-- **Abstract summary:** In open-ended bioinformatics research, several analyses can support defensible conclusions. Evaluating an autonomous agent therefore requires assessing how it justifies its claims, even when no single reference answer exists. We introduce Codar-Bio-Bench, a benchmark of 20 studies on public datasets (0.39 MB-16.4 GB...
+### [Autonomous AI Agents Systematically Diverge From Human Preferences in Proof Formalization](https://arxiv.org/abs/2611.06995v1)
+
+- **Authors:** Bálint Gyevnár, Simon DeDeo
+- **Date:** 2026-11-04
+- **Source:** openalex
+- **Relevance:** relevant (10/100)
+- **Reason:** Does not clearly address autonomous research agents or AI-assisted scientific discovery workflows.
+- **Tags:** untagged
+- **Abstract summary:** Artificial intelligence (AI) systems have ushered in a new age of proof abundance, but helping humans understand these proofs requires new attention to the differences in how AI agents and humans pursue a proof-making task. We present "simulated collaboration", a methodology that allows us to examine two key questions: (1) the relative attention AI agents pay to surface syntax or, conversely, deeper underlying sem...
+
+### [Autonomy and Coordination in Intelligent Manufacturing: A Recursive Autonomous Agent Framework](https://arxiv.org/abs/2611.05828v1)
+
+- **Authors:** Yuning Chen, Hongda Zhang, Linqiang Hu, Ziqing Zhou, Yi Liu, Zhao Huang, et al.
+- **Date:** 2026-11-04
+- **Source:** openalex
+- **Relevance:** relevant (10/100)
+- **Reason:** Does not clearly address autonomous research agents or AI-assisted scientific discovery workflows.
+- **Tags:** untagged
+- **Abstract summary:** Intelligent production requires systems to make decisions and organize work according to production goals and operating conditions. It also requires continuous adjustment through feedback. This paper analyzes intelligence in human production organizations from a complex adaptive systems (CAS) perspective. The analysis identifies two coupled mechanisms: individual autonomy and collective coordination. Individual au...
+
+### [cognition: Neurosymbolic Foundation for Trustworthy Autonomous Agents](https://arxiv.org/abs/2612.15388v2)
+
+- **Authors:** Shiwali Mohan, Nate Derbinsky
+- **Date:** 2026-12-09
+- **Source:** openalex
+- **Relevance:** relevant (10/100)
+- **Reason:** Does not clearly address autonomous research agents or AI-assisted scientific discovery workflows.
+- **Tags:** untagged
+- **Abstract summary:** Large language models (LLMs) have enabled agents to handle complex, real-world interaction, yet they remain unreliable on tasks that require multi-step reasoning under strict rules: accuracy degrades as complexity grows, outputs vary from run to run, and decisions cannot be audited. Neurosymbolic AI address these failures by pairing LLMs with explicit representations and symbolic reasoning, and have achieved stron...
+
+### [FrontierPhysics: Evaluating Agents for End-to-End Physics Research](https://arxiv.org/abs/2611.06910v1)
+
+- **Authors:** Bingran You, Wenjun Ke, Ria Rosenauer, Bo Liu, Wenbo Chen, Min Chen, et al.
+- **Date:** 2026-11-04
+- **Source:** openalex
+- **Relevance:** relevant (10/100)
+- **Reason:** Excluded: not clearly about autonomous research agents or source-grounded research workflows.
+- **Tags:** excluded-research-sense
+- **Abstract summary:** AI agents are playing an increasingly important role in physics research. However, existing physics benchmarks only evaluate fixed questions, isolated sub-tasks, or paper reproduction with given solutions, and rarely check research quality alongside correctness. We introduce FrontierPhysics, an end-to-end benchmark with 56 tasks made by 42 physicists based on their own research, covering nine domains across theore...
+
+### [ModalSearcher: Weaving Visual Evidence into Autonomous Cross-Modal Deep Search](https://arxiv.org/abs/2611.06131v1)
+
+- **Authors:** Zhihan Yin, Ruyi Li, Chengyu Fang, Yifeng Yao, Nonghai Zhang, Pengfei Xiong, et al.
+- **Date:** 2026-11-04
+- **Source:** openalex
+- **Relevance:** relevant (10/100)
+- **Reason:** Does not clearly address autonomous research agents or AI-assisted scientific discovery workflows.
+- **Tags:** untagged
+- **Abstract summary:** Static and incomplete parametric knowledge limits the performance of multimodal large language models on novel-knowledge and knowledge-intensive tasks, especially those requiring multi-hop evidence acquisition. Existing multimodal agentic search methods often fix visual evidence at the input or a predefined trajectory position, making it difficult for agents to select search modalities as their information needs e...
+
+### [Multi-Agent Memory Inconsistency: Where Factual Conflicts Disappear in LLM Agents](https://arxiv.org/abs/2611.22245v3)
+
+- **Authors:** Hejia Zhang, Zhongming Yu, Yimin Ding, Wei-Ting Chen, Hengjia Yu, Wentao Ni, et al.
+- **Date:** 2026-11-17
+- **Source:** openalex
+- **Relevance:** relevant (10/100)
+- **Reason:** Excluded: not clearly about autonomous research agents or source-grounded research workflows.
+- **Tags:** excluded-research-sense
+- **Abstract summary:** Multi-agent delegation lets LLM systems distribute evidence collection across workers with separate contexts. This creates a consistency challenge: facts retrieved by workers may be missing from the evidence available to the lead for a joint conclusion. We introduce a benchmark and evidence-flow profiler for studying multi-agent memory inconsistency through controlled factual conflicts in Harvey LAB document-revie...
+
+### [Teaching Agents the "Principle", Not the "Reward": Prescriptive Policy Learning](https://arxiv.org/abs/2611.07130v2)
+
+- **Authors:** Shan Yang
+- **Date:** 2026-11-04
+- **Source:** openalex
+- **Relevance:** relevant (10/100)
+- **Reason:** Does not clearly address autonomous research agents or AI-assisted scientific discovery workflows.
+- **Tags:** untagged
+- **Abstract summary:** Reinforcement learning has achieved strong performance in many tasks by letting agents learn from nothing more than a reward signal. However, in more complex tasks, agents still struggle to learn good, generalizable policies, even with carefully designed rewards and abundant samples. We argue that this difficulty stems from the reward decoding burden: designers encode their knowledge of the desired behavior into r...

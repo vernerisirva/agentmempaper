@@ -119,10 +119,10 @@ def write_health(tmp):
             if health.get("counts"):
                 print("\nProvider events (tokens estimated at four input characters per token)", file=summary)
                 print(", ".join(f"{key} × {count}" for key, count in sorted(health["counts"].items())), file=summary)
-                print("\n|Paper|Provider and model|Status|Category|Bytes|Est. tokens|Role attempt|Retry|\n"
-                      "|---|---|---|---|---|---|---|---|", file=summary)
+                print("\n|Paper|Provider and model|HTTP|Provider code|Detail|Category|Bytes|Est. tokens|Role attempt|Retry|\n"
+                      "|---|---|---|---|---|---|---|---|---|---|", file=summary)
                 for event in health["examples"]:
-                    print("|{manuscript}|{provider} {model}|{http_status}|{category}|{request_bytes}|"
+                    print("|{manuscript}|{provider} {model}|{http_status}|{provider_code}|{reason}|{category}|{request_bytes}|"
                           "{estimated_input_tokens}|{attempt}|{retry}|".format(**event), file=summary)
     with open(os.environ["GITHUB_OUTPUT"], "a") as output:
         print("issue=" + str(issue).lower(), file=output)

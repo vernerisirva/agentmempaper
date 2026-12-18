@@ -17,7 +17,8 @@ from paper_scout.config import QualityConfig, QualityFullTextConfig
 from paper_scout.discovery_metrics import assessment_health, write_health
 from paper_scout.http import HttpClient
 from paper_scout.operational_eligibility import retry_state
-from paper_scout.operational_preflight import RunBudget
+from paper_scout.operational_preflight import RunBudget, active_run_budget
+from paper_scout.promotion_gate import resume_adjudication
 from paper_scout.operational_run import OperationalCandidate, OperationalMetrics, TrackSelection
 from paper_scout.promotion_protocol import PRIMARY_MODEL, validate_deferred_receipt, validate_receipt
 from paper_scout.provider_errors import ProviderHealth, classify
@@ -99,6 +100,7 @@ class ProviderFailures(unittest.TestCase):
         event = failed.execution['calls'][0]['diagnostic']
         self.assertEqual((event['category'], event['manuscript'], event['http_status'], event['model']),
                          ('ambiguous_request', TARGET, 400, PRIMARY_MODEL))
+        self.assertEqual(event['reason'], 'INVALID_ARGUMENT')
         self.assertGreater(event['request_bytes'], event['estimated_input_tokens'])
         self.assertNotIn(SECRET, str(logs.output) + json.dumps(report) + str(failed.execution))
         with tempfile.TemporaryDirectory() as tmp:
@@ -147,11 +149,12 @@ class ProviderFailures(unittest.TestCase):
                 (Reject(body=b'!' * 70000), 'ambiguous_request'),
                 (Reject(body=b'not JSON'), 'ambiguous_request'),
                 (Reject(body=b'[{"error":{"code":400,"status":"SAFETY"}}]'), 'content_rejected'),
-                (Reject(422, {'details': [None, {'reason': {}}]}), 'ambiguous_request')):
+                (Reject(422, {'details': [None, {'reason': {}}], 'status': SECRET}), 'ambiguous_request')):
             budget = RunBudget()
             result = roundtrip(gate(model, budget=budget))
             self.assertIsNone(budget.stopped_reason)
             self.assertEqual(result.execution['calls'][0]['diagnostic']['category'], expected)
+            self.assertNotIn(SECRET, json.dumps(budget.to_dict()))
         self.assertEqual(classify(400, {'metadata': {'raw': '{"error":{"code":"context_length_exceeded"}}'}},
                                   'openrouter'), 'context_limit')
 
@@ -178,6 +181,47 @@ class ProviderFailures(unittest.TestCase):
         self.assertEqual(event('c'), 'provider_circuit_open')
         self.assertEqual(len(health.examples), 8)
         self.assertNotIn(SECRET, json.dumps(health.summary()))
+
+    def test_moderation_and_explicit_refusals_do_not_trip_breaker(self):
+        for detail in ({'metadata': {'raw': '{"error":{"code":"content_policy_violation"}}'}},
+                       {'metadata': {'reasons': ['safety'], 'flagged_input': SECRET}},
+                       {'message': 'Request blocked: prompt injection patterns detected'}):
+            report, results = walk([Reject(403, detail, router=True, cost=0), RoleModels()])
+            self.assertEqual(len(results), 2)
+            self.assertEqual(report['budget']['provider_health']['counts'], {'content_rejected': 1})
+            self.assertNotIn(SECRET, json.dumps(report))
+        report, results = walk([RoleModels(finish='content_filter') for _ in range(4)] + [RoleModels()])
+        self.assertEqual(len(results), 5)
+        self.assertEqual(report['assessment']['promoted'], 1)
+        self.assertEqual(classify(403, {'metadata': {'limit_source': 'openrouter_key_limit'}}, 'openrouter'), 'billing')
+
+    def test_embedded_provider_code_and_explicit_refusal_have_successful_transport(self):
+        for response, code, category in (
+                ({'error': {'code': 429, 'message': SECRET}}, 429, 'rate_limited'),
+                ({'model': PRIMARY_MODEL, 'choices': [{'finish_reason': 'stop', 'message': {'refusal': SECRET}}]},
+                 None, 'content_rejected')):
+            client = RoleModels()
+            with patch.object(client, 'post_json', return_value=json.dumps(response)):
+                row = gate(client)
+            event = row.execution['calls'][0]['diagnostic']
+            self.assertEqual((event['http_status'], event['provider_code'], event['category']), ('2xx', code, category))
+            self.assertNotIn(SECRET, str(row.execution))
+
+    def test_resumed_contract_failures_are_terminal_on_attempt_one(self):
+        _, deferred = walk([Reject(413, router=True, cost=.001) for _ in range(3)])
+        budget = RunBudget()
+        token = active_run_budget.set(budget)
+        try:
+            for index, row in enumerate(deferred, 1):
+                client = RoleModels(change=lambda value, role: value.update(context_id='wrong'))
+                with patch.dict('os.environ', ENV, clear=True):
+                    result = roundtrip(resume_adjudication(row, http=client))
+                validate_deferred_receipt(result)
+                self.assertEqual(len(client.payloads), 1)
+                self.assertEqual(result.execution['calls'][-1]['status'], 'contract_failure')
+                self.assertEqual(budget.stopped_reason, 'provider_circuit_open' if index == 3 else None)
+        finally:
+            active_run_budget.reset(token)
 
     def test_router_costs_and_deferred_primary_on_rejection(self):
         for charge in (0, .012, None):
@@ -234,6 +278,8 @@ class ProviderFailures(unittest.TestCase):
                 validate_deferred_receipt(result)
                 self.assertEqual(len(posted), 3 if change == 'outage' else 2)
                 self.assertEqual(len(client.payloads), 1)
+                self.assertEqual(cli._role_usage(result)['openrouter_calls'], 0)
+                self.assertEqual(cli._role_usage(result)['unknown_cost_calls'], 0)
                 self.assertIsNotNone(budget.stopped_reason)
 
     def test_corrupt_document_conversion_never_sends_metadata_for_review(self):

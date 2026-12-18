@@ -27,6 +27,22 @@ def error_body(exc, provider):
     return data if isinstance(data, dict) and isinstance(data.get('error'), dict) else {}
 
 
+def safe_reason(detail):
+    """Expose recognized status codes only. Even a field name can contain input."""
+    if not isinstance(detail, dict):
+        return 'no_error_detail'
+    entries = detail.get('details')
+    entries = entries if isinstance(entries, list) else []
+    reasons = [item.get('reason') for item in entries if isinstance(item, dict)]
+    for value in [*reasons, detail.get('status')]:
+        if value in ('API_KEY_INVALID', 'API_KEY_EXPIRED', 'SERVICE_DISABLED', 'API_KEY_SERVICE_BLOCKED',
+                     'BILLING_DISABLED', 'QUOTA_EXCEEDED', 'RATE_LIMIT_EXCEEDED', 'RESOURCE_EXHAUSTED',
+                     'INVALID_ARGUMENT', 'FAILED_PRECONDITION', 'PERMISSION_DENIED', 'UNAUTHENTICATED',
+                     'NOT_FOUND', 'UNAVAILABLE', 'INTERNAL', 'DEADLINE_EXCEEDED'):
+            return value
+    return 'unrecognized'
+
+
 def _category(detail):
     if not isinstance(detail, dict):
         return None
@@ -53,7 +69,8 @@ def _category(detail):
             or re.search(r'input token count.{0,50}exceed|maximum context length|context (?:window|length) exceeded|'
                          r'prompt (?:is )?too long|request (?:entity|payload) (?:size )?(?:too large|exceed)', msg)):
         return 'context_limit'
-    if codes & {'CONTENT_FILTER', 'CONTENT_POLICY_VIOLATION', 'SAFETY'} or 'blocked for safety' in msg:
+    if codes & {'CONTENT_FILTER', 'CONTENT_POLICY_VIOLATION', 'SAFETY'} or 'blocked for safety' in msg or msg.startswith(
+            ('request blocked: prompt injection', 'request blocked: content filter')):
         return 'content_rejected'
     fields = [v.get('field') for entry in entries if isinstance(entry.get('fieldViolations'), list)
               for v in entry['fieldViolations'] if isinstance(v, dict)]
@@ -72,31 +89,42 @@ def _category(detail):
     return None
 
 
+def _router_category(detail):
+    metadata = detail.get('metadata')
+    if not isinstance(metadata, dict):
+        return None
+    if metadata.get('limit_source') in ('openrouter_guardrail_budget', 'openrouter_workspace_budget',
+                                        'openrouter_key_limit'):
+        return 'billing'
+    if isinstance(metadata.get('reasons'), list) and isinstance(metadata.get('flagged_input'), str):
+        return 'content_rejected'
+    raw = metadata.get('raw')
+    if isinstance(raw, str) and len(raw) <= 65536:
+        try:
+            raw = json.loads(raw)
+        except (ValueError, RecursionError):
+            return None
+    return _category(raw.get('error')) if isinstance(raw, dict) else None
+
+
 def classify(status, detail, provider):
     if status in (401, 402, 429):
         return {401: 'invalid_credentials', 402: 'billing', 429: 'rate_limited'}[status]
     if status is None or status == 408 or status >= 500:
         return 'temporary_outage'
-    category = _category(detail)
-    if status == 403:
-        return category if category in {'quota', 'billing', 'invalid_credentials', 'content_rejected'} else 'access_denied'
     if status == 404:
         return 'model_unavailable'
+    category = _category(detail)
+    if provider == 'openrouter' and isinstance(detail, dict):
+        upstream = _router_category(detail)
+        if upstream == 'billing' or not category:
+            category = upstream
+    if status == 403:
+        return category if category in {'quota', 'billing', 'invalid_credentials', 'content_rejected'} else 'access_denied'
     if category:
         return category
     if status == 413:
         return 'context_limit'
-    if provider == 'openrouter' and isinstance(detail, dict) and isinstance(detail.get('metadata'), dict):
-        raw = detail['metadata'].get('raw')
-        if isinstance(raw, str) and len(raw) <= 65536:
-            try:
-                raw = json.loads(raw)
-            except (ValueError, RecursionError):
-                raw = None
-        if isinstance(raw, dict):
-            category = _category(raw.get('error'))
-            if category:
-                return category
     return 'ambiguous_request' if status in (400, 422, 200) else 'configuration'
 
 
@@ -107,7 +135,7 @@ class ProviderHealth:
     counts: Counter = field(default_factory=Counter)
     examples: list = field(default_factory=list)
 
-    def observe(self, call, context, payload, category, retry):
+    def observe(self, call, context, payload, category, retry, *, final_attempt=True):
         provider = call['provider']
         if call['status'] == 'success':
             self.streak.pop(provider, None)
@@ -118,7 +146,9 @@ class ProviderHealth:
         if not re.fullmatch(r'arxiv:[0-9]{4}\.[0-9]{4,5}', identifier):
             identifier = 'paper-' + hashlib.sha256(identifier.encode()).hexdigest()[:16]
         event = dict(provider=provider, model=call['model'] if call['model'] in MODEL_PROVIDERS else 'unknown',
-                     manuscript=identifier, http_status=call.get('http_status'), category=category,
+                     manuscript=identifier, http_status=call.get('http_status', '2xx'), category=category,
+                     provider_code=call.get('provider_code'), reason=call.get('provider_reason'),
+                     retry_after_seconds=call.get('retry_after_seconds'),
                      request_bytes=len(json.dumps(payload).encode()),
                      estimated_input_tokens=(len(json.dumps(payload, ensure_ascii=False)) + 3) // 4,
                      retry=retry or 'not_replayed', attempt=call['attempt'])
@@ -131,7 +161,7 @@ class ProviderHealth:
         # A first adjudicator contract failure may still be repaired by its
         # existing blind retry. Never open the circuit between those two calls.
         if (category in {'ambiguous_request', 'invalid_response'}
-                or category == 'contract_failure' and (call['kind'] == 'primary' or call['attempt'] > 1)):
+                or category == 'contract_failure' and final_attempt):
             sources = self.streak.setdefault(provider, set())
             sources.add(context.source_hash)
             if len(sources) >= 3:

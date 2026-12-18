@@ -24,7 +24,7 @@ from paper_scout.promotion_protocol import (
     ADJUDICATION_POLICY, CONDITIONAL_GATE_VERSIONS, DEFERRED_OUTCOME, adjudication_mode, audit_sample, context_from_dict, disagreement,
     validate_deferred_receipt,
 )
-from paper_scout.provider_errors import ProviderHealth, classify, error_body
+from paper_scout.provider_errors import ProviderHealth, classify, error_body, safe_reason
 from paper_scout.quality_models import QualityEvidence
 from paper_scout.manuscript_coverage import validate_assessment_coverage
 from paper_scout.quality_llm import _reported_usage
@@ -243,7 +243,21 @@ def _check_dispatch(budget, role, settings, calls, payload):
                 budget.check_tight_route(settings.model, prices, retry=any(c['kind'] == role for c in calls))
 
 
-def call_model(role, settings, context, payload, client, calls, run_id):
+def _before_connect(exc):
+    cause = exc.__cause__
+    return (isinstance(cause, URLError) and exc.status_code is None
+            and isinstance(cause.reason, (socket.gaierror, ConnectionRefusedError)))
+
+
+class _RejectedResponse(HttpRequestError):
+    """The POST succeeded at transport level but the provider returned an error."""
+
+    def __init__(self, settings, category):
+        super().__init__('provider_error', settings.base_url, 'provider rejected completion')
+        self.category = category
+
+
+def call_model(role, settings, context, payload, client, calls, run_id, *, final_attempt=True):
     budget = active_run_budget.get()
     _check_dispatch(budget, role, settings, calls, payload)
     call = {'kind': role, 'model': settings.model, 'provider': settings.provider,
@@ -263,9 +277,7 @@ def call_model(role, settings, context, payload, client, calls, run_id):
         except HttpRequestError as exc:
             # One retry only for a proven pre-connect failure. Never replay a
             # timeout, reset, HTTP response or request of uncertain delivery.
-            cause = exc.__cause__
-            if not (isinstance(cause, URLError) and exc.status_code is None
-                    and isinstance(cause.reason, (socket.gaierror, ConnectionRefusedError))):
+            if not _before_connect(exc):
                 raise
             sleep(1)
             retry = 'blocked_before_dispatch'
@@ -274,13 +286,24 @@ def call_model(role, settings, context, payload, client, calls, run_id):
             raw = _post(settings, payload, client)
             retry = 'connection_retry_received_response'
         return _validate_response(role, settings, context, raw, call, run_id)
+    except _RejectedResponse as exc:
+        call['error_kind'] = 'provider_error'
+        category = exc.category
+        raise
     except HttpRequestError as exc:
+        if _before_connect(exc) and retry == 'connection_retry_failed':
+            # Both connection attempts failed before a request could leave.
+            # Persist the technical outcome, but there is no model call to bill.
+            calls.pop()
+            timed = False
         data = error_body(exc, settings.provider)
-        call.update(http_status=exc.status_code, error_kind=exc.kind)
+        call.update(http_status=exc.status_code, error_kind=exc.kind, provider_reason=safe_reason(data.get('error')))
+        if exc.retry_after_seconds is not None and 0 <= exc.retry_after_seconds <= 86400:
+            call['retry_after_seconds'] = int(exc.retry_after_seconds)
         if settings.provider == 'openrouter':
             _record_router_error(call, data, payload)
         category = ('no_endpoints' if call['error_kind'] == 'no_endpoints' else
-                    call.pop('_envelope_category', None) or classify(exc.status_code, data.get('error'), settings.provider))
+                    classify(exc.status_code, data.get('error'), settings.provider))
         raise
     except ResponseContractError:
         category = 'contract_failure'
@@ -291,6 +314,7 @@ def call_model(role, settings, context, payload, client, calls, run_id):
         # The connection never opened and dispatch was refused before retry.
         calls.pop()
         timed = False
+        call['http_status'] = None
         category = 'connection_blocked'
         raise
     except Exception:
@@ -299,7 +323,7 @@ def call_model(role, settings, context, payload, client, calls, run_id):
     finally:
         if timed:
             budget.record_router_response(call, monotonic() - started)
-        stop = health.observe(call, context, payload, category, retry)
+        stop = health.observe(call, context, payload, category, retry, final_attempt=final_attempt)
         if budget is not None and stop and not budget.stopped_reason:
             budget._stop(stop)
 
@@ -322,10 +346,11 @@ def _validate_response(role, settings, context, raw, call, run_id):
                 call['openrouter_' + field] = value
     error = response.get("error")
     if isinstance(error, dict):
+        call['provider_reason'] = safe_reason(error)
         code = str(error.get('code', ''))
-        status = int(code) if re.fullmatch('[45][0-9]{2}', code) else 200
-        call['_envelope_category'] = classify(status, error, settings.provider)
-        raise HttpRequestError("provider_error", settings.base_url, "provider rejected completion", status_code=status)
+        if re.fullmatch('[45][0-9]{2}', code):
+            call['provider_code'] = int(code)
+        raise _RejectedResponse(settings, classify(call.get('provider_code', 200), error, settings.provider))
     if error or response.get('model') != settings.model:
         raise ValueError('provider error or wrong returned model')
     choices = response.get('choices')
@@ -334,10 +359,14 @@ def _validate_response(role, settings, context, raw, call, run_id):
     choice = choices[0]
     finish = choice.get('finish_reason')
     call['finish_reason'] = finish if finish in ('stop', 'length', 'content_filter', 'tool_calls', 'error') else None
+    if finish == 'content_filter':
+        raise _RejectedResponse(settings, 'content_rejected')
     if call['finish_reason'] != 'stop':
         raise ValueError('missing, truncated or abnormal completion')
     message = choice['message']
-    if message.get('refusal') or message.get('tool_calls'):
+    if message.get('refusal'):
+        raise _RejectedResponse(settings, 'content_rejected')
+    if message.get('tool_calls'):
         raise ValueError('refusal or unexpected tool call')
     content = message['content']
     if not isinstance(content, str):
@@ -369,12 +398,19 @@ def _adjudicate(settings, context, coverage, client, receipt):
     limit = 1 if 'resumption' in receipt else 2
     for attempt in range(limit):
         payload = request_payload('adjudicator', settings, context, coverage, retry=bool(attempt))
+        calls = receipt['calls']
+        before = len(calls)
+        previous = calls[-1].get('diagnostic') if attempt else None
         try:
-            return call_model('adjudicator', settings, context, payload, client,
-                              receipt['calls'], receipt['run_id'])
+            return call_model('adjudicator', settings, context, payload, client, calls,
+                              receipt['run_id'], final_attempt=attempt + 1 == limit)
         except ResponseContractError:
             if attempt + 1 == limit:
                 raise
+        finally:
+            if previous:
+                previous['retry'] = ('contract_retry_blocked' if len(calls) == before else
+                                     'contract_retry_' + calls[-1]['status'])
 
 
 def _try_adjudicate(settings, context, coverage, client, receipt, canonical_id):

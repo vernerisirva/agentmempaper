@@ -34,15 +34,18 @@ def _argument_hint(message):
     text = message[:4096].strip().lower()
     if text.rstrip('.') == 'request contains an invalid argument':
         return 'GENERIC_INVALID_ARGUMENT'
-    if re.search(r'\b(?:thinking(?:[ _]?(?:level|budget|mode))?|reasoning[_ ]?effort)'
+    rejected = re.search(
+                 r'\b(?:thinking(?:[ _]?(?:level|budget|mode))?|reasoning[_ ]?effort)'
                  r'(?:[ _:=]+(?:minimal|none|zero|0|off|low|medium|high|thinking_level_minimal))? '
                  r'(?:is )?(?:unsupported|not supported|not allowed|cannot be disabled|'
                  r'must be (?:greater|positive)|mandatory|required|always enabled)\b|'
                  r'\bonly (?:supports?|works? in) thinking mode\b|'
-                 r'\bunsupported thinking (?:level|budget)\b', text):
-        if 'minimal' in text:
+                 r'\bunsupported thinking (?:level|budget)\b', text)
+    if rejected:
+        clause = rejected.group()
+        if 'minimal' in clause or re.match(r'\s*[:=]\s*thinking_level_minimal\b', text[rejected.end():]):
             return 'UNSUPPORTED_MINIMAL_THINKING'
-        if re.search(r'\b(?:0|zero|none|off|disabled?)\b', text):
+        if re.search(r'\b(?:0|zero|none|off|disabled?)\b', clause):
             return 'THINKING_REQUIRED'
         return 'UNSUPPORTED_THINKING_PARAMETER'
     for pattern, hint in (

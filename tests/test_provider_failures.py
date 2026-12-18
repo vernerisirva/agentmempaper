@@ -150,6 +150,7 @@ class ProviderFailures(unittest.TestCase):
         for message, reason, stop in (
             ('Thinking level is unsupported: THINKING_LEVEL_MINIMAL', 'UNSUPPORTED_MINIMAL_THINKING', True),
             ('Thinking budget 0 is not allowed for this model', 'THINKING_REQUIRED', True),
+            ('Thinking budget 0 is not allowed. The minimal supported budget is 128.', 'THINKING_REQUIRED', True),
             ('This model only supports thinking mode', 'UNSUPPORTED_THINKING_PARAMETER', True),
             ('Inspect your thinking configuration', 'THINKING_CONFIGURATION', False),
             ('Check response schema field', 'RESPONSE_FORMAT', False),

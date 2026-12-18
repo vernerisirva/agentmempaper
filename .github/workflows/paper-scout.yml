@@ -315,9 +315,9 @@ jobs:
           OFFLINE: ${{ inputs.assessment_only && '--offline' || '' }}
         run: |
           set -o pipefail
-          python -m paper_scout build-site $OFFLINE --track agent_memory | tee paper-scout-build-site-agent-memory.log
-          python -m paper_scout build-site $OFFLINE --track deep_research | tee paper-scout-build-site-deep-research.log
-          python -m paper_scout build-site $OFFLINE --track engram | tee paper-scout-build-site-engram.log
+          python -m paper_scout build-site --track agent_memory $OFFLINE | tee paper-scout-build-site-agent-memory.log
+          python -m paper_scout build-site --track deep_research $OFFLINE | tee paper-scout-build-site-deep-research.log
+          python -m paper_scout build-site --track engram $OFFLINE | tee paper-scout-build-site-engram.log
 
       - name: Report discovery and assessment flow
         if: ${{ !inputs.deploy_only }}

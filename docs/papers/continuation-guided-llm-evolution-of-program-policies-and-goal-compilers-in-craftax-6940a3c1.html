@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment · Awaiting second AI review</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>Continuation-Guided LLM Evolution of Program Policies and Goal Compilers in Craftax</h1>
           <p class="hero-copy">Víctor Gallego</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,547 @@
             <p>Coding agents can synthesize and optimize code-based policies from simulator feedback, allowing the resulting program to act with zero inference model calls. But for long horizon tasks, two challenges arise: local improvements can hurt final success and switching to a new objective requires another expensive synthes...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>The first scientific assessment is complete; the independent second assessment is pending, so no promotion decision exists yet.</p>
-      <p>No promotion without an independent second assessment.</p>
+      <h2>Passed AI screen</h2>
+      <p>The study demonstrates high technical quality and rigor, with clean experimental controls, well-documented prompts, thorough statistical analysis, and clear architectural formulation separating development-time LLM search from inference-time zero-model execution.</p>
+      <p>The authors transparently discuss key limitations, including the adaptive single-lineage development history, domain-specific nature of the Craftax interpreter, reliance on empirical parity checks, and restriction of goal generalization to a specified task grammar and engine.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: full_text.</p>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
         <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
-        <p>Assessed: 2026-12-17T11:28:04.397300+00:00.</p>
+        <p>Assessed: 2026-12-18T17:42:15.960315+00:00.</p>
         <p>Coverage: 87807 of 87807 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
-        <ul></ul>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Coding agents can synthesize and optimize code-based
+policies from simulator feedback, allowing the resulting
+program to act with zero inference model calls. But for long
+horizon tasks, two challenges arise: local improvements can
+hurt final success and switching to a new objective requires
+another expensive synthesis run. We propose a framework that
+first develops competence by refining the policy through a
+feedbackcascade, moving from episodereturnsto hierarchical
+goals and belief updates which can be scored densely from
+simulator. In the Craftax game, a partially observed and
+procedurally generated environment, refinements via episode
+level feedback stall at &lt;1% final-level arrival, whereas with
+the feedback cascade the optimized policy reaches the final
+stage 50% of time (28% final boss defeats). Furthermore,
+to make this competence reusable towards new goals, we
+factor the previous </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>controller into an environment interpreter
+I (models, memory, skills) and a rule programp0, and we
+showthatcodingagentscanoptimizeareusablegoalcompiler
+Cθ that maps structured tasks g into new rule programs
+pg. Across five independent compiler searches trained
+only on short tasks, the resulting compilers successfully
+transfer zero-shot to longer tasks without any task-specific
+tuning nor inference-time LLM calls: continuation-scored
+feedback and a fixed machine with an editable program
+togetherturnasingle-taskcompetentpolicyintoareusableone.
+Code at: https://github.com/vicgalle/craftax-program-policies.</blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>vs the same edit&#x27;s effect on reaching the final level are
+negatively correlated. Hence, the useful statistic to accept
+a policy code update need not coincide with a subgoal&#x27;s
+completion condition.
+Our framework operates in two stages. Firstly, it proposes
+a feedback cascade so a coding agent can progressively
+optimize a code-based policy towards the objective. Over a
+test set of 2048 game worlds, gross episode-level feedback
+stalled at 0.29% final floor arrivals, whereas the cascade
+pushedthearrivalrateto50.49%.Furthercontrolexperiments
+confirm thatcoding agentsbenefit fromthe proposedharness.
+Secondly, an already optimized policy creates an opportunity
+after refinement: its world models, spatial memory and skills
+encode useful domain knowledge, but this is interleaved with
+procedural information specialized to the original objective.
+Our second stage makes that boundary explicit and </blockquote></details></li><li><strong>Contribution clarity — pages 1–2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>turns a
+single-task policy into a reusable target for code generation
+ofnewpoliciesforalternativeobjectives.Figure1depictsthe
+framework.
+Our paper makes three contributions: (i) a framework for
+coding agents evolving code-based policies that are exposed
+toacascadeofprogressivelystructuredfeedback,(ii)apolicy
+optimizationstudywithstrictcohortevaluationandanauditof
+misleading local feedback, (iii) a compiler search experiment
+testing transfer to unseen task compositions, including longer
+sequences, without model calls at inference.
+arXiv:2611.19537v1  [cs.AI]  14 Nov 2026
+(a) Optimize program policyPwith structured feedback
+LLM
+writes, edits
+programP
+acts in
+worlds score
+feedback∆ F
+floor 0 1 2 3 4 5 6 7
+fire ice boss
+8
+A episode
+B floor
+C branch
+D goal
+E model ε
+editP ′ once, then incumbentP endpoint
+∆F (P ′, P) =Es∼ρF  YF (P ′ ⊕F P, s)−YF (P, s)
+(b) FactorPinto(I, p 0)
+P
+memory models </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>In our code-based policy search setup, each refinement round
+starts from an incumbent policyP. A coding agent inspects
+source code, receives feedback, proposes a candidate editP ′,
+and tests it in simulation. An evaluator estimates this statistic,
+which measures the difference:
+∆F (P ′, P) =Es∼ρF [YF (P ′ ⊕F P, s)−YF (P, s)].(3)
+In every comparison, the candidate run and the incumbent
+run start from the exact same states (either a fresh world at
+reset, or a restored simulator snapshot) and share the same
+initial random seed. Pairing on(s,seed) cancels world-to-
+worldvariance,thoughtrajectoriesandin-gamerandomdraws
+diverge onceP′ selects a different action.
+Acrossthecascade,theregimesprogressivelyrefinewhere
+comparisonsstart( ρF),howlongthecandidateacts( P ′⊕F P)
+and which outcome is measured (YF). Table 1 lists the five
+instantiations.
+A: Episode outcomes.Both P ′ and P run from </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>fresh
+world resets to the end of the episode. The score can be the
+environment returns or the rate of arrivals to the final level.
+While simple, this provides no signal for late-game code that
+is rarely reached.
+B: Per-milestone pass rates.This assigns coding sub-
+agents to individual milestones from Eq. (2). If a code edit
+shouldn&#x27;tfirebeforethe k−thmilestone(floorinCraftax),the
+harness verifies thatP ′ and P produce identical actions up to
+that point. It also measures arrival at milestonek+ 1 (using
+separate seeds for confirmation and integration). However,
+optimizingk→k+ 1is myopic wrt the final milestone.
+C:Save-statebranching.Insteadofre-runsfromreset,the
+harness captures snapshots (engine state, RNG key, policy
+memory) when the incumbent reaches new milestones. Then,
+both P and P ′ resume from the saved snapshot and run
+through episode end (with score the final arrival,YF =1 </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>E8).
+D: Persistent goals.Milestones still can conflate behaviors
+that extend across several of them, such as leaving floor 7 to
+fetch food on floor 6. Within this regime, the coding agent
+is prompted to use internal goals (u) as the unit of code
+ownership and evaluation, capturing snapshots at goal entry
+and comparing candidateP ′ from there on eventual final
+milestone arrival.
+E: Model audits.Finally, for edits that update internal
+beliefs ˆyt =m(Z t)withoutchangingactions, P ′ isevaluated
+along P by measuring belief accuracy against the simulator
+true state at every step.
+Because saved snapshotsρF sample from the incumbent&#x27;s
+state distribution rather than the candidate&#x27;s, integrated ed-
+its are always verified from fresh resets and snapshots are
+recaptured after upstream updates.</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>A code edit may alterdecisions(actions the policy emits)
+ormodels(how internal beliefs ˆyt =m(Z t) are computed).
+Because decision edits change the trajectory but model edits
+do not, we use separate approaches to evaluate them.
+Continuationvalue.Let hbethepublicinteractionhistory
+and active goal stack at a goal entry, andbthe remaining step
+budget. WriteHP,g(h, b)for the incumbentP&#x27;s probability
+of eventually completingg. Replacing one goal invocation
+with a candidateuthat runs forτsteps yields rollout value
+QP,g(h, u, b) =E[1S +1 CHP,g(h′, b−τ)|h, u, b],(4)
+where S is terminal success duringu, and C is an alive
+return (either completion or abandonment) leaving historyh′
+and budgetb−τ , after whichP resumes control. Equation
+(4) adapts rollout-based policy improvement over options
+(TesauroandGalperin1996;Sutton,Precup,andSingh1999)
+to programmatic subroutines. We estimateQP,g −H </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>P,g
+directly from paired continuations from saved snapshots
+rather than fitting a value function. And crucially, Eq. (4)
+explains why subgoal completion and value diverge: a child
+that completes with probability 0.9 but leaves the agent
+depleted (HP,g = 0.2, overall value 0.18) is worse than one
+with completion 0.8 and leaving the agent well supplied
+(HP,g = 0.5, overall 0.40).
+Evaluation scopes.Since each scope catches a different
+failure mode, the harness evaluates decision edits at three
+scopes (Fig. 1a): (i) one invocation from a saved goal entry
+(handing control back toP at return) as a fast check; (ii)
+repeated use from parent entries (enablingu whenever el-
+igible) to test cumulative cost and repeated calls; and (iii)
+composition from reset on fresh worlds to verify that the
+merged edit works well under the induced state distribution.
+Simulator feedback for model edits.In the </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The optimized policyP ∗ from the previous stage is a mono-
+lithic C program, in which general domain competence is
+mixed with a strategy that is specialized for reaching the
+final milestone (floor 8 in Craftax). In order to reuse that
+competence for new objectives, we factorP ∗ into a fixed
+domain machineI and an editable rule programp0, which
+are both code artifacts (Figure 1b).
+The machineI contains what is needed to survive and act
+inCraftax:observationprocessing,persistentspatialmemory,
+world and resource models, navigation and crafting skills,
+etc. The programp0 says which strategy to follow, and it is
+written in a teleo-reactive rule language (Nilsson 1994). At
+each step the rules are checked in priority order (survival
+and combat rules at the top, strategic progression rules below
+them) until the first rule that matches emits an action. A
+rule can read the public observation, </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Once (I, p0) is fixed, adapting the agent to a new external
+task g becomes a problem of code generation. Instead of
+calling a coding agent to write a new policy every time a new
+task arrives, we use coding agents only during a development
+phase, in order to optimize a reusablegoal compilerCθ
+(Figure 1c):
+Cθ(g;p 0) = Link(p0,Encode(g), Eθ(g)),
+pg =C θ(g;p 0), a t =I(p g)(ht). (7)
+As in stage 1, the coding agent optimizes a program, but
+this program now plays the role of a compiler instead of a
+specialized policy. This means thatθ is executable Python
+code instead of a set of network weights. Given a task speci-
+fication g, a fixed translatorEncode(g) parses the task into
+constant stage tables, and the learned emitterEθ(g) writes
+the helper definitions for that task and a single control rule.
+The linkerLink puts this rule into the base programp0 at
+a fixed priority slotbelowthe inherited </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We evolved a single C policy across 25 check-
+points using Codex (gpt-6-astra) and Claude Code
+(claude-opus-5-5) agents (full details in Appendix B.1,
+example prompts in Appendix E). The policy was optimized
+through the five feedback regimes: whole-episode outcomes
+(rounds 1-10), per-floor pass rates (rounds 11-13), savestate
+branching(round14),persistentinternalgoals(rounds15-16),
+and further extensions (see regimes A-E in Table 1).
+To compare every stage fairly without selection bias, we
+froze all 25 checkpoints after optimization and evaluated
+them on a held-out set of 2048 fresh worlds (Appendix D.1).
+Figure 2 plots final floor arrival and mean episode return
+againstcumulativecodingagentoutputtokens(11.8Mtokens
+total, including reasoning and rejected branches).
+Main optimization trajectory.Under feedback regime A,
+mean return rose from 56 to 84 in four rounds and then
+plateaued </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>there for six more rounds, leaving floor-8 arrival
+stuck at 0.29%. Switching to structured feedback broke this
+plateau at each stage: per-floor pass rates (B) lifted floor-8
+arrival to 10.45% by round 13, saved-state branching (C)
+reached 15.09% in round 14, and goal-level refinement (D)
+jumped to 28.08% in round 15 and 30.18% in round 16.
+Extending into model and module refinement (E) pushed
+arrival to 36.23% with the world model and shield, 45.90%
+with cross-floor modules, and 50.49% after recursive module
+refinement.
+Control experiments.Because the main optimization run
+is sequential, we ran three control experiments to test what
+happenswhencertaincomponentsofthecascadeareremoved:</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Restarting from the regime A plateau with round 11&#x27;s
+agent setup and same token budget, but stating only the
+final-floor objective. The agent (Ctrl11) independently
+invented per-floor pass-rate evaluation within 75k tokens,
+but only achieved 1.46% arrival (vs. 4.74% for round 11
+in the main run).</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>own?Restartingfromround14withround15&#x27;sagentsand
+samebudget,butomittingourhierarchicalgoalframework.
+The Ctrl15 agent kept partitioning work by floors rather
+than cross-floor goals. It reached 21.78% arrival, falling
+short of round 15&#x27;s 28.08%.</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>level?Given the game engine and the full goal-refinement
+harness from scratch with no initial policy (Scratch), an
+agent spent 737k tokens (matching round 10 budget) but
+achieved 0% floor-8 arrival: 31 candidate edits went un-
+promoted because zero floor-8 arrivals occurred to score
+continuations. Advanced continuation feedback requires
+an incumbent that already reaches the endpoint occasion-
+ally, which the earlier regimes provide, thus motivating
+our cascade feedback design.
+Inadditiontothecommoncohort,Table2reportsheld-out
+frozen comparisons conducted at the end of each major stage
+on fresh world cohorts, confirming consistent positive gains
+at every step. Appendix D.2 audits the candidate edits behind
+these checkpoints, and shows that local measures such as
+next-floor arrival are a poor guide to final-floor gains.</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Recall from Section 2.4 that the factorization is only valid
+if I(p 0) and the specialized binaryt0 behave exactly as the
+policy they come from. To verify this, we did not take the
+Final policy (Fig. 2) directly, but a descendant which was
+further refined for boss victory (Appendix D.4; wins went
+from 8.94% to 28.37% with the same rate of floor-8 arrivals)
+andlaterportedtoC++soastomakeitcheapertorun,always
+under checks of action and skill parity.
+Parity check.The port and the extraction rely on the same
+check. We ran the reference policy once on a fixed set of
+worldsandrecordedtheactionandtheskilllabelthatitchose
+at every decision. A candidate was then run on the same
+worlds from reset, and its action and skill were compared
+with the recorded ones decision by decision: an episode
+fails at the first mismatch, or if its length differs. Since </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the
+engineisdeterministicgiventheworldseed,twopoliciesthat
+agree at every decision go through exactly the same states.
+There are 64 development worlds (3.2M decisions), which
+the agents could run themselves, and 256 held-out worlds
+(12.4M decisions), which they never saw and were only used
+to confirm the merged result.
+Port and extraction process.Both steps were carried out
+by coding agents (Claude Code withclaude-opus-5-5),
+and every change had to pass the parity check (Figure 3).
+For the port, two parallel agents first made the C policy 3.9
+times faster per decision; then, starting from a plain C++23
+recompilation (which by itself gave no gain), three agents
+pushed time, memory and compile-time checks, respectively,
+andafourthonecombinedthefirsttwointothetarget t,which
+is 4.9 times faster than the original C policy. The extraction
+had two stages. In the first one, a single agent </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>A B C D E
+Scratch
+Init
+Goals
+R11
+R13
+R14
+R15
+R16
+Mean episode return
+Feedback used to select edits:  A  whole-episode outcomes    B  per-floor pass rates    C  saved-state branching    D  goal-level refinement    E  model refinement
+Figure2:Policyoptimizationon2048held-outtestworlds.The25checkpointsshareancestryandwereselectedbeforeevaluation.
+The shading marks the feedback regime. Error bars are (Wilson) 95% intervals for arrival and normal intervals for mean return.
+Orange points are single controls with an equal-compute budget, and the green point starts from scratch.
+Frozen comparison Worlds Before After Gain 95% interval
+Goal-level: R14 to R16 2048 13.82 31.45 +17.63 [+15.26, +19.99]
+World model 2048 31.88 37.55 +5.66 [+2.97, +8.36]
+Modules over composition 4096 40.28 45.09 +4.81 [+3.08, +6.54]
+Recursive refinement 1024 44.43 48.24 +3.81 [+0.71, </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>for each variant, and at every single
+one of them the action and the skill label coincided with
+those of the target (details in Appendix C). In terms of cost, a
+decision takes 9.5µs witht0 and 19.7µs withI(p 0), while
+the target needs 9.4µs; so the overhead that interpretation
+adds is recovered by specialization.
+task::=stage 1;... ;stage K (2≤K≤8)
+stage::=reach(ℓ)|acquire(v) [maintain(r)],r≤v
+training, 3 stages, mixed resources
+F3 F1 coal 5, iron 6 (keep 3, 2)
+test, 5 stages, single resource
+stone 4 (keep 2) F3 stone 4 (keep 1) F2 stone 4 (keep 2)
+test, 7 stages, single resource
+F2 coal 6 (keep 2) F1 F0 F2 coal 3 (keep 3) F1
+Figure 4: Task language and three of the generated programs.
+Fℓ is reach(ℓ); the other boxes are acquisitions, with the
+reserve to keep in parentheses.</blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Ourlastexperimenttestswhetheracompilersearchedonshort
+goal programs can be reused on new programs, including
+longer ones.
+Tasks.The tasks were produced by a generator which was
+fixed before running any search: 16 training and 8 validation
+programs, of 2–4 stages each, and a test suite of 48 programs.
+The latter has 16 programs for each of the lengths 2–4, 5–6
+and 7–8 and, within each length, six are navigation tasks,
+five are single-resource and five mixed-resource (Figure 4
+shows the task language and three of the programs). Floors
+range over 0–3 and resources over wood, stone, coal and
+iron, with programs differing in the order, composition and
+stock requirements of their stages; none of them had been
+used during policy development. We only checked syntax
+and cumulative bounds, i.e. no task was discarded for being
+unreachable or too hard.
+Shared compiler search.For the shared compiler </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>we
+launched five independent searches, each one a fresh
+gpt-6.1-sol context that started from the same starter
+emitter,diagnosticsandallowedtrainingfeedback(theprompt
+is in Appendix E). Each search evaluated exactly three can-
+didate emitters on the 16 training tasks, using 4 worlds per
+task (192 episodes). The parent run then scored the three
+candidates on the 8 validation tasks and 8 separate worlds
+(192 episodes more) to pick one, and this validation feedback
+was never returned to the coding agent. We evaluated the
+five selected compilers, not just the best one. No search had
+access to the test specifications, to the test outcomes, or to
+the other four searches.
+Baselines.To separate the effect of the emitted controller
+from that of the constraints, we used three fixed controls. The
+first one,Original, is simplyp0: it ignores the task, which
+we score independently.Guards is p0 with </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the resource-
+maintenance constraints, but without goal controller or nav-
+igation barrier.Reference adds toGuards a prescribed
+reactive sequence controller (it travels to the active floor, or
+obtainsthetoolsandgathersthestock).Ourmethod, Shared,
+uses the emitters selected above. Finally,Per-task tells
+us what is gained by knowing the task in advance: given the
+specification of a new task, it runs a search just for it in the
+same emitter interface, with a fresh coding-agent context,
+three candidates on 8 tuning worlds and selection on 8 other
+worlds. We ranPer-taskon a fixed subset of 12 tasks (for
+each length stratum, one navigation, one single-resource and
+two mixed-resource tasks). SoPer-task can specialize to
+itsspecificationand Sharedcannot.Progresssemanticsand
+hard constraints are the same in all guarded methods.
+Evaluation.Eachmethodwasrunonthesame32freshtest
+worlds per task (so </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>comparisons are paired across methods),
+with a horizon of 50,000 actions. In total there are 12,672
+episodes: 1,536 per fixed control, 7,680 for the five shared
+searchesand384for Per-task.Training,selectionandtest
+cohorts are disjoint, and both the sources and the analysis
+were frozen before we saw any feedback from the test worlds.
+Our primary contrast is the mean success ofSharedminus
+that ofGuards. Its interval comes from a crossed bootstrap
+over coding searches, worlds and tasks (Appendix B.2). The
+otherintervalsaredescriptiveandarenotadjustedformultiple
+comparisons.
+Overall completion.Table 3 has the results on the 48
+test tasks. The shared compilers complete 71.30% of them
+on average, against 36.20% forGuards and 36.91% for
+Reference.Theprimarydifferenceis+35.10%percentage
+points, and Shared needs 13,727 fewer failure-penalized
+steps thanGuards. No guarded method has a </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>maintenance
+violation, while Original has 164. The guards are thus
+enough to enforce the constraints, but they explain only a
+small part of the completed tasks.
+2–4 5–6 7–8
+Program length (stages)
+0
+20
+40
+60
+80
+100T ask completion (%)
+Training
+lengths
+Longer than training
+67.2%
+17.4%
+Navig. Single
+res.
+Mixed
+res.
+Program type
+Original Guards Reference Shared compiler
+Figure 5: Transfer to unseen goal programs, on 32 common
+worlds per task. The shading marks the lengths used for
+trainingandvalidation.Bluecirclesaveragefivesearches,and
+faintlinesanddotsaretheindividualsearches(notconfidence
+intervals). Since the horizon is fixed, longer programs also
+demand more actions.
+Method Success Violations Steps †
+Original 32.36% 164 38,358
+Guards 36.20% 0 37,258
+Reference 36.91% 0 35,104
+Shared compiler 71.30% 0 23,531
+Table 3: Results on all 48 goal-program test tasks.Shared
+averages five </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>searches, and its violation counts pool their
+trials. Each fixed control has 1,536 trials andShared has
+7,680.†Failures are charged the full 50,000-action horizon.
+Longer programs and task types.Figure 5 splits the
+results by program length.Shared succeeds on 74.88%,
+71.80%and67.23%oftheshort,mediumandlongprograms,
+while Guards drops from 57.03% to 34.18% and 17.38%.
+Recall that the search only saw programs with 2–4 stages,
+so the compiler transfers to programs longer than the ones
+used to optimize it. This does not depend on one particular
+coding run either: over the five searches, overall success
+goes from 70.70% to 72.07% (sample standard deviation of
+0.59 points). Tasks with interacting resources are still the
+hardest ones.Sharedcompletes 80.03% of the navigation,
+71.04% of the single-resource and 61.08% of the mixed-
+resource tasks (Guards: 36.46%, 44.17% and 27.92%).
+During </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>A reusable compiler changes the cost of every future task.
+After selection, Shared does not need rollout tuning or
+modelcallsforanewtask,althoughemissionandnativecom-
+pilation still take some time. Conceptually, the costs can be
+written asBshared(N) =B develop + PNi=1 bcompile(gi) and
+Bdirect(N) = PNi=1 bsearch(gi), where both are conditionalon the common machine and base policy (whose develop-
+ment and factorization also have to be paid for by the whole
+workflow). In our experiments, each shared search uses 640
+logical feedback episodes, or 7.76–8.36 million steps, and
+this counts the shared baselines in full for every search. The
+twelve per-task searches use 960 episodes in total, which is
+12.22 million steps. In output tokens, a shared search used
+13.4k on average and a per-task search 7.5k. Each new task
+thus costsPer-task80 episodes (about 1.02 million steps)
+and 7.5k output </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>tokens, and costsShared nothing. Since
+Sharedis on par withPer-taskon the common subset,
+a shared search pays for itself after eight tasks in feedback
+episodes and after two in output tokens, and the test suite
+alone has 48. Appendix B.2 has the full accounting.
+Limitations.First, the lineage is a single adaptive develop-
+ment history. The authors introduced each regime when the
+diagnosis suggested it, so the feedback is confounded with
+ancestry,thoughseveralcontrolsexperimentswereperformed.
+Second, the synthesized interpreter is a Craftax-specific im-
+plementation with a lot of inherited knowledge, and parity
+is an empirical check on held-out worlds. Third, goal gener-
+alization is restricted to a supplied language and one game
+engine. The composition and progress semantics come from
+theinfrastructureandeachper-taskbaselineisasinglesearch.</blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>B.1 Cohorts, Selection and Researcher Roles
+Policy development.An episode counts as an arrival when
+the deepest floor it reaches is at least 8. The native return
+adds up the achievement and health terms of the evaluator.
+For the mean achievement coverage we take the arithmetic
+mean of the fraction of the 67 distinct achievements obtained
+(note that this is not the weighted aggregate score of the
+benchmark). The evaluations last 100,000 actions and they
+continue after arrival, so a later boss victory can be recorded
+too. In this way, arrivals, victories and native return come
+from the same complete episode, but each of them describes
+a different outcome of it.
+Forthecommon-cohortevaluation,thecommand-lineseed
+is 81,000,000, and we use 2,048 episode indices with the
+archived SplitMix64 seed scheme. This evaluation was only
+used to place checkpoints chosen beforehand, and its source
+list </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>was fixed before any outcome was seen. The plan was
+originally 4,096 worlds. It was reduced to 2,048 for runtime
+reasons, before any completed chunk had exposed outcomes,
+and the dated amendment is kept. This cohort is not the same
+as the development banks, nor as the frozen campaign tests
+of the selected programs.
+In rounds 15–16 the development comparison used 512
+worlds and seed 53,000,000. The entry banks for round 15
+were captured from round 14, on 16,384 worlds with seed
+52,000,000,whilelaterscreeningandconfirmationusedother
+development streams. The frozen comparison of round 14
+against round 16 used seed 57,000,000 on 2,048 worlds. It
+was planned with 8,192 worlds, but again we had to reduce it
+for runtime, before looking at the final outcomes. The partial
+outputs were excluded, and both arms were started again on
+the fixed cohort. The test finds 517 worlds gained and 156
+lost </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>.
+(8)
+Notethatwithunequalclustersizesthisgivesthesameweight
+to every continuation, rather than to every world. The two
+runs in a pair start from the same captured state and initial
+randomstream,butlaterrandomdrawscandivergeoncetheir
+actionsdiffer.Wetreattheadaptivedevelopmenttestsandthe
+secondary analyses as nominal, and we do not adjust them
+for multiple comparisons.
+Compiler-search analysis.For the primary estimand, we
+averagethesuccessoverthreethings:thefivecodingsearches,
+the task mixture that we declared in advance, and the 32
+paired worlds. The interval is obtained with a bootstrap of
+10,000 draws. In each draw we resample the five searches,
+and we also resample one list of 32 world indices, which is
+then used for every task and every method. Within each cell
+of length and resource kind we resample the tasks, but the
+cells keep their weights (six navigation, five </blockquote></details></li><li><strong>Contribution clarity — pages 13–14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>This section gives more details about the candidate edits
+behind the checkpoints of Section 3.1. In particular, it shows
+why local measures of progress were not used to select them.
+Local proxies and repeated use.We audited the 152
+candidate edits of rounds 15–16 (nine of them were retained).
+We started with the 15 modules of round 15, and compared
+for each one its effect on next-floor arrival with its effect on
+floor-8 arrival. Both effects are negatively rank-correlated
+Checkpoint Regime Tokens (M) Arrival (%) Wins (%) Return
+Initial A 0.12 0.00 0.00 56.0
+R1 A 0.17 0.00 0.00 66.2
+R2 A 0.30 0.00 0.00 75.9
+R3 A 0.35 0.00 0.00 78.6
+R4 A 0.42 0.00 0.00 84.0
+R5 A 0.46 0.00 0.00 84.1
+R6 A 0.50 0.00 0.00 84.4
+R7 A 0.56 0.05 0.00 84.4
+R8 A 0.62 0.10 0.00 84.5
+R9 A 0.68 0.10 0.00 84.5
+R10 A 0.74 0.29 0.05 84.5
+Base A 0.78 0.29 0.00 84.4
+Goal interface A 0.90 0.29 0.00 84.4
+R11 B 2.24 4.74 0.20 </blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>gain
+proxy gain without
+endpoint gain
+Spearman ρ = −0.71
+Floors 0–2 (proxy: floor 3)
+Floors 3–4 (floor 5)
+Troll Mines (floor 6)
+Fire (floor 7)
+retained module
+not retained
+Figure 8: Round-15 modules: effect on arrival at the floor
+that ends each region (the local proxy) against the effect on
+floor-8arrival,inpercentagepointswith95%intervals.Filled
+markers are retained modules.
+(Spearman ρ=−0.71 ,Figure8),withasinglemodulehaving
+a supported gain on both. E.g., three variants for floors 3–4
+looked promising as they improve floor-5 arrival by about
+eight points, but we did not retain them since they have no
+supported gain on the final floor. Conversely, there is an
+early-floor variant that reduces floor-3 arrival by 1.85 points
+whileimprovingfloor-8arrivalby4.33(bothintervalsexclude
+zero). In other words, which edits look useful depends on the
+endpoint </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>

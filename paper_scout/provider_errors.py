@@ -27,8 +27,42 @@ def error_body(exc, provider):
     return data if isinstance(data, dict) and isinstance(data.get('error'), dict) else {}
 
 
+def _argument_hint(message):
+    """Match fixed concepts, never copy a provider message or a field value."""
+    if not isinstance(message, str):
+        return None
+    text = message[:4096].strip().lower()
+    if text.rstrip('.') == 'request contains an invalid argument':
+        return 'GENERIC_INVALID_ARGUMENT'
+    if re.search(r'thinking|reasoning[_ ]?effort', text):
+        if re.search(r'unsupported|not supported|not (?:allowed|available)|cannot (?:be )?disable|'
+                     r'only (?:allows?|supports?|works? in)|must be (?:greater|positive)|must (?:be )?enable|'
+                     r'thinking (?:is )?(?:mandatory|required|always enabled)', text):
+            if 'minimal' in text:
+                return 'UNSUPPORTED_MINIMAL_THINKING'
+            if re.search(r'\b(?:0|zero|none|off|disabled?)\b', text):
+                return 'THINKING_REQUIRED'
+            return 'UNSUPPORTED_THINKING_PARAMETER'
+        return 'THINKING_CONFIGURATION'
+    for pattern, hint in (
+        (r'(?:api[ _-]?key|credential|authentication)', 'CREDENTIAL'),
+        (r'location|country|region', 'LOCATION'),
+        (r'billing|paid tier|free tier|payment', 'BILLING'),
+        (r'schema|response[_ ]?format|response[_ ]?mime', 'RESPONSE_FORMAT'),
+        (r'context (?:window|length)|input token|prompt token', 'INPUT_TOKENS'),
+        (r'output token|max[_ ]?tokens', 'OUTPUT_TOKENS'),
+        (r'system[_ ]?(?:instruction|message|prompt)', 'SYSTEM_INSTRUCTION'),
+        (r'safety|moderation|blocked content', 'CONTENT_POLICY'),
+        (r'temperature|top[_ ]?[kp]\b', 'SAMPLING_PARAMETER'),
+        (r'\bmodel\b', 'MODEL'),
+    ):
+        if re.search(pattern, text):
+            return hint
+    return None
+
+
 def safe_reason(detail):
-    """Expose recognized status codes only. Even a field name can contain input."""
+    """Expose known status codes or fixed diagnostic labels only."""
     if not isinstance(detail, dict):
         return 'no_error_detail'
     entries = detail.get('details')
@@ -39,8 +73,10 @@ def safe_reason(detail):
                      'BILLING_DISABLED', 'QUOTA_EXCEEDED', 'RATE_LIMIT_EXCEEDED', 'RESOURCE_EXHAUSTED',
                      'INVALID_ARGUMENT', 'FAILED_PRECONDITION', 'PERMISSION_DENIED', 'UNAUTHENTICATED',
                      'NOT_FOUND', 'UNAVAILABLE', 'INTERNAL', 'DEADLINE_EXCEEDED'):
-            return value
-    return 'unrecognized'
+            if value != 'INVALID_ARGUMENT':
+                return value
+            return _argument_hint(detail.get('message')) or value
+    return _argument_hint(detail.get('message')) or 'unrecognized'
 
 
 def _category(detail):
@@ -63,6 +99,9 @@ def _category(detail):
         return 'quota'
     if codes & {'PERMISSION_DENIED', 'SERVICE_DISABLED', 'API_KEY_SERVICE_BLOCKED'} or 'user location is not supported' in msg:
         return 'access_denied'
+    if _argument_hint(message) in ('THINKING_REQUIRED', 'UNSUPPORTED_MINIMAL_THINKING',
+                                    'UNSUPPORTED_THINKING_PARAMETER'):
+        return 'unsupported_parameter'
     if re.search(r'\bmodels?\b.{0,150}(?:not found|does not exist|not supported|decommissioned)', msg):
         return 'model_unavailable'
     if (codes & {'CONTEXT_LENGTH_EXCEEDED', 'INPUT_TOO_LONG'}

@@ -14,7 +14,7 @@ import uuid
 
 from paper_scout.evidence_context import build_evidence_context, digest
 from paper_scout.http import HttpClient, HttpRequestError
-from paper_scout.operational_preflight import active_run_budget, CostCeilingExceeded
+from paper_scout.operational_preflight import active_run_budget, CostCeilingExceeded, EXCLUDED_ROUTES
 from paper_scout.promotion_protocol import (
     ASSESSMENT_VERSION, GATE_VERSION, INDEPENDENCE_CONTRACT, PRIMARY_MODEL,
     ADJUDICATOR_MODEL, RUBRIC, RECEIPT_VERSION, agreement, canonical_json, parse_response,
@@ -176,6 +176,8 @@ No previous adjudication is supplied; do not infer or preserve its conclusion.
         payload['reasoning'] = {'enabled': False, 'exclude': True}
         payload['provider'] = {'require_parameters': True,
                                'max_price': {'prompt': input_price, 'completion': output_price}}
+        if role == 'adjudicator' and settings.model in EXCLUDED_ROUTES:
+            payload['provider']['ignore'] = list(EXCLUDED_ROUTES[settings.model])
         budget = active_run_budget.get()
         if budget is not None:
             payload['provider']['max_price']['request'] = 0

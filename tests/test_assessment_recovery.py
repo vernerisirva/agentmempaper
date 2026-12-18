@@ -124,6 +124,31 @@ class AssessmentRecovery(unittest.TestCase):
                 if charge is None:
                     self.assertIsNotNone(daily_budget.reserve_day(db, day + timedelta(days=2)))
 
+    def test_schema_incompatible_route_cannot_enable_tight_offer_or_retry(self):
+        def available(*routes):
+            offers = [{**route, 'pricing': {'prompt': '0.00000020', 'completion': '0.00000060'}}
+                      for route in routes]
+            data = json.dumps({'data': {'endpoints': offers}}).encode()
+            with patch.object(daily_budget, 'urlopen', return_value=BytesIO(data)):
+                return daily_budget.tight_route_available(ADJUDICATOR_MODEL, TIGHT_PRICES)
+
+        for excluded in ({'tag': 'alibaba'}, {'tag': 'alibaba/us-east-1'}, {'provider_name': 'Alibaba'}):
+            self.assertFalse(available(excluded))
+            self.assertTrue(available(excluded, {'tag': 'wafer/us'}))
+        models = RoleModels(change=misquote)
+        result = gate(models, budget=RunBudget(tight_route_probe=lambda *_: True))
+        validate_deferred_receipt(result)
+        self.assertEqual(len(models.payloads), 3)
+        self.assertNotIn('provider', models.payloads[0])
+        for payload in models.payloads[1:]:
+            self.assertEqual(payload['model'], ADJUDICATOR_MODEL)
+            self.assertTrue(payload['provider']['require_parameters'])
+            self.assertEqual(payload['provider']['ignore'], ['alibaba'])
+            self.assertEqual(payload['provider']['sort'], 'price')
+            self.assertEqual(payload['provider']['max_price']['request'], 0)
+        self.assertEqual(models.payloads[-1]['provider']['max_price'], TIGHT_PRICES)
+        self.assertAlmostEqual(_role_usage(result)['openrouter_usd'], .002)
+
     def test_unavailable_price_offer_skips_only_the_retry_and_counts_the_first_call(self):
         for price, expected in [("0.00000054912", False), ("0.00000013860", True)]:
             data = {"data": {"endpoints": [{"pricing": {"prompt": price, "completion": str(3 * float(price))}}]}}

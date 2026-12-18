@@ -28,8 +28,12 @@ import math
 import os
 from typing import Any
 
-from paper_scout.promotion_protocol import MODEL_PROVIDERS, PROVIDERS
+from paper_scout.promotion_protocol import ADJUDICATOR_MODEL, MODEL_PROVIDERS, PROVIDERS
 from paper_scout.provider_errors import ProviderHealth
+
+# December 18: repeated paid responses omitted required scientific fields.
+# Re-admit only after a controlled check against the unchanged schema.
+EXCLUDED_ROUTES = {ADJUDICATOR_MODEL: ("alibaba",)}
 
 PREFLIGHT_VERSION = "credential-preflight-v1"
 BUDGET_VERSION = "operational-budget-v4"

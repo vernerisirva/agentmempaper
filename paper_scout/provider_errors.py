@@ -34,16 +34,17 @@ def _argument_hint(message):
     text = message[:4096].strip().lower()
     if text.rstrip('.') == 'request contains an invalid argument':
         return 'GENERIC_INVALID_ARGUMENT'
-    if re.search(r'thinking|reasoning[_ ]?effort', text):
-        if re.search(r'unsupported|not supported|not (?:allowed|available)|cannot (?:be )?disable|'
-                     r'only (?:allows?|supports?|works? in)|must be (?:greater|positive)|must (?:be )?enable|'
-                     r'thinking (?:is )?(?:mandatory|required|always enabled)', text):
-            if 'minimal' in text:
-                return 'UNSUPPORTED_MINIMAL_THINKING'
-            if re.search(r'\b(?:0|zero|none|off|disabled?)\b', text):
-                return 'THINKING_REQUIRED'
-            return 'UNSUPPORTED_THINKING_PARAMETER'
-        return 'THINKING_CONFIGURATION'
+    if re.search(r'\b(?:thinking(?:[ _]?(?:level|budget|mode))?|reasoning[_ ]?effort)'
+                 r'(?:[ _:=]+(?:minimal|none|zero|0|off|low|medium|high|thinking_level_minimal))? '
+                 r'(?:is )?(?:unsupported|not supported|not allowed|cannot be disabled|'
+                 r'must be (?:greater|positive)|mandatory|required|always enabled)\b|'
+                 r'\bonly (?:supports?|works? in) thinking mode\b|'
+                 r'\bunsupported thinking (?:level|budget)\b', text):
+        if 'minimal' in text:
+            return 'UNSUPPORTED_MINIMAL_THINKING'
+        if re.search(r'\b(?:0|zero|none|off|disabled?)\b', text):
+            return 'THINKING_REQUIRED'
+        return 'UNSUPPORTED_THINKING_PARAMETER'
     for pattern, hint in (
         (r'(?:api[ _-]?key|credential|authentication)', 'CREDENTIAL'),
         (r'location|country|region', 'LOCATION'),
@@ -54,6 +55,7 @@ def _argument_hint(message):
         (r'system[_ ]?(?:instruction|message|prompt)', 'SYSTEM_INSTRUCTION'),
         (r'safety|moderation|blocked content', 'CONTENT_POLICY'),
         (r'temperature|top[_ ]?[kp]\b', 'SAMPLING_PARAMETER'),
+        (r'thinking|reasoning[_ ]?effort', 'THINKING_CONFIGURATION'),
         (r'\bmodel\b', 'MODEL'),
     ):
         if re.search(pattern, text):
@@ -99,11 +101,6 @@ def _category(detail):
         return 'quota'
     if codes & {'PERMISSION_DENIED', 'SERVICE_DISABLED', 'API_KEY_SERVICE_BLOCKED'} or 'user location is not supported' in msg:
         return 'access_denied'
-    if _argument_hint(message) in ('THINKING_REQUIRED', 'UNSUPPORTED_MINIMAL_THINKING',
-                                    'UNSUPPORTED_THINKING_PARAMETER'):
-        return 'unsupported_parameter'
-    if re.search(r'\bmodels?\b.{0,150}(?:not found|does not exist|not supported|decommissioned)', msg):
-        return 'model_unavailable'
     if (codes & {'CONTEXT_LENGTH_EXCEEDED', 'INPUT_TOO_LONG'}
             or re.search(r'input token count.{0,50}exceed|maximum context length|context (?:window|length) exceeded|'
                          r'prompt (?:is )?too long|request (?:entity|payload) (?:size )?(?:too large|exceed)', msg)):
@@ -111,6 +108,11 @@ def _category(detail):
     if codes & {'CONTENT_FILTER', 'CONTENT_POLICY_VIOLATION', 'SAFETY'} or 'blocked for safety' in msg or msg.startswith(
             ('request blocked: prompt injection', 'request blocked: content filter')):
         return 'content_rejected'
+    if _argument_hint(message) in ('THINKING_REQUIRED', 'UNSUPPORTED_MINIMAL_THINKING',
+                                    'UNSUPPORTED_THINKING_PARAMETER'):
+        return 'unsupported_parameter'
+    if re.search(r'\bmodels?\b.{0,150}(?:not found|does not exist|not supported|decommissioned)', msg):
+        return 'model_unavailable'
     fields = [v.get('field') for entry in entries if isinstance(entry.get('fieldViolations'), list)
               for v in entry['fieldViolations'] if isinstance(v, dict)]
     if (any(isinstance(f, str) and f.startswith(('response_format', 'generation_config.response_schema',

@@ -166,6 +166,20 @@ class ProviderFailures(unittest.TestCase):
             self.assertEqual(bool(budget.stopped_reason), stop)
             self.assertNotIn(SECRET, str(result.execution) + str(budget.to_dict()))
 
+    def test_local_evidence_precedes_incidental_thinking_language(self):
+        for signal, message, category in (
+            ('INVALID_ARGUMENT', 'The input token count exceeds the limit. This model only supports '
+             '128000 tokens including thinking tokens.', 'context_limit'),
+            ('CONTEXT_LENGTH_EXCEEDED', 'Unsupported thinking level', 'context_limit'),
+            ('SAFETY', 'Thinking budget 0 is not allowed', 'content_rejected'),
+            ('INVALID_ARGUMENT', 'Only supports 128000 tokens including thinking tokens.', 'ambiguous_request'),
+        ):
+            budget = RunBudget()
+            model = Reject(detail={'status': signal, 'message': message})
+            result = roundtrip(gate(model, budget=budget))
+            self.assertEqual(result.execution['calls'][0]['diagnostic']['category'], category)
+            self.assertIsNone(budget.stopped_reason)
+
     def test_local_rejections_malformed_bodies_and_upstream_signals(self):
         for model, expected in (
                 (Reject(413), 'context_limit'),

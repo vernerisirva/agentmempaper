@@ -16,7 +16,7 @@ p,dd{max-width:50rem;margin:.4rem 0 .7rem}p,.meta,.row{color:var(--soft)}
 .meta,.row,form{font-size:.89rem}#snapshot{font-variant-numeric:tabular-nums}
 #views{margin:1.5rem 0 .55rem;gap:.4rem}
 form{padding:1rem 0;border-block:1px solid var(--line);margin:1rem 0}
-.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(13rem,100%),1fr));gap:.8rem}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(11rem,100%),1fr));gap:.8rem}
 label{display:grid;gap:.25rem;min-width:0}input,select,button{font:inherit;color:var(--ink);border:1px solid #879e93;border-radius:.32rem;background:white;padding:.55rem .65rem}
 input,select{min-width:0;width:100%}button,summary{cursor:pointer}button:hover{background:var(--mint)}
 button[aria-pressed=true]{color:white;background:var(--green);border-color:var(--green)}
@@ -29,24 +29,52 @@ article{padding:1.3rem 0;border-top:1px solid var(--line);overflow-wrap:anywhere
 .screened{color:#176348;font-weight:650}.flag{color:var(--amber);font-weight:650}
 .notes{border-left:3px solid #a7beae;padding-left:1rem}dt{font-weight:650}dd{margin:0 0 .85rem}
 blockquote{font-family:Georgia,serif;max-width:47rem;margin:.4rem 0 1.15rem;white-space:pre-wrap}
+.intro{display:grid;grid-template-columns:3fr 2fr;gap:1.75rem;align-items:center}
+.intro:has(#brief[hidden]){grid-template-columns:1fr}
+#brief{padding:1.25rem 1.4rem;background:var(--green);border-radius:.7rem;color:white;overflow-wrap:anywhere}
+#brief .meta{color:#d8ead8}#brief p{font:500 1.34rem/1.26 Georgia,serif;color:white;margin:.6rem 0 1rem}
+#brief button{font-weight:650;font-size:.92rem;background:#edf4e4;border:0}
+#brief button:hover{background:white}
+.eyebrow{font-size:.77rem;letter-spacing:.1em;text-transform:uppercase;font-weight:650}
+.tier{color:var(--green);font-weight:650;background:var(--mint);padding:.14rem .5rem;border-radius:.2rem}
+.tier-note{max-width:48rem;color:var(--soft);font-size:.87rem}
+#trends{background:var(--mint);padding:.9rem 1rem;border-radius:.5rem}
+#trends p{margin:0 0 .45rem}
+.digest{border:1px solid var(--line);border-radius:.6rem;background:white;margin:1rem 0;padding:clamp(.85rem,3vw,1.5rem)}
+.digest h2{font-size:clamp(1.35rem,2.4vw,1.75rem)}
+.briefing{display:grid;grid-template-columns:10rem 1fr;gap:.45rem 1rem;line-height:1.45}
+.briefing dt{color:var(--green)}.briefing dd{margin:0;min-width:0}
+.briefing summary{font-size:.86rem}.briefing details{margin:.25rem 0}
+.source{font-weight:650;color:var(--green)}
 #pages{padding:1rem 0;border-top:1px solid var(--line)}[hidden]{display:none!important}
+@media(max-width:56rem){.intro{grid-template-columns:1fr;gap:.5rem}.briefing{grid-template-columns:1fr;gap:0}.briefing dd{margin-bottom:.55rem}}
 @media(max-width:40rem){main{padding-top:1.25rem}input,select{font-size:1rem}#views{display:grid;grid-template-columns:1fr 1fr}#views button{height:100%}}
 </style></head>
 <body><header><a class="brand" href="index.html">Paper Scout</a><nav aria-label="Research resources"><a href="index.html">Research feed</a> <a href="most-cited.html">Most cited</a> <a href="trending.html">Trending AI &amp; LLM</a> <a href="leaderboard.html">Popularity leaderboard</a> <a href="coverage.html">Coverage</a> <a href="archive.html">Archive</a> <a href="about.html">Assessment methods</a></nav></header>
 <main>
 <div id="snapshot" class="meta"></div>
+<div class="intro"><div>
 <h1>My Research Radar</h1>
-<p>Reading priority reflects the value of an idea for your research. Check the AI notes and the scientific screen separately. Only the production screen can award a pass. Human verification requires documented human review.</p>
+<p>Subject tiers guide review order. Reading priority suggests what to read. Only the scientific screen can award a pass. Human verification requires documented human review.</p>
 <p class="meta"><a href="research.html">Research paths</a> · <a href="coverage.html">Coverage and waiting times</a> · <a href="index.html">Research feed</a></p>
+</div>
+<aside id="brief" aria-label="Daily digest" hidden>
+<div class="eyebrow">Daily digest · AI reading notes</div>
+<p id="lead"></p><button id="openDigest" type="button">Read daily digest</button>
+</aside></div>
 <noscript><p>Turn on JavaScript to filter the radar, or browse the research feed above.</p></noscript>
 <div id="loading" role="status">Loading papers…</div>
 <div id="radar" data-index="data/radar.json" hidden>
 <div id="views" class="row" role="group" aria-label="Reading lists"></div>
 <p class="meta" id="hint"></p>
+<div id="trends" class="meta" hidden></div>
 <form aria-label="Filter research">
 <div class="fields">
 <label>Search<input type="search" id="search" placeholder="Title, topic or notes"></label>
 <label>Research direction<select id="direction"><option value="">All directions</option></select></label>
+<label>Subject tier<select id="tier"><option value="">All subject tiers</option>
+<option value="1">Tier 1 · Core PhD</option><option value="2">Tier 2 · Closely related</option>
+<option value="3">Tier 3 · Broader research</option></select></label>
 <label>Reading priority<select id="priority"><option value="">All priorities</option></select></label>
 <label>AI review<select id="review"><option value="">Any review status</option>
 <option value="missing">No Radar notes</option><option value="any">With AI notes</option>
@@ -89,6 +117,9 @@ const fields={problem:"Problem",contribution:"Main contribution",method:"Approac
   relevance:"Relevance to your research",reading:"Why read further?"};
 const text=value=>typeof value==="string"&&value.trim().length>0;
 const day=value=>/^\d{4}-\d{2}-\d{2}$/.test(value);
+const tiers={1:"Tier 1 · Core PhD",2:"Tier 2 · Closely related",3:"Tier 3 · Broader research"};
+const source=url=>typeof url==="string"&&/^https:\/\/(?:arxiv\.org\/pdf\/\d{4}\.\d{4,5}(?:v[1-9]\d*)?|doi\.org\/10\.\d{4,9}\/[-._;()/:a-z0-9]+)$/i.test(url);
+const detail=url=>/^(?:(?:deep-research|engram|computer-vision)\/)?papers\/[\w.-]+\.html$/.test(url);
 function complete(review){
   return review && day(review.date) && text(review.model) && Object.keys(fields).every(k=>text(review[k]))
     && Array.isArray(review.evidence) && review.evidence.length>0
@@ -97,7 +128,8 @@ function complete(review){
 function notes(r){
   const box=element("details",null,"notes");
   box.append(element("summary","AI reading notes and manuscript evidence"));
-  box.append(element("p","Preliminary AI-generated interpretation by "+r.model+" · "+r.date));
+  const origin=r.origin==="pilot"?"Manual pilot":r.origin==="production"?"Scientific review excerpt":"Preliminary research review";
+  box.append(element("p",origin+" · Preliminary AI-generated interpretation by "+r.model+" · "+r.date));
   if(r.origin==="production"){
     box.append(element("p","These notes reuse the original assessment. The topic comes from the title. The follow-up question and reading suggestions come from topical metadata. The passages below are a selection from the full record."));
   }else{
@@ -128,14 +160,52 @@ function notes(r){
   }
   return box;
 }
+function briefing(r){
+  const list=element("dl",null,"briefing");
+  function field(label,value){
+    const dd=element("dd");
+    // Keep an excerpt identifiable and make the complete reviewer text available inline.
+    if(value.length>360){
+      const more=element("details"),first=value.slice(0,245).replace(/\s+\S*$/,"");
+      more.append(element("summary","Read complete text"),element("div",value));
+      dd.append(element("span",first+"…"),more);
+      more.addEventListener("toggle",()=>{dd.firstChild.hidden=more.open});
+    }else dd.textContent=value;
+    list.append(element("dt",label),dd);
+  }
+  field("Problem",r.problem);
+  field("Reported advance",r.contribution);
+  field("Method to compare",r.method);
+  field("Key evidence",r.findings);
+  field("Supported scope",r.support);
+  field("Limitation",r.limitations);
+  if(r.concerns) field("Reviewer concerns",r.concerns);
+  field("PhD connection",r.relevance+". "+r.opportunity);
+  field("Read in full?",r.reading);
+  const screen=["high","medium","low"].includes(r.screen_confidence)?
+    " Scientific gate confidence · "+r.screen_confidence+" (policy label).":"";
+  field("Confidence","AI summary accuracy is uncalibrated."+screen);
+  return list;
+}
 function paper(p,priority,preview){
-  const article=element("article"),meta=element("div",null,"row"),heading=element("h2");
+  const summary=preview==="digest";
+  const article=element("article",null,summary?"digest":""),meta=element("div",null,"row"),heading=element("h2");
+  if(tiers[p.tier]) meta.append(element("span",tiers[p.tier],"tier"));
   meta.append(element("span",priority,"priority"),element("span",p.published?"Published "+p.published:"Publication day unknown"));
   if(p.seen) meta.append(element("span","First seen "+p.seen));
   const link=element("a",p.title);
-  if(/^(?:(?:deep-research|engram|computer-vision)\/)?papers\/[\w.-]+\.html$/.test(p.detail)) link.href=p.detail;
+  if(detail(p.detail)) link.href=p.detail;
   heading.append(link);
-  article.append(meta,heading,element("p",p.reasons.join(" ")));
+  article.append(meta,heading);
+  if(source(p.manuscript)){
+    const direct=element("a",p.manuscript.includes("arxiv.org/")?"Open manuscript ↗":"Open original via DOI ↗","source");
+    direct.href=p.manuscript; direct.rel="noreferrer";
+    article.append(direct);
+  }
+  const reasons=element("details",null,"tier-note");
+  reasons.append(element("summary","Why this tier and reading priority?"));
+  if(p.tier_reasons?.length) reasons.append(element("p","Subject · "+p.tier_reasons.join(" ")));
+  reasons.append(element("p","Reading · "+p.reasons.join(" ")));
   if(p.topics.length){
     const topics=element("div",null,"row topics");
     for(const topic of p.topics) topics.append(element("span",topic));
@@ -148,17 +218,22 @@ function paper(p,priority,preview){
   if(r?.concerns) row.append(element("span","Concerns recorded","flag"));
   row.append(element("span",scientific[p.status]||"Screen unknown",p.status==="screened"?"screened":""));
   article.append(row);
+  if(!summary) article.append(reasons);
   if(r){
-    if(preview) article.append(element("p",fields[preview]+" · "+r[preview]));
+    if(summary) article.append(briefing(r),reasons);
+    else if(preview) article.append(element("p",fields[preview]+" · "+r[preview]));
     article.append(notes(r));
   }
   return article;
 }
-function radar({as_of,directions,priorities,papers}){
+function radar({as_of,directions,priorities,papers,snapshot_utc,digest=[]}){
   if(!day(as_of)) throw Error();
   const start=new Date(Date.parse(as_of)-6*86400000).toISOString().slice(0,10);
   const inWeek=d=>d>=start && d<=as_of;
-  byId("snapshot").textContent="Week ending "+as_of+" UTC · "+papers.length.toLocaleString()+" papers";
+  const at=Date.parse(snapshot_utc);
+  const recent=d=>Date.parse(d)>at-86400000&&Date.parse(d)<=at;
+  const stamp=Number.isFinite(at)?new Date(at).toISOString().slice(0,16).replace("T"," "):as_of;
+  byId("snapshot").textContent="Snapshot · "+stamp+" UTC · "+papers.length.toLocaleString()+" papers";
   for(const topic of directions) byId("direction").add(new Option(topic,topic));
   priorities.forEach((value,i)=>byId("priority").add(new Option(value,i)));
   for(const [key,label] of Object.entries(scientific)) byId("science").add(new Option(label,key));
@@ -167,30 +242,67 @@ function radar({as_of,directions,priorities,papers}){
   const challenge=p=>/\b(replicat(?:ing|ion|e|es)|contradict\w*|revisit\w*|re-?evaluat\w*|refut\w*|challeng\w*)\b/i.test(p.title+" "+(p.review?.findings||""));
   const priority=(a,b)=>a.priority-b.priority;
   const publication=(a,b)=>b.published.localeCompare(a.published);
+  const core=(a,b)=>a.tier-b.tier||priority(a,b);
+  const picks=new Map(digest.map((url,i)=>[url,i]));
+  const picked=p=>picks.has(p.detail)&&!!p.review&&source(p.manuscript);
   const views={
     today:{title:"Read today",hint:"All papers, ordered by reading priority and then publication date.",include:()=>true,sort:priority},
+    digest:{title:"Daily digest",hint:"Up to eight AI-reviewed papers, favoring new work and research fit. Advances are reported claims. Check novelty against prior work. Popularity has no weight. Unversioned links may open a later revision.",include:picked,sort:(a,b)=>picks.get(a.detail)-picks.get(b.detail),preview:"digest"},
+    day:{title:"Last 24 hours",hint:"First discovered or AI-reviewed in the 24 hours before the snapshot. Discovery may include older publications. Scientific reviews use the recorded attempt start time.",include:p=>recent(p.seen_at)||recent(p.review?.reviewed_at),sort:priority},
     week:{title:"Past week",hint:"Published in the last seven UTC dates, ordered by reading priority.",include:p=>inWeek(p.published),sort:priority},
+    core:{title:"PhD essentials",hint:"Tier 1 papers with the Essential reading recommendation. Scientific status is independent.",include:p=>p.tier===1&&p.priority===0,sort:publication},
+    waiting:{title:"Awaiting review",hint:"Queued papers without Radar notes that match core PhD topics or the top two reading priorities.",include:p=>p.status==="queued"&&!p.review&&(p.tier===1||p.priority<=1),sort:core},
     discovered:{title:"Just discovered",hint:"First seen in the last seven UTC dates, including older work.",include:p=>inWeek(p.seen),sort:(a,b)=>b.seen.localeCompare(a.seen)},
     reviewed:{title:"New AI reviews",hint:"AI reviews dated within the last seven UTC dates.",include:p=>inWeek(p.review?.date),sort:(a,b)=>b.review.date.localeCompare(a.review.date)},
     methods:{title:"Methods",hint:"Recently published work first. AI notes describe the approach. Check novelty against prior work.",include:p=>!!p.review,sort:publication,preview:"method"},
+    conflicts:{title:"AI disagreements",hint:"Independent AI families reached different decisions. Inspect both positions and check the evidence.",include:disagree,sort:core,preview:"limitations"},
+    limits:{title:"Ideas with limits",hint:"Research matches with AI notes and an unresolved concern, reviewer disagreement or inconclusive or insufficient screen. Check the underlying result before relying on it.",include:p=>p.priority<=2&&p.review&&(open(p)||disagree(p)||p.review.concerns),sort:core,preview:"limitations"},
     questions:{title:"Open questions",hint:"Ideas for follow-up from AI reviews, ordered by reading priority.",include:p=>!!p.review,sort:priority,preview:"opportunity"},
     investigate:{title:"Investigate",hint:"AI disagreements, recorded concerns and inconclusive or insufficient scientific assessments.",include:p=>disagree(p)||p.review?.concerns||open(p),sort:priority,preview:"limitations"}
   };
   const reviews={missing:p=>!p.review,any:p=>!!p.review,single:p=>p.review&&!p.review.second,independent:p=>p.review?.second};
   const limitations={recorded:p=>p.review?.limitations,concerns:p=>p.review?.concerns,disagree,challenge,open};
   const records=papers.map(p=>{
-    if(!complete(p.review) || ["held","revised"].includes(p.status)) delete p.review;
+    if(!complete(p.review) || !["screened","queued","inconclusive","insufficient"].includes(p.status)) delete p.review;
     const notes=Object.keys(fields).map(k=>p.review?.[k]);
     return {p,index:[p.title,...p.topics,...p.reasons,...notes,p.review?.concerns].join(" ").toLowerCase()};
   });
   let view="today", page=0;
-  const size=20, controls=["search","direction","priority","review","science","limitations","from","through"];
+  const size=20, controls=["search","direction","priority","tier","review","science","limitations","from","through"];
   const form=document.querySelector("form");
+  const selected=papers.filter(picked).sort(views.digest.sort);
+  if(selected.length){
+    byId("brief").hidden=false;
+    byId("lead").textContent=selected[0].title;
+    byId("openDigest").textContent="Read daily digest · "+selected.length+(selected.length===1?" paper":" papers");
+    byId("openDigest").addEventListener("click",()=>{
+      form.reset();view="digest";page=0;render();
+      byId("count").focus();byId("results").scrollIntoView();
+    });
+  }
+  const lastWeek=new Date(Date.parse(start)-7*86400000).toISOString().slice(0,10);
+  const rises=directions.map(topic=>{
+    const matching=papers.filter(p=>p.topics.includes(topic));
+    const now=matching.filter(p=>inWeek(p.published)).length;
+    const before=matching.filter(p=>p.published>=lastWeek&&p.published<start).length;
+    return {topic,now,before};
+  }).filter(x=>x.now>x.before).sort((a,b)=>(b.now-b.before)-(a.now-a.before)).slice(0,3);
+  if(rises.length){
+    byId("trends").append(element("p","More papers in this feed · last seven publication dates vs the previous seven. Coverage varies and directions overlap. Select a direction to explore its methods."));
+    const links=element("div",null,"row");
+    for(const x of rises){
+      const topic=element("button",x.topic+" · "+x.now+" vs "+x.before);
+      topic.addEventListener("click",()=>{byId("direction").value=x.topic;page=0;render()});
+      links.append(topic);
+    }
+    byId("trends").append(links);
+  }
   function render(){
     const filters=Object.fromEntries(controls.map(id=>[id,byId(id).value]));
     const mode=views[view],query=filters.search.trim().toLowerCase();
     const results=records.filter(({p,index})=>mode.include(p) && index.includes(query)
       && (!filters.direction||p.topics.includes(filters.direction))
+      && (!filters.tier||String(p.tier)===filters.tier)
       && (!filters.priority||String(p.priority)===filters.priority)
       && (!filters.review||reviews[filters.review](p))
       && (!filters.science||p.status===filters.science)
@@ -202,7 +314,9 @@ function radar({as_of,directions,priorities,papers}){
     page=Math.max(0,Math.min(page,Math.ceil(total/size)-1));
     const offset=page*size;
     byId("count").textContent=total?(offset+1)+"–"+Math.min(offset+size,total)+" of "+total.toLocaleString()+" papers":"No papers match this list and filters.";
-    byId("hint").textContent=mode.hint;
+    byId("hint").textContent=view==="digest"&&!selected.length?
+      "No new recommendations with a complete AI review and an original manuscript link. Try Awaiting review for earlier leads.":mode.hint;
+    byId("trends").hidden=view!=="methods"||!rises.length;
     for(const b of byId("views").children) b.setAttribute("aria-pressed",b.dataset.view===view);
     byId("papers").replaceChildren(...results.slice(offset,offset+size).map(p=>paper(p,priorities[p.priority],mode.preview)));
     byId("previous").hidden=page===0;
@@ -226,7 +340,7 @@ function radar({as_of,directions,priorities,papers}){
     byId(id).value=params.get(id)||"";
     if(byId(id).selectedIndex===-1) byId(id).value="";
   }
-  if(controls.slice(4).some(id=>byId(id).value)) byId("more").open=true;
+  if(controls.slice(5).some(id=>byId(id).value)) byId("more").open=true;
   page=(parseInt(params.get("page"),10)||1)-1;
   form.addEventListener("submit",event=>event.preventDefault());
   form.addEventListener("input",()=>{page=0;render()});

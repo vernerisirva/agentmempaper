@@ -1,0 +1,64 @@
+name: Paper Scout preliminary pilot
+
+on:
+  workflow_dispatch:
+    inputs:
+      papers:
+        description: "Space-separated arXiv IDs without version. At most two full reviews."
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: paper-scout-refs/heads/main
+  cancel-in-progress: false
+  queue: max
+
+jobs:
+  pilot:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: github-pages
+    env:
+      PAPER_SCOUT_PRELIMINARY: discovery-notes-v1
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: python -m pip install -r requirements-dev.txt
+      - name: Restore private snapshot
+        env:
+          PAPER_SCOUT_STATE_REPO: ${{ vars.PAPER_SCOUT_STATE_REPO }}
+          PAPER_SCOUT_STATE_TOKEN: ${{ secrets.PAPER_SCOUT_STATE_TOKEN }}
+        run: python .github/scripts/paper_scout_state.py restore
+      - name: Validate full manuscripts and reserve calls
+        env:
+          PILOT_PAPERS: ${{ inputs.papers }}
+        run: python -m paper_scout.preliminary_pilot stage
+      - name: Checkpoint maximum costs and attempts
+        id: checkpoint
+        env:
+          PAPER_SCOUT_STATE_REPO: ${{ vars.PAPER_SCOUT_STATE_REPO }}
+          PAPER_SCOUT_STATE_TOKEN: ${{ secrets.PAPER_SCOUT_STATE_TOKEN }}
+        run: |
+          python .github/scripts/prepare_paper_scout_state.py data/paper_scout.sqlite3 data/deep_research/paper_scout.sqlite3 data/engram/paper_scout.sqlite3 data/computer_vision/paper_scout.sqlite3
+          python .github/scripts/paper_scout_state.py persist
+      - name: Review without scientific promotion
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python -m paper_scout.preliminary_pilot send
+      - name: Persist receipts and commitments
+        if: always() && steps.checkpoint.outcome == 'success'
+        env:
+          PAPER_SCOUT_STATE_REPO: ${{ vars.PAPER_SCOUT_STATE_REPO }}
+          PAPER_SCOUT_STATE_TOKEN: ${{ secrets.PAPER_SCOUT_STATE_TOKEN }}
+        run: |
+          python .github/scripts/prepare_paper_scout_state.py data/paper_scout.sqlite3 data/deep_research/paper_scout.sqlite3 data/engram/paper_scout.sqlite3 data/computer_vision/paper_scout.sqlite3
+          python .github/scripts/paper_scout_state.py persist

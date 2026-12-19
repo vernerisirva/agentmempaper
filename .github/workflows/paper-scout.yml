@@ -39,6 +39,10 @@ on:
         description: "Run the bounded scientific-assessment stage (scheduled runs always do)"
         type: boolean
         default: false
+      recovery:
+        description: "Label requested scientific work as recovery in reports only"
+        type: boolean
+        default: false
       max_attempts:
         description: "Maximum model-consuming papers in this run (1–300, within remaining UTC allowance)"
         type: number
@@ -77,6 +81,8 @@ jobs:
       # skipped them on exactly the runs the schedule exists for. A scheduled run assesses
       # by default; a manual run still has to ask for it.
       RUN_ASSESSMENT: ${{ github.event_name == 'schedule' || inputs.run_assessment }}
+      # Labels only. Never use workload metadata to authorize a call.
+      PAPER_SCOUT_WORKLOAD: ${{ github.event_name == 'schedule' && 'science' || inputs.deploy_only && 'deploy' || !inputs.run_assessment && 'discovery' || inputs.recovery && 'recovery' || 'science' }}
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -361,6 +367,8 @@ jobs:
 
       - name: Write run summary
         if: always()
+        env:
+          ASSESS_OUTCOME: ${{ steps.assess.outcome }}
         # Bounded: GitHub drops a summary over 1 MiB. Full metrics stay committed and
         # full logs stay in the job log.
         run: python .github/scripts/write_run_summary.py

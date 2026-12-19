@@ -18,6 +18,11 @@ import subprocess
 import sys
 from pathlib import Path
 
+if __name__ == "__main__":
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+
+from paper_scout.workload import summary
+
 #: Total bytes this step may append. Other steps add a few kilobytes; GitHub's limit is
 #: 1024 KiB per job summary.
 MAX_TOTAL = 600_000
@@ -54,6 +59,8 @@ def metrics_section(root: Path, run_id: str, attempt: str) -> str:
     pattern = f"operational-metrics-*-{run_id}-{attempt}.json" if run_id else None
     files = sorted((root / "reports" / "paper_scout").glob(pattern)) if pattern else []
     if not files:
+        if os.environ.get("ASSESS_OUTCOME") in {"success", "failure", "cancelled"}:
+            return '{"note": "assessment metrics missing, verify execution and ledger before retrying"}'
         return '{"note": "assessment stage did not run"}'
     parts = []
     for path in files:
@@ -94,7 +101,7 @@ def changed_files_section(root: Path) -> str:
 
 def build(root: Path, run_id: str, attempt: str) -> str:
     text = "\n".join([
-        "## Paper Scout", "",
+        "## Paper Scout", "", summary(), "",
         "### Operational metrics", "```json", metrics_section(root, run_id, attempt), "```", "",
         "### Command output (tail of each log)", "```text", logs_section(root), "```", "",
         "### Changed generated files", "```text", changed_files_section(root), "```", "",

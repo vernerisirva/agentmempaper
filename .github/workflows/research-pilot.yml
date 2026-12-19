@@ -23,6 +23,7 @@ jobs:
     environment: github-pages
     env:
       PAPER_SCOUT_PRELIMINARY: discovery-notes-v1
+      PAPER_SCOUT_WORKLOAD: experiment
     steps:
       - uses: actions/checkout@v4
         with:
@@ -31,6 +32,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Identify preliminary workload
+        run: python -m paper_scout.workload >> "$GITHUB_STEP_SUMMARY"
       - name: Install dependencies
         run: python -m pip install -r requirements-dev.txt
       - name: Restore private snapshot

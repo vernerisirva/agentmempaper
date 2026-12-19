@@ -2,6 +2,7 @@
 from pathlib import Path
 
 from paper_scout.coverage_operations import _durations, _ratio
+from paper_scout.daily_budget import benchmark_attempts
 from paper_scout.preliminary_pilot import readonly
 from paper_scout.provider_budget import LIMIT, USD, _totals
 
@@ -24,7 +25,7 @@ def costs(path, day, reports):
         for provider in disputed:
             if provider in usage:
                 usage[provider]["usd"] = None
-        result = dict(providers=usage)
+        result = dict(providers=usage, experimental_slots=benchmark_attempts(db, day))
         if "discovery_notes_v1" in tables:
             n, paid, unfinished = db.execute("""SELECT SUM(status='complete'),SUM(c.debit),
                   SUM(c.debit IS NULL OR c.basis NOT IN ('estimated','unsent'))
@@ -123,6 +124,8 @@ Existing scientific reviews use the recorded assessment time. Unknown times rema
 For {num(data['unclassified'])} recent papers, status is available only on the original card.
 Queued counts by age are lower bounds where status is unavailable.</p>
 <h3>Review costs on this UTC date</h3>
+<p>Experimental slots including outstanding holds · {num(money.get('experimental_slots'))}.
+Completed preliminary pilot notes started on this date · {num(money.get('pilot_completed'))}.</p>
 <p>Per new preliminary review · {price('per_preliminary')}. Additional cost per independent scientific review ·
 {price('per_second')}. Per completed scientific assessment · {price('per_assessment')}. Per scientific pass · {price('per_pass')}.</p>
 <p>{" · ".join(spend) or "No current spending snapshot."}</p>

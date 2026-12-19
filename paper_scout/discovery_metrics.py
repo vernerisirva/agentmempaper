@@ -11,6 +11,7 @@ import sys
 from paper_scout.batch_population import _row_identities
 from paper_scout.config import ACTIVE_TRACKS, TRACK_SITES, load_config
 from paper_scout.operational_run import select_operational_candidates
+from paper_scout.workload import current
 
 
 def snapshot():
@@ -140,6 +141,7 @@ def main(phase):
     attention = read_json(Path("research-attention.log"))
     assessment = read_json(tmp/"discovery-assessment.json")
     report = {"run_id":os.environ["GITHUB_RUN_ID"], "attempt":os.environ["GITHUB_RUN_ATTEMPT"],
+              "origin":current(),
               "assessment_health": read_json(tmp / "assessment-health.json"),
               "workflow":os.environ["GITHUB_WORKFLOW"], "as_of_utc":datetime.now(UTC).isoformat(),
               "attempted_assessments": assessment["assessment"]["papers_attempted"] if assessment else 0,

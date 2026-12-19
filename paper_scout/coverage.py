@@ -14,6 +14,7 @@ from statistics import mean, stdev
 from string import Template
 
 from paper_scout.coverage_operations import COMPLETED, latency, operations, render_latency, render_operations
+from paper_scout.workload import experimental
 
 YEAR = 2026
 DAY = timedelta(days=1)
@@ -41,6 +42,8 @@ def observed_days(reports):
     """Use one observation per date. Never sum overlapping seven- and thirty-day windows."""
     days = {}
     for flow in reports:
+        if experimental(flow):
+            continue
         scans = flow.get("arxiv_days")
         if not isinstance(scans, list):
             continue
@@ -115,6 +118,8 @@ def daily(reports, ledger):
     latest, arrivals, discoveries, completions, attempts = {}, Counter(), Counter(), Counter(), Counter()
     seen = set()
     for flow in reports:
+        if experimental(flow):
+            continue
         day = flow["as_of_utc"][:10]
         key = (flow.get("run_id",flow["as_of_utc"]), flow.get("attempt"))
         if key in seen:

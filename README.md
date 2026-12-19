@@ -700,6 +700,30 @@ A reported OpenRouter charge, including an explicit zero, is counted even on a f
 
 The run summary and discovery report distinguish completed, skipped, degraded and unrequested assessment. Unexpected skips and failures turn the workflow red after private state and the site have been saved. The adjudication mean measures priced calls on reviews completed in that run. Total OpenRouter spend also includes other calls such as a paid contract failure on a deferred paper.
 
+### Reading operational reports
+
+Report the GitHub event, run ID and attempt separately from the workload and result.
+Only the first attempt of a `schedule` event on the daily workflow can demonstrate
+unattended operation. Verify the actual assessment step, health, private persistence
+and deployment before reporting success. Look up cancelled or skipped jobs in
+[scheduled history](https://github.com/vernerisirva/agentmempaper/actions/workflows/paper-scout.yml?query=event%3Aschedule).
+They may leave no assessment report. A daily total can include several manual runs.
+
+Use the reporting-only `recovery` input for a manual recovery. `assessment_only`
+controls whether discovery runs. For an authorized local recovery set
+`PAPER_SCOUT_WORKLOAD=recovery` and use a unique
+`operational-metrics-YYYY-MM-DD-local-<identifier>-<attempt>.json` filename.
+Use `PAPER_SCOUT_WORKLOAD=science` for ordinary local science. Keep experiment
+reports separate. Experimental requests consume shared slots and provider
+budgets, and contribute zero scientific completions. No label confers permission
+to perform inference or changes accounting.
+
+The [historical attribution index](reports/paper_scout/verified-workloads.json)
+matches exact report filenames to GitHub events and attempts, the
+[December 18 recovery](https://github.com/vernerisirva/agentmempaper/pull/82)
+and the December 19 individual recovery. Original reports remain unchanged.
+Unmatched historical cases retain unknown attribution.
+
 ## User-Friendly Daily Reading
 
 Do not watch individual GitHub Actions run pages for daily reading. Actions are useful for debugging failed runs, but the reading surfaces are, in order:

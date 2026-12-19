@@ -13,6 +13,8 @@ import sqlite3
 from statistics import mean, stdev
 from string import Template
 
+from paper_scout.coverage_operations import operations, render_operations
+
 YEAR = 2026
 DAY = timedelta(days=1)
 WINDOW = 14
@@ -111,7 +113,7 @@ def calendar(observations, today):
 
 def daily(reports, ledger):
     """Sum unique run attempts. Compare consecutive closing observations, including expiry."""
-    latest, arrivals, completions, attempts = {}, Counter(), Counter(), Counter()
+    latest, arrivals, discoveries, completions, attempts = {}, Counter(), Counter(), Counter(), Counter()
     seen = set()
     for flow in reports:
         day = flow["as_of_utc"][:10]
@@ -120,7 +122,8 @@ def daily(reports, ledger):
             continue
         seen.add(key)
         latest[day] = count(flow.get("backlog_after"))
-        for counts, field in ((arrivals,"new_assessment_eligible"), (completions,"completed_assessments"),
+        for counts, field in ((discoveries,"newly_discovered_unique"), (arrivals,"new_assessment_eligible"),
+                              (completions,"completed_assessments"),
                               (attempts,"attempted_assessments")):
             n = count(flow.get(field))
             if n is None or counts.get(day,0) is None:
@@ -134,7 +137,7 @@ def daily(reports, ledger):
         used = count(ledger.get(day))
         reconciled = (used is not None and used == attempts[day] and completions[day] is not None
                       and completions[day] <= used)
-        result.append(dict(day=day, queued=end, growth=net, arrivals=arrivals[day],
+        result.append(dict(day=day, queued=end, growth=net, arrivals=arrivals[day], discovered=discoveries[day],
                            attempts=attempts[day], budget_debits=used, completed=completions[day], reconciled=reconciled))
     return result
 
@@ -159,7 +162,7 @@ def estimate(series, today, queued):
     return ceil(queued/rate), "At the trailing 14-day pace, if arrivals and throughput stay similar"
 
 
-def measure(entries, path, today, reports, queue_available):
+def measure(entries, path, today, reports, queue_available, metrics_folder=None):
     observations = observed_days(reports)
     ledger, revision = read_private(path, observations)
     history = daily(reports,ledger)
@@ -168,7 +171,9 @@ def measure(entries, path, today, reports, queue_available):
     available = queue_available and not lanes[None]
     queue = statuses["queued"] if available else None
     eta, reason = estimate(history, today, queue)
+    completed = (entry for entry in entries if entry["status_key"] in COMPLETED)
     return dict(as_of_utc=today.isoformat(), year=YEAR, months=calendar(observations,today),
+                operations=operations(history, today, completed, metrics_folder),
                 daily=history, revisions=revision, papers=len(entries), promoted=statuses["screened"],
                 completed=sum(statuses[k] for k in COMPLETED), held=statuses["held"] if available else None,
                 revised=statuses["revised"],
@@ -200,11 +205,18 @@ def render(data, navigation):
             "scanned","incomplete","unscanned","retrieved","eligible","recovery_days","added","known"))
         rows.append(f'<tr><th scope="row">{label}</th>{values}</tr>')
     daily_rows = []
-    for r in reversed(data["daily"][-30:]):
+    recent = data["daily"][-30:]
+    peak = max([1] + [r[k] or 0 for r in recent for k in ("arrivals", "completed")])
+
+    def bar(key, value):
+        return f'<td class="{key}" style="--width:{(value or 0)*100/peak:.2f}%">{number(value)}</td>'
+
+    for r in reversed(recent):
         used = number(r["attempts"]) + ("*" if not r["reconciled"] else "")
         growth = "—" if r["growth"] is None else f'{r["growth"]:+,}'
-        daily_rows.append(f'<tr><th scope="row">{r["day"]}</th><td>{number(r["arrivals"])}</td>'
-                          f'<td>{used}</td><td>{number(r["budget_debits"])}</td><td>{number(r["completed"])}</td>'
+        daily_rows.append(f'<tr><th scope="row">{r["day"]}</th>{bar("arrivals", r["arrivals"])}'
+                          f'{bar("completed", r["completed"])}'
+                          f'<td>{used}</td><td>{number(r["budget_debits"])}</td><td>{number(r["discovered"])}</td>'
                           f'<td>{number(r["queued"])}</td><td>{growth}</td></tr>')
     revision = data["revisions"]
     update = "No revision sweep recorded."
@@ -222,13 +234,15 @@ def render(data, navigation):
     eta = "No estimate" if data["clearance_days"] is None else f'About {data["clearance_days"]:,} days'
     template = Template((Path(__file__).parent/"templates/coverage.html").read_text())
     return template.substitute(navigation=navigation, asof=data["as_of_utc"], grids="".join(grids),
-        rows="".join(rows), daily="".join(daily_rows) or '<tr><td colspan="7">No daily reports available</td></tr>',
+        rows="".join(rows), daily="".join(daily_rows) or '<tr><td colspan="8">No daily reports available</td></tr>',
+        **render_operations(data["operations"]),
         update=escape(update), eta=eta, reason=escape(data["estimate_note"]), **metrics, **totals)
 
 
 def publish(root, entries, state_path, today, navigation, queue_available):
-    reports = flow_reports(Path("reports/paper_scout"),today)
-    data = measure(entries,state_path,today,reports,queue_available)
+    folder = Path("reports/paper_scout")
+    reports = flow_reports(folder,today)
+    data = measure(entries,state_path,today,reports,queue_available,folder)
     (root/"data").mkdir(parents=True, exist_ok=True)
     (root/"data/coverage.json").write_text(json.dumps(data,indent=2)+"\n")
     (root/"coverage.html").write_text(render(data,navigation), encoding="utf-8")

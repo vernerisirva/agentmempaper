@@ -16,6 +16,7 @@ from paper_scout.batch_population import identities
 from paper_scout.dates import leaderboard_publication
 from paper_scout.export_index import expand_reference
 from paper_scout.config import ACTIVE_TRACKS, TRACK_SITES, load_config
+from paper_scout.coverage_operations import first_discovery
 from paper_scout.operational_eligibility import TECHNICAL_OUTCOMES
 from paper_scout.operational_run import select_operational_candidates, ResearchScreenUnavailable
 from paper_scout.site import _datetime_value
@@ -179,6 +180,8 @@ def feed_entries(groups, trends, publication=None, broad_keys=(), attention_keys
         lane = ("recent" if lanes.intersection({"recent","trending"}) else
                 "backlog" if "backlog" in lanes else None)
         entries.append(dict(attention_keys=keys, attention_eligible=leaderboard_candidate, queue=lane,
+            first_seen_at=first_discovery(r.get("first_seen_at") for _, r in active),
+            assessed_at=quality.get("assessed_at"),
             original_publication=leaderboard_publication([r.get("original_publication") for _, r in group], keys),
             manuscript=manuscript, publication_date=chosen.get("publication_date") or chosen.get("publication_year"),
             alternate_details=alternate_details, title=chosen["title"], authors=chosen["authors"], topics=sorted(topics), status=STATUS[status],

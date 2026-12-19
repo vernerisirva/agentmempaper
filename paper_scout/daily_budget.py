@@ -214,15 +214,18 @@ def plan_workflow_batch():
     configs = {t: load_config(track_id=t) for t in TRACK_SITES}
     day = utc_day()
     scope = os.getenv("PAPER_SCOUT_ASSESSMENT_IDS", "automatic")
+    selection_at = datetime.now(UTC)
     try:
         selected, _ = select_operational_candidates(
             {t:configs[t] for t in ACTIVE_TRACKS}, day.isoformat(),
+            now=selection_at,
             assessment_sources={t:c.sqlite_path for t,c in configs.items()},
             reviewed_ids=None if scope == "automatic" else frozenset(scope.split()), screen_automatic=True,
             walk_limit=min(MAX_PAPERS_PER_DAY, max(0, int(os.getenv("MAX_ATTEMPTS", str(MAX_PAPERS_PER_DAY))))) * 2)
     except ResearchScreenUnavailable:
         return {"day": day.isoformat(), "aliases": [], "reason": "research_screen_unavailable"}
-    return {"day": day.isoformat(), "aliases": sorted({alias for c in selected for alias in c.identities})}
+    return {"day": day.isoformat(), "selection_at": selection_at.isoformat(),
+            "aliases": sorted({alias for c in selected for alias in c.identities})}
 
 
 if __name__ == "__main__":

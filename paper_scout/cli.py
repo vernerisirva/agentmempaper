@@ -8,7 +8,7 @@ import re
 import sys
 from collections.abc import Iterable
 from dataclasses import replace
-from datetime import date
+from datetime import date, datetime
 from pathlib import Path
 
 from paper_scout.batch_population import (
@@ -499,6 +499,7 @@ def _operational_assess(args: argparse.Namespace, parser: argparse.ArgumentParse
     try:
         selected, summaries = select_operational_candidates(
             {track: configs[track] for track in ACTIVE_TRACKS}, build_time, budget,
+            now=datetime.fromisoformat(metrics.started_at),
             assessment_sources={track: cfg.sqlite_path for track, cfg in configs.items()},
             reviewed_ids=None if scope == "automatic" else frozenset(scope.split()), screen_automatic=True)
     except ResearchScreenUnavailable:

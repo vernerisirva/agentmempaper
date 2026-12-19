@@ -33,6 +33,13 @@ button:hover,button:focus-visible,button[aria-pressed=true]{outline:2px solid #1
 th,td{text-align:right;border-bottom:1px solid var(--line);padding:.53rem .65rem;white-space:nowrap}
 th:first-child{text-align:left;padding-left:0;background:var(--paper);position:sticky;left:0}
 thead th{font-weight:600;color:var(--muted);font-size:.8rem;border-bottom-color:var(--ink)}
+.arrivals,.completed{width:13%;min-width:7.5rem;background:linear-gradient(to right,var(--tint) var(--width),transparent var(--width))}
+.arrivals{--tint:#fae3b6}.completed{--tint:#cde4d8}
+.bounded{max-height:22rem}.bounded thead th{position:sticky;top:0;z-index:1;background:var(--paper)}.bounded thead th:first-child{z-index:2}
+.scroll:focus-visible,summary:focus-visible{outline:2px solid var(--green);outline-offset:3px}
+meter{width:5rem;vertical-align:middle;accent-color:var(--green)}
+details{margin-top:1rem}summary{cursor:pointer;font-weight:650;color:var(--green)}
+@media(max-width:38rem){.rolling th,.rolling td{white-space:normal;padding:.5rem .3rem}.rolling th:first-child{padding-left:0}}
 tbody tr:hover,tbody tr:hover th{background:#edf2eb}footer{margin:2rem 0}
 @media(max-width:61rem){.month{grid-template-columns:2.5rem repeat(16,minmax(0,1fr));margin:6px 0}.month b{grid-row:span 2}header{flex-wrap:wrap}}
 @media(max-width:38rem){header{flex-direction:column;align-items:start}nav{gap:.65rem}.stats{grid-template-columns:1fr 1fr}.month{grid-template-columns:2.2rem repeat(8,minmax(0,1fr));gap:2px;margin:6px 0}.month b{grid-row:span 4}button{font-size:.72rem;min-height:1.8rem}}
@@ -56,9 +63,24 @@ tbody tr:hover,tbody tr:hover th{background:#edf2eb}footer{margin:2rem 0}
 <div class="stats"><div><strong>$recent</strong>Recent and trending</div><div><strong>$historical</strong>Historical queue</div><div style="grid-column:span 2"><strong>$eta</strong>Estimated time to clear the queue</div></div>
 <p class="note">$reason. The estimate uses the slower of observed queue decline and completions minus arrivals, with a variability check. Held and unavailable papers sit outside the eligible queue.</p></section>
 <section><h2>Daily throughput</h2>
-<p>Up to 30 reported UTC days, newest first. Attempts consume model capacity. Completed includes inconclusive scientific decisions. Net change compares the last queue observations on consecutive dates, so holds, retries and expiry also affect it.</p>
-<div class="scroll" tabindex="0"><table aria-label="Daily scientific throughput"><thead><tr><th>UTC date</th><th>Queue arrivals</th><th>Attempts</th><th>Budget debits</th><th>Completed</th><th>Queued</th><th>Net change</th></tr></thead><tbody>$daily</tbody></table></div>
+<p>Rolling totals include only closed UTC days when reported attempts match the budget counter. Missing and unreconciled days are excluded.</p>
+<div class="scroll" tabindex="0"><table class="rolling" aria-label="Rolling throughput"><thead><tr><th>Window</th><th>Reconciled days</th><th>Attempts</th><th>Completed</th></tr></thead><tbody>$windows</tbody></table></div>
+<p>New papers count unique discoveries. Queue arrivals include previously known papers that became eligible. The bars compare queue arrivals and completions on the same scale.</p>
+<p class="note">Scroll inside each table to see more dates and columns.</p>
+<div class="scroll bounded" tabindex="0"><table aria-label="Daily scientific throughput"><thead><tr><th>UTC date</th><th>Queue arrivals</th><th>Completed</th><th>Attempts</th><th>Budget debits</th><th>New papers</th><th>Queued</th><th>Net change</th></tr></thead><tbody>$daily</tbody></table></div>
+<p class="note">Up to 30 reported days, newest first. Attempts consume model capacity. Completed includes inconclusive scientific decisions. Net change compares the last queue observations on consecutive dates, so holds, retries and expiry also affect it.</p>
 <p class="note">* Reported attempts and the budget counter differ or could not be reconciled. A midnight hold can debit two dates. Only documented completions count. Today’s figures are provisional.</p></section>
+<section><h2>Assessment outcomes</h2>
+<p>Within the last 30 UTC dates, only days with matching assessment reports, discovery records and budget debits appear below. Promotion rates use all completed reviews. Disagreement rates use only papers reviewed by both model families.</p>
+<div class="scroll bounded" tabindex="0"><table aria-label="Assessment outcomes and unit costs"><thead><tr><th>UTC date</th><th>Promoted</th><th>Pass rate</th><th>Disagree</th><th>Pairs</th><th>Technical</th><th>Deferred</th><th>Median wait (n)</th><th>Per completion</th><th>Per promotion</th><th>USD basis</th></tr></thead><tbody>$outcomes</tbody></table></div>
+<p class="note">Technical failures include acquisition errors and can overlap with deferred reviews. Wait measures time from the earliest recorded discovery across active tracks to the latest completed assessment on each dated card still in the feed. The sample size is in parentheses.</p>
+<p class="note">Unit costs include unsuccessful assessment calls and exclude benchmarks. Where all three providers have usage estimates, figures reflect the nominal value of those runs. Otherwise only fully priced OpenRouter calls contribute and the table labels that narrower scope. A dash means unavailable.</p>
+<details><summary>Daily model calls, usable reviews and tokens</summary>
+<div class="scroll bounded" tabindex="0"><table aria-label="Provider reliability and reported token counts"><thead><tr><th>UTC date</th><th>Provider</th><th>Model</th><th>Calls</th><th>Usable</th><th>Usable / call</th><th>Input tokens</th><th>Output tokens</th></tr></thead><tbody>$providers</tbody></table></div>
+<p class="note">Usable reviews meet the response requirements. Each role counts separately. A retry adds a call, and a resumed review reuses the earlier primary judgment. Providers without call counts are omitted. Reported token totals may omit failed calls.</p></details>
+<details open><summary>Daily provider budgets in USD</summary>
+<div class="scroll bounded" tabindex="0"><table aria-label="Daily budget utilization"><thead><tr><th>UTC date</th><th>Provider</th><th>Limit</th><th>Used</th><th>Utilization</th><th>Remaining</th></tr></thead><tbody>$budgets</tbody></table></div>
+<p class="note">Remaining dollars equal Paper Scout’s fixed daily cap minus its own recorded usage at the last assessment report that UTC day. Providers may enforce stricter limits. Usage can include benchmarks, reservations and conservative estimates. Benchmarks do not count as scientific attempts. The split between complimentary, prepaid and billable usage is unverified. These figures do not establish additional charges.</p></details></section>
 <section><h2>Older revisions</h2><p>$update</p>
 <p class="note">Revision checks use a bounded, overlapping update feed. They do not establish submission-day coverage. Earlier decisions remain tied to the manuscript reviewed.</p></section>
 <footer><a href="data/coverage.json">Download aggregate data</a> · <a href="about.html">Assessment methods</a> · <a href="index.html">Research feed</a></footer>

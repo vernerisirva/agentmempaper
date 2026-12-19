@@ -1,137 +1,138 @@
 # Latest Paper Scout Digest
 
-Latest daily digest: [2026-12-18](2026-12-18.md).
+Latest daily digest: [2026-12-19](2026-12-19.md).
 
-# Paper Scout Digest - 2026-12-18
+# Paper Scout Digest - 2026-12-19
 
 ## Run Summary
 
-- **Run ID:** 117
-- **Candidates fetched:** 88
-- **New unique papers:** 82
-- **Relevant:** 2
-- **Maybe relevant:** 0
-- **Irrelevant:** 86
-- **Source summary:** arxiv: 3, openalex: 85, semantic_scholar: 0
+- **Run ID:** 118
+- **Candidates fetched:** 104
+- **New unique papers:** 94
+- **Relevant:** 5
+- **Maybe relevant:** 1
+- **Irrelevant:** 98
+- **Source summary:** arxiv: 2, openalex: 100, semantic_scholar: 2
 
 ## Source Warnings
 
+- openalex: incomplete discovery window for 'deepseek engram'; single-page record limit reached.
 - openalex: incomplete discovery window for 'hashed memory language model'; single-page record limit reached.
 - openalex: incomplete discovery window for 'cross-model memory transfer'; single-page record limit reached.
 - openalex: incomplete discovery window for 'learned lookup memory language model'; single-page record limit reached.
-- semantic_scholar: incomplete discovery window for 'Engram'; single-page record limit reached.
-- semantic_scholar: incomplete discovery window for 'conditional memory language model'; single-page record limit reached.
+- semantic_scholar failed for 'engram': Semantic Scholar returned HTTP 429 despite an API key, likely because query volume was high. The run continued with other sources.
+- semantic_scholar failed for 'conditional memory language model': Semantic Scholar returned HTTP 429 despite an API key, likely because query volume was high. The run continued with other sources.
 - semantic_scholar: incomplete discovery window for 'frozen memory reader adaptation'; single-page record limit reached.
-- semantic_scholar: incomplete discovery window for 'tokenizer-agnostic Engram'; single-page record limit reached.
+- semantic_scholar: incomplete discovery window for 'tokenizer-agnostic engram'; single-page record limit reached.
 
 ## Highly Relevant
 
-### [Quantum Memory beyond Classical Bounds for Long-Context Language Models](https://arxiv.org/abs/2612.16703v2)
+### [Can image generation help visual reasoning? An empirical study](https://arxiv.org/abs/2611.34935v2)
 
-- **Authors:** Maida Wang, Xiao Xue, Minh Chung, Tobias Guggemos, Peter V. Coveney
-- **Date:** 2026-12-10
-- **Source:** openalex
-- **Relevance:** relevant (99/100)
-- **Reason:** Topical match from the research monitor.
-- **Tags:** Agentic memory
-- **Abstract summary:** How language models retain an ever growing context within limited memory is a major challenge in long-context tasks. This paper explores the potential of quantum memory as a contextual resource for language models, specifically by encoding relational information from history into quantum states, with the retrieval method determined by subsequent queries. In a controlled long-context relational task, we rigorously...
-
-### [Dual-Stream Agentic Memory Construction and Evaluation for Long-Term Persona-Driven Conversational Systems](https://arxiv.org/abs/2612.06745v2)
-
-- **Authors:** Rongsheng Zhang, Ruofan Hu, Weijie Chen, Jiji Tang, Shengyang Xu, Junnan Ren, et al.
-- **Date:** 2026-12-04
+- **Authors:** Xueyang Yu, Yifan Jing, Taiming Lu, Linrong Cai, Zhipeng Cai, Yunyang Xiong, et al.
+- **Date:** 2026-11-25
 - **Source:** arxiv
 - **Relevance:** relevant (10/100)
 - **Reason:** Excluded: no substantive title/abstract evidence of Engram-style or related model-integrated conditional memory.
 - **Tags:** untagged
-- **Abstract summary:** In long-term persona-driven dialogue, interaction histories often exceed the context window of large language models. External agentic memory frameworks are therefore used to retain past information. Existing frameworks predominantly store objective facts while deferring persona-specific interpretation to response generation, during which role cues are easily diluted across long retrieved contexts. This article co...
+- **Abstract summary:** Language models think in words; then multimodal models might think in images. So we build a pipeline: when a model is given a visual question, it prompts an image generator and uses its output as an additional context to answer. Yet, for both vision-language and unified models, reasoning with image generation generally reduces accuracy. Compared with reasoning in text, mean accuracy drops 3.7 percentage points, wi...
 
-### [FlyHash for LLM Agent Memory: An Empirical Validation and a New Application](https://arxiv.org/abs/2611.05791v1)
+### [What Is This Memory Useful For? Measuring Task-Conditioned Utility in Long-Term Agent Memory](https://arxiv.org/abs/2611.03930v1)
 
-- **Authors:** Mohan Bheemadolu, Chrisogonas O. Odhiambo
-- **Date:** 2026-11-04
+- **Authors:** Chih-Hsuan Yang, Anjir Ahmed Chowdhury, Feng Yan, Rajeev Thakur
+- **Date:** 2026-11-02
+- **Source:** arxiv
+- **Relevance:** relevant (10/100)
+- **Reason:** Excluded: no substantive title/abstract evidence of Engram-style or related model-integrated conditional memory.
+- **Tags:** untagged
+- **Abstract summary:** A stored experience may answer one future question and offer little help with another. We measure this task-conditioned utility rather than assigning each memory a single importance score. A task-blind writer stores a memory without seeing the later task; a frozen reader then answers that task with and without the m...
+
+### [Action Verification through Conjecture and Refutation for Language Model Agents](https://arxiv.org/abs/2611.02950v1)
+
+- **Authors:** Minhyeon Oh, Chiyeong Heo, Geonwoo Noh, Hoyoung Kim, Jangwon Son, Jungseul Ok
+- **Date:** 2026-11-02
 - **Source:** openalex
 - **Relevance:** relevant (10/100)
 - **Reason:** Excluded: no substantive title/abstract evidence of Engram-style or related model-integrated conditional memory.
 - **Tags:** untagged
-- **Abstract summary:** Large language model (LLM) agents increasingly rely on external memory stores to retain information across conversations, typically via dense vector embeddings searched with approximate nearest-neighbor methods. The fruit fly's olfactory circuit computes a locality-sensitive hash of sensory input using a strikingly different mechanism - sparse random projection followed by winner-take-all competition - and prior w...
+- **Abstract summary:** Language model agents increasingly act on users' behalf by manipulating external environments through tools, often from high-level instructions that leave critical task- and environment-specific context unstated. To prevent resulting misaligned actions, recent work verifies proposed actions before execution, largely by establishing whether the conditions supporting them hold. We argue that this confirmation-orient...
 
-### [LooM: Loop-Invariant Memory for Causal Encoder-Decoder Language Models](https://arxiv.org/abs/2611.06835v1)
+### [Agent Memory as Rate-Limited Filtering: Explicit State Outlasts Long Context Beyond a Reader-Dependent Horizon](https://arxiv.org/abs/2611.02361v1)
 
-- **Authors:** Lele Yang, Muxi Diao, Zhonghao Yan, Jiankang Chen, Bin Wen, Tingting Gao, et al.
-- **Date:** 2026-11-04
+- **Authors:** Tianhao Guo, Chongyao Guo
+- **Date:** 2026-11-02
 - **Source:** openalex
 - **Relevance:** relevant (10/100)
 - **Reason:** Excluded: no substantive title/abstract evidence of Engram-style or related model-integrated conditional memory.
 - **Tags:** untagged
-- **Abstract summary:** Looped Transformers increase effective depth by re-executing shared layers, but three limitations hinder their adoption: memory grows with the loop count, compute can only be adjusted in whole-block steps, and the loop count is hard to change after training. We propose LooM (Loop-invariant Memory), which addresses each in turn. In a causal encoder-decoder (CED), LooM loops only the decoder layers after the first,...
+- **Abstract summary:** Can a language model that reads the full history of an access log say whether a service may act now? On an executable benchmark of grants, withdrawals, reinstatements, expiries, groups and change windows under a known policy, scored on pairs of histories that differ only in the order or one field of the deciding events, open models of 7 to 32 billion parameters fall from 72 to 86 percent after eight or sixteen eve...
 
-### [When Every Choice Is Correct: A Causal Study of Numerical Preference in Language Models](https://arxiv.org/abs/2611.06025v1)
+### [Recursa: Toward Recursively Self-Improving Foundation Model Systems](https://arxiv.org/abs/2611.04035v1)
 
-- **Authors:** Hongnian Huang, Hongliang Liu
-- **Date:** 2026-11-04
+- **Authors:** Erkang Zhu, Yin Lin, Xiaorong Shi, Xuanrui Lin, Jingren Zhou
+- **Date:** 2026-11-02
 - **Source:** openalex
 - **Relevance:** relevant (10/100)
 - **Reason:** Excluded: no substantive title/abstract evidence of Engram-style or related model-integrated conditional memory.
 - **Tags:** untagged
-- **Abstract summary:** When a language model chooses a number between 1 and 30, every integer in the range is valid, yet the model can favor particular answers. We use numerical choice to study how preference is processed across layers and tokens. Perturbation probing and gradient attribution nominate neurons for activation interventions. In a selected Qwen3-4B case, a pre-answer edit changes 17 to 15 while both runs first emit 1. After...
+- **Abstract summary:** Foundation models in changing environments can encounter unfamiliar domain knowledge that their original training did not cover. However, new domains rarely provide large amounts of expert-created training data or reliable supervisory signals for further training. We introduce Recursa, a foundation model system that adapts to new domains by learning from its own experience without human experts or a stronger teach...
 
-### [Where It Breaks: Diagnosing Perception, Memory, and Decision Failures of a Vision-Language Agent in Pac-Man](https://arxiv.org/abs/2611.06704v2)
+### [AlgoPilot: Cross-Paradigm Reasoning in Language Models via Strategy Selection and Guidance](https://arxiv.org/abs/2611.04079v1)
 
-- **Authors:** Xinglu Wang, Edward Wang, Yong Zhang, Zhenan Fan
-- **Date:** 2026-11-04
+- **Authors:** Yilun Hao, Ruixiao Yang, Hudson Hilal, Yongchao Chen, Kaizhi Qian, Yada Zhu, et al.
+- **Date:** 2026-11-02
 - **Source:** openalex
 - **Relevance:** relevant (10/100)
 - **Reason:** Excluded: no substantive title/abstract evidence of Engram-style or related model-integrated conditional memory.
 - **Tags:** untagged
-- **Abstract summary:** Spatial agents must interpret observations, maintain consistent spatial memory and make decisions over long interactions. We use Pac-Man as a testbed to study the training challenges behind these capabilities in a Qwen3.5-9B-based agent. Our research trajectory progresses from primitive-action RL on text-based mazes to visual inputs with an internal-state-assisted harness, then toward observation-driven memory and...
+- **Abstract summary:** Real-world problems span diverse domains, including program synthesis, symbolic reasoning, planning, and optimization, and often require fundamentally different solution paradigms. A central challenge for LLM-based reasoning is twofold: identifying an appropriate problem-solving approach and formulating it correctly. In this paper, we propose AlgoPilot, a cross-paradigm reasoning framework that enables adaptive se...
 
-### [Shallow Encoding Emits Deep Memories](https://arxiv.org/abs/2611.06084v1)
+### [MemHarmBench: Evaluating Cross-Session Prompt Injection in Memory-Persistent AI Agents](https://arxiv.org/abs/2611.01700v1)
 
-- **Authors:** Mingyuan Ma, Yangmin Li, Harris Nover, Zheyu Fu, Po-Han Huang, Alex Settle, et al.
-- **Date:** 2026-11-04
+- **Authors:** Zhihua Wang, Yunhao Feng, Yifeng Gao, Rui Pan, Baiheng Zhao, Zixing Chen, et al.
+- **Date:** 2026-11-01
 - **Source:** openalex
 - **Relevance:** relevant (10/100)
 - **Reason:** Excluded: no substantive title/abstract evidence of Engram-style or related model-integrated conditional memory.
 - **Tags:** untagged
-- **Abstract summary:** Hybrid language models interleave a few softmax-attention layers with many linear-attention or state-space layers, so every layer keeps a memory of earlier tokens: a key-value cache or a fixed-size recurrent state. Serving them spends more compute and high-bandwidth memory on these memories than the output requires. The prefill runs every layer for every prompt token, and every decode step loads and stores whole r...
+- **Abstract summary:** AI agents often rely on persistent memory to retain user preferences and operational rules across sessions. However, this capability introduces a new safety risk: malicious instructions from messages, documents, or Web content can be retained in memory and influence future tasks even after the original attack content is removed. Existing attack success metrics, however, fail to capture who is affected and how atta...
 
-### [RECAP: Context-Aware Prediction Recycling with Request-Local and Persistent Memories for Multimodal Speculative Decoding](https://arxiv.org/abs/2611.05894v1)
+### [Can Large Language Model Agents Learn by Watching Tutorial Videos?](https://arxiv.org/abs/2611.01460v1)
 
-- **Authors:** Hengjie Zhu, Dayan Wu, Xinze Liu, Peng Fu, Zheng Lin, Weiping Wang
-- **Date:** 2026-11-04
+- **Authors:** Haoyu Zhao, Zafeirios Fountas, Jun Wang
+- **Date:** 2026-11-01
 - **Source:** openalex
 - **Relevance:** relevant (10/100)
 - **Reason:** Excluded: no substantive title/abstract evidence of Engram-style or related model-integrated conditional memory.
 - **Tags:** untagged
-- **Abstract summary:** Recycling a target model's own predictions offers a training-free source of proposals for speculative decoding. In vision-language models, however, existing recycling indexes predictions by the last token alone, conflating predictions computed under different images and prefixes; we find that such reuse fails most often at image-sensitive decoding states. Longer keys reduce this aliasing but match fewer states. We...
+- **Abstract summary:** Humans continuously acquire knowledge from carefully crafted materials such as books and tutorial videos, carrying that understanding into future tasks. Millions of such instructional videos are uploaded online every day, yet LLM agents remain unable to exploit this ever-expanding wealth of human teaching. Their capabilities are frozen after training, while parameter updates at scale remain prohibitively expensive...
 
-### [Tokenizer Myths and Where To Find Them](https://arxiv.org/abs/2611.04215v1)
+### [Who Asks, Who Answers: Linear Attention Builds the Query in Hybrid Language Models](https://arxiv.org/abs/2611.01909v1)
 
-- **Authors:** Rylan Schaeffer, Sanmi Koyejo
-- **Date:** 2026-11-03
-- **Source:** semantic_scholar
-- **Relevance:** relevant (10/100)
-- **Reason:** Excluded: no substantive title/abstract evidence of Engram-style or related model-integrated conditional memory.
-- **Tags:** untagged
-- **Abstract summary:** Tokenization is a fundamental component of modern language models: before a model sees data, its tokenizer has already determined how the data appears. We identify and challenge three myths in the tokenization research literature. Myth #1: Bits-Per-Byte (BPB) is agnostic to the tokenizer and/or the vocabulary size: BPB is tokens per byte times bits per token, and the two factors do not cancel; using untrained mode...
-
-### [SEAM: Situated Executable Associative Memory for a Co-located Community](https://arxiv.org/abs/2611.04296v1)
-
-- **Authors:** Keru Wang, Michael Xu, Ken Perlin, Nebojsa Jojic, Andrzej Banburski-Fahey
-- **Date:** 2026-11-03
+- **Authors:** Wenqi Zeng, Chen Feng, YuAng Chen
+- **Date:** 2026-11-01
 - **Source:** openalex
 - **Relevance:** relevant (10/100)
 - **Reason:** Excluded: no substantive title/abstract evidence of Engram-style or related model-integrated conditional memory.
 - **Tags:** untagged
-- **Abstract summary:** In groups, knowledge is distributed among individuals, and how it is brought together depends on social ties. Taking inspiration from how a single mind recalls and reacts to memories and current stimulus, we build a shared memory that does this for a community, prototyped as a social app, SEAM. Members post arbitrary moments; SEAM works out how fragments relate, distills knowledge about the group, and replies in a...
+- **Abstract summary:** Hybrid language models interleave linear-attention layers with a small number of softmax-attention layers. Prior work largely attributes in-context retrieval to softmax attention, treating linear attention primarily as a mechanism for compressing past context. We revisit this division of labor and show that linear attention plays a direct role in retrieval by constructing the query used by softmax attention. Study...
 
-### [LifeMem: Enabling Lifelong Experience Reuse for LLM Agents](https://arxiv.org/abs/2609.12655v2)
+### [Do Embodied VLMs Actually Use Their Scene-Graph Memory?](https://arxiv.org/abs/2611.02056v1)
 
-- **Authors:** Yuli Qiu, Yutong Li, Wei Su, Zeming Liu, Wanxiang Che, Heyan Huang, et al.
-- **Date:** 2026-09-11
+- **Authors:** Shubh Garg, Divyansh Pandey, Vedant Khandelwal, Niyati Rawal, Amit Sheth
+- **Date:** 2026-11-01
 - **Source:** openalex
 - **Relevance:** relevant (10/100)
 - **Reason:** Excluded: no substantive title/abstract evidence of Engram-style or related model-integrated conditional memory.
 - **Tags:** untagged
-- **Abstract summary:** Large language model agents are expected to continuously adapt to new tasks and environments over their lifetime by reusing past experience. However, existing memory-based agents struggle to transfer reusable experience across environments and suffer from catastrophic forgetting as experience accumulated. To address these challenges, we propose LifeMem, a lifelong learning framework that enables agents to transfer...
+- **Abstract summary:** Embodied agents that answer questions about their route need a memory of what they saw, and scene graphs are a natural form for it. A vision-language model (VLM) can receive such a graph as text or through a graph encoder, but accuracy alone cannot show whether the graph holds the episode's facts, reaches the model, or is actually relied on. In this diagnostic study, we introduce a graph-swap test for the last of...
+
+### [Event Memory and Narrative Dynamics: A Large Language Model Framework for Multidimensional State Spaces](https://arxiv.org/abs/2610.16971v2)
+
+- **Authors:** Joshua Sariñana
+- **Date:** 2026-09-30
+- **Source:** openalex
+- **Relevance:** relevant (10/100)
+- **Reason:** Excluded: biological engram without a model-integrated mechanism.
+- **Tags:** untagged
+- **Abstract summary:** Studying event memory requires defining events and their relationships within remembered experience. Autobiographical narratives provide evidence of this organization, but their analytical units must first be established. This study introduces a large language model framework for constructing event representations from narratives and modeling their structure and dynamics with excerpt-level traceability. Explicit b...

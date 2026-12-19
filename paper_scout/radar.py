@@ -158,7 +158,7 @@ def build(root, entries, snapshot, state_root, *, publish_notes):
             seen = _time(entry["first_seen_at"])
             row = dict(title=entry["title"], detail=detail, seen=seen.date().isoformat() if seen else "",
                        seen_at=seen.isoformat() if seen else "",
-                       published=_day(entry.get("original_publication") or entry.get("publication_date")),
+                       published=_day(entry.get("original_publication", entry.get("publication_date"))),
                        status=status,
                        tier=subject["tier"], tier_reasons=subject["tier_reasons"],
                        **{k: suggestions[k] for k in ("priority", "topics", "reasons")})

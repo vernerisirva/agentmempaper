@@ -49,8 +49,10 @@ def costs(path, day, reports):
         if not {"operational_provider_calls", "operational_provider_days"} <= tables:
             return {}
         row = db.execute("SELECT scout_router FROM operational_provider_days WHERE day=?", (str(day),)).fetchone()
+        # A discovery-only date has no new provider-day record. Carries,
+        # outstanding commitments and completed historical studies still exist.
         if not row:
-            return {}
+            row = (None,)
         used = _totals(db, day)
         disputed = {p for p, in db.execute(
             "SELECT DISTINCT provider FROM operational_provider_calls WHERE basis='disputed'")}
@@ -60,7 +62,8 @@ def costs(path, day, reports):
         report = next((r for r in reports if r["day"] == str(day)), None)
         router = report.get("openrouter_reported_usd") if report else None
         reconciled = row[0] is not None and router is not None and abs(row[0]-router) <= .00001
-        usage = {p: _headroom(p, used.get(p, 0)/USD, disputed, held) for p in LIMIT if p != "openrouter"}
+        usage = {p: _headroom(p, used.get(p, 0)/USD if p in used or row[0] is not None else None,
+                              disputed, held) for p in LIMIT if p != "openrouter"}
         usage["openrouter"] = _headroom("openrouter", row[0] if not report or reconciled else None,
                                        disputed, held)
         result = dict(providers=usage, experimental_slots=benchmark_attempts(db, day))
@@ -75,7 +78,7 @@ def costs(path, day, reports):
             return result
         result["per_second"] = _ratio(router, report["dual"])
         count, total, unknown = db.execute("""SELECT COUNT(*), SUM(debit), SUM(basis NOT IN ('estimated','verified_carry'))
-             FROM operational_provider_calls WHERE day=? AND provider='google' AND benchmark=0""",
+             FROM operational_provider_calls WHERE day=? AND provider='google' AND benchmark=0 AND basis!='unsent'""",
              (str(day),)).fetchone()
         if "google" not in disputed and not unknown and count == report["providers"]["google"]["calls"]:
             science = (total or 0)/USD + router
@@ -98,7 +101,7 @@ def metrics(rows, path, snapshot, coverage):
         cohort = [r for r in recent if r[1] >= h]
         cohorts[str(h)] = dict(papers=len(cohort),
                                reviewed=sum(delay is not None and delay <= h for _,_,delay,_ in cohort),
-                               waiting=sum(s == "queued" and not done and age > h
+                               waiting=sum(s == "queued" and not done and age >= h
                                            for s,age,_,done in cohort) if available else None,
                                unknown_time=sum(done and delay is None for _,_,delay,done in cohort))
     return dict(as_of=snapshot.isoformat(), discovered=len(rows), waiting=waiting,
@@ -161,7 +164,7 @@ These counts overlap with AI reviews. A missing note can mean a source or versio
 <p>Of {num(data['recent'])} papers first seen over seven UTC dates, each measure includes only papers old enough
 for that window. Recorded AI review within 24 hours · {part(a['reviewed'], a['papers'])}.
 Within 48 hours · {part(b['reviewed'], b['papers'])}. Within 72 hours · {part(c.get('reviewed'), c.get('papers'))}.
-Still queued beyond 48 hours · {part(b['waiting'], b['papers'])}.</p>
+Still queued at 48 hours or longer · {part(b['waiting'], b['papers'])}.</p>
 <p>Median and 90th percentile from discovery to recorded review · {delay(data['reviewed_delay'])}.
 Elapsed time for papers still waiting · {delay(data['waiting_age'])}.</p>
 <p class="note">These are current visible reviews. Dedicated preliminary notes use completion time.

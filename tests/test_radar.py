@@ -88,12 +88,26 @@ class RadarTests(unittest.TestCase):
         self.assertNotIn("radar_key", data["papers"][0])
         self.assertNotIn("review", data["papers"][0])
 
+    def test_unsettled_hold_on_discovery_only_day_and_unsent_excluded_from_science(self):
+        with patch.object(pilot.daily_budget, "utc_day", return_value=DAY):
+            pilot.stage(self.path, [manuscript()])
+        costs = radar_metrics.costs(self.path, DAY + timedelta(days=1), [])
+        self.assertEqual("includes holds", costs["providers"]["google"]["state"])
+        self.assertEqual("unknown", costs["providers"]["openrouter"]["state"])
+        self.assertEqual(1, costs["experimental_slots"])
+        with closing(sqlite3.connect(self.path)) as db, db:
+            db.execute("UPDATE operational_provider_calls SET benchmark=0, basis='unsent', debit=0")
+            db.execute("UPDATE operational_provider_days SET scout_router=0.05")
+        report = dict(day=str(DAY), openrouter_reported_usd=.05, dual=1, promoted=1,
+                      completed=1, providers={"google": {"calls": 0}})
+        self.assertEqual(.05, radar_metrics.costs(self.path, DAY, [report])["per_assessment"])
+
     def test_review_timing_windows_and_overlap(self):
         def row(hours, delay, second=False):
             t = NOW - timedelta(hours=hours)
             return ("queued" if delay is None else "screened", t,
                     t + timedelta(hours=delay) if delay is not None else None, second)
-        data = radar_metrics.metrics([row(50, 24, True), row(49, 48), row(60, None), row(23, None)],
+        data = radar_metrics.metrics([row(50, 24, True), row(49, 48), row(48, None), row(23, None)],
                                    self.path, NOW, dict(queued=2, completed=2, promoted=2, operations={"days":[]}))
         self.assertEqual((4,2,1,1,0), tuple(data[k] for k in ("discovered","reviewed","single",
                                                              "independent","human_verified")))
@@ -101,8 +115,14 @@ class RadarTests(unittest.TestCase):
         self.assertEqual(3, data["cohorts"]["48"]["papers"])
         self.assertEqual(2, data["cohorts"]["48"]["reviewed"])
         self.assertEqual(1, data["cohorts"]["48"]["waiting"])
-        self.assertEqual(41.5, data["waiting_age"]["median"])
+        self.assertEqual(35.5, data["waiting_age"]["median"])
         self.assertIn("66.7%", radar_metrics.render_radar(data))
+
+    def test_explicit_unknown_original_date_does_not_inherit_deposit_date(self):
+        data, rows = radar.build(self.root, [dict(self.entry, original_publication=None)], NOW,
+                                 self.root, publish_notes=False)
+        self.assertEqual("", data["papers"][0]["published"])
+        self.assertEqual("", rows[0][5])
 
     def test_disputed_is_unknown_and_not_billed_at_entire_limit(self):
         with patch.object(pilot.daily_budget, "utc_day", return_value=DAY):

@@ -24,6 +24,8 @@ Read the brief as eight answers covering problem, author-claimed novelty, method
 
 ## Frozen analysis
 
+Before any output is seen, independent screeners lock one recoverable primary quantity per applicable paper, including its scope. Lock a disjoint list for papers with no applicable quantity. Resolve conflicts before dispatch. Report justified abstention on that list separately. An unexpected claim there requires adjudication. An unnecessary abstention on an assigned quantity stays in the coverage denominator. The designated coverage helper cannot certify all additional numbers or the release gate.
+
 Require all existing evaluation.CRITERIA and all original tests on their assigned denominators. In particular retain the 24-case audit with at least 22 inspections, every completion on that audit and at least two independent readers. Require the same percentages across the whole panel. Every dispatched attempt, rejected output, invalid response, timeout and abstention stays in the ledger and assigned denominators. No retries after uncertain calls. Treat missing results and unsupported abstentions on essential fields as unsuccessful and not useful. No imputed passes. A pending cost, missing usage, latency, receipt, verified input or required review blocks a decision.
 
 * At least 54/60 technically successful. Full input on all 60. At least 90% grounded fields, 90% correct central contributions, 85% useful, 80% appropriate reading priorities. At most 10% missed consequential limitations and 5% unsupported papers among inspected completions. Zero critical errors.

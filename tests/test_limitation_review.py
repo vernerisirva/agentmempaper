@@ -15,12 +15,18 @@ class QualificationTests(unittest.TestCase):
     def test_strategic_abstention_or_missing_output_cannot_pass(self):
         names = [str(n) for n in range(10)]
         good = [(k, "correct") for k in names]
-        self.assertTrue(controls.quantitative(names, good)["meets_numeric_rule"])
+        self.assertTrue(controls.quantitative(names, good)["meets_designated_rule"])
+        boundary = good[:9]+[("9", "abstained"), ("theory", "abstained")]
+        scored = controls.quantitative(names, boundary, no_quantity=["theory"])
+        self.assertTrue(scored["meets_designated_rule"])
+        self.assertEqual((scored["justified"], scored["abstained"]), (1, 1))
+        with self.assertRaises(ValueError):
+            controls.quantitative(names, good, no_quantity=["0"])
         for rows in (good[:9], good[:8]+[("8", "invalid"), ("9", "abstained")],
                      good[:9]+[("9", "incorrect")], []):
-            self.assertFalse(controls.quantitative(names, rows)["meets_numeric_rule"])
+            self.assertFalse(controls.quantitative(names, rows)["meets_designated_rule"])
         self.assertIsNone(controls.quantitative([], [])["coverage"])
-        self.assertFalse(controls.quantitative([], [])["meets_numeric_rule"])
+        self.assertFalse(controls.quantitative([], [])["meets_designated_rule"])
         with self.assertRaises(ValueError):
             controls.quantitative(names, good+good)
         with self.assertRaises(ValueError):

@@ -18,24 +18,35 @@ def interval(successes, assigned):
             1.0 if successes == assigned else center+radius)
 
 
-def quantitative(assigned, records):
-    """One designated recoverable result per paper. Keep every failure in scope."""
+def quantitative(assigned, records, *, no_quantity=()):
+    """Designated coverage only. Independently audit all other reported quantities."""
     expected = tuple(assigned)
-    if len(set(expected)) != len(expected) or any(type(k) is not str or not k.strip() for k in expected):
+    exempt = tuple(no_quantity)
+    if (len(set(expected+exempt)) != len(expected)+len(exempt)
+            or any(type(k) is not str or not k.strip() for k in expected+exempt)):
         raise ValueError("invalid assignments")
     seen = set()
     outcomes = Counter()
+    exceptions = Counter()
     for key, outcome in records:
-        if (key in seen or key not in expected
+        if (key in seen or key not in expected+exempt
                 or outcome not in ("correct", "incorrect", "abstained", "invalid")):
             raise ValueError("unexpected evidence outcome")
         seen.add(key)
-        outcomes[outcome] += 1
+        if key in exempt:
+            exceptions[outcome] += 1
+        else:
+            outcomes[outcome] += 1
     n = len(expected)
     correct = outcomes["correct"]
     attempted = correct + outcomes["incorrect"]
-    return dict(assigned=n, missing=n-len(seen), correct=correct, incorrect=outcomes["incorrect"],
+    missing = n+len(exempt)-len(seen)
+    return dict(assigned=n, missing=missing, correct=correct, incorrect=outcomes["incorrect"],
+                justified=exceptions["abstained"], no_quantity=len(exempt),
+                unexpected_quantity=exceptions["correct"]+exceptions["incorrect"],
+                invalid_exempt=exceptions["invalid"],
                 invalid=outcomes["invalid"], abstained=outcomes["abstained"],
                 coverage=correct/n if n else None, accuracy=correct/attempted if attempted else None,
                 interval=interval(correct, n),
-                meets_numeric_rule=n > 0 and n == len(seen) and 10*correct >= 9*n and not outcomes["incorrect"])
+                meets_designated_rule=(n > 0 and not missing and 10*correct >= 9*n
+                                       and not outcomes["incorrect"] and exceptions["abstained"] == len(exempt)))

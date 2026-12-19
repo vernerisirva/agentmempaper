@@ -331,6 +331,11 @@ def call_model(role, settings, context, payload, client, calls, run_id, *, final
             call['retry_after_seconds'] = int(exc.retry_after_seconds)
         if settings.provider == 'openrouter':
             _record_router_error(call, data, payload)
+        else:
+            call["usage"] = _reported_usage(data)
+            call["billing"] = _billing(settings.provider, call["usage"])
+            if "model" in data and data["model"] != settings.model:
+                call["model_mismatch"] = True
         category = ('no_endpoints' if call['error_kind'] == 'no_endpoints' else
                     classify(exc.status_code, data.get('error'), settings.provider))
         raise
@@ -386,6 +391,8 @@ def _validate_response(role, settings, context, raw, call, run_id):
             if isinstance(value, str) and re.fullmatch(r'[\w .:/-]{1,128}', value):
                 call['openrouter_' + field] = value
     error = response.get("error")
+    if "model" in response and response["model"] != settings.model:
+        call["model_mismatch"] = True
     if isinstance(error, dict):
         call['provider_reason'] = safe_reason(error)
         code = str(error.get('code', ''))

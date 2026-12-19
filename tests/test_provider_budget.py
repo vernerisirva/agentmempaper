@@ -173,3 +173,21 @@ class DirectBudgetTests(unittest.TestCase):
         self.assertNotIn("123456", str(self.budget.to_dict()))
         router = self.ledger.report(self.budget)["providers"]["openrouter"]
         self.assertEqual((router["used_usd"], router["remaining_usd"]), (.01, 2.99))
+
+    def test_provider_error_charge_cannot_exceed_quote_silently(self):
+        from test_conditional_adjudication import gate
+        from test_provider_failures import Reject
+        self.budget.ledger = self.ledger
+        result = gate(Reject(503, cost=1.0), budget=self.budget)
+        self.assertEqual(result.execution["calls"][0]["usage"]["cost_usd"], 1.)
+        self.assertEqual(self.budget.stopped_reason, "unknown_model_cost")
+        self.assertEqual(self.ledger.report(self.budget)["providers"]["google"]["basis"], "disputed")
+
+    def test_embedded_error_from_wrong_model_blocks_provider(self):
+        from test_conditional_adjudication import gate
+        from unittest.mock import Mock
+        self.budget.ledger = self.ledger
+        result = gate(Mock(retries=1, post_json=Mock(return_value='{"error":{"code":503},"model":"other"}')),
+                      budget=self.budget)
+        self.assertTrue(result.execution["calls"][0]["model_mismatch"])
+        self.assertEqual(self.ledger.report(self.budget)["providers"]["google"]["remaining_usd"], 0)

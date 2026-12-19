@@ -27,18 +27,20 @@ walk, against papers that actually contact a model.
 """
 from __future__ import annotations
 
+from collections import deque
 from contextlib import closing
 from dataclasses import dataclass, field, replace
 from calendar import monthrange
 from datetime import UTC, date, datetime, timedelta
 import json
 import os
-from itertools import islice
+from itertools import groupby, islice
 from pathlib import Path
 import sqlite3
 
 from paper_scout.batch_population import identities, paper_identities, ranked_candidates, _row_identities
 from paper_scout.config import ScoutConfig
+from paper_scout.coverage_operations import first_discovery
 from paper_scout.research import SemanticScreen
 from paper_scout.trending import attended_keys, attention_gated
 from paper_scout.site import _paper_to_candidate
@@ -54,7 +56,7 @@ from paper_scout.operational_preflight import (
 #: v4 adds the conditional-adjudication counts and the estimated adjudication saving.
 #: v5 separates spend on completed reviews and distinguishes exhausted retries.
 OPERATIONAL_RUN_VERSION = "operational-run-v5"
-SELECTION_POLICY_VERSION = "research-scope-backlog-and-trending-v7"
+SELECTION_POLICY_VERSION = "research-scope-backlog-and-trending-v8"
 BACKLOG_AFTER_DAYS = 7
 ELIGIBLE_RELEVANCE = "relevant"
 PRIORITY_TOPICS = {"Agentic AI", "Agentic memory", "Self-improving AI", "Reinforcement learning", "LLM training and reasoning"}
@@ -78,11 +80,52 @@ class OperationalCandidate:
     relevance: int = 0
     trend: float = 0
     topics: tuple[str, ...] = ()
+    fresh_priority: bool = False
 
     def to_dict(self) -> dict:
         return {"canonical_id": self.canonical_id, "track": self.track, "rank": self.rank,
                 "title": self.title, "queue": self.queue, "relevance": self.relevance, "trend": self.trend,
-                "screen_topics": list(self.topics), "selection": self.retry.to_dict()}
+                "screen_topics": list(self.topics), "fresh_priority": self.fresh_priority,
+                "selection": self.retry.to_dict()}
+
+
+def _priority(candidate):
+    return (candidate.retry.reason != "adjudication_deferred",
+            not PRIORITY_TOPICS.intersection(candidate.topics), -int(candidate.relevance // 10),
+            -candidate.trend, -candidate.relevance, candidate.rank)
+
+
+def _priority_order(candidates):
+    """Prevent more than two consecutive older nominations while fresh peers wait.
+
+    Only reorder within the same deferral, topic and ten-point relevance band.
+    Preserve the existing order within each stream and let either use all vacancies.
+    """
+    ranked = sorted(candidates, key=_priority)
+    ordered = []
+    for _, peers in groupby(ranked, key=lambda c: _priority(c)[:3]):
+        fresh, other = deque(), deque()
+        for index, candidate in enumerate(peers):
+            (fresh if candidate.fresh_priority else other).append((index, candidate))
+        older = 0
+        while fresh or other:
+            if fresh and (not other or older >= 2 or fresh[0][0] < other[0][0]):
+                ordered.append(fresh.popleft()[1])
+                older = 0
+            else:
+                ordered.append(other.popleft()[1])
+                older += 1
+    return ordered
+
+
+def _fresh_discovery(first_seen, aliases, earliest, now):
+    stamp = first_discovery([first_seen])
+    if not stamp or now.tzinfo is None:
+        return False
+    # A new bibliographic alias in another track cannot reset a paper's age.
+    earliest_seen = min([stamp, *(earliest[a] for a in aliases if a in earliest)])
+    age = now - datetime.fromisoformat(earliest_seen)
+    return datetime.fromisoformat(stamp) <= now and timedelta(0) <= age <= timedelta(hours=48)
 
 
 
@@ -212,15 +255,29 @@ def select_operational_candidates(configs: dict[str, ScoutConfig], build_time: s
     suppressed = set().union(*(_suppressed(Path(path)) for path in sources.values()))
     aliases_by_key = {key: set(identities(key)) for key in stored.keys() | suppressed}
     # Resolve historical keys against the identifiers in their own bibliographic rows.
-    for path in sources.values():
-        if not Path(path).exists() or not aliases_by_key:
+    automatic = screen_automatic and reviewed_ids is None
+    earliest = {}
+    for source, path in sources.items():
+        if not Path(path).exists() or not (aliases_by_key or automatic):
             continue
         with closing(sqlite3.connect(path)) as db:
             db.row_factory = sqlite3.Row
             if db.execute("SELECT 1 FROM sqlite_master WHERE name='papers'").fetchone():
-                for row in db.execute("SELECT canonical_key,title,doi,arxiv_id,openalex_id,semantic_scholar_id,url FROM papers"):
-                    if row["canonical_key"] in aliases_by_key:
-                        aliases_by_key[row["canonical_key"]].update(_row_identities(row))
+                measure = automatic and source in configs and any(
+                    col[1] == "first_seen_at" for col in db.execute("PRAGMA table_info(papers)"))
+                fields = "canonical_key,title,doi,arxiv_id,openalex_id,semantic_scholar_id,url"
+                if measure:
+                    fields += ",first_seen_at"
+                for row in db.execute(f"SELECT {fields} FROM papers"):
+                    known = row["canonical_key"] in aliases_by_key
+                    if not known and not measure:
+                        continue
+                    identifiers = _row_identities(row)
+                    if known:
+                        aliases_by_key[row["canonical_key"]].update(identifiers)
+                    if measure and (stamp := first_discovery([row["first_seen_at"]])):
+                        for alias in identifiers:
+                            earliest[alias] = min(stamp, earliest.get(alias, stamp))
     history: dict[str, dict[int, dict]] = {}
     row_index = 0
     for canonical_id, payloads in stored.items():
@@ -241,12 +298,6 @@ def select_operational_candidates(configs: dict[str, ScoutConfig], build_time: s
     queues: dict[tuple[str, str], list[OperationalCandidate]] = {}
     limit = max(0, walk_limit) if budget.max_per_track > 0 and budget.max_per_run > 0 else 0
     screen = None
-
-    def priority(candidate):
-        # Within a ten-point relevance band prefer fresh provider attention.
-        return (candidate.retry.reason != "adjudication_deferred",
-                not PRIORITY_TOPICS.intersection(candidate.topics), -int(candidate.relevance // 10),
-                -candidate.trend, -candidate.relevance, candidate.rank)
 
     def calendar_day(value):
         # A partial date proves age only once its latest possible day is old.
@@ -316,7 +367,7 @@ def select_operational_candidates(configs: dict[str, ScoutConfig], build_time: s
                 summary.outside_reviewed_ids += 1
                 continue
             relevance, topics = paper.score, ()
-            if screen_automatic and reviewed_ids is None:
+            if automatic:
                 try:
                     if screen is None:
                         screen = SemanticScreen()
@@ -335,14 +386,17 @@ def select_operational_candidates(configs: dict[str, ScoutConfig], build_time: s
                 relevance, topics = match.score, tuple(match.tags)
             if publication is not None:
                 publication[key].update(queued=True, topics=topics)
+            fresh = (automatic and not historical and state.reason != "adjudication_deferred"
+                     and relevance >= 90 and _fresh_discovery(paper.first_seen_at, aliases, earliest, now))
             candidate = OperationalCandidate(paper.canonical_id, track, rank, paper.title, state,
                                              identities=aliases, relevance=relevance, topics=topics,
+                                             fresh_priority=fresh,
                                              queue="backlog" if historical else "recent")
             eligible.append((seen, candidate))
         # Give pending second reviews a turn in the priority lane. A long deferred
         # manuscript at the tail could otherwise always encounter a depleted budget.
         backlog = sorted((item for item in eligible if item[1].queue == "backlog"),
-                         key=lambda item: (item[0], priority(item[1]), item[1].canonical_id))
+                         key=lambda item: (item[0], _priority(item[1]), item[1].canonical_id))
         recent = [c for _, c in eligible if c.queue == "recent"]
         path = Path(configs[track].sqlite_path)
         trends = {}
@@ -355,7 +409,7 @@ def select_operational_candidates(configs: dict[str, ScoutConfig], build_time: s
         priority_pool = recent + [replace(c, queue="trending") for _, c in backlog[1:]
                                   if trends.get(c.canonical_id, {}).get("score", 0) > 0]
         priority_pool = [replace(c, trend=trends.get(c.canonical_id, {}).get("score", 0)) for c in priority_pool]
-        priority_pool.sort(key=priority)
+        priority_pool = _priority_order(priority_pool)
         if publication is not None:
             # Publish the entire eligible population, including those outside the walk.
             for _, c in backlog:
@@ -384,7 +438,7 @@ def select_operational_candidates(configs: dict[str, ScoutConfig], build_time: s
             if index < len(backlog):
                 selected.append(backlog[index])
     recent = [c for track in track_order for c in queues[track, "recent"]]
-    selected.extend(sorted(recent, key=priority))
+    selected.extend(_priority_order(recent))
     for candidate in selected:
         summaries[candidate.track].candidates.append(candidate)
     return selected, summaries

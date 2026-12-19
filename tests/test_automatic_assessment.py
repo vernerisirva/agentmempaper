@@ -1,12 +1,16 @@
 """Automatic queue behavior and budget safety, without network or model calls."""
 from dataclasses import replace
 from datetime import UTC, datetime
+from pathlib import Path
+import sqlite3
+from tempfile import TemporaryDirectory
 from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
 from paper_scout.operational_preflight import RunBudget
-from paper_scout.operational_run import select_operational_candidates
+from paper_scout.operational_run import (OperationalCandidate, _fresh_discovery, _priority_order,
+                                         select_operational_candidates)
 from paper_scout.site import _assessment_label
 import test_operational_eligibility as operational_tests
 from test_operational_eligibility import row
@@ -19,6 +23,72 @@ def paper(key, seen, decision="relevant"):
 
 
 class AutomaticSelection(unittest.TestCase):
+    def test_priority_peers_keep_relative_order_and_deferred_reviews_stay_first(self):
+        state = operational_tests.retry_state("paper", [], now=datetime(2026, 10, 16, tzinfo=UTC))
+        def candidate(key, **overrides):
+            return replace(OperationalCandidate(key, "t", 1, key, state, relevance=94,
+                                                topics=("Agentic AI",)), **overrides)
+        trends = [candidate(str(i), trend=8-i, queue="trending") for i in range(6)]
+        fresh = [candidate("new1", fresh_priority=True), candidate("new2", fresh_priority=True)]
+        lower = candidate("lower", relevance=89, trend=9)
+        other = candidate("other", topics=("Other",), trend=30, fresh_priority=True)
+        waiting = candidate("pending", retry=replace(state, reason="adjudication_deferred"), relevance=68)
+        combined = [lower, *fresh, *reversed(trends), other, waiting]
+        order = _priority_order(combined)
+        self.assertEqual([c.canonical_id for c in order],
+                         ["pending","0","1","new1","2","3","new2","4","5","lower","other"])
+        self.assertEqual(_priority_order(order), order)
+        self.assertEqual(_priority_order(trends), trends)
+        self.assertEqual(_priority_order(fresh), fresh)
+        self.assertEqual(_priority_order([replace(fresh[0], trend=20), *trends, fresh[1]])[3], fresh[1])
+
+    def test_freshness_requires_a_precise_timestamp_and_respects_the_utc_boundary(self):
+        now = datetime(2026, 10, 16, tzinfo=UTC)
+        self.assertTrue(_fresh_discovery("2026-10-14 00:00:00", (), {}, now))
+        self.assertTrue(_fresh_discovery("2026-10-16T01:00:00+02:00", (), {}, now))
+        for value in (None, "2026-10-16", "unknown", "2026-10-13 23:59:59", "2026-10-16 00:00:01"):
+            self.assertFalse(_fresh_discovery(value, (), {}, now))
+
+    def test_automatic_nominations_protect_fresh_peers_before_truncation(self):
+        batch = [paper("old", "2026-09-01")] + [paper(str(n), "2026-10-11") for n in range(6)]
+        batch += [paper("lower", "2026-10-15 01:00:00"), paper("new", "2026-10-15 04:00:00")]
+        batch[-2].score = 89
+        def classify(p):
+            return SimpleNamespace(decision="relevant", score=89 if p.canonical_id == "lower" else 94,
+                                   tags=["Agentic AI"])
+        with patch("paper_scout.operational_run.SemanticScreen") as screen, \
+                patch("paper_scout.operational_run._paper_to_candidate", side_effect=lambda p: p):
+            screen.return_value.classify.side_effect = classify
+            picked, _ = self.select({"t": batch}, screen_automatic=True, walk_limit=4)
+            self.assertEqual([c.canonical_id for c in picked], ["old","0","1","new"])
+            self.assertTrue(picked[-1].to_dict()["fresh_priority"])
+            all_rows, _ = self.select({"t": batch}, screen_automatic=True)
+            self.assertEqual([c.canonical_id for c in all_rows if c.fresh_priority], ["new"])
+            manual, _ = self.select({"t": batch}, reviewed_ids=frozenset({"new"}), screen_automatic=True)
+            self.assertFalse(manual[0].fresh_priority)
+
+    def test_older_alias_prevents_a_false_fresh_nomination_without_assessment_history(self):
+        with TemporaryDirectory() as tmp:
+            track = str(Path(tmp) / "older.db")
+            other = str(Path(tmp) / "recent.db")
+            db = sqlite3.connect(track)
+            try:
+                db.execute("CREATE TABLE papers(canonical_key,title,doi,arxiv_id,openalex_id,"
+                           "semantic_scholar_id,url,first_seen_at)")
+                db.execute("INSERT INTO papers VALUES('arxiv:2610.10000','Title',NULL,NULL,NULL,NULL,NULL,"
+                           "'2026-10-10 00:00:00')")
+                db.commit()
+            finally:
+                db.close()
+            batch = [paper("doi:10.48550/arxiv.2610.10000", "2026-10-15 09:00:00")]
+            with patch("paper_scout.operational_run.SemanticScreen") as screen, \
+                    patch("paper_scout.operational_run._paper_to_candidate", side_effect=lambda p: p):
+                screen.return_value.classify.return_value = SimpleNamespace(
+                    decision="relevant", score=95, tags=["Agentic AI"])
+                picked, _ = self.select({track: [], other: batch}, screen_automatic=True)
+                self.assertEqual(len(picked), 1)
+                self.assertFalse(picked[0].fresh_priority)
+
     def test_automatic_screen_defers_stale_matches_and_prioritizes_focus(self):
         batch = [paper(key, "2026-10-16") for key in ("stale", "other", "focus")]
         outcomes = [SimpleNamespace(decision="maybe", score=50, tags=[]),

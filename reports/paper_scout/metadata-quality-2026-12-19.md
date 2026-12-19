@@ -1,14 +1,14 @@
 # Paper Scout Metadata Quality - 2026-12-19
 
-- **Year-only publication dates:** 4
-- **SSRN/DOI date enrichment warnings:** 3
+- **Year-only publication dates:** 6
+- **SSRN/DOI date enrichment warnings:** 0
 - **SSRN/DOI papers still without exact dates:** 0
-- **First-seen sort fallbacks:** 8
-- **Low-confidence date fields:** 1
-- **Highly relevant without exact date:** 3
+- **First-seen sort fallbacks:** 10
+- **Low-confidence date fields:** 6
+- **Highly relevant without exact date:** 4
 - **Biological/cognitive high-relevance risks:** 15
 - **Highly relevant with generic/peripheral reasons:** 0
-- **Future or imprecise source dates:** 7
+- **Future or imprecise source dates:** 9
 - **Persistent-memory reason without explicit memory evidence:** 0
 - **High-scoring agentic-AI papers without explicit memory evidence:** 130
 - **Maybe papers with core memory phrases:** 59
@@ -16,18 +16,15 @@
 ## Year-Only Publication Dates
 
 - **A Retrieval-Augmented Generation Based LLM Document Question Answering System for University Administrative Knowledge Bases: Design, Implementation, and Evaluation of a Privacy-Aware Open-Source RAG Pipeline Using Dense Retrieval and Llama 3** — relevant, 2026, precision=year, source=semantic_scholar
-- **Hindsight: Structured Agent Memory that Retains, Recalls, and Reflects** — relevant, 2026, precision=year, source=crossref-published-print
-- **Theory-Grounded LLM Societies for Emergent Coordination** — relevant, 2026, precision=year, source=crossref-published-print
-- **A Dual-Process Memory-Augmented Large Language Model Agent for Explainable Sequential Recommendation** — maybe, 2026, precision=year, source=crossref-published-print
+- **Hindsight: Structured Agent Memory that Retains, Recalls, and Reflects** — relevant, 2026, precision=year, source=semantic_scholar
+- **Theory-Grounded LLM Societies for Emergent Coordination** — relevant, 2026, precision=year, source=semantic_scholar
+- **ProcMEM: Learning Reusable Procedural Memory from Experience via Non-Parametric PPO for LLM Agents** — relevant, 2026, precision=year, source=semantic_scholar
+- **A Dual-Process Memory-Augmented Large Language Model Agent for Explainable Sequential Recommendation** — maybe, 2026, precision=year, source=semantic_scholar
+- **MemCollab: Cross-Agent Memory Collaboration via Contrastive Trajectory Distillation** — maybe, 2026, precision=year, source=semantic_scholar
 
 ## SSRN/DOI Date Enrichment Warnings
 
-- **ProcMEM: Learning Reusable Procedural Memory from Experience via Non-Parametric PPO for LLM Agents** — relevant, 2026-02-02, precision=day, source=arxiv
-  - Crossref enrichment failed for 10.48550/arXiv.2602.01869: http error for https://api.crossref.org/works/10.48550%2FarXiv.2602.01869: request failed after 1 attempts: HTTP Error 404: Not Found
-- **OpenClaw and Ollama in Agentic AI: Toward Fully Autonomous and Scalable AI Agent Systems** — maybe, 2026-04-15, precision=exact, source=ssrn
-  - SSRN enrichment failed for 6584998: http error for https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6584998: request failed after 1 attempts: HTTP Error 403: Forbidden
-- **MemCollab: Cross-Agent Memory Collaboration via Contrastive Trajectory Distillation** — maybe, 2026-03-24, precision=day, source=arxiv
-  - Crossref enrichment failed for 10.48550/arxiv.2603.23234: http error for https://api.crossref.org/works/10.48550%2Farxiv.2603.23234: request failed after 1 attempts: HTTP Error 404: Not Found
+- None
 
 ## SSRN/DOI Papers Still Without Exact Dates
 
@@ -36,9 +33,11 @@
 ## First-Seen Sort Fallbacks
 
 - **A Retrieval-Augmented Generation Based LLM Document Question Answering System for University Administrative Knowledge Bases: Design, Implementation, and Evaluation of a Privacy-Aware Open-Source RAG Pipeline Using Dense Retrieval and Llama 3** — relevant, 2026, precision=year, source=semantic_scholar
-- **Hindsight: Structured Agent Memory that Retains, Recalls, and Reflects** — relevant, 2026, precision=year, source=crossref-published-print
-- **Theory-Grounded LLM Societies for Emergent Coordination** — relevant, 2026, precision=year, source=crossref-published-print
-- **A Dual-Process Memory-Augmented Large Language Model Agent for Explainable Sequential Recommendation** — maybe, 2026, precision=year, source=crossref-published-print
+- **Hindsight: Structured Agent Memory that Retains, Recalls, and Reflects** — relevant, 2026, precision=year, source=semantic_scholar
+- **Theory-Grounded LLM Societies for Emergent Coordination** — relevant, 2026, precision=year, source=semantic_scholar
+- **ProcMEM: Learning Reusable Procedural Memory from Experience via Non-Parametric PPO for LLM Agents** — relevant, 2026, precision=year, source=semantic_scholar
+- **A Dual-Process Memory-Augmented Large Language Model Agent for Explainable Sequential Recommendation** — maybe, 2026, precision=year, source=semantic_scholar
+- **MemCollab: Cross-Agent Memory Collaboration via Contrastive Trajectory Distillation** — maybe, 2026, precision=year, source=semantic_scholar
 - **Augmenting Agent Memory With Temporal GraphRAG** — maybe, unknown, precision=unknown, source=unknown
 - **POMDP Categorization Based on Agent Memory** — maybe, unknown, precision=unknown, source=semantic_scholar
 - **AOI: Context-Aware Multi-Agent Operations via Dynamic Scheduling and Hierarchical Memory Compression** — maybe, unknown, precision=unknown, source=semantic_scholar
@@ -47,12 +46,18 @@
 ## Low-Confidence Date Fields
 
 - **A Retrieval-Augmented Generation Based LLM Document Question Answering System for University Administrative Knowledge Bases: Design, Implementation, and Evaluation of a Privacy-Aware Open-Source RAG Pipeline Using Dense Retrieval and Llama 3** — relevant, 2026, precision=year, source=semantic_scholar
+- **Hindsight: Structured Agent Memory that Retains, Recalls, and Reflects** — relevant, 2026, precision=year, source=semantic_scholar
+- **Theory-Grounded LLM Societies for Emergent Coordination** — relevant, 2026, precision=year, source=semantic_scholar
+- **ProcMEM: Learning Reusable Procedural Memory from Experience via Non-Parametric PPO for LLM Agents** — relevant, 2026, precision=year, source=semantic_scholar
+- **A Dual-Process Memory-Augmented Large Language Model Agent for Explainable Sequential Recommendation** — maybe, 2026, precision=year, source=semantic_scholar
+- **MemCollab: Cross-Agent Memory Collaboration via Contrastive Trajectory Distillation** — maybe, 2026, precision=year, source=semantic_scholar
 
 ## Highly Relevant Without Exact Date
 
 - **A Retrieval-Augmented Generation Based LLM Document Question Answering System for University Administrative Knowledge Bases: Design, Implementation, and Evaluation of a Privacy-Aware Open-Source RAG Pipeline Using Dense Retrieval and Llama 3** — relevant, 2026, precision=year, source=semantic_scholar
-- **Hindsight: Structured Agent Memory that Retains, Recalls, and Reflects** — relevant, 2026, precision=year, source=crossref-published-print
-- **Theory-Grounded LLM Societies for Emergent Coordination** — relevant, 2026, precision=year, source=crossref-published-print
+- **Hindsight: Structured Agent Memory that Retains, Recalls, and Reflects** — relevant, 2026, precision=year, source=semantic_scholar
+- **Theory-Grounded LLM Societies for Emergent Coordination** — relevant, 2026, precision=year, source=semantic_scholar
+- **ProcMEM: Learning Reusable Procedural Memory from Experience via Non-Parametric PPO for LLM Agents** — relevant, 2026, precision=year, source=semantic_scholar
 
 ## Biological/Cognitive High-Relevance Risks
 
@@ -78,11 +83,13 @@
 
 ## Future Or Imprecise Source Dates
 
-- **Recognizing Daily Activities for People with Disabilities Using On-device Large Language Models** — maybe, 2026-12-23, precision=day, source=openalex
 - **A Retrieval-Augmented Generation Based LLM Document Question Answering System for University Administrative Knowledge Bases: Design, Implementation, and Evaluation of a Privacy-Aware Open-Source RAG Pipeline Using Dense Retrieval and Llama 3** — relevant, 2026, precision=year, source=semantic_scholar
-- **Hindsight: Structured Agent Memory that Retains, Recalls, and Reflects** — relevant, 2026, precision=year, source=crossref-published-print
-- **Theory-Grounded LLM Societies for Emergent Coordination** — relevant, 2026, precision=year, source=crossref-published-print
-- **A Dual-Process Memory-Augmented Large Language Model Agent for Explainable Sequential Recommendation** — maybe, 2026, precision=year, source=crossref-published-print
+- **Hindsight: Structured Agent Memory that Retains, Recalls, and Reflects** — relevant, 2026, precision=year, source=semantic_scholar
+- **Theory-Grounded LLM Societies for Emergent Coordination** — relevant, 2026, precision=year, source=semantic_scholar
+- **ProcMEM: Learning Reusable Procedural Memory from Experience via Non-Parametric PPO for LLM Agents** — relevant, 2026, precision=year, source=semantic_scholar
+- **A Dual-Process Memory-Augmented Large Language Model Agent for Explainable Sequential Recommendation** — maybe, 2026, precision=year, source=semantic_scholar
+- **MemCollab: Cross-Agent Memory Collaboration via Contrastive Trajectory Distillation** — maybe, 2026, precision=year, source=semantic_scholar
+- **Recognizing Daily Activities for People with Disabilities Using On-device Large Language Models** — maybe, 2026-12-23, precision=day, source=openalex
 - **Rashomon Memory: Towards Argumentation-Driven Retrieval for Multi-perspective Agent Memory** — maybe, 2027-02-02, precision=day, source=openalex
 - **Write-Time Admission Control for Persistent-Memory Security in LLM Agents** — maybe, 2027-01-01, precision=day, source=openalex
 
@@ -92,14 +99,14 @@
 
 ## High-Scoring Agentic-AI Papers Without Explicit Memory Evidence
 
-- **Measurement Is Not Enough: Causal Verification of Agentic AI Responsibility** — relevant, 2026-12-17, precision=day, source=arxiv
-- **EVidRL: Efficient Long-Video Reinforcement Learning through Cross-Stage Execution Orchestration** — relevant, 2026-12-17, precision=day, source=arxiv
-- **One Intent, Many Machines: Context-Grounded, Closed-Loop LLM Orchestration of Heterogeneous Endpoint Fleets Through AI-Free Agents** — relevant, 2026-12-16, precision=day, source=arxiv
 - **RecGroupMemory: Feedback-Aware Cohort Memory for E-Commerce Recommendation** — relevant, 2026-11-02, precision=day, source=arxiv
 - **Energy-Based Policy Orchestration** — relevant, 2026-11-02, precision=day, source=arxiv
 - **CHATDIFY: Automating End-to-End Dify Workflow Synthesis from Natural Language via Multi-Agent Collaboration** — relevant, 2026-11-01, precision=day, source=arxiv
 - **Trust the Brand, Lose Control: How Identity Hijacks LLM Agent Orchestration** — relevant, 2026-09-26, precision=day, source=arxiv
+- **Measurement Is Not Enough: Causal Verification of Agentic AI Responsibility** — relevant, 2026-12-17, precision=day, source=arxiv
+- **EVidRL: Efficient Long-Video Reinforcement Learning through Cross-Stage Execution Orchestration** — relevant, 2026-12-17, precision=day, source=arxiv
 - **Navigating the Risks: A Survey of Security and Privacy Threats in LLM-Based Agents** — relevant, 2026-12-16, precision=day, source=openalex
+- **One Intent, Many Machines: Context-Grounded, Closed-Loop LLM Orchestration of Heterogeneous Endpoint Fleets Through AI-Free Agents** — relevant, 2026-12-16, precision=day, source=arxiv
 - **The Resource That Is Not on the List: Human Attention in an Operating System Layer for Agentic AI** — relevant, 2026-12-16, precision=day, source=arxiv
 - **Reward is All You Need for Adversarial Evaluation and Hardening of Agentic AI Systems** — relevant, 2026-12-16, precision=day, source=arxiv
 - **TrialCopilot: An agentic AI system for target trial emulation using real-world data** — relevant, 2026-12-16, precision=day, source=arxiv

@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Assessment inconclusive</p>
           <h1>SkillRefiner: Offline Skill Refinement from Historical Agent Traces</h1>
           <p class="hero-copy">Anirudh Khatry, Calvin Smith, Greg Durrett, Isil Dillig, Graham Neubig</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,290 @@
             <p>Skills capture procedural knowledge that helps agents solve complex tasks. Existing skill-refinement methods improve these instructions by generating new rollouts with candidate skills, which can be costly or impractical when environments are not replayable or supervision arrives only after deployment. We introduce...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Assessment inconclusive</h2>
+      <p>The paper provides a coherent and well-scoped offline refinement methodology, clearly addressing practical settings where live environment rollouts are impossible or expensive, supported by rigorous empirical validation and ablations.</p>
+      <p>The PR review benchmark relies on an LLM judge to determine semantic match with merged PR changes, and the method relies on a sufficiently representative pool of historical failure/success traces.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-19T10:42:36.778676+00:00.</p>
+        <p>Coverage: 119819 of 119819 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Skills capture procedural knowledge that helps agents solve complex tasks. Ex-
+isting skill-refinement methods improve these instructions by generating new roll-
+outs with candidate skills, which can be costly or impractical when environments
+are not replayable or supervision arrives only after deployment. We introduce
+SKILLREFINER, an offline method that refines deployed agent skills from histor-
+ical execution traces and observed outcomes. SKILLREFINERsummarizes long
+trajectories, clusters recurring behaviors and failure modes, and derives targeted
+edits from each cluster. Successful clusters reinforce effective behavior, while
+failure clusters produce guardrails and procedural corrections that are checked
+against supporting evidence. We evaluate SKILLREFINERon spreadsheet manip-
+ulation, mathematical reasoning, and production pull-request review. SkillRefiner
+improves over both the </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>framework for improving
+skills from historical execution traces and their observed outcomes. SKILLREFINERfirst summa-
+rizes long traces into compact representations of task context, reasoning strategy, performed actions,
+and evaluator feedback. The resulting summaries are then partitioned by outcome and clustered
+into semantically related groups. Clustering allows SKILLREFINERto identify recurring features
+and contexts across traces that are associated with success or failure. In addition, clustering helps
+distinguish recurring patterns from isolated events that might inject noise into the skill.
+We evaluate SKILLREFINERon a diverse set of tasks, including spreadsheet manipulation, mathe-
+matical reasoning, and pull-request review generation. Across these settings, SKILLREFINERim-
+proves over the initial skill and is competitive with or outperforms existing skill refinement methods.
+The </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>SKILLREFINERtakes as input an initial natural-language skillS 0, together with a collection of
+historical agent execution traces and their observed outcomes, and produces a revised skillS 1. Im-
+portantly, the method operates entirely over previously collected executions and does not generate
+new agent executions. Figure 1 gives an overview of the pipeline, which proceeds in five stages.
+Feedback-augmented trajectory representation.SKILLREFINERstarts by constructing a repre-
+sentation of each execution that incorporates both the agent&#x27;s behavior and, for failed executions,
+any additional feedback available from the task evaluator (grader). For example, a spreadsheet eval-
+uator may report which output cells differ from the expected result, while a mathematical reasoning
+benchmark may expose the discrepancy between the predicted and reference answers. Given a trace
+augmented with such </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>successful clusters, it identifies recurring behaviors that should be reinforced or gener-
+alized. For instance, if successful traces repeatedly verify spreadsheet edits by reloading the output
+and checking the modified range, SKILLREFINERcan promote this behavior into an explicit ver-
+ification rule. For failed clusters, it identifies the recurring failure mode and proposes a targeted
+correction, such as adding a verification step, restricting when a tool-use strategy should be applied,
+or making a missing condition explicit.
+Evidence gating.For failure-derived proposals, SKILLREFINERemploys an LLM judge to assess
+if the proposed suggestions are derived from the summaries. Given a proposal and its failed cluster,
+the step checks whether the targeted behavior recurs across the cluster and whether the available
+evidence implicates that behavior. Because candidate generation is </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>open-ended, it may produce
+plausible repairs that are not supported by observed failures, so the goal of evidence gating is to
+filter out such unsupported proposals.
+Skill merging.Finally, SKILLREFINERmerges the resulting proposals with the initial skillS 0.
+The merge step incorporates positive proposals that reinforce successful behaviors and supported
+negative proposals that restrict or correct behaviors associated with failure, while preserving the
+remaining guidance inS 0.</blockquote></details></li><li><strong>Contribution clarity — pages 3–4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We represent execution traces as a datasetD={(x i, yi, gi)}Ni=1 ,wherex i denotes a trace,y i ∈{0,1}its observed outcome, andg i feedback from the task evaluator. We begin by partitioning the
+dataset according to the observed outcome:
+D+ ={x i :y i = 1},D − ={x i :y i = 0}
+We separate successful and failed executions so that we can learn which behaviors are associated
+with success and which are associated with failure. For failed executions, the binary outcomeyi = 0
+may be too coarse-grained to indicate what went wrong. When evaluator feedback is available, we
+attach it to the failed trace before summarization, yielding an evidence-augmented trace˜︁xi. We then
+3
+Preprint.
+use an LLM to summarize each execution into a compact textual representationsi of its task context,
+strategy, salient actions, and outcome:
+si =
+{︃SUMMARIZE(x i), y i = 1,
+SUMMARIZE(˜︁xi), y i = 0.
+For failed </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We next group executions that exhibit semantically similar behavior. The goal is to identify recurring
+patterns within successful and failed executions, rather than derive a refinement from either outcome
+partition as a whole. Lete i = Embed(si)∈R d denote the embedding of execution summarys i,
+and define the index sets
+I + ={i:y i = 1}, I − ={i:y i = 0}.
+We cluster the embeddings in the two outcome partitions independently:
+C+ ={C +1 , . . . , C+m+ }= Cluster(︁{ei :i∈I +})︁ ,
+C− ={C −1 , . . . , C−m− }= Cluster(︁{ei :i∈I −})︁
+where eachC +j ⊆I + andC −k ⊆I − indexes a group of executions with semantically relatedsummaries. Singleton clusters are treated as noise and do not independently induce a refinement.
+In our implementation, we reduce the embedding dimension using UMAP (McInnes et al., 2020)
+and then apply HDBSCAN (Campello et al., 2013) to minimize the choice of clustering </blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>A repair proposed from a failed cluster is only a hypothesis about how the skill should change.
+Because proposal generation is open-ended, the model may suggest edits whose rationale is only
+weakly supported by the observed executions. We therefore apply a secondaryevidence gatethat
+checks each proposed edit against the evidence from the cluster from which it was derived. This
+generate-then-verify procedure separates the open-ended task of proposing a repair from the nar-
+rower task of determining whether that repair is grounded in the observed execution evidence.
+Concretely, after generating a proposalp −k from a failed clusterC −k , we provide a separate LLMwith the fixed proposal together with the execution summaries. The gating LLM is prompted to
+4
+Preprint.
+100 101 102
+80
+85Accuracy (%)
+2.5 ×  fewer tokens
+vs Trace2Skill
+SpreadsheetBench
+(LLM S0)
+100 101 102
+86.0
+86.2
+86.4
+86.6
+2.6 </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The final stage combines the proposals from all clusters into a revised skill. LetP + denote the
+proposals derived from successful clusters, and let ˜︁P − denote the failure-derived proposals retained
+by the evidence gate. We use an LLM to merge these proposals with the initial skill:
+S1 = Merge
+(︂
+S0,P +, ˜︁P −
+)︂
+The merge step incorporates compatible proposals while preserving guidance in the existing skill
+that is not targeted by any refinement. It also resolves conflicts between positive and negative pro-
+posals. In particular, if a failure-derived proposal restricts a behavior that is also supported by
+successful executions, the LLM is instructed to qualify the restriction to the contexts in which the
+failure was observed rather than remove the behavior unconditionally.</blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We evaluate SKILLREFINERacross three domains that differ in task structure and in available su-
+pervision: spreadsheet manipulation, mathematical reasoning, and pull-request review. The first
+two settings provide deterministic benchmark feedback, while pull-request review provides delayed
+supervision derived from subsequent developer actions. This lets us test the method both when
+outcomes are immediately verifiable and when useful feedback emerges only after deployment.
+For both Trace2Skill and SKILLREFINER, refinement uses only a fixed corpus of historical execution
+traces and their observed outcomes. GEPA generates replay executions during refinement. The final
+performance is measured on a disjoint held-out evaluation set.
+5
+Preprint.</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>For each setting, we employ the same LLM for the baselines and SKILLREFINER. For our agent, we
+use the OpenHands (Wang et al., 2025a) agent harness. We choose two models to evaluate SKILL-
+REFINERwith different baseline capabilities: GPT-5.4-mini (OpenAI, 2026) provides a relatively
+strong agent, while MiniMax-M2.7 (Chen et al., 2026) provides a weaker setting in which there
+is greater room for skill refinement to affect behavior. Additionally, SKILLREFINERuses Qwen3-
+Embedding-4B (Zhang et al., 2025) to embed trajectory summaries for clustering. We provide more
+details about clustering parameters for SKILLREFINERin Appendix A.2
+SpreadsheetBench.SPREADSHEETBENCH(Ma et al., 2024) evaluates agents on realistic
+spreadsheet-manipulation tasks. Given an existing workbook and a natural-language instruction,
+the agent must modify the spreadsheet and produce a final workbook satisfying the </blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>retain the agent generated review together with the final merged revision, and
+treat agreement between these revisions and the agent&#x27;s suggestions as evidence of a useful sug-
+gestion. For evaluation, we replay each method&#x27;s skill on held-out historical pull requests, whose
+6
+Preprint.
+Table 1: Task performance on held-out evaluation sets. SpreadsheetBench and DAPO-Math report
+accuracy (%), while PR Review reports F1. Sub- and super-scripts ∗ and † indicate significant
+differences in score from Trace2Skill and GEPA, respectively, as determined by paired bootstrap
+(p &lt;0.05,N= 10,000).
+Task Init.Model Initial GEPA T2SSKILLREFINER
+SpreadsheetBench
+LLM GPT-5.4-mini 77.5 78.5 79.0 84.0 †∗
+LLM MiniMax-M2.7 68.0 75.0 69.5 76.0 ∗
+Human GPT-5.4-mini 86.0 86.0 86.5 86.5
+Human MiniMax-M2.7 79.0 73.0 81.5 84.5 †
+DAPO-Math LLM GPT-5.4-mini 90.0 90.0 91.0 91.0LLM MiniMax-M2.7 53.5 53.5 61.0 64.0 †
+PR </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Review Human GPT-5.4-mini 0.16−0.13 0.18 ∗
+Human MiniMax-M2.7 0.11−0.13 0.15
+outcomes are already known, and compare the resulting suggestions against the issues the developer
+addressed. We compare against Trace2Skill but not GEPA in this setting. We consider 639 historical
+pull requests for refinement and 145 for evaluation (Table 3).
+Evaluation metrics.For SpreadsheetBench and DAPO-Math, we use the benchmarks&#x27; official
+evaluators and report accuracy. For pull-request review, evaluation requires determining whether an
+agent suggestion refers to the same underlying issue as one inferred from the developer&#x27;s subsequent
+edits. Exact string or code-location matching is insufficient because the same issue may be described
+differently or fixed through a different implementation. We therefore use GPT-5.4-mini as a fixed
+LLM judge. Given the two descriptions and the relevant code context, the </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>judge determines whether
+they refer to the same issue. We use these matches to compute F1, which we report as the evaluation
+metric for pull-request review.
+Training and evaluation data.The amount of refinement data varies across settings. For
+SPREADSHEETBENCHwe use the same subset reported by Trace2Skill (Ni et al., 2026) to enable
+direct comparison (200 for learning and 200 for evaluation). For DAPO-Math we use 400 samples
+for learning, and 200 for evaluation.
+Initial skills.We evaluate two sources of initial skills: human-authored skills written by domain
+experts and LLM-generated skills produced from a high-level task description. SPREADSHEET-
+BENCHincludes both types of initialization. DAPO-Math uses an LM-generated initial skill because
+no human-authored skill was available. For pull-request review, we refine the human-authored skill
+used in the production deployment. All </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Main results.Our primary question is whether SKILLREFINERcan improve task performance
+while reducing the refinement cost associated with existing approaches. Figure 2 summarizes this
+tradeoff across all evaluation settings by plotting held-out task performance against the number of
+tokens used during refinement; points toward the upper left are preferable. We report detailed token
+costs for each technique in Table 6.
+Across all eight settings, SKILLREFINERlies on the performance–cost frontier among the evaluated
+configurations. It achieves the best or tied-best task performance in every setting while using sub-
+stantially fewer refinement tokens than competing refinement methods. Compared with Trace2Skill,
+SKILLREFINERuses 1.4–13×fewer refinement tokens; where rollout-based optimization is appli-
+cable, it uses 2.4–42×fewer tokens than GEPA.
+Importantly, this efficiency does not come </blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>from sacrificing task performance. For example, on
+SpreadsheetBench with an LLM-authored initial skill and GPT-5.4-mini, SKILLREFINERimproves
+accuracy to84.0%, compared with79.0%for Trace2Skill and78.5%for GEPA, while using
+2.5×fewer refinement tokens than Trace2Skill.Across settings, SKILLREFINEReither beats
+or matches the strongest competing method at a lower refinement cost.
+7
+Preprint.
+Table 2: Ablations across all evaluation settings. Each entry reports the change in performance
+relative to the full SKILLREFINERpipeline; more negative is worse.
+Task Init. Model w/o Summ. w/o Clusters w/oC + w/oC − w/o Gating
+SpreadsheetBench
+LLM GPT-5.4-mini−5.5−3.5−1.5−4.5−5.5
+LLM MiniMax-M2.7−5.0−11.5 0.0−8.0−5.0
+Human GPT-5.4-mini−2.0−3.5−0.5−3.0−6.0
+Human MiniMax-M2.7−4.5−7.0−1.0−8.0−6.5
+DAPO-Math LLM GPT-5.4-mini−2.0−0.5 0.0−2.0−2.0LLM MiniMax-M2.7−7.0−3.5−1.5−9.0−3.0
+PR Review (F1∆) Human </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>GPT-5.4-mini−0.07−0.01 0.0−0.04−0.01Human MiniMax-M2.7−0.06−0.03−0.05−0.02−0.01
+Task-level performance.Table 1 reports the performance axis separately. SKILLREFINERim-
+proves over the initial skill in all eight settings, for both LLM- and human-authored initial skills. It
+achieves the highest performance in six settings and ties the highest performance in the remaining
+two. The improvements are generally larger for MiniMax-M2.7, suggesting that explicit procedural
+refinement provides greater benefit when the underlying agent has more room for improvement. We
+additionally report the refined skill lengths in Appendix A.3.
+When replay is infeasible.PR review highlights an additional advantage of offline refinement.
+GEPA cannot be applied in this setting because candidate skills cannot be evaluated through im-
+mediate replay with an automated feedback signal. SKILLREFINER, in contrast, can </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We ablate five components of SKILLREFINERto assess their contributions to downstream perfor-
+mance, presenting the results in Table 2. Removing trajectory summarization, clustering, failure-
+derived refinements, or evidence-gating reduces performance across all models and domains. The
+contribution of success-derived refinements is smaller and varies across settings.
+Trajectory summarization improves refinement.Removing trajectory summarization reduces
+accuracy by 2.0–7.0 percentage points on SpreadsheetBench and DAPO-Math, and F1 by 0.06–0.07
+on PR review. On PR review, this is the largest reduction among the evaluated ablations for both
+models. These results support summarization as a useful part of the refinement pipeline, although
+this experiment does not distinguish the benefits of theformof the compact representation from
+those of the reduced context processed during </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>refinement.
+Clustering is particularly useful on SpreadsheetBench.Deriving refinements from individual
+executions rather than clusters reduces performance in every setting. On SpreadsheetBench, the
+reduction is 3.5 percentage points for GPT-5.4-mini with either initial skill source, and 7.0–11.5
+points for MiniMax-M2.7. Clustering also improves performance on DAPO-Math and PR review,
+with respective reductions of 0.5–3.5 accuracy points and 0.01–0.03 F1 when it is removed.
+Failure-derived proposals usually contribute more.Removing failure-derived proposals (C −)
+causes a larger performance drop than removing success-derived proposals (C +) in seven of eight
+settings. Across the accuracy-based tasks, removingC − reduces performance by 2.0–9.0 percentage
+points, while removingC + reduces it by at most 1.5 points. Failure-derived proposals account for
+most of the observed benefit from </blockquote></details></li><li><strong>Contribution clarity — pages 8–9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>proposal generation in these settings, while successful executions
+provide useful signals in some cases.
+Evidence gating improves failure-derived refinement.Evidence gating applies a second-pass
+check to filter failure-derived proposals. Removing this reduces performance in every setting: by
+5.0–6.5 percentage points on SpreadsheetBench, 2.0–3.0 points on DAPO-Math, and 0.01 F1 on PR
+8
+Preprint.
+review. Together with theC − ablation, these scores support both generating proposals from failures
+and filtering those proposals before incorporating them into the skill.</blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We next analyze what the refinements learned by SKILLREFINERcontribute to the skills they im-
+prove.
+Finding a common cause across different failures.In SpreadsheetBench, several failures that
+look unrelated at the task level turn out to have the same underlying cause. Failures involving lookup,
+date filtering, row consolidation, and conditional aggregation all arise because the agent verifies
+that the intended formula is present, but does not ensure that the workbook has been recalculated
+before checking the resulting cell value. SKILLREFINERgroups these cases and learns a single rule
+requiring formulas to be evaluated before their resulting values are checked. This replaces several
+task-specific fixes with one correction that captures the common source of the failures.
+Learning when not to act.We see a different pattern in some of the refinements from the PR
+review domain. Here, the </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>agent often raises plausible concerns about dependency changes, lockfiles,
+regression tests, or PR readiness, but many of these concerns are not supported by the developer&#x27;s
+subsequent edits. SKILLREFINERtherefore learns to require concrete evidence of breakage or a
+policy violation before raising such concerns. Here, the refinement changes when the agent should
+comment rather than changing how the check itself is performed.
+Restricting overly broad guidance.The refinements also reveal cases where the initial skill gives
+advice that is useful in general but too broad. For example, in SpreadsheetBench, the initial skill
+encourages the agent to prefer formulas, but this leads to brittle formula chains for tasks involving
+FIFO logic, occurrence tracking, and complex conditional aggregation. SKILLREFINERlearns to
+qualify this rule, allowing the agent to use Python when the computation is </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>difficult to express
+reliably as a formula.
+Table 5 shows further SpreadsheetBench clusters and the edits derived from the identified clusters.</blockquote></details></li><li><strong>Contribution clarity — pages 9–10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>such
+as manuals, workflows, or executable skills (Chen et al., 2024; Wang et al., 2025b; 2024; Li et al.,
+2026). In contrast, SKILLREFINERinstead focuses on refining a single existing skill from a fixed
+corpus of past executions. Rather than retrieving prior experience at inference time or constructing
+a separate skill library, it compiles recurring patterns directly into the skill itself.
+9
+Preprint.
+Learning skills from prior executions.Trace2Skill (Ni et al., 2026) is the closest prior work to
+our setting. It extracts lessons from individual trajectories and then aggregates them into a global
+skill. In contrast, SKILLREFINERfirst groups related executions by outcome and proposes refine-
+ments from recurring patterns across each group. For failed executions, it also incorporates evaluator
+feedback and filters proposed edits against the evidence in the corresponding cluster.</blockquote></details></li><li><strong>Contribution clarity — pages 15–16</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 6 outlines the amount of tokens consumed by each technique. We do not consider the initial
+cost towards collecting the rollouts for both SKILLREFINERand Trace2Skill since these are traces
+that have already been computed from previous tasks. We observe that SKILLREFINERconsumes
+1.4-13x fewer refinement tokens compared to Trace2Skill and 2.4-42x fewer tokens compared to
+GEPA.
+15
+Preprint.</blockquote></details></li><li><strong>Contribution clarity — page 18</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Evidence Gating prompt used for negative clusters
+You are auditing a proposed skill edit for cluster {cluster_id}. The edit was
+inferred from a cluster of FAILING agent traces and is meant to prevent a
+recurring failure mode. Your job is to decide whether the proposed lesson is
+actually SUPPORTED by the trace evidence below -- not merely plausible.
+Proposed theme:
+{proposal.theme}
+Proposed behaviors to soften/remove:
+{soften}
+Proposed edit:
+{proposal.suggested_edit}
+Trace evidence (the failing traces this was inferred from):
+{summaries_block}
+A proposal is SUPPORTED only if the traces show concrete evidence that the named
+behavior actually occurred AND plausibly caused the failures. Reject
+proposals that generalize beyond the evidence, blame a cause the traces do
+not show, or restate a generic best-practice not grounded in these traces.
+Reply as JSON (no markdown wrapper):
+{&quot;supported&quot;: </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +356,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

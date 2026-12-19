@@ -130,6 +130,17 @@ class RadarTests(unittest.TestCase):
                 self.assertNotIn("decision", notes)
             with patch.object(radar, "candidate", return_value=(c, "2612.11111v2")), self.assertRaises(ValueError):
                 radar.from_pilot(db, public)
+        with closing(sqlite3.connect(self.path)) as db, db, \
+                patch.object(radar, "candidate", return_value=(c, source["revision"])):
+            if "origin" not in {r[1] for r in db.execute("PRAGMA table_info(discovery_notes_v1)")}:
+                db.execute("ALTER TABLE discovery_notes_v1 ADD COLUMN origin")
+            db.execute("UPDATE discovery_notes_v1 SET origin='preliminary'")
+            note, _ = radar.from_pilot(db, public)
+            self.assertEqual("preliminary", note["origin"])
+            self.assertNotIn("decision", note)
+            db.execute("UPDATE discovery_notes_v1 SET origin='production'")
+            with self.assertRaises(ValueError):
+                radar.from_pilot(db, public)
         with closing(sqlite3.connect(self.path)) as db, db:
             db.execute("UPDATE operational_provider_calls SET basis='reserved'")
             self.assertIsNone(radar.from_pilot(db, public))

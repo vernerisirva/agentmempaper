@@ -15,6 +15,7 @@ from string import Template
 
 from paper_scout.coverage_operations import COMPLETED, latency, operations, render_latency, render_operations
 from paper_scout.workload import experimental
+from paper_scout import workflow_history
 
 YEAR = 2026
 DAY = timedelta(days=1)
@@ -117,6 +118,7 @@ def daily(reports, ledger):
     """Sum unique run attempts. Compare consecutive closing observations, including expiry."""
     latest, arrivals, discoveries, completions, attempts = {}, Counter(), Counter(), Counter(), Counter()
     seen = set()
+    entries, exits = Counter(), Counter()
     for flow in reports:
         if experimental(flow):
             continue
@@ -127,6 +129,7 @@ def daily(reports, ledger):
         seen.add(key)
         latest[day] = count(flow.get("backlog_after"))
         for counts, field in ((discoveries,"newly_discovered_unique"), (arrivals,"new_assessment_eligible"),
+                              (entries,"queue_arrivals"), (exits,"queue_departures"),
                               (completions,"completed_assessments"),
                               (attempts,"attempted_assessments")):
             n = count(flow.get(field))
@@ -142,6 +145,7 @@ def daily(reports, ledger):
         reconciled = (used is not None and used == attempts[day] and completions[day] is not None
                       and completions[day] <= used)
         result.append(dict(day=day, queued=end, growth=net, arrivals=arrivals[day], discovered=discoveries[day],
+                           queue_arrivals=entries[day], departures=exits[day],
                            attempts=attempts[day], budget_debits=used, completed=completions[day], reconciled=reconciled))
     return result
 
@@ -240,6 +244,7 @@ def render(data, navigation):
     template = Template((Path(__file__).parent/"templates/coverage.html").read_text())
     from paper_scout.radar_metrics import render_radar
     return template.substitute(navigation=navigation, asof=data["as_of_utc"], grids="".join(grids),
+        workflow_history=workflow_history.render(data.get("workflow_history")),
         radar=render_radar(data.get("radar")),
         rows="".join(rows), daily="".join(daily_rows) or '<tr><td colspan="8">No daily reports available</td></tr>',
         **render_operations(data["operations"]), **render_latency(data["latency"]),
@@ -250,6 +255,7 @@ def publish(root, entries, state_path, today, navigation, queue_available, *, sn
     folder = Path("reports/paper_scout")
     reports = flow_reports(folder,today)
     data = measure(entries,state_path,today,reports,queue_available,folder,snapshot=snapshot)
+    data["workflow_history"] = workflow_history.load(folder / "workflow-history.json")
     if observations is not None and snapshot:
         from paper_scout.radar_metrics import metrics
         data["radar"] = metrics(observations, state_path, snapshot, data)

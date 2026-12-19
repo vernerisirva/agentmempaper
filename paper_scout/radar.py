@@ -1,6 +1,6 @@
 """Publish discovery-only notes independently from the existing feed and scientific gate."""
 from contextlib import ExitStack
-from datetime import date
+from datetime import UTC, date
 import json
 import os
 from pathlib import Path
@@ -9,8 +9,9 @@ from types import SimpleNamespace
 
 import jsonschema
 
-from paper_scout import preliminary, reading
+from paper_scout import preliminary, reading, subject_tiers
 from paper_scout.coverage_operations import COMPLETED, _time
+from paper_scout.radar_digest import daily_digest, manuscript_url
 from paper_scout.evidence_context import digest, resolve_evidence_ids
 from paper_scout.preliminary_pilot import candidate, exclusion_index, readonly
 from paper_scout.promotion_gate import request_payload
@@ -73,6 +74,12 @@ def from_science(record, public, status):
                   method=primary["method_assessment"], findings=primary["evaluation_assessment"],
                   support=primary["claim_evidence_alignment"], limitations=primary["limitations"],
                   problem="From the title · " + public["title"], evidence=[preliminary.excerpt(b) for b in blocks[:3]])
+    if status in COMPLETED:
+        result["screen_confidence"] = assessment.confidence
+    revision = re.fullmatch(r"https://arxiv\.org/pdf/([0-9]{4}\.[0-9]{4,5}v[1-9][0-9]*)(?:\.pdf)?",
+                            assessment.full_text_url or "")
+    if revision and manuscript_url(public["canonical_id"], revision[1]):
+        result["revision"] = revision[1]
     second = receipt.get("adjudicator")
     if second:
         _eligible_blocks(ctx, second)
@@ -100,7 +107,12 @@ def from_pilot(db, public):
             or preliminary.request(source)[0] + "-" + owner != reference):
         raise ValueError("mismatched discovery review")
     result = preliminary.parse(source, json.loads(response))
-    result.update(origin="pilot", revision=revision)
+    origin = "pilot"
+    if "origin" in {r[1] for r in db.execute("PRAGMA table_info(discovery_notes_v1)")}:
+        origin, = db.execute("SELECT origin FROM discovery_notes_v1 WHERE reference=?", (reference,)).fetchone()
+        if origin not in ("pilot", "preliminary"):
+            raise ValueError("unrecognized preliminary provenance")
+    result.update(origin=origin, revision=revision)
     return result, stamp
 
 
@@ -122,6 +134,7 @@ def lookup(public, status, dbs, pilot):
 
 def build(root, entries, snapshot, state_root, *, publish_notes):
     """Read only allowlisted identities. No scientific result from reserved units enters Radar."""
+    snapshot = snapshot.astimezone(UTC)
     index, blocked, dbs, pilot_keys = {}, set(), [], set()
     papers, observations = [], []
     with ExitStack() as stack:
@@ -141,9 +154,13 @@ def build(root, entries, snapshot, state_root, *, publish_notes):
             if status == "historical":
                 status = "details"
             suggestions = reading.recommend(entry["title"], entry["radar_abstract"], entry["topics"])
+            subject = subject_tiers.classify(entry["title"], entry["radar_abstract"], entry["topics"])
             seen = _time(entry["first_seen_at"])
             row = dict(title=entry["title"], detail=detail, seen=seen.date().isoformat() if seen else "",
-                       published=_day(entry.get("publication_date")), status=status,
+                       seen_at=seen.isoformat() if seen else "",
+                       published=_day(entry.get("original_publication") or entry.get("publication_date")),
+                       status=status,
+                       tier=subject["tier"], tier_reasons=subject["tier_reasons"],
                        **{k: suggestions[k] for k in ("priority", "topics", "reasons")})
             stamp = None
             if allowed and (status in COMPLETED or
@@ -159,7 +176,8 @@ def build(root, entries, snapshot, state_root, *, publish_notes):
                         if not stamp or stamp > snapshot:
                             raise ValueError("invalid review time")
                         review.setdefault("opportunity", suggestions["opportunity"])
-                        review.update(date=stamp.date().isoformat(), reading=suggestions["reading"],
+                        review.update(date=stamp.date().isoformat(), reviewed_at=stamp.isoformat(),
+                                      reading=suggestions["reading"],
                                       relevance=suggestions["relevance"])
                         if not all(isinstance(review[k], str) and review[k].strip() for k in preliminary.FIELDS):
                             raise ValueError("missing fields")
@@ -167,13 +185,31 @@ def build(root, entries, snapshot, state_root, *, publish_notes):
                 except (KeyError, ValueError, TypeError, IndexError, AttributeError, OSError, jsonschema.ValidationError):
                     # An unverifiable observation is absent, never a negative judgment.
                     stamp = None
+            if allowed:
+                url = manuscript_url(key, row.get("review", {}).get("revision"))
+                if url:
+                    row["manuscript"] = url
             papers.append(row)
-            observations.append((status, seen, stamp, bool(row.get("review", {}).get("second"))))
-    return dict(as_of=snapshot.date().isoformat(), directions=reading.DIRECTIONS,
-                priorities=reading.PRIORITIES, papers=papers), observations
+            shown = row.get("review", {})
+            assessed = None
+            if allowed and status in COMPLETED:
+                assessed = _time(entry.get("assessed_at"))
+                if not assessed and shown.get("origin") == "production":
+                    assessed = stamp
+            observations.append((status, seen, stamp, bool(shown.get("second")), row["tier"],
+                                 row["published"], detail, shown.get("origin"), assessed))
+    data = dict(as_of=snapshot.date().isoformat(), snapshot_utc=snapshot.isoformat(),
+                directions=reading.DIRECTIONS, priorities=reading.PRIORITIES, papers=papers)
+    if publish_notes:
+        data.update(daily_digest(papers, snapshot.date(), root / "data/radar.json"))
+    return data, observations
 
 
-def publish(root, entries, snapshot, state_path, navigation):
+def publish(root, entries, snapshot, state_path, navigation, *, partial=False):
+    # build-site runs before the final cross-track build-feed. A partial set
+    # cannot retire past selections or establish a new daily digest.
+    if partial and (root / "data/radar.json").is_file() and (root / "radar.html").is_file():
+        return None
     path = Path(state_path).resolve()
     enabled = os.environ.get("PAPER_SCOUT_RADAR_NOTES") == preliminary.VERSION
     data, observations = build(root, entries, snapshot, path.parent.parent, publish_notes=enabled)

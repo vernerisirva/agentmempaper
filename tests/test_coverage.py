@@ -19,6 +19,15 @@ def flow(day, after, attempts=4, completed=3, run="a"):
 
 
 class CoverageTests(unittest.TestCase):
+    def test_movements_require_complete_observations(self):
+        day = TODAY.isoformat()
+        observed = dict(flow(day, 7), queue_arrivals=3, queue_departures=2)
+        row = daily([observed], {day: 4})[0]
+        self.assertEqual((row["arrivals"], row["queue_arrivals"], row["departures"]), (1, 3, 2))
+        mixed = daily([observed, flow(day, 8, run="b")], {day: 8})[0]
+        self.assertIsNone(mixed["queue_arrivals"])
+        self.assertIsNone(mixed["departures"])
+
     def test_scans_overlap_and_counts_are_never_extrapolated(self):
         day = "2026-02-10"
         result = dict(route=day, retrieved_unique=100, available=100, screened=100, raw=100,

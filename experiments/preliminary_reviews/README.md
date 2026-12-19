@@ -186,3 +186,31 @@ dispatches, unchanged prior scientific records and protected aliases, a safe
 rollback and sufficient production capacity. Monitor live Tier 1 waiting
 cohorts including unresolved papers. Keep the existing stronger scientific
 validation protocol unchanged.
+
+## December 19 execution record
+
+The frozen sample uses 76 complete manuscripts from a pool of 435, with
+25, 25 and 26 per subject tier. There were no eligible peripheral papers.
+Five previously unassessed sources were included. The matched twelve contain
+four papers in each subject tier. The audit sample includes 24 primary outputs.
+The frozen panel and full wire commitments are pinned in the runner and
+provider ledger respectively. The private snapshot contains all source
+bindings. No source text or reviewer forms belong in the repository.
+
+Ordinary operation remains capped at 300 shared slots. On December 19 UTC
+only, 57 settled scientific starts and 241 prior non-study slots were already
+charged. The 100 frozen single-attempt tasks may use the remaining capacity
+up to a combined 398. No other request can use this allowance. The ordinary
+walk had already stopped on its next-call OpenRouter ceiling. The 109-case
+prompt proxy predicted about $3.81 additional Google use and the previous
+mini and nano trials suggested $0.44 for the comparisons. Provider time from
+the measured reference cases was about 12 minutes before checkpoint overhead.
+These estimates inform feasibility only. They never authorize a dispatch.
+
+The full initial wire reservations would require $7.45 Gemini and $1.50
+OpenAI. Use at most 28 new tasks per checkpoint, recomputing actual residual
+headroom after each settled group. An offline transaction replay on a copy
+of generation 54 reached 398 under all monetary caps. Only the authenticated
+single writer with a freshly verified generation may send. Keep unacknowledged
+submissions on hold. The original controller, scientific models and frozen
+selective experiment do not take part in the study.

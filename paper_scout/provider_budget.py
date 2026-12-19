@@ -6,6 +6,7 @@ OpenRouter keeps its existing authoritative day counter and server-side caps.
 from contextlib import closing
 from datetime import date
 from decimal import Decimal
+from hashlib import sha256
 import json
 import math
 import sqlite3
@@ -18,6 +19,22 @@ LIMIT = {"google": 10 * USD, "openai": 5 * USD, "openrouter": 3 * USD}
 TOTAL = 18 * USD
 MINI = "gpt-5.4-mini-2026-03-17"
 NANO = "gpt-5.4-nano-2026-03-17"
+
+# One closed, predeclared study after the December 19 scientific walk. Only
+# the 100 exact wire payloads in the frozen set can use this allocation.
+STUDY_DAY = date(2026, 12, 19)
+STUDY_SET = "1800eeaec734aacf8884b7e1763306b718b4979517a32a9e7f3f3bf50ecbf875"
+STUDY_DAY_LIMIT = 398
+
+
+def study_limit(day, reference, payload, refs):
+    wire = json.dumps(payload, sort_keys=True).encode("ascii")
+    if (len(refs) != 100 or len(set(refs)) != 100 or reference not in refs
+            or any(len(r) != 77 or not r.startswith("notes-study1-") or "\n" in r for r in refs)
+            or reference != "notes-study1-" + sha256(wire).hexdigest()
+            or sha256("\n".join(sorted(refs)).encode()).hexdigest() != STUDY_SET):
+        raise CostCeilingExceeded("unrecognized_experiment")
+    return STUDY_DAY_LIMIT if day == STUDY_DAY else MAX_PAPERS_PER_DAY
 
 
 def prices(provider, model, day):
@@ -119,7 +136,7 @@ class ProviderLedger:
             db.execute("BEGIN IMMEDIATE")
             self.reserve_in_transaction(db, reference, provider, payload, benchmark=benchmark, batch=batch)
 
-    def reserve_in_transaction(self, db, reference, provider, payload, *, benchmark, batch):
+    def reserve_in_transaction(self, db, reference, provider, payload, *, benchmark, batch, study_refs=None):
         """For atomic staging of all commitments and a batch identity."""
         if not db.in_transaction:
             raise ValueError("reservation requires an active write transaction")
@@ -128,7 +145,20 @@ class ProviderLedger:
         if daily_budget.utc_day() != self.day:
             raise CostCeilingExceeded("daily_reservation_expired")
         used = _totals(db, self.day)
-        if benchmark and attempts + daily_budget.benchmark_attempts(db, self.day) >= MAX_PAPERS_PER_DAY:
+        limit = MAX_PAPERS_PER_DAY
+        if study_refs is not None:
+            if not benchmark or batch or (self.day == STUDY_DAY and (attempts != 57 or router < 2.54)):
+                raise CostCeilingExceeded("study_requires_settled_production")
+            limit = study_limit(self.day, reference, payload, study_refs)
+            if self.day == STUDY_DAY:
+                placeholders = ",".join("?" for _ in study_refs)
+                prior, = db.execute(f"""SELECT COUNT(*) FROM operational_provider_calls
+                      WHERE benchmark=1 AND (day=? OR ended=? OR debit IS NULL)
+                      AND reference NOT IN ({placeholders})""",
+                      (str(self.day), str(self.day), *study_refs)).fetchone()
+                if prior != 241:
+                    raise CostCeilingExceeded("study_day_counter_changed")
+        if benchmark and attempts + daily_budget.benchmark_attempts(db, self.day) >= limit:
             raise CostCeilingExceeded("daily_paper_limit_reached")
         if used.get(provider, 0) + maximum > LIMIT[provider]:
             raise CostCeilingExceeded(provider + "_projection_exceeds_ceiling")

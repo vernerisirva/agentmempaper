@@ -516,6 +516,8 @@ def _operational_assess(args: argparse.Namespace, parser: argparse.ArgumentParse
         metrics.tracks = {track: summary.to_dict() for track, summary in summaries.items()}
         metrics.budget = budget.to_dict()
         record = metrics.to_dict()
+        if budget.ledger is not None:
+            record["provider_ledger"] = budget.ledger.report(budget)
         from paper_scout.operational_run import audit_history
         try:
             record["adjudication"]["cumulative_audit"] = audit_history(
@@ -558,7 +560,7 @@ def _operational_assess(args: argparse.Namespace, parser: argparse.ArgumentParse
     if not selected and not owner:
         return finish(0)
     if not owner and not os.getenv("GITHUB_ACTIONS"):
-        owner = daily_budget.reserve_day(path, day, {alias for c in selected for alias in c.identities})
+        print("::warning::Live manual assessment requires a persisted reservation. Use workflow_dispatch.")
     if not owner:
         budget._stop("daily_reservation_unavailable")
         metrics.nominees_not_walked = len(selected)
@@ -569,6 +571,8 @@ def _operational_assess(args: argparse.Namespace, parser: argparse.ArgumentParse
         budget.prior_daily_attempts = daily_budget.attempts_used(path, day)
         budget.prior_daily_spend_usd = prior
         budget.reservation_day = day
+        from paper_scout.provider_budget import ProviderLedger
+        budget.ledger = ProviderLedger(path, day, owner)
         if selected:
             # This read-only provider counter also covers the first deployment
             # day, before any spend was recorded in the local ledger.
@@ -589,11 +593,14 @@ def _operational_assess(args: argparse.Namespace, parser: argparse.ArgumentParse
         token = active_run_budget.set(budget)
         try:
             _assess_selected(selected, configs, budget, metrics, summaries)
+            if budget.primary_block and not budget.stopped_reason:
+                budget._stop(budget.primary_block)
         finally:
             active_run_budget.reset(token)
         daily_budget.settle_day(path, day, owner, budget.prior_daily_spend_usd,
                                 budget.openrouter_spend_usd, daily_budget.utc_day(), budget.total_assessed,
-                                hold=bool(metrics.unknown_cost_calls or metrics.unattributed_calls))
+                                hold=bool(metrics.unknown_cost_calls or metrics.unattributed_calls
+                                          or budget.stopped_reason == "unknown_model_cost"))
     except Exception as exc:  # noqa: BLE001 - the metrics record must survive any failure.
         logging.getLogger(__name__).warning("Operational assessment run aborted: %s", type(exc).__name__)
         metrics.technical_failures += 1
@@ -657,6 +664,10 @@ def _assess_selected(selected, configs, budget, metrics, summaries=None) -> None
         prefer_backlog = (budget.prior_daily_attempts + budget.total_assessed) % 4 == 0
         lane = (backlog or recent) if prefer_backlog else (recent or backlog)
         candidate = lane.popleft()
+        if budget.primary_block and candidate.retry.reason != "adjudication_deferred":
+            # A stored Gemini pass can still receive a blind DeepSeek review.
+            note_not_walked(candidate, budget.primary_block)
+            continue
         if candidate.track in consumed:
             # Finished, for the reason recorded when it finished.
             note_not_walked(candidate, consumed[candidate.track])

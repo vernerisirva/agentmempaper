@@ -7,12 +7,10 @@ first real assessment rather than at configuration time. This probe asks the que
 directly, with a trivial fixed prompt: no manuscript, no scientific content and no
 stored row, so it evaluates nothing and writes nothing.
 
-It makes live calls and therefore costs allocation or money, so it is an explicit
-operator step, never part of a run. Use it after any change to the response schema,
-and before relying on a new gate version in production.
+Live checks use a reserved assessment pilot. The legacy --live option fails
+closed so existing operator scripts cannot dispatch unmetered calls.
 
     python3 .github/scripts/probe_promotion_schema.py            # report the payloads
-    python3 .github/scripts/probe_promotion_schema.py --live     # send them
 
 Exits non-zero if a provider rejects the schema or omits a required field.
 """
@@ -21,7 +19,6 @@ import json
 from pathlib import Path
 import sys
 import urllib.error
-import urllib.request
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
@@ -54,11 +51,7 @@ class _Context:
 
 
 def send(settings, body):
-    request = urllib.request.Request(
-        settings.base_url + '/chat/completions', json.dumps(body).encode(),
-        {'Authorization': 'Bearer ' + settings.api_key, 'Content-Type': 'application/json'})
-    with urllib.request.urlopen(request, timeout=120) as response:
-        return json.loads(response.read())
+    raise RuntimeError("use the reserved assessment pilot for live validation")
 
 
 def probe(role, settings, live):
@@ -71,7 +64,7 @@ def probe(role, settings, live):
     try:
         response = send(settings, body)
     except urllib.error.HTTPError as exc:
-        return f'{settings.provider}/{role}: HTTP {exc.code} {exc.read()[:300]!r}'
+        return f'{settings.provider}/{role}: HTTP {exc.code}'
     except Exception as exc:  # noqa: BLE001 - a probe reports, it does not raise.
         return f'{settings.provider}/{role}: {type(exc).__name__}: {exc}'
     if response.get('model') != settings.model:
@@ -101,7 +94,7 @@ def probe(role, settings, live):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--live', action='store_true',
-                        help='actually send the probes (costs allocation or money)')
+                        help='retired, use the reserved assessment pilot')
     args = parser.parse_args(argv)
     print(f'gate {GATE_VERSION}, contract {INDEPENDENCE_CONTRACT}')
     settings = settings_from_env()
@@ -113,7 +106,7 @@ def main(argv=None):
     failures = [f for f in (probe(role, role_settings, args.live) for role, role_settings
                             in zip(('primary', 'adjudicator'), settings)) if f]
     if not args.live:
-        print('\nnot sent; pass --live to send these payloads')
+        print('\nnot sent; use the reserved assessment pilot')
         return 0
     for failure in failures:
         print(f'  {failure}')

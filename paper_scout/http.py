@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from http.client import IncompleteRead
+from contextvars import ContextVar
 from email.utils import parsedate_to_datetime
 from datetime import UTC, datetime
 import json
@@ -24,7 +25,20 @@ class _NoRedirect(HTTPRedirectHandler):
         return None
 
 
-_post = build_opener(_NoRedirect).open
+_send = build_opener(_NoRedirect).open
+paid_endpoint = ContextVar("paid_endpoint", default=None)
+
+
+class UnreservedInference(RuntimeError):
+    """Local refusal before opening a provider connection."""
+
+
+def _post(request, timeout):
+    # Legacy classification, reassessment and archived tools must never
+    # reach a live chat endpoint outside the protected operational path.
+    if paid_endpoint.get() != request.full_url:
+        raise UnreservedInference("live inference requires a reserved provider request")
+    return _send(request, timeout=timeout)
 
 
 class HttpRequestError(RuntimeError):

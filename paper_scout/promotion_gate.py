@@ -13,7 +13,7 @@ from urllib.parse import urlsplit
 import uuid
 
 from paper_scout.evidence_context import build_evidence_context, digest
-from paper_scout.http import HttpClient, HttpRequestError
+from paper_scout.http import HttpClient, HttpRequestError, UnreservedInference, paid_endpoint
 from paper_scout.operational_preflight import active_run_budget, CostCeilingExceeded
 from paper_scout.promotion_protocol import (
     ASSESSMENT_VERSION, GATE_VERSION, INDEPENDENCE_CONTRACT, PRIMARY_MODEL,
@@ -36,7 +36,7 @@ MAX_OUTPUT_TOKENS = 4096
 GOOGLE_REASONING_EFFORT = "low"
 # Ceiling rates checked against public provider endpoints; no tools/cache writes.
 # OpenRouter enforces these server side. Google's endpoint has no equivalent
-# price-cap parameter, so Gemini spend is bounded by its own allocation instead.
+# price-cap parameter, so its per-call commitment uses reviewed standard rates.
 PRICE_LIMITS = {'deepseek/deepseek-v4-pro-0813': (1.65, 4.95),
                 'anthropic/claude-sonnet-4.6': (3.3, 16.5),
                 'anthropic/claude-opus-4.6': (5.5, 27.5)}
@@ -202,13 +202,12 @@ No previous adjudication is supplied; do not infer or preserve its conclusion.
 def _billing(provider, usage):
     """Record what the provider actually reported; never invent a monetary cost.
 
-    OpenRouter reports a per-call charge. Google's endpoint reports tokens only,
-    so the charge is attributed to the allocation rather than guessed.
+    A token count alone cannot identify how a charge was funded.
     """
     if usage.get('cost_usd') is not None:
         return {'source': provider, 'basis': 'provider_reported', 'cost_usd': usage['cost_usd']}
     return {'source': provider, 'cost_usd': None,
-            'basis': 'covered_by_msc_allocation' if provider == 'google' else 'unknown',
+            'basis': 'unknown',
             'billing_cost': 'UNKNOWN'}
 
 
@@ -270,12 +269,25 @@ class _RejectedResponse(HttpRequestError):
 def call_model(role, settings, context, payload, client, calls, run_id, *, final_attempt=True):
     budget = active_run_budget.get()
     _check_dispatch(budget, role, settings, calls, payload)
+    ledger = budget.ledger if budget is not None else None
+    commitment = None
+    if ledger and settings.provider == "google":
+        commitment = uuid.uuid4().hex
+        try:
+            ledger.reserve(commitment, "google", payload)
+        except CostCeilingExceeded as exc:
+            budget.primary_refusals += 1
+            if str(exc) != "google_projection_exceeds_ceiling" or budget.primary_refusals >= 4:
+                budget.primary_block = str(exc)
+            raise
     call = {'kind': role, 'model': settings.model, 'provider': settings.provider,
             'context_id': context.context_id,
             'attempt': 1 + sum(c['kind'] == role for c in calls),
             'status': 'failed', 'usage': _reported_usage({}),
             'request_sha256': digest(json.dumps(payload, ensure_ascii=False, sort_keys=True))}
     call['billing'] = _billing(settings.provider, call['usage'])
+    if commitment:
+        call['budget_reference'] = commitment
     calls.append(call)
     timed = settings.provider == 'openrouter' and budget is not None
     started = monotonic() if timed else None
@@ -296,6 +308,10 @@ def call_model(role, settings, context, payload, client, calls, run_id, *, final
             raw = _post(settings, payload, client)
             retry = 'connection_retry_received_response'
         return _validate_response(role, settings, context, raw, call, run_id)
+    except UnreservedInference as exc:
+        calls.pop()
+        timed = False
+        raise CostCeilingExceeded("unreserved_inference") from exc
     except _ContentRejection:
         category = 'content_rejected'
         raise
@@ -315,6 +331,11 @@ def call_model(role, settings, context, payload, client, calls, run_id, *, final
             call['retry_after_seconds'] = int(exc.retry_after_seconds)
         if settings.provider == 'openrouter':
             _record_router_error(call, data, payload)
+        else:
+            call["usage"] = _reported_usage(data)
+            call["billing"] = _billing(settings.provider, call["usage"])
+            if "model" in data and data["model"] != settings.model:
+                call["model_mismatch"] = True
         category = ('no_endpoints' if call['error_kind'] == 'no_endpoints' else
                     classify(exc.status_code, data.get('error'), settings.provider))
         raise
@@ -334,6 +355,13 @@ def call_model(role, settings, context, payload, client, calls, run_id, *, final
         category = 'invalid_response'
         raise
     finally:
+        if commitment:
+            try:
+                ledger.settle(commitment, call["usage"], unsent=not any(c is call for c in calls),
+                              wrong_model=call.get("model_mismatch", False))
+            except Exception:
+                budget.stop_for_unknown_cost()
+                raise
         if timed:
             budget.record_router_response(call, monotonic() - started)
         stop = health.observe(call, context, payload, category, retry, final_attempt=final_attempt)
@@ -342,8 +370,13 @@ def call_model(role, settings, context, payload, client, calls, run_id, *, final
 
 
 def _post(settings, payload, client):
-    return client.post_json(settings.base_url + '/chat/completions', payload,
-                            headers={'Authorization': 'Bearer ' + settings.api_key})
+    endpoint = settings.base_url + '/chat/completions'
+    budget = active_run_budget.get()
+    token = paid_endpoint.set(endpoint if budget and budget.ledger else None)
+    try:
+        return client.post_json(endpoint, payload, headers={'Authorization': 'Bearer ' + settings.api_key})
+    finally:
+        paid_endpoint.reset(token)
 
 
 def _validate_response(role, settings, context, raw, call, run_id):
@@ -358,12 +391,16 @@ def _validate_response(role, settings, context, raw, call, run_id):
             if isinstance(value, str) and re.fullmatch(r'[\w .:/-]{1,128}', value):
                 call['openrouter_' + field] = value
     error = response.get("error")
+    if "model" in response and response["model"] != settings.model:
+        call["model_mismatch"] = True
     if isinstance(error, dict):
         call['provider_reason'] = safe_reason(error)
         code = str(error.get('code', ''))
         if re.fullmatch('[45][0-9]{2}', code):
             call['provider_code'] = int(code)
         raise _RejectedResponse(settings, classify(call.get('provider_code', 200), error, settings.provider))
+    if not error and response.get('model') != settings.model:
+        call["model_mismatch"] = True
     if error or response.get('model') != settings.model:
         raise ValueError('provider error or wrong returned model')
     choices = response.get('choices')
@@ -568,7 +605,7 @@ def assess_promotion(candidate, selected, seed, mode, http=None):
             # before the primary is requested.
             preview = request_payload('adjudicator', adjudicator_settings, context, selected.coverage)
             budget.check_openrouter_request([], preview)
-        # Under the conditional gate the primary is covered by the Gemini allocation, and
+        # Under the conditional gate the primary has its own cost commitment, and
         # whether the paid adjudication fits is decided at its own dispatch, after the
         # primary has decided whether one is needed; a pass that cannot be adjudicated
         # yet is deferred, not lost.

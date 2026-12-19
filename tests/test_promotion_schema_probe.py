@@ -43,7 +43,11 @@ class ProbeTests(unittest.TestCase):
         self.assertEqual(code, 0)
         self.assertIn(GATE_VERSION, output)
         self.assertIn(INDEPENDENCE_CONTRACT, output)
-        self.assertIn('pass --live to send', output)
+        self.assertIn('use the reserved assessment pilot', output)
+
+    def test_unreserved_probe_cannot_dispatch(self):
+        with self.assertRaisesRegex(RuntimeError, 'reserved'):
+            probe_promotion_schema.send(None, {})
 
     def test_it_carries_the_production_schema_and_no_scientific_content(self):
         sent = []

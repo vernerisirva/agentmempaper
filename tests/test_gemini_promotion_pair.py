@@ -347,7 +347,7 @@ class ProvenanceTests(unittest.TestCase):
         # Google reports no charge, so the cost is attributed, never invented.
         self.assertIsNone(primary['usage']['cost_usd'])
         self.assertIsNone(primary['billing']['cost_usd'])
-        self.assertEqual(primary['billing']['basis'], 'covered_by_msc_allocation')
+        self.assertEqual(primary['billing']['basis'], 'unknown')
         self.assertEqual(primary['billing']['billing_cost'], 'UNKNOWN')
         self.assertEqual(adjudicator['usage']['cost_usd'], 0.0042)
         self.assertEqual(adjudicator['billing']['basis'], 'provider_reported')

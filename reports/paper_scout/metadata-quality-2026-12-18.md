@@ -6,11 +6,11 @@
 - **First-seen sort fallbacks:** 10
 - **Low-confidence date fields:** 6
 - **Highly relevant without exact date:** 4
-- **Biological/cognitive high-relevance risks:** 13
+- **Biological/cognitive high-relevance risks:** 15
 - **Highly relevant with generic/peripheral reasons:** 0
 - **Future or imprecise source dates:** 9
 - **Persistent-memory reason without explicit memory evidence:** 0
-- **High-scoring agentic-AI papers without explicit memory evidence:** 121
+- **High-scoring agentic-AI papers without explicit memory evidence:** 130
 - **Maybe papers with core memory phrases:** 59
 
 ## Year-Only Publication Dates
@@ -61,6 +61,7 @@
 
 ## Biological/Cognitive High-Relevance Risks
 
+- **PsyBer-Agent: A Psychology-Driven User Agent for Recommender Systems** — relevant, 2026-09-26, precision=day, source=arxiv
 - **The Duty to Remember Memory: the DORY Unified SKOS Thesaurus of Memory Definitions** — relevant, 2026-12-16, precision=day, source=arxiv
 - **More Agents, More Echo: Why LLM Multi-Agent Systems Overlook What Only One Agent Knows** — relevant, 2026-12-15, precision=day, source=huggingface
 - **Evaluating MLLM Self-Awareness via Sensorimotor Agency Matching** — relevant, 2026-12-15, precision=day, source=arxiv
@@ -71,6 +72,7 @@
 - **How Well Does AI Peer Review Work? A Benchmark Built from 100 Planted Errors** — relevant, 2026-11-09, precision=day, source=arxiv
 - **HiMEM: Hippocampus-Inspired Memory Consolidation, Pruning, and Composition for Vision-Language-Action Models in 3D Scenes** — relevant, 2026-11-06, precision=day, source=openalex
 - **Representational drift in a code model: behaviour settles, which neurons carry it does not** — relevant, 2026-11-06, precision=day, source=arxiv
+- **Hippocampal consolidation without replay in fully fine-tuned networks** — relevant, 2026-11-01, precision=day, source=arxiv
 - **Synthetic Intelligence Requires Exact Memory: A Dual-Layer Architecture for Trustworthy Agency** — relevant, 2026-10-20, precision=day, source=openalex
 - **Consolidation Without Weights: What the Complementary Learning Systems Analogy Licenses in LLM Agent Memory, and Why the Systems That Borrow Its Name Do Not Inherit Its Guarantee** — relevant, 2026-09-11, precision=day, source=openalex
 - **ZenBrain: Neuroscience-Inspired Agent Memory Library for LLM Agents** — relevant, 2026-09-02, precision=day, source=openalex
@@ -100,6 +102,10 @@
 - **Measurement Is Not Enough: Causal Verification of Agentic AI Responsibility** — relevant, 2026-12-17, precision=day, source=arxiv
 - **EVidRL: Efficient Long-Video Reinforcement Learning through Cross-Stage Execution Orchestration** — relevant, 2026-12-17, precision=day, source=arxiv
 - **One Intent, Many Machines: Context-Grounded, Closed-Loop LLM Orchestration of Heterogeneous Endpoint Fleets Through AI-Free Agents** — relevant, 2026-12-16, precision=day, source=arxiv
+- **RecGroupMemory: Feedback-Aware Cohort Memory for E-Commerce Recommendation** — relevant, 2026-11-02, precision=day, source=arxiv
+- **Energy-Based Policy Orchestration** — relevant, 2026-11-02, precision=day, source=arxiv
+- **CHATDIFY: Automating End-to-End Dify Workflow Synthesis from Natural Language via Multi-Agent Collaboration** — relevant, 2026-11-01, precision=day, source=arxiv
+- **Trust the Brand, Lose Control: How Identity Hijacks LLM Agent Orchestration** — relevant, 2026-09-26, precision=day, source=arxiv
 - **Navigating the Risks: A Survey of Security and Privacy Threats in LLM-Based Agents** — relevant, 2026-12-16, precision=day, source=openalex
 - **The Resource That Is Not on the List: Human Attention in an Operating System Layer for Agentic AI** — relevant, 2026-12-16, precision=day, source=arxiv
 - **Reward is All You Need for Adversarial Evaluation and Hardening of Agentic AI Systems** — relevant, 2026-12-16, precision=day, source=arxiv
@@ -143,10 +149,6 @@
 - **PvP: Intent-Conditioned Anomaly Detection Against Tool Poisoning Attacks in Agentic AI** — relevant, 2026-12-03, precision=day, source=arxiv
 - **O-JAT: Object-centric Reasoning-Action-Observation Joint Agentic Training for Video Understanding** — relevant, 2026-12-03, precision=day, source=huggingface
 - **Trace-Aligned Diagnostics for Agentic AI Pipelines** — relevant, 2026-12-03, precision=day, source=arxiv
-- **A Traceable, Machine-Checkable RACI Matrix for the Lifecycle of Predictive, Generative and Agentic AI Systems** — relevant, 2026-12-03, precision=day, source=arxiv
-- **When Small Tool-Using Agents Flag a Corrupted Result Yet Act On It:A Knowledge--Action Gap on Tabular and SQL Tools** — relevant, 2026-12-03, precision=day, source=arxiv
-- **Agentic AI over Edge-Cloud Networks: Task-Centric Microservice Orchestration under Communication Constraints** — relevant, 2026-12-03, precision=day, source=arxiv
-- **Cheap Date? Measuring The Cost of Agentic AI Romance Scams** — relevant, 2026-12-03, precision=day, source=arxiv
 
 ## Maybe Papers With Core Memory Phrases
 

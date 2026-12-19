@@ -9,6 +9,7 @@ from math import ceil
 from statistics import median
 
 from paper_scout.promotion_protocol import MODEL_PROVIDERS
+from paper_scout.workload import experimental, label as workload_label, scientific_origin
 
 
 PROVIDERS = {"google": "Google", "openai": "OpenAI", "openrouter": "OpenRouter"}
@@ -104,19 +105,32 @@ def _runs(folder, days):
     """Only back up a flow observation with reports from the same UTC reservation day."""
     by_day = defaultdict(dict)
     if folder:
+        # A finite inventory verified against Actions and the local recovery log.
+        # Do not rewrite original reports or guess a trigger from the run date.
+        try:
+            history = json.loads((folder / "verified-workloads.json").read_text())
+        except (OSError, ValueError, RecursionError):
+            history = {}
+        if not isinstance(history, dict):
+            history = {}
         for path in folder.glob("operational-metrics-*.json"):
             day = path.name.removeprefix("operational-metrics-")[:10]
             if day not in days:
                 continue
             try:
                 run = json.loads(path.read_text())
+                if experimental(run):
+                    continue
                 start, end = _time(run["started_at"]), _time(run["completed_at"])
                 if (start and end and start <= end and start.date().isoformat() == end.date().isoformat()
                         == run["budget"]["reservation_day_utc"] == day):
                     # The per-manuscript selection history dominates the size of
                     # a report. Retain only the summaries needed across runs.
+                    origin = scientific_origin(run.get("origin", history.get(path.name)),
+                                               path.stem.removeprefix(f"operational-metrics-{day}-"))
                     run = {key: run.get(key) for key in ("budget", "assessment", "adjudication",
                                                         "cost", "preflight", "provider_ledger")}
+                    run["origin"] = origin
                     # Only one writer may own a reservation. Conflicting copies are ambiguous.
                     runs = by_day[day]
                     if runs.setdefault(start, run) != run:
@@ -242,7 +256,10 @@ def _outcomes(row, reports):
     mismatches = _total([_count(runs, "adjudication", key) for key in ("audit_disagreements", "adjudicator_vetoes")])
     if dual is None or dual > row["completed"] or (mismatches is not None and mismatches > dual):
         dual = mismatches = None
-    return dict(day=row["day"], completed=row["completed"], promoted=promoted,
+    workloads = [dict(origin=r["origin"], attempts=r["assessment"]["papers_attempted"],
+                      completed=r["assessment"]["papers_successfully_assessed"],
+                      promoted=r["assessment"]["promoted"]) for r in runs]
+    return dict(day=row["day"], completed=row["completed"], promoted=promoted, workloads=workloads,
                 promotion_rate=_ratio(promoted, row["completed"]), dual=dual, disagreements=mismatches,
                 disagreement_rate=_ratio(mismatches, dual), technical=_count(runs, "assessment", "technical_failures"),
                 deferred=_count(runs, "adjudication", "adjudications_deferred"), providers=providers,
@@ -344,9 +361,18 @@ def render_operations(data):
         counts = [_fmt(window[key]) for key in ("reconciled_days", "attempts", "completed")]
         windows.append(_row(f'Last {window["days"]} days', counts))
 
-    outcomes, providers, budgets = [], [], []
+    outcomes, providers, budgets, workloads = [], [], [], []
     for r in data["days"]:
         day = r["day"]
+        for item in r.get("workloads", ()):
+            origin = item["origin"]
+            ref = "—"
+            if "run_id" in origin:
+                run, attempt = origin["run_id"], origin["attempt"]
+                ref = (f'<a href="https://github.com/vernerisirva/agentmempaper/actions/runs/'
+                       f'{run}/attempts/{attempt}">{run} · {attempt}</a>')
+            workloads.append(_row(day, [workload_label(origin), ref, _fmt(item["attempts"]),
+                                        _fmt(item["completed"]), _fmt(item["promoted"])]))
         basis = {"nominal": "All · estimate", "openrouter": "OpenRouter only", None: "—"}[r["cost_basis"]]
         delay = "—"
         if r["latency_n"]:
@@ -372,6 +398,7 @@ def render_operations(data):
                 budgets.append(_row(day, [label, _money(usage["limit_usd"]), _money(usage["used_usd"]),
                                         bar + _fmt(rate, ".1%"), _money(usage["remaining_usd"])]))
     return dict(windows="".join(windows),
+                workloads="".join(workloads) or '<tr><td colspan="6">No reconciled assessment reports</td></tr>',
                 outcomes="".join(outcomes) or '<tr><td colspan="11">No reconciled assessment reports</td></tr>',
                 providers="".join(providers) or '<tr><td colspan="8">No reconciled provider reports</td></tr>',
                 budgets="".join(budgets) or '<tr><td colspan="6">No daily provider ledger available</td></tr>')

@@ -517,6 +517,8 @@ def _operational_assess(args: argparse.Namespace, parser: argparse.ArgumentParse
         metrics.tracks = {track: summary.to_dict() for track, summary in summaries.items()}
         metrics.budget = budget.to_dict()
         record = metrics.to_dict()
+        from paper_scout.workload import current
+        record["origin"] = current()
         if budget.ledger is not None:
             record["provider_ledger"] = budget.ledger.report(budget)
         from paper_scout.operational_run import audit_history

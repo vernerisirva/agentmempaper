@@ -41,6 +41,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       HISTORY_ONLY: ${{ github.event.schedule == '37 14 * * 1-6' || inputs.history_only }}
+      PAPER_SCOUT_WORKLOAD: backfill
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -170,7 +171,8 @@ jobs:
         if: always()
         run: |
           {
-            echo "## Paper Scout weekly backfill"
+            echo "## Paper Scout backfill"
+            python -m paper_scout.workload
             echo
             echo '```text'
             # Each log is bounded: GitHub drops a step summary over 1 MiB.

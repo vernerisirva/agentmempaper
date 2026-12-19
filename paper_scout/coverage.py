@@ -233,16 +233,21 @@ def render(data, navigation):
     totals = {k:sum(m[k] for m in months) for k in ("scanned","incomplete","unscanned","future")}
     eta = "No estimate" if data["clearance_days"] is None else f'About {data["clearance_days"]:,} days'
     template = Template((Path(__file__).parent/"templates/coverage.html").read_text())
+    from paper_scout.radar_metrics import render_radar
     return template.substitute(navigation=navigation, asof=data["as_of_utc"], grids="".join(grids),
+        radar=render_radar(data.get("radar")),
         rows="".join(rows), daily="".join(daily_rows) or '<tr><td colspan="8">No daily reports available</td></tr>',
         **render_operations(data["operations"]), **render_latency(data["latency"]),
         update=escape(update), eta=eta, reason=escape(data["estimate_note"]), **metrics, **totals)
 
 
-def publish(root, entries, state_path, today, navigation, queue_available, *, snapshot=None):
+def publish(root, entries, state_path, today, navigation, queue_available, *, snapshot=None, observations=None):
     folder = Path("reports/paper_scout")
     reports = flow_reports(folder,today)
     data = measure(entries,state_path,today,reports,queue_available,folder,snapshot=snapshot)
+    if observations is not None and snapshot:
+        from paper_scout.radar_metrics import metrics
+        data["radar"] = metrics(observations, state_path, snapshot, data)
     (root/"data").mkdir(parents=True, exist_ok=True)
     (root/"data/coverage.json").write_text(json.dumps(data,indent=2)+"\n")
     (root/"coverage.html").write_text(render(data,navigation), encoding="utf-8")

@@ -180,6 +180,9 @@ def feed_entries(groups, trends, publication=None, broad_keys=(), attention_keys
         lane = ("recent" if lanes.intersection({"recent","trending"}) else
                 "backlog" if "backlog" in lanes else None)
         entries.append(dict(attention_keys=keys, attention_eligible=leaderboard_candidate, queue=lane,
+            radar_key=chosen["canonical_id"], radar_abstract=chosen.get("abstract_summary") or "",
+            radar_aliases={alias for _,r in group for alias in
+                           (r.get("feed_identities") or identities(r["canonical_id"]))},
             first_seen_at=first_discovery(r.get("first_seen_at") for _, r in active),
             assessed_at=quality.get("assessed_at"),
             original_publication=leaderboard_publication([r.get("original_publication") for _, r in group], keys),
@@ -329,9 +332,11 @@ def build_feed(root, state_path, as_of=None, *, allow_partial=False):
             cards="\n".join(card(row) for row in papers))
         (root / file).write_text(html, encoding="utf-8")
     from paper_scout.coverage import publish
+    from paper_scout import radar
     write_research_guide(root)
+    observations = radar.publish(root, entries, end, state_path, navigation(""))
     publish(root, entries, state_path, today, navigation(""), queue_available,
-            snapshot=end if as_of is None else None)
+            snapshot=end if as_of is None else None, observations=observations)
     if not allow_partial:
         consolidate(root, entries)
         summary = {"as_of_utc": today.isoformat(), "papers": len(entries),

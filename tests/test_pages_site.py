@@ -72,6 +72,17 @@ class PublicSiteTest(unittest.TestCase):
             self.assertEqual(json.loads(gzip.decompress(data)), [self.card])
             self.assertEqual((dest / "data/papers.csv").read_text(), "a,b")
 
+    def test_radar_compression_and_pinned_fallback(self):
+        source = b'{"papers":[]}'
+        (self.root / "data/radar.json").write_bytes(source)
+        (self.root / "radar.html").write_text('<div data-index="data/radar.json"></div>')
+        build(self.root, REV, self.pages, self.downloads)
+        self.assertFalse((self.pages / "data/radar.json").exists())
+        self.assertEqual(source, gzip.decompress((self.pages / "data/radar.json.gz").read_bytes()))
+        html = (self.pages / "radar.html").read_text()
+        self.assertIn(REV + "/docs/data/radar.json", html)
+        self.assertIn("data/radar.json.gz", html)
+
     def test_deploy_only_reproduces_compact_and_full_indexes(self):
         path = self.root / "data/papers.json"
         convert(path, for_git=True, threshold=0)

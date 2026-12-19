@@ -8,6 +8,7 @@ from decimal import Decimal
 import hashlib
 import json
 from pathlib import Path
+import re
 
 from paper_scout.config import ACTIVE_TRACKS, TRACK_SITES
 
@@ -139,6 +140,15 @@ def _compact_download(path):
         return json.dumps(obj, ensure_ascii=True, allow_nan=False, separators=(",", ":")).encode()
 
 
+def _compact_card_html(data):
+    """Keep the newline separating adjacent tags. Never normalize prose."""
+    if not data.startswith(b"<!doctype html>") or re.search(
+            rb"<(?:pre|textarea|svg|style|script|code|template|math|xmp|listing|plaintext)\b"
+            rb"|\sstyle\s*=|<!--|<[^<>]*\n[^<>]*>", data, re.I):
+        return data
+    return re.sub(rb"(?<=>)\n +(?=<)", b"\n", data)
+
+
 def check_pages_size(root, *, pack=False):
     """Measure the same complete files before persistence and in the final Pages workspace."""
     original = saved = files = 0
@@ -151,10 +161,13 @@ def check_pages_size(root, *, pack=False):
         original += size
         if size >= 1_000_000_000:
             raise ValueError("Individual file exceeds GitHub Pages capacity")
-        if not ((path.name == "papers.json" and path.parent.name == "data")
-                or (path.parent.name == "papers" and path.suffix == ".json")):
+        if path.parent.name == "papers" and path.suffix == ".html":
+            compact = _compact_card_html(path.read_bytes())
+        elif ((path.name == "papers.json" and path.parent.name == "data")
+              or (path.parent.name == "papers" and path.suffix == ".json")):
+            compact = _compact_download(path)
+        else:
             continue
-        compact = _compact_download(path)
         if len(compact) >= size:
             continue
         saved += size - len(compact)
@@ -163,7 +176,7 @@ def check_pages_size(root, *, pack=False):
             path.write_bytes(compact)
     used = original - saved
     print(f"Expanded public site: {original:,} bytes")
-    print(f"Pages payload: {used:,} bytes after saving {saved:,} bytes across {files:,} JSON files")
+    print(f"Pages payload: {used:,} bytes after saving {saved:,} bytes across {files:,} JSON and HTML files")
     if used >= 1_000_000_000:
         raise ValueError("The published site exceeds GitHub Pages capacity")
     if used >= 750_000_000:

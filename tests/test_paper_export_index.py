@@ -142,6 +142,21 @@ class PublicExportTest(unittest.TestCase):
                     check_pages_size(self.card.parent, pack=pack)
                 self.assertEqual(value, self.card.read_text())
 
+    def test_only_ordinary_card_indentation_changes(self):
+        from paper_scout.export_index import _compact_card_html
+        path = self.card.with_suffix(".html")
+        original = b'<!doctype html>\n   <p>first\n  second</p>\n    <a href="keep">next</a>'
+        expected = b'<!doctype html>\n<p>first\n  second</p>\n<a href="keep">next</a>'
+        path.write_bytes(original)
+        check_pages_size(path.parent)
+        self.assertEqual(path.read_bytes(), original)
+        check_pages_size(path.parent, pack=True)
+        self.assertEqual(path.read_bytes(), expected)
+        self.assertEqual(_compact_card_html(expected), expected)
+        for sensitive in (b"<PRE>", b"<script>", b"<svg>", b"<code>", b"<textarea>",
+                          b"<p style='white-space:pre'>", b'<div\n class="x">', b"<!-- note -->"):
+            self.assertEqual(_compact_card_html(original + sensitive), original + sensitive)
+
     def test_oversized_expanded_site_cannot_advance_history(self):
         with self.path.open("wb") as stream:
             stream.truncate(1_000_000_000)
@@ -171,6 +186,9 @@ class PublicExportTest(unittest.TestCase):
             steps = next(iter(workflow["jobs"].values()))["steps"]
             upload = next(s for s in steps if s.get("name") == "Upload reports and logs")
             self.assertEqual(upload["if"], "success()")
+            self.assertEqual(upload["with"]["path"].splitlines(), ["reports/paper_scout/", "*.log"])
+            pages = next(s for s in steps if "actions/upload-pages-artifact" in s.get("uses", ""))
+            self.assertEqual(pages["with"]["path"].strip("./"), "docs")
             actions = "\n".join(s.get("run", s.get("uses", "")) for s in steps)
             self.assertLess(actions.index("export_index git"), actions.index("check_generated_file_sizes.py"))
             self.assertLess(actions.index("git push"), actions.rindex("export_index pages"))

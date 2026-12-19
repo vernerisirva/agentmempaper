@@ -130,6 +130,35 @@ class EvidenceFirstTest(unittest.TestCase):
             with self.assertRaises(ValueError):
                 self.brief()
 
+    def test_unflagged_context_still_requires_independent_review(self):
+        # A qualifier like "nested" changes the meaning without a digit or superlative.
+        text = "The four experimental conditions were nested."
+        self.src = source(" " + MAIN + " " + OTHER + " " + text)
+        self.ref = first.request(self.src)[0]
+        self.obj["method"] = [anchor(text)]
+        self.assertNotIn("method", self.brief()["needs_check"])
+        raw = json.dumps(self.obj)
+        partial, body, _ = first.verification_request(self.src, raw, expected_reference=self.ref, targeted=True)
+        full, complete, _ = first.verification_request(self.src, raw, expected_reference=self.ref)
+        data = json.loads(body["messages"][1]["content"])
+        self.assertNotIn("method", data["fields"])
+        self.assertIn("method", json.loads(complete["messages"][1]["content"])["fields"])
+        self.assertNotEqual(partial, full)
+        result = {"record": data["record"]}
+        for key in data["fields"]:
+            pointers = self.obj[key] if key in first.PASSAGES else [anchor(LIMIT)]
+            if key == "comparisons":
+                pointers = [anchor(MAIN)]
+            result[key] = dict(status="supported", reason="Synthetic context.", pointer=pointers)
+        checked = first.verify(self.src, raw, json.dumps(result), expected_reference=self.ref,
+                               expected_check=partial, targeted=True)
+        self.assertTrue(checked["hold"])
+        for ref in (partial, full):
+            with self.assertRaises(ValueError):
+                first.verify(self.src, raw, json.dumps(result), expected_reference=self.ref, expected_check=ref)
+        with self.assertRaises(ValueError):
+            first.verification_request(self.src, raw, expected_reference=self.ref, targeted="false")
+
     def test_verifier_cannot_reuse_old_extraction_or_certify_publication(self):
         raw = json.dumps(self.obj)
         ref, body, _ = first.verification_request(self.src, raw, expected_reference=self.ref)

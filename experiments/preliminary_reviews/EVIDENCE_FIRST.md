@@ -31,8 +31,9 @@ model content strings. Keep the references returned by each builder with the cor
    results. The only free interpretation is a clearly marked hypothetical reading question.
    Missing core evidence or both kinds of constraint leads to abstention. A reading action invites
    checking the source. It grants no scientific credit.
-3. `verification_request` builds an optional independent check for contributions, findings,
-   constraints, questions, comparisons and other flagged excerpts. The verifier sees the full text
+3. `verification_request` builds an optional independent check of every populated field.
+   Use the risk flags only to order that review. A single plain-language qualifier can reverse
+   an experimental design even with no numerals or obvious risk words. The verifier sees the full text
    so it can also look for missing consequential conditions. `verify(source, raw, checks,
    expected_reference=reference, expected_check=check_reference)` validates the echoed extraction
    key, required keys, anchors and supporting spans. A contradiction or uncertainty holds the
@@ -59,8 +60,9 @@ is a regression test for deterministic behavior, with different output contracts
 of generalization. Measure applicability on actual documents before considering a paid pilot.
 
 `diagnostics.bound_pair` computes two alternative **single-call** liabilities. Independent checking
-requires its own full request, attempt and reservation. Targeting fields reduces expected response
-size but retains manuscript input. No experimental action may compete with protected production
+requires its own full request, attempt and reservation. Passing `targeted=True` to both verification functions omits
+low-priority fields for cost diagnostics. It retains full manuscript input and always holds the
+result, with a separate binding that cannot stand in for the full check. No experimental action may compete with protected production
 capacity. Use the existing single-writer reservation and reconciliation protocol for any future
 authorized study. An interrupted or uncertain request must remain charged or held. Never infer
 availability from a local estimate or retry an uncertain call.

@@ -168,6 +168,12 @@ def extract(source, raw, *, expected_reference):
                 comparisons=rows, reading_question=question)
 
 
+def needs_attention(topic, text, count=1):
+    """Prioritize inspection only. No absence of a match can establish safety."""
+    return bool(topic not in {"question", "method"} or count > 1 or figures(text) or re.search(
+        r"\b(?:all|only|always|never|causes?|best|significant|improves?|outperforms?)\b", text, re.I))
+
+
 def brief(source, raw, *, expected_reference):
     """Stages B and C. Regenerate directly from evidence. Never take a second free-form result."""
     record = extract(source, raw, expected_reference=expected_reference)
@@ -177,31 +183,29 @@ def brief(source, raw, *, expected_reference):
         missing.append("consequential_limit")
     # No cross-row arithmetic or attribution. Each displayed score keeps its entire row.
     excerpts = {k: values[0]["quote"] if values else None for k, values in passages.items()}
-    risk = {k for k in ("author_limit", "design_constraint") if passages[k]}
-    for k, values in passages.items():
-        if len(values) > 1 or any(simple._figures(a["quote"]) or re.search(
-            r"\b(?:all|only|always|never|causes?|best|significant|improves?|outperforms?)\b",
-            a["quote"], re.I) for a in values):
-            risk.add(k)
+    risk = {k for k, values in passages.items() if values and any(
+        needs_attention(k, a["quote"], len(values)) for a in values)}
     if record["comparisons"]:
         risk.add("comparisons")
     if record["reading_question"]:
         risk.add("reading_question")
-    if not missing:
-        risk.update(("finding", "contribution"))
     return dict(evidence=record, manuscript_excerpts=excerpts,
                 reviewer_question=record["reading_question"] or None,
                 reading_action=("Evidence insufficient" if missing else "Inspect the cited method and limitations"),
                 missing=missing, needs_check=sorted(risk), preliminary=True, publishable=False)
 
 
-def verification_request(source, raw, *, expected_reference):
-    """Optional independent review. Target only risky fields, keeping the complete source for omissions."""
+def verification_request(source, raw, *, expected_reference, targeted=False):
+    """Default to all populated fields. Targeted review is an incomplete diagnostic only."""
+    if type(targeted) is not bool:
+        raise ValueError("explicit verification mode required")
     item = brief(source, raw, expected_reference=expected_reference)
     if item["missing"]:
         raise ValueError("incomplete extraction, abstain")
     record = item["evidence"]
     names = item["needs_check"]
+    if not targeted:
+        names = sorted(set(names).union(k for k, values in record["passages"].items() if values))
     evidence = {k: record[k] if k in record else record["passages"][k] for k in names}
     evidence["material_coverage"] = evidence.get("author_limit", []) + evidence.get("design_constraint", [])
     _, body, _, _, _ = simple._build(source)
@@ -214,7 +218,7 @@ def verification_request(source, raw, *, expected_reference):
         "For supported, point inside the supplied evidence for that field (limitations for the question). "
         "Report uncertain when evidence is inadequate. No scientific verdict or promotion. "
         "Echo the supplied record key. Fields for review follow in the user message.")
-    token = sha256(_wire(record)).hexdigest()
+    token = sha256(_wire([record, targeted])).hexdigest()
     body["messages"][1]["content"] = json.dumps(
         dict(manuscript=json.loads(body["messages"][1]["content"]), record=token, fields=evidence), ensure_ascii=False)
     anchor = schema(len(source["context"]["blocks"]))["properties"]["question"]["items"]
@@ -226,8 +230,8 @@ def verification_request(source, raw, *, expected_reference):
     return _binding(source, body, "check-" + token)
 
 
-def verify(source, raw, checks, *, expected_reference, expected_check):
-    (ref, body, _) = verification_request(source, raw, expected_reference=expected_reference)
+def verify(source, raw, checks, *, expected_reference, expected_check, targeted=False):
+    (ref, body, _) = verification_request(source, raw, expected_reference=expected_reference, targeted=targeted)
     if ref != expected_check:
         raise ValueError("stale verification")
     result = _strict(checks, body["response_format"]["json_schema"]["schema"])
@@ -250,5 +254,5 @@ def verify(source, raw, checks, *, expected_reference, expected_check):
                     or (key not in {"reading_question", "material_coverage"}
                         and not all(any(within(p, a) for p in pointers) for a in anchors))):
                 raise ValueError("verification not tied to supplied evidence")
-    return dict(outcomes=result, hold=any(c["status"] != "supported" for c in result.values()),
-                publishable=False)
+    return dict(outcomes=result, targeted=targeted, publishable=False,
+                hold=targeted or any(c["status"] != "supported" for c in result.values()))

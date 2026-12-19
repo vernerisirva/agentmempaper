@@ -732,25 +732,59 @@ docs/style.css
 digests/latest.md
 ```
 
-The site builder and GitHub Pages provide complete `data/papers.json` downloads.
+The local site builder provides complete `data/papers.json` arrays.
 For active tracks at or above 64 MiB, the Git copy stores large assessment
 `coverage` and `evidence` fields once in the public card at `detail_json`.
 The index marks those rows with `scholarly_quality.detail_quality_sha256`.
 When the indexed metadata reaches 80 MiB (or a full array that large has
 no evidence to compact), Git stores ordered card references with a
-`public_row_sha256` fingerprint. Both publishers measure the complete site
-using the final JSON sizes, warn at 750 MB and stop at 1 GB. Unpaid backfill checks capacity
+`public_row_sha256` fingerprint. Both publishers measure the lightweight site
+using the final Pages files, warn at 750 MB and stop at 1 GB. Unpaid backfill checks capacity
 before saving progress. Paid assessments persist independently of publication.
 Run `python -m paper_scout.export_index pages` from the repository root to
 reconstruct the complete arrays locally. This verifies the card identity and
 original assessment contents and needs no private state or API credentials.
 Run `python -m paper_scout.export_index git` to return to the compact form.
 
-After Git staging and restoration, both workflows run `python -m paper_scout.export_index pack`
-only in the disposable Pages workspace. This removes formatting overhead in
-paper cards and complete library JSON arrays. All fields, array ordering,
-search pages and URLs remain available. Use `python -m paper_scout.export_index measure`
-on a restored site to check its deployment size without modifying any files.
+### Published records and complete downloads
+
+The Pages feed links to [Data](https://vernerisirva.github.io/agentmempaper/downloads.html).
+Each track has its own `downloads.html`. CSV and BibTeX retain their existing paths.
+Each paper HTML URL serves a static title, summary, status and source link. With JavaScript
+it verifies and displays the full generated detail from the same commit on GitHub.
+If that request fails, use the direct full JSON link. The Git tree keeps the original
+public cards and HTML. No private database or credential is needed to read the records.
+
+**API migration.** On Pages, `papers/<slug>.json` is a `paper-scout-card-v1` pointer.
+Follow `url` to obtain the original bytes and verify `sha256`. Each track's
+`data/papers.json` is a `paper-scout-archive-v1` manifest. Concatenate the decoded
+arrays in `parts` order. Each part is a gzip file containing at most 32 MB of JSON.
+For example, to stream the Agent Memory collection as newline-delimited records, run
+
+```python
+import gzip, hashlib, json
+from urllib.request import urlopen
+
+base = "https://vernerisirva.github.io/agentmempaper/"
+# Other collections use deep-research/, engram/ and computer-vision/ under this base.
+with urlopen(base + "data/papers.json", timeout=60) as response:
+    manifest = json.load(response)
+for part in manifest["parts"]:
+    with urlopen(part["url"], timeout=120) as response:
+        data = response.read()
+    if hashlib.sha256(data).hexdigest() != part["sha256"]:
+        raise ValueError("Unexpected archive digest")
+    for record in json.loads(gzip.decompress(data)):
+        print(json.dumps(record))
+```
+
+`python -m paper_scout.pages_site measure` estimates published bytes without changing files.
+Use `python -m paper_scout.pages_site stage /path/to/empty-directory` from a clean checkout
+to reproduce the deployment. Only `scout-pages` goes to Pages. The workflow verifies all
+`scout-downloads` records against the pushed revision and checks anonymous availability
+of its release assets before deploying. A deployment-only rerun can resume a matching
+draft or reuse the verified public release. Conflicting assets stop publication.
+Never delete a prior release to fix a failed deployment.
 
 `python3 -m paper_scout build-site --track deep_research` generates the same static dashboard shape under:
 
@@ -759,13 +793,13 @@ docs/deep-research/
 digests/deep_research/latest.md
 ```
 
-The dashboard is static, readable without JavaScript, and includes a cumulative paper library, latest-run discoveries, compact source warnings, archive links, structured research-card pages, JSON sidecars, and light browser-side search/filter/sort controls. `docs/about.html` and `docs/deep-research/about.html` explain sources, deduplication, relevance screening, and known limitations. The data exports support quick sharing through CSV, BibTeX, and JSON.
+The generated dashboard includes a cumulative paper library, latest-run discoveries, compact source warnings, archive links, structured research-card pages, JSON sidecars, and light browser-side search/filter/sort controls. `docs/about.html` and `docs/deep-research/about.html` explain sources, deduplication, relevance screening, and known limitations. The data exports support quick sharing through CSV, BibTeX, and JSON.
 
 Manual dashboard curation is optional. The agent-memory track uses `config/curation.yaml`; the deep research track uses `config/curation/deep_research.yaml`. Curation can pin papers, hide false positives from the static dashboard without deleting SQLite state, add manual research notes, override dashboard relevance scores/tags, and show review statuses such as `unread`, `skimmed`, `read`, `important`, or `thesis_candidate`.
 
 GitHub Pages setup is intentionally simple: in repository settings, open **Pages**, then set **Build and deployment → Source** to **GitHub Actions**. This is preferred over branch-based `main` / `/docs` deployment because daily `docs/` updates are committed by GitHub Actions, and those commits may not reliably trigger a separate branch-based Pages rebuild.
 
-Both Paper Scout workflows commit the site to `main` and restore complete downloads before uploading Pages. GitHub may finalize an upload before listing it. Each workflow waits up to two minutes for two consecutive sightings of the exact, nonempty `github-pages` artifact for that run, then requests one deployment.
+Both Paper Scout workflows commit the site to `main` and verify the complete public release before uploading the lightweight Pages build. GitHub may finalize an upload before listing it. Each workflow waits up to two minutes for two consecutive sightings of the exact, nonempty `github-pages` artifact for that run, then requests one deployment.
 
 If publication alone fails after the generated commit reaches `main`, use the daily workflow's **Deploy only** option with assessment disabled. It restores the complete public downloads from Git, validates them, and republishes without discovery, private state access or model calls.
 
@@ -790,7 +824,7 @@ Discovery then runs the three active specialist searches and the seven-day monit
 
 The live smoke step uses GitHub-hosted Python TLS defaults and a temporary SQLite state path. One failed source is reported but should not fail the workflow; the workflow should fail only if the Paper Scout code crashes unexpectedly. Markdown, JSON, and command logs are uploaded as artifacts, and the live smoke summary is included in the GitHub Actions step summary.
 
-The daily run commits generated Markdown digests, `digests/latest.md`, `docs/` dashboard files, digest-quality reports, and non-smoke validation Markdown reports when they change. It also deploys `docs/` to GitHub Pages through Actions. It never commits SQLite state, caches, PDFs, credentials, or live-smoke JSON artifacts.
+The daily run commits generated Markdown digests, `digests/latest.md`, `docs/` dashboard files, digest-quality reports, and non-smoke validation Markdown reports when they change. It deploys the separate `scout-pages` build through Actions. It never commits SQLite state, caches, PDFs, credentials, or live-smoke JSON artifacts.
 
 ## TLS Troubleshooting
 

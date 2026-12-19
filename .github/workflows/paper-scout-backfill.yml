@@ -158,9 +158,9 @@ jobs:
         run: python .github/scripts/check_paper_scout_site.py
 
       # Prove these unpaid additions are publishable before advancing private progress.
-      - name: Check expanded site capacity and Git export sizes
+      - name: Check staged site capacity and Git export sizes
         run: |
-          python -m paper_scout.export_index measure
+          python -m paper_scout.pages_site measure
           python -m paper_scout.export_index git
           python .github/scripts/check_generated_file_sizes.py digests docs reports/paper_scout
 
@@ -232,17 +232,19 @@ jobs:
             done
           fi
 
-      - name: Restore complete downloads after staging the Git index
-        run: python -m paper_scout.export_index pages
+      - name: Stage lightweight Pages site and complete public archives
+        run: python -m paper_scout.pages_site stage "$RUNNER_TEMP"
 
-      - name: Compact complete public JSON for Pages only
-        run: python -m paper_scout.export_index pack
+      - name: Publish and verify the complete public download before Pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python -m paper_scout.public_release "$RUNNER_TEMP/scout-downloads"
 
       - name: Upload public recovery site
         id: pages-upload
         uses: actions/upload-pages-artifact@v3
         with:
-          path: docs
+          path: ${{ runner.temp }}/scout-pages
 
       - name: Wait for the uploaded Pages artifact
         timeout-minutes: 2

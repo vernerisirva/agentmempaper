@@ -331,6 +331,13 @@ jobs:
         continue-on-error: true
         run: python -m paper_scout.discovery_metrics report
 
+      - name: Capture public workflow outcomes for coverage
+        if: ${{ !inputs.deploy_only }}
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python -m paper_scout.workflow_history
+
       - name: Build research feed and coverage with current measurements
         if: ${{ !inputs.deploy_only }}
         env:

@@ -56,6 +56,8 @@ def changes(before, discovered, final):
     newly_found_eligible = added(population(before),peak)
     return dict(newly_discovered_and_eligible=newly_found_eligible,
                 previously_known_entering_queue=arrivals-newly_found_eligible,
+                queue_departures=added(peak, initial) + added(end, peak),
+                queue_arrivals=arrivals + added(peak, end),
                 newly_discovered_unique=added(population(before),population(discovered)),
                 new_assessment_eligible=arrivals, backlog_before=len(initial),
                 backlog_before_assessment=len(peak), backlog_after=len(end), backlog_change=len(end)-len(initial))

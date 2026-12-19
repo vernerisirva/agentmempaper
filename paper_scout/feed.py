@@ -334,7 +334,7 @@ def build_feed(root, state_path, as_of=None, *, allow_partial=False):
     from paper_scout.coverage import publish
     from paper_scout import radar
     write_research_guide(root)
-    observations = radar.publish(root, entries, end, state_path, navigation(""))
+    observations = radar.publish(root, entries, end, state_path, navigation(""), partial=allow_partial)
     publish(root, entries, state_path, today, navigation(""), queue_available,
             snapshot=end if as_of is None else None, observations=observations)
     if not allow_partial:

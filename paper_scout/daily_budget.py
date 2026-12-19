@@ -17,7 +17,14 @@ def utc_day():
     return datetime.now(UTC).date()
 
 
-def reserve_day(path, day, candidates=None, *, reasons=None):
+def benchmark_attempts(db, day):
+    if not db.execute("PRAGMA table_info(operational_provider_calls)").fetchone():
+        return 0
+    return db.execute("""SELECT count(*) FROM operational_provider_calls
+                         WHERE benchmark=1 AND (day=? OR ended=? OR debit IS NULL)""", (str(day), str(day))).fetchone()[0]
+
+
+def reserve_day(path, day, candidates=None, *, reasons=None, needs_router=True):
     """Claim the day's remaining allowance before any provider request is made."""
     with closing(sqlite3.connect(path)) as db, db:
         db.execute("BEGIN IMMEDIATE")
@@ -42,15 +49,16 @@ def reserve_day(path, day, candidates=None, *, reasons=None):
                 reasons.append("previous_day_reservation_held" if held[0] == prior else "daily_reservation_held")
             return None
         owner = uuid4().hex
+        limit = MAX_PAPERS_PER_DAY - benchmark_attempts(db, day)
         claimed = db.execute("""UPDATE operational_daily_budget SET owner=?, started=0, candidates=?
-                                WHERE day=? AND attempts < ? AND spent <= ?""",
+                                WHERE day=? AND attempts < ? AND (spent <= ? OR ?)""",
                              (owner, json.dumps(sorted(candidates)) if candidates is not None else None,
-                              day.isoformat(), MAX_PAPERS_PER_DAY, round(DEFAULT_OPENROUTER_RUN_CEILING_USD
-                                                            - ESTIMATED_OPENROUTER_USD_PER_PAPER, 8)))
+                              day.isoformat(), limit, round(DEFAULT_OPENROUTER_RUN_CEILING_USD
+                                                            - ESTIMATED_OPENROUTER_USD_PER_PAPER, 8), not needs_router))
         if not claimed.rowcount and reasons is not None:
             attempts, = db.execute("SELECT attempts FROM operational_daily_budget WHERE day=?", (day.isoformat(),)).fetchone()
             reasons.append("unknown_daily_attempts" if attempts is None else
-                           "daily_paper_limit_reached" if attempts >= MAX_PAPERS_PER_DAY else "openrouter_ceiling_reached")
+                           "daily_paper_limit_reached" if attempts >= limit else "openrouter_ceiling_reached")
         return owner if claimed.rowcount else None
 
 
@@ -118,7 +126,8 @@ def start_day(path, day, owner):
 
 def attempts_used(path, day):
     with closing(sqlite3.connect(path)) as db:
-        return db.execute("SELECT attempts FROM operational_daily_budget WHERE day=?", (day.isoformat(),)).fetchone()[0]
+        return (db.execute("SELECT attempts FROM operational_daily_budget WHERE day=?", (day.isoformat(),)).fetchone()[0]
+                + benchmark_attempts(db, day))
 
 
 def settle_day(path, day, owner, prior, spend, ended, attempts=0, *, hold=False):
@@ -132,6 +141,13 @@ def settle_day(path, day, owner, prior, spend, ended, attempts=0, *, hold=False)
         if ended != day:
             # The receipt is per run. Conservatively count all its calls on
             # both days when the last assessment straddles the reset.
+            if (db.execute("PRAGMA table_info(operational_provider_days)").fetchone()
+                    and db.execute("SELECT 1 FROM operational_provider_days WHERE day=?",
+                                   (day.isoformat(),)).fetchone()
+                    and not db.execute("SELECT 1 FROM operational_daily_budget WHERE day=?",
+                                       (ended.isoformat(),)).fetchone()):
+                # This carry is already priced in operational_provider_calls.
+                db.execute("INSERT OR IGNORE INTO operational_provider_days VALUES(?)", (ended.isoformat(),))
             db.execute("""INSERT INTO operational_daily_budget(day, spent, attempts) VALUES(?, ?, ?)
                           ON CONFLICT(day) DO UPDATE SET spent=spent+excluded.spent, attempts=attempts+excluded.attempts""",
                        (ended.isoformat(), spend, attempts))

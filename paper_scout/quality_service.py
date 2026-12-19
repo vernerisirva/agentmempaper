@@ -171,6 +171,10 @@ def assess_and_store_candidate(
                     stats.credential_skipped.append(f"{canonical_id}: {preflight.reason}")
                 return None
         assessment = assess_with_optional_quality_llm(candidate, selected, deterministic, mode)
+        if assessment.execution.get("budget_stop") and not assessment.execution.get("calls"):
+            # A cost refusal before dispatch must never replace a receipt or
+            # consume a scientific retry for this manuscript.
+            return assessment
     if stats:
         stats.extraction_failures.extend(extraction_errors)
     return _finalize_assessment(

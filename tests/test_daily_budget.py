@@ -311,6 +311,8 @@ class DailyAssessmentBudgetTests(unittest.TestCase):
             "paper_scout.operational_run.select_operational_candidates", return_value=([c], {c.track: TrackSelection(c.track)})), patch(
             "paper_scout.daily_budget.provider_daily_budget", return_value=(.15, None)), patch.object(cli, "_assess_selected", side_effect=walk):
             for _ in range(3):
+                os.environ["PAPER_SCOUT_DAILY_RESERVATION"] = daily_budget.reserve_day(
+                    self.path, daily_budget.utc_day(), {"p"}) or ""
                 self.assertEqual(cli._operational_assess(args, None), 0)
         self.assertEqual(priors, [.15, .185])
         self.assertEqual(json.loads(args.metrics.read_text())["budget"]["stopped_reason"], "daily_reservation_unavailable")

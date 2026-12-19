@@ -379,15 +379,9 @@ prompt injection and AI-assisted review, the only matches were four papers about
 reviewer prompts, which quote them; such papers need a manual decision. Historical claim parsers,
 numeric matching, role keywords and score caps do not control this admission path.
 
-`probe_promotion_schema.py` asks each configured provider whether it accepts the
-current promotion response schema, which the strict structured-output subsets do not
-expose statically. Without it, a schema a provider rejects would surface as a protocol
-failure on the first real assessment rather than at configuration time. It sends a
-trivial fixed prompt with no manuscript, evidence or stored row, so it evaluates
-nothing and writes nothing, and it reports the payloads unless `--live` is passed.
-Because a live run costs allocation or money it is an explicit operator step, never
-part of a run: use it after any change to the response schema and before relying on a
-new gate version in production.
+`probe_promotion_schema.py` reports the two wire contracts offline. Use the
+reserved assessment-only workflow with a small attempt limit for a live check.
+The retired standalone live probe cannot charge a key outside the daily ledger.
 
 `check_stored_assessments.py` is a read-only operator check over every stored
 assessment: it loads each row, revalidates completed promotion receipts under the gate
@@ -653,7 +647,38 @@ assessment inconclusive** (both models read it), and unavailable assessments fro
 possible topical matches. An inconclusive scientific result, primary-only or not, is
 retained, not repeatedly assessed until it passes.
 
-The 04:00 UTC GitHub Actions workflow runs seven days a week. It permits **300 model-consuming paper attempts and $3.00 in OpenRouter charges per UTC day**, shared across all three active tracks and every rerun; whichever is reached first stops the run. The ceiling is a maximum, not a spending target. The limits were 50 attempts and $1.00 until 2026-12-09, 100 attempts and $1.00 until 2026-12-11, and briefly 150 attempts and $1.50. On 2026-12-10, 100 always-adjudicated attempts produced 98 completed assessments for $0.648 of OpenRouter charges, while the eligible backlog kept growing. A provider rate-limit or quota response (HTTP 429 or 402) from Gemini or OpenRouter stops the run before further requests; there is no fallback to a paid model when the Gemini allocation's quota is exhausted. Free manuscript acquisition failures consume no paper slots. The optional manual run limit can further reduce an execution. One in four paid turns is reserved for historical papers. A paper enters this group seven UTC dates after first publication or discovery, whichever comes first. The date of discovery sets its place in line. Within each discovery date the normal topic and relevance priorities apply. Newly recovered older work joins this group immediately. Deferred second opinions keep priority so that a nearly exhausted daily allowance does not repeatedly postpone them. The other three turns favor recent and trending discoveries. The operational report counts actual model-consuming attempts separately for recent, trending and historical papers. The persisted UTC attempt counter carries this rotation across reruns. Backlog turns rotate across tracks by UTC date and take the oldest first within each track. Recent papers and older discoveries with fresh trending signals compete across tracks by ten-point relevance band, then trending score, exact relevance score and rank. Each track can nominate up to 600 manuscripts for bounded retrieval. A free acquisition failure leaves its lane the next turn. If either lane empties, the other uses the remaining capacity.
+### Shared daily limits
+
+All scientific workflows use the same private UTC day claim. Persist the claim
+before inference. For manual work use the workflow dispatch inputs. Never start a
+paid run from a stale or fresh local database. The limits are **$10 Google,
+$5 OpenAI, $3 OpenRouter and $18 combined**. Independent caps are additive
+and no balance moves between providers. The attempt cap remains 300. Each
+benchmark request also consumes one slot, tracked separately from library outcomes.
+
+Direct calls reserve each escaped request byte plus 4,096 framing tokens at the
+full input rate, plus the full output cap. Prices were reviewed December 19, 2026.
+[Gemini 3.8 Flash](https://aistudio.google.com/docs/pricing#gemini-3.8-flash)
+uses $0.75/$3.75 per million input/output tokens. The guard steps to $1.50/$7.50
+on December 31 UTC, a day early for timezone safety. For
+[OpenAI](https://developers.openai.com/api/docs/pricing) snapshots dated March 17,
+2026, GPT-5.4 mini uses $0.75/$4.50 and nano uses $0.20/$1.25. Direct prices
+expire after January 31, 2027. Review published rates then, and on any pricing
+announcement. Unknown or expired rates block that model. Providers must honor
+their published prices and output limits. External usage on unrelated clients
+cannot be bounded by Paper Scout. Use dedicated project credentials.
+
+Token counts reduce a commitment once. Google responses without a thinking
+breakdown retain the entire output allowance. Unpriced responses keep the full
+bound. Private pending batch commitments count against each day until resolved.
+No remote batch submission or automatic promotion from an experiment is enabled.
+The dashboard reports conservative commitments separately from reported costs.
+Prepaid, complimentary and incremental cash costs remain unknown without billing
+evidence. The existing private reservation still holds the whole allowance across
+an interruption. A pre-upgrade day with unreconciled prior attempts blocks fresh
+Google calls. A stored primary may still receive a second opinion.
+
+The 04:00 UTC GitHub Actions workflow runs seven days a week. It shares the caps across all three active tracks and every rerun; whichever is reached first stops the run. The ceiling is a maximum, not a spending target. The limits were 50 attempts and $1.00 until 2026-12-09, 100 attempts and $1.00 until 2026-12-11, and briefly 150 attempts and $1.50. On 2026-12-10, 100 always-adjudicated attempts produced 98 completed assessments for $0.648 of OpenRouter charges, while the eligible backlog kept growing. A provider rate-limit or quota response (HTTP 429 or 402) from Gemini or OpenRouter stops the run before further requests; there is no fallback to a paid model when the Gemini allocation's quota is exhausted. Free manuscript acquisition failures consume no paper slots. The optional manual run limit can further reduce an execution. One in four paid turns is reserved for historical papers. A paper enters this group seven UTC dates after first publication or discovery, whichever comes first. The date of discovery sets its place in line. Within each discovery date the normal topic and relevance priorities apply. Newly recovered older work joins this group immediately. Deferred second opinions keep priority so that a nearly exhausted daily allowance does not repeatedly postpone them. The other three turns favor recent and trending discoveries. The operational report counts actual model-consuming attempts separately for recent, trending and historical papers. The persisted UTC attempt counter carries this rotation across reruns. Backlog turns rotate across tracks by UTC date and take the oldest first within each track. Recent papers and older discoveries with fresh trending signals compete across tracks by ten-point relevance band, then trending score, exact relevance score and rank. Each track can nominate up to 600 manuscripts for bounded retrieval. A free acquisition failure leaves its lane the next turn. If either lane empties, the other uses the remaining capacity.
 
 Automatic assessments re-screen eligible titles and abstracts using the research monitor’s pinned topic model. Papers below its relevance threshold stay in the library and can be reconsidered. The recent and trending queue gives priority to agentic AI, agentic memory, self-improvement and reinforcement learning. The oldest in-scope backlog papers retain their turns. Per-track metrics report how many entries the screen deferred.
 
@@ -661,7 +686,7 @@ A manual assessment can use an abstract-reviewed shortlist, including papers the
 
 To recover one paper outside the search window, enable `import_arxiv` on a manual run and put a single unversioned ID such as `arxiv:2602.09789` in `assessment_paper_ids`. This replaces listing, attention and specialist searches for that run. It fetches the arXiv record, preserves both dates and requires the research monitor to admit the exact canonical ID. A malformed request, incomplete metadata, a different canonical key or a topical rejection stops the run before reservation. For assessment in the same run, also enable `run_assessment` and set `max_attempts` to 1. The existing scientific gate and shared daily limits apply. The discovery-only CLI equivalent is `python -m paper_scout monitor --paper-id arxiv:2602.09789`.
 
-**The OpenRouter allowance is $3.00 per UTC day, at most $90 per 30 days.** Before the first paid request the workflow reserves the remainder in the existing private root database and uploads a verified four-database checkpoint. Subsequent runs use the greater of settled local receipts and OpenRouter's reported daily usage. Each paper and each OpenRouter dispatch, including retries, needs at least $0.05 of remaining headroom. Before sending, the runner also prices the complete escaped text payload at one prompt token per byte plus 4,096 framing tokens, and the full completion limit, using the maximum allowed route rates and zero fixed request fee. Operational DeepSeek requests prefer the lowest priced compatible route. When the broad price ceiling would exceed the available dollars, or on a contract retry, the request offers at most $0.26 per million prompt tokens and $0.80 per million output tokens. The primary runs on the Gemini allocation, so the full adjudication payload is priced at its own dispatch, after the primary has decided whether one is needed; an adjudication that does not fit is deferred with the primary judgment kept. Gemini usage is reported separately in tokens under the MSc allocation.
+**The OpenRouter allowance is $3.00 per UTC day, at most $90 per 30 days.** Before the first paid request the workflow reserves the remainder in the existing private root database and uploads a verified four-database checkpoint. Subsequent runs use the greater of settled local receipts and OpenRouter's reported daily usage. Each paper and each OpenRouter dispatch, including retries, needs at least $0.05 of remaining headroom. Before sending, the runner also prices the complete escaped text payload at one prompt token per byte plus 4,096 framing tokens, and the full completion limit, using the maximum allowed route rates and zero fixed request fee. Operational DeepSeek requests prefer the lowest priced compatible route. When the broad price ceiling would exceed the available dollars, or on a contract retry, the request offers at most $0.26 per million prompt tokens and $0.80 per million output tokens. The primary runs on the Gemini allocation, so the full adjudication payload is priced at its own dispatch, after the primary has decided whether one is needed; an adjudication that does not fit is deferred with the primary judgment kept. Google input and output tokens are reported alongside conservative USD commitments.
 
 A shared key may have no provider-enforced cap. Paid execution requires valid provider-reported daily usage and applies any smaller remaining provider allowance. The daily ledger stores both settled OpenRouter charges and model-consuming paper attempts. The pre-dispatch checkpoint records the nominated manuscripts’ identities. An interrupted or unpriced batch retains the exclusive reservation. The hold applies to the reservation day and the following UTC day. After expiry the nominees return to ordinary retry and completion checks. The feed separates held claims from cooldowns, exhausted retries and earlier scientific standards. The workflow saves receipts and settlement to private state before building or publishing the website. Both ceilings apply across scheduled and manual runs. Usage from other applications on the shared key can reduce the available daily headroom. Missing billing data or insufficient headroom skips paid work. A crash before final persistence or an unknown charge keeps the reservation through the following UTC day to cover midnight. A successful run releases unused dollars. The dispatch bound assumes the provider honors the request’s token and routing-price limits. Other clients sharing the key can have requests in flight. The production key's settings are private and require verification at run time. [OpenRouter key information](https://openrouter.ai/docs/api/api-reference/api-keys/get-current-api-key) · [Provider enforcement](https://openrouter.ai/blog/insights/governing-team-ai-spend/)
 

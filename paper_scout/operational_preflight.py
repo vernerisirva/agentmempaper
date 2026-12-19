@@ -160,9 +160,8 @@ class CostCeilingExceeded(RuntimeError):
 class RunBudget:
     """Bounded per-run assessment and spend budget.
 
-    Tracks papers per track, papers overall and known OpenRouter money. Gemini usage is
-    recorded in tokens only: this project has not established the MSc allocation's
-    effective rate, so no monetary amount is inferred for it.
+    Direct API charges use the persistent provider ledger. Reported OpenRouter
+    charges and its server-side price caps remain independently enforced.
     """
 
     max_per_track: int = MAX_PAPERS_PER_TRACK
@@ -186,6 +185,8 @@ class RunBudget:
     tight_route_key: tuple | None = field(default=None, repr=False, compare=False)
     provider_health: ProviderHealth = field(default_factory=ProviderHealth, repr=False, compare=False)
     router_responses: dict = field(default_factory=dict, repr=False, compare=False)
+    ledger: Any = field(default=None, repr=False, compare=False)
+    primary_block: str | None = None
 
     def record_router_response(self, call, seconds):
         """Public aggregates only. Do not retain request identifiers or response bodies."""
@@ -401,6 +402,7 @@ class RunBudget:
             "prior_daily_spend_usd": round(self.prior_daily_spend_usd, 8),
             "openrouter_calls": self.openrouter_calls,
             "tight_route_status": self.tight_route_status,
+            "primary_block": self.primary_block,
             "router_responses": self.router_responses,
             "provider_health": self.provider_health.summary(),
             "gemini_calls": self.gemini_calls,

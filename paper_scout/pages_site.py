@@ -220,6 +220,13 @@ def build(root, revision, pages=None, downloads=None):
                 or rel.name in {"downloads.html", "papers.json"}):
             raise ValueError(f"Unexpected public file {rel}")
         content = (root / rel).read_bytes()
+        if rel == Path("data/radar.json"):
+            emit(Path("data/radar.json.gz"), gzip.compress(content, compresslevel=6, mtime=0))
+            continue
+        if rel == Path("radar.html"):
+            raw = f"https://raw.githubusercontent.com/{REPOSITORY}/{revision}/docs/data/radar.json"
+            content = content.replace(b'data-index="data/radar.json"',
+                                      f'data-index="data/radar.json.gz" data-fallback="{raw}"'.encode())
         if rel.suffix == ".html":
             content = content.replace(b'href="data/papers.json"', b'href="downloads.html"')
             if rel == Path("index.html"):

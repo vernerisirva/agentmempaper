@@ -115,24 +115,30 @@ class ProviderLedger:
         return result
 
     def reserve(self, reference, provider, payload, *, benchmark=False, batch=False):
-        maximum, output = bound(provider, payload, self.day)
         with closing(sqlite3.connect(self.path)) as db, db:
             db.execute("BEGIN IMMEDIATE")
-            attempts, router = self._claim(db)
-            if daily_budget.utc_day() != self.day:
-                raise CostCeilingExceeded("daily_reservation_expired")
-            used = _totals(db, self.day)
-            if benchmark and attempts + daily_budget.benchmark_attempts(db, self.day) >= MAX_PAPERS_PER_DAY:
-                raise CostCeilingExceeded("daily_paper_limit_reached")
-            if used.get(provider, 0) + maximum > LIMIT[provider]:
-                raise CostCeilingExceeded(provider + "_projection_exceeds_ceiling")
-            # The remaining OpenRouter dollars are already exclusively held
-            # for this walk. No direct provider can borrow any of them.
-            if sum(used.values()) + maximum + max(router * USD, LIMIT["openrouter"]) > TOTAL:
-                raise CostCeilingExceeded("combined_ceiling_reached")
-            db.execute("""INSERT INTO operational_provider_calls VALUES(
-                ?,?,?,?,?,?,?,?,NULL,NULL,?)""", (reference, self.owner, str(self.day), provider,
-                payload["model"], maximum, output, int(benchmark), "pending_batch" if batch else "pending"))
+            self.reserve_in_transaction(db, reference, provider, payload, benchmark=benchmark, batch=batch)
+
+    def reserve_in_transaction(self, db, reference, provider, payload, *, benchmark, batch):
+        """For atomic staging of all commitments and a batch identity."""
+        if not db.in_transaction:
+            raise ValueError("reservation requires an active write transaction")
+        maximum, output = bound(provider, payload, self.day)
+        attempts, router = self._claim(db)
+        if daily_budget.utc_day() != self.day:
+            raise CostCeilingExceeded("daily_reservation_expired")
+        used = _totals(db, self.day)
+        if benchmark and attempts + daily_budget.benchmark_attempts(db, self.day) >= MAX_PAPERS_PER_DAY:
+            raise CostCeilingExceeded("daily_paper_limit_reached")
+        if used.get(provider, 0) + maximum > LIMIT[provider]:
+            raise CostCeilingExceeded(provider + "_projection_exceeds_ceiling")
+        # The remaining OpenRouter dollars are already exclusively held
+        # for this walk. No direct provider can borrow any of them.
+        if sum(used.values()) + maximum + max(router * USD, LIMIT["openrouter"]) > TOTAL:
+            raise CostCeilingExceeded("combined_ceiling_reached")
+        db.execute("""INSERT INTO operational_provider_calls VALUES(
+            ?,?,?,?,?,?,?,?,NULL,NULL,?)""", (reference, self.owner, str(self.day), provider,
+            payload["model"], maximum, output, int(benchmark), "pending_batch" if batch else "pending"))
 
     def settle(self, reference, usage, *, unsent=False, wrong_model=False):
         with closing(sqlite3.connect(self.path)) as db, db:

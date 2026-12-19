@@ -136,7 +136,8 @@ class ProviderLedger:
             db.execute("BEGIN IMMEDIATE")
             self.reserve_in_transaction(db, reference, provider, payload, benchmark=benchmark, batch=batch)
 
-    def reserve_in_transaction(self, db, reference, provider, payload, *, benchmark, batch, study_refs=None):
+    def reserve_in_transaction(self, db, reference, provider, payload, *, benchmark, batch, study_refs=None,
+                               preliminary=False):
         """For atomic staging of all commitments and a batch identity."""
         if not db.in_transaction:
             raise ValueError("reservation requires an active write transaction")
@@ -160,6 +161,15 @@ class ProviderLedger:
                     raise CostCeilingExceeded("study_day_counter_changed")
         if benchmark and attempts + daily_budget.benchmark_attempts(db, self.day) >= limit:
             raise CostCeilingExceeded("daily_paper_limit_reached")
+        if preliminary:
+            if (not benchmark or batch or provider != "google" or study_refs is not None
+                    or not reference.startswith("discovery-notes-v1-") or not reference.endswith("-" + self.owner)):
+                raise CostCeilingExceeded("invalid_preliminary_workload")
+            from paper_scout.experiment_allocation import check_note
+            check_note(db, self.day, attempts, used.get(provider, 0) + maximum, preliminary)
+        elif benchmark and limit == MAX_PAPERS_PER_DAY:
+            from paper_scout.experiment_allocation import check
+            check(db, self.day, attempts, provider, used.get(provider, 0) + maximum)
         if used.get(provider, 0) + maximum > LIMIT[provider]:
             raise CostCeilingExceeded(provider + "_projection_exceeds_ceiling")
         # The remaining OpenRouter dollars are already exclusively held

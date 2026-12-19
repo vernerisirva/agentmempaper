@@ -1,12 +1,20 @@
 name: Paper Scout preliminary pilot
 
 on:
+  workflow_run:
+    workflows: ["Paper Scout"]
+    branches: [main]
+    types: [completed]
   workflow_dispatch:
     inputs:
       papers:
-        description: "Space-separated arXiv IDs without version. At most two full reviews."
+        description: "One to 48 space-separated arXiv IDs without version"
         required: true
         type: string
+      limit:
+        description: "Maximum daily pilot notes (1–24 within protected headroom)"
+        type: number
+        default: 2
 
 permissions:
   contents: read
@@ -18,17 +26,32 @@ concurrency:
 
 jobs:
   pilot:
-    if: github.ref == 'refs/heads/main'
+    if: >-
+      github.repository == 'vernerisirva/agentmempaper' && github.ref == 'refs/heads/main' &&
+      github.run_attempt == 1 && (github.event_name == 'workflow_dispatch' ||
+      (github.event_name == 'workflow_run' && vars.PAPER_SCOUT_RECURRING == 'discovery-notes-v1' &&
+      github.event.workflow_run.head_repository.full_name == github.repository &&
+      github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.run_attempt == 1 &&
+      github.event.workflow_run.path == '.github/workflows/paper-scout.yml' &&
+      github.event.workflow_run.event == 'schedule' && github.event.workflow_run.conclusion == 'success'))
     runs-on: ubuntu-latest
     environment: github-pages
+    outputs:
+      base: ${{ steps.base.outputs.commit }}
+      completed: ${{ steps.review.outputs.completed }}
+      generation: ${{ steps.final.outputs.state_persist_generation }}
     env:
       PAPER_SCOUT_PRELIMINARY: discovery-notes-v1
-      PAPER_SCOUT_WORKLOAD: experiment
+      PAPER_SCOUT_RECURRING: ${{ vars.PAPER_SCOUT_RECURRING }}
+      PAPER_SCOUT_WORKLOAD: ${{ github.event_name == 'workflow_run' && 'preliminary' || 'experiment' }}
     steps:
       - uses: actions/checkout@v4
         with:
           ref: main
           persist-credentials: false
+      - name: Record checked-out main revision
+        id: base
+        run: echo "commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -36,17 +59,30 @@ jobs:
         run: python -m paper_scout.workload >> "$GITHUB_STEP_SUMMARY"
       - name: Install dependencies
         run: python -m pip install -r requirements-dev.txt
+      - name: Verify reviewed policy and triggering assessment before private restore
+        id: gate
+        run: python -m paper_scout.preliminary_pilot authorize
       - name: Restore private snapshot
+        if: steps.gate.outputs.allowed == 'true'
         env:
           PAPER_SCOUT_STATE_REPO: ${{ vars.PAPER_SCOUT_STATE_REPO }}
           PAPER_SCOUT_STATE_TOKEN: ${{ secrets.PAPER_SCOUT_STATE_TOKEN }}
         run: python .github/scripts/paper_scout_state.py restore
       - name: Validate full manuscripts and reserve calls
+        id: plan
+        if: steps.gate.outputs.allowed == 'true'
         env:
           PILOT_PAPERS: ${{ inputs.papers }}
+          PAPER_SCOUT_PILOT_LIMIT: ${{ inputs.limit }}
+          PAPER_SCOUT_RECURRING_LIMIT: ${{ vars.PAPER_SCOUT_RECURRING_LIMIT }}
+          PAPER_SCOUT_SCIENCE_SLOTS: ${{ vars.PAPER_SCOUT_SCIENCE_SLOTS }}
+          PAPER_SCOUT_RECOVERY_SLOTS: ${{ vars.PAPER_SCOUT_RECOVERY_SLOTS }}
+          PAPER_SCOUT_SCIENCE_GOOGLE_USD: ${{ vars.PAPER_SCOUT_SCIENCE_GOOGLE_USD }}
+          PAPER_SCOUT_RECOVERY_GOOGLE_USD: ${{ vars.PAPER_SCOUT_RECOVERY_GOOGLE_USD }}
         run: python -m paper_scout.preliminary_pilot stage
       - name: Checkpoint maximum costs and attempts
         id: checkpoint
+        if: steps.plan.outputs.prepared == 'true'
         env:
           PAPER_SCOUT_STATE_REPO: ${{ vars.PAPER_SCOUT_STATE_REPO }}
           PAPER_SCOUT_STATE_TOKEN: ${{ secrets.PAPER_SCOUT_STATE_TOKEN }}
@@ -54,14 +90,110 @@ jobs:
           python .github/scripts/prepare_paper_scout_state.py data/paper_scout.sqlite3 data/deep_research/paper_scout.sqlite3 data/engram/paper_scout.sqlite3 data/computer_vision/paper_scout.sqlite3
           python .github/scripts/paper_scout_state.py persist
       - name: Review without scientific promotion
+        id: review
+        if: steps.checkpoint.outcome == 'success'
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: python -m paper_scout.preliminary_pilot send
       - name: Persist receipts and commitments
+        id: final
         if: always() && steps.checkpoint.outcome == 'success'
         env:
           PAPER_SCOUT_STATE_REPO: ${{ vars.PAPER_SCOUT_STATE_REPO }}
           PAPER_SCOUT_STATE_TOKEN: ${{ secrets.PAPER_SCOUT_STATE_TOKEN }}
         run: |
+          python -m paper_scout.preliminary_pilot close-checkpoint
           python .github/scripts/prepare_paper_scout_state.py data/paper_scout.sqlite3 data/deep_research/paper_scout.sqlite3 data/engram/paper_scout.sqlite3 data/computer_vision/paper_scout.sqlite3
           python .github/scripts/paper_scout_state.py persist
+
+  publish:
+    needs: pilot
+    if: >-
+      github.event_name == 'workflow_run' && github.run_attempt == 1 &&
+      vars.PAPER_SCOUT_RECURRING == 'discovery-notes-v1' && needs.pilot.outputs.completed != '' &&
+      needs.pilot.outputs.generation != ''
+    runs-on: ubuntu-latest
+    environment: github-pages
+    permissions:
+      contents: write
+    env:
+      PAPER_SCOUT_PRELIMINARY: discovery-notes-v1
+      PAPER_SCOUT_RECURRING: ${{ vars.PAPER_SCOUT_RECURRING }}
+    outputs:
+      commit: ${{ steps.commit.outputs.commit }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Require unchanged main before restoring receipts
+        env:
+          BASE: ${{ needs.pilot.outputs.base }}
+        run: test "$(git rev-parse HEAD)" = "$BASE"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: python -m pip install -r requirements-dev.txt
+      - name: Restore persisted receipts
+        id: restore
+        env:
+          PAPER_SCOUT_STATE_REPO: ${{ vars.PAPER_SCOUT_STATE_REPO }}
+          PAPER_SCOUT_STATE_TOKEN: ${{ secrets.PAPER_SCOUT_STATE_TOKEN }}
+        run: python .github/scripts/paper_scout_state.py restore
+      - name: Rebuild feed and verify every recurring review against its receipt
+        env:
+          EXPECTED: ${{ needs.pilot.outputs.generation }}
+          RESTORED: ${{ steps.restore.outputs.state_restore_generation }}
+          COMPLETED_NOTES: ${{ needs.pilot.outputs.completed }}
+          PAPER_SCOUT_RADAR_NOTES: discovery-notes-v1
+        run: |
+          test "$RESTORED" = "$EXPECTED"
+          python -m paper_scout build-feed
+          python -m paper_scout.preliminary_pilot verify
+          python .github/scripts/check_paper_scout_site.py
+      - name: Stage only the checked public note and coverage files
+        id: commit
+        run: |
+          files=(docs/data/radar.json docs/data/coverage.json docs/coverage.html)
+          git diff --cached --quiet
+          git ls-files --error-unmatch -- "${files[@]}" >/dev/null
+          for file in "${files[@]}"; do test -f "$file" && test ! -L "$file" || exit 1; done
+          python .github/scripts/check_generated_file_sizes.py "${files[@]}"
+          if grep -qE '(GEMINI_API_KEY|OPENROUTER_API_KEY|PAPER_SCOUT_STATE_TOKEN)[=:][[:space:]]*[A-Za-z0-9_-]{8,}' "${files[@]}"; then
+            echo "::error::Potential credential in generated content"
+            exit 1
+          fi
+          git add -- "${files[@]}"
+          if git diff --cached --quiet -- docs/data/radar.json; then exit 1; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore: publish verified preliminary reading notes"
+          echo "commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+      - name: Push without rebase or force
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: git -c credential.helper= -c credential.helper='!gh auth git-credential' push origin HEAD:refs/heads/main
+
+  deploy:
+    needs: publish
+    if: >-
+      github.event_name == 'workflow_run' && github.run_attempt == 1 &&
+      vars.PAPER_SCOUT_RECURRING == 'discovery-notes-v1' && needs.publish.outputs.commit != ''
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: write
+    steps:
+      # Only a scheduled scientific completion can enter the parent job.
+      # A deployment dispatch has no discovery or inference and cannot recurse.
+      - name: Queue a single deployment of the verified main commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EXPECTED: ${{ needs.publish.outputs.commit }}
+        run: |
+          test "$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)" = "$EXPECTED"
+          gh api "repos/$GITHUB_REPOSITORY/actions/workflows/paper-scout.yml/dispatches" \
+            --method POST --input - <<JSON
+          {"ref":"main","inputs":{"deploy_only":"true","run_assessment":"false","expected_deploy_sha":"$EXPECTED"}}
+          JSON

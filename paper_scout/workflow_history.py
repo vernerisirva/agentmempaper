@@ -59,7 +59,7 @@ def _public(data):
         if run_id in seen:
             raise ValueError("Duplicate run")
         seen.add(run_id)
-        row = dict(workflow=workflow, event=_choice(r["event"], {"schedule", "workflow_dispatch"}),
+        row = dict(workflow=workflow, event=_choice(r["event"], {"schedule", "workflow_dispatch", "workflow_run"}),
                    run_id=run_id, attempt=_number(r["attempt"], 9),
                    created_at=_timestamp(r["created_at"]), updated_at=_timestamp(r["updated_at"]))
         for field in ("result", "job", *STAGES):
@@ -102,7 +102,7 @@ def collect():
         if not isinstance(page, list) or len(page) > limit:
             raise ValueError("Unexpected run page")
         for r in page:
-            if r["head_branch"] != "main" or r["event"] not in ("schedule", "workflow_dispatch"):
+            if r["head_branch"] != "main" or r["event"] not in ("schedule", "workflow_dispatch", "workflow_run"):
                 continue
             if r["path"] != f".github/workflows/{workflow}":
                 raise ValueError("Mismatched workflow")
@@ -163,6 +163,8 @@ def render(history):
         if attempt > 1:
             trigger = f"Rerun of {trigger.lower()} event"
         title = WORKFLOWS[r["workflow"]]["label"]
+        if r["workflow"] == "research-pilot.yml" and r["event"] == "workflow_run":
+            title = "Preliminary follow-up"
         values = [title, trigger, r["created_at"][:16].replace("T", " ")]
         values.extend(display(r[k]) for k in ("result", "job", *STAGES))
         cells = "".join(f"<td>{value}</td>" for value in values)

@@ -653,8 +653,55 @@ All scientific workflows use the same private UTC day claim. Persist the claim
 before inference. For manual work use the workflow dispatch inputs. Never start a
 paid run from a stale or fresh local database. The limits are **$10 Google,
 $5 OpenAI, $3 OpenRouter and $18 combined**. Independent caps are additive
-and no balance moves between providers. The attempt cap remains 300. Each
+and no balance moves between providers. Ordinary work shares 300 starts. Each
 benchmark request also consumes one slot, tracked separately from library outcomes.
+Only the [pinned December 19 study](experiments/preliminary_reviews/README.md)
+could reach 398 that day. Its 100 calls earned no scientific completions.
+
+#### Preliminary notes and rollback
+
+The expanded December 19 experiment failed its citation and limitation checks.
+Recurring publication is disabled. Neither the repository variable nor a workflow
+dispatch can approve a route. A future release needs a fresh blinded evaluation,
+independent review and a reviewed policy change to `recurring.APPROVED_ROUTE`.
+The second switch is `PAPER_SCOUT_RECURRING=discovery-notes-v1`. Clear it to
+stop new jobs and hide scheduled notes on the next full feed build. Keep all
+charges and private receipts. Manual experiments stay private. The original two
+published pilot records retain their existing provenance.
+
+After qualification, only a successful first scheduled main run with positive,
+same-day scientific receipts can start a follow-up. It uses the repository
+writer lock. A manual publication or recovery cannot trigger inference.
+The first rollout covers primary-track v1 sources with cross-track exclusions.
+The ordinary scheduler prioritizes fresh core research, serves other fresh work
+by deadline and rotates an oldest-first historical slot. Reading priority remains
+independent of subject tier, scientific reliability and popularity.
+
+| Allocation setting | Default | Scope |
+|---|---:|---|
+| `PAPER_SCOUT_SCIENCE_SLOTS` | 100 | Protected including work already done |
+| `PAPER_SCOUT_SCIENCE_GOOGLE_USD` | 6 | Protected including settled science |
+| `PAPER_SCOUT_RECOVERY_SLOTS` | 8 | Held back from additional work |
+| `PAPER_SCOUT_RECOVERY_GOOGLE_USD` | 0.50 | Held back from additional work |
+| `PAPER_SCOUT_RECURRING_LIMIT` | 8 | Daily ceiling, 0 to 24 |
+| Manual pilot input `limit` | 2 | Daily ceiling, 1 to 24 |
+| `PAPER_SCOUT_EXPERIMENT_SLOTS` | 64 | Residual benchmark ceiling in the experiment process |
+
+These are protections within shared limits. Scientific work may use more.
+Production and recovery floors can only increase. Ordinary benchmarks leave
+an additional $1.25 in Google headroom while notes are below their allocation.
+Each request reserves its full wire bound. The planner can stop well before a
+slot limit. OpenAI and asynchronous batches are research options only.
+
+Before a preliminary dispatch the persisted provider rows carry every liability.
+The transient day lock closes before upload. Only the original job may consume
+the local one-use claim at the next verified generation. If the runner disappears,
+restore the newest verified state and inspect the job and provider records.
+Leave ambiguous requests at their maximum and never reconstruct a dispatch token.
+An unresolved debit prevents further preliminary work. Ordinary science can use
+remaining uncommitted funds. A disputed provider stays closed until reconciled.
+Only a completely settled, approved batch may enter Radar. After a publication
+failure rebuild from the saved receipts without a new assessment or note request.
 
 Direct calls reserve each escaped request byte plus 4,096 framing tokens at the
 full input rate, plus the full output cap. Prices were reviewed December 19, 2026.

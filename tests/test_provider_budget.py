@@ -57,7 +57,7 @@ class DirectBudgetTests(unittest.TestCase):
             capacity = LIMIT[provider] // maximum
             def reserve(i):
                 try:
-                    self.ledger.reserve(provider+str(i), provider, payload, benchmark=True)
+                    self.ledger.reserve(provider+str(i), provider, payload)
                     return 1
                 except CostCeilingExceeded:
                     return 0
@@ -108,15 +108,43 @@ class DirectBudgetTests(unittest.TestCase):
             self.ledger.settle("job", usage)
         self.assertEqual(self.ledger.report(self.budget)["providers"]["openai"]["used_usd"], .0012)
 
+    def test_experiment_cap_is_atomic_and_does_not_consume_science_reserve(self):
+        def reserve(i):
+            try:
+                self.ledger.reserve(str(i), "openai", request(MINI), benchmark=True)
+                return 1
+            except CostCeilingExceeded:
+                return 0
+        with patch.dict("os.environ", {"PAPER_SCOUT_EXPERIMENT_SLOTS": "3"}):
+            with ThreadPoolExecutor(5) as pool:
+                self.assertEqual(3, sum(pool.map(reserve, range(9))))
+        with patch.dict("os.environ", {"PAPER_SCOUT_EXPERIMENT_SLOTS": "invalid"}):
+            with self.assertRaisesRegex(CostCeilingExceeded, "invalid_experiment"):
+                self.ledger.reserve("unknown", "openai", request(MINI), benchmark=True)
+        with patch.dict("os.environ", {"PAPER_SCOUT_SCIENCE_GOOGLE_USD": "9"}):
+            with self.assertRaisesRegex(CostCeilingExceeded, "production_funds"):
+                self.ledger.reserve("blocked", "google", request(), benchmark=True)
+            self.ledger.reserve("science", "google", request())
+        self.assertEqual(3, daily.attempts_used(self.path, DAY))
+
+    def test_batch_commitment_counts_on_intermediate_utc_dates_after_settlement(self):
+        self.ledger.reserve("rolling", "openai", request(MINI), benchmark=True, batch=True)
+        with sqlite3.connect(self.path) as db:
+            db.execute("UPDATE operational_provider_calls SET ended=?,debit=25,basis='estimated'",
+                       (str(DAY+timedelta(days=2)),))
+            self.assertEqual(1, daily.benchmark_attempts(db, DAY+timedelta(days=1)))
+            self.assertEqual(0, daily.benchmark_attempts(db, DAY+timedelta(days=3)))
+        db.close()
+
     def test_benchmark_when_router_exhausted_and_legacy_day_closed(self):
-        daily.settle_day(self.path, DAY, self.owner, 0, 3, DAY, attempts=299)
+        daily.settle_day(self.path, DAY, self.owner, 0, 3, DAY, attempts=283)
         self.assertIsNone(daily.reserve_day(self.path, DAY))
         self.start(DAY)
         self.ledger.reserve("oa", "openai", request(MINI), benchmark=True)
         self.ledger.settle("oa", dict(prompt_tokens=1, completion_tokens=1, total_tokens=2))
-        with self.assertRaisesRegex(CostCeilingExceeded, "daily_paper"):
+        with self.assertRaisesRegex(CostCeilingExceeded, "reserved_production_slots"):
             self.ledger.reserve("oa2", "openai", request(MINI), benchmark=True)
-        self.assertEqual(daily.attempts_used(self.path, DAY), 300)
+        self.assertEqual(daily.attempts_used(self.path, DAY), 284)
         self.assertEqual(self.ledger.report(self.budget)["providers"]["openrouter"]["remaining_usd"], 0)
 
     def test_exclusive_claim_and_unmetered_inference_denied(self):

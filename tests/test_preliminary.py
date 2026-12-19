@@ -125,6 +125,17 @@ class PreliminaryTests(unittest.TestCase):
         with self.assertRaises(CostCeilingExceeded):
             pilot.stage(self.path, [self.source])
 
+    def test_last_slot_of_recovery_floor_is_checked_inside_staging_transaction(self):
+        owner = daily_budget.reserve_day(self.path, DAY)
+        daily_budget.start_day(self.path, DAY, owner)
+        pilot.ProviderLedger(self.path, DAY, owner)
+        daily_budget.settle_day(self.path, DAY, owner, 0, 0, DAY, attempts=291)
+        with self.assertRaises(CostCeilingExceeded):
+            pilot.stage(self.path, [self.source, manuscript("2612.11112")])
+        with pilot.readonly(self.path) as db:
+            self.assertEqual((None, 291), db.execute("SELECT owner,attempts FROM operational_daily_budget").fetchone())
+            self.assertFalse(db.execute("SELECT 1 FROM operational_provider_calls").fetchone())
+
     def test_refusal_and_unpriced_model(self):
         owner = pilot.stage(self.path, [self.source])
         bad = response(self.source)

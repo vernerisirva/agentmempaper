@@ -27,6 +27,7 @@ class WorkloadTests(unittest.TestCase):
             ("schedule", "backfill", "Scheduled · Backfill"),
             ("workflow_dispatch", "science", "Manual dispatch · Scientific assessment"),
             ("workflow_dispatch", "experiment", "Manual dispatch · Experimental"),
+            ("workflow_run", "preliminary", "Workflow follow-up · Recurring preliminary reviews"),
             ("workflow_dispatch", "recovery", "Manual dispatch · Recovery"),
             ("workflow_dispatch", "discovery", "Manual dispatch · Discovery only"),
             ("workflow_dispatch", "deploy", "Manual dispatch · Deployment only"),
@@ -113,4 +114,5 @@ class WorkloadTests(unittest.TestCase):
         self.assertEqual(science["env"]["RUN_ASSESSMENT"],
                          "${{ github.event_name == 'schedule' || inputs.run_assessment }}")
         self.assertEqual(job("paper-scout-backfill")["env"]["PAPER_SCOUT_WORKLOAD"], "backfill")
-        self.assertEqual(job("research-pilot")["env"]["PAPER_SCOUT_WORKLOAD"], "experiment")
+        pilot = job("research-pilot")["env"]["PAPER_SCOUT_WORKLOAD"]
+        self.assertIn("github.event_name == 'workflow_run' && 'preliminary' || 'experiment'", pilot)

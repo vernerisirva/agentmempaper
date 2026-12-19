@@ -5,8 +5,10 @@ import os
 import re
 
 EVENTS = {"schedule": "Scheduled", "workflow_dispatch": "Manual dispatch",
+          "workflow_run": "Workflow follow-up",
           "local": "Local", "unknown": "Unknown trigger"}
 PURPOSES = {"science": "Scientific assessment", "recovery": "Recovery",
+            "preliminary": "Recurring preliminary reviews",
             "experiment": "Experimental", "discovery": "Discovery only",
             "backfill": "Backfill", "deploy": "Deployment only", "unknown": "Unknown purpose"}
 
@@ -17,12 +19,12 @@ def current(env=None):
     event = "local"
     if env.get("GITHUB_ACTIONS") == "true":
         event = env.get("GITHUB_EVENT_NAME")
-        if event not in {"schedule", "workflow_dispatch"}:
+        if event not in {"schedule", "workflow_dispatch", "workflow_run"}:
             event = "unknown"
     origin = dict(event=event, purpose=env.get("PAPER_SCOUT_WORKLOAD", "unknown"))
     if origin["purpose"] not in PURPOSES:
         origin["purpose"] = "unknown"
-    if event in {"schedule", "workflow_dispatch"}:
+    if event in {"schedule", "workflow_dispatch", "workflow_run"}:
         run, attempt = env.get("GITHUB_RUN_ID", ""), env.get("GITHUB_RUN_ATTEMPT", "")
         if not (re.fullmatch("[1-9][0-9]{0,19}", run) and re.fullmatch("[1-9][0-9]{0,8}", attempt)):
             origin["event"] = "unknown"

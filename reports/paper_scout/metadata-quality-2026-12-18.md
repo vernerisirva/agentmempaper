@@ -100,7 +100,6 @@
 - **Measurement Is Not Enough: Causal Verification of Agentic AI Responsibility** — relevant, 2026-12-17, precision=day, source=arxiv
 - **EVidRL: Efficient Long-Video Reinforcement Learning through Cross-Stage Execution Orchestration** — relevant, 2026-12-17, precision=day, source=arxiv
 - **One Intent, Many Machines: Context-Grounded, Closed-Loop LLM Orchestration of Heterogeneous Endpoint Fleets Through AI-Free Agents** — relevant, 2026-12-16, precision=day, source=arxiv
-- **Pixie: A Context-Aware Multi-Agent Multi-Modal Large Language Models (LLM) Architecture for Digital Marketing** — relevant, 2026-11-04, precision=day, source=arxiv
 - **Navigating the Risks: A Survey of Security and Privacy Threats in LLM-Based Agents** — relevant, 2026-12-16, precision=day, source=openalex
 - **The Resource That Is Not on the List: Human Attention in an Operating System Layer for Agentic AI** — relevant, 2026-12-16, precision=day, source=arxiv
 - **Reward is All You Need for Adversarial Evaluation and Hardening of Agentic AI Systems** — relevant, 2026-12-16, precision=day, source=arxiv
@@ -147,6 +146,7 @@
 - **A Traceable, Machine-Checkable RACI Matrix for the Lifecycle of Predictive, Generative and Agentic AI Systems** — relevant, 2026-12-03, precision=day, source=arxiv
 - **When Small Tool-Using Agents Flag a Corrupted Result Yet Act On It:A Knowledge--Action Gap on Tabular and SQL Tools** — relevant, 2026-12-03, precision=day, source=arxiv
 - **Agentic AI over Edge-Cloud Networks: Task-Centric Microservice Orchestration under Communication Constraints** — relevant, 2026-12-03, precision=day, source=arxiv
+- **Cheap Date? Measuring The Cost of Agentic AI Romance Scams** — relevant, 2026-12-03, precision=day, source=arxiv
 
 ## Maybe Papers With Core Memory Phrases
 

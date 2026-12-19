@@ -276,6 +276,28 @@ def _resume_local(path, saved, planned):
             raise ValueError("unavailable preliminary claim")
 
 
+def close_checkpoint(path, temp, workflow_run):
+    """Run separately after dispatch, including on process death. Never settle an inference here."""
+    claim = temp / "discovery-pilot.consumed"
+    if not claim.exists():
+        claim = temp / "discovery-pilot.json"
+    saved = json.loads(claim.read_bytes())
+    owner = saved["owner"]
+    if not workflow_run or workflow_run != saved["invocation"]["workflow_run"]:
+        raise ValueError("unrelated checkpoint")
+    with readonly(path) as db:
+        refs = [row[0] for row in db.execute("""SELECT reference FROM discovery_notes_v1 n
+            JOIN operational_provider_calls c USING(reference)
+            WHERE c.owner=? AND n.workflow_run=? AND c.day=? ORDER BY n.rowid""",
+            (owner, workflow_run, saved["day"]))]
+    if not refs or refs != saved["references"]:
+        raise ValueError("incomplete checkpoint")
+    _park(path, owner)
+    with readonly(path) as db:
+        if db.execute("SELECT 1 FROM operational_daily_budget WHERE owner=?", (owner,)).fetchone():
+            raise ValueError("refusing to persist live preliminary owner")
+
+
 def _invocation(root, day):
     from paper_scout import recurring
     if os.environ.get(FLAG) != VERSION:
@@ -326,6 +348,9 @@ def verify_publication(root, invocation, completed):
 
 def main():
     from paper_scout import recurring
+    if sys.argv[1:] == ["close-checkpoint"]:
+        close_checkpoint(STATE_PATHS[0], Path(os.environ["RUNNER_TEMP"]), os.environ["GITHUB_RUN_ID"])
+        return
     root = Path(".")
     day = daily_budget.utc_day()
     invocation = _invocation(root, day)

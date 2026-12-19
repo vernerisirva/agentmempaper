@@ -212,6 +212,25 @@ class TriggerTests(unittest.TestCase):
                 "SELECT basis,debit FROM operational_provider_calls").fetchone())
             self.assertIsNone(db.execute("SELECT owner FROM operational_daily_budget").fetchone()[0])
 
+    @patch.object(recurring, "APPROVED_ROUTE", ROUTE)
+    def test_final_step_parks_interrupted_send_without_releasing_unknown_charge(self):
+        with patch.object(recurring, "prepare_recurring", return_value=[manuscript()]):
+            self.command("stage")
+        claim = self.root / "discovery-pilot.json"
+        saved = json.loads(claim.read_bytes())
+        claim.rename(claim.with_suffix(".consumed"))
+        pilot._resume_local(self.path, saved, DAY)
+        with closing(sqlite3.connect(self.path)) as db, db:
+            db.execute("UPDATE discovery_notes_v1 SET status='dispatching'")
+        with patch.dict(os.environ, GITHUB_RUN_ID="52"), self.assertRaises(ValueError):
+            self.command("close-checkpoint")
+        self.command("close-checkpoint")
+        with pilot.readonly(self.path) as db:
+            self.assertEqual((None, 0), db.execute("SELECT owner,started FROM operational_daily_budget").fetchone())
+            self.assertEqual(("dispatching", "pending", None, 1), db.execute(
+                "SELECT status,basis,debit,benchmark FROM discovery_notes_v1 JOIN operational_provider_calls USING(reference)").fetchone())
+        self.send.assert_not_called()
+
     def test_manual_timeout_holds_bound_and_fails_even_after_one_valid_review(self):
         sources = [manuscript(), manuscript("2612.11112")]
         os.environ.update(GITHUB_EVENT_NAME="workflow_dispatch", PILOT_PAPERS="2612.11111 2612.11112")
@@ -242,6 +261,8 @@ class WorkflowTests(unittest.TestCase):
         steps = {step["id"]: step for step in pilot_job["steps"] if step.get("id")}
         self.assertEqual(steps["review"]["if"], "steps.checkpoint.outcome == 'success'")
         self.assertIn("always()", steps["final"]["if"])
+        final = steps["final"]["run"]
+        self.assertLess(final.index("close-checkpoint"), final.index("paper_scout_state.py persist"))
         self.assertEqual(publish["needs"], "pilot")
         self.assertEqual(publish["permissions"], {"contents": "write"})
         self.assertIn("needs.pilot.outputs.generation", publish["if"])

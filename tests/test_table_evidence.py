@@ -135,8 +135,10 @@ class TableTests(unittest.TestCase):
                 t.compare(page, record(page, 4, .2), record(page, 9, .25), baseline_label="Fixed")
 
     def test_split_expressions(self):
-        for parts in (("5", "→", "3"), ("3", "–5"), ("1", "e-3"), ("1", "/5")):
+        for parts in (("5", "→", "3"), ("3", "–5"), ("1", "e-3"), ("1", "e", "-3"), ("1", "/5")):
             page = replace(self.p, words=tuple(word(text, .3+i*.04, .2) for i, text in enumerate(parts)))
             for x in (page.words[0].x, page.words[-1].x):
                 with self.assertRaises(t.Abstain):
                     t.locate(page, x, .2)
+        page = replace(self.p, words=(word("Base", .3, .2), word("5", .34, .2)))
+        self.assertEqual(t.locate(page, .34, .2).text, "5")

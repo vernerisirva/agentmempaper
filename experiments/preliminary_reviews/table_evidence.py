@@ -192,10 +192,10 @@ def locate(page, x, y):
         raise Abstain("ambiguous column")
     _, start, end = candidates[0]
     if start and line[start][1].left - line[start-1][1].right < .012:
-        if re.search(r"(?:→|/|×|[eE][+\-−]?)$", line[start-1][1].text):
+        if re.search(r"(?:→|/|×|^[eE][+\-−]?)$", line[start-1][1].text):
             raise Abstain("clipped expression")
     if end+1 < len(line) and line[end+1][1].left - line[end][1].right < .012:
-        if re.match(r"(?:→|/|–|—|﹣|－|[eE][+\-−]?\d)", line[end+1][1].text):
+        if re.match(r"(?:→|/|–|—|﹣|－|[eE][+\-−]?(?:\d|$))", line[end+1][1].text):
             raise Abstain("clipped expression")
     if any(line[k+1][1].left - line[k][1].right > .012 for k in range(start, end)):
         raise Abstain("separate numeric columns")

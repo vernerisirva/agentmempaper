@@ -27,6 +27,10 @@ on:
     - cron: "0 4 * * *"
   workflow_dispatch:
     inputs:
+      expected_deploy_sha:
+        description: "For deployment only, stop if the reviewed main commit changed"
+        type: string
+        default: ""
       deploy_only:
         description: "Deploy the reviewed committed site without discovery or assessment"
         type: boolean
@@ -97,6 +101,12 @@ jobs:
         uses: actions/checkout@v4
         with:
           ref: main
+
+      - name: Verify the requested publication commit
+        if: inputs.deploy_only && inputs.expected_deploy_sha != ''
+        env:
+          EXPECTED: ${{ inputs.expected_deploy_sha }}
+        run: test "$(git rev-parse HEAD)" = "$EXPECTED"
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -342,6 +352,7 @@ jobs:
         if: ${{ !inputs.deploy_only }}
         env:
           PAPER_SCOUT_RADAR_NOTES: discovery-notes-v1
+          PAPER_SCOUT_RECURRING: ${{ vars.PAPER_SCOUT_RECURRING }}
         run: python -m paper_scout build-feed
 
       - name: Restore complete downloads for a deployment from Git

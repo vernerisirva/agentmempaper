@@ -100,6 +100,19 @@ def from_pilot(db, public):
     if not row:
         return None
     raw, response, stamp, reference, owner, revision = row
+    columns = {r[1] for r in db.execute("PRAGMA table_info(discovery_notes_v1)")}
+    if "origin" in columns:
+        if "released" not in columns:
+            return None
+        origin, released = db.execute("SELECT origin,released FROM discovery_notes_v1 WHERE reference=?",
+                                      (reference,)).fetchone()
+        if origin not in ("pilot", "preliminary"):
+            raise ValueError("unrecognized preliminary provenance")
+        from paper_scout.recurring import route_enabled
+        if released != 1 or (origin == "preliminary" and not route_enabled()):
+            return None
+    else:
+        origin = "pilot"
     paper, current = candidate(db, key)
     source = json.loads(raw)
     if (source["context"]["canonical_id"] != key or source["revision"] != revision or revision != current
@@ -107,11 +120,6 @@ def from_pilot(db, public):
             or preliminary.request(source)[0] + "-" + owner != reference):
         raise ValueError("mismatched discovery review")
     result = preliminary.parse(source, json.loads(response))
-    origin = "pilot"
-    if "origin" in {r[1] for r in db.execute("PRAGMA table_info(discovery_notes_v1)")}:
-        origin, = db.execute("SELECT origin FROM discovery_notes_v1 WHERE reference=?", (reference,)).fetchone()
-        if origin not in ("pilot", "preliminary"):
-            raise ValueError("unrecognized preliminary provenance")
     result.update(origin=origin, revision=revision)
     return result, stamp
 

@@ -66,14 +66,22 @@ class RunnerTests(unittest.TestCase):
         self.assertEqual(daily.attempts_used(self.path, DAY), 298)
         self.assertIsNone(daily.reserve_day(self.path, DAY, needs_router=False))
 
+    def historical_attempt(self):
+        # Simulate another historical receipt under the pre-allocation rules.
+        with closing(sqlite3.connect(self.path)) as db, db:
+            db.execute("INSERT INTO operational_provider_calls VALUES(?,?,?,'google','old',1,1,1,?,1,'estimated')",
+                       ("extra", "prior", str(DAY), str(DAY)))
+
     def test_changed_day_counter_blocks_new_allocation(self):
-        self.ledger.reserve("prior", "google", self.item["body"], benchmark=True)
+        self.historical_attempt()
         with self.assertRaisesRegex(pb.CostCeilingExceeded, "counter_changed"):
             self.reserve()
 
     def test_no_accidental_bypass_or_borrowing(self):
         self.reserve()
-        self.ledger.reserve("normal", "google", self.item["body"], benchmark=True)
+        with self.assertRaisesRegex(pb.CostCeilingExceeded, "reserved_production_slots"):
+            self.ledger.reserve("normal", "google", self.item["body"], benchmark=True)
+        self.historical_attempt()
         with self.assertRaisesRegex(pb.CostCeilingExceeded, "daily_paper"):
             self.ledger.reserve("other", "google", self.item["body"], benchmark=True)
         self.assertEqual(daily.attempts_used(self.path, DAY), 300)

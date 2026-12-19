@@ -142,6 +142,9 @@ class RadarTests(unittest.TestCase):
                 pilot.run(self.path, owner)
         c = fixture()[0]
         public = dict(canonical_id=source["context"]["canonical_id"], title=c.title, scholarly_quality={})
+        with closing(sqlite3.connect(self.path)) as db, db:
+            self.assertIsNone(radar.from_pilot(db, public))
+            db.execute("UPDATE discovery_notes_v1 SET released=1")
         with pilot.readonly(self.path) as db:
             with patch.object(radar, "candidate", return_value=(c, source["revision"])):
                 notes, _ = radar.from_pilot(db, public)
@@ -155,7 +158,10 @@ class RadarTests(unittest.TestCase):
             if "origin" not in {r[1] for r in db.execute("PRAGMA table_info(discovery_notes_v1)")}:
                 db.execute("ALTER TABLE discovery_notes_v1 ADD COLUMN origin")
             db.execute("UPDATE discovery_notes_v1 SET origin='preliminary'")
-            note, _ = radar.from_pilot(db, public)
+            with patch("paper_scout.recurring.route_enabled", return_value=False):
+                self.assertIsNone(radar.from_pilot(db, public))
+            with patch("paper_scout.recurring.route_enabled", return_value=True):
+                note, _ = radar.from_pilot(db, public)
             self.assertEqual("preliminary", note["origin"])
             self.assertNotIn("decision", note)
             db.execute("UPDATE discovery_notes_v1 SET origin='production'")

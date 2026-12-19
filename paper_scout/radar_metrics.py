@@ -69,6 +69,8 @@ def costs(path, day, reports):
         result = dict(providers=usage, experimental_slots=benchmark_attempts(db, day))
         result["allocation"] = review_capacity.measure(db, tables, day, disputed)
         if "discovery_notes_v1" in tables:
+            result["finished_on_date"], = db.execute("""SELECT count(*) FROM discovery_notes_v1
+                WHERE status='complete' AND date(ended)=?""", (str(day),)).fetchone()
             rows = db.execute("""SELECT c.provider, SUM(n.status='complete'),SUM(c.debit),
                   SUM(c.debit IS NULL OR c.basis NOT IN ('estimated','unsent'))
                   FROM discovery_notes_v1 n JOIN operational_provider_calls c USING(reference)
@@ -174,7 +176,8 @@ Queued counts by age are lower bounds where status is unavailable.</p>
 {tier_metrics.render(data.get('subjects'))}
 <h3>Review costs on this UTC date</h3>
 <p>Preliminary and experimental slots including outstanding holds · {num(money.get('experimental_slots'))}.
-Completed dedicated reviews started on this date · {num(money.get('pilot_completed'))}.</p>
+Completed dedicated reviews started on this date · {num(money.get('pilot_completed'))}.
+Dedicated reviews finished on this date · {num(money.get('finished_on_date'))}. Both include private pilots.</p>
 <p>Per new preliminary review · {price('per_preliminary')}. Additional cost per independent scientific review ·
 {price('per_second')}. Per completed scientific assessment · {price('per_assessment')}. Per scientific pass · {price('per_pass')}.</p>
 <p>{" · ".join(prices) or "No provider-specific preliminary review costs recorded."}</p>

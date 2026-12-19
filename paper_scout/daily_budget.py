@@ -21,7 +21,7 @@ def benchmark_attempts(db, day):
     if not db.execute("PRAGMA table_info(operational_provider_calls)").fetchone():
         return 0
     return db.execute("""SELECT count(*) FROM operational_provider_calls
-                         WHERE benchmark=1 AND (day=? OR ended=? OR debit IS NULL)""", (str(day), str(day))).fetchone()[0]
+                         WHERE benchmark=1 AND (? BETWEEN day AND ended OR debit IS NULL)""", (str(day),)).fetchone()[0]
 
 
 def reserve_day(path, day, candidates=None, *, reasons=None, needs_router=True):

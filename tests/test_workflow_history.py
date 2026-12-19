@@ -42,6 +42,13 @@ def collect(*sources):
 
 
 class WorkflowHistoryTest(unittest.TestCase):
+    def test_follow_up_is_neither_a_manual_pilot_nor_scheduled_science(self):
+        trial = run(workflow=PILOT, event="workflow_run", result="skipped")
+        html = history.render(collect((trial, jobs(trial, name="pilot"))))
+        self.assertIn("Workflow follow-up", html)
+        self.assertIn("Preliminary follow-up", html)
+        self.assertNotIn("Experimental pilot", html)
+
     def test_scheduled_cancellation_during_validation(self):
         r = run(result="cancelled")
         data = collect((r, jobs(r, steps=[

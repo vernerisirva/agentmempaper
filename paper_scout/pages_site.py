@@ -11,6 +11,7 @@ from urllib.parse import quote, urlsplit
 
 from paper_scout.config import TRACK_SITES
 from paper_scout.export_index import MARKER, _exact_float, _restore, _unique_object, expand_reference
+from paper_scout.promotion_protocol import INJECTION_SCAN_VERSION
 from paper_scout.public_release import FORMAT, PART_LIMIT, PUBLIC_URL, REPOSITORY
 
 
@@ -50,6 +51,47 @@ def _chunks(rows, limit=PART_LIMIT):
     yield len(chunk), b"[" + b",".join(chunk) + b"]"
 
 
+def _reading_notes(card, caption):
+    """Only show the selected version's existing observations under its actual status."""
+    if caption not in {"Paper Scout assessment · Passed AI screen",
+                       "Paper Scout assessment · Assessment inconclusive",
+                       "Paper Scout assessment · Scientifically insufficient"}:
+        return ""
+    quality = card.get("scholarly_quality") or {}
+    review = quality.get("promotion") or {}
+    primary = review.get("primary") or {}
+    coverage = quality.get("coverage") or {}
+    context = primary.get("context_id")
+    ids = primary.get("evidence_ids")
+    if (card.get("assessment_earlier_revision") or review.get("provenance_status") != "pass"
+            or review.get("injection_scan") != {"version": INJECTION_SCAN_VERSION, "matches": []}
+            or review.get("outcome") != "success" or not primary.get("source_content_hash")
+            or primary["source_content_hash"] != quality.get("source_content_hash")
+            or primary["source_content_hash"] != coverage.get("source_content_hash")
+            or primary.get("canonical_id") != card["canonical_id"]
+            or not context or context != coverage.get("evidence_context_id")
+            or not isinstance(ids, list) or not ids or not all(isinstance(i, str) and i for i in ids)):
+        return ""
+    bound = {block["evidence_id"] for item in quality.get("evidence") or []
+             if isinstance(item, dict) and item.get("context_id") == context
+             for block in item.get("source_blocks") or []
+             if isinstance(block, dict) and isinstance(block.get("evidence_id"), str)
+             and isinstance(item.get("evidence_ids"), list) and block["evidence_id"] in item["evidence_ids"]
+             and isinstance(block.get("text"), str) and block["text"].strip()
+             and sha256(block["text"].encode()).hexdigest() == block.get("content_hash")}
+    if not set(ids) <= bound:
+        return ""
+    fields = (("Contribution", "scoped_contribution"), ("Evidence and claims", "claim_evidence_alignment"),
+              ("Limits", "limitations"))
+    if not all(isinstance(primary.get(k), str) and primary[k].strip() for _, k in fields):
+        return ""
+    notes = "".join(f"<p><strong>{heading}</strong> {escape(primary[key])}</p>" for heading, key in fields)
+    return ('<details id="reading-notes" class="detail-panel wide" style="overflow-wrap:anywhere">'
+            '<summary>Reading notes · Primary AI reviewer</summary>'
+            '<p>One reviewer’s interpretation. Check the outcome in the page heading and the '
+            'manuscript passages in the full record.</p>' + notes + '</details>')
+
+
 def _card(path, directory, revision):
     card = _load(path)
     detail = Path("papers") / path.name
@@ -87,7 +129,7 @@ def _card(path, directory, revision):
 <p class="eyebrow">{label} · {published}</p><h1>{title}</h1>
 <p class="hero-copy">{text}</p>{paper}<a id="record" href="{url}">Full record and assessment (JSON)</a>
 <p id="status" role="status">Full details require JavaScript. The complete record is linked above.</p>
-</header></main></html>"""
+</header>{_reading_notes(card, label)}</main></html>"""
     return pointer, page.encode("utf-8", errors="replace")
 
 

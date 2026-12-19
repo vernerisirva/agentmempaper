@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research paths · Paper Scout</title>
+<style>
+:root{--ink:#172e2c;--soft:#465e58;--line:#cdd8cf;--green:#204d40}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#fafaf6;font:16px/1.53 "Source Sans 3",system-ui,sans-serif}
+header,main{max-width:72rem;margin:auto;padding:0 clamp(1rem,4vw,3rem)}
+header,nav{display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+header{justify-content:space-between;border-bottom:1px solid;padding-block:1.2rem}
+.brand{font-weight:750;text-decoration:none}nav{font-size:.88rem}
+h1,h2,.paths a{font:500 clamp(1.7rem,3vw,2.4rem)/1.14 "Source Serif 4",Georgia,serif;letter-spacing:-.025em}
+h1{font-size:clamp(2.6rem,6vw,4.7rem);margin:.35rem 0 1rem}
+main{padding-block:2rem 5rem}a{color:inherit;text-underline-offset:.2em}
+.paths,.examples{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:1.3rem}
+.paths article{border-top:1px solid var(--ink);padding-top:1rem}.paths a{font-size:1.45rem;color:var(--green)}
+p{max-width:52rem;margin:.5rem 0 1.3rem;color:var(--soft)}.paths p{margin-bottom:.3rem}
+section{margin-top:2.5rem}section+section{padding-top:.6rem;border-top:1px solid}
+h2,h3{margin-bottom:.5rem}.examples article{padding:1rem;background:#edf2eb}.examples h3{margin:0}
+.examples p{margin-bottom:0}select{font:inherit;padding:.45rem;max-width:100%;margin-bottom:1rem}
+</style></head>
+<body><header><a class="brand" href="index.html">Paper Scout</a><nav aria-label="Research resources"><a href="index.html">Research feed</a> <a href="most-cited.html">Most cited</a> <a href="trending.html">Trending AI &amp; LLM</a> <a href="leaderboard.html">Popularity leaderboard</a> <a href="coverage.html">Coverage</a> <a href="archive.html">Archive</a> <a href="about.html">Assessment methods</a></nav></header><main>
+<h1>Research paths</h1>
+<p>Choose a research question to open a filtered feed. The links include papers awaiting review. Clear a filter to explore related work, or use the assessment menu to focus on completed reviews.</p>
+<div class="paths">
+<article><a href="index.html?category=Self-improving+AI">Self-evolving agents</a><p>Do gains survive a change of environment or a fresh set of tasks?</p></article>
+<article><a href="index.html?category=Agentic+memory">Agentic memory</a><p>Does retrieval help beyond a longer context with the same token budget?</p></article>
+<article><a href="index.html?search=experience">Learning from experience</a><p>Can a new agent reuse past experience without copying the solution?</p></article>
+<article><a href="index.html?category=Continual+learning">Continual learning</a><p>What happens to earlier skills as new skills arrive?</p></article>
+<article><a href="index.html?category=Reinforcement+learning">Reinforcement learning</a><p>Does a higher reward translate to better task performance?</p></article>
+<article><a href="index.html?category=Deep+research">Deep research agents</a><p>Do the cited sources support the final answer?</p></article>
+<article><a href="index.html?category=LLM+training+and+reasoning">LLM reasoning and training</a><p>How much of the gain comes from extra computation at inference time?</p></article>
+<article><a href="index.html?category=Agentic+AI&amp;search=evaluation">Agent evaluation</a><p>How independent is the evaluator from the feedback used during training?</p></article>
+<article><a href="index.html?category=Foundational+advances">Foundational advances</a><p>Which assumptions would have to hold for the result to transfer?</p></article>
+</div>
+<section><h2>Reading an assessment</h2>
+<p>Start with the manuscript and inspect the cited passages in the paper’s assessment. The automated reviewers may disagree. A pass records the scientific screen used for that version. It does not establish peer review or replication.</p>
+<p>Judge the evidence separately from usefulness for your project, novelty and fit to a topic. Citations measure attention in the literature. Popularity measures wider interest. Neither measures confidence in the review. An inaccessible manuscript or an unfinished review leaves the science open.</p>
+<p><a href="index.html?status=screened">Passed the AI screen</a> · <a href="index.html?status=inconclusive">Inconclusive reviews</a> · <a href="index.html?status=queued">Waiting for assessment</a> · <a href="coverage.html">Waiting times</a></p></section>
+<section><h2>Proposed categories</h2>
+<p>These fictional memory experiments illustrate a proposal under evaluation. No real paper has been assigned these labels on the site.</p>
+<label hidden id="choose">Show example <select id="example"><option value="">All categories</option><option value="A">A · Scientifically supported</option><option value="B">B · Useful with limitations</option><option value="C">C · Promising but unverified</option><option value="D">D · Insufficient scientific support</option></select></label>
+<div class="examples">
+<article data-example="A"><h3>A · Scientifically supported</h3><p>The authors claim better recall on two named tasks. Independent held-out tests with matched budgets and repeated trials support that specific claim.</p></article>
+<article data-example="B"><h3>B · Useful with limitations</h3><p>Two reviewers confirm a recall gain on one task in Table 2. Every test used the same environment. The claim that the gain transfers to other environments remains unsupported.</p></article>
+<article data-example="C"><h3>C · Promising but unverified</h3><p>A proposed memory mechanism could reduce forgotten facts. Its examples motivate a test, but no controlled comparison measures forgetting.</p></article>
+<article data-example="D"><h3>D · Insufficient scientific support</h3><p>The memory store included the answers for every test item. That invalidates the reported test of recall on unseen problems.</p></article>
+</div></section></main>
+<script>
+const example=document.querySelector('#example');
+function showExample(){
+  for(const item of document.querySelectorAll('[data-example]')){
+    item.hidden=!!example.value && item.dataset.example!==example.value;
+  }
+}
+document.querySelector('#choose').hidden=false;
+example.addEventListener('change',showExample);
+showExample();
+</script></body></html>

@@ -5,12 +5,15 @@ from collections import defaultdict
 from datetime import UTC, datetime, timedelta
 from html import escape
 import json
+from math import ceil
 from statistics import median
 
 from paper_scout.promotion_protocol import MODEL_PROVIDERS
 
 
 PROVIDERS = {"google": "Google", "openai": "OpenAI", "openrouter": "OpenRouter"}
+COMPLETED = {"screened", "inconclusive", "insufficient"}
+DISCOVERY_DAYS = 7
 
 
 def _time(value):
@@ -28,6 +31,73 @@ def first_discovery(timestamps):
     """Wait begins when any active track first saw the deduplicated paper."""
     first = min(filter(None, map(_time, timestamps)), default=None)
     return first.isoformat() if first else None
+
+
+def _durations(samples, unit):
+    """Keep unknown timestamps in the denominator. Use the nearest rank for p90."""
+    known = sorted(value for value in samples if value is not None)
+    n = len(known)
+    return dict(papers=len(samples), measured=n, unknown=len(samples)-n, unit=unit,
+                median=round(median(known), 2) if n else None,
+                p90=round(known[ceil(.9*n)-1], 2) if n else None,
+                over_48h=sum(value > 48 for value in known) if n and unit == "hours" else None)
+
+
+def latency(entries, today, available, snapshot=None):
+    """Group public cards by discovery, independently of when or whether review finished."""
+    if isinstance(snapshot, datetime) and snapshot.utcoffset() is not None:
+        snapshot = snapshot.astimezone(UTC)
+    else:
+        snapshot = None
+    if snapshot and snapshot.date() != today:
+        snapshot = None
+    unit = "hours" if snapshot else "utc_days"
+    lanes = {"recent": [], "backlog": []}
+    completed, waiting = [], []
+    recent = undated = 0
+    aged = dict(papers=0, completed_within_48h=0, completed_later=0, unknown_completion_time=0,
+                waiting=0 if available else None, other=0 if available else None, unverified=0)
+    for entry in entries:
+        status = entry["status_key"]
+        queued = available and status == "queued"
+        seen = _time(entry.get("first_seen_at"))
+        if seen and (seen.date() > today or (snapshot and seen > snapshot)):
+            seen = None
+        if queued:
+            wait = None
+            if seen:
+                wait = (snapshot-seen).total_seconds()/3600 if snapshot else (today-seen.date()).days
+            lanes[entry["queue"]].append(wait)
+        if not seen:
+            undated += 1
+            continue
+        if (today-seen.date()).days >= DISCOVERY_DAYS:
+            continue
+        recent += 1
+        if status in COMPLETED:
+            end = _time(entry.get("assessed_at"))
+            delay = None
+            if end and seen <= end and end.date() <= today and (not snapshot or end <= snapshot):
+                delay = (end-seen).total_seconds()/3600
+            completed.append(delay)
+            outcome = ("unknown_completion_time" if delay is None else
+                       "completed_within_48h" if delay <= 48 else "completed_later")
+        elif queued:
+            waiting.append(wait)
+            outcome = "waiting"
+        else:
+            outcome = "other" if available else "unverified"
+        # Give every discovery in this comparison a full 48 hours of follow-up.
+        if snapshot and snapshot-seen >= timedelta(hours=48):
+            aged["papers"] += 1
+            aged[outcome] += 1
+    return dict(snapshot_utc=snapshot.isoformat() if snapshot else None, unknown_discovery=undated,
+                completed_time_basis="assessed_at_attempt_start",
+                recent=dict(utc_dates=DISCOVERY_DAYS, papers=recent, completed=_durations(completed, "hours"),
+                            waiting=_durations(waiting, unit) if available else None,
+                            other=recent-len(completed)-len(waiting) if available else None,
+                            aged_48h=aged if snapshot else None),
+                queue={key: _durations(values, unit) for key, values in lanes.items()} if available else None)
 
 
 def _runs(folder, days):
@@ -221,6 +291,51 @@ def _money(value):
 
 def _row(label, values):
     return f'<tr><th scope="row">{label}</th>' + "".join(f"<td>{value}</td>" for value in values) + "</tr>"
+
+
+def render_latency(data):
+    recent = data["recent"]
+    window = f'Last {recent["utc_dates"]} dates'
+    lanes = data["queue"] or {}
+    rows = []
+    for label, scope, sample in (
+        ("Completed", window, recent["completed"]),
+        ("Still queued", window, recent["waiting"]),
+        ("Recent and trending queue", "All dates", lanes.get("recent")),
+        ("Historical queue", "All dates", lanes.get("backlog")),
+    ):
+        if sample is None:
+            rows.append(_row(label, [scope] + ["—"]*6))
+            continue
+        suffix = " h" if sample["unit"] == "hours" else " d"
+        durations = [_fmt(sample[k], ",.1f") + suffix if sample[k] is not None else "—" for k in ("median", "p90")]
+        counts = [_fmt(sample[k]) for k in ("papers", "measured", "unknown")]
+        rows.append(_row(label, [scope, *counts, *durations, _fmt(sample["over_48h"])]))
+
+    scope = (f'Paper Scout first saw {recent["papers"]:,} of the papers in the current feed '
+             f'during the last {recent["utc_dates"]} UTC dates, including today. ')
+    if lanes:
+        scope += f'The first two rows exclude {recent["other"]:,} with other statuses.'
+    else:
+        scope += "The eligible queue could not be verified."
+    aged = recent["aged_48h"]
+    if aged is None:
+        followup = ("Only the snapshot date is available. Wait in days (d) counts changes of UTC date. "
+                    "Comparing outcomes after 48 hours requires a snapshot time.")
+    elif not aged["papers"]:
+        followup = f'At {data["snapshot_utc"][11:19]} UTC, no recent discoveries had 48 hours of follow-up.'
+    else:
+        followup = (f'At {data["snapshot_utc"][11:19]} UTC, {aged["papers"]:,} of the recent discoveries '
+                    'had at least 48 hours of follow-up. The successful attempt started within 48 hours for '
+                    f'{aged["completed_within_48h"]:,} papers, '
+                    f'{aged["completed_later"]:,} later and {aged["unknown_completion_time"]:,} '
+                    'with unknown timing. ')
+        if lanes:
+            followup += f'That leaves {aged["waiting"]:,} still queued and {aged["other"]:,} with other statuses.'
+        else:
+            followup += f'Queue status is unverified for the remaining {aged["unverified"]:,}.'
+    return dict(latency_scope=scope, latency_rows="".join(rows), followup=followup,
+                unknown_discovery=_fmt(data["unknown_discovery"]))
 
 
 def render_operations(data):

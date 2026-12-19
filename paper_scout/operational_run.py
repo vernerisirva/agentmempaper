@@ -27,7 +27,7 @@ walk, against papers that actually contact a model.
 """
 from __future__ import annotations
 
-from collections import deque
+from collections import defaultdict, deque
 from contextlib import closing
 from dataclasses import dataclass, field, replace
 from calendar import monthrange
@@ -118,15 +118,32 @@ def _priority_order(candidates):
     return ordered
 
 
-def _fresh_discovery(first_seen, aliases, earliest, now):
+def _within_48_hours(first_seen, now):
     stamp = first_discovery([first_seen])
     if not stamp or now.tzinfo is None:
         return False
-    # A new bibliographic alias in another track cannot reset a paper's age.
-    earliest_seen = min([stamp, *(earliest[a] for a in aliases if a in earliest)])
-    age = now - datetime.fromisoformat(earliest_seen)
-    return datetime.fromisoformat(stamp) <= now and timedelta(0) <= age <= timedelta(hours=48)
+    return timedelta(0) <= now - datetime.fromisoformat(stamp) <= timedelta(hours=48)
 
+
+def _without_fresh_priority(observations, now):
+    """Propagate old or uncertain discovery across aliases, including bridging records.
+
+    Only withhold the ordering preference. No change to eligibility or identity.
+    """
+    neighbors = defaultdict(set)
+    blocked = set()
+    for aliases, first_seen in observations:
+        if not _within_48_hours(first_seen, now):
+            blocked.update(aliases)
+        for alias in aliases[1:]:
+            neighbors[aliases[0]].add(alias)
+            neighbors[alias].add(aliases[0])
+    remaining = list(blocked)
+    while remaining:
+        unseen = neighbors.pop(remaining.pop(), set()) - blocked
+        remaining.extend(unseen)
+        blocked.update(unseen)
+    return blocked
 
 
 def _attended(path) -> set[str]:
@@ -256,18 +273,18 @@ def select_operational_candidates(configs: dict[str, ScoutConfig], build_time: s
     aliases_by_key = {key: set(identities(key)) for key in stored.keys() | suppressed}
     # Resolve historical keys against the identifiers in their own bibliographic rows.
     automatic = screen_automatic and reviewed_ids is None
-    earliest = {}
+    observations = []
     for source, path in sources.items():
         if not Path(path).exists() or not (aliases_by_key or automatic):
             continue
         with closing(sqlite3.connect(path)) as db:
             db.row_factory = sqlite3.Row
             if db.execute("SELECT 1 FROM sqlite_master WHERE name='papers'").fetchone():
-                measure = automatic and source in configs and any(
-                    col[1] == "first_seen_at" for col in db.execute("PRAGMA table_info(papers)"))
+                measure = automatic and source in configs
                 fields = "canonical_key,title,doi,arxiv_id,openalex_id,semantic_scholar_id,url"
                 if measure:
-                    fields += ",first_seen_at"
+                    has_date = any(col[1] == "first_seen_at" for col in db.execute("PRAGMA table_info(papers)"))
+                    fields += ",first_seen_at" if has_date else ",NULL AS first_seen_at"
                 for row in db.execute(f"SELECT {fields} FROM papers"):
                     known = row["canonical_key"] in aliases_by_key
                     if not known and not measure:
@@ -275,9 +292,9 @@ def select_operational_candidates(configs: dict[str, ScoutConfig], build_time: s
                     identifiers = _row_identities(row)
                     if known:
                         aliases_by_key[row["canonical_key"]].update(identifiers)
-                    if measure and (stamp := first_discovery([row["first_seen_at"]])):
-                        for alias in identifiers:
-                            earliest[alias] = min(stamp, earliest.get(alias, stamp))
+                    if measure:
+                        observations.append((identifiers, row["first_seen_at"]))
+    no_boost = _without_fresh_priority(observations, now)
     history: dict[str, dict[int, dict]] = {}
     row_index = 0
     for canonical_id, payloads in stored.items():
@@ -387,7 +404,8 @@ def select_operational_candidates(configs: dict[str, ScoutConfig], build_time: s
             if publication is not None:
                 publication[key].update(queued=True, topics=topics)
             fresh = (automatic and not historical and state.reason != "adjudication_deferred"
-                     and relevance >= 90 and _fresh_discovery(paper.first_seen_at, aliases, earliest, now))
+                     and relevance >= 90 and not no_boost.intersection(aliases)
+                     and _within_48_hours(paper.first_seen_at, now))
             candidate = OperationalCandidate(paper.canonical_id, track, rank, paper.title, state,
                                              identities=aliases, relevance=relevance, topics=topics,
                                              fresh_priority=fresh,

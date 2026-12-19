@@ -9,8 +9,8 @@ import unittest
 from unittest.mock import patch
 
 from paper_scout.operational_preflight import RunBudget
-from paper_scout.operational_run import (OperationalCandidate, _fresh_discovery, _priority_order,
-                                         select_operational_candidates)
+from paper_scout.operational_run import (OperationalCandidate, _priority_order, _within_48_hours,
+                                         _without_fresh_priority, select_operational_candidates)
 from paper_scout.site import _assessment_label
 import test_operational_eligibility as operational_tests
 from test_operational_eligibility import row
@@ -44,10 +44,18 @@ class AutomaticSelection(unittest.TestCase):
 
     def test_freshness_requires_a_precise_timestamp_and_respects_the_utc_boundary(self):
         now = datetime(2026, 10, 16, tzinfo=UTC)
-        self.assertTrue(_fresh_discovery("2026-10-14 00:00:00", (), {}, now))
-        self.assertTrue(_fresh_discovery("2026-10-16T01:00:00+02:00", (), {}, now))
+        self.assertTrue(_within_48_hours("2026-10-14 00:00:00", now))
+        self.assertTrue(_within_48_hours("2026-10-16T01:00:00+02:00", now))
         for value in (None, "2026-10-16", "unknown", "2026-10-13 23:59:59", "2026-10-16 00:00:01"):
-            self.assertFalse(_fresh_discovery(value, (), {}, now))
+            self.assertFalse(_within_48_hours(value, now))
+
+    def test_imprecise_or_older_bridged_observations_cannot_supply_a_new_timestamp(self):
+        now = datetime(2026, 10, 16, tzinfo=UTC)
+        recent = "2026-10-15 09:00:00"
+        for old in ("2026-10-13 23:59:59", "2026-10-10", "2026-10", "2026", None):
+            rows = [(("a", "x"), old), (("y", "b"), recent), (("x","y"), recent), (("c",), recent)]
+            for observations in (rows, reversed(rows)):
+                self.assertEqual(_without_fresh_priority(observations, now), {"a","b","x","y"})
 
     def test_automatic_nominations_protect_fresh_peers_before_truncation(self):
         batch = [paper("old", "2026-09-01")] + [paper(str(n), "2026-10-11") for n in range(6)]
@@ -76,7 +84,7 @@ class AutomaticSelection(unittest.TestCase):
                 db.execute("CREATE TABLE papers(canonical_key,title,doi,arxiv_id,openalex_id,"
                            "semantic_scholar_id,url,first_seen_at)")
                 db.execute("INSERT INTO papers VALUES('arxiv:2610.10000','Title',NULL,NULL,NULL,NULL,NULL,"
-                           "'2026-10-10 00:00:00')")
+                           "'2026-10-10')")
                 db.commit()
             finally:
                 db.close()

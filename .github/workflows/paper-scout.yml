@@ -12,7 +12,8 @@ name: Paper Scout
 #   FIRST_OPERATIONAL_SMOKE             PASS   run 35461618434, 2 assessed, 2 promoted
 #
 # 300 shared model-consuming attempts per UTC day, subject to the remaining UTC daily
-# OpenRouter allowance. Both private state writers share one repository-wide lock.
+# provider caps ($10 Google, $5 OpenAI, $3 OpenRouter, $18 total).
+# Both private state writers share one repository-wide lock.
 on:
   schedule:
     # 04:00 UTC is 06:00 in Europe/Helsinki (UTC+2), every day.
@@ -369,7 +370,6 @@ jobs:
           name: paper-scout-reports
           path: |
             reports/paper_scout/
-            docs/
             *.log
           if-no-files-found: ignore
 

@@ -13,7 +13,7 @@ from urllib.parse import urlsplit
 import uuid
 
 from paper_scout.evidence_context import build_evidence_context, digest
-from paper_scout.http import HttpClient, HttpRequestError, paid_endpoint
+from paper_scout.http import HttpClient, HttpRequestError, UnreservedInference, paid_endpoint
 from paper_scout.operational_preflight import active_run_budget, CostCeilingExceeded
 from paper_scout.promotion_protocol import (
     ASSESSMENT_VERSION, GATE_VERSION, INDEPENDENCE_CONTRACT, PRIMARY_MODEL,
@@ -202,13 +202,12 @@ No previous adjudication is supplied; do not infer or preserve its conclusion.
 def _billing(provider, usage):
     """Record what the provider actually reported; never invent a monetary cost.
 
-    OpenRouter reports a per-call charge. Google's endpoint reports tokens only,
-    so the charge is attributed to the allocation rather than guessed.
+    A token count alone cannot identify how a charge was funded.
     """
     if usage.get('cost_usd') is not None:
         return {'source': provider, 'basis': 'provider_reported', 'cost_usd': usage['cost_usd']}
     return {'source': provider, 'cost_usd': None,
-            'basis': 'covered_by_msc_allocation' if provider == 'google' else 'unknown',
+            'basis': 'unknown',
             'billing_cost': 'UNKNOWN'}
 
 
@@ -277,7 +276,9 @@ def call_model(role, settings, context, payload, client, calls, run_id, *, final
         try:
             ledger.reserve(commitment, "google", payload)
         except CostCeilingExceeded as exc:
-            budget.primary_block = str(exc)
+            budget.primary_refusals += 1
+            if str(exc) != "google_projection_exceeds_ceiling" or budget.primary_refusals >= 4:
+                budget.primary_block = str(exc)
             raise
     call = {'kind': role, 'model': settings.model, 'provider': settings.provider,
             'context_id': context.context_id,
@@ -285,6 +286,8 @@ def call_model(role, settings, context, payload, client, calls, run_id, *, final
             'status': 'failed', 'usage': _reported_usage({}),
             'request_sha256': digest(json.dumps(payload, ensure_ascii=False, sort_keys=True))}
     call['billing'] = _billing(settings.provider, call['usage'])
+    if commitment:
+        call['budget_reference'] = commitment
     calls.append(call)
     timed = settings.provider == 'openrouter' and budget is not None
     started = monotonic() if timed else None
@@ -305,6 +308,10 @@ def call_model(role, settings, context, payload, client, calls, run_id, *, final
             raw = _post(settings, payload, client)
             retry = 'connection_retry_received_response'
         return _validate_response(role, settings, context, raw, call, run_id)
+    except UnreservedInference as exc:
+        calls.pop()
+        timed = False
+        raise CostCeilingExceeded("unreserved_inference") from exc
     except _ContentRejection:
         category = 'content_rejected'
         raise
@@ -345,7 +352,8 @@ def call_model(role, settings, context, payload, client, calls, run_id, *, final
     finally:
         if commitment:
             try:
-                ledger.settle(commitment, call["usage"], unsent=not any(c is call for c in calls))
+                ledger.settle(commitment, call["usage"], unsent=not any(c is call for c in calls),
+                              wrong_model=call.get("model_mismatch", False))
             except Exception:
                 budget.stop_for_unknown_cost()
                 raise
@@ -384,6 +392,8 @@ def _validate_response(role, settings, context, raw, call, run_id):
         if re.fullmatch('[45][0-9]{2}', code):
             call['provider_code'] = int(code)
         raise _RejectedResponse(settings, classify(call.get('provider_code', 200), error, settings.provider))
+    if not error and response.get('model') != settings.model:
+        call["model_mismatch"] = True
     if error or response.get('model') != settings.model:
         raise ValueError('provider error or wrong returned model')
     choices = response.get('choices')

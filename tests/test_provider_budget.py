@@ -127,3 +127,49 @@ class DirectBudgetTests(unittest.TestCase):
                 HttpClient().post_json("https://api.openai.com/v1/chat/completions",
                                        request(MINI), headers={"Authorization":"Bearer fixture"})
             network.assert_not_called()
+
+    def test_refused_manual_inference_never_creates_call_or_technical_deferral(self):
+        from test_conditional_adjudication import gate, DeferredAdjudication
+        from test_promotion_gate import ENV
+        from paper_scout.promotion_gate import resume_adjudication
+        deferred, _ = DeferredAdjudication().deferred_by_budget()
+        with patch.dict("os.environ", ENV, clear=True), patch("paper_scout.http._send") as network:
+            fresh = gate(HttpClient(retries=1))
+            self.assertEqual(fresh.execution["calls"], [])
+            self.assertEqual(fresh.execution["budget_stop"], "unreserved_inference")
+            resumed = resume_adjudication(deferred)
+            self.assertEqual(resumed.execution["calls"], deferred.execution["calls"][:1])
+            self.assertEqual(resumed.execution["adjudication"]["deferred_kind"], "budget")
+            network.assert_not_called()
+
+    def test_unexpected_price_quarantines_provider_until_reconciliation(self):
+        self.ledger.reserve("contradiction", "google", request())
+        with self.assertRaises(CostCeilingExceeded):
+            self.ledger.settle("contradiction", {"cost_usd": 1})
+        daily.settle_day(self.path, DAY, self.owner, 0, 0, DAY)
+        next_day = DAY + timedelta(days=1)
+        self.today.return_value = next_day
+        self.start(next_day)
+        with self.assertRaises(CostCeilingExceeded):
+            self.ledger.reserve("new", "google", request())
+        self.assertIsNone(self.ledger.report(self.budget)["providers"]["google"]["used_usd"])
+        self.ledger.reserve("other", "openai", request(NANO), benchmark=True)
+        with self.assertRaises(CostCeilingExceeded):
+            self.ledger.settle("other", {}, wrong_model=True)
+
+    def test_known_usage_respects_reported_floor_and_does_not_count_unsent_requests(self):
+        self.ledger.reserve("a", "openai", request(NANO), benchmark=True)
+        self.assertEqual(self.ledger.settle("a", dict(
+            prompt_tokens=10, completion_tokens=1, total_tokens=11, cost_usd=.00034)), .00034)
+        self.ledger.reserve("b", "google", request(), benchmark=True)
+        self.ledger.settle("b", {}, unsent=True)
+        self.assertEqual(daily.attempts_used(self.path, DAY), 1)
+
+    def test_account_headroom_and_external_spend_never_enter_public_metrics(self):
+        self.budget.openrouter_ceiling_usd = .8123456
+        self.budget.prior_daily_spend_usd = .5123456
+        self.budget.record("agent_memory", openrouter_usd=.01)
+        daily.settle_day(self.path, DAY, self.owner, .5123456, .01, DAY, attempts=1)
+        self.assertNotIn("123456", str(self.budget.to_dict()))
+        router = self.ledger.report(self.budget)["providers"]["openrouter"]
+        self.assertEqual((router["used_usd"], router["remaining_usd"]), (.01, 2.99))

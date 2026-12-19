@@ -599,7 +599,8 @@ def _operational_assess(args: argparse.Namespace, parser: argparse.ArgumentParse
             active_run_budget.reset(token)
         daily_budget.settle_day(path, day, owner, budget.prior_daily_spend_usd,
                                 budget.openrouter_spend_usd, daily_budget.utc_day(), budget.total_assessed,
-                                hold=bool(metrics.unknown_cost_calls or metrics.unattributed_calls))
+                                hold=bool(metrics.unknown_cost_calls or metrics.unattributed_calls
+                                          or budget.stopped_reason == "unknown_model_cost"))
     except Exception as exc:  # noqa: BLE001 - the metrics record must survive any failure.
         logging.getLogger(__name__).warning("Operational assessment run aborted: %s", type(exc).__name__)
         metrics.technical_failures += 1

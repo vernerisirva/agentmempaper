@@ -480,7 +480,7 @@ class RunBudgetBounds(unittest.TestCase):
                       gemini_output_tokens=50)
         report = budget.to_dict()
         self.assertEqual(report["gemini_input_tokens"], 1000)
-        self.assertEqual(report["gemini_monetary_cost"], "UNKNOWN / MSc allocation")
+        self.assertEqual(report["gemini_monetary_cost"], "UNKNOWN")
 
     def test_ceiling_from_env_fails_closed_on_a_bad_value(self):
         with self.assertRaises(ValueError):
@@ -577,7 +577,7 @@ class CostAttribution(unittest.TestCase):
         cost = metrics.to_dict()["cost"]
         self.assertEqual(cost["unknown_cost_calls"], 2)
         self.assertEqual(cost["unattributed_calls"], 1)
-        self.assertEqual(cost["gemini_monetary_cost"], "UNKNOWN / MSc allocation")
+        self.assertEqual(cost["gemini_monetary_cost"], "UNKNOWN")
 
 
 class OperationalSelection(unittest.TestCase):

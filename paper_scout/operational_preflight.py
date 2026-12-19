@@ -187,6 +187,7 @@ class RunBudget:
     router_responses: dict = field(default_factory=dict, repr=False, compare=False)
     ledger: Any = field(default=None, repr=False, compare=False)
     primary_block: str | None = None
+    primary_refusals: int = 0
 
     def record_router_response(self, call, seconds):
         """Public aggregates only. Do not retain request identifiers or response bodies."""
@@ -396,18 +397,18 @@ class RunBudget:
             "papers_assessed_total": self.total_assessed,
             "prior_daily_attempts": self.prior_daily_attempts,
             "daily_attempt_limit": MAX_PAPERS_PER_DAY,
-            "openrouter_ceiling_usd": round(self.openrouter_ceiling_usd, 8),
+            "openrouter_ceiling_usd": DEFAULT_OPENROUTER_RUN_CEILING_USD,
             "openrouter_spend_usd": round(self.openrouter_spend_usd, 8),
             "reservation_day_utc": self.reservation_day.isoformat() if self.reservation_day else None,
-            "prior_daily_spend_usd": round(self.prior_daily_spend_usd, 8),
             "openrouter_calls": self.openrouter_calls,
             "tight_route_status": self.tight_route_status,
             "primary_block": self.primary_block,
+            "primary_refusals": self.primary_refusals,
             "router_responses": self.router_responses,
             "provider_health": self.provider_health.summary(),
             "gemini_calls": self.gemini_calls,
             "gemini_input_tokens": self.gemini_input_tokens,
             "gemini_output_tokens": self.gemini_output_tokens,
-            "gemini_monetary_cost": "UNKNOWN / MSc allocation",
+            "gemini_monetary_cost": "UNKNOWN",
             "stopped_reason": self.stopped_reason,
         }

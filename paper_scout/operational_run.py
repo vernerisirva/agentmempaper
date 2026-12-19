@@ -581,7 +581,7 @@ class OperationalMetrics:
                 "gemini_calls": self.gemini_calls,
                 "gemini_input_tokens": self.gemini_input_tokens,
                 "gemini_output_tokens": self.gemini_output_tokens,
-                "gemini_monetary_cost": "UNKNOWN / MSc allocation",
+                "gemini_monetary_cost": "UNKNOWN",
                 "deepseek_calls": self.deepseek_calls,
                 "deepseek_input_tokens": self.deepseek_input_tokens,
                 "deepseek_output_tokens": self.deepseek_output_tokens,

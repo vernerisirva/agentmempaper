@@ -29,11 +29,15 @@ _send = build_opener(_NoRedirect).open
 paid_endpoint = ContextVar("paid_endpoint", default=None)
 
 
+class UnreservedInference(RuntimeError):
+    """Local refusal before opening a provider connection."""
+
+
 def _post(request, timeout):
     # Legacy classification, reassessment and archived tools must never
     # reach a live chat endpoint outside the protected operational path.
     if paid_endpoint.get() != request.full_url:
-        raise RuntimeError("live inference requires a reserved provider request")
+        raise UnreservedInference("live inference requires a reserved provider request")
     return _send(request, timeout=timeout)
 
 

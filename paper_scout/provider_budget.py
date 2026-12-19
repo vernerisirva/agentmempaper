@@ -5,7 +5,9 @@ OpenRouter keeps its existing authoritative day counter and server-side caps.
 """
 from contextlib import closing
 from datetime import date
+from decimal import Decimal
 import json
+import math
 import sqlite3
 
 from paper_scout import daily_budget
@@ -46,6 +48,13 @@ def bound(provider, payload, day):
 
 def charge(provider, model, day, usage, output_limit, maximum):
     """Return a conservative debit. Missing or incoherent usage retains the bound."""
+    reported = usage.get("cost_usd")
+    if reported is not None:
+        if type(reported) not in (int, float) or not math.isfinite(reported) or reported < 0:
+            return maximum, "reserved"
+        reported = math.ceil(Decimal(str(reported)) * USD)
+        if reported > maximum:
+            raise CostCeilingExceeded("inconsistent_token_bound")
     inputs, outputs, total = (usage.get(k) for k in ("prompt_tokens", "completion_tokens", "total_tokens"))
     if (not all(type(v) is int and v >= 0 for v in (inputs, outputs, total))
             or not inputs or total < inputs + outputs):
@@ -57,7 +66,7 @@ def charge(provider, model, day, usage, output_limit, maximum):
     if provider == "google" and (type(reasoning) is not int or not 0 <= reasoning <= outputs):
         outputs = max(outputs, output_limit)
     p, c = prices(provider, model, day)
-    debit = p * inputs + c * outputs
+    debit = max(p * inputs + c * outputs, reported or 0)
     if debit > maximum:
         raise CostCeilingExceeded("inconsistent_token_bound")
     return debit, "estimated"
@@ -66,9 +75,12 @@ def charge(provider, model, day, usage, output_limit, maximum):
 def _totals(db, day):
     # Unsettled asynchronous commitments have no time-based release. A
     # straddling synchronous or batch call is charged on both UTC dates.
-    return dict(db.execute("""SELECT provider, SUM(COALESCE(debit,maximum))
-        FROM operational_provider_calls WHERE day=? OR ended=? OR debit IS NULL
-        GROUP BY provider""", (str(day), str(day))))
+    totals = dict(db.execute("""SELECT provider, SUM(COALESCE(debit,maximum))
+        FROM operational_provider_calls WHERE ? BETWEEN day AND ended OR debit IS NULL
+        GROUP BY provider""", (str(day),)))
+    for (provider,) in db.execute("SELECT DISTINCT provider FROM operational_provider_calls WHERE basis='disputed'"):
+        totals[provider] = LIMIT[provider]
+    return totals
 
 
 class ProviderLedger:
@@ -83,11 +95,13 @@ class ProviderLedger:
                 output_limit INTEGER NOT NULL, benchmark INTEGER NOT NULL,
                 ended TEXT, debit INTEGER, basis TEXT NOT NULL,
                 CHECK(maximum>=0 AND (debit IS NULL OR debit BETWEEN 0 AND maximum)))""")
-            db.execute("""CREATE TABLE IF NOT EXISTS operational_provider_days(day TEXT PRIMARY KEY)""")
+            db.execute("""CREATE TABLE IF NOT EXISTS operational_provider_days(
+                          day TEXT PRIMARY KEY, scout_router REAL)""")
             # A pre-upgrade day with earlier scientific attempts cannot be
             # treated as unused. Refuse Google for this day unless its exact
             # prior receipts can be established during the migration.
-            new = db.execute("INSERT OR IGNORE INTO operational_provider_days VALUES(?)", (str(day),)).rowcount
+            new = db.execute("INSERT OR IGNORE INTO operational_provider_days VALUES(?,?)",
+                             (str(day), None if attempts else 0)).rowcount
             if new and attempts:
                 db.execute("""INSERT INTO operational_provider_calls VALUES(
                     ?,?,?, 'google','legacy',?,0,0,?,?,'legacy_unknown')""",
@@ -120,7 +134,7 @@ class ProviderLedger:
                 ?,?,?,?,?,?,?,?,NULL,NULL,?)""", (reference, self.owner, str(self.day), provider,
                 payload["model"], maximum, output, int(benchmark), "pending_batch" if batch else "pending"))
 
-    def settle(self, reference, usage, *, unsent=False):
+    def settle(self, reference, usage, *, unsent=False, wrong_model=False):
         with closing(sqlite3.connect(self.path)) as db, db:
             db.execute("BEGIN IMMEDIATE")
             self._claim(db)
@@ -133,7 +147,18 @@ class ProviderLedger:
             if basis == "pending_batch" and (unsent or not usage):
                 raise ValueError("unresolved batch")
             day = date.fromisoformat(start)
-            debit, label = (0, "unsent") if unsent else charge(provider, model, day, usage, output, maximum)
+            try:
+                if wrong_model:
+                    raise CostCeilingExceeded("unexpected_billing_model")
+                debit, label = (0, "unsent") if unsent else charge(provider, model, day, usage, output, maximum)
+            except CostCeilingExceeded:
+                # The original bound can no longer be trusted. Keep the
+                # provider closed across runs until explicit reconciliation.
+                db.execute("UPDATE operational_provider_calls SET basis='disputed' WHERE reference=?", (reference,))
+                db.commit()
+                raise
+            if basis == "disputed":
+                raise ValueError("disputed provider commitment")
             if basis == "pending_batch" and label != "estimated":
                 raise ValueError("unresolved batch usage")
             db.execute("""UPDATE operational_provider_calls SET debit=?,ended=?,basis=?,
@@ -148,18 +173,26 @@ class ProviderLedger:
                 FROM operational_provider_calls WHERE owner=? AND basis!='legacy_unknown'
                 GROUP BY provider""", (self.owner,)))
             benchmarks = daily_budget.benchmark_attempts(db, self.day)
+            scout_router, = db.execute("SELECT scout_router FROM operational_provider_days WHERE day=?",
+                                       (str(self.day),)).fetchone()
+            disputed = {p for (p,) in db.execute(
+                "SELECT DISTINCT provider FROM operational_provider_calls WHERE basis='disputed'")}
         data = {}
         for provider in ("google", "openai", "openrouter"):
             router = provider == "openrouter"
             cost = budget.openrouter_spend_usd if router else run.get(provider, 0) / USD
-            cumulative = budget.prior_daily_spend_usd + cost if router else used.get(provider, 0) / USD
+            # The private enforcement counter can include unrelated shared-key
+            # usage. Publish only settled Scout charges against the fixed cap.
+            cumulative = (scout_router or 0) if router else used.get(provider, 0) / USD
             cap = LIMIT[provider] / USD
-            remaining = max(0, (budget.openrouter_ceiling_usd if router else cap) - cumulative)
-            if budget.stopped_reason == "unknown_model_cost" and router:
-                remaining = 0
+            remaining = max(0, cap - cumulative)
             data[provider] = dict(limit_usd=cap, used_usd=round(cumulative, 9),
                                   remaining_usd=round(remaining, 9), run_usd=round(cost, 9),
                                   basis="reported" if router else "conservative",
                                   complimentary_usd=None, prepaid_usd=None, additional_billed_usd=None)
+            if provider in disputed:
+                data[provider].update(used_usd=None, run_usd=None, remaining_usd=0, basis="disputed")
+            if router and (scout_router is None or budget.stopped_reason == "unknown_model_cost"):
+                data[provider].update(used_usd=None, remaining_usd=None)
         return dict(day=self.day.isoformat(), providers=data, combined_limit_usd=TOTAL / USD,
                     benchmark_attempts=benchmarks)

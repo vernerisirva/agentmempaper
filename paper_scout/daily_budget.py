@@ -138,16 +138,23 @@ def settle_day(path, day, owner, prior, spend, ended, attempts=0, *, hold=False)
                                WHERE day=? AND owner=? AND started=1""", (prior + spend, attempts, owner if hold else None, int(hold), int(hold), day.isoformat(), owner))
         if not result.rowcount:
             raise ValueError("daily reservation changed before settlement")
+        providers = db.execute("PRAGMA table_info(operational_provider_days)").fetchone()
+        if providers:
+            db.execute("""UPDATE operational_provider_days SET scout_router=scout_router+?
+                          WHERE day=?""", (spend if not hold else None, day.isoformat()))
         if ended != day:
             # The receipt is per run. Conservatively count all its calls on
             # both days when the last assessment straddles the reset.
-            if (db.execute("PRAGMA table_info(operational_provider_days)").fetchone()
+            if (providers
                     and db.execute("SELECT 1 FROM operational_provider_days WHERE day=?",
                                    (day.isoformat(),)).fetchone()
                     and not db.execute("SELECT 1 FROM operational_daily_budget WHERE day=?",
                                        (ended.isoformat(),)).fetchone()):
                 # This carry is already priced in operational_provider_calls.
-                db.execute("INSERT OR IGNORE INTO operational_provider_days VALUES(?)", (ended.isoformat(),))
+                db.execute("INSERT OR IGNORE INTO operational_provider_days VALUES(?,0)", (ended.isoformat(),))
+            if providers:
+                db.execute("UPDATE operational_provider_days SET scout_router=scout_router+? WHERE day=?",
+                           (spend if not hold else None, ended.isoformat()))
             db.execute("""INSERT INTO operational_daily_budget(day, spent, attempts) VALUES(?, ?, ?)
                           ON CONFLICT(day) DO UPDATE SET spent=spent+excluded.spent, attempts=attempts+excluded.attempts""",
                        (ended.isoformat(), spend, attempts))

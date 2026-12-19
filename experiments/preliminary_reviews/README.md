@@ -214,3 +214,40 @@ of generation 54 reached 398 under all monetary caps. Only the authenticated
 single writer with a freshly verified generation may send. Keep unacknowledged
 submissions on hold. The original controller, scientific models and frozen
 selective experiment do not take part in the study.
+
+## Result and next experiment
+
+The manually executed December 19 study reconciled all 100 requests in private
+generation 59. No candidate qualified. Gemini returned 76 valid notes, but
+independent AI inspection found only 83 of 168 fields supported by their own
+citations. Thirteen of 24 notes had unsupported facts and one had a critical
+configuration error. The readers marked a material omission in all 24 cases.
+These are blinded AI judgments with no claim of human verification.
+
+On the twelve matched sources, mini and nano returned nine and two valid notes
+respectively. The other thirteen responses cited IDs outside the supplied
+context. Retain all invalid responses in the denominators and cost totals.
+Do not publish the study notes or use them to promote papers.
+
+The isolated `evidence_candidate.py` contract uses local integer references
+and one to three exact quotations per field. It checks numbers in their
+quoted positions, including signs, percentages and units expressed as percent
+symbols. It cannot verify meaning. Independent review remains essential.
+The contract has no dispatch or publication path.
+
+An eight-case feasibility screen was selected without replacement from 359
+unused contexts. Freeze date December 19 UTC, seed 20261220, sampler stage
+`candidate-smoke`, two core, three related and three broader manuscripts.
+The private manifest binds inputs and full Gemini 3.8 Flash low requests.
+Its independent digest is
+`ef10ddf3d413b3b452f5a5a2fd3bfb99764f013ec4a2eca96664d0cdc8896e49`.
+Use only after scheduled production and current exclusions have been verified.
+Ordinary ledger limits and reservations apply. The December 19 exception
+does not apply. At current December rates the sum of maximum requests is
+$0.854979. Stop on a technical failure, uncertain charge or identity conflict.
+
+Blindly inspect all eight before considering a larger independent evaluation.
+Retain the same percentage thresholds for this feasibility check with all eight
+required, at least two independent readers and zero critical errors. Do not
+count it toward the predeclared minimum of 50 in a subsequent release study.
+No feasibility result, including a perfect one, authorizes activation.

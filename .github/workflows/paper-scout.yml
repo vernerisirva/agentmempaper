@@ -336,7 +336,7 @@ jobs:
       - name: Validate generated schemas, links, and runtime exclusion
         run: |
           python .github/scripts/check_paper_scout_site.py
-          python -m paper_scout.export_index measure
+          python -m paper_scout.pages_site measure
 
       # A published site or report must never carry state. This is the last line of
       # defence before anything becomes public.
@@ -399,12 +399,13 @@ jobs:
             done
           fi
 
-      - name: Restore complete downloads after staging the Git index
-        if: ${{ success() && !inputs.deploy_only }}
-        run: python -m paper_scout.export_index pages
+      - name: Stage lightweight Pages site and complete public archives
+        run: python -m paper_scout.pages_site stage "$RUNNER_TEMP"
 
-      - name: Compact complete public JSON for Pages only
-        run: python -m paper_scout.export_index pack
+      - name: Publish and verify the complete public download before Pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python -m paper_scout.public_release "$RUNNER_TEMP/scout-downloads"
 
       - name: Configure GitHub Pages
         if: success()
@@ -417,7 +418,7 @@ jobs:
         id: pages-upload
         uses: actions/upload-pages-artifact@v3
         with:
-          path: docs
+          path: ${{ runner.temp }}/scout-pages
 
       - name: Wait for the uploaded Pages artifact
         timeout-minutes: 2

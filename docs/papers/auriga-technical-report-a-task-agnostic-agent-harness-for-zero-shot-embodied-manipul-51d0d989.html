@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Assessment inconclusive</p>
           <h1>Auriga Technical Report: A Task-Agnostic Agent Harness for Zero-Shot Embodied Manipulation</h1>
           <p class="hero-copy">Chengcheng Wang, Yuheng Shi, Siyu Xu, Yutong Wang, Jinjing Zhao, Chenghao Xia, Jinqi Liao, Jiankun Peng, Ligong Bi, Yuechuan Ma, Jiaqi Liu, Wenbo Wang, Zijian Wang, Yuemin Wu, Minjing Dong, Xiu Su, Tao Huang, Jianyuan Guo, Chengbin Du, Yunke Wang, Chang Xu</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,342 @@
             <p>Vision-language models can interpret instructions and plan manipulation tasks, yet struggle when acting directly as robot policies. On RoboDojo, a large planning-execution gap separates high-level task decisions from physical execution: removing arm execution raises GPT-6 Astra&#x27;s success rate from 22.5% under the re...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Assessment inconclusive</h2>
+      <p>This technical report demonstrates exceptional scientific thoroughness, providing clear methodological descriptions, transparent experimental baselines, exhaustive ablations, and detailed trace logging under strict evaluation constraints. The claims are fully supported by extensive empirical evidence.</p>
+      <p>The authors explicitly characterize failure modes, acknowledging limitations when multi-body coupling or physical jamming perturbs assemblies beyond recoverable limits and consumes the step budget. High inference cost and wall-clock execution duration per episode are also documented.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-19T11:08:31.921610+00:00.</p>
+        <p>Coverage: 177512 of 177512 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Vision-language models can interpret instructions and plan manipulation tasks, yet struggle when
+acting directly as robot policies. On RoboDojo, a largeplanning–execution gapseparates high-
+level task decisions from physical execution: removing arm execution raises GPT-6 Astra&#x27;s success
+rate from 22.5% under the reference control interface to 76.2%. We presentAuriga, a task-agnostic
+agent harness that closes 68.3% of this gap in zero-shot manipulation without target-task trials or
+resets. In Auriga, the model makes all task decisions over an explicit task belief and acts through
+either direct tool calls or synthesized multi-step Python programs, while the harness supplies
+calibrated 3D measurements, finger-referenced dual-arm control, and a single admission gateway
+to the robot. Before motion, the model inspects a visual trajectory preview while simulation is
+paused; during execution, </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the harness checks declared stage tolerances and grasp bounds, stopping
+the robot on divergence and returning the measured discrepancy for in-place recovery. Developed
+across 13 cross-task capability iterations and frozen for evaluation, Auriga ranks first on the
+RoboDojo leaderboard with a 57.7% success rate (64.0 Score), more than doubling the reference
+harness on the same model, and remains first under scene randomization while learned policies
+drop by up to 33.9%. On RoboCasa365, the same frozen harness reaches a 73.2% success rate,
+outperforming VLA-assisted agents by up to 23.1% on composite tasks.</blockquote></details></li><li><strong>Contribution clarity — pages 2–3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>belief Bt, while full interaction logs stay in an off-contextevidence record Et retrieved on
+demand.
+2. Preview and verification through a single admission gateway (Sec. 4).Every physical motion,
+2
+whether called directly or from a model-written program, passes through the admission gateway A in a
+preview–execute–verifyloop. While simulation is paused, A plans a multi-stage dual-arm sequence
+into a trajectory preview showing the path, step cost, and clearance warnings. During execution, the
+previewed trajectory runs while A checks model-set arrival tolerances τk = (δp, δθ), gripper openings,
+and observation checkpoints. If a stage misses its tolerance, A stops the robot and returns a receipt
+rt with the completed stages, measured deviations, unexecuted stages, and fresh camera views so the
+model can recover from the current state (Fig. 2).
+3. 3D geometric measurements and </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>its plan, and regrasps the object to complete the tower. The harness provides
+measurements and execution checks; the model selects actions and recovery strategies. The scene is never reset.
+Auriga separates cross-task tool development from single-episode execution (Sec. 2.3). Over 13 development
+iterations (Fig. 3), manipulation failures were used to identify missing capabilities in 3D localization, contact
+checking, and state tracking, raising zero-shot performance across all 42 RoboDojo tasks from 36.2% SR
+(45.5 Score) at iteration #4 to 57.7% SR (64.0 Score) in the final harness. During evaluation, the harness
+is frozen and runs under the single-episode zero-shot protocol (Secs. 2.1, 6 and 6.1), with no target-task
+exploration, demonstrations, or resets:
+• RoboDojo [4].Across all 42 tasks and five dimensions (6,300 episodes over three seeds), Auriga
+with GPT-6 Astra reaches an </blockquote></details></li><li><strong>Contribution clarity — pages 3–4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>averageScore of 64.0andSR of 57.7%, rankingfirst overall on the
+leaderboardacross learned policies and agent methods, more than doubling the GPT-6 Astra reference
+harness (29.0 Score,22.5% SR), and leading all 12 columns of the agent block (Tab. 4). On the
+210-episode diagnostic set, Auriga closes68.3%of the gap between reference arm control and arm-free
+object motion (Tab. 2).
+• Scene randomization.Across the 12 Generalization tasks (Fig. 9 and Tab. 17), learned policies drop
+by up to 33.9% in SR on randomized layouts, whereasAuriga ranks first on both standard scenes
+3
+(52.3% SR) and random scenes (45.6% SR)and achieves the highest generalization score (G= 46.3 ).
+• RoboCasa365 [32].On the 50 Target50 mobile manipulation tasks in unseen kitchens (250 episodes),
+Auriga reaches73.2% Overall SR(92.2%Atomic-Seen,67.5%Composite-Seen,57.5%Composite-
+Unseen) without a learned policy or </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>cross-episode memory, outperforming VLA-assisted agents
+RPent [61] (59.2%) and PyRUA-Lean [43] (56.4%) by19.4%and23.1%on composite tasks (Tab. 5).</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>model, a fixed shared harness, and task-independent operating guidance. No preparatory exploration
+or trials are conducted on the target task, including its other layouts, to develop or select task-specific
+prompts, programs, skills, or policies. Model parameters remain fixed throughout evaluation.</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Deciding without the arm.To separate what a vision-language model decides from how the robot arm
+executes it, we run the same harness with one additional privileged action, which moves an object along
+waypoints given by the model without using the arm. The model still chooses the object and every target pose
+from its own perception. The object moves under simulated physics, stops at a collision, and settles under
+gravity at the end, after which the action reports where the object came to rest. Success under this action
+therefore estimates what the model&#x27;s own decisions achieve when execution by the arm is taken out of the
+loop. We compare it with two executed systems on the same 210 episodes, five for each of the 42 RoboDojo
+tasks (Tab. 2). The first is RoboProbe [60], the reference harness released with the evaluation of GPT-6 Astra
+on RoboDojo [4], and the second is Auriga. Averaged </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>over the five dimensions, the success rate is 76.2% with
+the privileged action, 22.5% for RoboProbe, and 59.2% for Auriga. The model therefore decides considerably
+better than it executes, and Auriga recovers 68.3% of this planning–execution gap in SR (70.6% in Score).
+Table 2Planning–execution gap on 210 episodes, five for each of the 42 tasks: SR (%) and Score (0–100) per dimension
+and their average over the five dimensions, as in Tab. 4. With direct object motion, the model moves objects through
+a privileged action instead of the arm. All methods use GPT-6 Astra, RoboProbe at medium and the others at high
+reasoning effort. §Memory over 29 episodes, since one episode has no counterpart in the reference results.</blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>complementary timescales. Across 13 development iterations ( #0 to #12, Fig. 3),
+recurring execution bottlenecks across diverse tasks drove task-agnostic upgrades to the shared harness, lifting
+the RoboDojo Score from 21.5 (4.0% SR on the 50-case diagnostic set) at the initial base-model loop (#0) to
+45.5 (36.2% SR across all 42 tasks) at #4 and 64.0 (57.7% SR across 6,300 episodes) at #12, with consistent
+gains across all five capability dimensions ( +16.8 Score in Generalization, +5.6 in Precision, +29.5 in
+Long-Horizon, +30.8 in Memory, and +9.8 in Open; inset of Fig. 3). These 13 milestones organize into the
+three architectural pillars detailed in the next three sections:
+6
+#0
+Base
+model loop
+#1
+robot_wait
+primitive
+#2
+Motion
+preview
+#3
+Dual-arm
+actions
+#4
+Refactor,
+task spec
+#5
+Evidence
+ledger
+#6
+Geometry,
+history
+#7
+ROI
+zoom
+#8
+Transport
+recovery
+#9
+Stage </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>tol.,
+obstacles
+#10
+Held-object
+perception
+#11
+Explicit
+motion
+#12
+VGGT-Omega,
+SAM 3.1
+Iteration and the capability it adds
+20
+30
+40
+50
+60
+70Best Score on 42 tasks
+21.5
+26.2
++4.7 30.0
++3.8
+45.5
++15.5
+46.6
++1.1 49.9
++3.3 53.4
++3.5
+58.8
++5.4</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>+5.2
+Score by dimension
+#4 Full Gain
+Average 45.5 64.0 +18.5
+Generalization 36.1 52.9 +16.8
+Precision 40.7 46.3 +5.6
+Long-Horizon 32.6 62.1 +29.5
+Memory 62.6 93.4 +30.8
+Open 55.6 65.4 +9.8
+Figure 3General-purpose harness evolution of Auriga across 13 capability iterations ( #0 to #12).The horizontal
+axis lists the task-agnostic tools and harness mechanisms introduced at each iteration, and the vertical axis tracks the
+resulting performance (overall Score on RoboDojo). Larger nodes, labeled with their Score and gain, mark major
+capability milestones: motion preview ( #2), unified dual-arm actions ( #3), harness refactoring with verbatim task
+specifications (#4), calibrated 3D geometry and history retrieval (#6), ROI zoom (#7), stage tolerances and obstacle
+checks (#9), and explicit motion control ( #11), culminating in the frozen Auriga harness with VGGT-Omega and
+SAM 3.1 perception </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(#3, 30.0 Score), adding multi-view 3D triangulation (#6), ROI zoom (#7, 49.9 Score), held-object
+perception (#10), explicit motion control (#11, 58.8 Score), and VGGT-Omega / SAM 3.1 geometric
+perception (#12, 64.0 Score).
+During evaluation, the harness version (#12) is completely frozen across all cases. Within each evaluated
+episode, the model uses these shared tools to inspect the scene, diagnose discrepancies, and revise its plan
+or generated programs from execution feedback, continuing from the physical state left by previous actions
+under the remaining budget without an environment reset or cross-episode memory transfer.</blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>published task text, calibrated RGB images, the robot&#x27;s
+measured state, and the public robot model and camera calibration. From these inputs, it may compute learned
+depth, per-object 3D estimates, and point clouds, reporting each as an estimate with its reliability (Sec. 5.1).
+The model and its tools cannot access simulator depth, hidden object poses, contact state, or evaluator internals.
+The benchmark evaluator, rather than the model&#x27;s own assessment, determines task success.</blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To close the planning–execution gap quantified in Sec. 2.2 and Tab. 2, Auriga binds physical execution to a
+trajectory preview that the model can inspect before committing (Sec. 4.1) and verifies the measured state as
+the trajectory runs (Sec. 4.2). Auriga follows a single rule, enforced by the admission operator A: the motion
+that reaches the robot is exactly the motion compiled into its preview, and whenever execution departs from it
+beyond the declared tolerance, the harness stops and reports the measured state rather than repairing it on the
+model&#x27;s behalf.</blockquote></details></li><li><strong>Contribution clarity — page 16</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>RoboDojo [4] simulates a dual-arm ARX X5 robot with one head camera and two wrist cameras in Isaac Sim.
+Capability dimensions.RoboDojo groups its 42 tasks into five capability dimensions: Generalization (12
+tasks, each with standard and random scenes), Precision (8), Long-Horizon (8), Memory (6), and Open (8);
+Tab. 13 in Sec. A lists what each dimension covers and its tasks. As on the official leaderboard, results are
+first averaged across the tasks of each dimension and then across the five dimensions, with equal weight at
+both levels. For Generalization, the value of each task and of the dimension is the equal-weight mean of its
+standard-scene average and its random-scene average.
+Evaluation set.Following Sec. 2.1, a case specifies a task, a scene variant (standard or random), an evaluation
+seed, and a layout, and an episode is one execution of a case by the agent. The evaluation set </blockquote></details></li><li><strong>Contribution clarity — page 16</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>follows the
+protocol of the official leaderboard, with three evaluation seeds and, in each seed, 50 cases for each of the
+42 tasks, that is, 2,100 cases per seed and 6,300 in all. In each seed, every Generalization task contributes
+25 cases with standard scenes and 25 with random scenes, and every other task contributes 50 with standard
+scenes. Each case counts with its first official score, including scores of zero, and any later episode of the
+same case is ignored. When an infrastructure fault ends an episode before the evaluator has scored it, the case
+is re-run under the same configuration.
+Metrics.SRis the share of cases that the benchmark evaluator judges fully successful, over a fixed denomina-
+tor: a case without an official score stays in the denominator and does not count as a success.Scoreis the
+official graded process score of the evaluator, from 0 to 100, averaged over the </blockquote></details></li><li><strong>Contribution clarity — pages 17–18</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Tab. 4 places Auriga on the official leaderboard [41], reporting Score and SR on average and in each dimension.
+The table has two blocks: the eight leading entries that use a learned policy, either a world action model
+(W AM) or a vision-language-action (VLA) policy, alone or with an agent; and four agent methods, which act
+through tools or code, together with Auriga. Averaged across the five dimensions, Auriga reaches a Score of
+17
+64.00 and an SR of 57.74%. Across both blocks of Tab. 4, Auriga achieves the highest overall averages, ahead
+of GO-3 Nano Preview, which combines an agent with a world action model, at 61.90 and 56.42%. Within
+the agent block, Auriga leads all twelve columns, including both averages (ahead of PyRUA-Lean at 55.26
+and 50.35%). According to their reports [11, 20, 43, 60], PyRUA-Lean, HexaShell-Preview, EmbodiedEvo,
+and RoboProbe all use gpt-6-astra, the same </blockquote></details></li><li><strong>Contribution clarity — page 18</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>base model as Auriga (marked † in Tab. 4), with reasoning
+effort high for PyRUA-Lean, xhigh for EmbodiedEvo, and medium for RoboProbe; Auriga uses high. Against
+RoboProbe [60], the reference harness released with the evaluation of GPT-6 Astra on RoboDojo [4], Auriga
+raises the average Score from 28.97 to 64.00 and the average SR from 22.48% to 57.74% on the same model
+(Tab. 4).
+Table 4Results on the RoboDojo simulation benchmark, with external entries from the official leaderboard [ 41]
+(Sec. 6.1.1), reporting Score (0–100) and SR (%) in two blocks ordered by ascending average Score: the eight leading
+entries that use a world action model (WAM) or a vision-language-action (VLA) policy, alone or with an agent, and
+four agent methods on the leaderboard (Agent, acting through tools or code) together with Auriga. In each column, the
+highest value is in bold and the second highest is </blockquote></details></li><li><strong>Contribution clarity — page 18</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>33.6678.65 76.00 68.21 53.5064.50 63.67 61.71 55.25
+Agent methods, acting through tools or code
+RoboProbe† Agent 28.97 22.48 33.36 30.50 12.65 4.00 21.45 8.25 43.04 38.67 34.36 31.00
+EmbodiedEvo† Agent 45.08 38.95 35.22 30.83 25.15 16.25 33.83 21.75 79.40 76.67 51.81 49.25
+HexaShell-Preview† Agent 53.18 46.85 39.22 34.50 41.25 32.00 42.91 31.50 84.53 81.00 57.97 55.25
+PyRUA-Lean† Agent 55.26 50.35 48.27 43.17 44.77 38.25 54.30 43.75 68.40 68.33 60.56 58.25
+Auriga† Agent 64.00 57.74 52.90 48.89 46.30 38.50 62.10 45.24 93.40 92.99 65.40 63.08
+By dimension.Across both blocks of Tab. 4, Auriga has the highest Score and SR in Generalization, Memory,
+and Open, ahead of the next entry by 5.72, 11.99, and 4.83 percentage points in SR. Precision and Long-
+Horizon remain the most challenging dimensions for Auriga, at 38.50% and 45.24% SR, against 76.00% and
+53.50% for GO-3 Nano Preview, which </blockquote></details></li><li><strong>Contribution clarity — page 19</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>RoboCasa365 shifts the evaluation to a mobile manipulator operating doors, drawers, knobs, and appliances
+across unseen kitchens over chains of up to fifteen subtasks (Sec. 6.1.2). Tab. 5 and Fig. 10 compare Auriga
+with the published agent baselines and with RLDX-1 on the 250 Target50 episodes (Sec. 6.1.2). All three
+agent methods use gpt-6-astra at high reasoning effort, and the baseline results are those reported by
+RPent [61] and PyRUA-Lean [43]. As in the comparison of RPent, Tab. 5 also lists WorldDreamer,π0.5, and
+π0, which are evaluated in the pretraining kitchens; for these policies, Composite All is the mean of the two
+composite groups. These policies, together with the leaderboard entry Xiaomi-Robotics-1, are also listed in
+Tab. 15 in Sec. C.
+Comparison with agent baselines.Auriga succeeds in 73.2% of the 250 episodes, against 59.2% for RPent
+19</blockquote></details></li><li><strong>Contribution clarity — page 20</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>episodes), ordered
+by ascending Overall SR within each evaluation setting. Overall is the mean over the 50 tasks, and Composite All covers
+the 160 composite episodes. Agent + VLA methods hand contact-rich phases to the RLDX-1 policy. WorldDreamer,
+π0.5, and π0 are evaluated in the pretraining kitchens, all other methods in the target kitchens. –: not reported. Bold:
+highest; underlined: second highest.
+Composite
+Method Type Overall Atomic-Seen Seen Unseen All
+Pretraining kitchens: learned WAM or VLA policies
+π0 VLA 14.8 34.6 6.1 1.1 3.6
+π0.5 VLA 16.9 39.6 7.1 1.2 4.2
+WorldDreamer W AM 35.3 66.3 26.7 9.0 17.9
+Target kitchens: VLA policy and agent methods
+RLDX-1 VLA 30.0 60.0 21.3 5.0 13.1
+PyRUA-Lean Agent + VLA 56.4 86.7 – – 39.4
+RPent Agent + VLA 59.2 87.8 43.8 42.5 43.1
+Auriga Agent 73.2 92.2 67.5 57.5 62.5
+and 56.4% for PyRUA-Lean with the same model and reasoning effort, and 30.0% </blockquote></details></li><li><strong>Contribution clarity — page 21</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Whereas Fig. 3 (Sec. 2.3) tracked the cumulative gains across development iterations, Tabs. 6 to 10 isolate
+the contribution of each mechanism of Secs. 3 to 5 on the frozen configuration of Sec. 6.1.1. Each table
+groups related mechanisms and evaluates its variants on ten tasks (Tab. 14 in Sec. B): Tabs. 6 to 9 on five
+standard layouts of each task (50 cases), and Tab. 10 on 30 cases. Each variant removes or restricts the
+mechanisms marked in its row while keeping the rest of the configuration fixed, and theFullrow reports the
+main configuration on the same cases. Alongside the number of successes and the mean Score, each table
+reports a mechanism-specific diagnostic per episode for the ablated variants (and for all rows in Tab. 10),
+taken from the execution receiptsr t, the evidence recordE t, or the model calls (Secs. 3.1 and 3.2).
+Spatial measurement.Tab. 6 evaluates the mechanisms </blockquote></details></li><li><strong>Contribution clarity — page 22</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>×:
+removed.
+Variant
+Clearance
+review
+Divergence
+stop Successes Score
+Stops
+per episode
+No clearance review×✓31/50 69.1 1.20
+No divergence stop✓×34/50 75.1 0.00
+Full ✓ ✓ 36/50 79.8 –
+Preview and checkpoints.Tab. 8 evaluates two mechanisms of the admission operator A (Secs. 3.2 and 4):
+previewing a trajectory before execution (Sec. 4.1) and pausing only at model-placed checkpoints (Sec. 4.2).
+InNo preview, an action request is planned and executed in one call, so the model sees the trajectory only
+after it has run (Sec. 4.1). InPause after every gripper action, A inserts a checkpoint after every gripper stage
+that a later movement depends on, rather than only where the model placed one (Sec. 4.2). Compared with
+Full(42/50 successes, Score 88.5),No previewreaches 36/50 and 74.7, with 0.96 checkpoint pauses and 4.31
+unreviewed motions per episode, 0.98 of which carry a clearance risk that </blockquote></details></li><li><strong>Contribution clarity — page 23</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>rt,
+each of these programs still exits with code 0, one of them after issuing 8 further actions (Secs. 3.2 and 4.2).
+Table 10Programs (Secs. 2.2, 3.2 and 4.1): successes over the 30 cases, mean Score, and the model calls per episode.
+The highest successes and Score are in bold.✓: available;×: removed.
+Variant Programs
+Physical actions
+from programs
+Review and
+receipts Successes Score
+Model calls
+per episode
+Programs cannot act✓×✓19/30 73.0 67.1
+No programs× ×✓19/30 75.3 66.0
+Code as policy✓ ✓×20/30 77.2 71.8
+Full ✓ ✓ ✓ 30/30 100.0 46.2</blockquote></details></li><li><strong>Contribution clarity — page 23</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Episode cost across methods and dimensions.Of the other methods in Tab. 4, PyRUA-Lean [43], HexaShell-
+Preview [11], and EmbodiedEvo [20] report the test-episode cost of their RoboDojo runs. Tab. 11 lists the cost
+per test episode of these three methods and of Auriga (measured over the 6,299 scored episodes of Tab. 16),
+together with each method&#x27;s overall average Score in Tab. 4. Of the methods that report input tokens, Auriga
+achieves the highest average Score (64.00) and uses 5.63 million input tokens per episode, of which 85.4% are
+served from the prompt cache, leaving 0.82 million uncached input tokens per episode (against 3.94 million
+total and 0.09 million uncached for EmbodiedEvo at 45.08 Score, and 0.75 million total for PyRUA-Lean at</blockquote></details></li><li><strong>Contribution clarity — page 24</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>and 6.57 million input
+tokens, and 23.0 and 21.6 minutes, and across all 6,299 episodes Auriga uses 79.7% of the native-step limit
+on average (Tab. 16).
+Auriga
+PyRUA-
+Lean
+HexaShell-
+Preview
+Embodied-
+Evo
+Reasoning effort high high – xhigh
+Score64.0055.26 53.18 45.08
+Model calls 47.5 25.7 – –
+Input (M) 5.63 0.75 – 3.94
+Cached (%) 85.4 – – 97.6
+Uncached (M) 0.82 – – 0.09 ‡
+Output (k) 18.3 9.0 – 19 ‡
+Time (min) 18.8 12.7 12.3 § –
+Table 11Cost per RoboDojo episode of Auriga (over
+the 6,299 episodes in Tab. 16) and of the three methods
+in Tab. 4 that report it, with each method&#x27;s average Score
+from Tab. 4; the quantities are defined in Sec. 6.1.1. All
+four use gpt-6-astra; a dash marks a quantity the
+method does not report. ‡Derived from reported totals or
+shares. §Median.
+General-
+ization
+Precision Long-
+Horizon
+Memory Open0
+20
+40
+60
+80
+100Score
+52.9
+46.3
+62.1
+93.4
+65.4
+calls 54.2 50.2 </blockquote></details></li><li><strong>Contribution clarity — page 25</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>batch), whereas Auriga issues 47 batches (3.1 per episode,
+107.3 native steps per batch)—a 90.6% reduction in physical execution invocations for a comparable number
+of native steps (336.2 vs. 365.1), because approach, grasp, transport, and release are previewed and verified as
+multi-stage operations rather than single end-effector steps.
+Table 12Task outcomes and execution profiles on 15 matched standard-variant T-block exchange ( swap_T) scenes
+(detailed trace analysis in Sec. F).
+Task completion Model calls / ep. Physical execution
+System Successes SR (%) Exclusive Mean Median Batches / ep. Steps /ep. Steps / batch
+RoboProbe [60] 3/15 20.0 0 36.6 38 33.4 365.1 10.9
+Auriga 14/15 93.3 11 25.4 24 3.1 336.2 107.3
+SR: success rate; Exclusive: scenes solved only by that system. Batches count action invocations that advance the environment,
+including early stops; steps are native actions, </blockquote></details></li><li><strong>Contribution clarity — page 29</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>coupled multi-body assemblies or
+introduce secondary fixture obstacles can consume the remaining budget without achieving stable support.</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +408,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

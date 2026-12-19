@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../../index.html">Research feed</a> <a href="../../most-cited.html">Most cited</a> <a href="../../trending.html">Trending AI &amp; LLM</a> <a href="../../leaderboard.html">Popularity leaderboard</a> <a href="../../coverage.html">Coverage</a> <a href="../../archive.html">Archive</a> <a href="../../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment · <a href="../../papers/tree-aware-posterior-distillation-for-long-horizon-agentic-reinforcement-learning-8e5d3dfe.html">Current research card and receipt</a></p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>Tree-Aware Posterior Distillation for Long-Horizon Agentic Reinforcement Learning</h1>
           <p class="hero-copy">Heming Zou, Qi Wang, Yixiu Mao, Yun Qu, Yuyi Guo, Zeyuan Liu, Chenglin Li, Weijie Liu, Saiyong Yang, Xiangyang Ji</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,362 @@
             <p>Reinforcement learning with verifiable rewards has become a scalable post-training paradigm for large language models. However, training agents over long-horizon interactions presents two challenges: using only terminal rewards makes turn-level credit assignment sparse and high-variance, while sequential mini-batch...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The manuscript presents a theoretically rigorous formulation that connects policy mirror descent and tree-based RLVR, supported by formal proofs and comprehensive empirical benchmarking under strictly matched compute and rollout budgets. All claims are well supported by multi-seed runs and extensive out-of-distribution evaluations.</p>
+      <p>The authors document the sensitivity to target radius hyperparameters, dependence on the underlying tree acquisition policy, and computational trade-offs in tree generation versus sequential optimizer blocks [E3aac371c4916df07-B0046, E3aac371c4916df07-B0103].</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-19T11:03:43.179445+00:00.</p>
+        <p>Coverage: 97806 of 97806 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>network,
+step-level annotations, or a stronger external teacher that increase training complexity. Meanwhile, importance
+sampling and clipping mitigate policy drift, but they do not specify a finite target that stops sequential updates from
+overshooting. In this work, we introduce TreeOPSD, a critic-free, tree-aware posterior self-distillation framework
+for long-horizon agentic reinforcement learning. Treating each interaction turn as a tree node, TreeOPSD branches
+alternative continuations from shared prefixes and recursively backs up terminal rewards into implicit turn-level credit.
+Itthenmapseachcredittoaclosed-form, boundedteacherdistributionparameterizedbythelikelihoodratiorelativeto
+the frozen behavior policy. Minimizing the divergence between this teacher and the student policy recovers the policy-
+gradient direction as the tangent at the behavior policy while bounding updates </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>toward a finite target across sequential
+mini-batches. Empirically, TreeOPSD improves agentic capabilities across several competitive benchmarks and model
+scales, especially for long-horizon tasks, e.g., raising the average accuracy of Qwen3-30B-A3B-Thinking-2507 by
+4.97 points over GRPO on the Deep Research setting.
+Date:December 18, 2026
+Correspondence:Qi Wang (cheemswang@mail.tsinghua.edu.cn)
+Saiyong Yang (stevesyang@tencent.com)
+Xiangyang Ji (xyji@tsinghua.edu.cn)
+ www.thuidm.com</blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>constrain the importance ratio
+while keeping the collection-time credit fixed, so the surrogate
+still specifies an ascent direction rather than a finite destination
+(Qu et al., 2026a). We therefore seek an objective that maps
+tree credit to a finite target and adapts its gradient as𝜋𝜃 evolves,
+halting at the target and reversing sign after overshoot.
+To this end, we introduce TreeOPSD, a critic-free posterior self-
+distillation framework for long-horizon agentic RL. TreeOPSD
+first maps backed-up turn credit into a frozen turn-level teacher
+distribution relative to the behavior policy, and then minimizes
+thedivergencebetweenthisteacherandthecurrentstudentpolicy
+acrosssequentialmini-batches. Geometrically,thetangentofthis
+distillation objective at the behavior policy recovers the exact tree policy-gradient direction, while later mini-batches
+scale each update by the current </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>student–teacher gap rather than a fixed collection-time credit weight. Figure 1
+illustrates this decoupling of target construction and distribution matching.
+In summary, our main contributions are two-fold:
+1. We derive closed-form, bounded turn-level target distributions via an affine map of backed-up credit relative to the
+frozen behavior policy. Because this affine map commutes with tree backup, matching the backed-up parent target
+is gradient-equivalent to aggregating descendant distillation losses.</blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>tree policy gradient, while its student–teacher residual vanishes at the target and reverses sign upon overshoot to
+stabilize sequential mini-batch optimization.
+Empirically, TreeOPSD improves agentic capabilities across competitive benchmarks and model scales, and it elicits
+longer-horizon agent behavior with more interaction turns in Deep Research.</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To estimate intermediate turn credit from terminal rewards alone, tree-based policy optimization branches alternative
+continuations from shared prefixes via an initialize-then-expand sampling scheme (Hou et al., 2025; Ji et al., 2026;
+Dong et al., 2026; Zong et al., 2026; Zou et al., 2026a). For each prompt𝑥, the frozen behavior policy𝜋𝜃old first
+samples𝑀 complete trajectoriesH𝑚,𝑇𝑚, where𝑇𝑚 is the terminal-turn index of trajectory𝑚. From each trajectory𝑚,
+the sampler uniformly draws a multisetA𝑚={𝑡 𝑚,1,...,𝑡 𝑚,𝑁} of𝑁 nonterminal anchor indices1≤𝑡 𝑚,𝑛 &lt;𝑇𝑚 (or
+𝑡𝑚,𝑛 =0if𝑇 𝑚=1), and samples one fresh terminal suffix𝑆𝑚,𝑛 from each prefixH𝑚,𝑡𝑚,𝑛:
+H𝑚,𝑇𝑚∼P 𝜋𝜃old(·|𝑥), 𝑚=1,...,𝑀,
+𝑆𝑚,𝑛∼P 𝜋𝜃old(·|H 𝑚,𝑡𝑚,𝑛), 𝑡 𝑚,𝑛∈A 𝑚, 𝑛=1,...,𝑁.
+(3)
+Retainingthe 𝑀 initialrolloutsalongsidetheir 𝑀𝑁 branchedcontinuationsyields 𝐾:=𝑀(𝑁+1) terminaltrajectories.
+Because a uniformly branched continuation starts </blockquote></details></li><li><strong>Contribution clarity — pages 3–4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Following common practice in tree-based policy optimization (Hou et al., 2025; Ji et al., 2026; Dong et al., 2026;
+Zong et al., 2026; Zou et al., 2026a), terminal outcomes onT𝑥 are propagated upward to assign credit to each turn.
+First, the𝐾terminal rewards for prompt𝑥are standardized into trajectory advantages𝐴𝑘, as in group-based RLVR:
+𝐴𝑘 :=
+𝑅𝑘−mean({𝑅 𝑘′}𝐾𝑘′=1)
+std({𝑅𝑘′}𝐾𝑘′=1) , 𝑘=1,...,𝐾,(4)
+3
+using the sample standard deviation (with𝐴𝑘 :=0 when all rewards are equal). These leaf advantages are then
+recursively backed up throughT𝑥 using behavior-policy likelihood weights:
+𝜔𝑖,𝑐 := 𝜋𝜃old(𝑎𝑐|ℎ 𝑐)∑︁
+𝑐′∈C 𝑖𝜋𝜃old(𝑎𝑐′|ℎ 𝑐′), 𝑉𝑖 :=
+{︄
+𝐴𝑘, 𝑖=𝑖 𝑘,∑︁
+𝑐∈C 𝑖𝜔𝑖,𝑐𝑉𝑐,otherwise, (5)
+where𝜋𝜃old(𝑎𝑐|ℎ 𝑐) is the behavior-policy likelihood of child span𝑎𝑐 given the shared post-observation history
+ℎ𝑐 =(ℎ 𝑖,𝑎𝑖,𝑜𝑖) of parent turn𝑖. Because𝑉𝑖 already aggregates the outcomes of all branches below turn𝑖, each </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>turn
+𝑖∈T 𝑥 enters the gradient once rather than being repeated across the𝐾 trajectories. With𝐿𝑥 := ∑︁𝑖∈T𝑥 𝐿𝑖 denoting the
+total number of unique actor tokens inT𝑥, the prompt-level tree policy-gradient direction is
+𝑔tree𝑥 := 1𝐿𝑥 ∑︁𝑖∈T𝑥 𝐿𝑖∑︁𝑗=1𝑉𝑖∇𝜃 log𝜋 𝜃(𝑎𝑖,𝑗 |ℎ 𝑖,𝑗)𝜃=𝜃 old.(6)
+Eq. 6 assigns the weight𝑉𝑖/𝐿𝑥 to every policy-generated token in turn𝑖, providing the exact tree policy-gradient
+ascent direction at the behavior policy𝜋𝜃old.</blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Given the student posterior𝑃𝜃,𝑖 =Ber(𝑝 𝜃,𝑖), we construct a turn-level teacher𝑄★𝑖 =Ber(𝑞 𝑖) in the same Bernoulli
+family. Notice from Eqs. 6 and 8 that the on-policy tree gradient at node𝑖 is the gradient of the linear surrogate𝑉𝑖𝑠𝜃,𝑖
+(up to the weight𝐿𝑖/𝐿𝑥), while inverting the sigmoid map𝑝=𝜎(𝑠) in Eq. 9 expresses the log-ratio score of any
+candidate Bernoulli distributionBer(𝑞) as its log-odds𝑠(𝑞)=𝜎 −1(𝑞)=log 𝑞1−𝑞. Thus, in Bernoulli coordinates,
+5
+the linear policy-improvement term𝑉𝑖𝑠 takes the exact form𝑉𝑖 log 𝑞1−𝑞. Following PMD and KL-regularized
+policy optimization (Ouyang et al., 2022; Abdolmaleki et al., 2018; Vaswani et al., 2022), we regularize this linear
+improvement with a KL trust-region penalty from the on-policy behavior distributionBer(1/2) (where𝑠=0 ) at
+temperature𝜏&gt;0:
+J𝑖(Ber(𝑞)) :=𝑉𝑖 log 𝑞1−𝑞 −𝜏𝐷 KL(︂Ber( 12)∥Ber(𝑞) )︂.(10)
+Choosing the forward-direction KL penalty </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>from the behavior anchorBer(1/2) to the candidate teacherBer(𝑞) is key
+topreservingtreecreditacrossdepths. Inlog-oddscoordinates,thisKLpenaltyprovidesasmoothlocalquadratictrust
+region around zero whose derivative is linear in𝑞 and globally bounded in(−1/2,1/2) , so the concavity ofJ𝑖 yields
+a closed-form teacher probability𝑞𝑖 that is affine in𝑉𝑖, together with the target likelihood ratio𝑟★𝑖 (Proposition B.2 in
+Appendix B.1):
+𝑞𝑖 := 12+𝑉𝑖𝜏, 𝑟 ★𝑖 := 𝑞𝑖1−𝑞 𝑖 = 𝜏+2𝑉 𝑖𝜏−2𝑉 𝑖.(11)
+Positivecreditplacesthetargetabovethebehaviorpolicy( 𝑞𝑖 &gt;1/2 ,𝑟★𝑖 &gt;1 ),negativecreditplacesitbelow( 𝑞𝑖 &lt;1/2 ,
+𝑟★𝑖 &lt;1), and zero credit leaves the behavior policy unchanged (𝑞𝑖 =1/2,𝑟 ★𝑖 =1).
+To ensure that every turn target remains strictly valid and bounded without ad-hoc clipping, we calibrate𝜏 from
+the group size𝐾. By Samuelson&#x27;s inequality (Samuelson, 1968), the standardized terminal advantages in Eq. 4 </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Withtheteacher 𝑄★𝑖 =Ber(𝑞 𝑖)frozenatrollout,thesecondstepinEq.7projectstheevolvingstudent 𝑃𝜃,𝑖 =Ber(𝑝 𝜃,𝑖)
+onto𝑄★𝑖 across sequential mini-batches. A principled choice of projection divergence𝐷 follows directly from the
+proximal objective in Eq. 10: by Bregman and Fenchel–Young duality (Banerjee et al., 2005; Blondel et al., 2020),
+the optimality gap between𝑄★𝑖 and any student𝑃𝜃,𝑖 is exactly the Forward KL divergenceJ𝑖(𝑄★𝑖)−J 𝑖(𝑃𝜃,𝑖)=
+𝜏𝐷 KL(𝑄★𝑖∥𝑃𝜃,𝑖) (Agarwal et al., 2024; Qu et al., 2026a). Weighting each turn&#x27;s Forward KL by𝐿𝑖/𝐿𝑥 to match the
+token normalization in Eq. 6 yields the TreeOPSD loss:
+L𝑥(𝜃):= 𝜏𝐿𝑥 ∑︁𝑖∈T𝑥𝐿𝑖𝐷KL(︁𝑄★𝑖∥𝑃𝜃,𝑖 )︁ = 1𝐿𝑥 ∑︁𝑖∈T𝑥𝐿𝑖 [︂−𝑉𝑖𝑠𝜃,𝑖+𝜏𝐷 KL(︂Ber( 12)∥𝑃𝜃,𝑖 )︂]︂+𝐶𝑥,(13)
+where𝐶𝑥 is independent of𝜃. The second expression in Eq. 13 shows why Forward-KL matching stabilizes off-policy
+updates: every step that reduces the distillation lossL𝑥(𝜃) monotonically increases </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the tree-weighted proximal RL
+objective (Appendix B.3), and the loss combines linear credit ascent−𝑉𝑖𝑠𝜃,𝑖 with a convex restoring penalty around
+𝜋𝜃old that activates only as𝜋𝜃 drifts away from the behavior policy.
+We now establish two structural theorems showing how Eq. 13 preserves exact turn-level credit across the tree
+(Theorem 1) and corrects off-policy drift across sequential mini-batches (Theorem 2).
+Theorem 1(T ree-consistent targets and descendant loss aggregation).Let E𝑘|𝑖 denote the expectation over
+terminal leaves𝑖𝑘 below turn𝑖 under the recursive backup weights in Eq. 5. For any student probability𝑝𝜃,𝑖∈(0,1) ,
+the leaf-level Forward KL losses decompose as
+E𝑘|𝑖
+[︁
+𝐷KL
+(︁Ber(𝑞𝑖𝑘)∥Ber(𝑝 𝜃,𝑖))︁]︁ =E 𝑘|𝑖 [︁𝐷KL(︁Ber(𝑞𝑖𝑘)∥Ber(𝑞 𝑖))︁]︁+𝐷 KL(︁Ber(𝑞𝑖)∥Ber(𝑝 𝜃,𝑖))︁.(14)
+Because the first term on the right-hand side is independent of𝜃, matching the single backed-up parent teacher
+𝑄★𝑖 </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>every token 𝑗 in turn𝑖∈T 𝑥, differentiating
+Eq. 13 with respect tolog𝜋𝜃(𝑎𝑖,𝑗 |ℎ 𝑖,𝑗)yields
+𝜕L𝑥
+𝜕log𝜋 𝜃(𝑎𝑖,𝑗 |ℎ 𝑖,𝑗) = 𝜏𝐿𝑥(𝑝𝜃,𝑖−𝑞 𝑖)=− 1𝐿𝑥
+[︃
+𝑉𝑖−𝜏
+(︃
+𝑝𝜃,𝑖− 12)︃]︃ .(16)
+Here the bracketed ascent weightΓ𝑖(𝑠𝜃,𝑖) subtracts an off-policy drift correction from the on-policy credit𝑉𝑖.
+Expressed in terms of the current and target likelihood ratios𝑟𝜃,𝑖 and𝑟 ★𝑖 , it takes the self-normalized form
+Γ𝑖(𝑠𝜃,𝑖):=𝑉 𝑖−𝜏
+(︃
+𝑝𝜃,𝑖− 12)︃ =𝜏 𝑟★𝑖 −𝑟 𝜃,𝑖(1+𝑟 ★𝑖)(1+𝑟 𝜃,𝑖).(17)
+Across sequential mini-batch updates, the ascent gradient−∇𝜃L𝑥(𝜃)satisfies three properties:
+(i) Exact on-policy tangent:At the behavior policy 𝜋𝜃 =𝜋 𝜃old, we have𝑟𝜃,𝑖 =1 and 𝑝𝜃,𝑖 =1/2 , so the drift
+correction vanishes and−∇𝜃L𝑥(𝜃 old)=𝑔 tree𝑥 exactly recovers Eq. 6.
+(ii) Bounded additive drift cancellation:As 𝜋𝜃 drifts away from𝜋𝜃old on subsequent mini-batches, the additive
+correction−𝜏(𝑝 𝜃,𝑖−1/2) counteracts the policy shift, remaining </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Datasets and models.We evaluate TreeOPSD on two representative multi-turn settings. (1)Multi-Hop QA:trains
+on the HotpotQA (Hotpot) training split (Yang et al., 2018) and evaluates on its validation split, 2WikiMultiHopQA
+(2Wiki) (Ho et al., 2020), MuSiQue (Trivedi et al., 2022), and Bamboogle (Press et al., 2023) with a local E5 retrieval
+server (Wang et al., 2022) built over a Wikipedia dump (Karpukhin et al., 2020). (2)Deep Research:trains on the
+6,102 unique questions released with OpenResearcher (Li et al., 2026d) and evaluates on BrowseComp-Plus (BC+)
+(Chen et al., 2025b) with closed-corpus retrieval, then tests open-web transfer on BrowseComp (BC) (Wei et al.,
+2025), GAIA (Mialon et al., 2024), and xbench-DeepSearch (xbench) (Chen et al., 2025a). Main experiments use
+Qwen3-4B-Thinking-2507 and Qwen3-30B-A3B-Thinking-2507 (Yang et al., 2025a).
+8</blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>T able 1Performance comparison on Multi-Hop QA and Deep Research.We train on HotpotQA and OpenResearcher, and
+evaluateQwen3-4B-Thinking-2507andQwen3-30B-A3B-Thinking-2507onfourtestsetsforeachscenario. TreeOPSDconsistently
+outperforms competitive baselines on average. The best results are indicated inbold.
+Method Multi-Hop QA Deep Research
+Hotpot 2Wiki MuSiQue Bamboogle Avg BC+ BC GAIA xbench Avg
+Qwen3-4B-Thinking-2507
+ReAct31.61 29.63 9.68 25.60 24.13 4.70 1.97 15.53 13.00 8.80
+GRPO46.93 48.62 21.93 56.00 43.37 10.00 2.29 18.45 18.00 12.18
+GSPO46.55 49.10 21.76 55.20 43.15 9.88 2.37 18.45 18.00 12.17
+TreePO47.25 49.90 22.05 54.40 43.40 11.08 2.76 19.42 19.00 13.07
+TreeOPSD 48.16 52.00 22.76 53.60 44.13 13.98 3.48 21.36 23.00 15.45
+Qwen3-30B-A3B-Thinking-2507
+ReAct41.49 42.89 17.87 46.40 37.16 7.23 3.63 30.10 18.00 14.74
+GRPO47.25 52.13 23.83 56.00 44.80 10.36 4.50 31.07 19.00 </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>16.23
+GSPO47.70 52.50 24.00 55.20 44.85 11.08 4.74 32.04 18.00 16.47
+TreePO48.10 51.80 24.29 56.00 45.05 12.29 5.06 33.01 20.00 17.59
+TreeOPSD 48.89 50.88 24.74 59.20 45.93 17.47 6.40 34.95 26.00 21.20
+Baselines.We compare TreeOPSD with four baselines. (1)ReAct(Yao et al., 2022): evaluates the base model in the
+same multi-turn agent and tool scaffold. (2)GRPO(Shao et al., 2024): normalizes terminal rewards over complete
+rollouts from each prompt. (3)GSPO(Zheng et al., 2025b): replaces token-level importance ratios with a sequence-
+level ratio while retaining group-relative terminal advantages. (4)TreePO: uses the same initialize-then-expand trees,
+likelihood-weighted turn credits𝑉𝑖, prompt normalization, and optimizer blocks as TreeOPSD, but applies the fixed
+ascent coefficient𝑉𝑖/𝐿𝑥 throughout optimization instead of matching a finite posterior target. GRPO and GSPO use
+𝐺=8 </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>rolloutsperprompt, andbothtreemethodsuse 𝑀=4 initialrolloutsand 𝑁=2 continuationsperinitialrollout
+to match that budget under expectation.
+Metrics.We report exact match (EM) in both settings. &quot;Avg&quot; is the unweighted mean over HotpotQA, 2WikiMul-
+tiHopQA, MuSiQue, and Bamboogle for Multi-Hop QA, and over BrowseComp-Plus, BrowseComp, GAIA, and
+xbench-DeepSearch for Deep Research. We evaluate every five updates through step 80 on Multi-Hop QA and step 70
+on BrowseComp-Plus. Appendix E gives the data splits, rewards, training settings, and evaluation protocol.</blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 1 and Figure 4 show TreeOPSD with the highest Multi-Hop QA and Deep Research averages at both scales.
+TreePO is trained on the same initialize-then-expand trees, the same credits𝑉𝑖, and the same optimizer blocks, so the
+two methods differ only in how that credit is used. TreePO keeps the collection-time coefficient𝑉𝑖/𝐿𝑥 on every later
+block. TreeOPSD matches a frozen turn teacher and recomputes the residual as𝜋𝜃 moves. TreeOPSD improves both
+Multi-Hop QA and Deep Research, with a larger gain on the longer-horizon Deep Research setting, where it raises the
+average over TreePO from 13.07 to 15.45 for Qwen3-4B and from 17.59 to 21.20 for Qwen3-30B-A3B. On that longer
+horizon, later blocks more often update a policy that has already left𝜋𝜃old. A finite teacher can stop or reverse at that
+point, while a fixed credit keeps the original sign. The same policies remain ahead on BrowseComp, </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>final policies under identical sampling budgets.
+0 2 4 6 8
+Optimizer step
+0.6
+0.7
+0.8
+0.9Probability of useful turns
+(a) Pointwise vs. listwise
+Pointwise
+Listwise
+0 10 20 30
+Training Steps
+0
+2
+4
+6
+8
+10Test Accuracy
+(b) Pointwise credit
+Pointwise
+Listwise
+0 2 4 6 8
+Optimizer step
+0.5
+0.6
+0.7
+0.8Student probability
+(c) Odds vs. logistic map
+Odds map
+Logistic map
+Target
+0 10 20 30
+Training Steps
+0
+2
+4
+6
+8
+10Test Accuracy
+(d) Odds map
+Odds map
+Logistic map
+Figure 5Pointwise credit and the posterior map.(a) Two useful children share a parent backup. Pointwise credit is𝑉𝑐, and
+listwise credit is the group-relative𝑉𝑐−𝑉𝑖. (b) BrowseComp-Plus with Qwen3-4B-Thinking-2507. The pointwise curve is the
+TreeOPSD run from Figure 4(c). (c) The odds map and a scaled logistic map agree at the first update, and the student then stops
+at the odds teacher. (d) The odds map against the logistic map on that </blockquote></details></li><li><strong>Contribution clarity — pages 10–11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Rollout allocation.Table2(a)variestheinitialize-then-expandsplitatthedefaulttargetradius,comparingindependent
+trajectorieswithprefixcontinuationsfromvisitedhistories. Therows (8,0) ,(4,2) ,and(2,6) matchGRPO&#x27;sexpected
+sampling cost, and(4,0) and(2,2) use half of that budget. TreeOPSD recovers tree policy gradient at the behavior
+policy, so the flat(8,0) tree is the closest first-order control to GRPO, and the two methods stay close on Multi-Hop
+QA. Moving the same budget onto prefix continuations at(4,2) raises both averages, and it also outperforms the
+more continuation-heavy(2,6) split. At half budget,(2,2) improves over flat(4,0) , and on Deep Research it matches
+10
+T able 2Rollout allocation and target-radius sensitivity.Unweighted four-benchmark averages on Multi-Hop QA and Deep
+Research with Qwen3-4B-Thinking-2507. Panel (a) varies the initialize-then-expand split at𝜌=0.25 , and </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>panel (b) varies the
+target radius at(𝑀,𝑁)=(4,2). The gray row is the default setting used in Table 1 and shared by both panels.
+(a) Rollout allocation (b) Target radius
+(𝑀,𝑁)Multi-Hop QA Deep Research𝜌Multi-Hop QA Deep Research
+(8,0)43.66 11.280.1043.79 14.62
+(4,0)42.98 10.050.2044.01 15.06
+(4,2) 44.13 15.45 0.25 44.13 15.45
+(2,6)44.07 14.970.3043.95 14.88
+(2,2)43.25 11.330.4043.81 14.69
+full-budget(8,0) , so a moderate number of prefix continuations is a better use of that budget than extra independent
+trajectories or a continuation-heavy split.
+T arget radius.Table 2(b) keeps the default tree and varies𝜌, which sets how far each frozen Bernoulli teacher may
+move from1/2. The first optimizer block does not depend on𝜌, because the distillation gradient recovers tree policy
+gradient at the behavior policy. Later blocks close the gap to a teacher whose distance from12 is set by𝜌, so the </blockquote></details></li><li><strong>Contribution clarity — page 18</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We condition on one prompt, its rollout tree, and the frozen behavior policy that sampled that tree. The terminal
+advantages𝐴𝑘, backed-up turn credits𝑉𝑖, and child weights𝜔𝑖,𝑐 are fixed during the policy update. For𝐾≥2
+terminal trajectories and target radius0&lt; 𝜌&lt;1/2, define
+𝐵𝐾 := 𝐾−1√𝐾 , 𝜏:= 𝐵𝐾𝜌 , 𝑞 𝑖 := 12+𝑉𝑖𝜏, 𝜙 𝑖 :=logit(𝑞 𝑖).(18)
+Lemma B.1 (Depth-independent bound).For every terminal occurrence𝑘and every backed-up turn𝑖,
+|𝐴𝑘|≤𝐵 𝐾,|𝑉 𝑖|≤𝐵 𝐾,
+𝑞𝑖− 12≤𝜌.(19)
+Proof.Let𝜉 𝑘 :=𝑅 𝑘−𝑅and letˆ︁𝜎𝑅 be the sample standard deviation of the𝐾terminal rewards. Whenˆ︁𝜎𝑅 &gt;0, we
+have∑︁𝑘𝜉𝑘 =0and ∑︁𝑘𝜉2𝑘 =(𝐾−1)ˆ︁𝜎 2𝑅. Hence
+𝜉2𝑘 =
+(︄∑︁
+ℓ≠𝑘
+𝜉ℓ
+)︄2
+≤(𝐾−1)
+∑︁
+ℓ≠𝑘
+𝜉2ℓ
+=(𝐾−1)
+(︂
+(𝐾−1)ˆ︁𝜎2𝑅−𝜉 2𝑘
+)︂
+,(20)
+which gives|𝐴𝑘|=|𝜉 𝑘|/ˆ︁𝜎𝑅≤(𝐾−1)/
+√
+𝐾=𝐵 𝐾. This is Samuelson&#x27;s inequality (Samuelson, 1968). Equality holds
+when one reward differs from the other𝐾−1 rewards, which are equal. Ifˆ︁𝜎𝑅 =0 , every𝐴𝑘 is zero </blockquote></details></li><li><strong>Contribution clarity — page 19</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>LetD𝑖 be the terminal descendants of turn𝑖. For a descendant𝑢, let𝛼𝑖,𝑢 be the product of the normalized child
+weights along the unique path from𝑖 to𝑢. IfU is any complete cut below𝑖, repeated application of the backup in
+Eq. 5 gives ∑︁
+𝑢∈U
+𝛼𝑖,𝑢 =1, 𝑉 𝑖 =
+∑︁
+𝑢∈U
+𝛼𝑖,𝑢𝑉𝑢, 𝑞 𝑖 =
+∑︁
+𝑢∈U
+𝛼𝑖,𝑢𝑞𝑢.(26)
+The last identity follows from the affine credit-to-target map proved above.
+Proof of Theorem 1.Write 𝑑B(𝑎∥𝑏):=𝐷 KL(Ber(𝑎)∥Ber(𝑏)) and let𝐻B denote binary entropy. When every
+descendant teacher on the cut is matched to the same ancestor probability𝑝𝜃,𝑖∈(0,1),
+∑︁
+𝑢∈U
+𝛼𝑖,𝑢𝑑B(𝑞𝑢∥𝑝𝜃,𝑖)=−
+∑︁
+𝑢∈U
+𝛼𝑖,𝑢𝐻B(𝑞𝑢)−𝑞 𝑖 log𝑝 𝜃,𝑖−(1−𝑞 𝑖)log(1−𝑝 𝜃,𝑖)
+=
+∑︁
+𝑢∈U
+𝛼𝑖,𝑢𝑑B(𝑞𝑢∥𝑞𝑖)+𝑑 B(𝑞𝑖∥𝑝𝜃,𝑖).(27)
+The first term on the right is independent of𝜃. Therefore
+∇𝜃
+∑︁
+𝑢∈U
+𝛼𝑖,𝑢𝑑B(𝑞𝑢∥𝑝𝜃,𝑖)=∇ 𝜃𝑑B(𝑞𝑖∥𝑝𝜃,𝑖),arg min 𝑝∈(0,1)
+∑︁
+𝑢∈U
+𝛼𝑖,𝑢𝑑B(𝑞𝑢∥𝑝)=𝑞 𝑖.(28)
+SettingU=D 𝑖 (orU=C 𝑖) yields Eqs. 14–15. Hence one backed-up teacher produces the </blockquote></details></li><li><strong>Contribution clarity — page 22</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Allocation-aware teachers.Theorems 1 and 2 condition on the sampled tree, so TreeOPSD can train on trees from
+learned allocators such as DPS (Mao et al., 2026a), GPS (Qu et al., 2026b), and TRACE (Zou et al., 2026a), while its
+teachers still come only from verifier outcomes and behavior likelihoods. The allocator also sets the scale of those
+teachers. Under the Samuelson calibration, the root-mean-square of𝑞𝑖𝑘−1/2 over the𝐾 leaves equals𝜌/
+√
+𝐾−1
+whenever the rewards are not all equal, about0.075 at the default𝜌=0.25 and𝐾=12 , and only a tree with a single
+dissenting reward reaches the full radius. Allocators that favor mixed outcomes move trees toward balanced rewards,
+and budget allocators vary𝐾 across prompts (Li et al., 2025b; Yao et al., 2026). A radius set from the realized credits
+or from𝐾 would let allocation and teacher scale be designed together. It keeps both theorems, since </blockquote></details></li><li><strong>Contribution clarity — pages 22–23</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We train Qwen3-1.7B and Llama-3.2-3B-Instruct on HotpotQA and evaluate them with the same four-benchmark
+exact-match average as Section 4.2. The ReAct scaffold, local E5 retrieval server (Wang et al., 2022), and TreeOPSD
+settings ((𝑀,𝑁)=(4,2),𝜌=0.25,𝐸=4) match the main Multi-Hop QA runs.
+Table 3 and Figure 6 show TreeOPSD with the highest average on both backbones. Because TreePO shares the trees,
+credits𝑉𝑖, and optimizer blocks of TreeOPSD, the remaining gap is the difference between residual matching and
+fixed credit. The 1.7B TreeOPSD curve lies above GRPO after the first few updates. Llama-3.2-3B-Instruct starts
+from a weaker ReAct initialization, and TreeOPSD remains ahead of GRPO through the rest of training.
+22
+T able 3Performance comparison on Multi-Hop QA with smaller backbones.We train on HotpotQA and evaluate Qwen3-1.7B
+and Llama-3.2-3B-Instruct on four test sets. TreeOPSD </blockquote></details></li><li><strong>Contribution clarity — pages 24–25</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We rerun the Qwen3-4B-Thinking-2507 comparison with five training seeds. Table 4 reports mean± std of the same
+Multi-Hop QA and Deep Research averages as Table 1. ReAct is the frozen initialization, rescored under the same five
+evaluation draws.
+24
+TreePO is the closest trained control because it already uses the sampled tree, the backed-up credits𝑉𝑖, unique-turn
+reconstruction, which scores each shared turn once, and the four sequential optimizer blocks. Across seeds, the
+remaining variation comes from which rollouts were collected and which checkpoint in the evaluation window was
+reported. TreeOPSD shares those sources of noise. The TreeOPSD–TreePO and TreeOPSD–GRPO gaps keep the
+same order in every seed, and the remaining gap is the difference between residual matching and fixed credit.
+The two columns do not scatter the same way. HotpotQA and 2WikiMultiHopQA are large enough that a </blockquote></details></li><li><strong>Contribution clarity — page 25</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>T raining data and environment.Weuseall90,447questionsfromtheHotpotQAdistractortrainingsplit(Yangetal.,
+2018). The agent searches a local E5 retrieval server (Wang et al., 2022) built over a Wikipedia dump (Karpukhin
+et al., 2020). Each tool call accepts up to four queries and returns the top three passages for each query. We cap a
+rollout at five assistant turns, including the final answer, which leaves at most four tool-calling turns.
+Evaluation benchmarks.We evaluate on the 7,405-question HotpotQA validation split, the 12,576-question
+2WikiMultiHopQA development split (Ho et al., 2020), the 2,417-question MuSiQue development split (Trivedi et al.,
+2022), and all 125 Bamboogle test questions (Press et al., 2023).
+Reward function.Training uses thresholded token F1. A parsed answer receives its token-level F1 when that score is
+at least0.3 and receives zero otherwise. Validation records </blockquote></details></li><li><strong>Contribution clarity — page 25</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>both F1 and exact match. Table 1 and the training curves
+use exact match (EM).</blockquote></details></li><li><strong>Contribution clarity — page 25</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>T raining data and environment.OpenResearcher provides 16 synthesized trajectories for each of 6,102 MiroVerse
+questions (Li et al., 2026d). We keep one prompt per unique question and do not place the released teacher responses
+in the policy input. Training and BrowseComp-Plus (Chen et al., 2025b) evaluation use closed-corpus retrieval.
+BrowseComp (Wei et al., 2025), GAIA (Mialon et al., 2024), and xbench-DeepSearch (Chen et al., 2025a) use the
+same search, open, and find tools with a Serper backend.
+Evaluation benchmarks.Final evaluation covers all 830 BrowseComp-Plus test questions, 1,266 BrowseComp test
+questions, 103 text-only questions from the GAIA development split, and 100 xbench-DeepSearch test questions. To
+limit temporal variation in live search, we interleave the open-web methods within the same evaluation window and
+archive the raw search responses with each </blockquote></details></li><li><strong>Contribution clarity — page 25</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>generation.
+Reward function.The training reward is exact match, with a0.1 bonus for a well-formed final-answer span. Table 1
+reports exact match without that bonus. No evaluation question from either setting is used for policy optimization.</blockquote></details></li><li><strong>Contribution clarity — page 26</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Optimization and systems.All runs use bfloat16 and SGLang on one eight-GPU node. Qwen3-4B uses FSDP.
+Qwen3-30B-A3B uses FSDP for Multi-Hop QA and FSDP2 for Deep Research, with rollout tensor parallelism of
+four on 96GB H20 GPUs. We train for 100 policy updates with AdamW, a constant learning rate of10−6, and
+weight decay0.01. The Adam coefficients are(0.9,0.999) for Multi-Hop QA and(0.9,0.98) for Deep Research.
+We use no auxiliary KL penalty or entropy regularization, and sample training rollouts with temperature1.0 and
+top-𝑝1.0 . Appendix D.4 repeats the Qwen3-4B comparison with five training seeds. TreeOPSD uses𝑀=4 ,
+𝑁=2 , likelihood-weighted backup, target radius𝜌=0.25 , and𝐸=4 sequential Forward-KL optimizer blocks, with
+unique-turn reconstruction.
+T ask-specific settings.ForMulti-HopQA,collectionuses256promptssplitintofouroptimizerblocksof64. Prompt
+and response lengths are capped </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +428,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

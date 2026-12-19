@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>EvoViM: Recursively Self-Evolving Visual Agents for Exploration with Deferred Queries</h1>
           <p class="hero-copy">Xinyu Cao, Tianjie Ju, Zhuosheng Zhang</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,362 @@
             <p>Multimodal large language model (MLLM) agents have shown promising capabilities in task-oriented environments. However, they still struggle when queries are deferred until after exploration, requiring them to retain visual evidence before knowing which details will matter. We introduce EvoViM, a recursively self-evo...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The manuscript presents a clearly motivated problem, provides a well-defined algorithmic framework, and executes extensive empirical benchmarking with well-controlled ablations, rigorous error attribution, and bootstrap statistical analysis.</p>
+      <p>The authors document scope boundaries, including lack of testing on multi-modal audio cues, reliance on a limited development seed count (2 seeds per generation), and occasional sensitivity to exploration routes.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-19T11:14:42.377868+00:00.</p>
+        <p>Coverage: 107677 of 107677 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Multimodal large language model (MLLM) agents have
+shown promising capabilities in task-oriented environ-
+ments. However, they still struggle when queries are de-
+ferred until after exploration, requiring them to retain vi-
+sual evidence before knowing which details will matter. We
+introduce EvoViM, a recursively self-evolving framework in
+which a frozen multimodal model turns its own interaction
+experience into one visual program for memory and skills.
+The program retains images and computes directly on pix-
+els, and its operations decide how this evidence is used in
+each task. During memory evolution, the same model traces
+failures in its visual trajectories to the operations that lost
+or misused evidence and revises them. It also rewrites the
+notes and analysis tools that guide later revisions, which
+then build on earlier findings and skip changes that have
+already failed. We </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>episode, and its operations, shaped
+by earlier episodes, decide what to keep and how to use
+it. These operations process pixels directly to retrieve evi-
+dence from past observations or to suggest actions from the
+current state. In EvoViM, one frozen MLLM executes tasks
+with the current program and revises the program between
+generations. During revision, it reads the visual trajectories
+of development episodes, traces each failure to the opera-
+tion that lost or misused the evidence, and rewrites that op-
+eration. It also rewrites the notes and analysis scripts that
+guide later revisions, so that it can build on earlier findings
+and avoid repeating failed changes.
+We first construct three interactive visual tasks with de-
+ferred queries. The agent must retain visual details that are
+difficult to describe in words, then use them to answer ques-
+arXiv:2611.28574v2  [cs.AI]  24 Nov 2026</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>EvoViM turns the experience of an agent into a visual pro-
+gram for memory and skills (Figure 2). Within an episode,
+the program stores observations and maintains state. Its op-
+erations, which decide what to store and how to use it, are
+shaped by earlier episodes. One frozen MLLM executes
+tasks with the program and, between generations, revises
+these operations from development episodes. It also revises
+the guidance and analysis tools used to diagnose failures in
+later generations, so the evolution is recursive.</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Before running development episodes, the host checks the
+candidate by replaying recorded observations with a stub
+model that calls every registered tool. This tests the tool
+Algorithm 2Evolution of one program lineage.
+Require:initial programP 0, frozen modelM
+Require:development seedsD, held-out seedsH
+Require:generationsG, initial revision experienceX 0
+1:P←P 0,X←X 0
+2:E←PLAY(M, P,D)
+3:R← ∅▷candidate records
+4:forg= 1, . . . , Gdo
+5:fork= 1,2do▷one candidate, then one retry
+6:F←FEEDBACK(E, R)
+7:(C, π, X)←REVISE(M, P, E, F, R, X)
+8:(ok, L)←CHECKS(C)
+9:E C ← ∅
+10:ifokthen
+11:E C ←PLAY(M, C,D)
+12:ok←GATE(E C , E)
+13:end if
+14:R←R∪ {(C, π, E C ,ok, L)}
+15:ifokthen
+16:P←C,E←E C
+17:break
+18:end if
+19:end for
+20:end for
+21:returnSCORE
 
-        <ul></ul>
+PLAY(M, P,H)
+
+calls and checks that saved episode state can be restored
+without making model requests. A candidate that passes
+these checks then runs on the </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>same two development seeds
+as its parent, with one episode per seed.
+The gate accepts a candidate if its mean development
+score is higher. For a score tie, the candidate must succeed
+on every development seed and use fewer steps or tokens
+without increasing the other. If the candidate fails the code
+checks or the gate, the model revises the same parent once
+more using the rejected code and failure evidence.
+After the final generation, the last accepted program is
+fixed and evaluated on held-out seeds disjoint from the de-
+velopment seeds. The agent starts each held-out episode
+with empty memory and accumulates observations and state
+using the evolved program.
+Algorithm 2 summarizes the procedure, with candidate
+recordsRand revision experienceXretained across at-
+tempts. The records include predicted changesπ, code-
+check outputsL, and the measured outcomes. The model
+updatesXduring </blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Tasks.We evaluate EvoViM on six tasks that test visual
+matching, spatial recall, and sequential decision-making
+(Table 2 and Figure 3). For visual matching, Card Match-
+Table 2. Task settings and held-out evaluation budgets.
+Task To recall Goal Steps Episodes
+Card Matching 144 cards 72 pairs 360 5
+DMV-Hard 100 product pages 24 answers 124 10
+MC Gallery 16 paintings (12×12) 8 answers 60 10
+Poster Maze 16 posters (6×6)≤8answers 140 10
+Tetris – task progress 100 5
+Pac-Man – task progress 100 5
+ing uses noise-texture cards on a12×12board from RNG-
+Bench [3]. Unmatched cards turn face down again, so
+the agent must remember their appearance and location to
+find pairs. DMV-Hard adapts the product-browsing task of
+DMV-Bench [22]. We add generated patterns to the product
+photos, then ask the agent to identify products from earlier
+browsing sessions using transformed crops of photo details
+or </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>patterns.
+For spatial recall, we build MC Gallery in Game-
+World [14] and Poster Maze in RNG-Bench. The
+agent explores the environment and is later shown a re-
+photographed picture and asked where it hung, with unseen
+pictures as lures. These two tasks and DMV-Hard reveal
+their queries only after exploration.
+Tetris and Pac-Man test sequential decision-making in
+GameWorld. They show their full state and test whether
+evolved programs support decisions from the current ob-
+servation. Pac-Man uses the same starting layout across
+episodes.
+Metrics.We report the fraction of pairs cleared for Card
+Matching and answer accuracy for DMV-Hard. MC Gallery
+asks about six seen paintings and two unseen lures. Poster
+Maze asks about at most six clearly observed posters and
+two lures, so the number of questions depends on explo-
+ration. Both tasks divide the number of correct answers by
+eight, and a </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>lure counts as correct only when answerednot
+seen. Always giving this answer scores 25%.
+For Tetris and Pac-Man, we use GameWorld&#x27;s normal-
+ized task progress. Tetris awards points for both dropping
+pieces and clearing lines.
+Scores are reported as percentages, with equal weight
+given to each task in the overall average. We compute 95%
+confidence intervals using 10,000 paired bootstrap resam-
+ples of the held-out seeds within each task.
+Baselines.We choose baselines by how they retain past
+observations and whether their memory operations evolve.
+The No memory baseline provides a reference without
+stored observations, while Rolling summary compresses
+past interactions into text in the style of ReSum [29]. Hand-
+crafted text provides a note-taking tool and is the starting
+program for AutoMem. Hand-crafted visual provides five
+tools for frame storage, annotation, metadata search, </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>recall,
+and deletion. EvoViM starts from this program. These
+four baselines keep their memory mechanisms fixed. Au-
+toMem [28] evolves a text memory program from inter-
+action. To evaluate AutoMem in visual environments, we
+provide the current image at each execution request while
+retaining its original text memory design. For this compar-
+ison, we use the same MLLM to execute and revise its pro-
+gram. AutoMem accepts a candidate only when its mean
+development score improves.
+Models and protocol.We use GPT-6.1 Sol [13], Claude
+Haiku 5.5 [2], and the open-weight Qwen3.8-27B [19].
+Claude Haiku 5.5 revises its programs in Claude Code [1],
+while GPT-6.1 Sol and Qwen3.8-27B use Codex [12]. Both
+evolving methods develop a separate program for each task
+and model over three generations on the same two develop-
+ment seeds. Each generation allows one candidate and at
+most one retry.</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Overall performance.EvoViM exceeds AutoMem, the
+strongest baseline in the main comparison, by 31.3 to 47.6
+points in average score (Table 3). The paired bootstrap con-
+fidence intervals for this improvement exclude zero with all
+three models. When scores are averaged within each abil-
+ity group, EvoViM also ranks first, except for sequential
+decision-making with GPT-6.1 Sol.
+Visual matching.On DMV-Hard, EvoViM answers
+questions about photo details and generated patterns with
+similar accuracy, while AutoMem succeeds mainly on
+photo details (Figure 4). A matched page directly iden-
+tifies the product through its URL, so VISTA-style mem-
+ory answers most questions when a matcher automatically
+searches its stored frames at every step.
+Every EvoViM agent clears Card Matching, where
+evolved text memory leaves many pairs unmatched. With
+Qwen3.8-27B, the flip count on every held-out </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Card Matching MC Gallery Poster Maze DMV-Hard Tetris Pac-Man
+Figure 3. Example observations from the six evaluation tasks.
+Table 3. Mean scores (%) with per-task standard deviations across seeds.Boldand underline mark the best and second-best means within
+each model.
+Visual matching Spatial recall Sequential decision-making
+Method Card Matching DMV-Hard MC Gallery Poster Maze Tetris Pac-Man Avg.
+GPT-6.1 Sol
+No memory 0.3±0.60.0±0.025.0 ±0.025.0±0.034.7±9.145.3±21.521.7
+Rolling summary 8.6±4.51.7±2.211.3±12.417.5±14.751.1±19.642.6±14.622.1
+Hand-crafted text 0.8±0.811.3±6.825.0 ±0.017.5±8.736.9±4.644.5 ±20.322.7
+Hand-crafted visual 2.8±1.09.2±5.525.0 ±0.017.5±8.738.9±4.142.0±7.322.6
+AutoMem [28] 13.6 ±4.341.3 ±10.523.8±4.075.0±19.540.4±7.631.6±4.037.6
+EvoViM 100.0±0.0 97.5±4.5 65.0±12.9 66.3±30.1 45.8±7.5 38.6±5.9 68.9
+Claude Haiku 5.5
+No memory 0.3±0.60.0±0.022.5±5.322.5 </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>±5.337.6±4.131.8±5.919.1
+Rolling summary 7.8±1.60.4±1.323.8 ±4.018.8±10.641.5 ±4.132.9±5.620.9
+Hand-crafted text 7.5±1.222.1±10.623.8 ±4.08.8±10.332.9±7.346.3 ±11.823.6
+Hand-crafted visual 4.4±2.713.8±8.115.0±9.918.8±6.636.3±6.440.1±6.521.4
+AutoMem [28] 63.6 ±12.042.1 ±14.523.8 ±4.016.3±11.931.9±3.342.4±8.636.7
+EvoViM 100.0±0.0 77.1±11.5 98.8±4.0 50.0±25.7 75.0±23.5 61.1±22.8 77.0
+Qwen3.8-27B
+No memory 0.3±0.60.0±0.025.0 ±0.025.0 ±0.035.3±7.827.0±3.718.8
+Rolling summary 0.8±0.82.1±2.225.0 ±0.022.5±5.346.1 ±11.632.7±14.121.5
+Hand-crafted text 0.8±1.216.3±9.525.0 ±0.022.5±7.936.6±3.327.4±7.821.4
+Hand-crafted visual 1.1±1.27.9±6.923.8±4.023.8±4.038.3±6.739.1±14.722.3
+AutoMem [28] 13.3 ±4.737.9 ±6.925.0 ±0.017.5±12.142.0±2.542.1 ±18.029.6
+EvoViM 100.0±0.0 45.4±14.6 96.3±8.4 70.0±22.2 99.1±1.9 52.4±19.8 77.2
+GPT-6.1 Sol Claude Haiku 5.5 Qwen3.8-27B
+0%
+50%
+100% 96
+78
+46
+100
+77
+45
+69 74 67
+6 1 </blockquote></details></li><li><strong>Contribution clarity — pages 13–14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We ablate the visual pathway and revision support with
+Claude Haiku 5.5 on MC Gallery and DMV-Hard (Table 9).
+Revision support includes enhanced feedback and the re-
+vision experience retained across generations. To measure
+variation across runs, we evolve EvoViM and the variant
+0 25 50 75 100%
+Qwen3.8-27B · pattern
+Qwen3.8-27B · detail
+Claude Haiku 5.5 · pattern
+Claude Haiku 5.5 · detail
+GPT-6.1 Sol · pattern
+GPT-6.1 Sol · detail 128 n=134
+106 n=106
+72 31 11 20 n=134
+79 13 7 n=106
+36 24 7 28 39 n=134
+49 32 15 10 n=106
+correct: matcher #1
+correct: model chose a lower-ranked id
+wrong: matcher #1 was right
+wrong: truth shown, not #1
+wrong: truth not shown
+Figure 14. DMV-Hard questions grouped by the rank of the correct product and the final answer. Bar widths show proportions, and
+segment labels give question counts. For GPT-6.1 Sol, rank 1 includes a first-place result in either the dense </blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>or local-feature matcher. For
+Qwen3.8-27B, it includes a first-place result in any of the three displayed rankings.
+0.35 0.51 0.68 0.84 1.00
+match similarity
+seen
+lure
+GPT EvoViM (no threshold)
+0.20 0.40 0.60 0.80 1.00
+NCC score
+Haiku EvoViM (threshold 0.45)
+0.85 0.89 0.93 0.96 1.00
+color cosine
+Qwen EvoViM (threshold 0.95)
+Figure 15. Match scores and answers on MC Gallery. For GPT-6.1 Sol, seen queries are shown only when the true location ranks first.
+Dots indicate location answers, crosses indicatenot seen, and dashed lines mark the program&#x27;s threshold.
+Table 9. Ablation scores (%) for the visual pathway and revision
+support with Claude Haiku 5.5.
+Method MC Gallery DMV-Hard
+AutoMem 23.8 42.1
+EvoViM 88.3 77.1
+w/o visual pathway 22.5 42.1
+w/o revision support 60.082.9
+without revision support three times each on MC Gallery,
+keeping the starting program and development seeds </blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>fixed.
+Their MC Gallery scores are averaged across these runs,
+while the other entries report individual lineages.
+Visual pathway.Removing the visual pathway restricts
+the program to text memory and removes images from re-
+vision. Enhanced feedback and revision experience re-
+main available, and the agent still sees the current frame
+during execution. Scores on both tasks fall to the level
+of AutoMem. On MC Gallery, many paintings are never
+recorded, and descriptions of saved paintings often fit sev-
+eral others. On DMV-Hard, the text ranker frequently
+places another product above the correct one.
+Feedback and revision experience.The variant without
+revision support diagnoses failures from raw visual trajecto-
+ries and candidate history. With revision support, EvoViM
+improves earlier on both tasks. On DMV-Hard, its first gen-
+eration surpasses the variant&#x27;s final development score </blockquote></details></li><li><strong>Contribution clarity — pages 14–15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>af-
+ter three generations. By the second generation, all three
+EvoViM runs on MC Gallery reach at least 75%, whereas
+none of the ablated runs reaches this level (Table 10). The
+full setup has a higher mean held-out score on MC Gallery,
+while the ablated variant finishes slightly higher on DMV-
+Hard.
+Variation across lineages.All six lineages develop a
+pixel matcher, but their storage policies and rules for unseen
+queries differ. Two full EvoViM lineages answer nearly ev-
+Table 10. Three evolution runs per configuration on MC Gallery with Claude Haiku 5.5. Development scores are measured after selection
+at each generation. Held-out columns report accuracy on seen paintings and lures, followed by the overall score. All values are percentages.
+Development score Held-out performance
+Lineage Gen. 1 Gen. 2 Gen. 3 Seen Lures Overall
+EvoViM
+Original 81.3 100.0 100.0 98.3 100.0 98.8
+Repeat 1 93.8 </blockquote></details></li><li><strong>Contribution clarity — page 15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>100.0 100.0 98.3 100.0 98.8
+Repeat 2 31.3 75.0 75.0 90.0 0.0 67.5
+w/o revision support
+Original 50.0 50.0 50.0 5.0 50.0 16.3
+Repeat 1 56.3 68.8 93.8 90.0 70.0 85.0
+Repeat 2 25.0 25.0 75.0 83.3 65.0 78.8
+Observed images
+Pattern comparison
+Query
+Top match
+Query
+Returned location
+(a) Lure: wrong location
+20/36 cells differ
+(b) Lure: wrong location
+18/36 cells differ
+(c) Lure: wrong location
+17/36 cells differ
+(d) Seen: correct location
+0/36 cells differ
+Figure 16. Poster Maze queries answered by Claude Haiku 5.5.
+The left pair shows the query and the highest-ranked stored view.
+The right pair shows the underlying patterns for comparison. The
+model returns incorrect locations for the unseen posters in (a)–(c)
+and correctly locates the seen poster in (d).
+ery held-out question correctly. The third locates most seen
+paintings but answers every lure with a location. A third-
+generation </blockquote></details></li><li><strong>Contribution clarity — pages 15–16</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>From the same starting program, evolution
+produces operations suited to each task, with memory and
+skills combined in programs such as the Card Matching
+agent that recalls seen cards to suggest the next flip. We be-
+lieve EvoViM could extend to embodied environments and
+EvoViM (full)
+17 of 19 frames saved
+8 of 8 answers correct
+3 of 20 frames saved
+0 of 8 answers correct
+w/o revision
+support
+Figure 17. Frames observed on MC Gallery (seed 52) in the original runs with and without revision support. Red outlines mark the frames
+saved for later retrieval.
+tasks that require agents to learn from auditory evidence.
+Limitations.We have not evaluated EvoViM on tasks in-
+volving audio. Further work is needed to test how it handles
+sensory noise and combines visual and auditory evidence in
+embodied environments.</blockquote></details></li><li><strong>Contribution clarity — page 19</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We compute 95% percentile intervals from 10,000 resam-
+ples of the held-out seeds. Comparisons between methods
+use the same resampled seeds. For the average across tasks,
+seeds are resampled within each task and all tasks receive
+equal weight. For the mean of three evolution runs, we first
+average the scores of each seed across runs, then resample
+the seeds. These intervals measure variation across held-out
+seeds. Variation across evolution runs is reported separately
+in Table 10.
+B. Task Details and Additional Measurements
+The tables below abbreviate GPT-6.1 Sol, Claude Haiku 5.5
+and Qwen3.8-27B as GPT, Haiku and Qwen. We recon-
+struct the answer keys from the task seeds and recorded tra-
+jectories to analyze individual answers and actions.</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +428,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

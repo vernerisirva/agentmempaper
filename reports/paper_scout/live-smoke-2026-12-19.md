@@ -2,11 +2,11 @@
 
 - **CI mode:** True
 - **Sources attempted:** 3
-- **Sources succeeded:** 2
-- **Sources failed:** 1
-- **Raw records:** 525
-- **Candidates fetched:** 512
-- **Unique papers:** 483
+- **Sources succeeded:** 3
+- **Sources failed:** 0
+- **Raw records:** 625
+- **Candidates fetched:** 516
+- **Unique papers:** 486
 - **State initialized:** True
 - **Idempotency passed:** True
 
@@ -38,18 +38,22 @@
 
 ### semantic_scholar
 
-- Status: Failed
-- Queries attempted: 1
-- Raw records: 0
-- Converted candidates: 0
-- Error: HTTP/API error: Semantic Scholar returned HTTP 429 despite an API key, likely because query volume was high. The run continued with other sources.
+- Status: Success
+- Queries attempted: 4
+- Raw records: 100
+- Converted candidates: 4
+- Sample title: Mixed-Initiative Hierarchical Robot Control with Procedural Memory
+- Sample source ID: 9e47ceab555f4fa95d4e8a9eebc81abe3f1a0588
+- Sample URL: https://www.semanticscholar.org/paper/9e47ceab555f4fa95d4e8a9eebc81abe3f1a0588
+- Sample published date: 2026-12-05
+- Abstract: yes
 
 
 ## Decisions
 
 - relevant: 20
-- maybe: 63
-- irrelevant: 400
+- maybe: 64
+- irrelevant: 402
 
 ## Top Relevant Or Maybe Papers
 
@@ -66,7 +70,7 @@
 
 ## Source Failures
 
-- semantic_scholar (HTTP/API error) for `agent memory`: Semantic Scholar returned HTTP 429 despite an API key, likely because query volume was high. The run continued with other sources.
+- None
 
 ## Deduplication Examples
 
@@ -87,6 +91,7 @@
 - arxiv:2612.28569: arxiv:2612.28569, arxiv:2612.28569
 - arxiv:2612.28293: arxiv:2612.28293, arxiv:2612.28293
 - arxiv:2612.27692: arxiv:2612.27692, arxiv:2612.27692
+- arxiv:2612.25873: arxiv:2612.25873, semantic_scholar:12085184ead70b199a14dcba114e36fb23754677
 - arxiv:2612.26075: arxiv:2612.26075, arxiv:2612.26075
 - arxiv:2612.25816: arxiv:2612.25816, arxiv:2612.25816
 - arxiv:2612.29210: arxiv:2612.29210, arxiv:2612.29210

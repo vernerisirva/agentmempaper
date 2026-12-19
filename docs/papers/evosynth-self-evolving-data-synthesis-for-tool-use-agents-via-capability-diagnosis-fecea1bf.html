@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>EvoSynth: Self-Evolving Data Synthesis for Tool-Use Agents via Capability Diagnosis</h1>
           <p class="hero-copy">Yifan Zhou, Wenhao Wang, Ruiwen Hu, Yaxin Du, Yijun Lu, Lifeng Fan, Siheng Chen</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,250 @@
             <p>Automated data synthesis helps improve LLMs on long-horizon tool-use tasks, yet existing methods often fail to target specific weaknesses while relying on costly executable environments. To address these limitations, we propose \textsc{EvoSynth}, a self-evolving, execution-free data synthesis framework that can dyna...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The manuscript offers an innovative, execution-free data synthesis approach that systematically maps failure modes into targeted training curricula. The experimental rigor, zero-shot transfer verification, extensive ablations, and prompt disclosures meet high scientific standards.</p>
+      <p>The authors observe performance plateaus on complex real-world workflows (such as Toolathlon) requiring stateful long-horizon execution beyond simulated cross-source retrieval.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-19T11:16:28.675162+00:00.</p>
+        <p>Coverage: 72571 of 72571 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Automated data synthesis helps improve LLMs on long-horizon tool-use tasks, yet existing methods
+often fail to target specific weaknesses while relying on costly executable environments. To address
+these limitations, we propose EVOSYNTH, a self-evolving, execution-free data synthesis framework
+that can dynamically adjust the synthetic distribution of training data based on the current capabil-
+ities and weaknesses of the model. EVOSYNTHmaintains a hierarchical capability evolution tree
+(HCET), by analyzing the model&#x27;s evaluation failures, refining the generalized capability nodes
+into more specific capability sub-nodes, and using these capability nodes to guide data synthesis,
+thereby specifically addressing the model&#x27;s weaknesses. Additionally, we introduce an LLM-based
+World Simulator to directly simulate the observations from environment when model interacting
+with tools. By </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>combining the synthesized target trajectories with historical datasets, EVOSYNTH
+uses only supervised fine-tuning to train the Qwen3-8B model, achieving the highest performance
+improvements of +26.80%, +34.31%, +17.24%, and +5.91% on MCP-Universe, MCP-Atlas, Claw-Eval,
+and Toolathlon respectively. This model outperforms all 8B to 14B parameter-scale agent training
+baselines in multiple benchmark tests and achieves even better performance on some tasks than
+much larger foundation models.
+✉Contact:yifanzhou0926@sjtu.edu.cn, sihengc@sjtu.edu.cn
+/githubGitHub:https://github.com/justLittleWhite/EvoSynth</blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>unresolved
+weaknesses, while verified trajectories from mastered branches stay in a historical pool to prevent
+forgetting.
+Guided by the updated capability quotas, an LLM-basedWorld Simulatorsynthesizes multi-turn
+trajectories without external backends. Starting from tool schemas and a compact initial entity
+world, the simulator generates tool responses conditioned on prior observations, checks cross-tool
+consistency, and freezes verified outputs in an observation cache. This cache-backed design enforces
+consistency at two levels: tool calls explored during task construction return identical outputs when
+revisited during rollout, and newly triggered calls within an episode agree with established entity
+attributes. Together, HCET and the World Simulator support iterative rounds of failure diagnosis,
+tree refinement, trajectory synthesis, and policy training without building executable </blockquote></details></li><li><strong>Contribution clarity — pages 2–3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>sandboxes.
+2
+We evaluate EVOSYNTHacross four agentic benchmarks—MCP-Universe (Luo et al., 2025), MCP-
+Atlas (Bandi et al., 2026), Claw-Eval (Ye et al., 2026), and Toolathlon (Li et al., 2026)—by fine-tuning
+Qwen3-8B (Yang et al., 2025) with supervised fine-tuning (SFT) alone. We run evolution separately
+on MCP-Universe and MCP-Atlas and test each resulting model zero-shot on the remaining unseen
+benchmarks. Both EVOSYNTH-8B models outperform all 8B–14B agentic training baselines on
+every benchmark, reaching up to 36.60% on MCP-Universe (+26.80 points over Qwen3-8B), 48.91%
+Pass@75 on MCP-Atlas (+34.31), 55.60% on Claw-Eval (+17.24), and 6.90% on Toolathlon (+5.91).
+Despite its 8B scale, EVOSYNTH-8B matches or exceeds GPT-OSS-120B (Agarwal et al., 2025) across
+all four benchmarks, outperforms Qwen3-235B-A22B on three of the four suites, and surpasses
+Nemotron-3-Super (Blakeman et al., </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>2025) on Claw-Eval (55.60% vs. 53.80%) while matching it on
+MCP-Universe (36.60%).
+Our main contributions are as follows:
+• We propose EVOSYNTH, an execution-free self-evolving synthesis framework built around a
+Hierarchical Capability Evolution Tree (HCET)that splits coarse failure nodes, adds missing
+skill branches, and manages node lifecycles to focus data generation on unresolved model
+weaknesses.
+• We design a cache-backedWorld Simulatorthat grounds simulated tool outputs in a compact
+initial entity world and freezes verified observations in an episode cache, so multi-turn rollouts
+stay state-consistent without executable sandboxes.
+• Using SFT alone on Qwen3-8B, EVOSYNTH-8B surpasses five 8B–14B agentic training methods
+across four benchmarks (up to +34.31 points over Qwen3-8B), generalizes zero-shot to unseen
+suites, and matches or outperforms foundation models over 10×its size.</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>EVOSYNTHcouples two core components: (i) anHCETthat tracks model weaknesses to guide data
+curation, and (ii) aWorld Simulatorthat grounds multi-step tool interactions in a state-consistent
+entity world (Figure 2). Below, we formalize the iterative loop (§3.1), then detail diagnosis-driven
+HCET evolution (§3.2), task synthesis via world simulation (§3.3), and rollout and training (§3.4).</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Model Diagnosis.After evaluating π
+(r)
+θ , a Diagnosis Agent inspects each failed trajectoryτ∈F (r)
+to identify the failure cause (e.g., premature termination, hallucinated arguments, or misread
+evidence) and map it onto C(r) as a matched node ˆu∈V (r)∪{∅} and coverage label y∈{EXACT ,
+TOOBROAD , MISSING} . It first matches τ to a base node in V
+(r)
+base and, if children exist, routes the
+failure to the best-matching child node. Recurring gaps across F(r) are then clustered into G(r)err to
+update the tree.
+HCET Evolution and Management.We model C(r) as a two-tier tree of coarseBase Nodes V(r)base
+and specializedChild Nodes V
+(r)
+child (V(r) =V (r)base∪V (r)child), where each node v carries a capability
+description, a verification rule ψv, and a lifecycle state in {Active, Maintenance, Retired}. At r= 0,
+we initializeC (0) by decomposing the target benchmark into base nodesV (0)base </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>withV (0)child=∅.
+Given G
+(r)
+err, HCET updates via C(r+1) =Evolve(C (r), G(r)err) while maintaining a two-tier depth:
+(i) EXACTmatches increase the failure demand of ˆu without altering the tree; (ii) high-demand
+TOOBROADclusters branch fine-grained child nodes V
+(r+1)
+child under the matched base node; and
+(iii) MISSINGclusters ( ˆu=∅ ) add new base nodes under the root. Newly added nodes start
+as Active with high synthesis priority. Across rounds, nodes with persistent high failure shares
+remain Active, transition to Maintenance with decayed priority once their failure share drops or
+is partially covered by child branches, and become Retired when failures vanish or the node is
+superseded. We stop generating new tasks for retired nodes and rely on the historical reservoir
+H(r) to retain those capabilities.
+Dataset Update.Each round r≥ 0 allocates node quotas Q(r+1) ={Q (r+1)v }, with </blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Guided by Q(r+1), we turn capability nodes into concrete tool environments and multi-hop tasks
+via four steps, with all modules except source sampling instantiated by an LLM.
+5
+Source Data Sampling.Each episode samples a capability node v, an anchor server Manc ∈
+M, companion servers Mcomp ⊂M , and a persona p∈P . At r= 0, nodes and servers are
+sampled uniformly to build D(0); in subsequent rounds, v follows Q(r+1), while Manc is drawn via
+inverse-frequency decay over prior usage and paired with compatible Mcomp without replacement
+(Appendix A.3).
+Entity World Construction.Conditioned on (v, Manc, Mcomp, p), the World Constructor generates
+anEntity World W0 comprising a short domain background and a set of entities, each with a unique
+ID, type, and ground-truth attributes serving as a shared factual reference for subsequent tool calls.
+World Exploration and Observation </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Simulation.Starting from a seed entity in W0, the World
+Explorer performs sequential tool calls based on the accumulated context to gather evidence. For
+each call, the World Simulator generates a candidate response conditioned on the tool schema,
+W0, and prior observations in cache L. A verifier then checks the candidate against related cached
+observations to identify conflicting fields and their corrected values; any conflicting response is
+revised before being stored inL.
+Task Composition.From the gathered evidence, the World Explorer selects a connected subset of
+observations to compose a multi-hop task (Q, A∗, E∗), consisting of a user question Q, a reference
+answerA ∗, and supporting evidenceE ∗.</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Cache-Assisted Rollout and Filtering.Given a task Q, a teacher LLM (Task Solver) interacts with
+the World Simulator to generate a multi-turn trajectory τ and final answer ˆA. For each tool call, the
+simulator first looks up L: if the call has already been recorded (Cache Hit), it returns the cached
+output directly; otherwise (Cache Miss), it simulates a new response from W0 and L and runs the
+same consistency check. Finally, an LLM-based Result Judger keeps τ in ∆D(r+1) only if all tool
+calls succeed, the verification ruleψ v holds, and ˆAis correct.
+Supervised Fine-T uning.Once every non-retired node reaches its quota in Q(r+1), we combine
+∆D(r+1) with the historical reservoir H(r) via Eq. (2) to form D(r+1)train . Each trajectory is formatted
+with the same chat and tool-calling template used at inference. We then fine-tune the policy on
+D
+(r+1)
+train by computing the SFT loss only on </blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Implementation Details.We use Qwen3-8B (Yang et al., 2025) as our base model. All LLM-
+based components in the task-construction pipeline, including capability diagnosis, task synthesis,
+trajectory rollout, and trajectory verification, use DeepSeek-V4-Pro. Qwen3-8B is used only as the
+policy model for supervised fine-tuning and evaluation. We train two separate EVOSYNTH-8B
+models by running capability extraction and failure diagnosis over the task set of MCP-Universe
+or MCP-Atlas, using only failed trajectories without reference answers or diagnostic feedback to
+guide synthesis over M. Each model is evaluated in-domain on its target benchmark and tested
+6
+Table 1: Main results on agentic tool-use benchmarks.Models are grouped by parameter scale. Our models
+(EvoSynth-8B) are trained from Qwen3-8B.Boldand underlined values indicate the best and second-best
+scores (%) among 8B–14B agentic </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>training methods.
+Model
+MCP-Universe MCP-Atlas Claw-Eval Toolathlon
+Loc. Finance Repo. Search Avg. Acc Pass@75 Avg. Score Avg. Acc
+Open-Source Foundation Models (8B–235B)
+Qwen3-8B 17.14 15.00 3.57 4.00 9.80 14.60 38.36 0.99
+Qwen3-32B 20.00 35.00 3.57 4.00 15.69 22.63 39.54 0.93
+Qwen3-235B-A22B 31.43 37.50 14.29 12.00 22.22 33.58 46.93 9.26
+GPT-OSS-120B 25.71 62.50 14.29 26.00 32.13 34.31 49.25 6.90
+Nemotron-3-Super 37.14 47.50 25.00 34.00 36.60 51.82 53.80 13.90
+Open-Source Agentic Training Methods (8B–14B)
+AWM-8B 14.29 25.00 10.71 12.00 15.69 14.06 36.40 1.85
+AWM-14B 22.86 45.00 10.71 6.00 20.91 14.60 37.59 2.78
+EnvScaler-8B 20.00 32.50 3.57 6.00 15.69 21.90 40.55 3.70
+EnvACE-8B 17.14 20.00 7.14 8.00 13.07 16.06 42.99 2.78
+EnvFactory-8B 28.57 32.50 10.71 8.00 19.61 21.77 43.19 0.93
+AgentWorld-8B 22.86 57.50 10.71 18.00 28.10 20.44 43.19 2.78
+T arget Benchmark: MCP-Universe
+EvoSynth-8B </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(Univ.) 31.42 65.00 14.29 30.00 36.60 34.31 55.60 6.90
+T arget Benchmark: MCP-Atlas
+EvoSynth-8B (Atlas) 22.86 50.00 14.29 26.00 29.41 48.91 53.80 6.90
+zero-shot on the remaining three unseen benchmarks. During evaluation, we enforce a 128K token
+context window, truncating and terminating any trajectory that exceeds this limit. Synthesis cost
+analysis is provided in Appendix A.1.2.
+Benchmarks.We evaluate EVOSYNTHon four agentic tool-use benchmarks: MCP-Universe (Luo
+et al., 2025) for domain-specific multi-tool tasks, MCP-Atlas (Bandi et al., 2026) for tool discovery
+and cross-server coordination with distractor toolsets, Claw-Eval (Ye et al., 2026) for general
+agentic tool-calling robustness, and Toolathlon (Li et al., 2026) for long-horizon workflow execution
+across real-world applications. For each target-evolved model (on MCP-Universe or MCP-Atlas),
+the remaining three suites serve </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>asout-of-domain (OOD) benchmarks—meaning their tasks,
+tool schemas, and pass/fail outcomes are never accessed during capability extraction or failure
+diagnosis, and are used strictly for zero-shot evaluation.
+Baselines.We compare EVOSYNTHagainst open-source foundation models across scales, including
+Qwen3 (8B, 32B, and 235B-A22B) (Yang et al., 2025), GPT-OSS-120B (Agarwal et al., 2025), and
+Nemotron-3-Super (Blakeman et al., 2025). We also evaluate five specialized agentic baselines
+spanning three environment-scaling paradigms. For executable environment synthesis, AWM
+(8B, 14B) (Wang et al., 2026) trains agents via RL in SQLite-backed MCP environments, while
+EnvScaler-8B (Song et al., 2026) and EnvFactory-8B (Xu et al., 2026a) programmatically build and
+verify executable tool environments. For execution-free simulation, EnvACE-8B (Xu et al., 2026c)
+internalizes environment dynamics by </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 1 reports the results on MCP-Universe, MCP-Atlas, Claw-Eval, and Toolathlon, averaged
+over three runs under a unified 128k context budget. Four main findings emerge. ❶ EVOSYNTH-
+8B outperforms all 8B–14B agentic training baselines across all four benchmarks, reaching up to
+36.60% on MCP-Universe, 48.91% on MCP-Atlas, 55.60% on Claw-Eval, and 6.90% on Toolathlon.
+❷ Compared with the Qwen3-8B backbone, EVOSYNTH-8B yields consistent gains across the suite,
+improving by +26.80 points on MCP-Universe (from 9.80%), +34.31 on MCP-Atlas (from 14.60%),
++17.24 on Claw-Eval (from 38.36%), and +5.91 on Toolathlon (from 0.99%). ❸ Evolving toward
+a single target benchmark generalizes well to unseen benchmarks: the MCP-Universe-targeted
+model achieves 34.31% on MCP-Atlas, 55.60% on Claw-Eval, and 6.90% on Toolathlon, while the
+MCP-Atlas-targeted model reaches 29.41% on MCP-Universe, 53.80% on </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>World Simulator Ablation.To evaluate our World Simulator, we fix the constructed tasks and ablate
+conditioning on the World State (W0 and L) during rollout, where removing both generates each tool
+response from the tool schema and arguments alone. Figure 4(a) presents the synthesis pass rates
+and tool-call statistics under these configurations, revealing two clear trends: ❶ Shared world state
+preserves synthesis quality.Removing World State drops the trajectory pass rate (85.8%→52.5%)
+and crashes the ground-truth answer match rate from 78.5% down to 3.5%. Generating tool outputs
+from arguments alone breaks the multi-hop evidence chain, preventing the agent from reaching the
+reference answer or executing the intended tool-use behaviors. ❷ Cross-tool consistency prevents
+redundant exploration.Disabling World State more than doubles the average number of tool calls
+per trajectory </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(8.39→20.26), as conflicting responses across steps force the agent into repeated retries
+and unnecessary exploration.
+HCET Component Ablation.To isolate diagnostic guidance,T ree Growth, andLifecycle Management,
+we start from the same Round-0 model and its MCP-Atlas failure diagnoses, train a separate
+Round-1 Qwen3-8B model per variant, and evaluate on both MCP-Atlas and Claw-Eval (unseen),
+as shown in Figure 4(b): ❶ Diagnostic guidance improves both target and unseen tasks.Sampling
+the 25% incremental trajectories without failure feedback (w/o HCET) drops scores to 34.68% on
+MCP-Atlas and 50.24% on Claw-Eval, barely above Round-0 (33.95% and 49.25%). Targeting
+diagnosed gaps thus yields transferable tool-use gains beyond sheer data volume. ❷ Tree growth
+captures specific failure modes.Merging branched nodes back into coarse base archetypes (w/o
+Growth) sharply lowers MCP-Atlas Pass@75 </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(40.88%→35.77%) with a slight dip on Claw-Eval
+(51.36%→51.08%), showing that fine-grained node splitting resolves recurring target bottlenecks
+while preserving generalization. ❸ Dynamic quota allocation focuses synthesis on weaknesses.
+Assigning uniform quotas across evolved nodes (w/o Lifecycle Management) reduces scores on both
+MCP-Atlas (40.88%→37.60%) and Claw-Eval (51.36%→50.76%), as synthesis budget is diluted
+across already mastered skills.
+9</blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Dataset Statistics.Figure 3 summarizes the MCP tool pool and synthesized training dataset. The
+MCP pool M spans 8 domains, 535 servers, and 3,592 tools, paired with 20,000 personas from
+Persona Hub (Ge et al., 2024). We synthesize 5,000 trajectories in the initial round (D(0)), followed
+by two evolution rounds adding 1,250 trajectories each ( ∆D(1) and ∆D(2), with β= 0.25), for a
+total of 7,500 trajectories. Across the dataset, trajectories average 8.39 tool calls and 3.84 distinct
+tools, reflecting multi-hop tool use across servers. To ensure that the synthesized data does not
+leak evaluation tasks, we check it against MCP-Atlas and MCP-Universe for verbatim copying
+(13-gram overlap) and near-duplicate phrasing (ROUGE-L F1). Across both benchmarks, we find
+0.0% 13-gram overlap on prompts and answers, with a maximum per-task ROUGE-L F1 below 0.37
+(mean 0.19 and 0.17, respectively). </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>derived arithmetic and ratio identi-
+ties, summary–detail alignment, and scope compat-
+ibility. Failed calls undergo up to three revisions us-
+ing the verifier&#x27;s conflict feedback. ❶ The simulator
+achieves high first-pass consistency.Before revision,
+89.7% of new calls pass both schema and cross-tool
+checks on the first try, ranging from 83.3% inCulture
+&amp; Lifestyleand 87.8% inSoftwareto 93.9% inNews &amp;
+Socialand 97.2% inHealthcare. Conditioning on W0
+and L avoids most contradictions before any revision. ❷ Consistency revision resolves most
+conflicts.Revision fixes 80.6% of initial violations and raises consistency by +8.3 points to 98.0%
+overall (95.8%–100.0% across domains). Gains are largest in domains with complex structured
+outputs:Culture &amp; Lifestyle( +15.6 to 98.9%),Software( +10.2 to 98.0%),Maps &amp; T ravel( +9.1 to
+100.0%), andBusiness( +9.1 to 97.7%). Combined with cache hits, </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>99.0% of all rollout steps return
+consistent tool responses. We also manually checked 100 randomly sampled trajectories, and our
+results closely agreed with the verifier&#x27;s consistency checks.
+10</blockquote></details></li><li><strong>Contribution clarity — page 16</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>= 0.95 for Adam, and a maximum gradient norm of 1.0. The random seed is fixed to 42.
+Checkpoints are saved every 75 optimization steps, while training statistics are logged every 5
+steps. Each training round takes approximately 10 hours on the eight-GPU setup.
+The training trajectories are synthesized by DeepSeek-V4-Pro. We use the same model to judge
+the generated trajectories, evaluating their execution quality, reasoning consistency, and overall
+validity before including them in the supervised fine-tuning data.</blockquote></details></li><li><strong>Contribution clarity — pages 16–17</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We evaluate EVOSYNTHon four agentic tool-use benchmarks: MCP-Universe, MCP-Atlas, Claw-
+Eval, and Toolathlon. We use each benchmark&#x27;s official task definitions, system prompts, execution
+harness, and evaluator, without adding task-specific demonstrations or modifying the benchmark
+tasks. MCP-Universe is run with the official evaluation pipeline over its map, finance, GitHub,
+16
+and search domains; MCP-Atlas is run with its official bench-run harness; Claw-Eval is run with
+the official general-domain configuration; and Toolathlon is run with its official parallel runner on
+the released single-turn task list. For evaluation components that use an LLM-as-a-judge, we use
+Qwen3.8-Flash. We report the metrics produced by the official evaluators: average accuracy for
+MCP-Universe, Pass@75 for MCP-Atlas, average score for Claw-Eval, and average accuracy for
+Toolathlon.</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +316,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

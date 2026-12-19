@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../../index.html">Research feed</a> <a href="../../most-cited.html">Most cited</a> <a href="../../trending.html">Trending AI &amp; LLM</a> <a href="../../leaderboard.html">Popularity leaderboard</a> <a href="../../coverage.html">Coverage</a> <a href="../../archive.html">Archive</a> <a href="../../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment · <a href="../../papers/can-large-language-model-agents-learn-by-watching-tutorial-videos-19145a5b.html">Current research card and receipt</a></p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>Can Large Language Model Agents Learn by Watching Tutorial Videos?</h1>
           <p class="hero-copy">Haoyu Zhao, Zafeirios Fountas, Jun Wang</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,256 @@
             <p>Humans continuously acquire knowledge from carefully crafted materials such as books and tutorial videos, carrying that understanding into future tasks. Millions of such instructional videos are uploaded online every day, yet LLM agents remain unable to exploit this ever-expanding wealth of human teaching. Their cap...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The manuscript offers a clearly formulated, novel nonparametric learning architecture supported by thorough empirical validation across multiple domains, diverse base LLMs, and an objective downstream task (gameplay assessed via Stockfish ACPL). The methodologies, ablation studies, and evaluation procedures are rigorously detailed.</p>
+      <p>The authors acknowledge that TAL accuracy remains below a human baseline reference under the same evaluation conditions. They also note the need for further exploration into robustness against intentionally corrupted or highly noisy video inputs.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-19T11:16:46.036745+00:00.</p>
+        <p>Coverage: 64884 of 64884 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>introduceT utorial Agentic Learning (TAL), a nonparametric continual-learning
+paradigm that consolidates tutorial videos into a structured tutorial memory—a &quot;tutorialbook&quot;—that a
+frozen LLM can read at inference time. TAL learns this memory through a two-stage consolidation.Stage
+Iharvests hard, video-grounded questions: a video agent generates question–answer pairs supported by
+evidence, and only those the frozen model fails to answer without external context are retained.Stage II
+turns these failures into targeted memory edits via a read–write loop: TAL revisits the relevant tutorial
+context, validates the missing knowledge exposed by each failure, and rewrites the corresponding chap-
+ters to incorporate the missing knowledge. At inference time, TAL retrieves through a Table-of-Contents
+(TOC) tree: the model first scans the chapter titles to identify relevant chapters, then expands </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Stage I constructs the hard question bank used to supervise tutorial-memory refinement in Stage II. To do
+so, TAL instantiates a video-grounded agent–model adversarial process over each video. A video agent
+analyzes aligned visual and textual evidence to generate candidate questions, while the frozen solver
+attempts to answer them without external context. The goal is to retain questions that are both supported
+by the tutorial evidence and difficult for the frozen model.
+For each tutorial video, the video agent parses the video and subtitles, aligns multimodal evidence
+by timestamp, and samples an evidence snippete= (τ,W τ,I τ)from the video. Concretely, each snippet
+consists of (i) a timestamp anchorτchosen by the planner from the subtitle timeline, (ii) the local subtitle
+windowW τ spanning a±10 s neighborhood ofτ, and (iii) the video frameI τ extracted atτ; together
+they pin a single </blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>teaching moment to a specific (text, vision) pair. The agent then generates a grounded
+questionq∼G ϕ(vt,e)via a question generatorG ϕ (whereϕis updated each round through reflective
+revision of easy-question failures), derives a reference answera ⋆q frome, and forms a multimodal query
+xq pairingqwithI τ. We measure the difficulty of a candidate question under an empty external context
+c0 as
+dt(q) =ℓ
+(︁
+fθ(xq,c 0),a ⋆q
+)︁
+,ρ t(q) =1
+[︁
+(q,a ⋆q )is supported byv t
+]︁
+, (2)
+whereℓ(·,·)denotes the multiple-choice prediction loss with respect to the reference answer. Only hard
+and grounded questions are retained:
+δt(q) =1[dt(q)&gt;ϵ d] ρt(q). (3)
+5
+The retained items form the Stage I question bank
+Qbankt ={(x q,a ⋆q ):δ t(q) =1}. (4)
+In practice,ρ t(q)is instantiated as agrounding gate: an independent LLM judge inspects the local
+subtitle windowW τ together with(q,a ⋆q )and admits the candidate </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>only if the question can be directly
+grounded in the lecturer&#x27;s content atτ, rather than recoverable from general domain knowledge or other
+parts of the video. The judge also rejects perception-only questions. Since bothqanda ⋆q are derived
+frome, the gate also constrainsa ⋆q to be evidence-supported, preventing the agent from grading its own
+parametric guesses. The difficulty signald t(q)is then obtained by querying the frozen solver onx q with
+empty external contextc 0 and scoring its prediction againsta ⋆q. These QA pairs drive memory refinement
+in Stage II.</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Starting from an initial memoryB (0)t constructed from the structured multimodal evidence snippets asso-
+ciated with the harvested questions, TAL repeatedly tests the current memory against the question bank.
+Questions that are incorrectly answered expose knowledge that is missing, incomplete, or insufficiently
+organized in the current memory; these failures then guide targeted memory edits.
+At refinement roundr, TAL uses the current tutorial memory to answer each query inQ bankt :
+ˆa(r)q =arg maxa pθ(a|x q, Read(xq,B (r)t )). (5)
+Herep θ(a|x q, Read(xq,B (r)t ))denotes the frozen model&#x27;s answer distribution under the retrieved tutorial
+context, and arg max selects the predicted answer ˆa(r)q . The failure set then consists of the queries that
+remain incorrect under the current memory:
+F (r)t = {︁(xq,a ⋆q )∈ Qbankt : ˆa(r)q ̸=a ⋆q}︁ . (6)
+A write operator then updates tutorial memory by </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>proposing edits to chapters implicated in unresolved
+failures and accepting them only if they improve performance onQ bankt :
+B(r+1)t =Write(︁B(r)t ,Q bankt ,F (r)t )︁ , (7)
+whereF (r)t provides edit targets andQ bankt serves as a scoring set. Concretely, the Write operator first
+proposes a candidate via an LLM-based editor that rewrites the chapters relevant to each failure. The
+candidate is then re-scored onQ bankt and accepted only if it strictly improves overB (r)t ; otherwiseB (r)t
+is retained. This propose–and–verify procedure guarantees monotonic improvement across rounds and
+prevents destabilizing previously correct knowledge. The loop runs for at mostRiterations, with early
+stopping when no candidate improves accuracy. We denote the resulting memory asB (R)t .</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>TAL instantiates Read(x,B (R)t )through a Table-of-Contents (TOC) retrieval mechanism mirroring how
+humans use a book: skim the index, decide which chapters to read, then expand only those chapters in
+detail. The tutorial memory is structured as a hierarchical TOC tree ofvolumes,parts, andchapters(the
+atomic content units). At inference, the frozen LLM reads the TOC entries with the queryx, selects the
+top-kchapter IDsC x, and these chapters are aggregated into the retrieved context
+Read(x,B (R)t ) =aggregate(︀{z(R)i :i∈ Cx})︀, (14)
+wherez (R)i is the full content of chapteri. Retrieval is thus driven by the LLM&#x27;s reasoning rather than
+embedding similarity, integrating retrieval into the model&#x27;s chain of reasoning.</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We use chess as a controlled yet realistic testbed for learning from instructional videos. Chess offers
+four advantages for this purpose: (i) a well-codified body of teachable knowledge developed over cen-
+turies [45]; (ii) an abundant supply of tutorial videos on YouTube, providing scalable supervision; (iii)
+multimodal instruction that pairs visual board states with natural-language explanations; and (iv) sub-
+stantial difficulty for current LLMs [46, 47], leaving room for measurable progress.
+Based on these properties, we introduce VidLearn, a benchmark of 72 tutorial videos spanning 12
+classical openings (Appendix B). For each opening, we collect six videos via YouTube search using the
+opening name as the query. The benchmark contains 48 training videos and 110 multimodal test questions
+derived from 24 held-out videos, with all test annotations manually verified. During training, </blockquote></details></li><li><strong>Contribution clarity — pages 8–9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We use two complementary evaluation protocols. First, to assess robustness across model families, we
+compare four methods: (i) vanilla direct prompting, (ii) prompting with thinking mode enabled, (iii)
+Transcript-RAG, and (iv) TAL. All four methods are evaluated across four different model families, in-
+cluding GPT-5.2 [48], Kimi K2.5 [49], Gemini 3 Flash [50], and Claude Sonnet 4.6 [51]. Second, to com-
+pare TAL with stronger retrieval and memory systems under a matched setting, we fix the backbone
+to Gemini-3.5-Flash [52] at temperature 0.7 and evaluate vanilla prompting, Transcript-RAG, two Video-
+RAG variants [38], mem0 [17], ReasoningBank [19], and TAL. Full implementation details are provided
+in Appendix A.1.
+8
+Table 1: Comparison of baseline methods and TAL on the training and test sets under varying numbers
+of demonstration videos. Best results are inbold. TAL consistently </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>outperforms all baselines across all
+settings, showing a clear scaling trend as more tutorial demonstrations become available.
+Method Training Set Test Set
+# Demonstration Videos 12 24 36 48 12 24 36 48
+Vanilla MLLMs (Direct Answering)
+GPT-5.2 31.61% 31.61% 31.61% 31.61% 37.27% 37.27% 37.27% 37.27%
+Kimi K2.5 38.51% 38.51% 38.51% 38.51% 31.82% 31.82% 31.82% 31.82%
+Gemini 3 Flash 47.70% 47.70% 47.70% 47.70% 48.18% 48.18% 48.18% 48.18%
+Claude Sonnet 4.6 41.95% 41.95% 41.95% 41.95% 37.27% 37.27% 37.27% 37.27%
+MLLMs + CoT (Reasoning)
+GPT-5.2 29.31% 29.31% 29.31% 29.31% 30.91% 30.91% 30.91% 30.91%
+Kimi K2.5 35.63% 35.63% 35.63% 35.63% 32.73% 32.73% 32.73% 32.73%
+Gemini 3 Flash 45.98% 45.98% 45.98% 45.98% 44.55% 44.55% 44.55% 44.55%
+Claude Sonnet 4.6 41.95% 41.95% 41.95% 41.95% 34.55% 34.55% 34.55% 34.55%
+MLLMs + RAG (Embedding + BM25 Hybrid Document Retrieval)
+GPT-5.2 34.48% 43.68% 46.55% </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>51.15% 42.73% 38.18% 43.64% 37.27%
+Kimi K2.5 47.13% 47.70% 48.85% 50.57% 40.91% 48.18% 38.18% 35.45%
+Gemini 3 Flash 53.45% 54.02% 56.90% 63.79% 52.73% 52.73% 50.91% 49.09%
+Claude Sonnet 4.6 43.68% 54.02% 53.45% 54.60% 38.18% 40.00% 41.82% 41.82%
+Ours (MLLMs + TAL)
+TAL (GPT-5.2) 43.68% 51.15% 58.62% 67.24% 48.18% 57.27% 61.82% 64.55%
+TAL (Kimi K2.5) 48.28% 54.02% 58.62% 64.94% 46.36% 52.73% 59.09% 60.91%
+TAL (Gemini 3 Flash) 64.94% 62.64% 80.46% 81.61% 54.55% 57.27% 69.09% 71.82%
+TAL (Claude Sonnet 4.6) 56.90% 55.75% 63.22% 71.84% 39.09% 42.73% 49.09% 54.55%
+In Stage I, each video undergoes up to three rounds of adversarial question harvesting. Each round
+segments the tutorial timeline into 20 event candidates, each anchored to a timestamped frame and its
+surrounding subtitles. It then generates one question per event. We cap harvesting at 60 questions per
+video to ensure broad temporal </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>During Stage I, TAL harvests 174 multimodal QA instances from the 48 training videos, which serve as
+the question bankQ bankt for Stage II memory refinement. We report accuracy on these harvested questions
+to measure how much of the targeted knowledge TAL successfully absorbs into memory, and on the held-
+out test set to measure generalization to unseen videos. Table 1 summarizes the main results. Overall, TAL
+achieves the best performance on both splits and exhibits the strongest scaling behavior with respect to the
+number of tutorial videos. Relative to the corresponding vanilla MLLM baselines, TAL attains a maximum
+relative gain of 112.72% on the training set (GPT-5.2) and 91.42% on the test set (Kimi K2.5), showing that
+frozen LLM agents can substantially benefit from instructional videos without any parameter updates.
+9</blockquote></details></li><li><strong>Contribution clarity — pages 10–11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>mean accuracy in all eight training/test settings. With
+48 videos, it reaches 84.1% on the training questions and 71.8% on the held-out set, compared with 64.6%
+and 64.5% for the strongest respective baselines.
+10
+Table 2: Comparison with stronger retrieval and memory baselines. Best results are inbold.
+Method Training Set (174 QA) Test Set (110 QA)
+# Demonstration Videos 12 24 36 48 12 24 36 48
+Vanilla (no memory) 53.1±1.0 57.6±2.3
+Transcript-RAG 55.9±0.5 58.2±1.1 60.0±2.3 64.6±3.1 59.7±1.9 59.4±0.4 59.7±1.5 60.0±2.6
+Video-RAG (caption retrieval) [38] 58.0±0.9 59.6±0.3 59.4±2.7 62.1±1.7 58.5±0.9 57.9±0.9 62.1±1.5 64.5±1.5
+Video-RAG (+retrieved frames) [38] 59.2±2.0 57.3±2.2 60.0±2.7 62.1±2.6 60.3±1.5 61.8±3.7 62.4±2.3 63.6±0.7
+mem0 [17] 57.1±0.5 55.7±1.4 58.2±1.0 59.6±0.7 62.7±2.0 63.0±1.7 62.4±0.4 60.9±1.5
+ReasoningBank [19] 56.5±1.4 55.6±0.7 61.1±0.7 59.6±1.8 58.5±2.3 59.7±2.4 </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>61.2±2.4 60.6±3.7
+TAL (ours) 68.2±1.2 70.7±1.7 77.8±1.2 84.1±1.4 64.5±2.0 64.8±1.1 66.1±0.4 71.8±2.0
+Generalization Beyond Chess.TAL&#x27;s question harvesting, memory refinement, and TOC retrieval do
+not rely on chess-specific representations. To assess cross-domain generalization, we apply TAL to soft-
+ware tutorials covering four Adobe Photoshop 2026 features: Generative Fill, Harmonize, Object Removal
+&amp; Selection, and AI Adjustments &amp; Workspace. Following the same evaluation protocol as in the main
+VidLearn experiments, we collect 28 videos, using 16 for learning and holding out 12 for evaluation, and
+construct 108 QA pairs comprising 53 training questions and 55 held-out test questions.
+We compare TAL with Vanilla, Transcript-RAG, two Video-RAG variants [38], mem0 [17], and Rea-
+soningBank [19]. All methods use Gemini-3.5-Flash at temperature 0.7, and we report mean±standard
+deviation </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>over three seeds.
+Table 3: Second-domain evaluation on Adobe Photoshop 2026 software tutorials. Best results are inbold.
+Method Training Set (53 QA) Test Set (55 QA)
+# Demonstration Videos 4 8 12 16 4 8 12 16
+Vanilla (no memory) 38.4±5.4 21.2±3.7
+Transcript-RAG 62.3±2.7 66.7±0.9 72.3±0.9 78.6±0.9 27.3±2.6 35.8±0.9 29.7±3.1 30.9±2.6
+Video-RAG (caption retrieval) [38] 68.6±0.9 72.3±2.4 81.8±0.9 84.3±3.233.9±0.938.2±8.3 29.7±3.1 38.8±4.8
+Video-RAG (+retrieved frames) [38] 67.3±1.8 74.8±3.2 84.3±0.9 86.2±1.8 32.1±0.9 36.4±1.5 27.3±1.5 33.9±2.3
+mem0 [17] 54.1±3.6 57.2±0.9 67.9±1.5 71.7±1.5 29.7±5.6 33.9±1.7 33.9±4.8 33.9±1.7
+ReasoningBank [19] 46.5±3.2 45.3±2.7 45.9±6.4 49.7±1.8 24.2±3.1 24.8±5.6 23.0±4.5 27.9±2.3
+TAL (ours) 69.2±3.9 82.4±0.9 96.2±1.5 98.7±0.9 32.1±0.8 40.0±1.5 35.8±3.7 49.7±5.2
+As the training corpus grows from 4 to 16 videos, TAL&#x27;s training accuracy increases from 69.2% </blockquote></details></li><li><strong>Contribution clarity — pages 11–12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To evaluate whether TAL improves practical move-level decision quality in direct play, we construct a
+controlled head-to-head chess environment. In this setting, both agents use the same base model (GPT-
+5.2): avanillaagent that plays from model priors alone, and aTALagent that plays with tutorial-memory
+retrieval enabled. We evaluate all 12 openings covered by VidLearn. For each opening, games begin from
+a fixed opening-specific position. To reduce side bias, we adopt a color-swapped protocol and run 20
+games per opening (10 each as White and Black).
+11
+We assess opening-phase quality at move horizonsN∈ {2, 3, 4, 5}using two metrics: (1) Win rate:
+at the move-Ncutoff, the side with the higher Stockfish evaluation is credited with a win (draws count
+as 0.5), and we aggregate win rates across all games. This metric captures which agent obtains the more
+favorable position after a fixed </blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>number of moves. (2) Average CentiPawn Loss (ACPL): we compute the
+per-move deviation of each side&#x27;s played move from the Stockfish-optimal move (one pawn=100 cen-
+tipawns); lower values indicate higher move quality. As shown in Table 4, TAL achieves higher win rates
+and lower ACPL than the vanilla baseline at every horizon, indicating that tutorial memory translates
+into measurably better move-level decisions in practical play.
+Table 4: Head-to-head TAL vs. vanilla results under fixed openings.
+Horizon Win Rate↑(TAL/Van) Mean ACPL↓(TAL/Van) Median ACPL↓(TAL/Van) 5% Trimmed Mean ACPL↓(TAL/Van)
+move250.83%/ 49.17%63.14/ 85.2611.50/ 24.5047.98/ 74.36
+move369.17%/ 30.83%87.62/ 142.9828.83/ 135.1775.01/ 130.75
+move467.92%/ 32.08%107.34/ 153.5166.25/ 146.7599.96/ 145.38
+move562.50%/ 37.50%125.74/ 162.81112.60/ 156.60119.24/ 159.01</blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To isolate the contribution of each stage, we evaluate two reduced variants. Stage I only uses the harvested
+QA pairs directly as case memory at inference time, reducing TAL to a case-based reasoning (CBR)-style
+system. Stage II only retains the initial tutorialbook constructed from video but disables Stage II refine-
+ment against the harvested question bank. Both stages contribute substantially (Table 5): Stage I only
+improves over vanilla from 48.18% to 55.45%, while Stage II only reaches a similar 56.36%. Full TAL
+reaches 71.82%, 8.2 points above the additive prediction of 63.63%, suggesting that the two stages interact
+synergistically.</blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We isolate the retrieval mechanism via a 12-way opening classification: a strategy is correct if its top-
+3 retrieved chapters include the query&#x27;s source opening. With the tutorialbook and base model fixed,
+TOC retrieval achieves 50.00% Recall@3, compared with 28.18% for dense retrieval using OpenAI&#x27;s text-
+embedding-3-small (Table 6). This 21.82-point improvement indicates that reasoning over the tutorial-
+book structure better captures opening-level relevance than embedding similarity.
+Table 5: Two-stage consolidation ablation.
+Setting Stage I Stage II Test Score
+Vanilla Setting No No 48.18%
+Stage I only (w/ CBR, w/o Tutorialbook) Yes No 55.45%
+Stage II only (w/ Tutorialbook, w/o Refinement) No Yes 56.36%
+Stage I + Stage II (Full TAL) Yes Yes71.82%
+Table 6: Retrieval-strategy ablation.
+Setting Recall@3
+TAL + Embedding Retrieval 28.18%
+TAL + TOC Retrieval50.00%
+12</blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To isolate whether visual information contributes during tutorial-memory construction, we compare two
+otherwise matched TAL variants on the same 110 held-out questions. Full TAL constructs the tutorialbook
+from event-aligned video frames and transcripts, whereas transcript-only TAL removes all visual inputs
+and constructs the tutorialbook solely from subtitle text. We use a Gemini-3.5-Flash answer model at
+temperature 0.7 and report the mean and standard deviation over three seeds.
+Table 7: Vision-in-construction ablation on 110 held-out questions. Full TAL uses event-aligned frames
+and transcripts, while transcript-only TAL removes all visual inputs. Results are mean±standard devia-
+tion over three seeds; best results are inbold.
+Memory built from Test accuracy (%) at # demonstration videos
+12 24 36 48
+Vanilla (no memory) 57.6±2.3
+Transcript-only TAL (no visual input) 58.8±1.4 58.5±2.3 </blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>60.9±5.5 62.1±1.9
+Full TAL (frames + transcripts) 64.5±2.0 64.8±1.1 66.1±0.4 71.8±2.0
+Full TAL outperforms transcript-only TAL at every video budget, reaching 71.8% versus 62.1% with
+48 videos. During memory construction and refinement, event-aligned frame–subtitle pairs connect the
+lecturer&#x27;s explanation to concrete board states, pieces, squares, and spatial relations. Because the TAL
+pipeline is otherwise held fixed, this comparison directly isolates the contribution of visual evidence
+rather than differences in retrieval or memory design. This consistent advantage shows that TAL lever-
+ages visual information during learning, supporting the complementary value of tutorial videos beyond
+their transcripts.</blockquote></details></li><li><strong>Contribution clarity — page 18</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>A frozen LLM judge is used only as the Stage I grounding gate. Given a candidate QA pair and its local
+subtitle window, it determines whether the reference answer is supported by the lecturer&#x27;s explanation. A
+manual audit of 50 judge decisions found 100% agreement with human checks, with all retained answers
+traceable to subtitle evidence. The judge does not score reported metrics: accuracy, difficulty filtering, and
+Stage II acceptance use exact MCQ matching, and an edit is retained only if QA-bank accuracy improves.
+All 110 held-out questions were independently checked by two people.</blockquote></details></li><li><strong>Contribution clarity — page 21</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>logic across stylistically and
+pedagogically diverse presentations of the same opening, they acquire the relevant knowledge from only
+a handful of tutorials—often a single high-quality demonstration.
+This contrast highlights both a current limitation and an opportunity for TAL. The limitation is that,
+under the same evaluation protocol, TAL&#x27;s accuracy remains below the human reference. The opportunity
+is that TAL&#x27;s curve scales monotonically with the number of demonstration videos in the regime tested:
+each additional video continues to inject useful structure into tutorial memory. This suggests that TAL&#x27;s
+ability can continue to grow as more tutorials are consumed.
+D. Train–Test Similarity Analysis
+To assess the risk of train–test leakage, we compute nearest-neighbor overlap statistics between each of
+the 110 held-out test questions and two reference pools: (i) the harvested question </blockquote></details></li><li><strong>Contribution clarity — page 21</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>confidence
+interval (3,000 resamples at the question level,seed=7), the median, the 90th percentile (P90), and the
+proportion of test questions with similarity score≥0.8, which serves as a near-duplicate indicator.
+Table 10: Nearest-neighbor overlap between each of the 110 test questions and the 174 training questions
+(left) / 2,564 training subtitle chunks (right). Lower values indicate weaker train–test similarity. No test
+question has a near-duplicate match (≥0.8) under any metric or pool, ruling out trivial lexical leakage.
+Against Train Questions (n=174) Against Train Subtitle Chunks (n=2564)
+MetricMean±SD 95% CI Median P90≥0.8 Mean±SD 95% CI Median P90≥0.8
+Ngram-2 Overlap 0.295±0.116 [0.273, 0.317] 0.282 0.452 0.0% 0.208±0.062 [0.196, 0.219] 0.200 0.286 0.0%
+Max Jaccard 0.389±0.073 [0.377, 0.403] 0.393 0.468 0.0% 0.184±0.029 [0.179, 0.190] 0.185 0.219 0.0%
+TF-IDF Cosine </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +322,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

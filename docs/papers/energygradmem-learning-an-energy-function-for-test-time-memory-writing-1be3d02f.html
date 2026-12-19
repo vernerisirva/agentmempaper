@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>EnergyGradMem: Learning an Energy Function for Test-Time Memory Writing</h1>
           <p class="hero-copy">Matvey Kairov, Ivan Rodkin, Mikhail Burtsev, Yuri Kuratov</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,255 @@
             <p>Compressing context into a compact memory state lets a language model answer future queries without retaining or reprocessing the original context. GradMem constructs such memories by test-time optimization of a fixed context-reconstruction objective chosen a priori. We introduce EnergyGradMem, which instead learns...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The work provides a technically solid, transparent exploration of learned energy objectives for gradient-based memory writing. Hypotheses and limitations are rigorously tested via ablation and loss landscape diagnostics, meeting the bar for scientific rigor within its clearly defined synthetic associative recall scope.</p>
+      <p>The authors clearly state key limitations in the conclusion, noting that evaluation is confined to small models trained from scratch on synthetic MQAR with contexts up to 128 tokens, leaving natural language and large pretrained models to future work, alongside unresolved theoretical guarantees regarding convergence.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-19T11:15:22.936249+00:00.</p>
+        <p>Coverage: 35349 of 35349 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Compressing context into a compact memory state lets a language model answer fu-
+ture queries without retaining or reprocessing the original context. GRADMEMcon-
+structs such memories by test-time optimization of a fixed context-reconstruction
+objective chosena priori. We introduce ENERGYGRADMEM, which instead learns
+a query-independent energy function from downstream supervision. Given a new
+context, it minimizes this energy by updating only the memory state, with model
+parameters fixed; subsequent predictions use only the memory state and query. On
+multi-query associative recall, learned-energy writing matches reconstruction&#x27;s
+near-perfect token accuracy for up to 32 key–value pairs, but fixed-step training
+yields less reliable recall at 64 pairs. We analyze energy and downstream-loss
+landscapes over memory states to examine when energy descent improves retrieval.
+Sampling WRITE steps </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>objective with an energy learned through downstream prediction loss; (ii) compare learned-energy
+and reconstruction-based writing on multi-query associative recall (MQAR); and (iii) analyze energy
+and downstream-loss landscapes over memory states and show that sampling update counts and
+learning rates during training enables useful test-time refinement beyond the trained step range.</blockquote></details></li><li><strong>Contribution clarity — pages 2–3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Let hθ,i(M, C)denote the Transformer&#x27;s final-layer hidden state at context position i when condi-
+tioned on memory M. With |C| denoting the number of non-padding context positions, we define a
+learned energy
+Eϕ(M, C) = 1|C|
+|C|∑︂
+i=1
+eϕ(hθ,i(M, C)),
+The energy head eϕ is a two-layer MLP: eϕ(h) = softplus(W2 SiLU(W1 LN(h))). ENERGYGRAD-
+MEM(Figure 1) updates the memory state by
+Mk+1 =M k −α∇ Mk Eϕ(Mk, C).
+The energy is query-independent and requires no targets during inference-time WRITE. As in
+GRADMEM, its WRITEstops after K steps. During meta-training, (θ, ϕ,M0) are jointly learned by
+1Code is available athttps://github.com/yurakuratov/gradmem/tree/exp/ebgradmem_losses.
+2
+WRITE: encode context C into M
+EnergyGradMem
+(learned energy)
+GradMem
+(reconstruction) Large language models are...
+... The quick brown fox...E
+READ: predict Y from M and Q
+target Ylast hiddens
+❄️xK </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>times
+Transformer / LLMTransformer / LLM
+🔥 query Qcontext C
+Figure 1:ENERGYGRADMEMreplaces GRADMEM&#x27;s reconstruction loss with a learned context-
+only energy Eϕ(M, C). At inference, WRITE uses neither queries nor targets; downstream targets
+supervise meta-training through the WRITE updates.
+differentiating the supervised Lread through these updates. At inference, model parameters are fixed
+and only the memory state is updated. Thus, the WRITE objective is context-only at inference, while
+the complete training procedure is supervised.</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We evaluate memory writing using a dense variant of multi-query associative recall (MQAR) from
+Zoology [1]. Each example contains N distinct one-token key–value pairs: C=k 1v1k2v2 · · ·kN vN .
+We omit the original length sampling and filler tokens, so the input consists only of concatenated
+key–value pairs followed by query keys, and we sample the query order uniformly. Every key is
+queried exactly once, and the targets are the corresponding one-token values; thus, every association
+in the context must be retrieved. We report token accuracy and all-query exact match (EM). Token
+accuracy averages correctness over all individual query positions. All-query EM is the fraction of
+examples for which allNqueried values are predicted correctly.
+Unlike GRADMEM&#x27;s reconstruction objective, ENERGYGRADMEMmust learn a WRITE signal
+through downstream supervision. It achieves near-perfect token </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>accuracy at N= 8 , 16, and 32
+(Table 1), establishing that reconstruction is not necessary for effective gradient-written memory on
+these tasks. These settings are largely saturated and provide limited evidence for distinguishing the
+objectives.
+At N= 64 , ENERGYGRADMEMfalls behind GRADMEMat every reported K. With K= 2 , it
+reaches 92.3% token accuracy and 1.1% EM, versus 99.9% and 94.3% for GRADMEM. With K= 5 ,
+the corresponding figures are 99.0%/55.2% versus 100.0%/99.1%; the N64 ENERGYGRADMEM
+run also uses intermediate READ supervision with coefficient 0.1 (defined in Section 3.2; setup in
+Appendix A). EM measures complete recovery of the association set. Under independent per-query
+correctness with probability p, expected EM is pN ; for example, 0.9964 ≈52.6% . A large accuracy–
+EM gap is therefore compatible with compounding small per-query error rates, rather than a </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 1: MQAR token accuracy and all-query exact match (EM) as the number of key–value pairs
+increases (mean ± std over 3 runs). All-query exact match requires every queried value in an example
+to be correct.Upper bound:Transformer with full KV-cache retains all past activations; Mamba
+maintains a state in every layer. GradMem and EnergyGradMem use the same backbone and m=8
+memory vectors. †: intermediate READsupervision is used only for ENERGYGRADMEMat K= 5 .
+Dashes denote unreported results. Details on experimental setup are available in Appendix A.</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>NUMBER OFKV-PAIRS
+8 16 32 64
+MODELACC. EM ACC. EM ACC. EM ACC. EM
+TRANSFORMER:M=KV-CACHE99.9±0.099.0±0.099.9±0.099.1±0.1100.0±0.099.3±0.4100.0±0.099.3±0.1
+MAMBA:M=PER-LAYER RECURRENT STATE99.9±0.099.0±0.099.8±0.097.6±0.799.9±0.097.2±0.499.9±0.094.8±0.2
+GRADMEM:M=8MEM VECTORS99.9±0.099.0±0.199.9±0.099.1±0.099.9±0.097.0±1.099.3±0.166.5±4.7
+X2MEMORY UPDATES99.9±0.099.2±0.299.9±0.099.0±0.0100.0±0.099.1±0.199.9±0.094.3±1.0
+X5MEMORY UPDATES– – – – 100.0±0.099.5±0.3100.0±0.099.1±0.0
+ENERGYGRADMEM99.9±0.199.5±0.499.9±0.098.2±0.899.9±0.098.0±0.173.6±7.30.0±0.0
+X2MEMORY UPDATES99.9±0.199.5±0.499.9±0.099.1±0.199.8±0.094.0±0.292.3±0.61.1±0.4
+†X5MEMORY UPDATES– – – – 100.0±0.098.7±0.299.0±0.355.2±8.7
+Liread = 1HK
+K∑︂
+k=1
+ℓk(α)
+K−k+ 1 , H K =
+K∑︂
+j=1
+1
+j ,
+Lmeta =ℓ K(α) +λ irLiread.
+We use iREAD when training ENERGYGRADMEMon 32 and 64 key–value pairs with K= 5 , with
+the aim of stabilizing </blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>for
+EnergyGradMem variants at 64 pairs with K= 2 .
+Method Token Accuracy (%) EM (%)
+EnergyGradMem (from Table 1)92.3±0.61.1±0.4
+EnergyGradMem (iREAD)91.8±0.60.8±0.4
+EnergyGradMem (sampling)97.2±0.418.6±4.4
+EnergyGradMem (shaping)90.5±0.40.3±0.1
+Energy as an optimization objective.We test
+the performance of these training recipes by us-
+ing them to train ENERGYGRADMEMon the
+N64 MQAR task with K= 2 (and K= 1. . .4
+for sampling, with second-order differentiation
+limited to the last 2 updates). Sampling achieves
+the highest increase in EM compared to standard
+4
+training, with further extrapolation of K to K= 6 at test-time improving EM to 96.9%, which beats
+the best EM for GRADMEMtrained with K= 2 (Figure 8a). Notably, this improvement is achieved
+without extra compute during training compared to vanilla training (Appendix A.1).
+To examine how these training choices affect inner </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>optimization, we visualize the WRITEobjective and
+READloss along memory trajectories. For each pair of consecutive WRITEupdates, we construct a
+two-dimensional slice by independently scaling the two update vectors. The coordinate axes therefore
+represent coefficients applied to memory updates. Figure 2 shows these slices for GRADMEM
+and ENERGYGRADMEMwith and without sampling. In the displayed planes, GRADMEMand
+sampling exhibit smoother, basin-like structures, whereas the WRITE-energy contours of unmodified
+ENERGYGRADMEMare more irregular. For the models trained with K= 2 , the trajectory reaches
+a low-READ-loss region after two updates, but subsequent updates move away from that region.
+Sampling instead continues to reduce READloss throughK= 5. Nevertheless, the low-energy and
+low-READ-loss regions do not fully coincide across the displayed slices. Additional landscape and
+trajectory </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>analyses are provided in Appendix B.
+(a)
+(b)
+(c)
+Figure 2: Two-dimensional slices of the memory-writing objective and downstream prediction loss
+on MQAR: (a) GRADMEM, (b) ENERGYGRADMEM, and (c) ENERGYGRADMEMwith sampled
+write steps and learning rates. Mean cosine similarities between the gradients of the two objectives
+are 0.653, 0.462, and 0.632, respectively. Additional analysis is provided in Appendix B.</blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We introduced ENERGYGRADMEM, which learns a query-independent energy for writing context into
+memory at test time. On MQAR, it achieves near-perfect token accuracy with up to 32 key–value pairs,
+but trails reconstruction-based GRADMEMat 64 pairs under fixed-step training. Sampling WRITE
+steps and learning rates during training allows downstream prediction loss to continue decreasing
+through five test-time updates, beyond the trained step range. In the analyzed two-dimensional slices,
+this variant has smoother energy surfaces and higher gradient alignment with downstream loss than
+fixed-step ENERGYGRADMEM, although low-energy and low-loss regions do not fully coincide.
+5
+Limitations and Future WorkOur experiments are limited to small models trained from scratch
+on synthetic MQAR with context lengths of at most 128 tokens. Generalization to pretrained
+models, natural language, and longer </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>contexts remains untested and is left for future work. Two
+further questions remain open: whether WRITEcan be guaranteed to converge, and whether each
+energy-descent step can be guaranteed to reduce READloss.</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>A Architecture and Experiment Details
+For the main MQAR comparison and all N64 training variants, we use a context length curriculum
+to train our models. All experiments use AdamW with outer learning rate 10−4 and batch size 64.
+Table 1 compares trained WRITE K∈ {1,2,5}; it is not a sweep of extra inference steps on one
+K= 1 checkpoint. Architecture, initialization, and curricula are given in Table 3; data and training
+variants are detailed in Tables 4 and 5. We tune the inner learning rate α∈[0.04,5.0] . We observe
+that model performance does not depend strongly on its value, as long as it is in a reasonable range.
+We perform a small search over α and report the scores for the best setup for each K, but we do
+not tune α exhaustively in every experiment. We also augment reconstruction-based GradMem with
+separate prediction heads (output embeddings) for the WRITE and READ phases. We </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>backpropagate
+through the unrolled WRITE optimization fully, enabling full second-order model-agnostic meta-
+learning, except for the sampling variant, where only Keval = 2 last updates are used for computing
+gradients from the outer loss.
+Within Table 1, intermediate READ supervision is used only for ENERGYGRADMEMat K= 5 .
+The additional N64, K= 2 comparison also includes an iREAD variant (Section 3.2). Intermediate
+memories are evaluated with the same supervised READ objective as the final memory. The harmonic
+auxiliary term is defined in Section 3.2 and has coefficient 0.1. This changes the meta-training
+objective for that entry, while inference-time WRITE still uses only context and memory.
+Table 3:Architecture and baseline hyperparameters.&quot;–&quot; indicates the parameter is not applicable.
+All transformer-based models for multi-query associative recall (MQAR) use 4 layers, hidden </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Setting Value or protocol
+Key / value vocabulary 8,192 symbols each
+Context constructionNdistinct one-token key–value pairs; no filler tokens
+Query construction Each key queried once, in uniformly sampled order
+Context lengthsN∈ {8,16,32,64}pairs;2Ncontext tokens
+Main-table replication 3 runs; mean and standard deviation</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Batch size 64
+WRITE differentiation Full second-order unroll (last two updates for sampling).</blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Backpropagation through WRITEsteps during training is computationally expensive.
+Let F=F lin +F attn denote the FLOPs of a single forward pass over the context sequence (with prefix
+memory prepended), split into linear projections (Flin) and attention matrix multiplications (Fattn).
+Inner step ( c1).During an inner WRITE update, model weights are frozen and gradients are
+computed only with respect to the memory state Mk. For linear layers (Y=XW ), reverse-mode
+AD computes only the input gradient GX =G Y W ⊤ (1Flin) and skips the weight gradient GW . For
+attention matrix multiplications (QK ⊤ and AV ), both operands are activations that depend on Mk,
+so the inner backward pass requires both operand gradients ( 2Fattn). A single inner step therefore
+costsc 1 ≈2F lin + 3Fattn.
+Second-order differentiation through WRITE( c2).When meta-gradients are propagated through
+the inner update </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>0.75c1
+2 (c1 +c 2) ,
+which equals 1 under our assumptions for the approximate forward/backward/second-order backward
+cost. Moreover, because at most two inner updates are retained in the autograd graph, peak activation
+memory matches fixed- K= 2 training. This means that under a matched amount of iterations
+ENERGYGRADMEMrequires the same amount of compute with or without sampling. We finetune
+both variants for 5×10 5 steps, so the performance gains of sampling cannot be attributed to an
+increased amount of compute. For comparison, ENERGYGRADMEMtrained with K= 5 and full
+second-order differentiation requires 2.5× the amount of FLOPs with the same number of training
+iterations.
+9</blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>During further optimization beyond training-time K, GRADMEMand ENERGYGRADMEMbegin
+to deteriorate in quality, while sampling continues to improve the overall Exact Match, achieving
+the highest score of 96.9±0.5 with K= 6 compared to GRADMEM&#x27;s highest EM of 94.3±1.0 at
+K= 2, as used during training.
+To distinguish update magnitude from directional persistence, we measure the L2 norm of the WRITE
+step and the cosine between consecutive steps on the same context:
+∆k = vec(Mk − Mk−1), c k = ⟨∆k,∆ k+1⟩∥∆k∥2∥∆k+1∥2 .
+Sampling has strongly positive mean consecutive-step cosines around K= 4 –8, while its step norms
+remain relatively small and change slowly before increasing at later steps. This interval overlaps the
+low READ-loss and high-EM region in Figure 8. At larger WRITE K values, its mean cosine declines
+and eventually becomes negative as task quality deteriorates. GradMem loses strong </blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>D Analyzing Local-Memory Perturbations
+Oracle diagnostic.We probe the landscape around memories produced by ENERGYGRADMEM&#x27;s
+WRITE process by perturbing a memory written for a specific context and estimating the downstream
+loss of that perturbed memory. We observe that even a few random perturbations of the memory
+state can produce a better state for downstream use on the MQAR task. At the final write step k,
+we sample four perturbations of Mk. Each candidate preserves the Frobenius norm ∥Mk∥F via
+renormalization, with the perturbation scale controlled by
+rk = 0.25∥M k − Mk−1∥F .(1)
+We evaluate each candidate using the outer READ loss and select the best of the four perturbations.
+Figure 10 compares this selection with the unperturbed checkpoint memory. The left panel reports
+READ loss as a percentage of baseline loss Lcandidate/Lbase; the other panels report absolute
+token-accuracy and </blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>EM gains in percentage points.
+N32 checkpoint
+on N=32
+N64 checkpoint
+on N=64
+70.0
+80.0
+90.0
+100.0Outer loss (% baseline)
+N32 checkpoint
+on N=32
+N64 checkpoint
+on N=64
+0.00
+0.20
+0.40
+0.60
+0.80
+1.00
+1.20T oken-accuracy gain (pp)
+N32 checkpoint
+on N=32
+N64 checkpoint
+on N=64
+0.00
+0.50
+1.00
+1.50
+2.00
+2.50Exact-match gain (pp)
+Base memory q50 improvement q75 improvement Best-of-4
+Figure 10: Oracle best-of-four perturbation diagnostic for N32 and N64 ENERGYGRADMEM
+checkpoints withK= 2. Lower is better for relative READ loss (left); higher is better for accuracy
+and EM gains in percentage points (middle and right). The q50/q75 labels denote improvement
+percentiles. Candidate selection uses target-dependent READ loss.
+The reported best-of-four selection yields over2.5percentage points of EM gain on N32 and over1
+percentage point of token-accuracy gain on N64. This shows that the sampled </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +321,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

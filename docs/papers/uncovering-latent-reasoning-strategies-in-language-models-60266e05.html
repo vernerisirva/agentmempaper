@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>Uncovering Latent Reasoning Strategies in Language Models</h1>
           <p class="hero-copy">Awni Altabaa, John Lafferty</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,467 @@
             <p>A language model $p_θ(y | x)$ trained on reasoning tasks learns to solve problems via multiple distinct strategies, yet these strategies are implicit and entangled within the model&#x27;s response distribution. We study the problem of decomposing the response distribution of a given pretrained language model into a struc...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The work addresses an important conceptual failure mode (posterior collapse in factorizing already-trained models) with a well-motivated objective, sound mathematical analysis, and thorough empirical validation against informative controls and baselines across multiple model families.</p>
+      <p>The authors transparently scope limitations to structured, parseable algorithmic tasks with enumerable reference strategies, noting that validation on open-ended text with ambiguous or hierarchical strategies and full RLVR exploration remain open problems.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-19T11:10:47.099478+00:00.</p>
+        <p>Coverage: 123109 of 123109 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>A language model pθ(y|x) trained on reasoning tasks learns to solve problems
+via multiple distinct strategies, yet these strategies are implicit and entangled
+within the model&#x27;s response distribution. We study the problem of decomposing
+the response distribution of a given pretrained language model into a structured,
+strategy-conditioned representation. Specifically, we learn a latent-variable fac-
+torization pθ(y|x)⇝(r ϕ(z|x), gϕ(y|x, z)), where a router r maps each input
+to a distribution over latent strategies z and a generator g produces the response
+conditioned on that strategy. A key challenge is that the generator, initialized from
+the base model, already represents pθ(y|x) without using z. Standard variational
+inference therefore gives the model no incentive to route information through z
+and can yield a severe form of posterior collapse. To address this, we propose </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>a
+variational objective that measures fractional information gain relative to the base
+model&#x27;s response loss and concentrates reconstruction pressure on tokens with high
+base model surprisal, encouraging z to encode strategy-relevant response variation.
+We introduce a benchmark of multi-strategy algorithmic tasks and show that this
+objective recovers latent codes aligned with distinct reference strategies while
+preserving the base model&#x27;s response distribution. On this controlled benchmark,
+we show that active intervention in the learned latent space enables more efficient
+exploration of the model&#x27;s strategy space.
+Code:github.com/Awni00/latent-strategies-in-lms</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>traces
+are parseable and their reference strategy can be classified. These strategy labels are withheld during
+factorization training and used only to evaluate whether the learned latent achieves strategy separation
+within each input and strategy transfer across inputs. The next section develops a procedure for
+learning a router-generator factorization whose latent variable is informative and strategy-aligned.</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We implement the latent-variable router-generator factorization byadaptinga pretrained Transformer
+language model into the three roles shown in Figure 2. The router rϕ(z|x) reads the input and
+produces a distribution over latent strategy values. Sampling from it selects a strategy for generating
+a response. The strategy-conditioned generator gϕ(y|x, z)generates the response autoregressively
+while conditioning on x and an embedding E(z) of the latent strategy. The training-time posterior
+qξ(z|x, y)infers a distribution over z from the full input-response pair and provides the variational
+training signal.
+This parameterization requires only small architectural additions to the base model. Let h(L)ϕ (x)
+denote the final-layer representation produced by the adapted Transformer after reading the input
+prefix x. The router adds two learned projection heads on top of this representation, </blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The standard negative conditional ELBO objective for this router-generator model is
+JcELBO(x, y;ϕ, ξ) =Ez∼qξ(·|x,y) [−logg ϕ(y|x, z)] + KL(qξ(·|x, y)∥rϕ(·|x)).(1)
+Let pϕ(z|x, y) =rϕ(z|x)gϕ(y|x, z)/pϕ(y|x) denote the posterior induced by the router-generator
+factorization. This objective satisfies the identity
+JcELBO(x, y;ϕ, ξ) =−logpϕ(y|x) + KL(qξ(·|x, y)∥pϕ(·|x, y)).(2)
+4
+0.0 0.2 0.4 0.6 0.8 1.0
+Training progress
+0.00
+0.25
+0.50
+0.75
+1.00
+Metric value
+Valid-Trace Rate
+Router Strategy Decodability
+KL / initial KL
+Figure 3:ELBO training keeps traces valid
+but leaves the latent unused.The valid-trace
+rate (the fraction of generated traces that are
+valid solutions) rises, posterior-router KL col-
+lapses relative to initialization, and Router
+Strategy Decodability (the accuracy of a lin-
+ear probe for the strategy on router latents)
+remains low.
+Thus the standard variational objective asks </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The ELBO failure above shows that marginal fidelity is not enough: a factorized model can preserve
+pθ(y|x) while leaving z unused. We address this selection problem with amodel-directed reconstruc-
+tion term. The base model pθ is used to concentrate reconstruction pressure on response tokens yt
+that carry high information content under pθ, so the latent is encouraged to explain variation that the
+base model does not already explain throughxand the autoregressive prefixy &lt;t.
+The fixed base model defines the response distribution being factorized, and training examples are
+drawn as
+x∼ DX , y∼p θ(·|x), z∼q ξ(·|x, y).
+Thus y is sampled from the base model, while z is inferred by the training-time posterior for that
+sampled input-response pair. No strategy annotations are available during training.
+The information content of each token is measured by the token-level base model surprisal. </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>and earlier response tokens. The right panel shows z-free base model surprisal
+bθ,t(x, y)above each token and the corresponding token weight below it; higher-surprisal positions
+receive more reconstruction pressure ina θ,t(x, y).
+For a concentration parameterγ≥0, the token weights are
+˜︁w(γ)θ,t (x, y) = bθ,t(x, y)γ∑︁Ty
+s=1 bθ,s(x, y)γ
+, w (γ)θ,t (x, y) = ˜︁w(γ)θ,t (x, y)κ(γ)θ (x, y),(3)
+where κ(γ)θ (x, y) = 1bθ(x,y) ∑︁Tys=1 ˜︁w(γ)θ,s (x, y)bθ,s(x, y)is the ratio of the base model&#x27;s weighted loss
+to its unweighted loss. Dividing by κ(γ)θ keeps the base model&#x27;s loss unchanged under the weighting,∑︁
+t w(γ)θ,t (x, y)bθ,t(x, y) =bθ(x, y).
+The proposed objective is
+Jθ(x, y;ϕ, ξ) =Rθ(x, y;ϕ, ξ) +βKL(qξ(·|x, y)∥rϕ(·|x)),
+Rθ(x, y;ϕ, ξ) =1cθ Ez∼qξ(·|x,y)
+⎡
+⎣
+Ty∑︂
+t=1
+aθ,t(x, y)
+[︁
+−logg ϕ(yt|x, z, y&lt;t)
+]︁
+⎤
+⎦ ,
+aθ,t(x, y) = (1−α) 1Ty +α w(γ)θ,t (x, y), c θ =Ex∼DX , y∼pθ(·|x) [bθ(x, y)].
+(4)
+A θ </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We evaluate on a controlled benchmark of multi-strategy algorithmic tasks designed to make strategy
+alignment measurable. Because the tasks are parseable, generated traces can be validated and matched
+to benchmark strategies, giving ground-truth evaluation of whether a learned latent tracks strategy-
+level variation. Each example consists of a problem instance x and a solution trace y. The benchmark
+covers six task families: list summation, sorting algorithms, grid pathfinding, linear equation solving,
+base conversion, and multidigit addition. Solution traces instantiate task-specific procedures for
+reaching the same valid answer, such as different traversal orders, algebraic manipulation orders, or
+algorithms. Details of the benchmark design are provided in Appendix C.
+We use a two-stage experimental protocol. First, to construct a controlled factorization target with
+known reference </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>strategies, we fit a language model to the benchmark distribution, producing a base
+model pθ(y|x) whose response distribution mixes multiple strategies. We then train a router-generator
+factorization on samples from this fixed response distribution,
+(x, y)∼ Dfor base model fitting, x∼ D X , y∼p θ(·|x)for factorization training.
+We report three metrics, each computed from the reference strategies of generated traces. The label
+S(Y) of a trace Y is the set of reference strategies that produce it, and is empty for an invalid trace.
+For an input x, let px be the distribution of S(Y) under the base model, Y∼p θ(·|x), and let qx be
+its distribution under the factorized model,Z∼r ϕ(·|x),Y∼g ϕ(·|x, Z).
+• Distributional Fidelitymeasures whether the factorized model preserves the base model&#x27;s distri-
+bution over strategies at each input:
+1−E x
+[︁
+TV(qx, px)
+]︁
+.
+It is 1 when the two strategy </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>distributions agree at every input.
+• Strategy Separationmeasures whether the latent determines the strategywithineach input. It is
+the fraction of the within-input strategy entropy that is removed by conditioning on the latent,
+I(S;Z|X)
+H(S|X) ,
+which is 0 when the latent has no effect on the strategy and 1 when the latent deterministically
+controls the strategy.
+• Strategy Transfermeasures whether a latent selects the same strategy on different inputs. We test
+this via an intervention on the latent: we sample two inputs X and X ′ from the same task, sample
+a latent Z∼r ϕ(·|X) using the router on the first input, and generate a response to each input
+with this same latent. The agreement rate is
+A= Pr
+[︁
+S(Y)∩S(Y ′)̸=∅ ]︁, Y∼g ϕ(·|X, Z), Y ′ ∼g ϕ(·|X ′, Z).
+Strategy Transfer is the chance-corrected agreement rate(A−c)/(1−c) , where c is the agreement
+rate when Y ′ is generated from an </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>independent latent. It is 0 when the strategies selected on the
+two inputs agree only at chance level, and 1 when the strategy always transfers.
+Strategy Separation measures whether the latent controls the strategy within each input, and Strategy
+Transfer measures the stronger property that a latent selects the same strategy on different inputs.
+Estimators and sample sizes are given in Appendix E.1. The model-directed objectives in the figures
+are three variants of (4), listed in Table 2: global scale, surprisal weighting, and global + surprisal.
+Objective settings and run selection are in Appendix E.3.</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Fidelity
+global + surprisalsurprisal weighting
+global scale
+inverse surprisal
+ELBOβ-ELBO
+Strategy Separation
+global + surprisalsurprisal weighting
+global scale
+inverse surprisal
+ELBOβ-ELBO
+Strategy Transfer
+Qwen2.5 0.5B Qwen2.5 1.5B SmolLM2 360M OLMo 2 1B task
+Figure 6:Method comparison.Our model-directed objectives are compared with ELBO, β-ELBO,
+and an inverse-surprisal weighting ablation on four pretrained base models, in terms ofDistributional
+Fidelity,Strategy Separation, andStrategy Transfer. Color indicates the base model, bars show
+the mean over the six tasks, and open points show per-task values. The dashed line indicates the
+Distributional Fidelity of a model that matches the base model exactly, which is below 1 because
+the metric is estimated from a finite number of samples (see Appendix E.1). All objectives except
+the inverse-surprisal ablation maintain high Distributional </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>response
+distribution, but does not require z to explain
+strategy-level variation. Empirically, Figure 3
+and Figure 6 show that ELBO-style baselines
+can preserve Distributional Fidelity while leav-
+ing the latent inert and not aligned with the ref-
+erence strategies.
+The proposed model-directed reconstruction ob-
+jective changes which marginal-preserving fac-
+torization is learned. Figure 6 compares the
+objectives on four pretrained base models (Qwen2.5-0.5B, Qwen2.5-1.5B, SmolLM2-360M, and
+OLMo 2 1B). Only the model-directed objectives learn a strategy-aligned latent: they reach Strategy
+Separation of 0.68–0.93 and Strategy Transfer of 0.63–0.87 across the four base models, while the
+ELBO-style baselines and the inverse-surprisal ablation stay below 0.05 on both, close to 0. The
+model-directed objectives preserve the base model&#x27;s distribution over strategies to a similar degree
+as the </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>our
+inverse-surprisal ablation keeps the global scale but reverses the token weights, so that branching
+points receive less than 10−4 times the uniform weight. With this objective, the latent is no longer
+strategy-aligned: Strategy Separation and Strategy Transfer fall below 0.05 (Figure 6).
+How model-directed reconstruction pressure drives strategy alignment.The preceding results
+show that the proposed objective recovers strategy-aligned latents. We next ask which part of the
+training signal explains the alignment gains across proposed methods and variational baselines. If
+alignment comes from capturing high-surprisal response variation in z, runs with lower surprisal-
+weighted reconstruction loss should have higher Strategy Transfer.
+Figure 8 supports this mechanism-level interpretation. The phase-space dynamics show that, when
+the objective is underspecified, the model can move </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>toward valid traces without the router latent
+becoming predictive of the strategy. The scatter plot shows that surprisal-weighted reconstruction
+loss tracks Strategy Transfer across all methods. Across the 324 single-task runs in the figure, the
+Spearman rank correlation between surprisal-weighted reconstruction loss and Strategy Transfer is
+−0.92, compared with −0.70 for the uniformly weighted base-relative reconstruction loss (Figure 12,
+left). This suggests strategy alignment improves when z is pressured to explain strategy-relevant
+residual surprisal underp θ.
+Efficient strategy exploration via latent space intervention.Strategy Transfer shows that the
+latent structure learned by our method enables strategy control via intervention in latent space. We now
+show that such intervention can be used as a mechanism for performing search andactive exploration
+in strategy space. The goal is </blockquote></details></li><li><strong>Contribution clarity — pages 9–10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>to discover more distinct strategies in the model&#x27;s response distribution
+with fewer generations; that is, greaterexploration efficiency. We consider a simplelatent exploration
+method which biases latent sampling from the router towards under-explored regions of latent space.
+9
+68 72 76 80 84
+Global + surprisal
+Surprisal weighting
+Global scale
+Inverse surprisalELBO
+β-ELBO
+Strategy coverage (%) at T = 4
+Base IID Explore
+Figure 9: Intervention in latent space enables more
+efficient exploration of distinct strategies. Factoriza-
+tions of the from-scratch base model; details in Ap-
+pendix E.6.
+At each step t= 1, . . . , T, where T is the
+sampling budget, it draws k= 64 candidate
+latents from the router, whitens them by the
+router&#x27;s mean and covariance, and selects the
+candidate whose direction is farthest in an-
+gle from all previously selected latents (Al-
+gorithm 2). The generator then </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>strategy, and let q⋆(z|x, y) =1{z=S ⋆}. Let d(q, S⋆) be a
+recovery discrepancy between q and S⋆. Our primary result gives sufficient conditions under which
+the complexity-penalized variational objective selects a latent factorization aligned withS ⋆.
+Theorem (informal).Define ∆profβ,λ (δ) :=J profβ,λ (q⋆)−sup q∈Q:d(q,S ⋆)≥δ J profβ,λ (q), for some discrep-
+ancy measure d(q, S⋆) and assume ∆ := ∆profβ,λ (δ)&gt;0 . Then, given n≳log(|Q||R||G|/η)/((1−
+β)2∆2) samples, the empirical minimizer of eq.(5)recovers S⋆ up to distance δ with probability at
+least1−η.
+10</blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>This paper studies how to recover explicit latent representations of reasoning strategies from pretrained
+language models. Because the base generator already realizes the response distribution, a factorization
+that ignores the latent is globally optimal under objectives that only measure marginal fit, and we
+show that standard variational training can leave the latent unused. We propose a model-directed
+reconstruction objective that normalizes reconstruction by the base model&#x27;s response loss, adapting
+the KL penalty to the base model, and weights tokens by base model surprisal, concentrating pressure
+where strategy choices are made. On a controlled benchmark of multi-strategy algorithmic tasks, this
+objective recovers latents that are aligned with reference strategies and select the same strategy across
+inputs, and intervening in this latent space enables more efficient exploration of </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the model&#x27;s strategy
+space.
+Our benchmark makes strategy recovery measurable but limits the scope of our conclusions: we
+establish recovery where reference strategies are enumerable and traces are parseable, not in open-
+ended reasoning, where strategies are not known in advance, may overlap or be hierarchical, and
+where response variation also reflects style, formatting, and other non-strategy factors. Extending
+to open-ended settings requires evaluation that does not rely on a parser, for example model-based
+judgments of whether two responses instantiate the same strategy. Moreover, the theoretical analysis
+is preliminary, and the connection between the oracle selection criterion and the proposed objective
+and its training dynamics is not yet formally characterized. Appendix A discusses related work and
+future directions.</blockquote></details></li><li><strong>Contribution clarity — page 16</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The benchmark data distribution samples a task family, a problem instance for that task, and a
+reference strategy for solving that instance:
+T∼Unif(task families), X∼ D T , S∼Unif(S T ), Y= Trace T (X, S).
+Here DT is the task-specific input distribution and ST is the listed strategy set for task T . The
+rendering function TraceT produces a solution trace that follows strategy S and reaches the task&#x27;s
+correct final answer. The resulting example consists of a problem instance X, a solution trace Y , and
+a reference strategy labelSthat is used for evaluation but not training.</blockquote></details></li><li><strong>Contribution clarity — pages 16–17</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The benchmark is designed to enable parsing solution trajectories generated by a model and identify-
+ing the reference strategy. Given a problem instance and a generated solution trace, the task parser
+16
+Table 1:Controlled multi-strategy algorithmic benchmark.Each task family admits multiple
+valid solution procedures for the same problem instance. The benchmark uses the listed sampled
+strategies as reference labels for evaluating strategy-aligned latent variables.
+Task family Problem domain Sampled strategies
+List summation Four integers from0to9left-to-right; right-to-left; pairwise
+Sorting algorithms Five integers from0to9bubble sort; selection sort; insertion
+sort; merge sort; heap sort
+Grid pathfinding Monotone shortest paths on a6×6
+grid
+right-first; down-first; alternating
+Linear equation solving Integer equationsax+b=c, with
+a= 2, . . . ,9and integer-safe
+solutions and offsets </blockquote></details></li><li><strong>Contribution clarity — page 20</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The posterior qξ(z|x, y)is a training-time object. It provides latent samples for reconstruction
+and a variational bridge between the generator and router, but it is not needed to sample from the
+learned factorization. At inference time, the model first samples z∼r ϕ(·|x) and then generates y
+autoregressively fromg ϕ(·|x, z).
+Strategy annotations are not used in the optimization loop. They enter only after training, when we
+evaluate whether the learned latent is informative and strategy-aligned, separates strategies within
+each input, and transfers strategies across inputs.</blockquote></details></li><li><strong>Contribution clarity — page 20</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We evaluate trained router-generator factorizations using the parseable structure of the benchmark
+described in Appendix C. Generated solution traces can be parsed and assigned to the benchmark&#x27;s
+reference strategy structure, enabling direct evaluation of whether the learned latent variable preserves
+task behavior and selects the same strategy across related inputs. Strategy labels are used only for
+evaluation.
+Strategy labels.Let τs(x) denote the trace of reference strategy s on input x. The label of a trace y
+generated at inputxis the set of reference strategies that produce it,
+S(y) ={s:τ s(x) =y}.
+It contains more than one strategy when several strategies produce the same trace on this input, and
+S(y) =∅ when the trace is invalid. Each metric is computed per task and then averaged over the six
+tasks with equal weight.
+Distributional Fidelity.Let px denote the distribution of S(Y) </blockquote></details></li><li><strong>Contribution clarity — page 21</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Appendix D.2 gives the full model-directed objective. The experiments compare variants of
+J(x, y;ϕ, ξ) =R(x, y;ϕ, ξ) +βKL(qξ(·|x, y)∥rϕ(·|x)),
+where the variants differ in the reconstruction term R. The standard ELBO uses the unnormalized
+autoregressive reconstruction loss (averaged over response tokens and not divided bycθ; the β-ELBO
+baseline uses the same term), while the proposed variants use the frozen base model pθ to normalize
+and direct reconstruction pressure.
+For uniform base-relative reconstruction, the token weights are aθ,t = 1/Ty. For surprisal weighting,
+aθ,t is the concentration-corrected token weight defined from the frozen-base surprisal bθ,t(x, y)
+in Appendix D.2. The global + surprisal variants use convex mixtures of the uniform base-relative
+term and the surprisal-weighted term. Table 2 maps the method labels to the objective components
+used in the </blockquote></details></li><li><strong>Contribution clarity — page 21</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>figures.
+Inverse-surprisal ablation.The inverse-surprisal ablation tests whether the direction of token-level
+pressure matters. Let ˜bθ,t(x, y) = max{bθ,t(x, y), ϵ}, and define inverse-surprisal weights
+˜︁vθ,t(x, y) =
+˜bθ,t(x, y)−1
+∑︁Ty
+s=1 ˜bθ,s(x, y)−1
+.
+As with the surprisal-weighted term, we use a per-example scale correction so that the z-free base
+model reconstruction remains on the same base-relative scale:
+vθ,t(x, y) =˜︁vθ,t(x, y)ηθ(x, y), η θ(x, y) =∑︁Tys=1 ˜︁vθ,s(x, y)bθ,s(x, y)bθ(x, y) .
+Replacing aθ,t by vθ,t emphasizes tokens already well predicted by pθ, while preserving the same z-
+free reconstruction scale in expectation. The ablation therefore tests the mechanism-level hypothesis
+that alignment gains come from pressure on high-surprisal, strategy-relevant response regions rather
+than from nonuniform token weighting alone.
+21</blockquote></details></li><li><strong>Contribution clarity — page 22</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Qwen/Qwen2.5-0.5B, Qwen/Qwen2.5-1.5B, HuggingFaceTB/SmolLM2-360M,
+and allenai/OLMo-2-0425-1B; all four model cards list the Apache 2.0 license. The randomly
+initialized diagnostic grid contains 504 complete LoRA adaptation runs: six single-task settings
+plus the multi-task setting, twelve reconstruction-family settings including ablations, three KL
+weights β∈ {1,0.1,0.01} , and two schedules for β (constant and linear warmup over training).
+For the Qwen2.5 comparisons, we select the best run for each objective from sweeps over the
+KL-to-reconstruction weight β. For SmolLM2-360M and OLMo 2 1B, we evaluate the six fixed
+objective settings selected on Qwen2.5-0.5B, without repeating the sweeps. Each pretrained model
+and objective has one selected training run. Each run is evaluated at its last training step, with no
+checkpoint selection. Selecting β and α by the lowest validation </blockquote></details></li><li><strong>Contribution clarity — page 22</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 3 gives the values shown in Figure 6 for each base model and objective, together with the
+supporting diagnostics defined in Appendix E.1. The diagnostics agree with the three main metrics.
+The valid-trace rate is 0.97–1.00 for every objective and therefore does not distinguish them. The
+within-input strategy entropy is 0.92–0.98 for the model-directed objectives and 0.98–0.99 for the
+base models, so the factorized models maintain entropy over strategies and do not collapse. The
+inverse-surprisal ablation has the lowest entropy (0.79–0.85) and the largest JS divergence.</blockquote></details></li><li><strong>Contribution clarity — pages 22–23</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The main text focuses on the headline pretrained method comparison and compact mechanism
+diagnostics. Here we include additional views that support the same claims: latent geometry over
+22
+Table 3:Strategy-distribution metrics for each pretrained base model and objective.Values
+are means over the six tasks. Fidelity, Separation, and Transfer are the metrics of Figure 6. Valid:
+valid-trace rate. Pooled: task-pooled fidelity. JS: JS divergence in bits, after subtracting the base-
+versus-base value. Entropy: within-input strategy entropy. A and c: agreement rate and its chance
+level. For two independent sets of base-model samples, Fidelity is 0.93 and Entropy is 0.98–0.99 for
+all four base models.
+Base model Objective Fidelity Separation Transfer Valid Pooled JS EntropyA c
+Qwen2.5-0.5B global + surprisal 0.89 0.93 0.87 0.99 0.93 0.011 0.97 0.91 0.35
+surprisal weighting 0.82 0.78 0.75 0.98 </blockquote></details></li><li><strong>Contribution clarity — page 23</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>0.85 0.033 0.92 0.82 0.37
+global scale 0.89 0.68 0.63 1.00 0.92 0.009 0.97 0.75 0.35
+inverse surprisal 0.76 0.01−0.02 1.00 0.87 0.082 0.84 0.36 0.37
+ELBO 0.88 0.01 0.02 0.99 0.93 0.012 0.97 0.35 0.34
+β-ELBO 0.89 0.01 0.00 1.00 0.92 0.009 0.97 0.35 0.35
+Qwen2.5-1.5B global + surprisal 0.86 0.93 0.86 0.98 0.90 0.018 0.96 0.90 0.36
+surprisal weighting 0.89 0.84 0.75 0.97 0.95 0.020 0.98 0.82 0.32
+global scale 0.89 0.86 0.82 0.99 0.93 0.009 0.98 0.87 0.35
+inverse surprisal 0.77 0.03 0.02 0.99 0.88 0.087 0.85 0.38 0.37
+ELBO 0.89 0.02 0.02 1.00 0.92 0.010 0.97 0.36 0.35
+β-ELBO 0.88 0.01 0.02 1.00 0.92 0.010 0.97 0.36 0.35
+SmolLM2-360M global + surprisal 0.90 0.78 0.74 0.99 0.95 0.008 0.98 0.82 0.34
+surprisal weighting 0.89 0.84 0.78 0.97 0.95 0.015 0.98 0.84 0.33
+global scale 0.88 0.89 0.84 0.99 0.92 0.012 0.97 0.88 0.35
+inverse surprisal 0.75 0.02 0.03 0.98 0.86 0.097 0.82 0.39 0.37
+ELBO </blockquote></details></li><li><strong>Contribution clarity — page 23</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Algorithm 2 describes our procedure for actively exploring latent space to enable exploration in
+strategy space under the model&#x27;s generations. The algorithm biases router generations towards
+underexplored regions of latent space (i.e., towards latents that are farther away from previously
+explored latents). This is done under a whitened Gaussian distribution. Notably, this procedure
+depends only on previously selected latents, not on decoded responses.
+We compare this method to two baselines: (1) IID generation from the (unfactorized) base model;
+and (2) IID generation from the router-generator factorization, without active exploration in latent
+space (i.e., each generation samples the latent independently of previously sampled latents). We run
+this experiment on factorizations of the from-scratch base model. All methods sample responses
+with temperature 1.0 and top-k 50. We report </blockquote></details></li><li><strong>Contribution clarity — page 23</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>task-level cumulative strategy coverage: the number of
+distinct strategies found divided by the number available for that task, as a function of the sampling
+budgetT.
+Results are shown in Figure 14. IID sampling from the base model and router-generator factorizations
+(without latent space exploration) yield similar strategy coverage, as expected. For the inverse-
+surprisal factorization ablation, the coverage islowerthan that of the base model. At a sampling
+budget of T= 4 , the active latent exploration method yields a gain of about 7–8 percentage points
+for the model-directed factorizations, while the ELBO controls and inverse-surprisal ablation have
+no gain. The advantage is strongest at small sample budgets and narrows as coverage approaches
+saturation.
+Figure 15 breaks the four-sample gain down by task. The three model-directed objectives have
+positive paired point estimates on </blockquote></details></li><li><strong>Contribution clarity — pages 25–26</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the inverse-surprisal weights of the ablation.
+Base model Tokens (%) Surprisal (%) Top-1 (%) Weight (%) Weight ratio Inverse weight ratio
+Qwen2.5-0.5B 3.5 100.0 100.0 70.3 16.0&lt;10 −4
+Qwen2.5-1.5B 3.5 100.0 100.0 77.4 17.6&lt;10 −4
+SmolLM2-360M 3.4 99.7 100.0 56.5 13.2&lt;10 −4
+OLMo 2 1B 3.9 99.4 100.0 58.4 11.9&lt;10 −4
+From scratch 3.7 98.2 99.8 40.3 8.5&lt;10 −4
+25
+10−1100101
+0.75
+0.80
+0.85
+0.90
+0.95
+1.00
+Qwen2.5 0.5B
+Router Strategy Decodability
+x = 1
+Base-relative recon.
+10−1100
+0.75
+0.80
+0.85
+0.90
+0.95
+1.00
+x = 1
+Surprisal-weighted recon.
+0.8 0.9 1.0
+0.75
+0.80
+0.85
+0.90
+0.95
+1.00
+Valid-trace rate
+10−1 101 103 105
+0.75
+0.80
+0.85
+0.90
+0.95
+1.00
+Prior KL
+10−1100101
+Base-relative recon.
+0.75
+0.80
+0.85
+0.90
+0.95
+1.00
+Qwen2.5 1.5B
+Router Strategy Decodability
+x = 1
+10−1100
+Surprisal-weighted recon.
+0.75
+0.80
+0.85
+0.90
+0.95
+1.00
+x = 1
+0.8 0.9 1.0
+Valid-trace rate
+0.75
+0.80
+0.85
+0.90
+0.95
+1.00
+10−1 101 </blockquote></details></li><li><strong>Contribution clarity — page 27</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>+3.9
++6.4 +5.5 +10.8 +5.9 +10.3 +5.1
++7.4 +8.0 +8.7 +6.5 +9.8 +2.2
+-0.2 -0.2 +0.4 +0.2 0.0 -0.4
++0.4 -0.8 -0.4 +1.2 +2.1 -1.0
++1.1 0.0 +0.6 -0.2 -0.4 -0.1
+Latent exploration minus Latent IID at 4 samples (pp)
+−4
+0
+4
+8
+12
+Figure 15:Task-level benefit of active latent selection.Each cell is the paired difference in task-
+local strategy coverage after four stochastic decoded samples, Latent exploration minus Latent IID,
+in percentage points. Columns are the six benchmark tasks; rows are the same from-scratch objective
+variants as in Figure 9. Task sample counts range from 157 to 187 inputs. Values are descriptive point
+estimates from one checkpoint per objective.
+Controls.The concentration is not explained by token type or position. Numeric and formatting
+tokens that are not branching points are about 80% of response tokens and account for less than
+1% of the surprisal of the pretrained </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +533,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

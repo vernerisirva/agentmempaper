@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>On the Generalization Limitation of On-Policy Distillation for Post-RL Consolidation</h1>
           <p class="hero-copy">Yichen Wang, Yufa Zhou, Siqi Zhu, Haozheng Luo, Jingzhi Bao, Zhichao Liu, Zijun Wei</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,426 @@
             <p>Multi-teacher on-policy distillation (MOPD) extends on-policy distillation (OPD) to consolidate capabilities from multiple teachers. Although prior work reports near-perfect in-distribution (IND) distillation performance, we find that this can mask incomplete capability consolidation beyond the supervised distributi...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The study offers a rigorous, well-controlled experimental critique of post-RL distillation pipelines with solid baseline comparisons, theoretical geometric grounding, and verified objective evaluations without any major integrity or circularity concerns.</p>
+      <p>The authors explicitly discuss constraints regarding evaluation compute (primarily Qwen3-8B students), lack of multi-seed end-to-end training runs, out-of-the-box un-tuned mixed RL/MOPD mixture curricula, and the descriptive nature of performance-based IND/OOD partitioning.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-19T11:17:05.939623+00:00.</p>
+        <p>Coverage: 100003 of 100003 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Multi-teacher on-policy distillation (MOPD) extends on-policy distillation (OPD) to consolidate
+capabilities from multiple teachers. Although prior work reports near-perfect in-distribution (IND)
+distillation performance, we find that this can mask incomplete capability consolidation beyond the
+supervised distribution. A preliminary study on synthetic reasoning shows that OPD does not fully
+transfer teachers&#x27; generalization capabilities. We then extend this investigation to real-world tasks,
+evaluating extrapolative and compositional generalization across mathematical reasoning, coding,
+agent, and long-context capabilities using Qwen3 models. Across extrapolative settings, OPD and
+MOPDreach96.04-102.73%oftheirteachers&#x27;INDscores.Yettheirout-of-distribution(OOD)scores
+remain 2.45-16.25% below the base model&#x27;s. Across three compositional settings, MOPD improves
+IND performance over the </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>base model, but its performance on composed tasks as OOD remains
+18.19–24.34% below that of the best teachers. To understand these gaps, we examine teacher capabil-
+ity and data coverage as two potential bottlenecks. Jointly alleviating these bottlenecks eliminates
+OOD forgetting in our experiments and suggests the potential for generalization beyond the teacher.
+(M)OPD also reduces OOD forgetting on average relative to its reinforcement learning (RL) base-
+lines. Analysis of the associated update geometry reveals smaller and more spectrally concentrated
+updates on average than those of the RL baselines, along with greater shared update structure un-
+der MOPD. Motivated by these findings, we propose geometry-based patching and base-preserving
+replay to improve OOD performance while largely preserving IND performance. Our findings iden-
+tify a blind spot in capability consolidation via </blockquote></details></li><li><strong>Contribution clarity — pages 1–2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>On-policy distillation (OPD) trains a student model on its own generated trajectories using supervision from
+a teacher [1, 40]. Its extension, multi-teacher on-policy distillation (MOPD), offers a way to consolidate capa-
+bilities from separately trained teachers into one model [41]. This approach is used as a consolidation stage
+in large-scale post-training pipelines to combine domain-specialized teachers [9, 11, 28, 44], achieving strong
+distillation performance.
+The intended outcome of post-RL consolidation is to learn the teachers&#x27; improvements while retaining the
+base model&#x27;s capabilities and supporting their use beyond the supervised tasks. We find that achieving near-
+1
+arXiv:2611.05609v1  [cs.LG]  3 Nov 2026
+perfect in-distribution (IND) distillation does not reliably yield either out-of-distribution (OOD) retention or
+OOD generalization beyond the base.Near-perfect IND </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>distillation can therefore mask incomplete capability
+consolidation.
+We start from a preliminary study on a synthetic reasoning task (§ 4, Power et al. [50], Zhang et al. [64])
+to illustrate the generalization limitation of OPD. The self-RL teacher and OPD student start from a com-
+mon pretrained base. When the teacher generalizes beyond the supervised range, OPD does not fully transfer
+that generalization despite strong IND performance. This motivates testing whether the same limitation per-
+sists when consolidating capabilities on real-world tasks, where useful behavior can extend far beyond narrow
+distillation data and require distinct capabilities together.
+Our main experiments use Qwen3-based models [59] to study two forms of generalization across mathematical
+reasoning, coding, agent, and long-context capabilities (§ 3).Extrapolative generalizationtests performance
+beyond the </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>supervised range within a capability [4, 64], using mathematical reasoning benchmarks of dif-
+fering difficulty.Compositional generalizationtests whether separately supervised capabilities can be used
+together [30, 63]. We also distinguish two teacher setups: self-RL specialist teachers are independently trained
+from a common base and then distilled into a student initialized from the same base, reflecting specializa-
+tion followed by consolidation; external generalist teachers are obtained separately and used to distill stronger
+capabilities into a smaller student (§ 3.1).
+First, across both teacher setups, near-perfect IND distillation coexists with OOD forgetting (§ 5). Across
+individual training datasets and mixtures, OPD and MOPD reach 96.04-102.73% of their teachers&#x27; mean IND
+scores, yet their mean OOD scores remain 2.45-16.25% below the base. The gap persists even with a </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>stronger
+external generalist teacher that outperforms the base model on OOD evaluations.
+Second, component improvements do not ensure compositional generalization (§ 6). Across the three settings,
+MOPD improves mean IND performance by 0.48-22.46% over the base but remains 18.19-24.34% below the
+best teachers on composed tasks. For example, in code plus long context, MOPD improves all three component
+benchmarks, yet on the composed task (long-context coding) it is still at about the base&#x27;s performance level,
+below both teachers. Improvements on separately supervised component tasks therefore need not translate into
+gains on tasks requiring those capabilities to be combined.
+To understand these gaps, we examine teacher capability and data coverage as two potential bottlenecks to
+OOD performance. Jointly alleviating these bottlenecks eliminates OOD forgetting in our experiments </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>In the main experiments, we initialize students from Qwen3-8B [59], with base parametersθ0.
+Self-RL specialist teachersare trained independently from this base on separate distributions [9, 41]. This
+follows a post-RL pipeline that specializes individual capabilities before consolidating them into one student,
+often when directly advancing a frontier model&#x27;s Pareto frontier across capabilities is difficult. Specialist teachers
+primarily improve their target capabilities but may exhibit forgetting on others [15].
+External generalist teachersare obtained from sources outside the student&#x27;s training pipeline. These teachers
+are often generalists that outperform the student not only on the target capability (aligned with the training
+distribution) but also on other capabilities. This mirrors strong-to-weak distillation scenarios, such as distilling
+from a larger model into a smaller one [40, </blockquote></details></li><li><strong>Contribution clarity — pages 3–4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>59].
+3
+Letπ θ be the trainable model. Fori= 0, . . . , K−1, letDi denote a prompt distribution,r i(x, y)its task
+reward, andπ ∗i its fixed teacher. For responsey= (y 1, . . . , yT ), writeh t = (x, y&lt;t). Mixture weights satisfy
+αi ≥0and PK−1i=0 αi = 1. We consider the following training pipelines:
+Single-task RL.Each self-RL teacher is trained fromθ 0 with group relative policy optimization (GRPO) [52]
+to maximize expected reward on one task distribution,J(i)RL(θ) =E x∼Di, y∼πθ(·|x)[ri(x, y)].
+OPD.OPD minimizes student-to-teacher reverse KL at each token position along student-generated trajecto-
+ries [1, 40]. By default, we use a single task distribution and its corresponding teacher:
+JOPD(θ;D, π∗) =E x∼D, y∼πθ(·|x)
+&quot; TX
+t=1
+DKL(πθ(· |ht)∥π ∗(· |ht))
+#
+.(1)
+MOPD.MOPD minimizes a mixture of OPD objectives on different tasks and teachers:
+JMOPD(θ) =
+K−1X
+i=0
+αi JOPD(θ;D i, π∗i ).(2)
+Each </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>data source uses its corresponding self-RL teacher or the strongest evaluated external teacher for that
+domain; teacher assignments remain fixed across steps and epochs in each training run.
+Mixed RL.In our setting, mixed RL serves as a comparison method for MOPD. It maximizesJmixed-RL(θ) =PK−1
+i=0 αiJ (i)RL(θ)using the same single-task RL recipes, with shuffled examples from all selected sources. Teacher
+selection, implementation details, and parameter-update notation are collected in § A.1.</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We define thein-distribution (IND)evaluations relative to the distributions directly supervised during distil-
+lation.Out-of-distribution (OOD)evaluations probe distributions or combinations of capabilities outside that
+supervision. In multi-teacher experiments, the supervised distribution includes the data supplied by all teachers.
+For the cross-benchmark mathematical aggregates, we operationalize this grouping using the self-RL teachers&#x27;
+performance relative to the base; the criterion and its limitations are given in § A.2.1.
+Extrapolative generalization.We evaluate performance beyond the range covered by the supervised distribu-
+tion, such as more complex problems within the same domain. We separately measureOOD retention, meaning
+maintenance of the base model&#x27;s OOD performance, andOOD generalization, meaning improvement beyond
+the base on OOD evaluations. Incomplete transfer of a </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>teacher&#x27;s positive OOD improvement and a student&#x27;s
+loss relative to the base are distinct possible outcomes.
+Compositional generalization.We train on data for separate component capabilities and evaluate on tasks
+requiring their combination. We compare the student with the base and both teachers. Improvement over the
+base establishes a benefit on the composed task; surpassing both teachers would provide stronger evidence
+that consolidation yields an additional benefit from combining their capabilities. We report component and
+composed-task evaluations separately.</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>For mathematical reasoning, we train on GSM8K [8], MATH [18], and DAPO [62], and evaluate on GSM8K,
+MATH500 [36], AMC23 [2], and AIME24/25 [21, 46]. For coding, we train on Nemotron competitive-coding
+data [43] and evaluate on HumanEval [7], MBPP [5], and their EvalPlus extensions [37]. For agent capabilities,
+we train on synthetic BFCL live/non-live data [48], xLAM60K [39], and ToolACE [38], and evaluate primar-
+ily on BFCL V4&#x27;s non-live and live subsets. For long context, we train on DocQA-RL-1.6K (DocQA) [55]
+and evaluate on LongBench-v2 [6], primarily its Hard subset. We mainly probe extrapolative generalization
+through mathematical reasoning, using shifts from narrow training distributions such as GSM8K to harder
+benchmarks such as AIME24/25. This follows prior work evaluating mathematical reasoning beyond the train-
+ing difficulty [10, 20, 32, 34, 42]. We test compositional </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>OPD can achieve near-perfect IND distillation within relatively few training steps [40, 41]. Yet grokking shows
+that generalization can emerge long after a model fits its training data [50]. This motivates asking whether
+rapid IND convergence in OPD is accompanied by transfer of the teacher&#x27;s generalization. We examine this
+question in a controlled synthetic mathematical reasoning study.
+2 5 8 11 14 17
+Operation count
+70
+80
+90
+100
+110Distillation ratio (%)
+IND (pretrain) IND (posttrain) OOD
+Teacher (100%)
+Figure 1 Near-perfect IND distillation leaves an OOD
+transfer gap.The distillation ratio issstudent−sbasesteacher−sbase, wheresis acc@1 at each operation count. Pretraining IND covers
+2-10 operations, post-training IND covers 11-14, and OOD
+covers 15-17. The dashed line marks complete transfer of
+the teacher&#x27;s improvement over the base.
+Settings.Following the framework of Zhang et </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>al.
+[64], we pretrain a randomly initialized Qwen2-100M
+model on GSM-Infinite-based problems [67] requir-
+ing 2-10 operations to obtain the base checkpointπ0.
+We then train a self-RL teacher fromπ 0 on prob-
+lems requiring 11-14 operations. The OPD student
+starts from the same baseπ 0 and learns from this
+teacher on the same post-training data distribution.
+In this controlled study, we report the pretraining
+range (2-10 operations) and post-training range (11-
+14) separately as IND evaluations; 15-17 operations
+test OOD extrapolation beyond both ranges. Oper-
+ation count provides an explicit axis of difficulty be-
+fore we turn to post-training experiments on real-
+world tasks.
+Findings.Figure 1 shows near-perfect IND distilla-
+tion alongside incomplete OOD transfer. While the
+distillation ratio of OPD is approximately 96-104%
+on pretraining IND and 93-96% on post-training
+IND, it falls </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>to 76-86% on OOD problems. Thus,
+when the teacher generalizes beyond the supervised range, OPD does not fully transfer that generalization
+despite strong IND performance.This motivates testing whether the same limitation persists when consolidat-
+ing capabilities on real-world tasks, where useful behavior can extend far beyond narrow distillation data and
+require distinct capabilities together.</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Single-teacher OPD. OPD achieves near-perfect IND distillation, reaching 97.10% of its teachers&#x27; IND score on
+average across all three training datasets (Figure 2). Yetits OOD performance decreases relative to the base
+by 10.78% (8.56 percentage points). 1 We find that the three self-RL teachers also exhibit OOD forgetting,
+similar results reported in Li et al. [33], Phan et al. [49], which are more severe than the corresponding OPD.
+1For the cross-benchmark mathematical aggregates, we use an operational grouping: a benchmark is IND if each of the three
+self-RL teachers exceeds 97% of the base score. This yields GSM8K and MATH500 as IND, and AMC23 and AIME24/25 as OOD.
+Thresholds of 95%, 96%, and 98% give the same partition. These labels describe compatibility with the teachers&#x27; post-training
+regime rather than establish distributional membership or pretraining exposure; see § A.2.1.
+5</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>AMC23 AIME
+24
+AIME
+25
+training data = DAPO
+83.40
+86.88
+94.16
+88.60
+89.20
+89.80
+82.50
+85.00
+97.50
+66.67
+73.75
+75.00
+45.42
+52.08
+65.83
+Student Base
+Self-RL
+Teacher
+OPD
+Figure 2 Near-perfect IND distillation does not ensure OOD retention.Within each panel, benchmarks are arranged
+from IND on the left to OOD on the right. On most OOD evaluations, OPD performance (purple solid lines) lies be-
+tween the base (gray dashed lines) and the corresponding teacher (gray solid lines), indicating reduced but persistent
+forgetting. In this experiment, teachers themselves also exhibit OOD forgetting, scoring below the base. § 5.2 further
+shows that OPD forgetting persists even with an external generalist teacher that outperforms the base on OOD. The
+self-RL specialists and their OPD students share a common base. AIME scores report avg@8.</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>coding benchmarks show that forgetting also extends beyond mathematical reasoning (§ B.2
+and figure A2).
+MOPD and mixed RL.MOPD and mixed RL show the same pattern as single-teacher OPD. Both improve
+average IND performance over the base but forget on OOD evaluations (Figure 3). Across all three pairwise
+mixtures and the three-teacher mixture, MOPD&#x27;s average OOD performance remains 14.07% (11.18 percentage
+points) below the base. Nevertheless,MOPD reduces average OOD forgetting by 28.92% relative to mixed RL,
+whose mean loss from the base is 15.73 points.</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To test whether the gaps depend on teacher-side forgetting, we use an external generalist teacher that is not
+obtained by specializing the student base through our self-RL pipeline. Specifically, we distill Qwen3-32B into
+Qwen3-8B (Figure 4). The teacher model generally outperforms the student base across most evaluations. This
+setup therefore makes stronger OOD performance available for transfer on OOD tasks like AIME.
+Across the three distillation datasets, OPD achieves near-perfect IND distillation, reaching 99.34% of the
+teacher&#x27;s IND score (0.62 points below it), yet remains 3.73% below the base on OOD evaluations (2.96 points).
+Stronger teacher performance alone therefore does not ensure OOD transfer or retention under narrow
+supervision.§ 7.1 further examines whether broader distillation data improves these outcomes.
+6</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We next ask whether MOPD can consolidate separate capabilities to benefit tasks requiring their combination,
+i.e., compositional generalization. Specifically, we study code plus agent, math plus long context, and code
+plus long context. The desired outcome is a student that learns both components and surpasses its teacher or
+teachers on the composed task. In the experiments, MOPD assigns an external teacher to each component&#x27;s
+training data. For comparison, we construct mixed RL from single-task recipes, including training data, that
+achieve component performance comparable to MOPD. Both methods use the same fixed mixture proportions
+and random shuffling without further tuning to balance tasks for fair comparison.
+Overall findings.Across the three settings,MOPD improves IND performance by 9.24% over the base (3.97%
+below the corresponding teachers), but remains 23.82% below the best </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>teachers on composed tasks(Figures 5
+to 7). Mixed RL shows a similar compositional gap (26.10%); MOPD&#x27;s mean composed-task score is 3.08%
+(1.07 percentage points) higher than mixed RL&#x27;s.
+Code and Agent.Coding and tool-use supervision improves SWE-bench Verified from the base&#x27;s 6.63 to 8.05,
+above mixed RL (7.79) but below the shared teacher (9.84; Figure 5). MOPD also improves over the base on
+all component benchmarks except HumanEval+.
+HumanEval HumanEval+ BFCL-v4
+Non-live
+BFCL-v4
+Live
+75
+80
+85
+90
+95
+100Accuracy (%)
+92.68
+87.20 88.00
+81.35
+94.51
+85.37
+89.31
+81.72
+93.90
+87.20
+89.27
+80.98
+97.56
+90.85 90.10
+84.90
+Code Agent (Tool Use)
+SWE-bench
+Verified
+0
+2
+4
+6
+8
+10
+6.63
+8.05 7.79
+9.84
+Agentic Coding
+Student Base
+teacher (code &amp; agent:
+Qwen3-30B-A3B-
+Thinking-2507)
+Mixed RL
+MOPD
+Figure 5 Compositional generalization to agentic coding: MOPD reaches 96.6% of the teacher&#x27;s mean IND score </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Under narrow supervision, students can remain below the base model on OOD evaluations with either self-RL
+specialists (§ 5.1) or stronger external generalists (§ 5.2). Thus, stronger teacher capability alone is insufficient
+for OOD retention (panels a-b of Figure 8). To relax both bottlenecks (panel c), we keep Qwen3-32B as teacher
+and train on 90% GSM8K plus 10% OpenR1 [45]. Compared with GSM8K-only distillation, it exceeds the base
+on all five benchmarks. The student matches the teacher&#x27;s AIME24/25 pass@8 (86.67/83.33). On AMC23, it
+improves to 100.00, exceeding the teacher&#x27;s 95.00 (Figure 9).
+Together, these results suggest considering teacher capability and data coverage jointly (Figure 8): a stronger
+teacher makes OOD capabilities available, while broader supervision helps the student retain or acquire them.
+Easing both bottlenecks can reduce OOD forgetting and potentially </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>MOPD exhibits a smaller OOD generalization gap than mixed RL in matched task mixtures (Figure 3). In
+this section, we examine the associated parameter updates to understand how the two consolidation procedures
+differ. For each model, we measure its update relative to the common base,∆W=W−W0.
+7.2.1 (M)OPD Produces More Compact Updates than (Mixed) RL
+Table 1MOPD has smaller updates on average and shares
+more structure with corresponding single-teacher updates
+than mixed RL does in both generalization settings. Top:
+single-teacher update norms and top-64 energy. Bottom:
+means across the extrapolative and compositional settings;
+the norm ratio is MOPD/mixed RL.R 2 uses the single-
+OPD span for MOPD and the single-RL span for mixed
+RL.
+Single-teacher updates RL OPD
+Absolute update norm0.278 0.154
+Top-64 energy0.399 0.690
+Generalization Norm ratioR 2
+Mixed RL MOPD
+Extrapolative 0.477 0.00173 </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>0.157
+Compositional 0.617 0.000245 0.121
+Both OPD and MOPD produce smaller updates on
+average than their corresponding RL baselines(Ta-
+ble 1). Across the extrapolative experiments, at ap-
+proximately matched IND performance, OPD&#x27;s up-
+date norm is 55.4% of RL&#x27;s (0.154 versus 0.278). For
+MOPD, the mean update norm is also smaller than
+that of mixed RL.
+OPD updates are also more spectrally concentrated.
+OPD&#x27;s top 64 singular directions capture 69.0% of
+update energy, compared with 39.9% for its RL
+teachers. Stable rank, defined as∥∆W∥ 2F /∥∆W∥ 22,
+measures concentration relative to the largest sin-
+gular direction and decreases from 19.0 for RL to
+6.90 for OPD. OPD also rotates the measured prin-
+cipal subspace of the base weights less. OPD can
+therefore achieve near-perfect IND distillation while
+producing substantially more concentrated parame-
+ter updates than RL.
+9</blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>For each mixture, we project the MOPD update onto the span of the corresponding single-teacher OPD updates
+and the mixed-RL update onto the span of the corresponding single-RL updates. We measure the explained
+fraction of each update&#x27;s squared norm,R2 = 1− ∥∆− b∆∥2F /∥∆∥2F, where b∆is the least-squares projection.
+MOPD is better explained by the single-OPD span than mixed RL is by the single-RL span.The respective spans
+explain 11.0-18.6% of MOPD&#x27;s squared update norm and less than 0.240% of mixed RL&#x27;s (Table 1). Using the
+same single-RL teacher span for both methods also yields a higherR2 for MOPD than for mixed RL. These
+measurements suggest that MOPD is an algorithm with more shared update structure.
+Discussion.Mergeability offers a perspective on capability consolidation. Understanding which models and
+capabilities can be merged successfully, and with which algorithms, remains an </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>open question. The literature
+considers factors including update direction [22], weight disentanglement [47], parameter-wise sign conflicts [58],
+and subspace and gradient alignment [66]. Our observations of smaller (M)OPD updates and greater shared
+update structure with single-teacher OPD motivate a hypothesis: compact updates may limit disruption to
+component capabilities, providing more favorable conditions for compositional generalization after capability
+consolidation. This perspective also motivates model-merging-style editing to improve OOD performance after
+distillation (§ 8.1). Appendix D provides a complementary local theoretical analysis. Please note that these
+connections remain a preliminary interpretation. A causal link between these geometric properties and gener-
+alization has yet to be established.</blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The compact, spectrally concentrated OPD updates in § 7.2 motivate post-hoc editing: OPD students can forget
+less than self-RL teachers at similar IND performance. We hypothesize that suppressing update components
+that harm OOD retention but contribute little to IND performance can reduce forgetting; these components
+may arise from optimization noise.
+80 90 100
+Qwen3-8B
+base
+RL teacher
+Procrustes
+attention
+83.40
+95.30
+93.48</blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>AIME25 (OOD)
+avg@8 (%)
+Figure 10Procrustes-attention patching re-
+covers OOD performance. Patching (α= 0.40)
+raises AIME25 avg@8 from 60.83% to 65.00%
+while maintaining high GSM8K accuracy at
+93.48%.
+We proposeProcrustes-attention patching, based on orthog-
+onal Procrustes alignment [51, 60]. For each selected atten-
+tion weight matrix, define∆ S =W OPD −W 0 and∆ T =
+WRL teacher −W 0, whereW 0 denotes the base weights. We
+align the OPD update to the RL-teacher update and subtract
+the unmatched component:
+R⋆ = arg min
+R⊤R=I ∥∆SR−∆ T ∥2F ,
+EProc = ∆T −∆ SR⋆,
+Wpatch =W OPD −αE Proc.
+(3)
+If∆ ⊤S ∆T =UΣV ⊤ is a singular value decomposition, then
+R⋆ =U V⊤;αcontrolsthepatchstrength.Conceptually,E Proc
+mainly reflects the OOD behavior direction but has a minor
+impact on IND, since OPD and RL-teacher share near IND per-
+formance. Atα= 0.40, patching raises AIME25 avg@8 from
+60.83% to 65.00% </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>KL-regularized RLVR constrains policy drift from a reference model [52]. In contrast, the (M)OPD objectives
+in § 3.1 match task teachers without an explicit constraint to preserve the base model&#x27;s behavior. We hypoth-
+esize that this missing constraint contributes to OOD forgetting. Motivated by replay methods for capability
+preservation during RL post-training [49], we introduce base-preserving replay for (M)OPD. Base-preserving
+replay mixes IND examples supervised by the task teachers with additional prompts supervised by the base
+model, using the same OPD loss. We test coding and instruction-following data as replay sources outside the
+specialist&#x27;s mathematical training distribution; Figure 11 reports coding replay for the GSM8K OPD student
+distilled from a self-RL teacher.
+GSM8K MATH500 AMC23 AIME24 AIME25 HumanEval HumanEval+ MBPP MBPP+
+60
+80
+100Accuracy (%)
+training data = </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>GSM8K
+Student Base OPD OPD + replay
+Figure 11Base-preserving replay improves five of eight OOD scores over plain OPD with a small IND change, and
+surpasses both the student base and RL teacher on AIME25. AIME scores report avg@8.
+Relative to plain OPD, coding replay improves five of eight OOD scores, including a 6.67-point increase in
+AIME25 avg@8 to 67.50, surpassing both the student base and RL teacher with only a 0.18-point reduction in
+GSM8K accuracy. These results suggest that replay can support both retention and generalization beyond the
+replay domain.</blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Our main post-training experiments are on Qwen3-8B students, and our largest external teacher is Qwen3-32B
+given computation constraints. Fixing the student supports within-model comparisons, but leaves dependence
+on student capacity, teacher strength, and model family under-explored. We have preliminarily tested self-RL
+specialist extrapolative generalization on Qwen3-235B-A22B on a smaller scale. In that run, we do not see the
+generalization limitation as minor as size scales.
+Public datasets make our comparisons inspectable, but do not reproduce the breadth or adaptive data selection
+of full post-training pipelines in frontier model development. Our OOD labels are relative to post-training data,
+not pretraining exposure. Broader training data from the real world and held-out evaluations with graded
+difficulty would test generalization under more demanding conditions.
+Mixed RL and </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>MOPD both combine component recipes without extensive tuning of reward balancing, mixture
+weights, or curricula (§ A.1). They may not establish each objective&#x27;s best achievable performance. However,
+we have tuned hyperparameters for single OPD and single RL recipes to ensure optimal performance. Given
+the much larger tuning space for Mixed RL and MOPD, we treat the current settings as out-of-the-box usage
+and still a fair comparison. We leave these additional tunings as further work.
+Our main findings on the relative performance of MOPD and mixed RL concern the tested LLM architecture
+and practical post-training tasks. At the algorithmic level, this ordering need not hold for simpler models and
+tasks with different generalization requirements, which we additionally discuss in § 9.2.
+Computational constraints prevent us from repeating every experiment with multiple sampling seeds. For </blockquote></details></li><li><strong>Contribution clarity — pages 21–22</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Training datasets and benchmark citations appear in § 3.3. Nemotron competitive-coding denotesnvidia/
+Nemotron-RL-coding-competitive_coding; DocQA denotesTongyi-Zhiwen/DocQA-RL-1.6K. Mathemat-
+ical reasoning comparisons use GSM8K, MATH, and DAPO (held-out set from training), AMC23 and
+AIME24/25. All evaluation benchmarks are checked to be held out from all training datasets.
+Table A2 summarizes generation configs in evaluations, i.e., budgets, sampling, and prompting. EvalPlus v0.3.1
+reports pass@1 under the protocol. Completed thinking blocks are removed before scoring; unclosed blocks are
+invalid.All generation (evaluation and rollouts in training) are thinking enabled in the experiments.
+21
+Table A2Evaluation configurations. Generation and input limits are in tokens; context limits include input and gener-
+ated tokens.
+Benchmark Max. generatedtokens Sampling and prompting
+GSM8K 8,192 </blockquote></details></li><li><strong>Contribution clarity — pages 24–25</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>For a fixed contexth, letp0(a|h) =π θ0 (a|h)be the base student policy andq(a|h)the fixed teacher. Define
+the score function and teacher log-ratio as
+S0(a, h) =∇θ logπ θ(a|h)| θ=θ0 , L(a, h) = log q(a|h)p0(a|h) .(D.1)
+Unless stated otherwise, expectations, variances, and covariances below are overa∼p0(· |h), and we suppress
+the context argument where convenient. LetA=R−E p0 [R]denote the reward advantage, with the reward
+24
+scale chosen so thatE p0 [A] = 0andVar p0 (A) = 1, analogous to advantage normalization in GRPO. The
+sampled-token OPD update direction and ideal on-policy RL gradient are
+gOPD(h) =E p0 [LS0], g RL(h) =E p0 [AS0].(D.2)
+Hereg OPD follows the direction of decreasing reverse KL, whilegRL follows the direction of increasing reward.</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +492,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

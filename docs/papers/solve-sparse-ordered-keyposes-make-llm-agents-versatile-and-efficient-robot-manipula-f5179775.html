@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>SOLVE: Sparse, Ordered Keyposes Make LLM Agents Versatile and Efficient Robot Manipulator</h1>
           <p class="hero-copy">Xiang Li, Hongyu Zhou, Ya-Li Li, Tao Li, Rui Zhang, Junjie Lai, Weihua Zhang, Shengjin Wang</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,480 @@
             <p>LLM agents have made remarkable progress in robot manipulation, yet they suffer from expensive inference, dense step-by-step control, and tool bottlenecks. We introduce SOLVE, a training-free, versatile and efficient agent policy: a multimodal LLM agent writes a sparse, ordered sequence of 6-DoF end-effector keypose...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The work presents a rigorous investigation into action granularity for LLM-based manipulation agents, supported by strong empirical results on multiple established benchmarks and hardware, detailed ablations, and sound methodology.</p>
+      <p>The authors clearly acknowledge that keyposes cannot provide continuous force or high-frequency tactile feedback required for certain contact-rich dynamics, and that inference latency limits the system to quasi-static manipulation environments.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-19T11:10:25.573907+00:00.</p>
+        <p>Coverage: 92948 of 92948 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>LLM agents have made remarkable progress in robot ma-
+nipulation, yet they suffer from expensive inference, dense
+step-by-step control, and tool bottlenecks. We introduce
+SOLVE, a training-free, versatile and efficient agent policy:
+a multimodal LLM agent writes a sparse, ordered sequence
+of 6-DoF end-effector keyposes per call, observes the result,
+and writes the next, while a motion planner interpolates
+between them. The agent decides the number and spacing of
+keyposes for both fast long-range motion and fine-grained
+manipulation. This granularity matches the sparsity of tele-
+operated manipulation: most demonstrations in DROID
+can be compressed into a few keyposes instead of dense
+actions. SOLVE grounds keyposes with sparse depth queries
+answered by noisy sources, such as multi-view triangulation,
+*Equal contribution. ‡Corresponding author.
+stereo, or monocular depth, and copes with </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>that noise itself.
+It also improves from execution feedback, reflecting on its
+own rollouts and distilling a few rules per task. SOLVE
+reaches state-of-the-art performance of 74.5% on RoboDojo
+and 84.5% on RoboLab, with only $1.7 per episode on aver-
+age, 12× less than previous dense-control agent policies. On
+a real robot, the same agent achieves an 88% success rate
+(75 of 85 episodes) over 16 challenging zero-shot tasks. Our
+project page is at https://serenos.github.io/solve-website.</blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>searched offline [19, 39], and feedback
+arrives only when the program returns, too late to correct a
+failed step.
+This raises a key question:what action granularity is
+appropriate for an agent policy?We compress 57,534 suc-
+cessful DROID episodes [ 34] into end-effector keyposes
+joined by straight lines (Fig. 1b), and find that over 91% of
+the travel lies on segments longer than 5 cm, and that a grasp
+or release needs only 6 keyposes instead of 96 recorded
+actions. We therefore hypothesize that, for an agent pol-
+icy, a sequence of sparse end-effector keyposes suffices for
+manipulation, in place of a dense stream of actions.
+We present SOLVE, a training-free framework in which
+a multimodal LLM agent writes sparse, ordered end-effector
+keyposes, and a motion planner [57] executes straight-line
+motions between them (Fig. 1c). Each keypose is an absolute
+6-DoF grasp-point pose with a </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>gripper command; one call
+specifies up to five keyposes, roughly one primitive such
+as approach, grasp, and lift, and the gripper actuates only
+upon arrival. The agent decides how many keyposes to use,
+how far apart, and how fast: a single keypose for a long
+free-space motion, and short, slow ones near contact. After
+each sequence, the agent inspects the outcome before pre-
+dicting the next one, so visual feedback enters its reasoning
+at every primitive rather than only at the checks a program
+anticipates.
+Because each sparse keypose is an absolute commitment,
+it must be metrically accurate. SOLVE therefore grounds
+keyposes throughsparse metric queries: the agent speci-
+fies the few pixels on which its next keypose depends, and
+a tool returns their 3D positions, each annotated with its
+measurement modality. In RoboDojo and RoboLab simula-
+tion, which provide no stereo cameras, the tool </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>triangulates
+each queried pixel across multiple views by epipolar match-
+ing, and falls back to monocular depth estimated by Depth
+Anything 3 [42], scaled by the known table height, when
+no multi-view match is found; on the real robot, it directly
+uses depth from FoundationStereo [58] on a stereo infrared
+camera. Over multiple rounds of keypose reasoning, the
+agent adapts to the resulting depth noise by itself. On diffi-
+cult tasks, the agent further improves from its own execution
+feedback without training: it reflects on rollouts from layouts
+disjoint from evaluation, and consolidates the notes from sev-
+eral rounds into at most five bounded rules per task, which
+are provided to it at test time.
+Since no component of SOLVE is trained, and key-
+poses live in end-effector space while the planner resolves
+embodiment-specific execution, the same agent deploys on
+different robots without </blockquote></details></li><li><strong>Contribution clarity — pages 3–4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Why keyposes suffice.We first measure how far demon-
+strations compress into keyposes joined by straight lines.
+Keeping the first and last poses and every gripper event (a
+3
+0.5 1 2 3 5
+Tolerance (cm)
+2
+5
+10
+20
+50
+100
+200
+56 @ 25 Hz
+11×
+96 @ 15 Hz
+16×
+(a) Outputs per grasp / release
+0.5 1 2 3 5
+Tolerance (cm)
+50
+75
+100
+92.7
+91.3
+(b) % travel on segments ≥ 5 cm
+RoboDojo keyposes DROID keyposes recorded actions
+Figure 3.Demonstrations compress into a few straight-line
+keyposes, in simulation (RoboDojo) and on real robots (DROID).
+grasp or a release), we simplify position (interpolated lin-
+early) and orientation (by slerp) jointly with Ramer–Douglas–
+Peucker [16], adding the farthest frame as a keypose until
+every frame lies within a tolerance. We apply it to Ro-
+boDojo&#x27;s teleoperated demonstrations and to 57,534 success-
+ful DROID episodes [ 34], which human operators teleop-
+erated on </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>real Franka arms. Both compress alike (Fig. 3).
+A grasp or release spans a median of 56 recorded actions
+on RoboDojo (25 Hz) and 96 on DROID (15 Hz), as many
+as a policy imitating them at the recording rate must out-
+put; at 2 cm / 10◦ it needs only 4.9 and 6.0 keyposes, 11×
+and 16× fewer, and a DROID episode shrinks to a median
+of 13 keyposes, about one per second. Over 91% of the
+travel lies on segments longer than 5 cm, and on DROID this
+share stays within 88–95% for every instruction verb. The
+segments are genuinely straight: at 1 cm, 92.6% of DROID
+travel lies on segments whose path is at most 1.11 times their
+chord. A short sequence of absolute targets thus describes
+most manipulation, and the dense motion can be left to the
+planner.
+Sparse, ordered keyposes.A keypose of arm a∈ Ais
+a target for its observed state (T at , gat ), ka = (p a,θ a, ga):
+the world-frame position pa ∈R 3 </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Placing keyposes requires metric 3D grounding, but only at
+a few task-relevant points, not dense scene depth. Through
+query points, the agent selects pixels Q={(c j, uj)}j
+needed for its next keypose, such as a cup rim or a socket
+hole, and Φ returns their world points Xj (Eq. (2)). The
+tool uses calibrated RGB views in simulation with no stereo
+cameras, as described below, and additionally the stereo
+depth of the wrist camera on hardware (Sec. 4.1).
+Epipolar matching.We triangulate each query pixel by
+calibrated two-view matching along its epipolar line. To
+accommodate the large viewpoint and scale differences be-
+tween head and wrist cameras, we evaluate depth hypotheses
+using plane-induced patch warping and normalized cross-
+correlation rather than comparing fixed image windows. This
+directly matches the agent-selected pixel without requiring
+it to be a detected keypoint or computing </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>a dense disparity
+map. We first try the other current cameras, then recent
+wrist frames with stricter acceptance thresholds to account
+for scene motion. A point is accepted only when the match
+passes confidence, uniqueness and texture checks; otherwise,
+we use the depth model fallback below. Implementation
+details and comparisons with feature matching are provided
+in the supplementary material.
+Depth model fallback.When triangulation fails,e.g., on
+textureless surfaces or points visible in only one camera,
+the tool uses depth predicted by Depth Anything 3 [ 42]
+from all current views and their camera calibration. We
+correct the scale per view using reference depths obtained by
+intersecting table-pixel rays with the known table plane. The
+model runs once per observation ot, shared by all queries;
+its depth is accurate to a centimeter but smooths edges and
+thin parts.
+Telling the agent </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The keypose interface, the executor and the queries are
+shared by all tasks and robots. Task-specific knowledge
+enters only through the two optional inputs of Eq. (1), the
+guideGand the experience notesE.
+Task guides.Where a benchmark provides demonstrations,
+a guide G explains one demonstration of the task in text and
+keyframes. The LLM writes it offline from the demonstra-
+tion&#x27;s grasp-point trajectory and camera frames, following a
+fixed structure: the demonstration&#x27;s stages and its hard parts,
+and then for each stage its goal, the moves as performed
+in move eef values, the grasp geometry, a check that tells
+when the stage is done, and head and wrist keyframes where
+the text cites them. Every statement is tagged as general,
+such as which arm grasps which part of an object and in
+what order, or as specific to the demonstrated layout, such
+as its coordinates; A guide thus conveys a </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>strategy in the
+agent&#x27;s own action space rather than a trajectory to replay,
+since object poses differ in every evaluated layout. Tasks
+without demonstrations, such as those of RoboLab and the
+real robot, run without a guide (G=∅).
+Self-evolution notes.Experience notes E let the agent im-
+prove on a task from its own execution feedback, without
+parameter updates. On layouts that do not overlap with the
+evaluation layouts, the agent runs R rollouts of a task one
+after another. After each one, with its history hm still in
+context, it is told whether it succeeded, shown the task&#x27;s
+current notes, and answers with one more tool call zm,
+update experience: a short summary of why the roll-
+out succeeded or failed, and operations that add, update or
+delete notes. The prompt asks only for lessons that decided
+the outcome of the task or of a sub-step, stated with the
+situation in which they hold </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>rather than with coordinates,
+and requires any lesson that adds verification, retries or extra
+motion to bound it in attempts or steps, since the step bud-
+get tmax ends most failed episodes. A note set N holds a
+bounded number of short notes, each with a few frames.
+Merging into bounded rules.Raw notes vary from one
+writing run to the next, and their effect depends on what each
+run happens to write (Sec. 4.3); notes that urge the agent to
+verify or to be careful make it run out of steps. We therefore
+write S note sets N (1), . . . ,N(S) independently, each from
+its own R rollouts, and merge them with one LLM call M
+per task,
+Etask =M
 
-        <ul></ul>
+N (1), . . . ,N(S),|E task| ≤L,(3)
+where M sees each set&#x27;s final notes together with the out-
+come and summary of all RS rollouts, and keeps only
+lessons that at least two rollouts support, citing them. Each
+rule takes the form &quot;Whensituation:action&quot; </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>23.9/30.8
+Awomo-0.5 W AM 30.9/37.7 16.8/22.9 33.5/39.6 26.8/40.4 41.2/42.3 22.9/24.1 29.6/35.3
+VPP2 [25] W AM 46.4/52.1 12.6/20.6 35.2/43.0 37.0/56.3 55.6/56.0 4.1/4.6 32.3/39.3
+GPT-6 Astra (RoboProbe) [69] Agent 32.7/35.3 28.3/31.4 4.0/12.7 8.2/21.4 38.7/43.0 31.0/34.4 22.5/29.0
+HexaShell [19] Agent 38.0/43.3 31.0/35.1 32.0/41.2 31.5/42.9 81.0/84.5 55.2/58.0 46.9/53.2
+PyRUA-Lean [55] Agent 45.3/50.5 41.0/46.1 38.2/44.8 43.8/54.3 68.3/68.4 58.2/60.6 50.4/55.3
+GO-3 Nano Preview Agent+W AM 43.0/45.9 24.3/27.0 76.0/78.7 53.5/68.2 63.7/64.5 55.2/61.7 56.4/61.9
+SOLVE † Agent 56.7/60.6 50.0/53.2 60.0/65.6 40.0/56.696.7/96.757.5/59.6 61.5/67.1
+SOLVE + experience† Agent 59.2/63.0 55.9/59.0 72.5/75.3 46.2/61.5 91.2/92.4 72.5/74.1 68.0/72.9
+SOLVE + experience, Astra‡ Agent61.7/66.5 64.4/67.3 81.5/83.6 61.0/72.794.3/94.8 72.8/76.5 74.5/78.9
+Table 1.RoboDojo-Sim.Success rate / Score per dimension </blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>RoboDojo.In the official evaluation (Tab. 1), SOLVE
+with experience notes and GPT-6 Astra reaches 74.5%, 18.1
+points above the best entry, GO-3 Nano Preview (agent with
+6
+Method Type Simple Mod. Compl.All
+π0.5 [1] VLA 29.7 31.5 13.5 28.0
+HiDream-O1 VLA 43.1 37.7 32.9 39.9
+BiMind v0.5 VLA 51.6 52.6 32.4 49.2
+Cosmos3-Nano W AM 40.6 35.4 25.3 36.8
+FLUX 3 Action W AM 49.1 39.2 28.2 42.9
+Lakeside LWM 57.6 44.1 42.4 51.0
+V oLo‡ Agent 32.7 25.6 17.6 28.2
+Cosmic‡ TAMP 46.6 40.0 31.8 42.3
+SenseNova-RoboRSI [52] Agent 59.4 56.2 50.6 57.1
+SOLVE Agent 81.6 79.0 75.3 79.8
+SOLVE + experience Agent85.0 84.6 82.4 84.5
+Table 3.RoboLab.Success rate (%) on the 120 tasks by difficulty
+tier. SOLVE: five episodes per task. ‡Observes depth.
+a world-action model), and 24.1 above the strongest coding
+agent, PyRUA-Lean [55]. It leads in every dimension, while
+GPT-6 Astra (RoboProbe) drives the same model step </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>by
+step to 22.5%: the 52.0-point gap comes from the agent, not
+the model. The margins are largest where learned policies
+must generalize: 61.7 and 64.4% on standard and random-
+ized Generalization, 15.3 and 23.4 points above the best
+entries, and 72.8% on Open, which has no demonstrations
+and where no VLA or world-action model exceeds 22.9%.
+Its text history tracks what it has seen and done, giving
+94.3% on Memory. Precision rises from 4.0% for the step-
+wise agent to 81.5%, ahead of GO-3 Nano Preview (76.0%),
+as each keypose lands on a measured point.
+With the cheaper GPT-6.1 Sol (mean of two runs, five
+episodes per task), SOLVE reaches 61.5% without notes and
+68.0% with them, both above every leaderboard entry.
+Efficiency.Averaged over RoboDojo and RoboLab at list
+prices, SOLVE costs $0.5 per episode with GPT-6.1 Sol and
+$1.7 with GPT-6 Astra, 42 × and 12× less than the $21.1
+of GPT-6 </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Astra Direct [56], a step-wise agent whose cost is
+public for 50 RoboDojo episodes. On these, SOLVE (Astra)
+succeeds in 74% of them instead of 26% with 36 instead of
+154 model calls per episode.
+RoboLab.On RoboLab (Tab. 3), without guides or any
+change beyond the robot&#x27;s constants, SOLVE succeeds in
+84.5% of the episodes, 27.4 points above the best entry,
+SenseNova-RoboRSI [52], which uses GPT-6 Astra directly
+as the policy; its first rollout without notes already reaches
+79.8%. The gap widens from 25.6 points on simple to 31.8
+on complex tasks: SOLVE loses only 2.6 points between
+them, the other methods 8.8–20.9. Self-evolution improves
+16 of the 30 tasks that the first rollout found hard (28 more
+successes); the rest fail on large or rounded objects that slip
+from the gripper, or on the step budget.
+Real robot.SOLVE succeeds in 75 of 85 real-robot
+episodes (88%) and completes each of </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the 16 tasks at least
+once (Tab. 4), with 21.9 model calls and 6.6 minutes per
+Task family Tasks Success Calls Keyposes Min
+Long-Horizon 3 15/15 20.3 18.3 4.8
+Precision 2 7/10 19.3 14.3 5.1
+Memory 1 5/5 15.0 12.0 3.8
+Open 5 22/25 24.0 119.6 7.9
+In-context 2 10/10 25.0 40.0 8.7
+Gomokuvs. human 2 10/10 27.0 74.5 10.1
+Shirt folding 1 6/10 17.0 26.0 3.5
+All 1675/8521.9 57.3 6.6
+Table 4.Real UR12e, zero-shot. Successful episodes, and model
+calls, keyposes and minutes per episode.
+Variant G P LH M O Avg Calls
+GPT-6 Astra
+(RoboProbe) [69] 32.7 4.0 8.2 38.7 31.0 22.9 154.6
++ Sparse Keyposes 40.0 32.5 37.5 92.5 45.0 49.5 31.9
++ Query Point 56.7 60.0 40.096.757.5 62.2 35.2
++ Notes (SOLVE)59.2 72.5 46.291.272.5 68.334.1
+Table 5.Ablations on RoboDojo. SR (%) per dimension; G is the
+standard Generalization split. Calls: model calls per episode.
+episode. It again sets the keypose density itself: </blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 5 adds the components of SOLVE one at a time to
+GPT-6 Astra (RoboProbe) [69].
+Sparse keyposes.Replacing its step-wise end-effector ac-
+tions with sparse keypose sequences, run by our executor,
+while still estimating targets from the RGB images, raises
+the average success rate from 22.9 to 49.5%. It gains most on
+Memory (38.7 to 92.5%), Long-Horizon (8.2 to 37.5%) and
+Precision (4.0 to 32.5%), where the step-by-step baseline
+runs out of steps before finishing.
+3D queries.Measuring targets with query points
+raises it to 62.2% at about the same cost, mostly where
+a centimeter matters: Precision rises from 32.5 to 60.0%
+and standard Generalization from 40.0 to 56.7%. Offline,
+7
+5 10 20 50 100 200 400
+Keyposes per demonstration (2 cm / 10 )
+2
+5
+10
+20
+50
+100
+200
+400Keyposes per episode (agent)
+match and pick
+from conveyor
+fasten screws
+Spearman  = 0.90
+success  3/5
+success  2/5
+Figure </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>5.Keyposes written by SOLVEvs. keyposes a demon-
+stration needs, for the 34 RoboDojo tasks with demonstrations.
+1 3 5
+Keyposes allowed per call
+0
+25
+50
+75
+100
+69.8 67.8 68.2
+(a) Success rate (%)
+1 3 5
+Keyposes allowed per call
+0
+20
+40
+60 56.6
+36.2 33.7
+(b) Model calls / episode
+Figure 6.Keyposes per call.(a) Success rate and (b) model calls
+per episode against the keyposes allowed permove eefcall.
+on 1,182 queries of the Precision tasks with simulator depth
+as reference, intersecting a pixel&#x27;s ray with the table errs by
+51.6 mm (median) and object silhouettes by 20.0 mm, while
+epipolar matching errs by 4.6 mm on the 37% of pixels it
+accepts; on holes, where silhouettes fail, it is about ten times
+more accurate (2.8vs. 36.4 mm ondeposit coin). Online,
+triangulation and the Depth Anything 3 fallback raise the
+share of successful episodes from 55.5% with silhouettes
+alone to 59.8%, on par </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>with simulator depth.
+Experience notes.Merged notes raise the average to
+68.3% at no extra cost, mainly on Open (+15.0), Precision
+(+12.5) and Long-Horizon (+6.2). Raw notes add only 3
+points in two independent writing runs, and their gains de-
+pend on what each run writes; notes that urge more verifi-
+cation make the agent run out of steps or give up. Merging
+three runs into at most five bounded rules per task removes
+such losses; on RoboLab, self-evolved notes likewise raise
+success from 79.8 to 84.5% (Tab. 3).</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>An LLM agent does not need dense, step-by-step control to
+manipulate. Teleoperated demonstrations compress to a few
+keyposes per grasp or release, and SOLVE lets a multimodal
+LLM agent write such keyposes directly, grounds them with
+sparse metric queries, and refines them with notes from its
+own rollouts, without training. SOLVE reaches 74.5% on
+RoboDojo and 84.5% on RoboLab, ahead of every leader-
+board entry, at $1.7 per episode, and 88% over 16 zero-shot
+real-world tasks. Sparse, ordered keyposes are an effective
+and economical interface between LLMs and robot control.
+Limitations.Some real tasks require force or continuous
+feedback that keyposes cannot provide, and each model call
+takes seconds; a next step is to combine keyposes with a
+learned low-level policy for contact-rich segments.
+8</blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>notes per setN ≤10,≤110 words,≤2 frames
+WritingS= 3sets×R= 5rollouts
+Task rulesE task L= 5at most,≤70 words,≥2 rollouts
+General rulesE gen 8,≤60 words,≥5 tasks
+Table 6.Settings of SOLVE, shared by all tasks.
+more than 10 s is refused and has to be split. wait returns
+camera keyframes recorded while it held the arms, and can
+end early once the scene has stopped moving.
+Writing and evaluation layouts.On both RoboDojo and
+RoboLab, experience notes are written only on layouts that
+differ from the evaluation layouts, then merged and frozen
+before evaluation, so no evaluation layout is seen while writ-
+ing notes. Thefirst rollouton RoboLab (Sec. 4.2) is the
+evaluation without notes; the self-evolved notes are written
+on other layouts and then used to evaluate the same evalua-
+tion layouts again.
+Evaluation protocols of the main tables.The rows of
+Tab. 1 follow two protocols. The row with </blockquote></details></li><li><strong>Contribution clarity — pages 12–13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>GPT-6 Astra is
+the official evaluation run by the RoboDojo team on seed 3,
+a hidden seed chosen by the organizers, with 50 episodes
+per task and 2,100 in all; the rows with GPT-6.1 Sol are
+the mean of two independent runs on seeds 0 and 1, five
+episodes per task. As on the leaderboard, Average first
+averages Generalization over its standard and randomized
+splits, then averages the result with the other four dimen-
+sions. Table 5 keeps only the standard Generalization split
+and averages its five columns, so the same configuration has
+slightly different averages in the two tables: 22.5vs. 22.9%
+for GPT-6 Astra (RoboProbe), 61.5vs. 62.2% for SOLVE
+1
+without notes, and 68.0vs. 68.3% with the frozen merged
+rules. The single-factor analyses, namely the online compar-
+ison of depth sources (Sec. 4.3), Fig. 6 and the evaluations
+of Fig. 7, use single runs on seed 0 and report the share of
+its </blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>queried pixel
+itself and warps the window by the plane-induced homogra-
+phy, which absorbs the differences in viewpoint and scale.
+Where it answers, it is accurate to millimeters.On all
+1,182 query pixels of the Precision tasks (Tab. 7), epipolar
+matching answers 37% of the pixels, using the other cameras
+and the wrist frames of the last six observations, at a median
+error of 4.6 mm; two thirds of its answers lie within 1 cm.
+This is about four times more accurate than measuring object
+silhouettes (20.0 mm) and ten times more than intersecting
+the pixel&#x27;s ray with the table (51.6 mm). The gap is largest
+on holes, where a silhouette has no surface to measure: 2.8
+vs. 36.4 mm ondeposit coin. Past wrist frames raise the
+coverage from 24% to 37% at no loss of accuracy, since a
+moving wrist camera provides new baselines for free.
+Where it does not, the tool falls back and says so.Pixels
+on </blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>runs are public [ 56], ten tasks on seed 0 (41 standard and
+9 randomized episodes). One of them, layout 4 ofimitate
+sorting sequence, never starts because the simulator marks
+it unstable, so every configuration is evaluated on the same
+49 episodes. Unless stated otherwise, the configuration is
+that of the paper: GPT-6.1 Sol at effort xhigh, at most five
+keyposes per call, task guides, and the frozen merged rules,
+task and general, of every task. All configurations of Tab. 9
+run in the same batch, including the default SOLVE configu-
+ration, and are compared with it episode by episode (exact
+McNemar test). The subset leans toward Long-Horizon (20
+of 50 episodes) and has one task each from Precision, Mem-
+ory and Open. With 49 episodes, only large differences can
+be resolved: two configurations must differ by about ten
+episodes to be statistically distinguishable.
+Guides and </blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>notes.Removing either the guide or the notes
+costs six episodes (33 to 27), and removing both costs 14
+(p= 0.009 ). The two inputs are thus partly interchangeable:
+without notes, the guide adds 8 episodes (19 to 27), and with-
+out the guide, the notes add 8 as well, while together they
+add 14. Both convey how to approach the task, the guide
+from a demonstration and the notes from the agent&#x27;s own
+rollouts, so either one recovers much of what the other pro-
+vides. Without either, SOLVE still solves 19 of 49 episodes
+with GPT-6.1 Sol, compared with 13 of 50 for the step-wise
+GPT-6 Astra Direct with the stronger GPT-6 Astra.
+Reasoning effort.Lowering GPT-6.1 Sol&#x27;s effort from
+xhigh to high or medium lowers the cost per episode by
+8% and 22%, while success changes only within the noise
+of 49 episodes.
+Another model.With the same prompt, tools, guides and
+notes, Gemini 4 Argon (at high, the </blockquote></details></li><li><strong>Contribution clarity — page 15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Setup.The setup follows Sec. 4.1: a UR12e with a Robo-
+tiq 2F-85; a wrist Orbbec Gemini 335Lg and a fixed third-
+person Intel RealSense; the same agent, tools and executor
+as on RoboDojo; wrist stereo depth and cross-camera trian-
+gulation; and no pre-collected demonstrations, guides, notes
+or task-specific code. For drawing, the cap nmax is raised
+from five to 30 keyposes per move eef call, which long
+strokes need; the portrait instruction states this cap explicitly.
+Each task is given as one natural-language instruction. When
+a task involves a person, the agent lets the person act with
+wait and sees the frames recorded meanwhile. Success is
+verified by a person against a fixed criterion per task, such
+as a stable four-level stack, a fully seated workpiece or five
+marks in a row, and confirmed on the final camera frames; 75
+of the 85 episodes succeed (Tab. 4). Whether a task ran </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +546,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

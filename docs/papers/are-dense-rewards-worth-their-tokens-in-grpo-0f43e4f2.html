@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>Are Dense Rewards Worth Their Tokens in GRPO?</h1>
           <p class="hero-copy">Vikash Singh, Weicong Chen, Debargha Ganguly, Yanyan Zhang, Mohsen Hariri, Sreehari Sankar, Wang Yang, Chaoda Song, Alexander Nemecek, Osama Zafar, Yuting Shao, Kai Ye, Biyao Zhang, Xinpeng Li, Shouren Wang, Erman Ayday, Jing Ma, Sanmukh Rao Kuppannagari, Vipin Chaudhary</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,416 @@
             <p>RLVR trains language models to reason by rewarding correct final answers. A widely used algorithm, group-relative policy optimization (GRPO), gives every token of a solution the same credit, so dense process rewards have been proposed to credit intermediate steps, for example with a Monte-Carlo reward that scores ea...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The study provides clear, highly controlled, and transparently executed experimental evidence directly addressing critical evaluation discrepancies in LLM reinforcement learning.</p>
+      <p>The work explicitly documents limitations, including restricted model sizes (up to 4B), reliance primarily on mathematical reasoning tasks with numeric answers, specific heuristic adaptations of external dense-reward baselines, and the fading of prompt selection advantages at longer horizons (2B tokens).</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-19T11:07:28.356882+00:00.</p>
+        <p>Coverage: 273543 of 273543 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>RLVR trains language models to reason by rewarding correct final answers. A widely used algorithm, group-
+relative policy optimization (GRPO), gives every token of a solution the same credit, so dense process rewards
+have been proposed to credit intermediate steps, for example with a Monte-Carlo reward that scores each step
+by sampling continuations from it. Comparing such a reward with GRPO per training update, or vetting it with
+a gradient test on a single batch, leaves out what it costs: in our setting, the continuations alone take 91% of
+all generated tokens. We introduce a matched-compute protocol that gives every training intervention the same
+budget, measured in both generated tokens and training GPU-hours, and tests it in preregistered studies with
+controls for side effects. Across 1,668 runs on six models, we find that matching compute reverses the ranking. On
+Qwen2.5-1.5B, the </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Monte-Carlo reward leads standard GRPO per update, yet ends 14.3 percentage points lower
+at equal tokens and 7.8 points lower at equal training time, and none of four dense-reward variants outperforms
+GRPO even when given as much training time. A per-token gradient test orders these rewards as training does
+but overestimates each by one to two points, as much as the gains it is meant to detect. In contrast, training on
+the prompts whose predicted success is nearest 1/2 improves accuracy at matched compute, by 1.7 points on
+Qwen3-0.6B and 0.8 on Qwen2.5-1.5B. These gains replicate on fresh seeds and unseen problems, and a simple
+rule, that the candidate prompts are predicted to fail more often than not, predicted where they appear in five of
+six preregistered tests. The protocol also measures what such gains are worth: they come early in training, and
+standard GRPO with twice the initial </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>dense reward that passes the gradient test still
+improves GRPO once its compute is counted, and if not,
+where the generated tokens should go instead.
+Our approach.We compare training interventions at
+matched compute: every method gets the same budget, mea-
+sured on the same runs in generated tokens, including contin-
+uations and discarded samples, and in training GPU-hours,
+broken down by training stage. We apply this protocol
+to two interventions that spend compute in opposite ways.
+Dense rewardsspend generated tokens to improve each up-
+date, whereasprompt selectionspends one forward pass
+over candidate prompts to choose those whose predicted
+success is near 1/2, since a group whose completions are all
+correct or all wrong produces no update. We reimplemented
+the GRPO trainer and ran 1,668 runs (1,468 GPU-hours)
+on six Qwen and Llama models. Because the gains we
+expected were small, </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>comparable to the variation between
+random seeds, wepreregisteredeach study, i.e., fixed its
+hypotheses, primary comparisons, and equivalence margins
+in a written plan before running it. Configurations compared
+within a study share prompts and evaluation samples under
+each seed, so each seed yields a paired difference. Controls
+separate an intervention&#x27;s intended effect from its side ef-
+fects: random choice among the same candidate prompts
+(for a faster pass through the prompt stream), a baseline
+with a retuned learning rate (for an under-tuned baseline),
+and a strict verifier (for drift in what the reward accepts).
+Findings.Our metric is the accuracy of sampled solutions
+to held-out MATH problems (pass@1), and we report dif-
+ferences in percentage points.
+(1) Matching compute reverses the ranking.The Monte-
+Carlo reward leads outcome-only GRPO at equal up-
+dates but ends 14.3 points </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>behind at equal tokens and
+7.8 behind at equal training time, in every seed. Even
+given as much training time as outcome-only GRPO,
+none of the four dense-reward variants we tested shows
+a gain (Figure 3a).
+(2) Gradient tests rank but cannot certify.Per generated
+token, the efficiency test orders the Monte-Carlo vari-
+ants as training does, yet it overestimates the accuracy
+reached with every reward we checked by one to two
+points, as large as the gains we measured.
+(3) Choosing which prompts to train on yields a gain that
+the protocol confirms and explains.Training on the
+candidate prompts whose predicted success is nearest
+1/2 improves accuracy by 1.7 points on Qwen3-0.6B
+and 0.8 on Qwen2.5-1.5B at equal tokens, and by 1.0
+and 0.5 at equal training time (exploratory). Both gains
+replicate on fresh seeds and on1,543 unseen MATH test
+problems, and random choice among the same </blockquote></details></li><li><strong>Contribution clarity — pages 2–3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>candi-
+dates does not reproduce them. The gain appears where
+the candidates are predicted to fail more often than not,
+a rule that held in five of six preregistered tests, and
+outcome-only GRPO with twice the initial learning rate
+Are Dense Rewards Worth Their Tokens in GRPO?
+comes within half a point of it.
+(4) A lenient verifier changes what training optimizes.With
+a verifier that also accepts answers outside \boxed{},
+runs gradually stopped boxing their answers. A strict
+verifier removed this drift without lowering accuracy.
+Our contributions are a matched-compute protocol for eval-
+uating RL training interventions, whose trainer, preregis-
+trations, and run records we release (Section 2), and two
+case studies in which the protocol rejects one intervention
+and confirms another (Sections 3 and 4). We also character-
+ize exactly when a dense reward&#x27;s update on a fixed batch
+equals some </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Models and recipe.Resolving small effects takes many
+paired seeds, so we train six small models: Qwen2.5-1.5B-
+Instruct (Qwen Team, 2024; Yang et al., 2024) with comple-
+tions of up to 380 tokens, and Qwen3 0.6B, 1.7B, and 4B in
+non-thinking mode (Yang et al., 2025) and Llama-3.2-1B-
+and 3B-Instruct (Grattafiori et al., 2024) with completions
+of up to 768 tokens. The training pool consists of MATH
+problems with numeric answers (Hendrycks et al., 2021),
+so that the verifier&#x27;s answer check is well defined. It uses
+levels 4–5 in the dense-reward studies and levels 3–5 in the
+prompt-selection studies, except those that test level 5 or
+levels 1–2 alone. Each training iteration uses 8 prompts
+with 8 completions each and takes one on-policy Adam step
+at learning rate 10−6, without ratio clipping, sample reuse
+(except in the reuse variants), or a KL penalty.
+Two budgets.Generated tokens and </blockquote></details></li><li><strong>Contribution clarity — pages 3–4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>training time can rank
+methods differently (Section 1), so we set both. Thetoken
+budget B counts every token generated during training, in-
+cluding continuations and the groups that dynamic sampling
+Are Dense Rewards Worth Their Tokens in GRPO?
+discards; a run ends once it has generated B tokens. A
+preregistered rule set B for each model to the number of
+tokens that the k= 4 Monte-Carlo reward generates in 48 it-
+erations (B= 12.25 M for Qwen2.5-1.5B; Section C.1 lists
+the others). Even with the most expensive reward, training
+thus makes about 50 updates.Training time, in GPU-hours,
+counts every training stage of a run: prompt scoring, gener-
+ation, credit computation, the update, and the weight sync,
+but not evaluation or logging. To compare at equal training
+time, we compare the runs of one study, on one GPU type,
+at the time the faster configuration takes to reach B. We
+also report </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>every comparison at an equal number of updates,
+the comparison we argue against.
+Metric.We measureaccuracy, the quantity that training
+and the gradient tests target: the fraction of 8 comple-
+tions, sampled at temperature1, that the verifier marks cor-
+rect (pass@1), averaged over 200 held-out numeric-answer
+MATH test problems. We take it from the first evaluation
+at or after the budget B, without selecting checkpoints. We
+report differences in accuracy in percentagepoints; figure
+axes show them as fractions (0.01is one point).
+Preregistration and statistics.Before its runs, each study
+fixed in a plan file its hypotheses, its primary contrasts, its
+Holm families, and its equivalence margin ( ±2 points, or
+±1 in four studies on Qwen2.5-1.5B). We report means with
+95% paired-t intervals over seeds in brackets. We label each
+claimprimary(preregistered, with p-values adjusted for
+multiple </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>comparisons by Holm&#x27;s method),secondary(pre-
+registered, unadjusted), orexploratory(not preregistered,
+marked †). To show that two configurations are equivalent
+within a margin, we use two one-sided tests (TOST). A
+crossed bootstrap over seeds and test problems checks every
+primary contrast. Tables 3 and 4 list every contrast, and
+Section C reports every secondary and exploratory analysis.
+Verifier.The verifier defines the reward, so a lenient one can
+change what training optimizes. The default verifier credits
+the boxed answer, or the last number in the completion when
+no answer is boxed; the strict verifier credits only boxed
+answers. Runs trained with the default verifier can drift away
+from boxing their answers, which can bias a comparison
+in either direction. The strict verifier gives no reward for
+unboxed answers and so rules out this drift; studies marked
+&quot;strict&quot; train with it.</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Per generated token, the Monte-Carlo reward is far behind.
+At k= 4 , continuations take 91% of the generated tokens,
+so by the time the token budget B is used up, training with
+it has made 50 updates and outcome-only GRPO 584. Its
+accuracy at B is 14.3 [12.7,16.0] points lower ( n= 5 ,
+Holm p= 5×10 −5), and 14.9 [14.0,15.8] points lower on
+twelve fresh seeds (Figure 2b). The deficit recurs on Qwen3
+0.6B, 1.7B, and 4B (8.0, 9.1, and 10.0 points; n= 3 each),
+on GSM8K ( 9.8), and with 768-token completions ( 6.6,
+n= 8).
+Per GPU-hour, it is behind too.Not all tokens cost the same.
+With the same generated tokens, training takes 0.14 hours
+on an H200 with the k= 4 reward and 0.43 with outcome-
+only GRPO. Outcome-only GRPO spends 61% of its time
+on updates, whereas the Monte-Carlo reward spends 73%
+of its time generating continuations, which the inference
+engine generates in large batches </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(Section D). Even when
+it stops at the reward&#x27;s training time, outcome-only GRPO
+leads by7.8 [6.8,8.8]points, in all twelve seeds †.
+Cheaper rewards lose less.The randomness of continuation
+sampling contributes only 4% of the second moment of
+the k= 4 update, so using fewer continuations should cut
+the cost while adding little noise. A preregistered study
+tests k= 1 , 2, and 4 on twelve fresh seeds. With one
+continuation per cut, which still spends 70% of the budget
+on continuations, the reward trails outcome-only GRPO
+by 6.8 [6.0,7.6] points and leads the k= 4 reward by 8.1
+[7.1,9.0] (both Holm p &lt;10−8, in all twelve seeds); k= 2
+falls in between (−11.2 [−12.4,−10.1]). Compared at their
+own training times, the k= 2 and k= 1 rewards trail by
+5.1 [4.0,6.2] and 2.2 [1.7,2.8] points, again in every seed†.
+Fewer continuations narrow the gap but do not close it.
+Reusing samples helps the </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>reward but not the baseline.
+Another way to lower the cost is to get more out of each
+sample. A VinePPO-style variant (Kazemnejad et al., 2025)
+uses value differences as advantages and, as in PPO, takes
+four clipped optimizer steps on each batch, and continuation
+reuse, adapted from SPO-tree and TreeRL (Guo et al., 2025;
+Hou et al., 2025), also trains on the continuations instead of
+discarding them (Table 16). In three-seed pilots, this reuse
+raises the k= 4 reward&#x27;s accuracy at matched tokens by7.7
+points (Holm p=.007 ) but lowers outcome-only GRPO&#x27;s
+by5.9(Section E).
+Even with as much training time as outcome-only GRPO,
+no variant shows a significant gain.The comparisons
+above stop when the faster configuration reachesB. A pre-
+registered study with 768-token completions therefore trains
+four variants beyond Tc, the training time that outcome-
+only GRPO needs to reach B (1.29 A100 </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>GPU-hours; 8
+seeds, strict verifier), and compares each with outcome-only
+GRPO at Tc (Holm over the four; Figure 3a, Section F).
+Two variants trail in every seed: the k= 4 Monte-Carlo
+reward by 3.3 [2.4,4.3] points (Holm p= 2×10 −4), and
+continuation reuse by 5.2 [4.1,6.3] (p &lt;10 −4), because
+its updates, which include the continuations, take 78% of
+its training time ( 45 seconds per iteration, against 6 for
+outcome-only GRPO). The VinePPO-style variant trails by
+1.1 [0.4,1.7] (p=.013 ). This deficit lies within ±2 points
+(TOST p=.005 ), its crossed interval reaches zero, and
+at the variant&#x27;s own, shorter training time it is even with
+outcome-only GRPO ( +0.3, secondary). The k= 1 re-
+ward&#x27;s deficit, 1.1 [−0.5,+2.8] (p=.15 ), is neither signifi-
+cant nor shown to lie within ±2. Given still more time, the
+k= 1 reward reaches outcome-only GRPO&#x27;s accuracy at B
+after 1.25T c on the mean </blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Per generated token, the efficiency test anticipates the re-
+versal.The k= 4 reward is 1.56× as efficient as outcome-
+only GRPO per update but only 0.145×[0.120,0.190] per
+generated token. Per token, the test ranks the three Monte-
+Carlo rewards as k= 1 (0.45×), k= 2 (0.27×), and k= 4
+(0.15×), the same order as training (Figure 2b). We had pre-
+registered this order, together with the prediction that every
+Monte-Carlo reward would trail outcome-only GRPO, and
+Are Dense Rewards Worth Their Tokens in GRPO?
+1.0 1.5 2.0
+Gradient efficiency per update, relative to outcome-only
+−0.03
+−0.02
+−0.01
+0.00
+0.01
+0.02
+0.03
+Δ accuracy vs outcome-only
+Outcome-only
+Critic reward (TD)
+Critic
+reward
+(baseline)
+Monte-Carlo, k = 1, 2, 4
+a Per update, the Monte-Carlo reward ranks first
+Training compared at equal updates
+0.1 0.2 0.5 1.0 2.0
+Gradient efficiency per generated token, relative to </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>cut (12 fresh seeds); green: the two critic forms (24 fresh seeds). In (a), outcome-only GRPO
+is interpolated to each reward&#x27;s update count (exploratory). Dashed line in (b): the heuristic extrapolation for a reward of that efficiency.
+Bars are95%CIs; the band marks±0.02.
+both predictions held. Because the three are about equally
+efficient per update (1.55 to 1.63×), this order follows their
+token costs, and what the test adds is the size of each deficit.
+But it overestimates every reward it rates.Whether a reward
+is worth training depends on the size of its effect, not only
+its rank. To turn efficiency into a predicted accuracy, we use
+a heuristic extrapolation, not a derived prediction: we sup-
+pose that a reward with per-token efficiency e reaches, after
+t tokens, the accuracy that outcome-only GRPO reaches
+after et tokens. This predicts 35.9%, 31.9%, and 27.5%
+accuracy at B for k= 1 </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>, 2, and 4; the rewards actually
+reach 34.3%, 29.9%, and 26.3%†. A learned critic tests the
+extrapolation where it is most favorable to dense rewards.
+Instead of sampling continuations, which dominate the cost
+of the Monte-Carlo reward, it predicts each prefix&#x27;s value
+with a ridge regression on the policy&#x27;s hidden states, refit
+each iteration on earlier rollouts; its forward passes and fits
+still add training time. Its temporal-difference (TD) form
+credits each segment with the change in predicted value,
+and its baseline form subtracts the predicted value from the
+final reward. Per token, the critic is 1.36×[1.20,1.62] as
+efficient as outcome-only GRPO in its TD form and 1.15×
+[0.97,1.39] in its baseline form. On 24 fresh Qwen2.5-1.5B
+seeds, both forms are equivalent to outcome-only GRPO
+within ±2 points (TOST, Holm p &lt;10−4). The TD form
+changes accuracy by−0.4 [−1.2,+0.3] points, and </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>test ranks the
+Monte-Carlo rewards as training does but overestimates all five
+rewards by0.8to1.8points, as large as the gains we measured.</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>dense-reward variant showed a gain, and prompt selection keeps most of its lead. (a)A
+preregistered study ran every configuration beyond the training time that outcome-only GRPO needs to reach the token budget B (dashed
+line). Curves show each configuration minus outcome-only GRPO at equal training hours (MATH L4–5, mean over seeds); open markers
+show where each configuration reaches B. Bars give the preregistered contrasts at the dashed line with 95% CIs, and the legend gives their
+means.(b)The prompt filters, and random choice among the filter&#x27;s candidates, minus outcome-only GRPO at equal training hours, up to
+the time the faster configuration takes to reach the budget (exploratory, H200 GPUs). Bands are95%CIs; the gray bands mark±0.02.
+accuracy by 1.7 [1.2,2.1] points over 54 seeds from four
+studies (and is higher in 42 of them), including a gain of 1.2
+[0.5,1.9] points in a </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>preregistered replication on 24 fresh
+seeds (Holm p=.003 ). On Qwen2.5-1.5B, the gain is
+smaller but holds in three preregistered studies (12, 24, and
+24 seeds; Holm p=.039 , .006, and .034); over all 60 seeds,
+it is 0.8 [0.4,1.1] points. The other four models show no
+significant gain on this pool (Figure 4a), and Section 4.2
+explains where the filter helps.
+It carries over to problems that no study had evaluated
+on.Every study evaluated on the same 200 test problems,
+and on them the crossed bootstrap interval for the Qwen2.5-
+1.5B gain reached zero each time, so we tested transfer
+directly. The last study on each model also scored, at B, the
+1,543 numeric-answer MATH test problems of levels 3–5
+that lie outside all evaluation sets, and the 1,319 GSM8K
+test problems. On these MATH problems, the filter gains
+0.8 [0.5,1.1] points on Qwen2.5-1.5B and 1.1 [0.6,1.5] on
+Qwen3-0.6B (Holm p </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>&lt;10−4 each), with crossed intervals
+excluding zero. On GSM8K, which neither configuration
+trains on, it gains1.1and1.3points (secondary).
+It comes from which prompts are chosen.Because it draws
+24 candidates per iteration and trains on 8, the filter also
+moves through the prompt stream three times as fast as
+outcome-only GRPO, which could help on its own. Random
+choice among the same candidates isolates this side effect.
+In preregistered primary contrasts, random choice trails the
+filter on both models where the filter helps: by 1.7 [0.5,2.9]
+points on Qwen3-0.6B (p=.008 , twelve fresh seeds), and
+on Qwen2.5-1.5B by 1.0 [0.4,1.6] (Holm p=.011 ) and
+again by 0.9 [0.3,1.5] on 24 fresh seeds (Holm p=.007 ).
+Random choice itself is equivalent to outcome-only GRPO
+within±2points on all three models tested.
+Most of it survives when training time is counted.Scoring
+the candidates costs a </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>forward pass, so the filter&#x27;s runs take
+9 to 14% longer to reach B. At equal training time, the filter
+still leads, by 1.0 [0.6,1.5] points on Qwen3-0.6B and 0.5
+[0.2,0.8] on Qwen2.5-1.5B† (Figure 3b); on the seeds of the
+Qwen3-0.6B replication alone, this lead is 0.4 [−0.1,+1.0] .
+A per-prompt success estimate carries the gain, and
+cheaper signals do not.Simpler rules test which part of
+the filter carries the gain. A history filter, close to GRESO
+(Zheng et al., 2025), uses the reward of each prompt&#x27;s most
+recent group and needs no forward pass. On Qwen2.5-1.5B,
+it gains 0.6 [0.1,1.1] points (Holm p=.035 , 36 seeds), also
+at equal training time, while the learned critic adds an early
+lead of 1.9 [1.6,2.1] points over it during the first half of
+the budget (secondary). On Qwen3-0.6B and 1.7B, filter-
+ing by MATH difficulty level gains nothing (+0.2, TOST
+p=.005 ), and DAPO&#x27;s dynamic </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>way
+(Table 8), so a short pilot run is enough to apply the rule.
+Preregistered tests confirm the account, including a direct
+Table 1. Preregistered tests of the account that prompt selection
+helps when the candidates&#x27; mean predicted success (Cand.) is
+below 1/2.Result: accuracy at B minus outcome-only GRPO, in
+points (24seeds,95%CIs), except athe gain on levels 1–2 minus
+the gain on levels 3–5 (24 and 18 seeds) and bthe filter aimed at
+p⋆ = 0.25 minus the filter aimed at 1/2. L5, L1–2: level-5 and
+level 1–2 pools. A check marks a prediction that held.
+Setting Cand. Predicted Result
+Qwen3-1.7B, L50.39gain✓+1.1 [+0.2,+2.0]
+Qwen3-0.6B, L1–20.79none✓−3.0 [−3.9,−2.0] a
+Llama-3.2-3B0.68none✓−0.4 [−1.0,+0.2]
+Llama-3.2-1B0.42gain×+0.4 [−0.1,+1.0]
+Qwen3-0.6B,p ⋆=0.25 0.42loss✓−2.8 [−3.6,−2.0] b
+Qwen2.5-1.5B,p ⋆=0.25 0.40loss✓−1.0 [−1.6,−0.4] b
+manipulation.Five of six preregistered tests agree </blockquote></details></li><li><strong>Contribution clarity — pages 8–9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>with it
+(Table 1). The two most direct tests hold the model and pool
+fixed and change only the filter&#x27;s target, to predicted success
+0.25, so that the filter moves training toward prompts harder
+than its candidates: on both models where the gain had
+replicated, it disappears. Two tests change the training pool:
+the filter helps on Qwen3-1.7B with level 5 (mean prediction
+0.39), although its crossed interval reaches zero, and not
+Are Dense Rewards Worth Their Tokens in GRPO?
+on Qwen3-0.6B with levels 1–2 ( 0.79). Two change the
+model family: it does not help on Llama-3.2-3B ( 0.68),
+as predicted, nor on Llama-3.2-1B ( 0.42), the one failed
+prediction. Because four of the five confirmed predictions
+are of no gain, the more common outcome, the two direct
+manipulations weigh most (Section B).
+Answer.Where candidates are predicted to fail more often than
+not. The filter helps significantly in </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>It is a head start that saves about a fifth of the token budget.
+The lead forms early: on Qwen2.5-1.5B, it peaks at 2.6
+[2.2,3.0] points at three-sixteenths of the budget ( 3B/16)
+and falls to 0.8 at B (Figure 5). On both models, the filter
+reaches outcome-only GRPO&#x27;s final accuracy with 0.78 of
+the token budget, and with 0.85 and 0.87 of its training
+time, including the time spent scoring candidates †. On
+Qwen3-0.6B, the gain also holds at pass@8, by0.9 [0.2,1.7]
+points, and at every test level, whereas on Qwen2.5-1.5B
+it shrinks as k grows† (Table 10). With longer training,
+outcome-only GRPO catches up. A preregistered study
+trained both Qwen3-0.6B configurations to twice the budget
+(strict verifier, 24 seeds): the filter leads by 1.9 [1.3,2.6]
+points at B but by only 0.5 [−0.5,+1.6] at 2B, which is
+equivalent to zero within±2points (TOSTp=.004).
+A retuned baseline gains about as </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>much, so the baseline
+sets the benchmark.A head start could also reflect a base-
+line that learns too slowly, so we retuned its learning rate.
+On Qwen3-0.6B, a preregistered study (strict verifier, 24
+seeds) doubled the constant learning rate of 10−6, which
+raised outcome-only GRPO&#x27;s accuracy by 1.9 [0.5,3.3]
+points (Holm p=.018 ); the faster baseline minus the
+filter is −0.03 [−1.3,+1.2] points, equivalent within ±2
+(TOST p=.002 ; Figure 6a). On Qwen2.5-1.5B, a dou-
+bled rate lowers both by about three points, and the filter&#x27;s
+gain holds ( 1.1, Holm p=.018 ). A rate that decays lin-
+early from 2×10 −6 to 0 at B keeps the faster early rise
+without that loss (Figure 6b). With it, outcome-only GRPO
+ends 0.5 [−0.3,+1.2] points below the filter at the constant
+rate (Holm p=.41 ; equivalent within ±2 but not shown
+within ±1), and the filter&#x27;s own gain under the schedule,0.2
+[−0.5,+0.9] , is </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Each lesson comes from a result that a cheaper protocol
+would have missed. (1)Count every generated token and
+every GPU-hour, and report updates alongside them.The
+Monte-Carlo reward ranked first at equal updates and last
+at equal tokens, and a critic&#x27;s small gain at equal tokens
+disappeared at equal training time. (2)Treat gradient tests
+as heuristics, not certificates.The efficiency test overesti-
+mated every reward it rated by one to two points, as large
+as the gains we measured. (3)Control for side effects.Ran-
+dom choice among the same candidates separated which
+prompts were chosen from how fast training moved through
+the prompt stream. (4)Test the mechanism, not only the
+method.The share of informative groups did not predict
+where prompt selection helped; the candidates&#x27; predicted
+success did, in five of six preregistered tests. (5)Retune the
+baseline.Doubling the initial learning </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +482,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>JustRUA: A Controlled Study of GPT-6 Robot-Use Agents</h1>
           <p class="hero-copy">Zefan Wang, Yufan Dang, Xuanwei Shi, Mingqi Gao, Cheng Yin, SikYuen Tam, Hanyu Liu, Yasheng Wang, Yaxi Lu, Songyang Zhang, Xin Cong, Yuan Yao</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,307 @@
             <p>GPT-6 Astra can drive a robot arm directly through a fixed harness, and scores of such robot-use agents on RoboDojo have risen quickly since. Reported systems differ in harness and test subset and often change several designs at once, so it is hard to tell which choices produce the gains. We take these designs apart...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The manuscript presents a rigorous, well-designed empirical investigation that isolates specific engineering variables in multimodal robot control, backed by clear ablations, thorough error analysis, and honest positioning of negative results.</p>
+      <p>The work acknowledges limitations clearly, including restricting tests to simulation on a single benchmark with one foundation model, evaluating a cumulative single-path sequence rather than a full factorial combinatorial grid, and higher weighting of randomized layouts compared to the official leaderboard protocol.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-19T11:11:23.240855+00:00.</p>
+        <p>Coverage: 93325 of 93325 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>GPT-6 Astra can drive a robot arm directly through a fixed harness, and scores of
+such robot-use agents on RoboDojo have risen quickly since. Reported systems
+differ in harness and test subset and often change several designs at once, so it is
+hard to tell which choices produce the gains. We take these designs apart and test
+them in one framework, along the harness around the model, the action interface,
+the reuse of experience and the scene geometry given to the model. A lean harness
+that keeps the full episode history and stops each motion early goes a long way.
+Reusing experience changes how the model acts but is not a free lunch, and scene
+geometry helps most, even when depth is predicted from RGB alone. JustRUA
+starts from the official L3 harness and keeps only what matters most. Even with no
+learned policy, self-improvement loop or task-specific tuning, this simple harness
+raises </blockquote></details></li><li><strong>Contribution clarity — pages 1–2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the score on the RoboDojo simulation benchmark substantially, from 29.7 to
+50.3.
+Figure 1: From the official L3 harness to JustRUA.Left, every design we tested, by axis, with its score on
+the evaluation set, 111 episodes that cover all 42 tasks. Right, the designs JustRUA keeps, in the order they
+were added. Each bar is one evaluation-set run, the ring its first-round subset of 42 episodes, and the dashed
+line the cost of one first-round episode, a lower bound that assumes all cacheable input hits the cache. Reusing
+experience draws on the tasks being scored, so none of its forms is kept, whatever the score.
+1
+arXiv:2611.16009v1  [cs.RO]  11 Nov 2026
+Preprint</blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>model.
+If the harness matters this much, the gains reported by recent systems are hard to read. These systems
+start from different harnesses, run on different subsets of the benchmark with different budgets, and
+often change several parts of the design at once. A reader who sees a higher score cannot tell whether
+it comes from the new component, from the loop it was added to or from the episodes it was measured
+on. Reproducing each system in full would carry these differences over. We instead take the designs
+apart and test them on one testbed and one evaluation set, changing as little as we can between runs.
+We start from the official L3 harness and group the designs that recent systems add along four axes
+(Figure 2): the harness around the model, the action interface, the reuse of experience from other
+episodes and the scene geometry in each observation. Three tools keep the </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>carries the robot&#x27;s own
+grip readings and depth predicted from RGB, and the model may run code to solve 3D coordinates
+from pixels. With no learned policy, no self-improvement loop and no task-specific tuning, it raises
+the evaluation-set score of the official harness from 29.7 to 50.3 (Figure 1). Our findings are as
+follows.
+• A lean harness goes a long way(Section 3). Keeping the full episode history and stopping each
+motion after 20 control steps lift the score from 29.7 to 38.0. Relative targets, named skills and
+model-chosen step counts do not beat plain absolute targets.
+• Reusing experience is not a free lunch(Section 4). Demonstrations and a self-written skill
+library change how the model acts, but neither clearly beats the default, and both make an episode
+more expensive. They also draw on the tasks being scored, so their scores are not comparable
+with a standard evaluation.
+• </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Instead of reproducing each reported system, we take the designs apart and test them on one testbed
+and one benchmark, changing as little as we can between runs. The framework has to meet two
+conditions. It must carry out the actions the model chooses reliably, so that we measure the model
+and its interface rather than the accidents of the loop around them. And it must tell the effects of
+different designs apart at a cost we can pay many times over. This section describes the benchmark
+and the harness we start from, the testbed, the four axes, the evaluation set, and the review of videos
+and logs that we use to count physical behaviours.</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>RoboDojo (Chen et al., 2026a) follows earlier bimanual simulation benchmarks such as RoboTwin 2.0
+(Chen et al., 2025) and contains 42 simulated bimanual tasks in five capability groups, Generalization,
+Precision, Long-horizon, Memory and Open. Each task is scored from 0 to 100, where full success
+scores 100 and many tasks give partial credit for intermediate stages. The official evaluation runs 50
+episodes per task on different layouts, 2,100 episodes in all, and averages tasks within each group
+and then the five groups with equal weight.
+Our starting point is L3 Inspect EEF, the official L3 harness released with RoboProbe (Zhang et al.,
+2026) and the one behind the GPT-6 Astra entry on the RoboDojo leaderboard. RoboProbe sorts
+model-driven robot systems by what sits in the action path, and at its third level (L3) the model acts
+through a fixed, non-learned harness with no learned </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>policy in between. Each episode opens with the
+task instruction and a task recipe from the RoboDojo wiki, which describes the task and its scoring
+stages without giving an action sequence. At each decision the model sees three RGB views, from
+the head and both wrists, and the measured grasp-point and joint state of both arms. It acts by calling
+move_eef with world-frame targets for the grasp point of either arm, given as position, orientation
+and gripper opening, or give_up to end an episode it judges unrecoverable. Non-learned code plans
+a joint path to each target with CuRobo (Sundaralingam et al., 2023), the simulator plays it back, and
+the next observation reports how far the grasp point ended up from its target. The model decides what
+to do next and where to move, and the planner decides how the arm gets there. The model receives
+no depth, object poses, layout metadata or scoring </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>signal, and the simulator alone decides whether
+an episode succeeds. The official harness keeps images from the last two observations only, and an
+episode ends at the latest when the benchmark&#x27;s limit of 500 control steps runs out.</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We run the same loop in a Codex (OpenAI, 2026a) session at medium reasoning effort. Codex already
+manages a long session and compacts the context as it nears the window limit, so we did not rebuild
+these parts ourselves. We use it only to hold the conversation. Its own tools, such as the shell, web
+search and its image viewer, are switched off. The definitions of move_eef and give_up are given
+to the model as text in a fixed instruction, the model returns each decision as one JSON object that
+holds its note and its calls, and the unchanged code of the official harness parses the calls, plans each
+motion and executes it. The planner and its inverse kinematics are those of the official harness.
+Within one episode the session appends every observation, action and feedback message, images
+included, and nothing carries over from one episode to the next. Every experiment runs on </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We group the designs that recent systems add along four axes (Figure 2). Theharnessaxis covers the
+loop around the model, that is, how much of the episode it keeps and how hard the model reasons.
+Theactionaxis covers how a decision becomes motion, namely the command format and how long
+each motion runs before the model looks again. Thereusing experienceaxis covers what the model
+carries over from other episodes, ordered by how far the experience is condensed, from a visual
+demonstration to a text trajectory and a library of operations the system writes for itself. Thescene
+geometryaxis covers what each observation says about the 3D layout of the scene, from the robot&#x27;s
+own readings to depth images, precomputed affordances and coordinates the model solves in code.
+We move along the axes in this order and keep a design when it helps on the evaluation set at a
+reasonable cost and does not </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Running 2,100 episodes for every design is costly, since one episode reads several million input
+tokens. Running one episode per task is cheap but unreliable, because the score of a task on a single
+layout is spiky, a known hazard of robot policy evaluation (Kress-Gazit et al., 2024). To find where
+the swings come from, we ran the default testbed (Section 3) for eight rounds at both low and medium
+reasoning effort, each round taking the next layout of every task in a fixed order. Most of the swings
+came from one kind of task, where success scores 100, any partial result scores at most 50, and the
+model succeeds on some layouts but not on others, so that a single near-miss moves the task by 50
+points or more. We say such a task has high evaluation uncertainty.
+The evaluation set keeps all 42 tasks and spends repeated episodes where a single one is least reliable.
+A task runs on four </blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>fixed layouts if a partial result scores at most 50 and the default testbed both
+succeeded and failed on it within the eight rounds. This selects 23 tasks, which are exactly the 23
+with the highest variance across rounds (Figure 3a). The other 19 tasks run on one layout, for 111
+episodes in total. Layouts differ noticeably in difficulty, so they are fixed in advance and shared by
+every configuration, and repeated tasks gain no extra weight. Scores are averaged over the layouts of
+a task, then over the tasks of a group, then over the five groups, as in the official score.
+4
+Preprint
+1 10 20 30 42
+T ask, ranked by standard deviation
+0
+20
+40
+60
+Score SD across eight rounds
+(a)  Score variation of each task
+Four layouts (23 tasks)
+One layout (19 tasks)
+42 84 111 126 168
+Episodes per evaluation
+2
+3
+4
+5
+Bootstrap SD of overall score
+every task once
+twice
+three times
+four times
+Evaluation </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>First round.The first round runs the first layout of each task, 42 episodes, and is a subset of the
+evaluation set. A score from the first round alone tends to run high (Section D), so we compare
+configurations on the evaluation set and use the first round to study behaviour and cost.
+Behaviour review.A score says how much of a task was completed, not how the attempt went.
+Two configurations with the same score can fail in different ways, one by closing the gripper on
+nothing and another by dropping objects on the way. For each configuration we therefore review
+the 42 first-round episodes and count a small set of physical behaviours (Figure 4). Each episode is
+reviewed on its own by a separate model, GPT-6.1 Sol, which takes no part in running the robot, from
+the full action log and the videos of all three cameras. The reviewer scans each video at short intervals
+and looks closely </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>around every executed action, and each counted event is tied to the frames that
+show it. A second pass checks every episode&#x27;s counts against this evidence and the native logs. Only
+events the evidence settles are counted, so the counts are lower bounds, and we compare them only
+across configurations reviewed on the same episodes with the same written definitions (Section E).
+With one episode per task, the counts show a direction rather than settle small differences.
+Cost.We report what an episode costs rather than how long it takes. Time can be hidden by running
+episodes in parallel, and at this stage we are measuring what the system can do, not deploying it.
+Cost cannot be hidden. Because the full history is resent at every decision, an episode reads several
+million input tokens and writes only a few thousand, and nearly every input token has already been
+sent earlier in the same </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The official harness calls the model API directly and keeps images from the last two observations
+only. Earlier observation text, notes, calls and results stay in the context, while earlier images drop
+out. Our testbed runs the episode in one Codex session that keeps every image. The model can then
+draw on what it has already seen and tried, such as an object that is now hidden behind the arm or
+the layout just before a contact. This history covers the current episode only, so it is not a form of
+experience reuse. In the default testbed the history also stays complete, since Codex never had to
+compact it in the episodes we inspected.
+With the full history the evaluation-set score rises (Table 1). Moving the loop into Codex without the
+full history did not help by itself, so we credit the gain to the two together.</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Watching the episodes, we found that CuRobo occasionally returns an unstable plan, after which the
+arm makes a large and clearly unreasonable motion. In the official loop the whole motion runs before
+the model sees anything, so such a motion completes unchecked (Figure 5). We keep the planner and
+its timing but execute at most the first 20 control steps of each plan, about 0.8 seconds of motion.
+The trajectory is not resampled into 20 steps. The rest of the plan, including any gripper command in
+it, is discarded rather than continued in the background, and the gripper holds the last command that
+was actually executed. The model then receives new images and the measured state. The feedback is
+still computed against the original target and states how many of the planned steps ran, so the model
+learns that the arm has not arrived yet instead of being told that the move is complete. It may </blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>then
+keep approaching the same target, or change the pose, the gripper or the plan based on what it now
+sees.
+The cap does not make the planner more accurate. It shortens the stretch the arm moves without a
+new look, which limits how far a bad motion can go and gives the model an earlier chance to correct
+6
+Preprint
+Table 1: Every configuration on the evaluation set.Scores by task group and overall, success rate, and cost
+per first-round episode. Each block states the configuration it builds on, and each affordance variant is compared
+with depth from the same source. Simulator depth is not accepted by the RoboDojo leaderboard for agent entries
+and serves as a reference. Shaded rows are kept in JustRUA. †Group scores and success rate of the official
+harness are from its full evaluation of 2,100 episodes, where it scores 29.0 overall.
+Configuration Gen. Prec. Long. Mem. Open Overall </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Success(%) Cost($)
+Harness
+Official L3 harness† 33.4 12.7 21.5 43.0 34.4 29.7 22.5 –
+Codex, full history 36.0 9.4 24.5 52.5 50.9 34.7 27.1 3.76
+Action, on full history
+20-step cap (default testbed) 42.5 25.0 24.7 49.6 48.1 38.0 31.0 4.94
+Model-chosen step count 40.4 14.4 32.5 60.4 41.6 37.9 30.0 4.95
+Relative targets 27.1 10.9 28.0 56.7 46.9 33.9 27.1 4.60
+Semantic operations 23.3 21.9 28.8 61.0 38.1 34.6 29.2 5.97
+Move sequences 44.0 20.0 40.5 58.3 47.2 42.0 30.8 –
+Reasoning effort, on the default testbed (medium)
+Low effort 40.3 5.3 28.8 52.9 39.4 33.3 27.3 4.49
+High effort 38.3 17.2 23.8 67.3 40.6 37.4 30.6 5.16
+Reusing experience, on the default testbed
+Visual demonstration 41.0 22.8 28.9 70.0 36.6 39.9 35.8 5.11
+Text trajectory 40.3 11.6 28.3 55.4 40.3 35.2 29.0 5.84
+Self-built library 35.2 15.9 37.3 58.3 38.1 37.0 26.3 5.43
+Scene geometry, each block on the kept row before </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Experience from other episodes is the core of recursive self-improvement (RSI) (Zhou et al., 2026a),
+and of everything we tried it carries the greatest risk of gaming the benchmark. It draws on the tasks
+being scored, so its scores are not comparable with a standard evaluation. This is not to say that
+iteration is useless. A score obtained with experience from the tasks being scored simply reports
+something else, and the setting as a whole is not one that a regular evaluation is meant for. We test
+experience reuse because it is widely used, in the three forms of Section 2.3, and we report what each
+changes in behaviour as well as in score. In our runs no form clearly beat the default (Table 1), and
+none of them comes for free.</blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Several RoboDojo entries improve themselves by writing and refining their own skills (Li et al.,
+2026a; OpenSenseNova, 2026). In our loop a Codex agent writes extra operations for the model,
+as Python code built on move_eef, together with a guide on when to use them. It starts from the
+RoboDawn demonstrations, from which it writes a first library of four operations,grasp, transport,
+place and push. The tasks are split into five groups. In each round the model runs the current library
+on one group, and the agent then reviews those runs, with their scores, action logs and videos, and
+revises the library for the next round. Nothing is edited by hand. Unlike the demonstrations, the
+library is not stored or looked up by task, and every task sees the same operations and the same guide.
+The agent&#x27;s changes follow the failures it saw (Table 19 in Section G). After the model let go of a plug
+and </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>with a standard evaluation. For these reasons JustRUA keeps no
+form of experience reuse, whatever its score.
+Takeaway 2: Reusing experience is not a free lunch.Demonstrations and a self-written skill
+library change how the model acts, but neither clearly beats the default, and both make an episode
+more expensive. They also draw on the tasks being scored, so their scores are not comparable
+with a standard evaluation.</blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Recent agent systems feed the model depth, point clouds and affordances from dedicated models (Qu
+et al., 2026; Zhou et al., 2026b; Huang et al., 2026; Kim et al., 2026; Yang et al., 2026b; Wang et al.,
+2026). We add scene geometry in four steps and ask how much of it GPT-6 Astra actually needs. Of
+the four axes this one helps most (Table 1), and the behaviour counts say why (Table 5). The model&#x27;s
+own grip readings, depth predicted from RGB and a little code that turns pixels into 3D coordinates
+go a long way without simulator ground truth, while precomputed affordances, the most elaborate
+piece, did not help.
+Table 5: Behaviour and added context with scene geometry, over the same 42 first-round episodes. Each
+block adds to the kept row before it. Added context is in characters per decision for robot readings and in tokens
+per observation otherwise. Episodes of the final configuration </blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Many recent agent systems use depth to place objects in 3D (Qu et al., 2026; Zhou et al., 2026b;
+Huang et al., 2026), but the RoboDojo leaderboard (RoboDojo Team, 2026) does not accept depth
+read from the simulator for agent entries, as a maintainer stated in review (XPolicyLab maintainers,
+2026). We therefore test both, depth from the simulator and depth that Depth Pro (Bochkovskii et al.,
+2025) predicts from each RGB image alone. In both cases each RGB image is paired with a depth
+image that shows camera-forward distance on a fixed colour scale, and the text adds the pose and
+intrinsics of each camera and a few more gripper readings, such as the finger gap and the contact
+points. Depth Pro receives nothing but the RGB image. It estimates its own focal length, and we
+pass it no camera parameters and fit no scale to its output. The instruction tells the model that the
+predicted depth is </blockquote></details></li><li><strong>Contribution clarity — pages 12–13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>robot&#x27;s own geometry in each frame brings the error down to a few centimetres, but
+12
+Preprint
+that scale drifts between frames and cannot be fitted for the wrist cameras, so JustRUA passes the raw
+predictions on (Figure 7a).
+Even so, predicted depth improves manipulation almost as much as simulator depth. Empty grasps
+fell sharply with either source, failed fine placements fell further with predicted depth, and drops did
+not fall with either (Figure 7b). What the prediction gets right is the order of depths, and that seems
+to be enough. The gain from depth does not need privileged information.</blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>In the last step the model may write and run code in its Codex session, as in Code as Policies (Liang
+et al., 2023) and, more recently, URAI (Ge et al., 2026) and HexaShell (Gao et al., 2026). Web
+search stays off so that the model cannot look up the benchmark or its solutions, and the simulator
+waits while the code runs. At the same time the 100-decision cap that all earlier comparisons keep is
+lifted, while the official limit of 500 control steps still applies. The step therefore changes two things
+together, and we report it as one.
+Figure 9: Coordinate solving in insert_tubes, head camera. At its first decision the model casts rays from
+pixels of the left tube through the head camera onto the table plane, and its next command lands 1.2 mm from
+the solved tube axis. At decision 15 it triangulates three holes of the rack and the tube tip from two cameras.
+Bottom, the code of the first </blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>run and its output. Distances compare the output of the code with the commands
+that followed, not with the true positions of the objects. Two more cases are in Figure 14.
+The model used code in a consistent way. Almost every code run in the first round solves for
+coordinates (Table 8). The model casts rays from pixels through the camera calibration and then
+triangulates a point seen by two cameras or meets a known surface height. The code works from the
+images and text the model already receives and never reads the depth images. Code therefore acts as
+one more source of scene geometry, which is why we place it on this axis.
+Table 8: Code runsin the 42 first-round episodes of JustRUA,
+reviewed by hand.
+Use of code Runs Share
+Geometry, e.g. triangulation 123 93.2%
+Listing inputs or rereading its own code 5 3.8%
+Cropping and enlarging an image 3 2.3%
+No output 1 0.8%
+Total 132 100%
+Table </blockquote></details></li><li><strong>Contribution clarity — page 15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>With the final configuration, 21 of the 42 first-round tasks score below 50. Whether these failures
+share a cause decides what further gains would take, one more general fix or work on each task.
+We watched every such episode and sorted the failures by cause (Table 10 and Figure 10). Some
+episodes fail for more than one reason, and most failures turn out to be specific to one task (Table 20
+in Section I).
+Table 10: Causes of failurein the 21 first-round tasks where JustRUA scores below 50, with the number of
+tasks for each cause and a direction that could address it. A task can have more than one cause.
+Cause Definition and example Tasks Potential fix
+Strategy The plan does not suit the arm, e.g.
+one arm cannot flip a tile and place it
+at once (make_kong).</blockquote></details></li><li><strong>Contribution clarity — page 17</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Starting from the official L3 harness, JustRUA keeps three kinds of change. The loop keeps the full
+episode history and stops each motion early, the observation carries robot readings and predicted
+depth, and the model may solve coordinates in code. Together they raise the evaluation-set score from
+29.7 to 50.3 with no learned policy, no self-improvement loop and no task-specific tuning. Alternative
+action interfaces, precomputed affordances and reused experience did not earn their place under our
+protocol, and most of the remaining failures are specific to single tasks.
+Two observations run through these results. First, GPT-6 Astra handles the plain interface well.
+World-frame targets, raw sensor values and uncalibrated depth are enough for it, and layers that
+restructure its actions or pre-digest its observations mostly add cost. Second, what helps is information
+that bears on the </blockquote></details></li><li><strong>Contribution clarity — page 17</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>errors the model makes often, such as closing on nothing or misjudging where an
+object is, delivered in a form short enough to pay for at every decision.
+Limitations.All experiments run in simulation, on one benchmark and with one model, and each
+configuration is run once on the evaluation set. Each alternative is tested at the point of the path where
+it was added, not in every combination. The experience runs draw on the tasks being scored, and the
+self-improvement loop ran for only five rounds with one practice run per task. The evaluation set was
+chosen from the history of our own default testbed, and it weights random layouts more heavily than
+the official protocol does in the Generalization group, so its scores are not leaderboard scores.</blockquote></details></li><li><strong>Contribution clarity — page 25</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>E BEHAVIOURREVIEW
+Each first-round episode is reviewed by its own GPT-6.1 Sol agent at medium effort, which takes
+no part in running the robot. The agent reads the complete action log, including the note the model
+writes with each call, and the videos of the three cameras. It scans each view at short intervals, checks
+consecutive frames around every executed action, every suspicious moment and the start and end of
+each event, and records each event with its time range, the views that show it and the frames used as
+evidence. Events that span several actions, such as repeated empty grasps ending in a regrasp or a
+handover in several stages, are linked into one record. A main agent then checks the coverage of each
+review and every episode&#x27;s counts against this evidence and the native logs, and sends episodes that
+do not match back for another review. Success and score come only from the </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +373,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

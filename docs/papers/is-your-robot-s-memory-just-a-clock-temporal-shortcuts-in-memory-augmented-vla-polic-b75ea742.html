@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>Is Your Robot&#x27;s Memory Just a Clock? Temporal Shortcuts in Memory-Augmented VLA Policies</h1>
           <p class="hero-copy">Chubin Zhang, Bo An</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,449 @@
             <p>Memory-augmented vision-language-action (VLA) policies are meant to remember what happened. Many of them, however, fill memory by time: they sample frames uniformly across the episode and stamp each frame with its time step. Because time passes even when nothing happens, such a memory may not tell waiting from worki...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>This paper presents exceptional experimental rigor and clarity. It isolates an important, unrecognized shortcut failure mode in VLA policies conditioned on time-indexed episodic history and provides comprehensive causal and counterfactual controls.</p>
+      <p>The authors clearly acknowledge limitations, including relying on simulated environments, synthetic null events, simulator-derived signals for the prototype event detector, and the difficulty of detecting event transitions without noise on physical robots.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-19T11:07:01.762029+00:00.</p>
+        <p>Coverage: 157236 of 157236 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Memory-augmented vision-language-action (VLA) policies are meant to remember what
+happened. Many of them, however, fill memory by time: they sample frames uniformly
+across the episode and stamp each frame with its time step. Because time passes even when
+nothing happens, such a memory may not tell waiting from working. We show that it does
+not. On the counting tasks of RoboMME, we make the robot briefly pause or fidget its
+wrist. Such anull eventchanges nothing the task depends on, yet a released memory VLA
+counts the interval as work done and stops early. We call this failurephantom progress.
+It cuts success from 47 to 16 of 50 on one task and from 44 to 10 on the other. When
+the same frames are withheld from memory, success returns, so the cause lies in memory
+rather than in the interruption itself. We trace the failure to atemporal shortcut: because
+demonstrations proceed at a steady </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>clear. They also hesitate, or reach for an object and come back
+empty-handed. We call such an interval anull event. It takes time, and the robot may even move, yet nothing
+the task depends on changes. A memory that records what happened should therefore pass over a null event as
+if it had not occurred. A memory filled by time cannot do so, because the interval receives its share of sampled
+frames and time stamps like any other stretch of the episode. This raises a simple question:
+Can a memory filled by time tell waiting from working?
+We find that it cannot (Fig. 1). On the two counting tasks of RoboMME, we make the released policy
+pause twice for 5 seconds, or roll its wrist back and forth for as long. Success falls from 47 to 16 of 50 on
+PickXtimes and from 44 to 10 on SwingXtimes. Almost every failure is an early stop, in which the policy
+presses the button before it has made the </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>learning never penalises a policy for reading
+progress from time. If the policy indeed reads progress from time, rescaling the time stamps alone should
+shift its failures in a predictable direction. It does: with no null event and the frames unchanged, a faster clock
+makes the policy stop early, and a slower one makes it repeat (Sec. 5.2). The obvious remedy is then to remove
+the time encoding. Surprisingly, a policy trained from scratch without it still fails under pauses (21 and 14 of
+50), because the frames of a null event still occupy slots of a memory sampled by time (Sec. 5.3).The shortcut
+thus lies in how memory is indexed, and the time stamps are only one of its carriers.Consistently, among
+RoboMME&#x27;s released designs, every memory indexed by time collapses under null events, a memory that
+selects tokens by pixel change is hurt less by pauses than by fidgets, and memories indexed </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>by sub-goals
+withstand both null events on PickXtimes (Sec. 5.4).
+The diagnosis also suggests where to fix the failure. Training with injected pauses changes the data but
+keeps the index, so at best it can teach the policy to discount the null events that we know how to synthesise. It
+does not even achieve this: pause augmentation does not remove the failure, and it impairs counting when no
+null event occurs. Changing the index should work instead. Indexing memory by events collapses every stretch
+in which the world returns to a state it was already in. Applied at test time without retraining, it recovers half
+or more of the lost success under pauses, fidgets and air-grasps alike (Sec. 6).
+We summarize our contributions as follows:
+• Phantom progress.Brief null events make memory VLAs that fill memory by time stop early, and the
+damage passes through memory alone. Comparing visible with </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Tasks and policies.RoboMME [ 11] provides memory-dependent manipulation tasks in simulation. We
+focus on its two counting tasks, where memory is needed to decide when the task is done: inPickXtimesthe
+robot picks and places a cube K∈ {1, . . . ,5}times and then presses a button; inSwingXtimesit carries a
+cube back and forth between two targets K times. We study the released MME-VLA policies [11], built on
+π0.5 [36]. Their memory, FrameSamp, keeps 32 frames sampleduniformly in timefrom the whole episode
+and stamps each with a sinusoidal encoding of its absolute time step. The three variants read this memory
+through cross-attention in the action expert (&quot;Modul&quot;), through a separate memory expert (&quot;Expert&quot;), or in
+context (&quot;Context&quot;). TokenDrop instead keeps tokens selected by pixel change, with the same time encoding.
+For comparison across memory designs (Sec. 5.4) we also evaluate the </blockquote></details></li><li><strong>Contribution clarity — pages 3–4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>around its held
+target for 100 steps; and anair-grasp, in which the motion planner executes a grasp above a resting object and
+3
+Is Your Robot&#x27;s Memory Just a Clock?
+returns to the pre-event pose. A fidget can nudge a held cube, but the damage persists in episodes where it
+moved nothing (Sec. B).
+Task ConditionK=12 3 4 5
+PickX.
+No event 16/16 10/10 11/12 6/6 4/6
+Pause 16/16 0/10 0/12 0/6 0/6
+Fidget 16/16 0/10 0/12 0/6 0/6
+Pause, hidden 16/16 10/10 11/12 5/6 3/6
+SwingX.
+No event 14/15 10/12 20/23 – –
+Pause 10/15 0/12 0/23 – –
+Fidget 10/15 0/12 0/23 – –
+Pause, hidden 13/15 12/12 22/23 – –
+Table 1.Null events break the policy exactly where it must decide
+when to stop.Successes / episodes by the number of repetitions K
+(K≤3 in SwingXtimes), released FrameSamp-Modul, two 5-second
+events (the episodes of Fig. 2).
+Visible versus hidden.In thevisiblecondi-
+tion, null frames enter memory like any </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>other
+frame. In thehiddencondition, the same
+event happens physically, but its frames are
+withheld from memory and do not advance
+the time stamps. The hidden condition is the
+reference for a memory that is indifferent to
+null events.
+Protocol.Each cell is 50 test episodes. All
+comparisons pair the same episodes (envi-
+ronment seeds and policy noise) and use an
+exact two-sided McNemar test. Evaluation
+is not exactly deterministic: two runs of one
+condition differed by 8 of 50 (Sec. E), so
+we read differences under about 10 episodes
+with care. We classify failures asearly(the
+policy pressed the button or submitted before completing K repetitions) orextra(it performed more than K).
+Per-cell intervals, Holm-corrected tests and results byKare in Sec. L.</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>policy; dashed line: no event. Air-
+grasps are not used on PickXtimes, where the returning
+gripper often re-closes around the cube.
+Figure 2 applies the three null events of Sec. 3 to the
+released policy, and every one of them is damaging.
+Two 5-second pauses reduce success from 47 to 16 of
+50 on PickXtimes and from 44 to 10 on SwingXtimes.
+Wrist fidgets, in which the robot keeps moving, do as
+much damage, and air-grasps that return the arm to
+where it started still halve success on SwingXtimes.
+Nor do the events need to be long, since pauses of 1.5
+seconds already cause most of the loss (Sec. B).
+How the policy fails is as telling as how often it fails.
+A disturbance that merely confused the policy would
+cause failures of many kinds, such as dropped cubes or
+extra repetitions. Under pauses and fidgets, however,
+nearly all failures are early stops, in which the policy
+presses the button </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>before the K-th repetition (Sec. L).
+The policy thus overestimates how far it has come.
+Table 1 shows where this matters. WithK=1, the first
+natural moment to press, right after the first repetition,
+is already the correct one, and most of these episodes
+survive. With K≥2, in contrast, not a single episode
+succeeds under pauses or fidgets, while hiding the
+pauses restores nearly all of them.
+Such early stopping could stem from the interrup-
+tion itself or from what the policy remembers of it.
+The hidden condition separates the two, because it
+keeps the physical event exactly as it was and changes
+only what enters memory. The robot pauses, fidgets or
+grasps at air as before, but the frames of the event are
+withheld and the time stamps do not advance over it.
+In every cell, success then returns to the level without
+any event (Fig. 2b).What breaks the policy is its
+memory of an interval in </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Same observations · timestamps × s
+Success Extra repetitions Early press Unclassified
+Episodes / 50
+0
+25
+50
+24
+23
+3
+Slow clock
+s = 0.5
+47
+3
+Normal clock
+s = 1
+18
+32
+Fast clock
+s = 1.5
+Figure 4.Rescaling the time stamps shifts the failure.No
+null event is injected and the frames are unchanged. Only
+the time stamps of the memory frames are multiplied by
+s. Released FrameSamp-Modul on PickXtimes, 50 paired
+episodes. A slower clock (s=0.5) causes extra repetitions,
+a faster one (s=1.5) early presses. Hatched: failures whose
+type was not logged.
+If the policy reads progress from time, then altering
+the time stamps alone, without any null event, should
+shift its estimate of progress in a predictable direction.
+We therefore multiply the time stamps of all memory
+frames by a factor s and leave the frames themselves
+untouched (Fig. 4). When time appears to run faster
+(s=1.5), success falls from </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Two 15 s pauses
+Circle area: episodes
+Clock: ≤1 Pause counts once: K−1
+Test (n = 36) Held-out (n = 29)
+Task K
+192
+1
+2
+21
+01234
+10
+4
+1
+14
+01234
+3
+4
+5
+3
+PickXtimes
+SwingXtimes
+Repetitions completed before press
+Figure 5.The policy reads how long a pause lasts.Repetitions
+completed before an early press under two 15-second pauses, for
+CLOCKon episodes with K≥3 that succeed without the pauses.
+Reading the clock predicts a press after at most one repetition
+(shaded), whereas counting the pauses as one repetition predicts
+K−1 (boxes). Held-out: episodes not used for any design decision,
+with the criterion fixed before the run. For K≤2 the two readings
+predict the same press and are omitted.
+If the stamps were the whole story, removing
+them would remove the failure. To test this, we
+trained NOCLOCKfrom scratch without any
+time encoding (Fig. 6a; Sec. F). As intended, it
+ignores rescaled </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>stamps, and it counts as well
+as CLOCK. Yet pauses still cut its success to
+21 and 14 of 50, and hiding them restores it,
+so a policy that never sees a time stamp still
+counts a pause as progress.
+The reason is the second route (Fig. 6b).
+Without stamps, a memory sampled uniformly
+in time still fills a share of its 32 slots with
+frames of an interval in which nothing hap-
+pened. Two controls show that the harm comes
+from these uneventful slots themselves, rather
+than from what the null frames depict or from
+the real frames they displace. Replacing ev-
+ery null frame with the last frame before the
+pause leaves the damage unchanged, while fill-
+ing the same slots with copies of real frames,
+without any pause, leaves success intact. Con-
+versely, inserting blocks of identical frames
+without any pause degrades NOCLOCKmore
+and more as the blocks grow (Fig. 6c).The problem therefore lies </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Memory Index PickXtimes SwingX.
+Pause Fidget Pause
+FrameSamp-Modul time 47→16 47→16 44→12
+FrameSamp-Expert time 44→14 44→17 49→11
+FrameSamp-Context time 33→11 33→20 43→10
+TokenDrop-Modul pixel change 39→30 39→21 45→27
+MemER-style sub-goal 38→39 38→38 24→23
+Text sub-goals sub-goal 46→48 46→47 –
+TTT recency 23→22 23→25 17→16
+π0.5 none 18→19 18→20 15→13
+SimpleMemVLA† every step 50→47 50→38 48→36
+LTM-π† every step 50→7 50→15 50→9
+Table 2.Vulnerability tracks the index among RoboMME&#x27;s
+released designs.Success without and with two null events (pauses
+of 300 steps, against 100 in Fig. 2; fidgets of 100 steps), 50 paired
+episodes. Frame-sampled memories indexed by time collapse, se-
+lection by pixel change is hurt less by still frames than by moving
+ones, and memories indexed by sub-goals are unaffected. Text sub-
+goals on SwingXtimes are at floor (1/50). †Independent policies on
+other </blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>loses most episodes that
+require counting further. We did not predict this cost, and a post hoc reading is that its counting leaned on time
+7
+Is Your Robot&#x27;s Memory Just a Clock?
+and lost that support, as a faster clock no longer hurts it, although crowded memory or slower learning may
+contribute. A weaker dose costs less counting but helps no more under pauses (Sec. H.1).
+(a) Pause augmentation (b) Event indexing
+Control + Pause aug. Clock + Event index
+P: PickXtimes   S: SwingXtimesSuccesses / 50
+0
+25
+50
+32
+24
+No
+event
+16
+25
+Pause
+46
+19
+No
+event
+1110
+Pause
+PickXtimes SwingXtimes
+No event P 41
+36
+No event S 48
+48
+Pause P 17
+34
+Pause S 10
+30
+Fidget P 16
+33
+Air-grasp S 13
+43
+0 25 50
+Successes / 50
+Figure 8.Pause augmentation does not fix the failure; changing
+the index does.(a) Pause augmentation, trained on a second
+machine and compared with a retrain without it on that </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>machine
+(Control): on PickXtimes pauses stop hurting only because success
+without any null event falls. (b) Event indexing at test time on the
+same CLOCKcheckpoint; hiding the pause frames entirely gives
+38 and 38. Successes of 50 paired episodes, test split; full numbers,
+a weaker augmentation and a held-out replication in Sec. I.
+Changing the index.We implement the
+event index at test time, on the same CLOCK
+checkpoint and without retraining. A stretch of
+the episode counts as a null event if the world
+returns to a state it was already in. Concretely,
+the robot&#x27;s configuration comes back to that of
+a kept frame, the scene outside the robot is un-
+changed, and no contact was made or released
+in between. Each such stretch is collapsed to a
+single frame, as is any prolonged stillness, and
+the time positions are recomputed over the kept
+frames, so that memory advances only with
+events. </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The detector reads the robot&#x27;s silhou-
+ette, the gripper width and the external force
+on the arm from the simulator, with tolerances
+fixed across all 16 RoboMME tasks (Sec. I).
+Since its criterion mirrors how our null events
+are built, the experiment tests whether taking
+null frames out of the index suffices, rather than
+offering a deployable detector.
+Taking null frames out of the index does suf-
+fice (Fig. 8b). Event indexing at least doubles
+success under all three null events, including
+the two in which the robot moves, and under
+air-grasps it lifts SwingXtimes from 13 to 43 of 50. The gain replicates on held-out episodes and on the
+released policy (Sec. I). Under pauses on SwingXtimes it still falls short of the level without events, so part of
+the damage survives the index.
+Where event indexing can fail.The criterion that makes the index work also sets its blind spot. On </blockquote></details></li><li><strong>Contribution clarity — pages 8–9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>anything. Changes in the world itself, such as
+an object moved or a contact made, track progress and are exactly what null events lack. Time keeps a role
+where duration is part of the task, as in TimedTransfer, but there it should enter as an input to the policy, while
+what memory keeps should still follow events. Detecting such changes from real sensors is harder than in
+simulation, and we see it as the main open problem for memories that track what happened.
+Limitations.Our causal analysis covers one family of memory policies (MME-VLA) and models retrained
+with its architecture, and two independent policies are probed without dissection. All experiments are
+8
+Is Your Robot&#x27;s Memory Just a Clock?
+in simulation and every null event is scripted, so we do not measure how often unannounced null events
+occur in deployment, although the correlation behind the shortcut is as strong in regular </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>real teleoperation
+demonstrations. The event detector, too, uses simulator signals. A second seed of CLOCKand NOCLOCKmet
+every rule fixed for it (Sec. A), but the other models, including each augmentation dose, have one seed. Since
+training reruns of CLOCKdiffer by up to 12 episodes on PickXtimes without events (Sec. A), we compare
+separately trained models only where the gap is larger. Finally, without time stamps it remains open which
+feature of the occupied slots the policy reads.
+Conclusion.Memory VLAs whose memory is filled by time record that time passed as well as what
+happened, and they read the former as progress. Null events expose this shortcut, rescaling the stamps alone
+reproduces it, and removing the clock does not cure it, because null frames still occupy memory. Indexing
+memory by events recovers much of the loss, within limits set by its criterion. A memory meant to </blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>A Protocol and statistics
+Episodes.Every cell uses the 50 test episodes of RoboMME for the task, with the benchmark&#x27;s environ-
+ment seeds and policy noise seed 7, so that all conditions of a model are paired episode by episode. The
+required number of repetitions K is set by the benchmark: on PickXtimes 16, 10, 12, 6 and 6 episodes have
+K= 1, . . . ,5; on SwingXtimes 15, 12 and 23 episodes have K= 1,2,3 . Held-out confirmations use the
+benchmark&#x27;s 50 validation episodes per task (other environment seeds, same difficulty mix).
+Null events.Events are injected at action-chunk boundaries after policy steps 48 and 160 (other times in
+Sec. B). During a pause the robot holds its last joint target and the policy is not queried; during a fidget the
+wrist rolls ±0.3 rad around the held target; an air-grasp is executed by the motion planner above a resting
+object and returns to the pre-event pose. </blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>logging;
+their failures are listed as unclassified (Uncl.) and are not used for any statement about failure direction, unless
+a stage-logged rerun reproduces the cell episode by episode (Sec. B).
+Tests.All comparisons are paired on episodes and use the exact two-sided McNemar test on the discordant
+pairs. Section L lists every cell of the four models analysed throughout (released FrameSamp-Modul, CLOCK,
+CLOCKwith the event index, NOCLOCK) with Wilson 95% intervals and Holm-corrected p-values over these
+42 comparisons; every effect there that the main text calls significant remains significant after correction.
+Sections E and I use a broader core family of 59 pre-specified tests (rescaling, route split, designs, event index)
+and state which effects survive it. Where a test was pre-registered, the prediction and its rule were logged
+before the run; Sec. K lists them with their </blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>outcomes.
+Training variance and a second machine.Each from-scratch model was trained with seed 42; CLOCK
+and NOCLOCKwere also trained with seed 43 (below). Two further training runs of the CLOCKrecipe with
+the same seed, which differ only through GPU non-determinism, and one on a second machine bound the
+training-level variation (Tab. 4): the pause damage reproduces within 2 episodes, whereas the no-event and
+hidden cells on PickXtimes vary by up to 12 and 9 episodes. Intermediate checkpoints of rerun 1 also show
+that the reliance on the clock grows with the ability to count: from 10k to 30k training steps, success without
+events rises from 28 to 44 on PickXtimes, while success with time stamps scaled by 1.5 stays at 23–27, and
+failures under a 0.5 scale turn from early stops into extra repetitions. The pause-augmentation model and its
+control are trained and evaluated on a second </blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>both
+tasks); it does not read the stamps
+(×1.5 at least its own no event −6 ,
+PickXtimes); pauses still hurt it (visi-
+ble at most its own hidden −8 , both tasks); pauses hurt CLOCK(visible at most its own no event −15 , both
+tasks); a fast clock causes early stops in CLOCK( ×1.5 at most its own no event −10 , at least 75% of failures
+early). A miss would be reported and the claim narrowed. All five hold (Tab. 5): NOCLOCK39 and 47 against
+CLOCK37 and 44; ×1.5 38 against 39; visible 24 and 15 against hidden 38 and 43; CLOCK37 to 17 and 44 to
+15; CLOCK ×1.5 27 against 37 (−11/+1, p=.006), 22 of 23 failures early, at the threshold. Not registered: on
+SwingXtimes, among episodes that succeed without the event and stop early with it, NOCLOCK&#x27;s presses with
+K=3 under pauses come after two swings in 5 of 8 (2 after one), CLOCK&#x27;s after one in 10 of 12, a contrast in
+the same direction as with </blockquote></details></li><li><strong>Contribution clarity — pages 21–22</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(clock if at least 75% of presses with K≥3 come after at most
+one repetition, skip one if at least 75% come after K−1). On held-out episodes the outcome is clock: all 29
+21
+Is Your Robot&#x27;s Memory Just a Clock?
+PickXtimes SwingXtimes
+CLOCKNOCLOCKCLOCKNOCLOCK
+No event 41 42 48 47
+Time stamps×1.519 44 – –
+Pause, visible 17 21 10 14
+Pause, hidden 38 44 38 46
+Pause, null frames swapped – 17 – 13
+Table 18.NOCLOCKread-out on both tasks(PickXtimes panel of Fig. 6a). Two models trained from scratch, identical
+except that NOCLOCKhas no time encoding. NOCLOCKignores rescaled time stamps and counts as well as CLOCK, yet
+pauses hurt it as much. Swapping in the last frame before the first pause leaves the damage unchanged; on SwingXtimes
+hiding does not fully restore CLOCK(Sec. B.1). Successes of 50 paired episodes.
+presses with K≥3 come after one repetition (PickXtimes 15, SwingXtimes 14), none after </blockquote></details></li><li><strong>Contribution clarity — pages 30–31</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>development.
+30
+Is Your Robot&#x27;s Memory Just a Clock?
+Quantity Value Code name
+Joint return tolerance (arm) 0.02 rad (1 unit)LOOP_TOL
+Finger return tolerance 0.004 m (1 unit)LOOP_TOL_GRIP
+Exit distance before a return counts 2 unitsLOOP_EXIT
+Stillness tolerance 0.05 unitsLOOP_STILL
+Scene unchanged at closure&lt;5px differ by&gt;16/255LOOP_SCENE_PIX,DETECT_DPIX
+Robot silhouette dilation 3 pxDETECT_DIL
+Stillness grace 5 framesLOOP_GRACE
+Grip / load debounce 3 framesCONTACT_N,NP_S
+Grip states: empty / open&lt;0.004m /&gt; w max −0.004mNP_W_EMPTY,NP_W_OPEN
+Load on / off (net force)&gt;0.02/&lt;0.01(sim. units)NP_F_ON,NP_F_OFF
+Table 31.Event-index parameters, fixed during development and used unchanged for all tasks and models.
+Cell (released FS-Modul) Recall
+Collapsed outside
+injected windows
+Collapsed frames with
+a moving object
+PickXtimes, pause 300×20.96 22.7% all while held
+RouteStick, pause 300×20.95 0.0% </blockquote></details></li><li><strong>Contribution clarity — page 32</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>split
+Probe Stock + Event index Hidden g0 TokenDrop Stock + Event index
+PickXtimes pause 300×216 34 44 42 ∗ 30 12 31
+SwingXtimes one-way air-grasp 28 40 48 33 34 32 38 †
+SwingXtimes air-grasp-ret 23 42 47 25 27 28 39
+PickXtimes fidget 100×216 36 46 16 21 10 39
+SwingXtimes fidget 100×210 38 45 9 11 18 33
+RouteStick pause 300×27 31 36 33 23 7 30
+VideoPlaceButton pause 300×211 27 29 27 24 11 33
+Pooled (of 350) 111 248 295 – – 118 243
+No event, PickXtimes / SwingXtimes 47 / 44 41 / 48 – 42 / 45 39 / 45 see Tab. 36
+Table 34.Event index on the released FrameSamp-Modul policy(simulator-contact variant), successes of 50 paired
+episodes. Paired counts are episodes lost / gained. Test: every event-index cell differs from stock at p≤.004 . Held-out
+val (pre-registered, new environment seeds, tolerances unchanged): pooled −14/+139 over 350 pairs (p &lt;10−4, +35.7
+points), 6 of 7 probes at p &lt; .05; </blockquote></details></li><li><strong>Contribution clarity — page 33</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>44/48.
+gain of at least 8 with McNemar p &lt; .05on each task, tolerances unchanged), the non-privileged variant on
+CLOCKraises PickXtimes under pauses from 10 to 36 ( −0/+26, p &lt;10−7; no event 38) and SwingXtimes
+from 14 to 32 ( −1/+19, p &lt;10−4; no event 44); early presses fall from 40 to 9 and from 30 to 15 of the
+failures. These comparisons establish that the decision does not depend on the simulator&#x27;s contact list, not that
+the detector is deployable: the silhouette and the force are simulator stand-ins (Sec. I.2).
+I.6 Costs, residual gap and boundaries
+Cost without null events.On PickXtimes (Tab. 36) the cost was first observed on the test split; a held-out
+replication was then pre-registered (a net loss with episode-aggregated p &lt; .05, three policy seeds) and
+confirmed: 139 to 120 of 150 (17 episodes worse, 4 better; sign-flip permutation p=.005). Under a Holm
+correction over our </blockquote></details></li><li><strong>Contribution clarity — page 36</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>prediction and the decision rule, including thresholds, in a dated log before
+the run. Below are the predictions that bear on main-text claims, with their outcomes, including those that
+missed.
+• NOCLOCK(registered before training): manipulation check, rescaling its (absent) stamps changes nothing
+(44 against 42, met); pauses still hurt by at least 8 episodes on PickXtimes (21 against 42, met), with mostly
+early failures (21 of 29, met).
+• SimpleMemVLA: history stretched 1.5 times adds at least 5 early stops and compressed 0.5 times adds
+at least 3 extra repetitions (met on test and on validation episodes); visible pauses cost at least 5 episodes
+against hidden (notmet: 47 against 50); visible fidgets do (met: 38 against 50).
+• SimpleMemVLA on SwingXtimes (Tab. 25): fidgets visible ≤ hidden −6, mostly early (met: 33 against 49,
+11 of 17 early); pauses less harmful than fidgets (met: −12 </blockquote></details></li><li><strong>Contribution clarity — page 37</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>registered, favours the clock (34 of 36 at most one repetition, both tasks); the
+held-out replication with that criterion, registered, gives clock (29 of 29).
+• Fidgets on four further released designs (Tab. 27), PickXtimes: FrameSamp-Context falls to at most 18 (not
+met: 20 against 33, p=.004, all 30 failures early presses); TTT, π0.5 and text sub-goals stay within 6 of their
+success without events (met: 25 against 23, 20 against 18, 47 against 46).
+• Seven further RoboMME tasks (Tab. 9): visible &lt; hidden where information is shown briefly, shrinking
+with video length (notmet: VideoUnmask −3, VideoPlaceOrder −6, both n.s.); StopCube hidden ≤ visible
+(met at floor, 0 against 2; not interpreted).
+L Every cell of the main text
+Tables 41 to 44 list every cell of the four models analysed throughout, one per model; other designs and tasks
+are in their own sections. They give Wilson 95% </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +515,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

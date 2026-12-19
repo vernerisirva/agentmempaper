@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>ReFocus: Progress-Guided Adaptive Practice for Long-Horizon Robotic Manipulation Reinforcement Learning</h1>
           <p class="hero-copy">Haoyuan Li, Wei Huang, Jiehong Lin, Shengrong Zhang, Chenzhi Liu, Shengchao Zhou, Hehe Fan, Xiaojuan Qi, Yi Yang</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,526 @@
             <p>Online reinforcement learning (RL) enables vision-language-action policies to improve through environmental interaction. However, in long-horizon manipulation, sparse success/failure feedback provides little information about where policies encounter bottlenecks. Moreover, repeated full-task rollouts also leave thes...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The work presents a well-motivated algorithmic approach addressing error propagation and reward imbalance in long-horizon robotic manipulation. It provides rigorous formulation, extensive ablations across model components and seeds, and physical robot validation, satisfying the criteria for scientific rigor and reproducibility.</p>
+      <p>The authors transparently discuss the inability to restore exact physical states during real-world deployments (necessitating an offline data-resampling proxy), dependence on LLM schedulers between rounds, and the absence of online co-worker skill intervention during execution [E15633ab71fa96f86-B0145].</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-19T11:11:38.747192+00:00.</p>
+        <p>Coverage: 91820 of 91820 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Online reinforcement learning (RL) enables vision-
+language-action policies to improve through environmental
+interaction. However, in long-horizon manipulation, sparse
+success/failure feedback provides little information about
+where policies encounter bottlenecks. Moreover, repeated
+full-task rollouts also leave these bottlenecks weakly ana-
+lyzed and insufficiently practiced. To this end, we intro-
+duceReFocus, a progress-guided multi-round RL frame-
+work that alternates Global with Local RL to identify
+task-specific bottlenecks and allocate additional practice to
+them. Specifically, during Global RL, we decompose each
+task into a Directed Acyclic Graph (DAG) of subtasks. Then
+a DAG-based Progress Reward is leveraged for both pol-
+icy training and bottleneck diagnosis. Based on the iden-
+tified bottlenecks, ReFocus selects Adaptive Practice Win-
+dows, defining task segments from an </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>entry stage to a target
+stage. It allocates additional interaction to these segments
+during Local RL while updating the entire policy. After that,
+it evaluates the policy to perform the full-task for the next
+round RL, forming an iteration between Global and Local
+RL. Experiments on LIBERO-Long and RoboCasa365 show
+that ReFocus achieves success rates of 97.8% and 51.3%
+respectively, compared with 90.6% and 39.3% for theπ 0.5
+baseline. Furthermore, we evaluate a real-world adapta-
+tion on three long-horizon tasks. On BreadBaker, ReFo-
+cus achieves 95% success, compared with 30% for theπ0.5.
+Project page: https://refocus-robotics.github.io/</blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>simply because it
+contains more completion events.2) Limited Bottleneck
+Practice.Under a fixed interaction budget, the stage lim-
+iting full-task success can receive few opportunities for
+practice and less comprehensive analysis. For example, in
+Fig. 1(a), each new attempt at shelf placement requires an-
+other grasp and transport, and an earlier failure prevents that
+attempt altogether. Moreover, there is no deeper analysis of
+the reason for the failure of shelf placement.
+To this end, we introduceReFocus, a progress-guided
+RL framework for long-horizon manipulation. ReFocus al-
+ternates Global RL with Local RL to improve a shared VLA
+policy. During Global RL, we represent each task as a di-
+rected acyclic graph (DAG) of subtasks and their dependen-
+cies. To address Reward Imbalance, DAG-based Progress
+Reward allocates a fixed task-level reward budget equally
+1
+arXiv:2611.32639v1  </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>practice through alternation of Global RL and Local RL.(c)ReFocus achieves success
+rates of 98.3% on three real-world long-horizon tasks, compared with 81.7% for RECAP [1].(d)ReFocus raises the success rates ofπ0.5 [5]
+from 90.6% to 97.8% on LIBERO-Long and from 39.3% to 51.3% on RoboCasa365.
+across stages. Each stage&#x27;s share is then divided equally
+among its subtasks. The total budget allocated to a stage is
+therefore independent of its number of subtasks, prevent-
+ing finer decompositions from receiving disproportionate
+weight. Subtask-completion records also provide structured
+evidence of task progress to support bottleneck diagnosis.
+Based on progress feedback, an LLM-based Scheduler
+identifies stages where the policy repeatedly stalls and se-
+lects Adaptive Practice Windows for Local RL.Normal
+windowrollouts concentrate practice on the selected bottle-
+neck, whileprefix </blockquote></details></li><li><strong>Contribution clarity — pages 3–4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We consider a set of long-horizon manipulation tasksTand
+a shared VLA policyπ θ initialized through supervised fine-
+tuning (SFT). At each decision stepk, the policy receives
+an inputo k, comprising the visual observation and task in-
+struction, and generates an action chunka k. Global RL
+optimizes this policy using full-task rollouts. To provide
+denser feedback than terminal rewards, we use a frontier-
+3
+LLM-driven SchedulerSto construct task DAGs and define
+progress rewards for valid subtask completions.
+Task DAG.Each task is represented by a directed acyclic
+graphG= (V, E), where nodesVdenote subtasks and
+edgesEspecify prerequisites. Subtasks with the same pre-
+requisites form an ordered stage and can be completed in
+any order. For example, placing two vegetables in a basin
+forms a stage with two subtasks. Both placements must be
+credited before the next stage becomes eligible for </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>reward.
+DAG-based Progress Reward.To balance progress re-
+wards across stages, we allocate an equal reward budget to
+each stage and divide it uniformly among its subtasks. Let
+zv,k ∈ {0,1}indicate whether subtaskvreceives its first
+valid completion credit at action chunkk, after its prerequi-
+sites have been credited. The accumulated credits define the
+progress statep k = (p v,k)v∈V , wherep v,k = Pkj=0 zv,j.
+For a task withSstages, we distribute a total progress re-
+ward budget of 2, givingB s = 2/S. Stagescontains the
+subtask setV s, withn s =|V s|. Each subtask receives a
+reward ofB s/ns. For a fixed stage partition, subdividing
+a stage into more subtasks leaves its total progress-reward
+budget unchanged. Therefore, the progress reward for ac-
+tion chunkkcan be summarised as:
+rprogk =
+SX
+s=1
+Bs
+ns
+X
+v∈Vs
+zv,k.(1)
+The total reward combines progress feedback with ter-
+minal reward:
+rGk </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Local RL focuses interaction on bottleneck stages that re-
+main difficult for the current policy. The SchedulerSuses
+validation rollouts and the History BufferHto select task-
+specific practice windows and specify fine-grained mile-
+stone rewards for updating the shared policy.
+Bottleneck Diagnosis.To identify stages that require ad-
+ditional practice, we evaluate the policy on the valida-
+tion set every five updates during Global RL. Each vali-
+dation rollout provides a progress sequencep 0:K, an ob-
+servation sequenceo 0:K, and the full-task outcome, where
+Kdenotes the final decision step. We summarize these
+records asD. The SchedulerScompares progress se-
+quences across unsuccessful rollouts to identify the earliest
+stage where progress repeatedly stalls. It then examines the
+corresponding visual observations to describe the stalled ac-
+tions and supporting evidence, reporting </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>uncertainty when
+the evidence is insufficient. The resulting diagnosis guides
+practice-window selection.
+Adaptive Window Selection.The Scheduler combines the
+current diagnosisDwith the History BufferH, which stores
+information from previous practice rounds, to select a prac-
+tice window around the identified bottleneck. This informa-
+tion guides whether to retain the previous window, revise
+its scope, or skip further practice. The Scheduler specifies
+a windoww= (s entry, starget, B), wheresentry defines the
+starting progress,s target defines the stage to complete, and
+Blimits the environment interaction within the window.
+Along with the window, it provides a set of milestonesM
+and their verifiable completion conditions to guide practice
+within the selected task segment. For example, shelf place-
+ment can be decomposed into secure holding, alignment,
+and placement with release. The </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Scheduler also retrieves a
+training entry bankBcontaining available restorable states
+that satisfy the entry condition:
+(w,B,M) =S(D,H;E),(3)
+whereErepresents the available training entries. We set
+w=∅when no practice window is selected.
+Rollout Modes and Milestone Rewards.During Local
+RL, we sample one of three rollout modes with probabil-
+itiesp m, wherem∈ {norm,pre,suf}and Pm pm = 1.
+Normal windowrollouts start from restored entries and fo-
+cus on the selected bottleneck, ending at target completion
+or budget exhaustion.Prefix windowrollouts start from nor-
+mal task states and continue to the window target, while
+Suffix windowrollouts start from restored entries and con-
+tinue toward full-task completion within the remaining task
+horizon. Together, these modes connect bottleneck practice
+with preceding and subsequent task execution. Tasks with-
+out an eligible window use normal-start </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>full-task rollouts.
+For taski, letvdenote the refined target subtask andsits
+stage. The Local RL reward can be summarized as:
+rLk =r progk − Bsns zv,k +Xj∈Mi ηjzmilej,k +λ succzsucck ,(4)
+where Pj∈Mi ηj =B s/ns. Here,z milej,k indicates the first
+valid completion of milestonejin action chunkk. Mile-
+stone rewards replace the target subtask reward to avoid
+double counting. Subtask checks remain active for progress
+tracking. Tasks without a selected window or verified mile-
+stones retain the original reward.
+History Buffer.After Local RL, we record the diagnosed
+bottlenecks, selected practice windows, interaction costs,
+and changes in normal-start full-task success in the History
+BufferH. In subsequent rounds, the Scheduler combines
+these records with new diagnoses to retain, revise, or skip
+practice windows, keeping the allocation of training interac-
+tion aligned with the current </blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>policy&#x27;s remaining difficulties.
+4
+Algorithm 1ReFocus
+Require:Policyπ θ, criticV ϕ, tasksT, SchedulerS, roundsR
+Parameters:phase updatesU G, UL, rollout probabilitiesp m
+1:{G i} ← S(T)▷Task DAGs
+2:H ←∅▷History Buffer
+3:forr= 1, . . . , Rdo
+4:D,E ←∅▷Validation and Training Entries
+5:foru= 1, . . . , UG do▷Global RL
+6:τ G ←Rollout(π θ)
+7:E ← E ∪Entries(τ G)▷Collect Training Entries
+8:r G ←(r Gk )k∈τ G ▷Eq. (2)
+9:(θ, ϕ)←PPO(θ, ϕ;τ G,r G)▷Global RL Update
+10:D ← D ∪Eval(π θ)ifumod 5 = 0
+11:end for
+12:{(w i,B i,M i)} ← S(D,H;E)▷Select Windows
+13:c←0,s pre ←SR task,last(D)
+14:foru= 1, . . . , UL do▷Local RL
+15:m∼p m, τL ←Rollout(π θ;m,{w i,B i})
+16:r L ←Reward(τ L;m,{w i,M i})▷Eq. (4)
+17:(θ, ϕ)←PPO(θ, ϕ;τ L,r L)▷Local RL Update
+18:c←c+ Cost(τ L)
+19:Log(Eval(π θ))ifumod 5 = 0
+20:end for
+21:D post ←Eval(π θ)▷Full-Task Evaluation
+22:∆s←SR task(Dpost)−s pre
+23:H ←Update(H;r,D,D post,{(w i,M </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We alternate Global RL and Local RL for several rounds
+to optimize the shared actorπ θ and criticV ϕ. Each round
+comprises full-task training, bottleneck diagnosis and win-
+dow selection, and local practice. After Local RL, we eval-
+uate the updated policy from normal task starts to assess
+task progress and task-wise success rates. These results are
+stored inHalongside the selected windows and interaction
+costs. Together with fresh diagnoses from the next Global
+RL phase, this history guides whether to retain, revise, or
+skip practice windows. Repeated assessment keeps sub-
+sequent practice aligned with the shared policy&#x27;s remain-
+ing difficulties. Algorithm 1 summarizes this procedure.
+In Algorithm 1,r G andr L collect the scalar rewards of
+their respective rollouts. The vectorsc,s pre, and∆scol-
+lect task-wise practice costs, pre-practice success rates, and
+post-practice success-rate </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Benchmarks and Evaluation Settings.We conduct
+experiments on RoboCasa365 Composite-seen [33] and
+LIBERO-Long [27]. Compared with tasks centered on in-
+dividual skills, these benchmarks require sustained progress
+across multiple subgoals, making them suitable for study-
+ing intermediate feedback and targeted practice. LIBERO-
+Long contains 10 tabletop tasks involving multiple ob-
+jects and goal conditions. We also use 16 Composite-Seen
+tasks from RoboCasa365 that extend evaluation to diverse
+kitchen activities involving object transport and appliance
+interaction. For each benchmark, we initializeπ 0.5 through
+SFT on the official demonstrations and subsequently train a
+shared policy across all selected tasks. Validation rollouts
+are used to diagnose bottlenecks and guide practice-window
+selection. We evaluate each policy on 50 and 100 initial sce-
+narios per task for LIBERO-Long and </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>RoboCasa365.
+Baselines.We compare ReFocus with the SFT-initialized
+π0.5 policy and four representative methods: Sparse-
+RL [53], SimpleVLA-RL [25], PolicyTrim [45], and Struc-
+tRL [51]. Sparse-RL PPO uses a binary success reward
+for PPO, while StructRL provides a subtask-level progress-
+reward baseline. All RL baselines use the same training
+configuration. More details about training and evaluation
+configurations are provided in Appendix C.</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Overall Performance.Table 1 compares ReFocus with
+SFT and representative RL post-training methods. ReFocus
+achieves the highest overall success rates on both bench-
+marks, reaching 51.3% on RoboCasa365 and 97.8% on
+LIBERO-Long, exceeding the SFT baseline by 12.0 and
+7.2 points, respectively. Compared with Sparse-reward
+PPO [53], it improves by 10.2 and 5.2 points. ReFocus also
+outperforms StructRL [51] by 5.5 and 1.6 points, respec-
+tively. The gains over both sparse- and structured-reward
+baselines support the effectiveness of combining progress
+feedback with adaptive practice.
+Performance across Task Horizons.ReFocus achieves the
+highest success rate in all six horizon groups. The largest
+gains over StructRL occur in the longest-horizon group of
+each benchmark: success increases from 39.4% to 46.4%
+on RoboCasa365 tasks with horizons of 1,400–2,900 steps,
+and from 89.0% to 93.0% on </blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>LIBERO-Long tasks with
+horizons of 400–550 steps. The larger gains on longer tasks
+suggest that progress-guided adaptive practice is particu-
+5
+Table 1.Comparative experiments on RoboCasa365 Composite-Seen [33] and LIBERO-Long [27].We consistently useπ0.5as base
+model. Success rates (%) are grouped by task horizon.Overallis the mean task success rate.∆denotes the gain over the best baseline.
+Benchmark RoboCasa365 LIBERO-Long
+Horizon Steps 800–1000 1000–1400 1400–2900 Overall 250–340 340–400 400–550 Overall
+π0.5[5] 41.0 46.4 32.9 39.3 94.0 96.0 74.0 90.6
+Sparse-RL [53] 43.0 48.4 35.8 41.1 97.6 94.7 77.0 92.6
+SimpleVLA-RL [25] 50.7 46.8 35.6 41.9 97.2 96.7 82.0 94.0
+PolicyTrim [45] 48.7 46.0 33.5 40.3 95.6 90.7 83.0 91.6
+StructRL [51] 54.0 51.2 39.4 45.8 98.0 98.0 89.0 96.2
+ReFocus 59.7 54.2 46.4 51.3 99.2 98.7 93.0 97.8
+∆ +5.7 +3.0 +7.0 +5.5 +1.2 +0.7 +4.0 +1.6
+Table 2.Ablation of </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Progress Reward and Practice Window
+on LIBERO-Long.Checkmarks indicate enabled components.
+Success rates (%) are grouped by task horizon.
+Components Horizon Steps
+Progress Reward Practice Window 250–340 340–400 400–550 Overall
+– – 97.6 94.7 77.0 92.6
+✓– 98.0 98.7 91.0 96.8
+–✓98.0 95.3 79.0 93.4
+✓ ✓ 99.2 98.7 93.0 97.8
+Table 3.Ablation of Rollout Modes during Local RL on
+LIBERO-Long.Checkmarks indicate enabled modes. Success
+rates (%) are grouped by task horizon.
+Rollout modes Horizon Steps
+Normal Suffix Prefix 250–340 340–400 400–550 Overall
+✓– – 98.0 96.0 88.0 95.4
+✓ ✓– 98.0 96.7 92.0 96.4
+✓–✓98.8 98.0 90.0 96.8
+✓ ✓ ✓ 99.2 98.7 93.0 97.8
+larly beneficial for sustained multi-stage execution, while
+improvements in the shorter-horizon groups demonstrate its
+applicability across different task lengths.</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The main benchmark results demonstrate the effectiveness
+of ReFocus. We further examine Progress Reward, Practice
+Window, Local RL rollout mixtures, and the allocation of
+progress feedback. We also examine credit assignment and
+performance gains across optimization rounds.
+Component Ablation.Table 2 examines Progress Reward
+and Practice Window on LIBERO-Long. When Progress
+Reward is disabled, subtask checks and progress records re-
+main available for diagnosis and window selection. From
+the Sparse-RL PPO baseline of 92.6%, adding Progress Re-
+ward or Practice Window alone increases success to 96.8%
+and 93.4%, respectively. Combining both reaches 97.8%.
+On the longest tasks, the combination achieves 93.0%, com-
+pared with 91.0% and 79.0% when using Progress Reward
+Table 4.Ablation of reward feedback on LIBERO-Long.Suc-
+cess rates (%) are grouped by task horizon.
+Reward feedback Horizon </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Steps
+250–340 340–400 400–550 Overall
+Sparse reward [53] 98.0 95.3 79.0 93.4
+Structured reward [51] 98.4 97.3 84.0 95.2
+Progress reward (ours) 99.2 98.7 93.0 97.8
+or Practice Window alone. These results suggest that stage-
+balanced progress feedback and bottleneck practice play
+complementary roles in improving long-horizon execution.
+Rollout Modes During Local RL.Table 3 compares differ-
+ent Local RL rollout mixture modes while retaining Global
+RL. In row order, the sampling probabilities for (Normal,
+Suffix,Prefix) are(1,0,0),(0.5,0.5,0),(0.5,0,0.5), and
+(0.5,0.25,0.25). Modes are sampled at rollout resets, with
+normal-start full-task rollouts as fallback for tasks without
+an eligible window.Normal window-only practice achieves
+95.4% success, increasing to 96.4% withsuffix window,
+96.8% withprefix window, and 97.8% with both. On
+the longest tasks, Suffix improves success from 88.0% </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>to
+92.0%, compared with 90.0% for Prefix. These results sug-
+gest that integrating bottleneck practice with preceding and
+subsequent task execution improves full-task performance.
+Effect of Stage-Balanced Rewards.Table 4 compares
+reward feedback in Global RL while keeping the Local
+RL configuration unchanged. Beyond guiding Global RL,
+subtask-level progress records help the Scheduler identify
+bottlenecks and select practice windows. Different reward
+feedback can also lead to different policy rollouts and sub-
+sequent window selections. The three settings use binary
+terminal feedback [53], uniform per-subtask rewards [51],
+and the proposed stage-balanced Progress Reward. Over-
+all success increases from 93.4% with binary terminal feed-
+back to 95.2% with uniform per-subtask rewards and 97.8%
+with stage-balanced rewards. For the multi-stage taske.g.,
+MugInMicrowave, the three settings </blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>succeed in 34, 38, and
+46 out of 50 trials, respectively.
+6
+(a)
+(b)
+(c)
+(d)
+&quot;Pick up the {dish0} and {dish1} from the counter, place
+them in the dishwasher, and close the dishwasher door. &quot;
+&quot;Pick the pan and sponge and place them into the sink.
+Then turn on the water. &quot;
+Success!
+T=1061
+Failed!
+Success!
+T=2044
+Success!
+T=585
+Success!
+T=1471
+Success!
+T=1209
+Failed!
+Success!
+T=730
+Figure 3.Qualitative results on RoboCasa365.Rows (a)–(d) show rollouts from the SFT policy and policies after Alternating Optimiza-
+tion rounds 1–3, respectively. Red boxes highlight failures. T denotes the first successful environment step.
+0 400 800 1200 1700
+Environment step
+0.0
+−0.4
+−0.8Advantage ̂Ak
+Step limit
+Vegetable
+in bowl
+Step 124
+Chicken
+in bowl
+Step 360
+Lift
+Step 500
+Transfer
+Step 650
+w/ ReFocus
+w/o ReFocus
+Figure 4.Credit assignment with Progress Reward.With fixed
+critic predictions, Progress </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Reward increases the GAE advantages
+of completed subtasks and milestones in a failed rollout.
+Learning from Failed Rollouts.Figure 4 visualizes GAE
+advantages on a failed rollout under sparse binary rewards
+and Progress Reward, using the same trajectory and critic
+model. Although the policy completes both food-placement
+subtasks, it fails to finish the full task and therefore receives
+no task-success reward under sparse feedback. Progress
+Reward instead credits these intermediate completions, in-
+creasing the advantages of the corresponding action chunks
+and their preceding actions. The resulting advantage shifts
+illustrate how progress and milestone rewards provide credit
+for partial progress even when the full task fails.
+Improvements across Alternating Optimization</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>SFT R1 R2 R3
+Round
+35
+40
+45
+50
+55Success rate (%)
+39.3
+42.5
+47.6
+51.3
+RoboCasa365
 
-        <ul></ul>
+SFT R1 R2 R3
+Round
+90
+95
+100
+90.6
+92.4
+94.6
+97.8
+LIBERO-Long
+Figure 5.Full-task success rate across Alternating Optimiza-
+tion rounds.Success rates improve from the SFT baseline over
+three rounds (R1–R3) of alternating Global RL and Local RL.
+Rounds.Figure 3 illustrates the effect of successive RL
+rounds on dishwasher loading and pan pre-soaking. The
+SFT baseline fails to grasp the cup inLoadDishwasher
+and to turn on the faucet inPreSoakPan. After RL
+training, the policy completes both tasks successfully.
+Across the illustrated successful rollouts from rounds 1–3,
+first-success steps decrease from 2044 to 1061 and 585
+forLoadDishwasher, and from 1471 to 1209 and 730 for
+PreSoakPan. The History Buffer allows the Scheduler to
+account for the costs and outcomes of previous practice
+when adjusting subsequent </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Experimental Setup.We deploy the policies on a Unitree
+G1-D humanoid robot. The policy takes RGB images from
+the right head-mounted camera and both wrist cameras, and
+outputs joint positions for both arms and gripper actions.
+We conduct experiments on three tasks, as shown in Fig. 7.
+For each task, we collect 50 human demonstrations to ini-
+tialize theπ 0.5 policy, followed by 50 autonomous rollouts.
+Baselines.We compare SFT, RECAP [1], and ReFocus-
+based adaptation. Since online PPO rollouts and
+intermediate-state resets are costly on physical robots, we
+adopt RECAP for post-training. GPT-6 Astra [36] serves
+as the Scheduler, identifying subtask progress and bottle-
+necks from rollout observations. We incorporate Progress
+Rewards when training the value function and computing
+advantages. We also upsample bottleneck segments along-
+side full-task rollouts. Each policy is evaluated over </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>three
+runs of 20 trials per task.
+Quantitative Results.Table 5 reports average success rates
+per task. ReFocus achieves 100%, 100%, and 95% suc-
+cess onStackBowl,PickFruit, andBreadBaker, respec-
+tively. The largest gain occurs onBreadBaker, which
+requires coordinating bread grasping, transport, insertion,
+Table 5.Real-world evaluation results.We present average suc-
+cess rates over three individual runs.
+MethodStackBowl PickFruit BreadBaker
+π0.5 [5] 16/20 (80%) 15/20 (75%) 6/20 (30%)</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>RECAP [1] 18/20 (90%) 17/20 (85%) 14/20 (70%)
+ReFocus20/20 (100%) 20/20 (100%) 19/20 (95%)
+and switch operation. This result suggests that combining
+progress feedback with targeted practice can help the pol-
+icy overcome bottlenecks and complete long-horizon tasks
+more reliably.
+Qualitative Results.Figure 6 shows representative roll-
+outs. InPickFruit, RECAP fails to grasp a fruit, whereas
+ReFocus places both fruits on the plate. InBreadBaker,
+the Scheduler analyzes rollouts collected using the SFT-
+initializedπ 0.5 policy and identifies bread grasping and in-
+sertion as bottlenecks. After further training and deploy-
+ment, our policy completes the insertion and activates the
+toaster, while RECAP still stalls during insertion. These
+examples illustrate how progress-guided feedback and tar-
+geted practice can help address difficult subtasks and sup-
+port successful multi-stage execution. </blockquote></details></li><li><strong>Contribution clarity — page 22</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>On LIBERO-Long, Table 11 illustrates variability across three independent training seeds under a common evaluation pro-
+tocol. Each policy is evaluated on the same 50 benchmark initial states per task. On RoboCasa365, Table 12 summarizes
+variability across three evaluation seeds under the target protocol while holding each method&#x27;s checkpoint fixed. For each
+horizon group and overall, we average task success rates within each seed and report the mean success rate (%) and standard
+deviation (percentage points) across seeds.
+Table 11.Multi-seed training on LIBERO-Long.We conduct
+three individual runs with different seeds and report mean success
+rate (%) with standard deviation (±).
+Method Horizon Steps Overall
+250–340 340–400 400–550
+π0.5 </blockquote></details></li><li><strong>Contribution clarity — pages 22–23</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>93.3±0.895.1±1.072.3±1.589.7±1.0
+Sparse-RL96.7±0.893.8±0.875.3±1.591.5±0.9
+SimpleVLA-RL96.7±0.695.6±1.080.3±1.593.1±0.8
+StructRL97.7±0.596.7±1.288.3±0.695.5±0.6
+ReFocus98.9±0.597.8±1.092.3±0.697.3±0.6
+Table 12.Multi-seed evaluation on RoboCasa365 Composite-
+Seen.We conduct three individual evaluations with different seeds
+and report mean success rate (%) with standard deviation (±).
+Method Horizon Steps Overall
+800–1000 1000–1400 1400–2900
+π0.5 41.4±5.047.0±1.132.8±1.238.8±1.1
+Sparse-RL43.3±1.144.0±2.234.4±0.939.0±0.9
+SimpleVLA-RL47.0±1.047.4±0.835.0±0.741.1±0.4
+StructRL52.3±2.651.3±0.338.0±2.244.8±1.1
+ReFocus58.6±1.353.5±0.845.6±1.050.4±1.0
+22
+Table 13.Ablation of practice-window selection on LIBERO-
+Long.Success rates (%) are grouped by task horizon.
+Method Adaptive History Horizon Steps
+250–340 340–400 400–550 Overall
+Fixed Window✗ ✗96.8 96.0 88.0 94.8
+Earliest-Failure Rule✓ ✗97.6 </blockquote></details></li><li><strong>Contribution clarity — page 23</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>96.7 89.0 95.6
+LLM-as-Scheduler ✓ ✗98.8 98.0 92.0 97.2✓ ✓99.2 98.7 93.0 97.8
+Table 14.Scheduler ablation on RoboCasa365 Composite-
+Seen.Success rates (%) by task horizon.
+Scheduler Cost / Task Horizon Steps
+800–1000 1000–1400 1400–2900 Overall
+GPT-6 Astra [36] $1.2859.7 54.2 46.4 51.3
+Opus 5.5 [3] $0.51 58.3 52.4 44.0 49.3
+Fable 5.1 [2] $1.28 59.3 53.4 45.8 50.7
+Qwen3.8-27B [38] $0.05 56.0 52.6 43.8 48.8</blockquote></details></li><li><strong>Contribution clarity — page 27</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Some Local RL rollout modes rely on restoring intermediate simulator states. Since comparable mid-episode resets are
+impractical on physical hardware, the real-world experiments of ReFocus employ RECAP-based post-training on recorded
+rollouts as an alternative.
+In current version, ReFocus employs a frontier LLM as the Scheduler, which operates between training rounds to diagnose
+execution bottlenecks and allocate practice windows accordingly. A direction for future work is to extend from an inter-round
+advisor to an online Co-Worker that remains active throughout task execution. Under this paradigm, when the VLA policy
+stalls at a bottleneck subtask, the Co-Worker would intervene by selecting and triggering an appropriate recovery skill,
+temporarily assuming control until task progress is verified, at which point execution would be returned to the policy.
+27</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +592,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

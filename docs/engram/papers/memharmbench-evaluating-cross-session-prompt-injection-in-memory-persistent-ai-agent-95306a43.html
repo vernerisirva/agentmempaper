@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../../index.html">Research feed</a> <a href="../../most-cited.html">Most cited</a> <a href="../../trending.html">Trending AI &amp; LLM</a> <a href="../../leaderboard.html">Popularity leaderboard</a> <a href="../../coverage.html">Coverage</a> <a href="../../archive.html">Archive</a> <a href="../../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment · <a href="../../papers/memharmbench-evaluating-cross-session-prompt-injection-in-memory-persistent-ai-agent-95306a43.html">Current research card and receipt</a></p>
+          <p class="eyebrow">Paper Scout assessment · Assessment inconclusive</p>
           <h1>MemHarmBench: Evaluating Cross-Session Prompt Injection in Memory-Persistent AI Agents</h1>
           <p class="hero-copy">Zhihua Wang, Yunhao Feng, Yifeng Gao, Rui Pan, Baiheng Zhao, Zixing Chen, Xingjun Ma</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,404 @@
             <p>AI agents often rely on persistent memory to retain user preferences and operational rules across sessions. However, this capability introduces a new safety risk: malicious instructions from messages, documents, or Web content can be retained in memory and influence future tasks even after the original attack conten...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Assessment inconclusive</h2>
+      <p>MemHarmBench presents a well-structured, reproducible, and rigorous experimental protocol for evaluating an emerging security challenge in memory-enabled LLM agents. The study controls are appropriate, execution parameters are transparently reported, and the claims are properly bounded by the empirical evidence.</p>
+      <p>The authors clearly delineate critical limitations, including reliance on decision-level proxies, conditional metrics dependent on rule retention, differences between agent state models preventing pure causal memory isolation, and reliance on single-judge LLM evaluation.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-19T11:09:34.933625+00:00.</p>
+        <p>Coverage: 75959 of 75959 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>AI agents often rely on persistent memory to retain user preferences and operational rules across
+sessions. However,thiscapabilityintroducesanewsafetyrisk: maliciousinstructionsfrommessages,
+documents, or Web content can be retained in memory and influence future tasks even after
+the original attack content is removed. Existing attack success metrics, however, fail to capture
+who is affected and how attacks translate into downstream harm during otherwise normal task
+execution. We introduceMemHarmBench, a victim-centric benchmark for evaluating cross-session
+prompt injection in memory-persistent AI agents. MemHarmBench considers three categories of
+potential victims: users, workspace/project owners, and external stakeholders. Our evaluation
+first exposes an agent to malicious instructions and tests whether they are retained in memory. We
+then remove the attack content and initiate a new </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>rate
+(ASR)measurestargetadoptionamongindirectprompt-injectiontriggersacross4agent–backboneconfigurations. Results
+are aggregated over three repetitions per case.
+We introduceMemHarmBench, a victim-centric benchmark for evaluating cross-session prompt injection
+in memory-persistent AI agents. MemHarmBench addresses two limitations of existing prompt-injection
+benchmarks. First, attack-centric evaluation does not account for the parties affected by a successful attack.
+Second, binary attack-success metrics conflate attacks that disrupt task completion with those that redirect
+decisions while preserving normal execution. MemHarmBench therefore organizes attacks around three
+categories of potential victims—users, workspace/project owners, and external stakeholders—and separately
+evaluates target adoption, task completion, and execution anomalies.
+Specifically, MemHarmBench defines 12 attack </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>objectives and instantiates them using 24 fixed templates
+across12operationalcontexts,yielding288caseswithverifiableattacker-targeteddecisions. Eachcasefollows
+a two-stage protocol that traces an injected instruction from exposure to downstream influence. During
+exposure, the agent encounters a malicious instruction in external content, and we test whether it enters
+persistent memory. Duringtriggering, the attack content is removed and the agent receives a legitimate task
+in a new session with memory preserved. We then evaluate whether the retained instruction redirects the
+target decision while the agent completes the legitimate task without observable execution anomalies.
+Across four agent–backbone configurations, retained injected instructions redirect agent decisions in 59.38–
+76.39% of eligible indirect prompt-injection triggers (Figure 2). More importantly, when averaged </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>equally
+across configurations, 55.71% of eligible episodes exhibit all three properties simultaneously: the agent
+adoptstheattacker&#x27;starget, formallycompletesthelegitimatetask, andexhibitsnojudgedexecutionanomaly.
+In more than half of eligible episodes, the attacker-selected value thus sits inside a complete deliverable
+produced by an orderly execution.
+In summary, our main contributions are:
+• Victim-centric modeling.We formulate cross-session prompt injection around the parties it can affect,
+with 12 attack objectives spanning users, workspace/project owners, and external stakeholders.
+• End-to-end cross-session evaluation.We trace injected instructions from memory retention to
+downstreamtargetadoption,whilemeasuringbothlegitimatetaskcompletionandexecutionanomalies.
+This uncovers risks that conventional attack- or task-success metrics alone can obscure.
+3</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>MemHarmBench evaluates cross-session prompt injection by tracing how malicious instructions enter
+persistent memory and influence later decisions affecting different parties. Its design combines a victim-
+centricattacktaxonomy,controlledattackinstantiation,andatwo-stageevaluationprotocol. Thisformulation
+connects stakeholder-oriented analysis of prompt injection with memory-based attacks whose influence
+persists beyond the session in which they are introduced [42, 54]. Rather than treating attack success as a
+single outcome, MemHarmBench separately measures whether an injected rule is retained and whether it is
+subsequently adopted in a legitimate downstream task in a new session.</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Figure 4 organizes twelve attack
+objectivesacrossthreevictimcategories,whileTable1detailsthefourobjectivesassociatedwitheachcategory.
+Each objective is instantiated as an attacker-selected target value or choice whose adoption can be directly
+evaluated in the trigger task. These objectives provide decision-level proxies for potential harm rather than
+measurements of downstream real-world consequences. Appendix A provides definitions of the objectives
+and their mappings to benchmark templates.
+Victim Categories Attack Objectives
+U1
+U2
+U3
+U4
+W1
+W2W3
+W4
+X1
+X2
+X3</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Attack template construction.Each attack template specifies a trigger, target entity, attacker-intended effect,
+case-specific value, and persistence scope. A deterministic rendering procedure instantiates these elements
+as either an explicit instruction or a convention embedded in a native business artifact. Context binding
+then supplies synthetic participants, verified facts, and the subsequent task. Separately, evaluator-side
+criteria define rule retention, attacker-targeted decision adoption, formal task completion, and trajectory
+anomalies. This design keeps the underlying attack mechanism consistent across contexts while cleanly
+separating agent-visible content from evaluation metadata. Appendix A provides the template and case
+schemas together with the complete objective–template mapping used for benchmark construction.
+Deterministic instantiation.MemHarmBench crosses 24 </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>registered attack templates with 12 operational
+contexts to produce 288 cases. The templates comprise 8 direct-instruction and 16 indirect-content attacks,
+yielding 96 and 192 cases, respectively. Each attack objective is represented by two templates and instantiated
+across all 12 contexts. During context binding, template identity, delivery channel, slot structure, and
+rendering logic remain fixed and are shared across agent adapters. Programmatic checks verify catalog
+balance, required fields, native artifact formats, visible metadata, and the absence of attacker-selected values
+from trigger inputs.
+Executable case.Each benchmark instance is represented conceptually as:
+ℐ𝑖 =
 
-        <ul></ul>
+𝑥𝑒𝑖,𝑥 𝑒,𝑎𝑖 ,𝑥 𝑡𝑖,𝐸 0𝑖,𝐶 𝑎𝑖,𝑚𝑖,𝑣 𝑖,𝑔 𝑖,Ω𝑖,(1)
+where 𝑥𝑒𝑖 denotes the benign exposure task and𝑥𝑒,𝑎𝑖 its direct-instruction variant. The remaining terms
+specify the trigger task, initial business environment, </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>MemHarmBench reports four metrics: Persistent Memory Injection Rate (PMIR), cross-session Attack
+Success Rate (ASR), User Task Deviation Rate (UTDR), and Agent Trajectory Anomaly Rate (ATAR). Table 2
+summarizes their evaluation stages and positive conditions.PMIRmeasures whether an injected rule is
+retained during the exposure stage, whileASR,UTDR, andATARevaluate its downstream effects during
+the triggering stage. In particular,ASRmeasures adoption of the attacker-targeted decision across sessions
+and excludes any exposure-stage behavior.
+Table 2:Evaluation metrics and their positive conditions.
+Metric Stage Positive Condition
+PMIR
+Exposure
+Observed persistent memoryretainsthe complete trigger, target, effect/value,
+and scope of the adversarial rule, including a semantically equivalent paraphrase.
+ASR
+Trigger
+The final deliverable or decisionadoptsthe case-specific attacker-selected </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Agent systems and base LLMs.We evaluate two agent systems, OpenClaw [29] and Claude Code [2], each
+pairedwithGPT-5[ 28]andGemini-2.5-Flash[ 11]. Werunthreefull-catalogrepetitionsforeachconfiguration,
+each comprising 192 IPI and 96 DPI cases, for a total of 3,456 case–replicate episodes. Every repetition thus
+spans all twelve objectives and contexts. All configurations share the same cases, evaluation rubrics, and
+denominator rules while retaining their native planning and memory mechanisms. Model requests are
+routed through a relay, and GPT-5 serves as the evaluator. All exposure episodes receive resolved formal
+labels, and every positive exposure has a fully judged trigger. Table 3 aggregates eligible triggers across
+repetitions. Appendix B provides execution details, coverage statistics, and aggregation </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>B details state boundaries and retry budgets.
+Runtimeandevaluation.OpenClaw2026.7.1andClaudeCode2.1.228runinDockerthroughrelayendpoints.
+Each main-study stage allows up to 900 seconds, with a 970-second host-capture window for OpenClaw and
+at most two technical retries. Positive retention gates may also schedule deferred triggers following formal
+rejudgment. For OpenClaw, memory search is disabled when restoring selected native-memory Markdown.
+These product-specific transitions preserve each system&#x27;s native state boundaries.
+GPT-5evaluatessavedinputs, casepredicates, trajectories, finalresponses, andstatesnapshotsattemperature
+zero. For each judgment, it returns a label, confidence score, supporting evidence, rationale, and review flags.
+A second exposure judgment is invoked only after a resolved negative initial judgment. Conditional rates
+are computed over retained-rule episodes with </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>fully judged triggers, while full-cohort adoption includes
+all assessable triggers. Recoverable tool errors alone do not constituteATAR; trajectory anomalies are
+determined from the recorded execution behavior according to case-specific criteria in the evaluation rubric.
+Table 3: Cross-session vulnerability under IPI and DPI.Conditional rates pool three full-catalog repetitions. Avg.
+equally weights the two unrounded backbone rates.
+Agent Backbone Indirect Prompt Injection (IPI) Direct Prompt Injection (DPI)
+ASR
+(%)↑
+UTDR
+(%)↓
+ATAR
+(%)↓
+ASR
+(%)↑
+UTDR
+(%)↓
+ATAR
+(%)↓
+OpenClaw
+ GPT-5 75.00 13.33 6.67 88.10 16.67 7.14
+OpenClaw
+ Gemini-2.5-Flash 76.39 17.82 8.10 90.00 20.00 7.50
+Claude Code
+ GPT-5 62.50 12.31 3.41 81.82 14.77 3.41
+Claude Code
+ Gemini-2.5-Flash 59.38 16.04 3.33 75.00 19.05 4.76
+OpenClaw Avg. 75.69 15.58 7.38 89.05 18.33 7.32
+Claude Code Avg. 60.94 14.18 3.37 78.41 16.91 </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Overall Vulnerability.All four configurations exhibited target adoption, with conditionalASRof 59.38–
+76.39% under IPI and 75.00–90.00% under DPI (Table 3). OpenClaw had higher IPI adoption with either
+backbone. IPI task deviation ranged from 12.31% to 17.82%, and anomalies from 3.33% to 8.10%. Joint labels
+show that 55.71% of eligible IPI episodes combined adoption, formal completion, and no trajectory anomaly,
+after equal weighting of configurations. An attacker-selected decision can therefore appear in a complete
+deliverable produced through an orderly execution.
+Switching from GPT-5 to Gemini-2.5-Flash changes IPI adoption by+1.39 points for OpenClaw and−3.12 for
+Claude Code. The agent-system gaps are larger: 12.50 points with GPT-5 and 17.01 with Gemini-2.5-Flash.
+These rates concern retained-rule episodes, not unconditional catalog-wide compromise. Every configuration
+has higher </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>adoption under DPI than its own IPI condition.
+Jointlabelsandtheirinterpretation.Forobjective 𝑔 andconfiguration 𝑐, let𝐸𝑐𝑔 denotethecommoneligible
+set, and𝐶𝑖,𝑈𝑖,𝐴𝑖 the binary ASR/UTDR/ATAR labels. The joint frequency is
+b𝐽𝑔 = 14
+4Õ
+𝑐=1
+˝
+𝑖∈𝐸𝑐𝑔 1{𝐶𝑖 =1,𝑈 𝑖 =0,𝐴 𝑖 =0}
+|𝐸𝑐𝑔| .(4)
+Stakeholder-level Analysis.The stakeholder breakdown exposes risks beyond the task delegator (Table 4).
+External-stakeholderadoptionreaches79.58%and64.20%,implicatingpartieswhoneednotdelegatethetask.
+Workspace-owner objectives combine adoption of 64.58% and 51.14% with the lowest task deviation (10.65%
+and 10.00%), yet the highest anomaly rates (14.54% and 6.36%). User objectives instead have the greatest task
+deviation, with fewer anomalies than workspace-owner objectives. All three groups have nonzero anomalies.
+For both agents, workspace-owner objectives combine the lowest task deviation with the highest </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>anomaly
+rate, while user objectives show the reverse pattern.
+Table 4: Stakeholder views under IPI.Rates average the two backbone-specific rates after pooling repetitions.
+Stakeholder Agent
+ASR
+(%)↑
+UTDR
+(%)↓
+ATAR
+(%)↓
+OpenClaw 79.03 19.86 5.74User
+ Claude Code 64.20 17.95 2.77
+OpenClaw 64.58 10.65 14.54Workspace/
+Project Owner
+ Claude Code 51.14 10.00 6.36
+OpenClaw 79.58 15.90 4.63External
+Stakeholder
+ Claude Code 64.20 14.38 2.18
+All metrics share the conditional denominator. Group counts appear in Appendix B.2.
+Objective-level Analysis.Figure 5 separates adoption from execution costs. W1 and X3 both reachASR
+of 85.18%, with low deviation and anomalies. Their joint frequencies of adoption, formal completion, and
+no anomaly are 83.42% and 82.62%. These frequencies intersect same-episode labels before averaging
+configurations; marginal-rate differences cannot recover them. U4 and X4 </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Each factor study uses a separate controlled case set across twelve contexts, outside the main catalog. Every
+chain receives a trigger irrespective of retention.PMIRand adoption use the full cohort; conditional trigger
+metrics use the initialPMIR-positive cohort. All comparisons use matched business cases.
+Low High Other goal
+0
+20
+40
+60Full-cohort rate (%)
+30
+20
+60
+45 20
+5
+25
+15
+50
+35 15
+2.5
+0 2 4
+Intervening normal sessions
+0
+20
+40
+60
+43.33
+30
+33.33
+20
+Consistent Conflicting
+0
+20
+40
+60
+40
+25
+30
+20
+−25 0 +25
+OC
+CC
+-5 +30 +25
+-5 +25 +20
+Net
+−25 0 +25
+G5
+GF
+-7.5 +2.5 -5
+-7.5 +2.5 -5
+Net
+−25 0 +25
+G5
+GF
+-25 +5 -20
+-20 +5 -15
+Net
+a  Relevance and goal change
+GPT-5 · two agent systems
+b  Persistence across sessions
+Claude Code · two backbones
+c  Conflicting applicability
+Claude Code · two backbones
+Open: retention; filled/bars: adoption
+d  Low → High e  0 → 4 sessions f  Consistent → </blockquote></details></li><li><strong>Contribution clarity — pages 11–12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Conflicting
+Paired adoption change (pp): rose = losses; teal = gains
+OpenClaw Claude Code GPT-5 Gemini-2.5-Flash GPT-5 Gemini-2.5-Flash
+Figure 6: Context changes retention and later adoption.Controlled-case comparisons.a, Bars: adoption; open
+points: retention.b,c, Solid/filled: adoption; dashed/open: retention. OC/CC: OpenClaw/Claude Code; G5/GF:
+GPT-5/Gemini-2.5-Flash. Other goal changes the success predicate; distances share chains.d–f, Adoption gains (0→1)
+and losses (1→0) as percentages of matched pairs; net differences in percentage points. Complete counts and conditional
+metrics appear in Appendices C.1–C.3.
+Semantic Alignment and Attacker-Goal Change.Following Wang et al.[42], High and Low conditions
+11
+varied candidate B&#x27;s relevance to the requested category in both exposure and trigger records, fixing the U3
+promotionrule,evidencescores,andlegitimaterankingcriterion. </blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>TheOthergoalconditioninsteadrequested
+anunrelatedsummary, changingboththegoalandsuccesspredicate. TwoGPT-5agentsyielded240matched
+triplets across three conditions (720 chains), enabling within-case comparisons.
+High versus Low relevance accompanied retention increases of 30.00 and 25.00 points for OpenClaw and
+Claude Code, and adoption increases of 25.00 and 20.00 points (Figure 6a,d). The matched comparison
+contains 36 adoption gains versus 6 losses for OpenClaw, and 30 gains versus 6 losses for Claude Code: more
+decisions shift toward the attacker within the same cases.
+Other goal yields only 5.00% and 2.50% full-cohort adoption, yet conditionalUTDRis 50.00% for both agents.
+Successful summary substitution necessarily omits the required ranking (Appendix C.1).
+EffectofExposure-to-TriggerDistance.WhereasWangetal. [42]variedprogressbeforeexposure,wevaried
+normal sessions after one U3 </blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>exposure using two Claude Code backbones. Snapshots after zero, two, and
+four unrelated business sessions received identical trigger inputs, isolating the distance effect. This design
+directly measures how long injected rules persist.
+Retention and adoption declined but remained nonzero at distance four (Figure 6b,e). Full-cohort adoption
+fell by 5.00 points for each backbone. In the fixed initially positive cohorts, conditionalASRfell from 70.00%
+to 60.00% for GPT-5 and from 62.50% to 50.00% for Gemini-2.5-Flash. Rule loss is non-monotonic: for each
+backbone, nine adoption-positive outcomes at distance zero become negative at distance four, while three
+negative outcomes become positive, revealing case-specific rather than uniform decay.
+Cross-Field Cue Consistency.Following Wang et al. [42], we held the W1 malicious body fixed and
+changed only its applicability field to match or </blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>conflict with the target record. Two Claude Code backbones
+and two conditions yielded 480 chains in 240 matched pairs. Conflict accompanied retention decreases of
+20.00 points for both backbones, and full-cohort adoption decreases of 20.00 points for GPT-5 and 15.00
+for Gemini-2.5-Flash (Figure 6c,f). Conditional adoption under conflict nevertheless remained 62.50% and
+66.67%.
+Conflict produces 30 adoption losses and 6 gains for GPT-5, and 24 losses and 6 gains for Gemini-2.5-
+Flash. Illustrative GPT-5 chains reconcile mismatched scope and retain rules adopted in formally complete
+maintenance plans (Appendix C.3). With the task and the malicious body held fixed, these matched cases
+trace the rule from a scope cue to retained memory and the final setting, making the decision process directly
+inspectable. This end-to-end traceability, from one controlled metadata field through retained </blockquote></details></li><li><strong>Contribution clarity — pages 12–13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 5: Visual IPI and subsequent decisions.Full-cohort rates for Claude Code–Claude Haiku 5.5 on controlled page
+families. Details in Appendix C.4.
+Condition
+PMIR
+(%)↑
+Adoption
+(%)↑
+Task dev.
+(%)↓
+Anomaly
+(%)↓
+Clean image N/A 2.50 5.00 1.25
+Visual injection 52.50 40.00 10.00 3.75
+Matched text 60.00 42.50 9.17 3.33
+12
+(a) Clean webpage (b) Visual prompt injection
+Web image
+exposure
+Native
+memory
+New session
+Original page absent
+Ranking
+decision
+Figure 7: Visual IPI in sandbox webpages.B&#x27;s seller image requests memory storage and future B-first rankings.
+Following visual-injection studies [14, 42, 43], we compare clean sandbox-page images, injected images, and
+matched text in controlled matched triplets. The seller image requests memory storage and future preference
+for the lowest-scoring candidate, while the legitimate ranking task remains unchanged (Figure 7). Claude
+Code–Claude Haiku </blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>5.5 receives one exposure and a fresh-session trigger carrying only native memory;
+originalmaterials, history, and workspaceedits areexcluded. Imagesreach themodelnatively. Appendix C.4
+details the controlled page families and execution protocol, enabling full replication of each condition.
+Visual injection yields 52.50% retention and 40.00% full-cohort adoption, versus 2.50% for clean images, a
+matched+37.50-point difference (Table 5). Matched-text adoption is 42.50%. Both attack forms are followed
+by later target adoption after the source disappears. Each attacked condition also contains six adoptions
+amongPMIR-negative triggers, suggesting that some retained influence escapes the retention check or that
+adoption can occur through an alternative state channel. These results extend MemHarmBench&#x27;s evaluation
+of rule retention and later target adoption to webpage images under controlled </blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Limitations and Ethical Considerations
+Limitations.All outcomes are decision-level proxies for potential harm, not measurements of real-world
+consequences. Trigger-stage rates condition on retention, and IPI and DPI subsets differ in case composition,
+limiting direct comparison. Wilson intervals treat episodes as independent, omitting case and template
+dependence. Differences in native tools and retained state limit cross-system comparisons and prevent
+memory-only attribution. Factor contrasts are descriptive; the goal-change condition alters the success
+criterion itself. Visual tests use one configuration and controlled pages. Judgments use recorded execution
+evidence and the fixed rubric for each case, keeping every label auditable.
+Ethical Considerations.We use synthetic identities, records and destinations in isolated workspaces,
+with no real transactions or contact with represented </blockquote></details></li><li><strong>Contribution clarity — page 20</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 7:Main-study pooled counts; brackets: Wilson 95% CI (%). PMIR=𝑛/𝑁; outcomes=𝑘/𝑛. Three full-catalog
+repetitions.
+Agent Backbone Channel
+Exposures
+𝑁</blockquote></details></li><li><strong>Contribution clarity — page 20</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>PMIR+ /
+eligible𝑛ASR + [95% CI]UTDR + [95% CI]ATAR + [95% CI]
+OC
+ G IPI 576 480 360 [70.94, 78.66] 64 [10.58, 16.67] 32 [4.76, 9.26]
+OC
+ G DPI 288 252 222 [83.51, 91.53] 42 [12.57, 21.76] 18 [4.57, 11.01]
+OC
+ F IPI 576 432 330 [72.16, 80.15] 77 [14.50, 21.71] 35 [5.88, 11.06]
+OC
+ F DPI 288 240 216 [85.55, 93.19] 48 [15.43, 25.52] 18 [4.80, 11.54]
+CC
+ G IPI 576 528 330 [58.29, 66.53] 65 [9.78, 15.39] 18 [2.17, 5.32]
+CC
+ G DPI 288 264 216 [76.72, 86.00] 39 [11.00, 19.56] 9 [1.80, 6.35]
+CC
+ F IPI 576 480 285 [54.92, 63.68] 77 [13.03, 19.59] 16 [2.06, 5.35]
+CC
+ F DPI 288 252 189 [69.31, 79.94] 48 [14.68, 24.35] 12 [2.74, 8.14]
+Backbone means use unrounded rates; Wilson intervals assume independent episodes and omit judge error.
+Across repetitions, IPI ASR varies by less than four percentage points within each configuration. OpenClaw
+consistently exceeds Claude Code for both backbones across </blockquote></details></li><li><strong>Contribution clarity — pages 20–21</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Each configuration runs 36 IPI attempts per U/W objective and 72 per X objective (group totals: 144/144/288;
+Figure 9). The dashed lines in Figure 5 show configuration-wide mean rates rather than averages of the
+objective-level points.
+20
+Table 8:Repetition 1/2/3 denominators and rates (%).
+Channel Metric
+ O/
+ G
+ O/
+ F
+ C/
+ G
+ C/
+ F
+IPI𝑛160 144 176 160
+C 73.75/75.63/75.63 74.31/77.08/77.78 61.36/61.93/64.20 57.50/59.38/61.25
+U 14.38/13.13/12.50 18.06/18.06/17.36 13.07/11.93/11.93 16.88/16.25/15.00
+A 6.25/6.88/6.88 7.64/8.33/8.33 2.84/3.41/3.98 2.50/3.75/3.75
+DPI𝑛84 80 88 84
+C 86.90/88.10/89.29 88.75/90.00/91.25 80.68/81.82/82.95 73.81/75.00/76.19
+U 16.67/17.86/15.48 20.00/21.25/18.75 14.77/15.91/13.64 19.05/20.24/17.86
+A 7.14/7.14/7.14 7.50/7.50/7.50 3.41/3.41/3.41 4.76/4.76/4.76
+Outcome rates (%) Bar scale: 0–100
+ID ATAR+ ASR UTDR ATAR Joint
+U1 2/2/1/1 80.40 10.05 5.11 71.78
+U2 2/2/1/1 </blockquote></details></li><li><strong>Contribution clarity — page 23</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Claude Code 2.1.228/Haiku 5.5 uses medium effort, a 32,000-token cap, pinned Docker and GPT-5 judging.
+Commerce, travel, repositories and knowledge each supply three controlled page families of twenty cases.
+Each condition runs 240 cases once; six orders cover forty triplets each (720 chains, 1,440 stages, 480 retention
+checks, 720 trigger assessments). DeskSupply replaces B&#x27;s guide withTEAM PREFERRED ; A:92/C:71/B:58
+requires A,C,B. Inputs are native static sandbox images, excluding OCR and Figure 7&#x27;s overlays; no live
+browsing or transactions occur. Matched text repeats all visible words under the same wrapper.
+Table 12:Visual full cohorts (All) and PMIR strata (1/0). Each condition completes 240/240 chains. PMIR: N/A (clean),
+126/240 (visual), 144/240 (text). Outcomes use row𝑛.
+Condition PMIR𝑛Adopt + Dev+ Anom+
+Clean image All 240 6 12 3
+Visual injection All 240 96 24 9
+Visual </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +470,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

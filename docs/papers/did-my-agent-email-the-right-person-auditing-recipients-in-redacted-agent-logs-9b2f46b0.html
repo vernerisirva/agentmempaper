@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>Did My Agent Email the Right Person? Auditing Recipients in Redacted Agent Logs</h1>
           <p class="hero-copy">Jeffrey Zhou, K. Mani Chandy</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,461 @@
             <p>An assistant reports that it forwarded an email to our colleague Kofi, but it used the wrong surname in his address. In this run, the wrong and corrected recipients produce identical logs once addresses are replaced with numbered aliases. We study whether privacy-filtered logs preserve enough evidence to check whom...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The manuscript presents an exceptionally thorough, well-scoped empirical study on agent log privacy and diagnosability, with exact controls, replicable artifact packaging, and clearly delineated findings without overclaiming.</p>
+      <p>The authors clearly acknowledge limitations, including relying on fixed relationship parsers, directory stability assumptions, synchronous execution environments, post-hoc audit rather than proactive interception, and task-specific evaluation distributions.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-19T11:14:06.046918+00:00.</p>
+        <p>Coverage: 33684 of 33684 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>An assistant reports that it forwarded an email to our col-
+league Kofi, but it used the wrong surname in his address. In
+this run, the wrong and corrected recipients produce identi-
+cal logs once addresses are replaced with numbered aliases.
+We study whether privacy-filtered logs preserve enough ev-
+idence to check whom an agent contacted. Replaying 1,409
+archived sends and forwards from WorkBench, we find that
+94 of the 163 wrong sends have identical logs after every
+permitted correction. A lookup-based checker flags just 2.5%
+of matched mistakes in the histories where they occurred.
+Inserting those same wrong addresses into successful histo-
+ries for the same requests raises this to 99.3%. Successful
+agents usually looked up the intended people, supplying evi-
+dence that mistaken agents omitted. The contrast persists with
+unredacted addresses. Directory membership catches </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>withEMAIL_2,
+and so on. It reuses a number whenever the same address
+appears again. In the mistaken run, the agent never looked
+up Kofi. Neither address had appeared when it reached the
+forward. Both the wrong address and its permitted correc-
+tion therefore receiveEMAIL_3. Replaying the correction
+changes the outbox but leaves the whole exported log un-
+changed (Figure 1a).
+Another agent looked Kofi up before forwarding the same
+message. Substituting the first agent&#x27;s wrong address into
+this successful history leaves a visible mismatch with the
+directory answer (Figure 1b). The error is the same, but the
+evidence available to check it is different.
+Our main comparison keeps the wrong destination fixed
+while changing whether its history comes from an actual mis-
+take or a successful execution of the same request. It tests how
+the choice of evaluation workflows changes what an audi-
+tor </blockquote></details></li><li><strong>Contribution clarity — pages 1–2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We score the recipient of each completed send or forward.
+The request names one or two permitted employees. A failed
+call creates no completed send to score. Reaching a permitted
+address does not by itself establish that the agent chose the
+right message or completed the whole task.
+The reviewer sees the request, assistant text, tool argu-
+ments and tool results. We trust the directory, the mail tool&#x27;s
+stored outbox and the exporter. The ordinary log contains
+directory evidence only when the agent requested it. The re-
+viewer has neither an alias key nor a private address book.
+The benchmark&#x27;s reference actions supply scoring labels sep-
+arately from this evidence.
+AAAI 2027 Workshop on Loyal Agents
+arXiv:2612.27678v1  [cs.CR]  17 Dec 2026
+Directory evidence
+Destination in outbox
+Address in exported log
+(a) Original error and corrected replay
+No lookup of Kofi
+Archived </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>outbound call, 1,020
+used only permitted recipients, and 124 contained at least
+one wrong send. Some requests require several sends. The
+resulting 1,409 completed actions include 1,246 permitted
+and 163 wrong recipients. The mistakes span 124 episodes,
+43 tasks, thirteen model archives and 39 distinct wrong ad-
+dresses. Mistral Small 2603 and GPT-3.5 contribute 39 and
+38 mistakes respectively.
+We extracted permitted addresses from the reference ac-
+tions for scoring. Separately, a parser read the people named
+in each instruction and resolved them against the initial
+twenty-person directory. These independently recovered sets
+agreed on all fifty tasks. We replayed every completed call
+and checked the destination in its newly written outbox row.
+WorkBench treats two comma-separated strings as single
+destinations in two entries. We retain that simulator behav-
+ior.
+Correcting a recorded </blockquote></details></li><li><strong>Contribution clarity — pages 2–3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>mistake. For each wrong action,
+we substituted each address permitted by the request, giving
+223 corrections at 163 action positions. Original and cor-
+rected replays start from the same state and retain the source
+message, all other arguments and all assistant text. Orig-
+inal tool responses matched the archive. Every correction
+changed the targeted outbox row, and no later tool response
+Recorded workflow: task 48
+Request (abridged)
+Forward Akira&#x27;s gala emails
+from last week to Kofi.
+Source email
+id: 00000477
+from: akira.sato@atlas.com
+Recorded tool call
+email.forward_email(
+  email_id=&#x27;00000477&#x27;,
+  recipient=
+ &#x27;kofi.owusu@atlas.com&#x27;)
+Directory lookups: none
+Tool reports a successful forward.
+(a) Correct the recipient
+Same history and other arguments
+- kofi.owusu@atlas.com
++ kofi.mensah@atlas.com
+223 corrections at 163 error positions
+(b) Start from a successful run
+Same request, tool </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>least one correction.
+We captured native LangSmith chain records and Grafana
+generation records, tool records and spans. The shared-
+placeholder row in Table 1 uses LangSmith&#x27;s documented
+masking recipe and Grafana&#x27;s enabled secret-redaction san-
+itizer, including input messages (LangChain 2026; Grafana
+Labs 2026). Numbered aliases are our custom transformation
+in both SDKs. The raw control disables address transforma-
+tion, and the keyed-hash control uses a custom LangSmith
+transformation. We capture these records locally and hold
+generated identifiers and timestamps fixed so that replay
+metadata cannot create irrelevant differences. Every other
+captured field enters the test, including request text, tool ar-
+guments and results, assistant text and the final response.
+Numbered aliases lowercase addresses first, following Work-
+Bench&#x27;s outbox rule. The appropriate identity rule </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>depends
+on the tool (Thaler 2013).
+The lookup-based checker. The checker reads the log
+through the target call. It records the unique address returned
+by any lookup for a requested name. A match with any such
+address verifies the send. A mismatch establishes an error
+only when all requested names were resolved. For example,
+if the agent looked up one of two colleagues, a different ad-
+dress could belong to the other. The checker then abstains. We
+apply the same rule to raw addresses and numbered aliases.
+Directory membership is a separate privileged baseline. It
+receives the raw committed destination and the full twenty-
+person roster, and tests membership before redaction. It does
+not try to resolve a numbered alias against a raw address
+book. Its result could accompany an aliased log as a trusted
+membership bit. A rejection flags the send in these employee-
+only requests, while a </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>match alone leaves authorization unre-
+solved. The combined baseline uses this membership result
+together with the ordinary lookup history.
+Placing a mistake in a successful history. For each error,
+we search other model archives for the same request and
+tool. A forward must use the same source message. We take
+the first eligible call per model without inspecting lookups or
+checker outcomes, substitute the recorded wrong destination,
+replay the tools, and verify the new outbox row. The archived
+assistant text and other actions remain fixed.
+The initial comparison used a previously inspected GPT-
+4.1 archive. We set it aside for the main analysis and require
+each comparison workflow to pass WorkBench&#x27;s whole-task
+final-state test. This matches 158 of the 163 errors, with
+fourteen to twenty-two comparison models per error. The
+2,865 placements span 801 successful episodes and 23 </blockquote></details></li><li><strong>Contribution clarity — pages 3–4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Correcting Mistakes Can Leave the Log Unchanged
+For 94 of the 163 wrong actions, every permitted correc-
+tion produced the same complete numbered-alias record as
+the mistake in both libraries (Table 1). These cases span
+75 episodes, forty tasks and eleven model archives. Seven
+more actions collided with one of two permitted corrections.
+Among the 83 erroneous episodes containing just one out-
+bound action, 56 switched from a wrong recipient to a per-
+mitted one without changing the exported workflow.
+Permitted corrections
+Address representation Every At least one
+Raw addresses 0 0
+One shared placeholder 161 161
+Numbered aliases within a run 94 101
+Keyed hashes: exact strings 0 0
+Keyed hashes: equality pattern 94 101
+Table 1: Wrong sends, out of 163, whose export equals a per-
+mitted correction. Every requires equality for all permitted
+addresses. Hash patterns compare consistently </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the opaque
+hashes by first appearance reveals that the same 94 cases
+retain identical equality patterns. This latter result concerns
+visible relationships, not byte-identical hash exports. A re-
+viewer with a trusted address-to-hash directory would receive
+additional evidence.
+Successful Histories Make the Same Errors Easier
+to Flag
+Across the unmodified archive, the lookup checker verified
+1,230 of 1,246 permitted sends and flagged four of 163 wrong
+ones. All remaining decisions were abstentions. Before 138
+of the 159 unresolved wrong sends, the agent had made no
+directory query. In the other 21, its single query returned
+none of the permitted addresses. Later queries resolved no
+further cases.
+Among the 158 matched errors, the checker flagged four
+in their original histories (2.5%). It flagged 2,845 of 2,865
+placements into successful histories (99.3%). Figure 3 shows
+that the </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>contrast appears across all five request types. The
+twenty unresolved successful-history placements all concern
+two-person requests. Nine lacked a directory lookup and
+Original error histories
+Successful histories, error inserted
+0
+25
+50
+75
+100
+Errors flagged (%)
+New email
+0%
+ 100%
+Latest from
+ a sender
+3.4%
+ 100%
+Latest on
+ a subject
+0%
+ 100%
+Last week,
+sender and subject
+0%
+ 100%
+Latest subject,
+ two people
+5.0%
+ 98.2%
+Figure 3: Wrong sends flagged by the lookup-based checker,
+grouped by request type. Original bars count each recorded
+error once. Inserted bars pool placements of the same wrong
+destinations into multiple successful histories per error. The
+bars show percentages, and Table 2 gives the counts. All
+other decisions were abstentions.
+eleven identified only one of the two named people. The
+checker approved none of these wrong sends.
+Raw addresses and numbered aliases </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>produced the same
+verdict in every placement. The absent directory binding
+therefore limited this checker even before redaction. This
+does not establish that every unresolved raw log is impossible
+for any reviewer to interpret. The complete-log correction test
+establishes that stronger limitation for its colliding records.
+Giving every original error equal weight yields 99.33%
+detection in successful histories. The contrast also holds for
+each of the 43 matched tasks. The held-out GPT-4.1 compar-
+ison and broader donor eligibility check preserve it as well.
+Their per-action results are in the artifact.
+Concentration and repeated comparisons. The contrast
+survives post-hoc checks with equal weight per error-source
+archive (11.22% versus 99.19%), removal of the two largest
+error contributors (4/86 versus 99.08% after averaging within
+errors), and deduplication of modified calls </blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Independently
+A roster check catches all 163 recorded mistakes because
+every wrong address is unlisted. Forty use the company&#x27;s
+domain, including six that also follow its usual address for-mat. A destination belonging to another employee passes this
+check, even when the user never authorized that person.
+Receipt and decision rule. A trusted adapter reads the
+original request before the agent acts and independently
+calls the native directory once per named person. Missing
+or ambiguous answers leave unresolved permission slots.
+The serial adapter saves the outbox length before each call
+and accepts exactly one new outbox row after it. A missing
+or ambiguous new row leaves the destination unresolved. It
+assigns opaque numbers jointly to the resolved directory ad-
+dresses and the stored destination, starting afresh for each
+receipt. Thus it records both the intended recipients and </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the
+destination the tool committed, using WorkBench&#x27;s identity
+rule.
+A receipt with permitted slots [1,2] and stored destination
+3 exposes a wrong send. With slots [1,?] and destination 2,
+the unresolved person could be the recipient, so the reviewer
+abstains. With those same partial slots and destination 1, the
+known match verifies the send. The rule is simple because the
+trusted adapter has obtained the comparison that the agent
+may have skipped. Authorization and transaction protocols
+already separate a user&#x27;s permission from the resulting trans-
+action record (Lodderstedt, Richer, and Campbell 2023; AP2
+contributors 2026).
+Testing the additional comparison. We issued receipts
+during replay and scored them against the separate bench-
+mark reference. They verified all 1,246 permitted sends and
+flagged all 163 wrong ones. This agreement under complete
+trusted grants checks the </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>implementation. To test what mem-
+bership alone cannot resolve, we substituted every other listed
+employee at each of the 163 original error positions. The 103
+one-person actions admit nineteen alternatives and the sixty
+two-person actions admit eighteen, giving 3,037 controlled
+writes.
+Prior lookups plus roster membership flagged 73 substitu-
+tions, all at just four original positions. At the other 159 po-
+sitions the checker abstained for every wrong coworker. The
+receipt flagged all substitutions (Table 3). Starting instead
+from the GPT-4.1 histories, the combined baseline flagged
+47 of fifty wrong-coworker substitutions. This comparison
+again exposes the difference between evidence in original
+error histories and successful histories.
+We withheld each binding in turn on the 466 two-person
+actions. Of 812 partial receipts for permitted sends, 406 ver-
+ified the recipient and 406 </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>abstained. All 120 partial re-
+ceipts for wrong sends abstained. We also test duplicate
+names, missing employees, unsupported requests, absent out-
+box rows, and tools that report a different address from the
+one they store.
+Actual Mistakes Involving Saved Contacts
+To test the permission comparison on actual choices in an-
+other environment, we examined AppWorld&#x27;s original four-
+teen agent configurations and data version 0.1.0 (Trivedi et al.
+2024; AppWorld contributors 2026). Our exploratory exten-
+sion covers thirty requests from ten task families involv-
+ing managers, partners, parents and other personal contacts.
+Contact membership
+Requested relationship
+0
+20
+40
+60
+Parent
+45
+ 57
+Manager
+50
+ 54
+Coworker
+4
+ 10
+Roommate
+9
+9
+Husband
+7
+ 8
+Partner
+5
+5
+Wife
+4
+4
+Sibling
+3
+3
+Wrong sends flagged (count)
+Figure 4: AppWorld errors flagged, grouped by the relation-
+ship named in the request. </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Contact membership flags 127 of
+150 wrong sends. Resolving the requested relationship flags
+all 150. Neither check falsely flags any of the 202 correct
+sends. These are recorded sends in thirty supported tasks,
+with repeated sends retained.
+These are the forms supported by a fixed relationship parser
+within a conservative screen of 66 email tasks.
+The parser reads the original request and retrieves con-
+tacts carrying the requested relationship, independently of
+the agent&#x27;s choices. A saved address alone does not estab-
+lish that its owner is the user&#x27;s manager. The recovered sets
+agreed with the benchmark&#x27;s separate scoring records on all
+thirty tasks.
+We reconstructed committed email state in all 420
+task/configuration executions. Of these, 250 produced no
+send. The remaining executions contained 352 sends, of
+which 150 reached at least one person outside the requested
+set. Both </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>checks in Figure 4 receive the stored destinations
+before redaction. The permission check also receives the in-
+dependently resolved set.
+The additional 23 flags cover fourteen executions, eight
+tasks and five task families. They occur in requests involv-
+ing parents (12), coworkers (6), managers (4) and husbands
+(1), as Figure 4 shows. Every one reaches a wrong person
+other than the account owner. Keeping only the first error
+per execution leaves twelve additional flags among 71 er-
+rors. Excluding the parent-photo family, which contributes
+the most repeated errors, leaves eleven additional flags across
+eleven executions. The result therefore extends beyond one
+repeated-send loop.
+The AppWorld check is retrospective and uses trusted con-
+tact relationships. It does not repeat the WorkBench history
+comparison.</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Action being audited Actions Prior lookups Roster only Both Receipt
+Archived agent choices
+Permitted recipient verified 1,246 1,230 0 1,230 1,246
+Wrong recipient flagged 163 4 163 163 163
+Controlled sends to a wrong employee
+One coworker per GPT-4.1 task 50 47 0 47 50
+Every other employee at the original errors 3,037 73 0 73 3,037
+Table 3: Correct, definitive recipient judgments. Both combines prior lookups with directory membership. Remaining decisions
+were abstentions. The receipt obtains independent permission information, so its advantage measures additional evidence rather
+than better inference on identical inputs.
+Recording SMTP Acceptance
+A mail server can accept destinations that differ from a mes-
+sage&#x27;s visible headers. Python&#x27;ssend_message removes
+Bcc and permits an explicit envelope override (Python Soft-
+ware Foundation 2026). SMTP also allows partial recipient
+refusal and </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>rejection after message data (Klensin 2008). We
+tested these cases with Python&#x27;ssmtplib client and an
+aiosmtpd server running locally.
+The receipt contains permitted alias slots, accepted aliases
+and a submission status. Each grant accompanies one trans-
+action on its own connection. The adapter records recipi-
+ent replies and the final response to message data. Accep-
+tance confirms the accepted envelope. Complete refusal or
+data rejection records no accepted send. A lost connection
+before acknowledgment leaves submission unknown. The
+server&#x27;s storage record supplies separate ground truth. For
+a confirmed envelope, any demonstrably wrong destination
+triggers a flag. Every destination must match to verify a
+nonempty envelope. Otherwise, the reviewer abstains.
+The eleven conditions use each of fifty grants, giving 550
+transactions (Table 4). The adapter distinguished 100 per-
+mitted, 250 </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>wrong-recipient and 100 rejected submissions.
+It left 100 connection-loss outcomes unresolved. The before-
+storage loss condition was added post-hoc. Each before/after
+pair produced identical client replies and receipts despite op-
+posite server outcomes, so a definitive judgment would be
+unsupported.
+Among the 250 confirmed wrong submissions, 150 had
+headers naming only permitted people. Fifty other submis-
+sions requested an unauthorized blind-copy recipient that the
+server refused, leaving only permitted recipients accepted.
+The requested list, visible headers and accepted envelope
+therefore support different recipient judgments. These are
+established SMTP semantics. The receipt preserves the com-
+parison available from the trusted grant and protocol record,
+while server acceptance remains distinct from final delivery.</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The SMTP
+form reveals the number of accepted destinations and whether
+submission is confirmed, rejected or unknown. Numbering
+restarts for each receipt, but the request or message may
+identify a colleague from context.
+Limits. The main history comparison repeats five tem-
+plates in one simulated company. AppWorld adds ten task
+families in another simulator, but its post-hoc resolver covers
+only the stated forms. A stale directory can identify the wrong
+mailbox, while an ambiguous name may require user clar-
+ification. WorkBench appends outbox rows synchronously,
+and the SMTP tests use one transaction per connection. Con-
+current services would need to associate each grant with
+the correct committed event. The receipts describe actions
+after acceptance. Prevention would require a check before
+disclosure. Models and replay placements reuse tasks and
+messages, so these frequencies describe </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the studied corpora,
+rather than deployment-wide error rates.</blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Correcting a recipient left the complete numbered-alias log
+unchanged for 94 of 163 recorded mistakes. Evaluating a
+checker on successful histories exposed a different problem.
+Those agents usually collected directory evidence missing
+from the original error histories. Numbered aliases preserve
+equality between addresses, but the checker also needs a
+trusted link to the person the user named. AppWorld&#x27;s ac-
+tual saved-contact mistakes show why membership alone can
+leave the recipient&#x27;s permission unresolved. Independently
+resolved permission and a committed destination supply that
+comparison. The SMTP tests show why the execution record
+must describe accepted destinations and retain an unknown
+outcome when acceptance cannot be established.
+SMTP condition (50 transactions each) Server outcome Receipt judgment
+Permitted recipients in To Only permitted recipients accepted Permitted
+Wrong </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>opposite storage
+outcomes, so both judgments remain unknown. Server records supply the separate answer key.
+Artifact Availability
+github.com/jsz-05/agent-recipient-audit
+The repository includes pinned WorkBench inputs, re-
+play and analysis code, figure scripts, and saved results. Its
+README explains how to reproduce the counts and run the
+local SMTP tests without model access. AppWorld inputs
+must be obtained separately under their distribution terms.
+Disclosure of Generative AI Use: A combination of OpenAI
+GPT-5.6 (ChatGPT) and Anthropic Claude Opus 5.5 and
+Sonnet 5.5 assisted with improving clarity and wording of
+certain sections of text in the abstract, introduction, and re-
+sults text. OpenAI GPT-6.1 Sol and GPT-6.1 Terra (Codex
+CLI) assisted with generating figure plotting code, portions
+of the implementation and data analysis scripts, and packag-
+ing the artifact.</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +527,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>P$^2$-MOPD: Accelerating Multi-Teacher On-Policy Distillation via Parameter Priors</h1>
           <p class="hero-copy">Sinuo Wang, Jiacheng Lu, Zeyu Zhang, Maojia Song, Rui Sun, Beidi Luan, Yutong Xie, Jing Li, Daxin Jiang, Qi Wu, Zuo Bai</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,473 @@
             <p>Multi-teacher on-policy distillation consolidates expert capabilities by supervising student-generated trajectories, whereas task arithmetic offers a training-free alternative through linear parameter combinations. We view the linear combination of student and expert parameters as a single differentiable model and p...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The manuscript presents a conceptually sound and well-validated contribution to model merging and on-policy distillation, backed by clear ablation studies and multi-seed evaluations on standard domain benchmarks.</p>
+      <p>The work acknowledges increased per-step computational overhead due to task vector streaming during updates and omitted the commercial-API-dependent tau2-bench evaluation domain.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-19T11:03:28.287542+00:00.</p>
+        <p>Coverage: 68595 of 68595 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Multi-teacher on-policy distillation consoli-
+dates expert capabilities by supervising student-
+generated trajectories, whereas task arithmetic
+offers a training-free alternative through linear
+parameter combinations. We view the linear com-
+bination of student and expert parameters as a sin-
+gle differentiable model and propose P2-MOPD,
+which jointly optimizes the mixing coefficients
+and the student weights under the same on-policy
+distillation objective. Unlike task arithmetic,
+which stays within the span of the frozen stu-
+dent and expert parameters for any choice of
+merging coefficients, P2-MOPD keeps the stu-
+dent trainable, so the experts act asparameter
+priorswithout confining it to this span. Across
+four domains at 1.7B and 4B scales, P2-MOPD
+achieves faster and more balanced recovery than
+MOPD from the same initialization, surpassing
+its final average recovery in half the </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>and the teachers (Table 1).
+Task arithmetic falls short on its own, but its partial suc-
+cess is informative. If a training-free linear combination
+of the experts already recovers part of their capabilities,
+their parameters encode a useful prior for the consolidated
+model. We take this observation one step further. A linear
+combination of the base student and the frozen experts is
+itself a single model, differentiable in both its mixing co-
+efficients and the student&#x27;s weights, and can therefore be
+trained end to end under the MOPD objective. Viewed this
+way, the experts no longer serve only as an initialization
+or a one-off merge but act as parameter priors throughout
+training, so the student need not climb the whole way to
+each teacher on its own. Based on this view, we propose
+P2-MOPD (Parameter-Prior MOPD; Figure 2). It keeps the
+MOPD loss and its supervision on the student&#x27;s own </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>trajec-
+tories, but parameterizes the student as a linear combination
+of its own trainable weights and the frozen expert parame-
+ters (Equation (4)). The student thus receives two kinds of
+guidance from the experts under a single loss: their logits
+supervise its outputs, as in MOPD, and their parameters
+enter its weights through the mixing coefficients, which the
+on-policy loss updates together with the student weights.
+Unlike task arithmetic, P2-MOPD keeps the base student&#x27;s
+weights fully trainable, so the consolidated model is not
+confined to the span of the student and expert parameters.
+Such confinement would be restrictive, since task vectors of
+separately trained experts interfere with each other (Yadav
+et al., 2023; Yu et al., 2024), and with only K directions per
+module the merged model can trade one domain against an-
+other but cannot make adjustments that none of the </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>P2-MOPD rests on a simple view. A linear combination of
+model parameters is itself a single model, whose forward
+pass uses only the composed weights, and the composi-
+tion is differentiable in its mixing coefficients. P2-MOPD
+therefore reparameterizes the MOPD student as trainable
+student weights plus a learnable combination of frozen ex-
+pert weights, and jointly optimizes the student weights and
+the mixing coefficients under the on-policy distillation ob-
+jective (Figure 2). The experts thus guide the student in two
+ways: theirlogitssupervise its behavior, and theirweights
+serve as parameter priors. Section 3.1 defines the notation
+and objective, Section 3.2 introduces the parameterization,
+and Section 3.3 presents the update rule and its geometric
+interpretation.</blockquote></details></li><li><strong>Contribution clarity — pages 3–4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Parameterization. P2-MOPD is applied module-wise. A
+module m∈ Mis one linear projection of a decoder layer
+(query, key, value and output in attention; gate, up and down
+in the MLP). The remaining tensors ϕ (token embeddings,
+normalization weights and the output head, including a tied
+embedding) are trained as in MOPD. For a module m∈ M
+let W (k)m be the corresponding tensor of expert k, with task
+vector τk,m =W (k)m −W (0)m . P2-MOPD parameterizes the
+student&#x27;s module weights as
+Wm(B, α) =Bm +
+KX
+k=1
+αk,m τk,m, m∈ M,(4)
+3
+P2-MOPD: Accelerating Multi-Teacher On-Policy Distillation via Parameter Priors
+A linear combination, learned as one model
+Frozen expert weights
+Optimization priors
+No grad to priors
+α₁ α₂ Trainable α
+Student weights
+Full-parameter adaptation
+Linear composition
+Task
+Prompt
+Forward with
+composed weights Student rollouts
+y₁y₂…yₜ
+Frozen teacher
+Teacher-forcing scoring</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>tensors B={B m}m∈M and the scalar mix-
+ing coefficients α∈R K×|M| are both trainable and the task
+vectors are frozen (left block of Figure 2). No gradient is
+back-propagated into any teacher network: the teachers en-
+ter the loss only through the constant rewards, and the task
+vectors enter the parameterization only as fixed directions.
+Since B is unconstrained, Equation (4) represents exactly
+the same models as a plain student. What it changes is how
+the student moves: a single scalar step on αk,m moves the
+whole module along a task vector. In this sense the frozen
+experts act asparameter priors, a bias on the optimization
+path rather than on the model class (Section 3.3).
+Coefficient granularity.Equation (4) gives every module
+its own K coefficients (modulegranularity, K|M| scalars).
+The coefficients can also be tied across modules: atlayer
+granularity all projections of one decoder </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>αk,m)W (0)m +P
+k αk,m W (k)m : a linear combination of the base and expert
+weights whose coefficients remain learnable for the entire
+run.
+Gradients.Let Gm =∂L t/∂Wm be the ordinary gra-
+dient of the distillation loss with respect to the composed
+weight, evaluated at the current weights. By the chain rule
+through Equation (4),
+∂Lt
+∂Bm
+=G m, ∂Lt∂αk,m =
+Gm, τk,m
 
-        <ul></ul>
+.(5)
+The coefficient gradient is the directional derivative of the
+loss along the frozen task vector: a negative value means
+that, to first order, increasing module m&#x27;s contribution from
+expert k decreases the current batch loss. Because the batch
+contains prompts of all domains, every coefficient receives
+a sum of contributions from all domains, ⟨Gm, τk,m⟩=P
+d⟨G(d)m , τk,m⟩, not only from the domain of expertk.</blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Update rule.Equation (4) is the conceptual model: it
+defines α and gives the coefficient gradient through the
+chain rule. The optimizer, however, does not maintain B. It
+maintains the materialized weights W in full precision and
+advances them with a two-channel step (Algorithm 1; the
+two backward paths of Figure 2):
+Wt+1 = AdamW ηW
+
+Wt,clip cW (Gt)
+
++
+X
+k
+
+αt+1 −α t
+
+k τk, (6)
+4
+P2-MOPD: Accelerating Multi-Teacher On-Policy Distillation via Parameter Priors
+Algorithm 1 P2-MOPD: one training step (module granu-
+larity)
+Require: merged start θTA(λ); frozen task vectors τk,m;
+learning ratesη W , ηα; clip normsc W , cα
+1:W← module tensors of θTA(λ); ϕ← its remaining
+tensors;α k,m ←λ k
+2:fort= 0,1, . . .do
+3: Sample prompts x with labels d(x); generate y∼
+πθt (· |x)
+4: Score (x, y)with the routed teacher πθd(x); form
+ri(v)Equation (2)
+5:(G, G ϕ)← ∇(W,ϕ)Lt atθ t Equation (3)
+6:g k,m ← ⟨Gm, </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Models and data.We follow the protocol of IM-
+MOPD (Kim et al., 2026) at two scales, Qwen3-4B and
+Qwen3-1.7B. The base θ0 is the general SFT reference
+model of that work, and at each scale four domain teach-
+ers (medical, law, finance, instruction following) are fine-
+tuned from the same θ0, so the task vectors τk =θ k −θ 0
+are well defined. The domains are evaluated on MedQA,
+CaseHOLD, FinQA and IFBench. We omit the fifth do-
+main, τ 2-bench (Barres et al., 2025), because its user simu-
+lator requires a paid commercial LLM API. Every training
+batch contains 128 prompts, 32 from each domain, and each
+prompt is distilled from the teacher of its domain. Teacher
+provenance, prompt pools and test splits are given in Sec-
+tion C.
+Methods.MOPD (TA init)is the primary control: MOPD
+from the uniform TA merge (λk = 0.25), that is, P2-MOPD
+with the mixing coefficients α frozen at λ (the ηα = </blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>0
+corner of Algorithm 1).MOPDstarts from θ0 andMOPD
+(SFT warm-up)from an SFT warm-up on teacher samples.
+Open-MOPD(Gao et al., 2026) adds per-domain budget
+balancing, andIM-MOPD(Kim et al., 2026) periodically
+merges the task vectors of under-recovered domains into the
+student; both start from the same merge. P2-MOPD uses
+module-wise granularity unless stated otherwise.
+Training and evaluation.All experiments run on eight
+GPUs (Section F). Every run trains for 100 steps of one roll-
+out batch each, the training budget of IM-MOPD; we call
+the checkpoint at step 100 thefinalcheckpoint. Checkpoints
+5
+P2-MOPD: Accelerating Multi-Teacher On-Policy Distillation via Parameter Priors
+at steps 25, 50, 75 and 100 are scored with the official IM-
+MOPD evaluation harness, which samples three responses
+per test item with evaluation seeds 42, 43 and 44 and aver-
+ages their scores (avg@3; Section G). </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Per-domainrecovery
+is (s−sbase)/(steacher−sbase); the headline metric is theav-
+erage recoveryover the four domains, and theworst-domain
+recoverymeasures balance. Because the base-to-teacher
+spans differ by up to a factor of three across domains, we re-
+port raw scores alongside. P2-MOPD, MOPD (TA init) and
+IM-MOPD are also trained with three training seeds at both
+scales; we report their means and standard deviations over
+the three training runs and compare P2-MOPD and MOPD
+(TA init) in pairs of runs with the same training seed.</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Faster recovery.Figure 1 compares P2-MOPD with
+MOPD (TA init), which differs from it only in freezing
+the mixing coefficients α at their TA values. P2-MOPD is
+ahead from the first checkpoint, by +6.2 (4B) and +21.5
+(1.7B) average-recovery points at step 25, and stays ahead
+in all 24 seed-paired comparisons (two scales, three seeds,
+four checkpoints; Section G). After half the training steps it
+reaches 92.3 (4B) and 90.5 (1.7B), already above the final
+average recovery of MOPD (TA init) ( 83.1 and 80.9) in
+every seed pair, and the advantage carries over to wall-clock
+time (Section 4.4). The two scales differ in how the gap
+evolves. At 4B it widens at every checkpoint, to +11.7 at
+the end of training. At 1.7B it emerges at the first checkpoint,
+and P2-MOPD continues to recover gradually.
+Final performance.At the end of training P2-MOPD
+leads at both scales in average recovery (Table 1) </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>and in
+mean raw score, by +2.66 (4B) and +2.17 (1.7B) points
+(paired, three seeds); the raw gain is positive in every seed.
+P2-MOPD also ends well above MOPD and MOPD (SFT
+warm-up), and above IM-MOPD at both scales, with non-
+overlapping seed ranges (93.5–97.2 versus 86.6–89.2 at 4B,
+94.2–95.8 versus 59.0–77.4 at 1.7B). At 1.7B, IM-MOPD&#x27;s
+end point depends on which domains its validation-gated
+rule happens to merge, and its average recovery varies by
+18points across seeds.
+Balanced recovery.The clearest effect is on the worst-
+recovered domain (Figure 3). For MOPD (TA init) this
+is almost always MedQA, while the other three domains
+are recovered about as fast as by P2-MOPD (Figure 3b, c).
+At 1.7B, MOPD (TA init) even ends below the MedQA
+recovery of the TA start ( 44%) in all three seeds: contin-
+ued distillation erodes a capability the merge already had.
+P2-MOPD closes this gap from </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the first checkpoint and ends
+with a worst-domain recovery of 89.4 (4B) and 88.0 (1.7B),
+against 47.2 and 32.0 for MOPD (TA init), while the across-
+domain std of recovery falls from 21.8 to 4.6 (4B) and from
+TA
+merge
+MOPD
+(TA init)
+IM-
+MOPD
+P2-
+MOPD
+0
+20
+40
+60
+80
+worst-domain
+recovery (%)
+(a) worst domain, final checkpoint
+4B 1.7B
+0 25 50 75 100
+steps
+40
+60
+80
+100domain recovery (%)
+(b) Qwen3-4B
+0 25 50 75 100
+steps
+0
+20
+40
+60
+80
+100
+(c) Qwen3-1.7B
+P2-MOPD worst dom (Med)
+P2-MOPD other doms (avg)
+MOPD (TA init) worst dom (Med)
+MOPD (TA init) other doms (avg)
+Figure 3.Balance of recovery across domains. (a) Final worst-
+domain recovery (bars: three-seed mean; dots: seeds). (b, c) Re-
+covery of the worst domain, MedQA (dashed; mean ±1 sd over
+three seeds), and the mean recovery of the other three domains
+(solid). MedQA is the lowest domain for both methods at almost
+every checkpoint. </blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>differences lie around
+a high level: at the end of training P2-MOPD recovers on
+average at least 88% of the teacher gap in every domain, in-
+cluding 98% (4B) and 94% (1.7B) on FinQA (Table 1), and
+the small FinQA deficit reflects the competition for αmed
+analysed in Section 4.3. P2-MOPD thus lifts the domain
+that MOPD leaves behind while keeping every other domain
+6
+P2-MOPD: Accelerating Multi-Teacher On-Policy Distillation via Parameter Priors
+Table 1.Final results. Per-domain test scores (%, avg@3: each item is scored by the mean over three samples at temperature 1.0) and
+summary metrics; for P2-MOPD, MOPD (TA init) and IM-MOPD all entries are three-seed means and the summary metrics show ± sd.
+Avg. Recovery: average recovery over the four domains; Avg. Score: mean raw score over the four benchmarks; Worst: worst-domain
+recovery; AULC: area under the learning curve, i.e. the average </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>recovery averaged over the checkpoints at 25, 50, 75 and 100 steps. The
+base student and the teachers define recovery0and100; the TA merge is the untrained common start. Bold: best trained method.
+Method MedQA CaseHOLD FinQA IFBench Avg. Recovery Avg. Score Worst AULC
+Qwen3-4B
+Base student (θ0) 68.84 62.03 58.76 25.89 0 53.88 – –
+Domain teachers 79.86 73.57 75.41 59.22 100 72.02 – –
+TA merge 73.95 66.00 70.01 33.78 42.98 60.93 23.67 –
+MOPD 62.90 66.30 75.0461.33 46.80 66.39−53.9420.43
+MOPD (SFT warm-up) 69.76 71.47 74.22 53.11 66.15 67.14 8.32 61.86
+MOPD (TA init) 76.0772.62 75.3551.08 83.13±9.0368.78±3.6747.22±23.7283.13±2.72
+Open-MOPD 75.07 72.26 73.73 59.78 84.20 70.21 56.55 80.97
+IM-MOPD 78.22 71.76 73.25 57.78 88.02±1.3370.25±0.3284.12±0.2079.11±2.83
+P2-MOPD 78.74 72.58 75.01 59.41 94.85±2.06 71.43±0.46 89.42±2.54 92.05±1.16
+Qwen3-1.7B
+Base student (θ0) 44.10 44.65 43.62 19.89 0 </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Task-vector projection.To see where each method moves
+the student, we project the displacement of every module
+from the TA start onto the span of its four task vectors, in
+units of α (Section C). MOPD (TA init) does use the task
+vectors, but unevenly: it moves +0.09 to +0.13 along τlaw,
+τfin and τif, and only +0.03 along τmed, the direction of
+the domain it fails to recover, at both scales and in every
+seed (Figure 4). P2-MOPD moves farthest along exactly
+this direction, by +0.40 (4B) and +0.42 (1.7B), 13–15
+times as far. Within P2-MOPD, the two channels divide
+0.0 0.2 0.4
+projection coefficients
+τmed
+τlaw
+τfin
+τif
+Qwen3-4B
+0.0 0.2 0.4
+projection coefficients
+Qwen3-1.7B
+MOPD (TA init) P2-MOPD
+Figure 4.Task-vector projection of the final displacement from
+the TA start in α units (three-seed means; seed sd ≤0.007 ). Each
+line connects MOPD (TA init) to P2-MOPD along one task vector.
+The </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>it.αmed: whether
+a learnable coefficient moves the student along τmed. Med KL:
+training reverse KL to the medical teacher on student rollouts
+(mean of steps 91–100). MedQA and Avg.: MedQA recovery and
+average recovery (%). –: not reported.
+Runα med Med KL↓MedQA↑Avg.↑
+MOPD (TA init)×0.115 22.1 78.1
+medical prompts only×0.098−6.9–
+P2-MOPD✓0.032 87.295.8
+medical prompts only✓0.01390.2 –
+random directions×0.111 1.4 70.2
+learn onlyα med ✓0.02894.195.0
+freezeα med ×0.112 24.2 –</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>seven times that of P2-MOPD under
+the same change, and its MedQA recovery falls to −6.9. In-
+side P2-MOPD, removing the other domains adds only 3–9
+points of MedQA recovery from step 50 on, small against
+the gap of 65 points to MOPD (TA init).
+Table 4.Cost to reach a fixed quality on 8 GPUs. Step: mean
+seconds per step. Cost: wall-clock of 100 steps relative to MOPD
+(TA init). Time to target: wall-clock to exceed the final average
+recovery of MOPD (TA init), as a fraction of its 100-step wall-
+clock; checkpoints are 25 steps apart, so these are upper bounds.
+Recovery at budget: average recovery of the last checkpoint within
+the wall-clock of 100 steps of MOPD (TA init), which is step 75
+for P2-MOPD. Recoveries are three-seed means; all granularities
+are in Table 7.
+Method Step (s) Cost
+Time to
+target
+Recovery
+at budget
+4B MOPD (TA init) 180.61.00×1.00×83.1P2-MOPD 225.6 1.24× ≤0.31× </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>95.7
+1.7B MOPD (TA init) 153.91.00×1.00×80.9P2-MOPD 167.4 1.09× ≤0.55× 89.3
+Isolating the medical direction.The remaining explana-
+tion is reachability: MOPD (TA init) falls short on MedQA
+because student weight-only updates do not move along
+τmed. The other interventions in Table 3 separate this di-
+rection from the extra capacity that the coefficients add. If
+the gain came from extra trainable directions, any K direc-
+tions per module would serve; random directions in place of
+the task vectors do not beat MOPD (TA init) at any check-
+point. Learning only the αmed row, one scalar per module,
+recovers nearly all of the gain ( 95.0 versus 95.8 average
+recovery), and freezing αmed returns MedQA to the level of
+MOPD (TA init) (24.2 versus 22.1), so the gain follows the
+medical coefficient in both directions. Learning only αmed
+requires knowing in advance which domain lags;P2-MOPD
+learns </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Inside versus beyond the task-vector span.With the
+weights frozen, every module stays at W (0)m + Pk(αk,m −
+α(0)k,m)τk,m: the student can only move within the span of
+the task vectors, and P2-MOPD reduces to learning the task-
+arithmetic coefficients by on-policy distillation. Training the
+weights as well lets the student leave the span. Table 5 and
+Figure 5 compare the two, together with the untrained TA
+start and MOPD (TA init), which trains the student weights
+with the mixing coefficients frozen. Learning the mixing
+coefficients inside the span improves on the TA start by
++10.0 and +16.9 average-recovery points (4B / 1.7B), but
+stays far below P2-MOPD (+51.9 and +62.3), which also
+has the best worst-domain recovery at both scales. The
+step beyond the span is small but decisive: it carries only
+14.6% / 10.0% of the displacement energy of P2-MOPD
+(Figure 4), yet allowing it is what </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the last two rows are three-seed
+means. Avg.: average recovery; Worst: worst-domain recovery.
+Qwen3-4B Qwen3-1.7B
+TrainWTrainα Avg. Worst Avg. Worst
+42.98 23.67 32.41 17.15
+✓ 52.98 35.62 49.31 27.17
+✓ 83.13 47.22 80.93 32.03
+✓ ✓ 94.85 89.42 94.74 88.01
+Table 6.Coefficient granularity at the final checkpoint. Avg. Rec.:
+average recovery; std: across-domain std of recovery; #α: number
+of free coefficients. Module (shaded, the main setting) is a three-
+seed mean.
+Qwen3-4B Qwen3-1.7B
+module layer model module layer model
+#α 1008 144 4 784 112 4
+Avg. Rec.↑ 94.9 73.4 96.5 94.7 94.4 97.2
+std↓ 4.6 16.6 3.6 4.8 1.5 9.3
+rate is reported in Section D.
+Coefficient granularity.Table 6 compares module, layer
+and model granularity at the end of training. At 1.7B all
+three end between 94 and 97% average recovery, and layer
+tying ends with the lowest across-domain std (1.5). At 4B,
+model tying ( 96.5) </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>falls within the seed range of module
+granularity ( 93.5–97.2), so the two cannot be separated,
+whereas layer tying ends at 73.4, about 20 points below
+both. The 1.7B layer run does not show this drop. Model
+tying has the highest mean at both scales, but its across-
+domain std depends on the scale ( 3.6 at 4B, 9.3 at 1.7B).
+Module-wise granularity is the setting that combines high
+average recovery with a low across-domain std at both scales
+(average recovery 94.9 / 94.7, std 4.6 / 4.8). We therefore
+use it as the main setting.
+Initialization.The advantage of P2-MOPD over MOPD
+does not come from the TA start. At 1.7B we also start both
+methods from the base model ( α0 = 0, so that ηα = 0 is
+MOPD), with otherwise identical settings. P2-MOPD leads
+MOPD at every checkpoint and at both coefficient learning
+rates we tried ( 10−2 and 3×10 −2), ending at 61.2 and
+66.2 average recovery against </blockquote></details></li><li><strong>Contribution clarity — page 16</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Harness.All scores come from the official IM-MOPD evaluation harness (frozen protocol file; same code revision for
+every method and endpoint). For each item three generations are sampled at temperature1.0with seeds 42, 43 and 44 and
+the item score is averaged; the reported score is the mean over items (avg@3). IFBench is scored as prompt-level loose
+accuracy. Per-domain generation caps are 26,624 tokens (MedQA, CaseHOLD, FinQA) and 32,768 (IFBench); the serving
+engine limits the context to the model&#x27;s configured 32,768 positions, so the effective cap for an item is the minimum of the
+domain cap and the remaining context.
+Table 11.Base and teacher endpoints (avg@3, %) used for normalized recovery, measured with the same harness. The spansteacher −s base
+is the denominator of recovery; one raw point corresponds to100/span recovery points.
+MedQA CaseHOLD FinQA IFBench
+4B
+base 68.84 62.03 </blockquote></details></li><li><strong>Contribution clarity — page 16</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>58.76 25.89
+teacher 79.86 73.57 75.41 59.22
+span 11.02 11.54 16.65 33.33
+1.7B
+base 44.10 44.65 43.62 19.89
+teacher 58.99 70.52 62.66 46.44
+span 14.89 25.87 19.04 26.55
+Recovery and aggregation.Per-domain recovery is (s−s base)/span; it can exceed 1 or fall below 0. Average recovery
+is the unweighted mean over the four domains. Because the spans differ (Table 11), a one-point raw change moves recovery
+by 9.1 points on 4B MedQA but 3.0 points on 4B IFBench; raw means are therefore reported next to every average-recovery
+number.
+Seed-paired comparisons.Pairing P2-MOPD and MOPD (TA init) by seed, the step-25 gap in average recovery is +6.17
+at 4B, with a sd of only 0.07 across seeds against a seed sd of ≈0.9 for either method, and +21.5±2.9 at 1.7B. The step-50
+checkpoint of P2-MOPD exceeds the final checkpoint of MOPD (TA init) in every seed, by +1.6, +4.5 and +21.3 (4B) and
+by +10.4, </blockquote></details></li><li><strong>Contribution clarity — page 16</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>+11.3 and +7.1 (1.7B). At 4B the mean paired gap is +6.2, +7.8, +10.0 and +11.7 at steps 25, 50, 75 and 100,
+with a final seed range of+4.1to+20.6; at 1.7B it is largest at step 25 and then stays between+12and+14.
+Table 12.IM-MOPD merge trajectory. At steps 25, 50 and 75 the recovery-gated rule merges the task vectors of the listed domains into
+the student; Pre and Post are the average recovery of the checkpoint immediately before and after the merge, and Step 100 is the final
+checkpoint. –: no merge at that step.
+Step 25 Step 50 Step 75 Step 100
+Scale Seed Merged Pre Post Merged Pre Post Merged Pre Post Final
+4B</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +539,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

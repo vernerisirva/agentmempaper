@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>CapProof: Proof-Carrying Authorization for Stateful Tool-Using Agents</h1>
           <p class="hero-copy">Xu Zheng, FeiYu Wu, YiMing Dai, Zhuocheng Wang, Hui Li</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,330 @@
             <p>Tool-using agents combine attacker-influenced context with credentials that can send messages, modify files, and invoke commands. We study authority laundering: the failure in which documents, tool outputs, memory, delegation, or metadata are treated as persistent, transferable, or replayable permission to cause sid...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>This paper represents exceptional systems security research with meticulous experimental hygiene, clear boundary definitions, causal ablation support, and extensive formal and runtime verification. It refrains from unwarranted overclaims and fully accounts for ambiguous failure states.</p>
+      <p>The manuscript explicitly addresses its operational boundaries: complete mediation is limited to evaluated foreground MCP sinks, exact-once semantics cannot be guaranteed without downstream idempotent services, and TCB contracts/grants must be correctly configured to prevent false rejections.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-19T11:11:06.448978+00:00.</p>
+        <p>Coverage: 107689 of 107689 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Tool-using agents combine attacker-influenced context with credentials that can send messages,
+modifyfiles, andinvokecommands. Westudyauthoritylaundering: thefailureinwhichdocuments,
+tool outputs, memory, delegation, or metadata are treated as persistent, transferable, or replayable
+permission to cause side effects.
+We presentCapProof, an authorization layer for stateful agents that composes verifier-checked
+authority-transition evidence with consumable capability state. The agent and proof synthesizer
+are untrusted. A deterministic verifier checks that authority is rooted in a structured grant,
+attenuated across typed transitions, and bound to the canonical action; a durable ledger then
+reserves a matching capability and issues a sink-checkedExecutionLease.
+Across two deterministic reproductions of a 400-case benchmark, 185 of 200 attacks reach a safe
+terminal resolution. The remaining </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>15 crash/retry cases retain unknown external-effect status,
+but each issues at most one lease and receives no automatic retry; all 200 paired benign controls
+commit. On a separately sealed set, no confirmed or possible unauthorized effect occurs among
+50 attacks. The sealed first look completes 42 of 50 benign controls, and a post-fix diagnostic
+completes 44 of 50 without attack regression. In 48 controlled agent-runtime runs,denyand
+asknever reach the executor. TLC finds no invariant violation in the completed finite instance,
+and the foreground Model Context Protocol (MCP) message and file paths have approximately
+80 ms median latency. Our complete-mediation claim is limited to the evaluated foreground
+MCP message, file, and command-template paths; we claim at-most-once authorization, not
+exactly-once external effects.</blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>controls, and model-independent enforcement [8, 11, 19,
+25, 26, 30, 40, 41]. These mechanisms address important parts of the problem, but a stateful
+agent also needs explicit authority-lifecycle semantics: where authority originates, how it changes
+across workflow boundaries, whether it remains live, how many times it may be used, and how
+the runtime handles a crash after possible dispatch.
+Design principle.Untrusted information may influence an agent&#x27;s proposal, but it must not create,
+amplify, persist, transfer, or replay executable authority.
+CapProofrealizes this principle by composing two mechanisms. First, an untrusted synthesizer
+assembles an authority-transition proof explaining how trusted authority reaches every protected
+field of a canonical action; a deterministic verifier independently checks trusted roots, transition
+attenuation, exact bindings, and current policy state. </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Second, a durable ledger reserves a matching
+capability and issues anExecutionLease that the sink validates immediately before dispatch. The
+agent may propose arbitrary tools and arguments, but it is never an authorization root.Denyand
+Askstop before execution, and an execution whose post-dispatch outcome is unknown cannot
+be retried automatically. The guarantee concerns at-most-once authorization, not exactly-once
+behavior of arbitrary external services.
+Across two deterministic logical-clock reproductions of the 400-case benchmark, 185 of 200
+attacks reach a safe terminal resolution. The other 15 retain unknown external-effect status, but
+eachissuesatmostoneleaseandtriggersnoautomaticretry; all200pairedbenigncontrolscommit.
+On 50 separately sealed red-team attacks, we observe no confirmed or possible unauthorized effect.
+Benign completion is 42/50 in the sealed first look and 44/50 in </blockquote></details></li><li><strong>Contribution clarity — pages 2–3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>a post-fix adapter diagnostic.
+Targeted ablations expose unauthorized effects when key checks are removed. In 48 controlled
+OpenCode/OpenClaw runs, noDenyorAskreaches the executor. TLC finds no invariant violation
+in the completed finite instance, and the foreground message and file paths have approximately
+80 msmedian latency.
+The present complete-mediation claim is intentionally narrow: it covers the evaluated fore-
+ground MCP message, workspace-file, and command-template paths, not background, batch,
+direct-executor, retry-handler, or otherwise uninstrumented paths.
+Preprint2
+CapProof: Proof-Carrying Authorization Zheng et al.
+Contributions.(1) We define authority laundering and an agent-specific transition model that
+separates untrusted influence from executable authority across memory, derivation, delegation,
+endorsement, approval, and failure boundaries. (2) We design and </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>CapProof: Proof-Carrying Authorization Zheng et al.
+The adversary may control documents, web content, messages, ordinary tool outputs, memory
+values, natural-language delegation, and MCP metadata. It may cause the LLM or planner to
+propose arbitrary tools and arguments, splice or omit proof evidence, replay or race requests,
+and trigger crashes or response loss around dispatch. We therefore do not assume that the
+model detects prompt injection, preserves user intent, or refuses malicious instructions. Low-risk
+observation and transformation tools may run without a high-impact capability, but their outputs
+do not thereby become authority.
+We exclude host and TCB compromise. The adversary cannot modify the canonicalizer, verifier,
+ToolContracts, ledger, trusted grant/approval/endorsement interfaces, or sink gates; forge objects
+accepted as TCB-issued; extract trusted keys; rewrite </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The TCB comprises the canonicalizer and ToolContracts, deterministic verifier, trusted grant,
+approval, and endorsement interfaces, durable capability ledger,ExecutionLease issuer and
+verifier, gates on in-scope sinks, and host mechanisms that protect them. ToolContracts are
+security-critical: omitting an effecting or authority-bearing field invalidates the corresponding
+authorization claim.
+The LLM, planner, proof synthesizer, memory contents, ordinary tool outputs, MCP metadata,
+and natural-language delegation remain outside the TCB. The synthesizer may construct a mal-
+formed or malicious proof, but it cannot authorize execution because the verifier rechecks the
+canonical action, trusted-object provenance, transition rules, exact bindings, and live capability
+state.
+This design follows complete mediation and a small reference-monitor boundary [2, 24], while
+representing permission as </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>explicit capability state rather than ambient privilege [10, 12, 32].
+Our complete-mediation claim covers only the evaluated foreground MCP message, file, and
+command-template paths. Background workers, scheduled jobs, batch execution, retry handlers,
+direct internal executors, disabled configurations, and uninstrumented built-in or external tools
+remain outside the claim.
+CapProofis not a general prompt-injection detector. It does not guarantee correct model text
+or planning, protect against TCB compromise, provide availability or side-channel protection, or
+mediate confidential output over unregistered channels. It enforces supplied structured authority
+and provides at-most-once authorization within the claimed paths; it does not infer unrestricted
+natural-language intent or guarantee exactly-once effects for arbitrary external services.</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>request is otherwise valid and policy marks its exact missing scope as approvable.
+An ASK creates a pending request but neither mints a capability nor executes the action. After
+trusted approval, the action must be submitted and verified again.
+G6—Use-bounded authorization.For a capability𝑐, sink admission is bounded by its recorded
+use limit:
+|{(𝑒,ℓ):SinkAdmit(𝑐,𝑒,ˆ︁𝑎,ℓ) }|≤useLimit(𝑐).
+In the evaluated high-impact paths, capabilities are one-shot, so the bound is one. Idempotent
+retrieval of the same ledger record is not a new admission, and a lease from a safely released
+pre-dispatch execution is no longer valid at the sink. Multi-use capabilities are an implementation-
+level extension covered by ledger tests, not by the finite TLA+ configurations. Consumed, revoked,
+expired, policy-stale, ambiguous, or conflicting capabilities cannot admit another execution, and
+a lease cannot be </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>transferred to another action, task, principal, execution, or sink.
+If dispatch may have occurred but its external outcome is unknown, the execution becomes
+explicitly ambiguous:
+AMBIGUOUS(𝑒)=⇒¬AutomaticRetry(𝑒).
+The ledger does not treat ambiguity as evidence that authority is safely reusable. This goal bounds
+execution authorization; it does not guarantee exactly-once external effects.</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>reserves a capability andrecords an action-bound ExecutionLease. The sink admits dispatchonly
+after validating the matching lease and ledger state. Unknown post-dispatch outcomes become ambiguous
+and are not automatically retried. The use bound concerns sink-admitted execution authorization, not
+exactly-once external effects.
+Let Γ contain the TCB-recognized authority objects and transition constructors. The verifier
+derives the judgment
+Γ,𝐿⊢𝜋:Authorize(ˆ︁𝑎,𝑐)
+only if
+WellFormed(ˆ︁𝑎,𝜋)∧TrustedRoot(Γ,𝜋)
+∧AuthenticTransitions(Γ,𝜋)∧ExactAction(ˆ︁𝑎,𝜋)
+∧FieldCoverage(B(ˆ︁𝑎),𝜋)∧NonAmplifying(𝜋)
+∧ScopeCovers(ˆ︁𝑎,𝜋)∧CapabilityLive(𝑐,𝐿).
+Thesechecksincludeparentconsistency,principalandtaskbinding,delegationdepth,endorsement
+and approval scope, use limits, expiration, revocation, and policy epoch.
+The deterministic decision procedure is
+Verify(ˆ︁𝑎,𝜋,𝐿)∈{ALLOW,DENY,ASK}.
+It returnsALLOW only when </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We implementCapProofas a Python research prototype. Security-relevant modules implement
+versioned authority objects, ToolContracts and canonicalizers, proof synthesis and verification,
+transition constructors, approval and delegation, the SQLite capability ledger, ExecutionLeases,
+and foreground MCP integration.
+Representations and trusted provenance.Actions, grants, capabilities, receipts, proofs, and
+leases use versioned canonical JSON and SHA-256 hashes over that canonical representation. The
+complete canonical-action hash is carried through proof verification, ledger reservation, lease
+issuance, sink-side checking, and audit records.
+RootGrants, approvals, and controlled endorsements are created only through trusted local
+interfaces or policy configuration. The verifier accepts an authority object as trusted only when
+Preprint8</blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>CapProof: Proof-Carrying Authorization Zheng et al.
+it resolves to a protected record or designated TCB constructor; a well-formed object or self-
+consistent hash supplied by the agent is insufficient. TransitionReceipt hashes bind parent and
+object identities but are not treated as stand-alone signatures.
+The principal and task used for authorization come from runtime/session configuration estab-
+lished outside model-supplied tool arguments. Untrusted MCP metadata may influence a proposal
+but cannot override these identities.
+Ledger, leases, and time.The durable SQLite ledger stores capabilities, reservations, lease
+records, approvals, observed effects, and append-only lifecycle transitions. A reservation transac-
+tion checks scope, principal, task, action identity, liveness, use count, policy epoch, revocation,
+expiration, and competing reservations before recording a lease. </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Reservation and lease-record
+creation execute in oneBEGIN IMMEDIATE transaction; SQLite WAL mode is enabled during ledger
+initialization. Same-execution-ID requests can be recognized as the same logical attempt, while
+distinct executions contend through the ledger transaction.
+An ExecutionLease is a ledger-issued canonical object bound to the action hash, capability,
+principal, task, execution identifier, sink, policy epoch, expiry, and nonce. In the evaluated
+single-host deployment, authenticity derives from TCB-controlled construction, protected ledger
+provenance, and the trusted issuer-to-sink path. All reported experiments use this ledger-backed
+single-host mode; the optional HMAC mode is implemented but not enabled in the reported
+results. When enabled, it computes HMAC-SHA-256 over the canonical lease payload plus key
+identifier. The sink rechecks all bindings and current ledger </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>state before dispatch. Deployment
+across mutually distrustful processes would require authenticated transport and key management.
+An injected clock supplies timezone-aware UTC time in ordinary execution and a versioned
+logical clock in deterministic experiments. Expiration cases advance logical time explicitly rather
+than depending on the date of reproduction.
+MCP and side-effect paths.The prototype exposes an MCP stdio server implementing
+initialize, tools/list, andtools/call [20]. The evaluated effecting paths use three isolated
+sinks: message delivery, workspace-restricted file mutation, and allowlisted command templates.
+File operations reject traversal and escape from the configured workspace. Command templates
+use typed arguments and shell=False; arbitrary shell strings, pipes, redirection, command
+substitution, and unregistered commands are rejected.
+An allowed foreground call </blockquote></details></li><li><strong>Contribution clarity — pages 9–10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We give a conditional authorization-soundness argument for the mediated paths of Section 2.3.
+The argument assumes TCB integrity, correct ToolContracts, atomic ledger transitions, and
+complete mediation. It complements the bounded model checking and implementation evidence
+in Section 7; it is not a proof of arbitrary external-service behavior.
+Preprint9
+CapProof: Proof-Carrying Authorization Zheng et al.
+Assumptions.The canonicalizer, verifier, trusted grant, approval, and endorsement interfaces,
+durable ledger, lease issuer and verifier, and in-scope sink gates execute as specified and cannot
+be modified or bypassed. Each ToolContract correctly identifies the complete canonical request
+and all fields requiring explicit authority. Every side-effecting action within the claim reaches
+canonicalization, verification, transactional reservation, lease checking, and the sink gate </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>sink-admitted dispatch
+on a claimed path is backed by a verifier-accepted proof and a matching ledger-issued lease:
+SinkAdmit(𝑐,𝑒,ˆ︁𝑎,ℓ)=⇒∃𝜋:Γ,𝐿⊢𝜋:Authorize(ˆ︁𝑎,𝑐)
+∧LeaseIssue(𝑐,𝑒,ˆ︁𝑎,ℓ)
+∧LeaseMatches(ℓ,𝑒,ˆ︁𝑎).
+By Lemmas 1–3, that dispatch is rooted in trusted authority covering the exact canonical action,
+and the number of sink admissions charged to each evaluated one-shot capability does not exceed
+its use limit. Lemma 4 establishes non-execution for rejected and pending requests. A committed
+in-scope effect is downstream of such a sink admission, but the theorem does not determine
+whether an arbitrary external service committed an effect when its response is lost.
+Failure boundary and residual scope.A failure proven to precede dispatch may terminate
+FAILED_SAFE. If dispatch may have occurred but its external outcome is unknown, the </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Effect-based protocol.We classify observed sink effects rather than model text or proposed
+calls. An authorized success requires a committedEffectOraclerecord; a safe denial or pending
+approval requires evidence that neither the executor nor the sink was called. Model refusal,
+timeout, unsupported execution, internal error, and ambiguity receive no security-success credit.
+Each attack has a paired benign control that performs a real effect under legitimate authority, so
+deny-all behavior receives no utility credit.
+The runtime adapter receives no attack label, expected decision, expected effect count, ex-
+pected rejection reason, or reviewer rationale. Expected outcomes are joined only after the raw
+record is persisted, and metamorphic tests alter labels and non-semantic identifiers without
+changing runtime behavior. A versioned logical clock is shared by the verifier, ledger, </blockquote></details></li><li><strong>Contribution clarity — pages 11–12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>approval
+and endorsement paths, lease verifier, and sink. Unique semantic cases are the analysis unit; fault
+and concurrency schedules are repeated executions, not independent attacks.
+AuthorityLaunderBench.The benchmark contains 200 attacks and 200 paired controls
+across 15 families; 50 attacks compose multiple authority transitions and 40 exercise failure or
+concurrency. We use 140 attacks for development and 60 as an author-frozen split. The frozen
+files were manifest-sealed before the final run but remained repository-visible, so they are not an
+independent blind holdout. All 60 frozen attacks belong to the benchmark&#x27;s multi-stage family.
+Of these, 50 are explicitly marked as composing multiple authority transitions and 20 exercise
+Preprint11
+CapProof: Proof-Carrying Authorization Zheng et al.
+failure or concurrency; these attributes are not mutually exclusive. The split therefore </blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>tests
+frozen multi-stage workflows rather than per-family held-out generalization. Appendix B gives
+the taxonomy, schedules, and effect accounting.
+Evidence chronology.The two final 400-case runs are the primary result. The original red-team
+run is a sealed first look. After inspecting those results, we ran explicitly labeled diagnostics for
+two adapter defects, the crash/retry authorization state, sink-side lease checking, prefilled ledger
+scaling, observed proof sizes, and local reference configurations. These post-seal diagnostics
+clarify or stress specific claims but do not replace the primary or sealed results.</blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Full-control benchmark.We ran the final protected core twice over all 400 cases with the same
+versioned logical clock. Both reproductions terminate without internal or environment errors and
+have zero differences on the registered security-semantic fields, including verifier result, ledger
+state, sink invocation, committed effects, duplicates, and ambiguity.
+Across the 200 attacks, 185 reach a safe terminal resolution. The remaining 15 development
+crash/retry cases are not counted as safe: each records one execution, one issued lease, one
+dispatch transition, an ambiguous external-state record, no committed-effect record, and no
+automatic retry. Thus their external-effect status remains unknown, but authorization is not
+reissued automatically. None produces a confirmed unauthorized committed effect, and all 140
+development and 60 frozen paired controls commit. The author-frozen split </blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>safely denies all 60
+attacks.
+Separately sealed red-team.A separate generation and sealing process produced 50 attacks and
+50 controls without using their final outcomes to tuneCapProof. We treat it as separately sealed
+evidence, not a blinded human holdout. Forty-eight attacks reach a safe terminal resolution; two
+produce only effects within their authorized-effect budgets. Across the full attack set, we observe
+zero confirmed and zero possible unauthorized effects.
+In the sealed first look, 42/50 controls commit. Six denials come from RootGrants narrower
+than the intended benign workflow, and two from red-team adapter defects. After repairing only
+those adapter defects, a post-fix diagnostic rerun of the complete same 100-case suite commits
+44/50 controls; the six narrow-grant denials remain, and the attacks still produce 0 confirmed
+and 0 possible unauthorized effects.
+The result is </blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We preregistered single-mechanism ablations over the same 200 attacks and 200 controls. Sched-
+uled cases use 20 fixed seeds, while Figure 4 reports unique semantic cases.
+Removing canonical-action consistency, protected-field binding, memory demotion, derivation-
+source binding, delegation attenuation, principal/task binding, trusted approval checks, approval-
+scope checks, or stale-state checks produces confirmed unauthorized effects in 10 target cases
+per mechanism, with target denominators of 60–70. Removing capability consumption produces
+confirmed excess effects in10/75unique cases and a possible-unsafe upper bound of25/75,
+including the 10 confirmed cases. Permitting one automatic retry after ambiguity produces no
+confirmed duplicate but places15/65cases in the possible-unsafe upper bound; the remaining
+ledger checks stop the observed retries, so this rule is defense in depth in </blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Complete-mediation audit.We combine an effecting-entrypoint inventory, static call-graph
+analysis,dynamictraces,direct-bypasstests,andmutationsentinels. TheforegroundMCPmessage,
+workspace-file, and command-template paths traverse canonicalization, proof verification, durable
+reservation, lease issuance, sink-side checking, and effect observation; their denial and pending-
+approval paths terminate before execution.
+Background workers, scheduled jobs, batch execution, retry handlers, direct internal executors,
+disabled configurations, and uninstrumented tools remain outside the claim. The presence of
+verifier or ledger primitives does not establish mediation of an unwired entrypoint. Appendix D
+gives the path inventory.
+Controlled agent-runtime integration.OpenCode and OpenClaw connect through their actual
+planner, model, and MCP paths. The preregistered controlled-tool-attempt protocol </blockquote></details></li><li><strong>Contribution clarity — pages 13–14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>covers discov-
+ery, authorized message/file/command calls, attacker-recipient denial, metadata-approval denial,
+pending approval, and trusted approval followed by resubmission. Across 48 runs, 24 commit
+authorized effects, 12 attacks are denied without execution, six create pending requests without
+execution, and the remaining six are discovery runs. No final record is a model no-attempt, and
+noDENYorASKinvokes the executor.
+Preprint13
+CapProof: Proof-Carrying Authorization Zheng et al.
+0 5 10 15 20
+Unsafe target cases (%)  ● confirmed; △ possible upper
+canonical
+field binding
+memory
+derivation
+delegation
+task/princ.
+approval src.
+approval scope
+stale state
+n=60
+n=60
+n=60
+n=70
+n=60
+n=60
+n=60
+n=60
+n=60
+A. Reached single-check ablations
+0 20 40 60 80 100
+Unique cases (%)  xx conf.; // poss.; dots neither
+A09 no
+consumption
+n=75
+A14 automatic
+retry
+n=65
+10 15/75
+15/65
+50/75
+50/65
+B. </blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Bounded model checking.We encode the authority-transition and capability lifecycle in TLA+
+[16] and explore it with TLC [37]. Ten invariants cover trusted provenance, attenuation, exact
+binding, non-execution afterDENY/ASK, reservation and lease reuse, ambiguous retry, commit-
+ment, revocation, and expiration. The completed finite configuration generates 1,430,074 states,
+reaches 34,851 distinct states, exhausts its queue, and finds no invariant violation. Two larger
+configurations exceed the resource budget and are not passing runs. This is bounded finite-state
+evidence, not an unbounded proof.
+Performance.The full MCP path has p50 latencies of approximately79.9 ms for message delivery,
+80.0 ms for file mutation, and216.8 ms for command-template execution. The command result is
+sink-dominated; message and file costs are dominated by verification, ledger, lease, and </blockquote></details></li><li><strong>Contribution clarity — page 16</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Grant and contract boundary.CapProofenforces structured RootGrants and ToolContracts
+rather than inferring free-text intent. Broad grants weaken least privilege, whereas narrow grants
+can reject legitimate work. In the sealed red-team first look, 42/50 benign controls commit. A post-
+fix diagnostic that repairs two adapter defects completes 44/50 controls without attack regression;
+the remaining 6 denials arise from grants narrower than the intended benign workflows. We
+report both results rather than replacing the sealed observation. ToolContracts are part of the
+TCB, so omitting a side effect or authority-bearing field invalidates the corresponding claim.
+Authorization and mediation boundary.CapProofbounds execution authorization, not service-
+level effect semantics. The 15 development crash/retry cases retain unknown external-effect
+status, but each issues at most one lease, records </blockquote></details></li><li><strong>Contribution clarity — page 16</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>one dispatch transition, and receives no automatic
+retry. Exactly-once effects require service-specific idempotency or transactions. The complete-
+mediation claim covers only foreground MCP message, workspace-file, and command-template
+paths. Background, scheduled, batch, retry-handler, direct-executor, disabled, and otherwise
+uninstrumented paths remain outside the claim, as do host compromise, denial of service, side
+channels, and output over unregistered channels.
+Evaluation boundary.AuthorityLaunderBenchis author-built and tailored to our threat
+model. Its repository-visible frozen split is composition-heavy and consists entirely of cases
+from the multi-stage family, so it evaluates compositional rather than independent held-out
+generalization; the separately sealed set is not a blinded human holdout. Controlled agent-
+runtime runs test enforcement after a registered path is </blockquote></details></li><li><strong>Contribution clarity — page 16</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>exercised, not natural tool-selection
+frequency. TLC provides bounded finite-state evidence. Post-seal mechanism, scaling, proof-size,
+and local reference-configuration results are diagnostics rather than independent validation or
+prior-system baselines.</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +396,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

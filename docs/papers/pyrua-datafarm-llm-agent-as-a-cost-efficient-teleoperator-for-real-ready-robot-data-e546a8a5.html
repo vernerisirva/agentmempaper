@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>PyRUA-DataFarm: LLM Agent as a Cost-Efficient Teleoperator for Real-Ready Robot Data</h1>
           <p class="hero-copy">Kewei Zhang, Juncheng Ma, Guodong Lv, Duomin Wang, Feixiang Ruan, Ruiyang Si, Chuanrui Zhang, Yuxuan Chen, Hao Chen, Yichen Liu, Yintianrun Zhang, Yufan Deng, Enze Xie, Daquan Zhou</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,584 @@
             <p>Teleoperation remains the default way to collect robot demonstrations, but every episode costs robot and operator time, and every new task starts from scratch. We ask whether a coding agent can take over the teleoperator&#x27;s job. In our DataFarm, the agent receives a data request and one calibration episode of the rob...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The manuscript presents a rigorously designed and evaluated robotic learning system with explicit study controls, architectural safeguards against evaluator self-preference, and extensive physical hardware deployment. The reported empirical gains are grounded in objective real-robot task success rates, providing convincing evidence of utility and scientific quality.</p>
+      <p>The authors clearly acknowledge dependencies on underlying simulator physics capabilities, the difficulty of identifying unobserved dynamics parameters like mass or friction, residual failure modes in synthetic video generation, and evaluation restricted to a single dual-arm robot platform.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-19T11:13:41.540569+00:00.</p>
+        <p>Coverage: 81036 of 81036 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Teleoperation remains the default way to collect robot demonstrations, but every episode costs robot
+and operator time, and every new task starts from scratch. We ask whether a coding agent can take
+over the teleoperator&#x27;s job. In ourDataF arm, the agent receives a data request and one calibration
+episode of the robot in the target scene and rebuilds the task in simulation: it writes the scene, an
+expert controller, and a success judge. The simulator supplies exact actions, and a video model
+conditioned on real images renders each rollout as photographic video, generating all camera views
+together consistently. The output is real-ready data: synchronized camera views labelled with the
+robot&#x27;s actions, on which a policy can be trained directly and deployed on the real robot. Independent
+judges certify the expert and every rendered episode before admission. On five real-robot </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>tasks,
+policies trained only on farm data match policies trained on as many teleoperated episodes (93 vs.
+84 successes in 100 trials), and under an unseen tablecloth and coloured light they keep 87 successes
+where the teleoperation-trained policies fall to 46. Adapting a task is fully automatic and costs $21
+of API usage on average, paid once per task, plus $5 for a render contract; every further episode
+costs $0.80 on average for simulation, rendering, and review, with no robot or operator. One hour of
+three-view data for a task costs $107 on average, these costs included, slightly below a quote of $117
+for teleoperation in China and below $290 in labour alone in North America.
+/gl⌢be-americasProject Page:https://dagroup-pku.github.io/PyRUA-Lean/DataFarm
+/githubGitHub Repo:https://github.com/DAGroup-PKU/PyRUA-Lean/tree/DataFarm
+✉Corresponding Author:Daquan Zhou
+Date:November 4, 2026</blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>synthetic, while video generation models
+that synthesize the motion themselves can no longer provide exact action labels [22]. Producingreal-ready
+robot data, exact enough to train on and realistic enough to deploy on the real robot without any real
+demonstrations, cheaply for every new task therefore remains an open problem.
+We address this problem withDataF arm, an agentic data farm in which a coding agent takes over the
+teleoperator&#x27;s role, a simulator supplies the actions, and a video model supplies the appearance (Figure 2).
+Given a data request and a single calibration episode, a short recording of the robot in the target scene, the
+agent compiles the task into simulation as an engineer would: it reconstructs the scene and cameras from
+the calibration episode, verifies that the simulator can reproduce the required skills, and writes an expert
+controller together with a success </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>judge. The simulator then executes the expert from many initial states to
+produce trajectories with exact actions and states, and a video model conditioned on real frames renders each
+trajectory, all camera views in one generation, in the appearance of the target scene, where new appearances
+such as a different tablecloth or lighting are specified in text. The output is real-ready: synchronized, mutually
+consistent photographic camera views with the robot&#x27;s own action labels, which a policy consumes exactly as
+it would consume teleoperated data. Because the agent harness is decoupled from individual tasks, a new
+task requires no task-specific engineering by a person, and once a task is compiled, every further episode is
+produced without a robot, an operator, or a reset.
+Delegating data production to an agent, however, raises a question that teleoperation never faces: who
+verifies the </blockquote></details></li><li><strong>Contribution clarity — pages 2–3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>data? An agent that writes both the expert and its success checks may approve its own mistakes,
+and a video model asked to look realistic may copy the layout of its references, hallucinate objects, or drift
+from the simulated motion.DataF armtherefore separates certification from production. The expert is
+developed against a judge it cannot inspect and admitted only on held-out initial states, the renderer may alter
+appearance but not geometry, objects, or timing, and every rendered episode is compared with its simulated
+2
+state by machine checks and an independent reviewer before it enters the dataset.
+Experiments on five bimanual tasks covering rigid, articulated, deformable, and display-bearing objects show
+that this design yields real-ready data at low cost: policies are trained on it directly and deployed on the real
+robot (Figure 1). Policies trained only on farm data match those </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>trained on the same number of teleoperated
+episodes in the original scene (93 vs. 84 successes in 100 trials) and remain robust under a tablecloth and
+coloured light absent from both training sets (87 vs. 46), which we attribute to the appearance variation the
+farm adds around fixed, exact trajectories. Rendering with real images is essential to this transfer: the same
+trajectories rendered with conventional domain randomization yield only 26 and 21 successes (Section 6.1).
+Every camera view of a farm episode both follows the simulation and looks real: image statistics place farm
+episodes more than twice as close to real camera frames as the simulator&#x27;s own renderings, and the farm&#x27;s
+renderer keeps all views faithful to the simulated motion, whereas calling the video model directly does not
+(Section 6.4). The farm also operates without human intervention: adapting a task costs $21 of </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>API usage
+on average, paid once per task, a render contract adds $5, and every further episode costs $0.80 on average
+for simulation, rendering, re-rendering, and review, in the original scene or under new appearance, so 100
+episodes of a task cost $1.06 per episode on average, and one hour of synchronized three-view data for a task
+costs $107, these costs included, slightly below a quote of $117 for teleoperation in China and below $290 in
+labour alone in North America (Section 6.2).
+In summary, our contributions are threefold:
+• We introduceDataF arm, an agentic data farm that turns a data request and one calibration episode
+into verified, real-ready robot data without human intervention. The simulator determines actions and
+states, a real-image-conditioned video model determines appearance, and certification is kept separate
+from production, all under an agent harness that is </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>independent review, then the dataset /warehouse
+head
+left wrist right wrist
+🌱
+/user
+&quot;100 episodes of this task,
+in this scene. &quot;
+The only robot and operator time the
+farm needs for this task. Everything
+after it is written and run by the agent.
+♂robot
+coding agent
+📷 camera fit /cubes scene &amp; variation
+/code expert /eye-slash hidden judge
+quantities: measured fitted assumed unknown
+simulator
+qualified simulator, many initial states
+exact actions, object states, and contacts
+what happens
+/film
+video model
+real frames:
+appearance only
+/keyb⌢ard &quot;honey table, warm light&quot;
+render
+honey table, warm light
+photographic three-view episodes
+same actions and states, real appearance
+how it looks
+/user-check independent review vs. simulation
+/times ✓
+extra arm not in the
+simulation: rejected
+matches the
+simulation: admitted
+dataset
+drawer
+ cups
+ apple
+ towel
+three camera views and exact action labels </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>per
+episode; every attempt and rejection is logged
+♂robot train π0.5, deploy on the real robot
+What does each episode cost?
+🌱 once per task: one calibration episode and the agent&#x27;s adaptation
+🌱 then per episode: simulation, rendering, review, no robot or operator
+($21 per task, $5 render contract, $0.80 per episode on average) episodes
+cost per episode
+farm average
+Real robot: successes in 100 trials over five tasks
+original scene 84 93
+unseen tablecloth and coloured light 46 87
+teleop data
+farm data
+same count
+Figure 2 Overview of DataFarm. (1)A request and one calibration episode of the scene are the only inputs.(2)A
+coding agent rebuilds the task in simulation and writes an expert against a judge it cannot see; the simulator then runs
+the expert from many initial states and fixes the actions, object states, and contacts.(3)A video model conditioned on
+real frames renders every </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>rollout in the scene&#x27;s appearance, and a new appearance is a text change.(4)An independent
+reviewer compares each render with its simulated state, and only admitted episodes enter the dataset.Bottom:the
+farm pays once per task rather than for every episode, and its data matches teleoperated data on the real robot. Shown
+on the pull-drawer task; the cost plot is schematic.
+video under structural control [31, 35], or turn simulator renderings into realistic video [4, 45], but structure,
+physics, and task adherence can fail independently in such videos [11].DataF armadds an agent that builds
+the simulation task from one calibration episode, conditioning on that episode&#x27;s own images, and independent
+admission of every multi-view episode against its simulated state. Table 1 summarizes the comparison, and
+Appendix F discusses each line of work in more detail.</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The farm separates what is shared across tasks from what is produced for each task. The shared part is the
+capability layerK, which comprises skills for the stages of Section 4, role instructions, render templates that
+no task may override, and the harnesses, ledgers, and verifiers that execute and check the work; every run is
+pinned to a fixed version ofK. For each request, the agent then generates the task artifacts
+Aρ ={G, T, S, C, J, R, B}(1)
+namely a grounding recordG, a task contractT, a samplerS of scenes and initial states, an expert controller
+C, a judge specificationJ, a render contractR, and the batch and dataset configurationsB. This separation
+has two consequences. First, a missing adapter is never a missing input, because the agent produces every
+artifact itself; an artifact made for an earlier task serves only as an example, and its thresholds, authorizations,
+and prompts </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>are never loaded for a new task. Second, behaviour that should generalize across tasks can
+change only inK, and only under tests. In addition, each fact in a delivered episode has exactly one source
+that may certify it, so no agent role or program both proposes and certifies the same fact (Appendix C).</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Replacing the teleoperator with an agent pays off only if the farm produces useful data at a low total cost.
+Letη be the fraction of attempts that are admitted. ForN admitted episodes of one task, the farm then costs
+Cfarm(N) =C adapt +C contract + Nη (Csim +C render +C review),(2)
+where the one-time costCadapt covers grounding, simulator qualification, and expert compilation, andCcontract
+is the render contract, both including the agent&#x27;s tokens and all failed attempts. Failed simulator and render
+attempts are not free, since they enter through the yieldη; what the farm removes is the physical interaction,
+the hardware risk, and the manual reset of each attempt. Letm = (Csim +Crender +Creview)/η be the farm&#x27;s
+marginal cost per admitted episode. The average cost per admitted episode,
+¯c(N) =Cfarm(N)N = Cadapt +C contractN +m,(3)
+falls towardsm as these two costs are spread over more </blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The farm compiles each task through a fixed sequence of intermediate representations, much as a compiler
+lowers a program:
+ec ground−−−−→Gqualify, compile−−−−−−−−−−→(T,C)rollout−−−−→
+z
+E
+render
+−−−−→
+p
+O
+verify
+−−−→(d,q).(4)
+5
+Input Grounding G Task T + expert C Episode E Render O Admission q
+head + 2 wrists
+&quot;100 episodes of
+this task, this scene&quot;
+one calibration episode
+and a one-line request
+cube 5 cm
+drawer travel 13 cm
+fx, pose
+cameras, scale, objects;
+each value measured,
+fitted, assumed or unknown
+grasp place close
+goal: cube in, drawer closed
+/code expert C 🔒 judge J
+hidden;
+holdout seeds
+stage graph and expert
+code; the judge is
+hidden from the author
+simulator
+at
+exact actions, states, contacts
+on randomized initial states
+structure
+appearance
+/film
+H3 render,
+same motion
+geometry from the simulator,
+look from the real frames
+✓ /times
+matches E arm not in E
+dataset D
+reviewed </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>against E; only
+passing episodes enter
+D; failures are kept
+signed by ,
+never the producer: ✓ reference auditor ✓ task verifier ✓ qualified simulator ✓ contract verifier ✓ independent reviewer
+a sim defect goes back to E
+a camera error goes back to G
+Capability layer K versioned once, reused for every task per task the agent writes G, T , C, J, R; no hand-written adapter
+/book-open skills
+observe, fit, test, scale
+/user-tag role instructions
+orchestrator, author, reviewer
+/file-c⌢de render templates
+common and mode prompts
+/clipboard-check verifiers
+nine check families
+/cogs harness
+sandbox, ledger, resume
+Figure 3 The DataFarm pipeline, followed on one drawer episode.The agent builds five intermediate
+representations: the groundingG, whose quantities are each labelled by how they are known; the task contractT
+and the expertC, written against a hidden judgeJ; the simulated episodesE; </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the rendered observationsO; and the
+admission recordq. Each representation is checked by a component other than its producer (seals), and a rejection
+returns to the stage that caused it (dashed), as for the render here that shows an arm absent fromE. The capability
+layerKis shared by all tasks; everything above it is written for this task.
+The groundingG describes the scene, the task contractT and the expertC define how the task is solved,
+the episodeE records one execution under a sampled variationz, the observationO is its rendering by a
+video modelp, and the admission recordq certifies the delivered episoded (Figure 3). Each representation is
+produced by one stage and accepted only after a component other than its producer has checked it, because
+language models are unreliable judges of their own output [20]. A rejection is sent back to the earliest stage
+responsible for the defect, </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>and every failed attempt is kept, so the final dataset comes with a complete record
+of how it was obtained. The stages are carried out by coding agents [50] in separate roles [18] that share one
+harness of skills, instructions, templates, and verifiers. Because this harness is independent of any particular
+task, the same farm adapts to a new task without changes to the harness; Appendix A describes it in detail.</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Algorithm 1DataF armfor one task.
+Input:episodee c, request(ℓ,n,µ), capability layerK
+1:G←Ground(e c)▷cameras, scale, objects
+2:S ⋆←Qualify(simulator,G)▷skill probes
+3:T,J←Contract(G,ℓ)▷hidden judge
+4:C←Compile(T)on development seeds
+5: admitConly ifJpasses on holdout seeds
+6:R←RenderContract(G,µ)▷real references
+7:D←∅;L←∅▷dataset, attempt ledger
+8:while|D|&lt;ndo
+9:E←Rollout(C,z)onS ⋆ ▷z∼setup sampler
+10:ifJ(E)failsorreplay differsthen
+11:L←L∪{E};continue
+12:O←Render(E,R)
+13:ifVerify(O,E)andReview(O,E)then
+14:D←D∪{(O,E)}
+15:elseL←L∪{O}; reroute to the earliest stage
+16:returnD,L▷failed attempts are kept
+Grounding turns the calibration episode into
+a description of the scene that the simula-
+tor can reproduce. From the full episode,
+the agent identifies the robot and the ob-
+jects, estimates their geometry and articu-
+lation [8, 10], and fits the cameras and the
+metric scale, </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>cross-checking the scale against
+robot dimensions, known objects, or multiple
+views. Physical quantities that a short video
+cannot determine, such as mass or friction,
+are not guessed: every quantity is labelled as
+measured, fitted, assumed, or unknown, and
+uncertain ones are covered by randomization
+in the simulator [36, 43] rather than fixed to a
+confident but unsupported value. The agent
+also selects frames of the calibration episode
+for every camera as appearance references for
+rendering, so the user never has to supply
+images that the episode already contains.</blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Before the agent writes an expert, it checks that the simulator can reproduce the skills the task requires,
+since no expert can succeed in a simulator that cannot, and the failures of such a simulator would otherwise
+6
+be attributed to the expert. The farm therefore runs short probes of these skills over candidate simulator
+variants that adjust material, contact, or actuator parameters, and selects the variant with the fewest changes
+that passes every probe. The selection is issued as a certificate that binds the variant&#x27;s files and the result of
+every probe, the qualification script re-checks the certificate against these results, and all episodes of the task
+are produced on this certified simulator. Our implementation provides such probes for cloth; other skills need
+probes of their own.</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The agent then specifies the task and writes an expert that solves it. Earlier systems let a language model
+write the task together with its success check or reward [33, 46, 47]; the farm instead prevents the expert
+from fitting its own checks, a form of reward hacking [41]. The task contractT lists the stages of the task,
+the conditions that mark their completion, and the shortcuts that are forbidden, such as teleporting objects
+or relaxing the success criterion. A separate role turns the contract into a judge, which is frozen before the
+expert is written.
+The expert is then developed in a sandboxed harness that is shared by all tasks. The author writes a
+controller as a program [28], requests rollouts on development seeds, and receives the judge&#x27;s verdict on each,
+but it can neither read the judge nor run the held-out seeds on which the expert is finally admitted; the
+harness alone </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>executes rollouts and records every attempt and its cost. The author may explore freely during
+development, for example by trying alternative grasps on development seeds, but such trials are search rather
+than demonstrations: an admitted trajectory must be a single continuous execution, run afresh by the harness,
+that passes the judge. Each produced episode samples the task&#x27;s object and sensor variation, by default
+including small changes in the height and tilt of the table, and records the occupancy of every joint&#x27;s range so
+that the labels remain executable on the real robot.</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Rendering turns each simulated episode into photographic video while leaving its actions, objects, and timing
+unchanged. The data either reproduce the recorded scene (sim2real) or vary its appearance along axes the
+request authorizes (ood), such as the tabletop material; an authorized axis never extends to the robot, the
+number of objects, or the camera layout. For each task, the agent writes a render contract that states the
+target appearance, the permitted variations, and real reference frames for every camera. The contract is
+assembled from templates that the agent cannot override, and the request actually sent to the video model is
+checked against it before submission.
+Rendering with MiniMax-H3.Our default renderer is MiniMax-H3 in its reference-to-video mode, with
+the accelerated Sol-H3 [27] deployment. Four designs, none specific to a task, make its output follow the
+simulator and </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>keep the cameras consistent (Section 6.4); the agent instantiates them for each task from
+the calibration episode.Structure from the simulator, appearance from the real cameras.As in
+structure-conditioned video transfer [31, 35], edge maps of the simulator video drive a ControlNet [59] that
+fixes the arm pose, the object positions, and the timing, while real frames and a picture of the real robot
+supply the appearance.All cameras in one generation.The head and wrist views are tiled on one canvas
+and generated as a single video, so they share lighting and materials and agree on which objects exist and
+what each gripper holds.References and prompts that add no content.Reference frames match the
+simulated task state, and each text prompt describes only its own segment, so the model neither re-inserts
+content from its references nor draws later events too early.Long episodes without </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>drift.Long episodes
+are generated as independent chunks and joined where neighbouring chunks differ least, which avoids the drift
+of extending each chunk from the previous output. A vision-language model, run by the agent, compares the
+renders of each chunk with the simulator video. Our recipe renders several seeds per chunk and keeps the
+one it selects; the runs costed in Appendix D instead rendered each chunk once and rendered again only the
+chunks it flagged.
+Rendering with Seedance.The hosted Seedance API [ 13] is used through the same contract. We arrange
+the named views in a fixed panel or render them separately, keep the full simulated motion instead of retiming
+it, and split long episodes at simulator events. For either renderer, bulk production begins with a small canary
+set that covers the hardest occlusions and events.
+7</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Task What makes it hard Simulator Success condition Real-robot eval.
+Stack cups nesting thin-walled rigid cups SAPIEN all three cups nested in one stack ID, OOD
+Weigh apple placement on a scale with a live display SAPIEN apple at rest on the scale pan ID, OOD
+Beat drum rhythmic contact timing SAPIEN drum struck at least twice ID, OOD
+Pull drawer articulated object; pick, place, and close SAPIEN block inside the drawer, drawer closed ID, OOD
+Fold towel deformable cloth Isaac Sim towel folded twice ID, OOD
+Table 2Tasks. Each starts from one calibration episode with a head and two wrist cameras and a request for 100
+episodes; the agent generates the scene, camera fit, expert, judge, and render contract. ID: original scene; OOD: unseen
+tablecloth and coloured light.</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>An episode enters the dataset only if an independent reviewer accepts it after automatic checks. The verifier
+is a single program shared by all tasks and configured by a task-specific specification that the agent writes. It
+checks that the rendered video contains the right objects and no extra ones, that events happen when the
+simulation says they do, that the video is temporally stable and continuous across chunks, that the background
+is static, that the appearance matches the real scene, and that no layout has been copied from a reference
+frame. Before a specification is used, it is calibrated, in the manner of mutation testing [23], on deliberately
+corrupted versions of an accepted episode, with objects deleted, duplicated, or enlarged, events shifted in
+time, views swapped, or colours changed, and every corruption must be caught by the check responsible for it.
+Every task has its </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>own verifier specification; the default H3 route also relies on a frozen render evaluation and
+the seed selection of Section 4.5.
+Automatic checks are necessary but not sufficient, because a generated video can look plausible frame by frame
+and still contradict its labels [11]. Every episode is therefore also examined by an independent reviewer [60, 61],
+a separate agent that compares the decoded video with the real reference frames and the simulated state and
+records its evidence for each verdict. A final delivery check confirms that the dataset is complete, unmodified,
+backed by the full record of attempts, and reviewed episode by episode; the automatic checks gate the render
+stage rather than delivery. Policy training starts only from a dataset whose admission record has been
+verified.</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>operates the capability layer of Section 4; in our runs,
+it can be GPT-6 Astra, GPT-5.6-Sol, or Claude Opus 5.5.
+Policies and baselines.For every task, we post-train π0.5 [3] on three training sets of equal sizeN = 100
+that share the observation and action spaces, the camera views, and the training recipe (50-step action horizon,
+batch size 128, 50k steps), so that the sets differ only in where their episodes come from.Real teleopusesN
+teleoperated episodes of the task in the original scene.Sim + DRis a conventional real-to-sim-to-real baseline
+that renders the same simulated trajectories as ours directly in the simulator, with RoboTwin 2.0-style domain
+randomization of textures, lighting, and distractors [6]; because it shares the grounding, the expert, and the
+actions withDataF arm, it isolates the effect of how observations are produced.DataF arm, finally, uses
+only the farm&#x27;s </blockquote></details></li><li><strong>Contribution clarity — pages 8–9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>rendered episodes, without any real data. Its training set for each task mixes renders of the
+8
+success rate (%)
+0
+25
+50
+75
+100
+Original scene
+19
+5
+18
+stack
+cups
+16
+0
+20
+weigh
+apple
+17
+7
+20
+beat
+drum
+17
+8
+19
+pull
+drawer
+15
+6
+16
+fold
+towel
+84
+26
+93
+Total
+/100 trials
+0
+25
+50
+75
+100
+Unseen tablecloth and coloured light
+6
+4
+17
+stack
+cups
+12
+0
+18
+weigh
+apple
+8 7
+20
+beat
+drum
+11
+6
+18
+pull
+drawer
+9
+4
+14
+fold
+towel
+46
+21
+87
+Total
+/100 trials
+real teleop data Sim + DR DATAFARM (ours), same data size labels: successes out of 20 (T otal: out of 100)
+stack cups weigh apple beat drum pull drawer fold towel
+real teleop datafarm data (ours)
+/times
+ /times
+ /times
+ /times
+ /times
+✓
+ ✓
+ ✓
+ ✓
+ ✓
+Figure 4 Real-robot results. (a)Successes of π0.5 policies trained on 100 episodes from each source, in 20 trials per
+task and condition (Total: out of 100), in the original scene (left) and under an unseen </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>tablecloth and coloured light
+(right).(b)Unseen-scene trials in which the policy trained on teleoperated data fails (top) and the policy trained only
+on farm data succeeds (bottom).
+original scene with renders whose tabletop material and lighting the render contract varies through text, such
+as a wooden or stone tabletop under warmer or cooler light; the tablecloths of the OOD evaluation appear in
+no training set.
+Real-robot evaluation.Each policy is evaluated in 20 trials per task and condition, with initial object
+placements randomized within the workspace and shared across policies, and a trial counts as a success
+if it reaches the success condition of Table 2. In-distribution (ID) trials use the original scene, whereas
+out-of-distribution (OOD) trials cover the white table with a tablecloth that appears in no training set (dark
+grey felt for stack cups and weigh apple, green gingham </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>for the other three tasks) and change the colour of
+the room light during the trial. We report the number of successes for every task and condition.</blockquote></details></li><li><strong>Contribution clarity — pages 9–10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Policies trained only on farm data perform on par with teleoperated data in the original scene and substantially
+better under unseen appearance (Figure 4a). In the original scene, they reach 93 successes in 100 trials against
+84 for teleoperated data, matching or exceeding them on four of the five tasks and falling one success behind
+on stack cups. Under OOD conditions, the teleoperation-trained policies drop to 46 successes, whereas the
+9
+Stage Stack cups Weigh apple Beat drum Pull drawer Fold towel
+One-time: grounding to admission (§4.2–4.4) 18.22 10.33 19.25 19.40 37.38
+100 rollouts and audit 7.43 8.34 7.66 9.31 13.41
+Render contract (§4.5)§ 6.11 4.72 4.11 4.49 6.23
+Total 31.76 23.39 31.02 33.20 57.02
+Table 3Agent cost of each task, in USD at standard API pricing, by stage of Section 4: from the calibration episode
+to 100 simulated episodes and a render contract. One-time: grounding, </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>episode, the
+same in the original scene and under new appearance. Av-
+erage: ¯c(N) = (Cadapt +Ccontract)/N +m forN episodes
+of one task. Per hour of data, synchronized three-view
+episodes: m times 3600 over the episode length, and the
+cost of collecting one hour per task, one-time and con-
+tract costs included. Teleop.: labour in North America,
+estimated with Claude Opus 5.5, without robot, venue,
+or setup; a full-service quote in China; per episode at the
+farm&#x27;s mean length (Appendix D).
+farm-trained policies keep 87 and lead on every task. Figure 4(b) shows typical OOD trials.
+The conventional real-to-sim-to-real pipeline, by contrast, transfers poorly. Policies trained on Sim + DR
+succeed in only 26 of 100 trials in the original scene and 21 in the unseen scene, and they never complete
+weigh apple. Because Sim + DR shares the grounding, the expert, and the actions withDataF </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>0
+5
+10
+15
+flow error (px) ↓
+H3 (ours) Sim + DR (same motion) H3, shifted 0.5 s
+stack cups weigh apple beat drum pull drawer fold towel† mean
+0
+25
+50
+75
+100
+agreeing pixels (%) ↑
+Figure 6 Do renders keep the simulated motion?
+Optical-flow error and share of moving pixels whose flow
+agrees, between each render and its untextured simulator
+video (head view). Sim + DR has exactly the simulated
+motion; the shifted H3 render is paired with the simulator
+video 0.5s later. †H3 renders another towel episode, com-
+pared with its own simulator video.
+Actionlabelsremainvalidonlyiftherenderedvideo
+shows the motion that the simulator executed. We
+test this by estimating optical flow [42] on each
+render and on its untextured simulator video at
+the same frames (at 512×288) and comparing the
+two flow fields on moving pixels, by their mean
+difference and by the share of pixels on which they
+agree (Figure </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>6). Averaged over the five tasks, the
+flow of H3 renders deviates from the simulated flow
+by 4.4 pixels and agrees on 65% of moving pixels.
+This is close to Sim + DR, which reproduces the
+simulated motion exactly and still differs by 3.4
+pixels, with 73% agreement, only because the flow
+estimate depends on appearance. Pairing the same
+H3 renders with the simulator video half a second
+later, in contrast, raises the error to 8.8 pixels and
+lowers agreement to 41%, so the measure clearly
+separates matched from mismatched motion. Beat drum yields the largest errors for every source, including
+Sim + DR, because its thin drumsticks move fast; even there, H3 stays much closer to the simulated motion
+than the shifted control (8.5 against 14.6 pixels).</blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>and the contract prompt, on one canvas
+or per camera, and correlate the frame-difference energy and image gradients of each view with the simulator
+video, on the episodes of stack cups, weigh apple, and pull drawer on which our recipe was developed.
+Renderer Motion↑Structure↑ |Lag|Jumps
+Direct call, one canvas 0.07 0.16 12.7 11.2
+Direct call, each camera 0.04 0.10 14.7 8.8
+Edge control only 0.50 0.54 0 30.2
+Ours, each camera† 0.55 0.64 0 40.6
+Ours0.74 0.85 02.9
+Seedance (hosted) 0.73 0.72 0.3 2.3
+Table 5Renderers on the same simulated episode of stack
+cups, weigh apple, and pull drawer. Motion and structure:
+correlation with the simulator video of frame-difference
+energy and of image gradients; lag in frames; jumps per
+1,000 frames. Means over the three episodes.†Stack cups
+only; ours on that episode: 0.75, 0.87, 0, 4.2.
+Calling the video model directly fails in two ways
+(Figure 8 and </blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 5). On one canvas, it repro-
+duces the task state of its reference frames instead
+of the simulated motion: its motion correlation is
+0.07, against 0.74 for the farm&#x27;s renderer, and its
+head view often shows a different task state than
+a wrist view. Rendered separately, each camera
+is generated without knowledge of the others, so
+the wrist views show extra arms, other cup stacks,
+or the robot from outside. Generating all cameras
+together is therefore necessary: applied to each
+camera of stack cups separately, even the farm&#x27;s
+renderer invents cups in the wrist views, and its
+motion and structure correlations fall from 0.75
+and 0.87 to 0.55 and 0.64. Edge control alone makes the render follow the simulator (motion 0.50) but leaves
+30 jumps per 1,000 frames, which the references, prompts, and chunk assembly of Section 4.5 reduce to 2.9.
+Of the self-hosted renderers, only ours meets </blockquote></details></li><li><strong>Contribution clarity — pages 13–14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>DataF armdepends on a simulator that can reproduce the skills of each task. Simulator qualification
+(Section 4.3) detects when the available simulator cannot, but such a task then needs a new simulator variant
+before the farm can produce data for it. Similarly, a calibration episode cannot identify dynamics that it does
+not exhibit, such as mass or friction; the farm labels these quantities as assumed and randomizes over them
+rather than recovering them, which may not suffice for tasks whose success depends on precise dynamics. The
+verification of generated video is also imperfect: rendered episodes can contain defects that automatic checks
+miss, which is why every episode undergoes independent review and why rejected renders count toward the
+13
+cost. Finally, our evaluation covers one dual-arm embodiment and five tasks, and other embodiments and
+task families remain to be </blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>tested.
+Because farm episodes are photographic videos of real scenes, their provenance must remain traceable. Each
+episode therefore carries a record that binds it to its simulated state, renderer, references, and review, so that
+a dataset can always be identified as generated. Cheaper data, moreover, does not make deployment safer: a
+policy trained on farm data still requires real-robot evaluation before use.</blockquote></details></li><li><strong>Contribution clarity — page 20</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Cameras Appearance Object Actions States Admission
+Coding agent❍ ❍ ❍ ❍ ❍ ✗
+Calibration episode● ● ❍— — —
+Qualified simulator —✗ ● ● ●—
+Renderer —❍ ✗ ✗ ✗—
+Real reference image —● ✗ ✗ ✗—
+Verifiers, reviewers — — — — —●
+Table 7Who may certify what: ● certifies, ❍ may propose only, ✗ may not change or certify, — not involved.
+No component certifies what it produces, and reviewers may admit or reject an episode but cannot relax the task
+predicates.
+D Cost model
+The cost model behind Figure 5 and Table 4 counts only published or measured figures for the farm; its
+teleoperation comparisons are given at the end of this section.
+For the farm, we render at 640×480 with our H3 deployment, which takes 37–53s per 192-frame chunk on
+one B200 at $3 per GPU-hour, near the lowest published B200 rental quote ($2.80 per GPU-hour, October
+2026), plus 20% for worker start-up, recompiles, and failed jobs as </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +650,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

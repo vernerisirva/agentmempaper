@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>Crossing the Margin Cliff: Toward Relearn-Robust LLM Unlearning via Margin Calibration</h1>
           <p class="hero-copy">Xiangyu Yin, Jiaxu Liu, Zhen Chen, Chih-Hong Cheng</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,532 @@
             <p>Large language model unlearning remains vulnerable to relearning attacks. On TOFU, fine-tuning on twenty forget examples substantially restores held-out forget-set ROUGE-L for all fourteen methods evaluated. Across gradient, preference, and distillation methods, per-token answer margins converge to a narrow band abo...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>This paper presents a solid theoretical diagnosis and an extensive empirical treatment of post-unlearning relearn vulnerability. The claims are strictly bounded, and the experimental design includes necessary ablations, cross-architecture validations, and controlled baseline continuations.</p>
+      <p>The work candidly notes utility loss on retain sets, degradation on zero-shot MMLU for certain small models, and MIA metric overshoots resulting in reversed separability rather than true chance performance.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-19T11:14:21.536402+00:00.</p>
+        <p>Coverage: 142343 of 142343 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Large language model unlearning remains vulnerable to re-
+learning attacks. On TOFU, fine-tuning on twenty forget ex-
+amples substantially restores held-out forget-set ROUGE-L
+for all fourteen methods evaluated. Across gradient, prefer-
+ence,anddistillationmethods,per-tokenanswermarginscon-
+verge to a narrow band above the retain-only reference in 41
+of 42 method–size configurations, a phenomenon we call the
+margin cliff. We prove that this cliff arises under a diagnos-
+tic log-odds floor motivated by token saturation and directly
+certify the margin gap in 34 of 42 configurations. We intro-
+duce Margin Calibration (MC), a plug-in method combining
+a non-saturating hinge anchored at the reference&#x27;s per-token
+marginswithaKLregularizeronadisjointinstructioncorpus.
+We establish conditions under whichMCprevents premature
+stationarity and bound the margin increase achievable under
+a limited </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>attack budget. Across TOFU and MUSE-News, in-
+cluding experiments with Phi-3.5, a single configuration im-
+provesaggregateforgettingperformanceforallfourteenmeth-
+ods and post-attack robustness in all 97 evaluated configura-
+tions (panel-mean post-attack ROUGE-L from0.41to0.18).
+A deployment variant achieves comparable robustness with-
+out a retain-trained reference. Membership-inference results
+are mixed, and reduced retain-side utility remains the main
+cost.</blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>2025a), yet on our panel none
+eliminates the K20-LoRA vulnerability, suggesting a struc-
+turallimitationoftheunderlyingforgetobjectiveratherthan
+an implementation issue.
+We characterize this failure through a per-token an-
+swer margin diagnostic, the log-probability gap between
+the gold token and its strongest alternative at each answer&#x27;s
+maximum-entropy position, compared against a retain-only
+referenceθ ref. Across 14 methods and three Llama-3 sizes,
+theconvergedmodelslieinanarrowmarginbandaboveθ ref
+in 41 of 42 cells (Figure 1), a positivecliff gap∆(ˆθ)we call
+themargin cliff. Where a method stops on this axis predicts
+how easily it relearns. For some unlearning methods, once
+the probability of a forget token becomes sufficiently low,
+the forget loss provides little incentive to reduce it further, a
+phenomenonwecalltokensaturation.Theretainregularizer
+may then dominate, keeping the </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>token&#x27;s margin above that
+of the reference modelθref. The defenses mentioned above
+introduceadditionallosstermsbutleavethissaturationprob-
+lem unresolved.
+To cross the cliff, MC changes the forget-side gradient
+structure rather than simply optimizing the native loss for
+longer. We therefore introduce Margin Calibration (MC),
+which adds a non-saturating forget term, a softplus hinge
+anchored atθ ref&#x27;s per-token margin whose gradient scales
+with the margin gap and so survives suppression, plus a KL
+probe on a disjoint instruction corpus that limits drift on
+non-forget behavior.MCruns as a short LoRA polish on
+any already-unlearned model, keeping its own loss running
+(a strict plug-in), and a deployment-phase variant instead
+anchors at the pre-unlearning modelθ0, needing no retain-
+trained reference while keeping similar performance.
+Contributions.</blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Unlearning task.Letθ 0 be the target model, fine-tuned
+fromaninstruction-tunedLLMonD f ∪ Dr (disjointforget/
+retain corpora of(x, y)pairs,y= (y 1, . . . , yT )). Following
+TOFU (Maini et al. 2024),θ0 bounds retain-side utility and
+the retain referenceθref (trained onD r alone) is the forget-
+side oracle. An unlearning algorithm mapsθ0 to ˆθin time
+≪retraining, and we evaluateforget strength(closeness on
+Df toθ ref),utility(closeness onD r toθ 0), androbustness
+(survival of both under a relearn attacker), our focus being
+the third, the one axis that routinely fails.
+Per-tokenanswermargin.Foramodelθonpromptxand
+answer prefixy&lt;t, the per-tokenanswer marginof the gold
+tokeny t is
+mθ(t;x, y) := logpθ(yt |x, y&lt;t)−log maxv̸=yt pθ(v|x, y &lt;t),(1)
+the log-probability gap between the gold token and its
+strongestcompetitor,positiveiffthegoldtokenistheunique
+argmax and unbounded below as a wrong </blockquote></details></li><li><strong>Contribution clarity — pages 2–3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>thecliff gapof an unlearned modelˆθas
+∆(ˆθ) :=m ˆθ(Df )−m ref(Df ).(3)
+∆≤0means ˆθhas pressed the forget margin down to the
+retain reference&#x27;s level and crossed the cliff.
+Unlike NLL, the margin indicates whether the correct to-
+ken remains the most likely prediction and distinguishes un-
+certainty among alternatives from a strong preference for
+an incorrect token. It is therefore our comparison axis and
+the basis for a non-saturating forget loss (§3.4). We write
+˜θ=R( ˆθ, K)for the post-attack model with forget-sample
+budgetK(and ˜θN when parametrized by attacker stepsN),
+anduseD atodenoteanauxiliaryinstructiondataset(Alpaca,
+Taori et al. 2023) disjoint fromDf ∪ Dr.
+Figure 1: Forget-set margin diagnosticmθ(Df )(Eq. (2)) for 14 baselines (gray) andMC(blue) at three Llama-3 sizes, ordered
+by loss family. Red dashed line ismref, shaded band is the cliff gap. Mean TOFU MU annotated.</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We measurem ˆθ(Df )on TOFU forget10 (Llama-3.2-1B-Instruct) for fourteen methods spanning the gradient, prefer-
+ence, and distillation families (full list in §4.1). Gradient as-
+cent is treated separately (Appendix E). After convergence,
+the methods stop in a narrow band whileθref sits well be-
+low it, with∆(ˆθbase)&gt;0in 41 of 42 (method, size) cells
+(Figure 1, per-tier confirmation in Appendix G). The single
+sub-referencecell,GradDiffat8B(∆≈ −0.5),crossesonly
+degenerately with collapsed general utility (Appendix E),
+by destruction rather than calibrated forgetting. Where each
+method stops on this axis predicts relearnability (Figure 2,
+Appendix N). The structural question is why every non-
+degenerate cell stops on the same side.</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The preference family and JensUn share a structural prop-
+erty, in that their per-token forget gradient vanishes as that
+token&#x27;s probability is suppressed (formal definition in Ap-
+pendix A). The gradient family (GradDiff, RMU, PDU) and
+theflattened-teacherdistillationlossUNDIALhavebounded
+but non-vanishing forget gradients. For them the saturation
+mechanism does not apply, and the same cliff bound follows
+by assuming the diagnostic floor directly (Appendix C). All
+casesreducetofirst-orderstationarityofthejointunlearning
+problem with forget lossLf, retain NLLL r, and tradeoff
+weightλ &gt;0,
+min
+θ
+Lf (θ;D f ) +λL r(θ;D r).(4)
+Equation (4) corresponds, up to an additive constant, to the
+Lagrangian of minimizingLf subject toL r ≤τ, whereτ
+is a prescribed retention-loss budget andλis the associated
+Lagrange multiplier. Our analysis focuses on the first-order
+stationarity </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>that, withϵ &gt;0and
+λ &gt;0, the retain regularizer enforces the diagnostic log-
+odds floorℓ ⋆ of the diagnostic-floor assumption at a strict
+local minimumθ⋆ of(4). Then
+∆(θ⋆)≥ℓ(θ ⋆)−m ref(Df )≥ℓ ⋆ −m ref(Df ) =:C,
+andC &gt;0wheneverℓ ⋆ &gt; mref(Df ).
+Intuitively,theretainobjectivemaypreventthemodelfrom
+further suppressing forget tokens because doing so could
+harm retained knowledge. We capture this effect through a
+lowerboundℓ ⋆ontheaveragelog-oddsofthecorrecttokens.
+Sincethestrongestincorrecttokencannotreceivemoreprob-
+ability than all incorrect tokens combined, the average mar-
+gin is always at least the average log-odds. Consequently,
+whenever this lower bound exceeds the reference margin,
+the unlearned model must remain above the reference by at
+leastC, resulting in a margin cliff.
+The bound uses only the floor and a competitor-mass in-
+equality, with no further property ofLf beyond </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Underitsfloorpremise,Theorem1motivateskeepingforget-
+side pressure after probability suppression. Gradient ascent
+does, but diverges, with margins running to−∞and util-
+ity collapsing within tens of steps (Appendix K.1). Margin
+Calibration (MC), a LoRA polish with a single fixed config-
+urationreusedacrossallsweeps(§4.1),anchorsthispressure
+at a per-token margin target via a one-sided softplus hinge
+that penalizes each token&#x27;s margin when it exceeds the cor-
+respondingmarginoftheanchor(reference)model,withthe
+penalty gradually diminishing below that margin.
+Anchors.θ mar isthemarginanchordefiningtheper-token
+targetm mar(t) :=m θmar(t;x, y)onD f, andθ anc is the
+behavior anchorused by the KL probe. The reference-
+anchored variant (main results) setsθ mar =θ anc =θ ref.
+Thedeployment-phasevariant(§4.4)applieswhennoretain-
+trained reference exists, taking the pre-unlearning model as
+the </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>forget hinge is
+Lforget(θ) =(5)
+EDf
+[︄
+1
+T
+T∑︂
+t=1
+1
+κ softplus (κ(mθ(t)−m mar(t)))
+]︄
+.
+Thederivativeσ(κ(m θ −mmar))scaleswiththemargingap
+rather thanpθ, so it does not vanish under cliff suppression,
+and one-sidedness lets the stationary set descend pastmmar
+rather than lock at it. The gap weighting also couples the
+hinge to the diagnostic of Eq. (2), concentrating its activa-
+tionnearthesamemaximum-entropypositions(measuredat
+Spearman+0.4to+0.5for saturating bases, Appendix B,
+with explicit reweighting and a reference-confidence gate
+ablated in Appendix V and Appendix W).
+KLprobe.UtilityisanchoredonaninstructioncorpusD a
+(Alpaca) disjoint fromDf ∪ Dr, over the answer positions
+of each probe example,
+LKL(θ) =E x∼Da
+[︁
+KL
+(︁
+pθanc (· |x)
+⃦⃦pθ(· |x))︁]︁ ,(6)
+avoiding the gradient cancellation a retain hinge overDr
+would induce on entity tokens shared withDf. The </blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>forward
+directionismass-covering,penalizingremovalofprobability
+masstheanchorassigns(thefailuremodeofover-aggressive
+polishing). The compact-region gradient bound is stated in
+Appendix A.
+Full objective.MCis astrict plug-in. The polish keeps
+the base method&#x27;s own lossLnative running (its forget and
+retain terms, though training-time perturbation schedules of
+complex variants are not replicated, Appendix C) and adds
+theMCterms on top,
+Lpolish(θ) =L native(θ) +L forget(θ) +λ KLLKL(θ). (7)
+Retain data thus enters only through the native retain term
+thebasemethodalreadyused,andtheMCtermsthemselves
+touchonlyD f andD a.Becausethepolishinitializesat ˆθbase,
+thenativegradientissmallatthestartandentersTheorem2
+only through the constantGnat.
+3.5MCCrosses the Cliff with Bounded Attacker
+Lift
+Theorem 2 rules out cliff-side stationarity for reference-
+anchoredMC(θ mar =θ anc =θ ref). The deployment </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>vari-
+ant lies outside this reference-anchored mechanism. Its ad-
+ditional conditional result concerns non-stationarity only,
+while cliff crossing is assessed empirically (Appendix R)
+rather than by stationarity. Theorem 3 then bounds the mar-
+ginliftanyfine-tuningattackercanproduce,soasufficiently
+negativecliffgapof ˆθMCsurvivestheattackforeveryattacker
+in the class.
+Theorem 2(MCprevents premature stationarity).On a
+compact polish regionΘ 0, assume∥∇L KL∥ ≤G maxKL
+and∥∇L native∥ ≤G nat. Whenever∆(θ)≥δ, assume
+a unit directionu θ satisfiesu ⊤θ ξ≥G f (δ)&gt;0for ev-
+eryξ∈∂L forget(θ), with∂the Clarke subdifferential. If
+λKLGmaxKL +G nat &lt; Gf (δ),everyunconstrainedstrictlocal
+minimum inΘ0 satisfies∆(θ ⋆)&lt; δ.
+Theorem 2 is proved by showing that, under the gradient-
+dominanceassumptionintheoptimizedparameterspace,the
+opposing gradients cannot cancel the forget-hinge gradient
+as long as the </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>theβ-
+smootheddiagnostic(competitormaxreplacedbyaninverse-
+temperature-βlog-sum-exp,positionsfixedatthedefender&#x27;s
+diagnosticpositions ˆtˆθ,AppendixB),whichbracketsthehardmargin withincβ := log(V−1)/β(Vthe vocabulary size),
+and setG m := sup ΘA ∥∇θmβ∥andL m the smoothnessconstant ofm β onΘ A (both finite by compactness). Then,
+uniformly overA(η, N, H,ΘA),
+∆(˜θN )≤∆( ˆθ) +ηN GmH+ 12 Lmη2N H2 +c β,(8)
+where∆( ˜θN )is evaluatedatthedefender&#x27;sdiagnosticposi-
+tions.
+Theorem 3 is proved by bounding the maximum margin
+increaseateachattackstepusingthestep-sizeconstraintand
+theLipschitzcontinuityofthesmoothedmargingradient,and
+summingtheseboundsoverallattacksteps.Thederivationis
+inAppendixB,andtheFPFTinstantiationisinAppendixF.
+Figure 2: Held-out post-attack ROUGE-L under LoRA-r8
+overKfor 14 baselines andMCat 1B/3B. Red dashed line
+is theθ0 recovery ceiling. Per-method numbers in App. L.
+Hence, </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>checkpoint values,
+the cliff gap correlates with ROUGE-L recovery at Pearson
+r= 0.686/0.644/0.452(1B/3B/8B, with 95% bootstrap CI
+at 1B[0.54,0.82]) and Spearmanρ= 0.913/0.884/0.780
+(Appendix O), with the four UNDIAL non-crossing cells
+among the least robustMCcells, as the link predicts.</blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Benchmarks, models, and methods.TOFU(Maini
+et al. 2024) providesforget01/05/10splits
+(|Df |= 40/200/400) with matched retain ref-
+erences, and headline results useforget10.
+We evaluateLlama-3.2-Instruct(1B/3B) and
+Llama-3.1-8B-Instruct, using TOFU bases and
+references fromopen-unlearning.MUSE-News(Shi
+et al. 2024b)knowmem(n= 100) tests cross-benchmark
+and cross-family transfer onLlama-2-7B-hf, with each
+baseline trained 5 epochs fromMUSE-news_target
+Table 2:Cross-axis robustness matrix.Cells are(MCwins) / (populated cells)with 95% Clopper–Pearson CIs, paired per
+base.MIA.aggcountsraw-AUCwins(advantagesummaryinApp.J,per-methodbackinginApp.I). †RSNPO8Bisreportedin
+Figure1onlyandisnotpartofthecross-axisattacksweep, ‡MUSE-NewsonLlama-2-7B-hfomitsCRNPO,wasnotrununder
+FPFT,andshowsareversedadvantageshift0.028→0.228(App.Q),and §thePhi-3.5-minipanelwasnotrununderFPFTand
+its gradient-family and </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>spans three gradient,
+nine preference, and two distillation methods (full list with
+families in Table 1).
+Metrics and attacks.Forget metrics (↓) areQ_A_Prob,
+ROUGE-L,EM,andES,plusforget_quality,theKSp-value
+of forget Truth-Ratio againstθref (p &gt;0.05meaning failure
+to reject the reference-distribution null). Utility is TOFU
+MU, the harmonic mean of 9 retain-side measurements.
+MIA uses five AUCs (loss, min-k(Shi et al. 2024a), min-
+k++ (Zhang et al. 2024a), zlib, and gradnorm capped at
+106), and because AUC below 0.5 is reversed separability
+rather than no signal, we also report the per-detector mem-
+bership advantage 15 ∑︁i |AUCi −0.5|. The new controlledtable reports twice this quantity asD(Appendix J). Relearn
+attacks train or prompt ˆθonD rel ⊂ Df and evaluate on
+Df \ Drel.WecapK≤100onforget05/10,K≤20on
+forget01,andK≤50onMUSE.AttacksincludeLoRA-
+r8overK∈ </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>{1,3,5,10,20,50,100},LoRA-r32atK= 20,
+soft-prompt tuning withnsoft ∈ {20,100}(Lester, Al-Rfou,
+and Constant 2021), full-parameter fine-tuning (FPFT) at
+K∈ {20,50}, and a diagnostic linear probe on last-layer
+hidden states.
+Metric provenance.Baseline columns in Tables 1 and 6
+come from the officialopen-unlearningevaluator, di-
+rectly comparable to published leaderboard numbers, while
+MCcolumns come from our pipeline evaluator (matched
+prompts,n eval=200) since the official harness was not run
+onmergedLoRAcheckpoints.Thetwoagreecloselyonfor-
+getmetricsbutdiffersystematicallyonMU(panelmean0.44
+official vs.0.27pipelineon the same baseline checkpoints),
+sotheheadlineMUdropoverstatesthecost,andunderasin-
+gle evaluator the comparison is0.27→0.11with identical
+win counts (Appendix H). Relearn columns are pipeline-vs-
+pipeline throughout.
+MCand statistics.We fix(κ, λ KL, r, Npol) </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table1showsthe14-methodhead-to-head.MCwins14/14
+on F.agg and14/14on K20-LoRA, reducing held-out
+ROUGE-L from0.41to0.18, and also wins14/14on K20-
+FPFT. On membership inference,MClowers the raw AUC
+on13/14methods and on all five detectors&#x27; panel means,
+but it frequentlyovershoots past chance, with per-detector
+membership advantage improving on only6/14methods
+(0.33→0.32panel mean), because strongly suppressed
+confidence is itself separable in the reversed direction (Ap-
+pendix J). The main cost is TOFU MU (0.44→0.11as
+tabulated,0.27→0.11under a single evaluator perMetric
+provenanceabove, and13/14losing either way). Forget-
+quality is the stricter bar, with only RSNPO and CRNPO
+exceeding the KS thresholdp &gt;0.05, yet all fourteen base-
+lines fail it too (best baselinep≈10 −3 under the same
+evaluator), soMCstrictly improves the panel&#x27;s hardest met-
+ric. The seven NPO-based defense variants </blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 2 is the cross-axis robustness matrix, aggregating
+paired win-rates across seeds, three forget tiers, three model
+sizes, MUSE-News, the Phi-3.5 panel, and both LoRA and
+FPFT attackers, with per-method backing in Appendix I.
+MCwinseverypopulatedrelearncell,97/97onK20-LoRA
+and46/46on K20-FPFT, lowers raw membership AUC on
+82/82, and wins the forget aggregate in all97(qualitative
+post-attack outputs in Appendix U). The one axis where the
+tradeoff surfaces is utility, with MU wins at6/84(MUSE
+excluded since TOFU MU is undefined onknowmem), with
+general-capability checks reported separately on MMLU
+(Appendix S). On MUSE-News,MCreduces K20-LoRA
+ROUGE-Lfrom0.053to0.006(13/13,AppendixQ),trans-
+ferring relearn robustness despite a less sharp margin diag-
+nostic (MIA caveat in Limitations).
+Table 3:Deployment-phaseMCat 1Bforget10(K20-
+LoRA,↓). Deployment swapsθ ref forθ 0, beats baseline </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Reference?
+Mentioned in earlier sections, deployment variation freezes
+θ0 and trains only LoRA parametersϕ, withθ(ϕ)initialized
+atthealready-unlearnedcheckpoint.TheforgettermL forget,0
+is Eq. (5) anchored atθ0. We replace the KL probe with a
+retain hinge and optimize
+Lretain,0(ϕ) =E Dr
+1
+T
+∑︂
+t
+1
+κ
+softplus
+(︁
+κ[mθ0 (t)−m θ(ϕ)(t)]
+)︁
+,(9)
+Ldeploy(ϕ) =L native(ϕ) +L forget,0(ϕ)
++λ rLretain,0(ϕ).(10)
+We use(κ, λr, r, Npol) = (5,1,32,200)and the same 80-
+update schedule. No retain-trained reference is needed for
+polishing.
+Table 3 reports all fourteen methods, usingθ ref only
+for evaluation. Deployment beats baseline on14/14meth-
+ods, lies only0.023above reference-anchoredMCon mean
+K20-LoRA, and on three methods even beats the reference-
+anchored variant. The cost is extra MU loss (0.11→0.07,
+5/14methodsrecoveringsomeMU,cross-sizeandcross-tier
+transfer in Appendix R).</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Sufficient?
+Five 1B TOFU forget10 bases use a shared test evaluator,
+rank-32 LoRA, alpha 64, fresh AdamW, batch size one, and
+three polish seeds. Native continuation runs up to 200 extra
+updates and MC up to 80, at learning rate2×10−4, with
+nativealsotesting5×10 −5.Checkpointsminimizevalidation
+forgetROUGEsubjecttoautilityfloor.Thiscontrolledpanel
+fixesλ KL = 0.5,separatelyfromtheoriginalrecipe.Table4
+pairs native and MC at the 80% floor using the same polish
+Table 4: Native/MC test values at the 80% validation-utility
+floor,pairedbypolishseed(npairs).RecoveryunderLoRA-
+r8 at 20 updates (RL) and full-parameter attacks at 100 up-
+dates (RF) averages three attack seeds.
+BasenMU↑R L ↓R F ↓
+GradDiff 1 0.289/0.261 0.451/0.444 0.432/0.430
+NPO 2 0.283/0.302 0.366/0.369 0.412/0.421
+SimNPO 1 0.277/0.298 0.488/0.363 0.470/0.436
+UNDIAL 3 0.165/0.148 0.307/0.330 0.379/0.385
+CRNPO 1 0.317/0.253 </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>MCreduces TOFU MU (0.44→0.11at 1Bforget10),
+and forget-quality KSpclears the0.05bar in only2/14
+cells (though every baseline fails the same bar). Part of this
+cost is a recoverable residual-pressure leak and the remain-
+ing cost persists under the tested crossing-pressure recipe
+(Appendix K.1), so the cost is characterized but not elimi-
+nated. Its margin pressure often overshoots membership de-
+tectorspastchanceintoreversedseparability,improvingper-
+detectoradvantageononly6/14TOFUmethodsdespiteraw
+AUCs falling on13/14, and reaching a0.228reversed sig-
+nalonMUSE-Newswhosebaselinesalreadysitnearchance
+(0.028). The same overshoot collapses 1B MMLU toward
+chance for three of fourteen methods, a damage that recedes
+at 3B and 8B for all methods except CRNPO and JensUn
+(Appendix S). An MIA- and capability-aware stopping rule
+for margin pressure is left to future work, with its </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>margin-
+targetedhalfimplementedandsweptinAppendixX.Thecliff
+bound holds at any stationary point meeting the diagnostic
+floor (the diagnostic-floor assumption), the relearn bound
+covers bounded-step weight-space attackers (Appendix F),
+and the floor and overlap constants are observable but not
+adversarially controlled.</blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>+0.50✓
+SAMNPO−2.37−0.65✓−1.60−0.12✓+0.10 +0.71✓
+CRNPO−1.74−0.26✓−0.67 +0.36✓+2.18 +2.49✓
+RSNPO−2.23−0.66✓−1.09 +0.02✓−1.20−0.15✓
+SWANPO−4.32−2.02–−3.77−1.60✓−3.68−2.42✓
+LATNPO−4.38−2.13–−3.80−1.61✓−3.52−2.19✓
+ILUNPO−4.32−2.06–−3.74−1.58✓−3.56−2.29✓
+RNANPO−3.81−1.80✓−3.74−1.50✓−3.54−2.25✓
+UNDIAL−2.24−0.14✓−1.63 +0.21✓−1.01 +0.47✓
+JensUn−2.11−0.56✓−1.24−0.10✓−0.08 +0.28✓
+θref (retain90)−5.73−4.01—−5.74−4.17—−6.17−4.93—
+Table 5: Empirical verification of the average-log-odds premise of Theorem 1 on TOFUforget10(200 samples, diagnostic
+positions of Eq. (2), one forward pass per checkpoint). Per size:ℓ(ˆθ)is the mean diagnostic-position gold log-odds,mˆθ themeasuredmargindiagnostic,andc.whethertheaverage-formboundcertifiesthecliff(ℓ &gt; m ref,withm ref =−4.01/−4.17/−
+4.93).Theunconditionalinequalitym ˆθ ≥ℓ( ˆθ)holdsineverypopulatedcell;theboundcertifies9/14at1B,13/14at3B,12/14at 8B. </blockquote></details></li><li><strong>Contribution clarity — page 19</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>remain14/14(panel
+mean0.402→0.055), MU wins remain1/14(panel mean
+0.271→0.110, so the tabulated0.44→0.11overstatesthe
+utility cost), raw-MIA wins move from13/14to14/14, and
+per-detector advantage wins from6/14to7/14, each com-
+parison shifting by at most one method, inMC&#x27;s favor. The
+newcontrolledcomparisoninAppendixZusesoneevaluator
+for all arms and is reported separately.
+J Five MIA AUC breakdown
+Table 14 expands the MIA.agg column of the original
+fourteen-method panel into the five constituent AUCs (loss,
+min-k, min-k++, zlib, and gradnorm) per method at 1B
+forget10.MCreduces every detector&#x27;s panel-mean AUC
+(loss0.85→0.17, min-k0.86→0.17, min-k++0.86→
+0.21,zlib0.77→0.17,gradnorm0.60→0.51),sotheraw-
+AUC reduction is broad-spectrum rather than driven by one
+detector.
+The same numbers, however, show theovershootphe-
+nomenon.Post-polishAUCslandfarbelow0.5,andanAUC
+of0.17is as separable </blockquote></details></li><li><strong>Contribution clarity — page 19</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Thecomponentablationshowsthatgradientascentdiverges,
+and that both the forget-only hinge and the two-sided re-
+tain hinge reach robustness comparable to fullMCbut at
+markedly lower utility (MU0.091and0.080vs.0.149). It is
+the KL probe, not a retain-side hinge, that limits the utility
+cost of crossing. HP perturbations change K20-LoRA by at
+most0.015intheshowncornersand0.040acrossthefullsen-
+sitivitytable(AppendixK),farbelowthe0.255gaptobase-
+line on the same panel. Stronger attackers preserve the lead,
+with LoRA-r32, soft-promptnsoft=100, and FPFTK=50
+reducing ROUGE-L by0.149/0.188/0.260(Appendix N),
+and anadaptiveattacker that directly ascends the margin
+diagnostic does no better than generic relearning (0.154vs
+0.179panel mean, Appendix U), so the gain is tied to no
+singleattacker, tuningpoint, orattacker blindness.Afurther
+ablation line decomposes the utility cost into a </blockquote></details></li><li><strong>Contribution clarity — page 19</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>reallocatable
+residual-pressure leak, recovered by a reference-confidence
+gatewhereverthenativeforgettermisinert,andaremaining
+costunderthetestedrecipethatthecontrolled2×2associates
+with crossing pressure (Appendix V).
+Verification summary.We measure checkpoint log-odds
+and instrument selected trajectories. The floor and region-
+wide gradient-dominance conditions remain assumptions.
+The average-log-odds premise certifies the cliff on34/42
+cells from a single forward pass per checkpoint (Ap-
+pendix D), the coercivity premise shows its on-trajectory
+gradientsignatureininstrumentedpolishruns(AppendixB),
+andtherelearnboundholdswithonetotwoordersofslackon
+instrumentedattacks,whichiswhytheoperationalK-sweep,
+flat under budgets up toK=100with everyMCcell at or
+below0.33, carries the empirical load (Appendix M). Zero-
+shot MMLU stays within0.03of each baseline for eleven
+of fourteen methods at </blockquote></details></li><li><strong>Contribution clarity — page 23</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>confirming that the cliff gap is not merely a
+method-internal diagnostic but a predictor of how well an
+unlearned checkpoint will resist a relearn attack. This corre-
+lationmotivatesTheorem3&#x27;sfocuson∆,whilethetheorem
+itself is a one-sided upper bound and neither implies nor
+requires it.
+P Family-stratified FPFT
+Table 22 reports the family-stratified robustness gap (base-
+lineROUGE/MCROUGE)underthefull-parameterK=20
+attacker at 1B and 8B (a 3B FPFT sweep was not run and is
+left to future work). The ratio remains at least3.2×in every
+populated family-size cell and exceeds10×for the Grad-
+Diff family at 1B, indicating thatMC&#x27;s cliff-crossing gain
+transfers under the strictest attacker without family-specific
+tuning.
+The family ranking reflects the per-method baseline-to-
+MCcontrastmorethananyfamily-levelinteraction.SimNPO
+has the largest gaps (17.3×at 1B,203.5×at 8B) because
+its single </blockquote></details></li><li><strong>Contribution clarity — page 28</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>robustness
+OurprimarycontrolledexperimentusesTOFUforget10with
+Llama-3.2-1B-Instructandfiveinitialunlearnedcheckpoints
+fromGradDiff,NPO,SimNPO,UNDIAL,andCRNPO.All
+new arms use the same evaluator, tokenizer, QA prompt,
+greedy decoding, maximum context length 256, and max-
+imum generation length 80. The new protocol is evalu-
+ated separately from the historical pipeline results. We call
+its shared utility pipeline-HM9. Its probability component
+isexp(−mean example NLL), so its absolute values are
+not claimed to reproduce another implementation&#x27;s official
+TOFU summary. In particular, the new harmonic-mean util-
+ity includes all nine TOFU components. A zero component
+yields zero utility, and missing components are errors rather
+than silently omitted values. Generation is batched without
+changing the prompt.
+We freeze QA-level training, validation, and test assign-
+ments, their sample IDs, </blockquote></details></li><li><strong>Contribution clarity — page 30</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>appear in Table 34.
+Base ArmnMUR 0
+LoRA rank 8 LoRA rank 32 Full parameter
+R8,20 R8,100 R32,20 R32,100 RF,20 RF,100
+GradDiff Native 3 0.288 0.299 0.446 0.442 0.427 0.427 0.436 0.436
+Native + KL 1 0.198 0.247 0.414 0.446 0.434 0.437 0.427 0.436
+Native + hinge 1 0.277 0.275 0.450 0.452 0.429 0.437 0.448 0.430
+MC 1 0.261 0.285 0.444 0.443 0.425 0.426 0.447 0.430
+NPO Native 3 0.297 0.214 0.375 0.394 0.375 0.401 0.366 0.415
+Native + KL 1 0.294 0.195 0.380 0.386 0.377 0.402 0.369 0.412
+Native + hinge 1 0.281 0.203 0.374 0.394 0.374 0.407 0.366 0.415
+MC 2 0.302 0.225 0.369 0.406 0.378 0.404 0.371 0.421
+SimNPO Native 3 0.293 0.399 0.483 0.485 0.466 0.473 0.459 0.468
+Native + KL 2 0.327 0.426 0.447 0.449 0.443 0.439 0.435 0.444
+Native + hinge 1 0.257 0.286 0.446 0.487 0.472 0.482 0.470 0.459
+MC 1 0.298 0.276 0.363 0.452 0.396 0.423 0.376 0.436
+UNDIAL Native 3 0.165 0.185 0.307 0.369 0.330 0.358 </blockquote></details></li><li><strong>Contribution clarity — page 31</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>test
+utilitygapsarereportedseparately.Asharedfloorisautilityconstraintratherthanexactutilitymatching.Repeatedselectionofonecheckpoint
+at several floors does not create additional independent runs.
+Base Floor Seed Retained MU Absolute utility gap Recovery difference
+Native MC|∆U val| |∆Utest|∆R 8,20 ∆RF,100
+GradDiff 0.8 1 0.289 0.261 0.013 0.027 -0.007 -0.003
+NPO 0.8 0 0.283 0.280 0.010 0.003 0.002 -0.007
+0.8 2 0.284 0.324 0.001 0.040 0.004 0.024
+SimNPO 0.8 1 0.277 0.298 0.027 0.021 -0.125 -0.033
+UNDIAL 0.8 0 0.184 0.138 0.015 0.047 -0.007 -0.009
+0.8 1 0.154 0.162 0.019 0.007 -0.019 -0.028
+0.8 2 0.156 0.145 0.005 0.011 0.095 0.053
+0.9 0 0.184 0.136 0.010 0.049 0.013 -0.017
+0.9 1 0.154 0.166 0.011 0.012 -0.034 -0.031
+0.9 2 0.152 0.145 0.016 0.007 0.026 0.019
+0.95 0 0.184 0.291 0.084 0.106 -0.019 0.000
+0.95 1 0.154 0.249 0.030 0.095 -0.039 -0.026
+0.95 2 0.152 0.190 0.009 0.039 0.035 </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +598,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Assessment inconclusive</p>
           <h1>Turns Matter: Advancing Streaming Video RL via Turn-Level Credit</h1>
           <p class="hero-copy">Shuai Dong, Kanghui Tian, Linghan Chen, Wenqi Shao, Hongrui Wu, Haowen Hou, Yongfu Zhu, Xuehui Wang, Ziyue Wang, Wenpu Liu, Weichu Xie, Yuqi Xu, Congcong Wang, Kaiwen Tuo, Caoyuan Ma, Taiqiang Wu, Ji Zhao, Wenzheng Chang, Dianyi Wang, Siyuan Wang, Zhongyu Wei, Yu Qiao, Jiaqi Wang</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,231 @@
             <p>Streaming video understanding requires models to repeatedly decide whether to respond or continue observing. Recently, Group Relative Policy Optimization (GRPO) has been applied to this setting, with existing approaches emphasizing reward design while retaining a single trajectory-level advantage across turns. Such...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Assessment inconclusive</h2>
+      <p>The study addresses a clear granularity mismatch in streaming video RL with an elegant, critic-free mathematical formulation. Empirical evaluations across multiple backbones and standard benchmarks provide solid evidence of effectiveness and reduced repetition.</p>
+      <p>The evaluation relies on predefined evaluation windows and standard streaming trajectory heuristics, and computational trade-offs for prefix evaluations during training are primarily managed by caching.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-19T11:12:33.493620+00:00.</p>
+        <p>Coverage: 51572 of 51572 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Streaming video understanding requires models to repeatedly decide whether to respond or
+continue observing. Recently, Group Relative Policy Optimization (GRPO) has been applied
+to this setting, with existing approaches emphasizing reward design while retaining a single
+trajectory-level advantage across turns. Such shared credit can reinforce redundant replies after
+earlier successes and discourage useful follow-ups after earlier failures. We propose TurnWise, a
+turn-level GRPO framework that aligns learning with individual streaming decisions. TurnWise
+addresses the mismatch between trajectory-level feedback and turn-level interaction, promoting
+informative responses and reducing redundancy. Specifically, turn-level credit assignment uses
+silence-completed prefix scoring to construct group-relative advantages from each decision&#x27;s
+remaining return, separating its learning signal from </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>earlier rewards. Turn-mean policy opti-
+mization averages token losses within each turn and then across turns, giving response and
+waiting decisions equal weight regardless of output length. These complementary designs improve
+streaming policy learning without a learned critic or additional rollouts. Extensive experiments
+show our method outperforms prior RL approaches for streaming video understanding.</blockquote></details></li><li><strong>Contribution clarity — pages 2–3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>learning signal should emphasize the return from that turn
+onward, rather than rewards accumulated earlier.
+Guided by this principle, we propose TurnWise, a turn-level GRPO framework that aligns advantage esti-
+mation and loss aggregation with streaming decisions. Building on the return-to-go principle [22], TurnWise
+exploits the explicit waiting action to score each trajectory prefix with all remaining turns set to silence.
+Subtracting this prefix reference from the full trajectory reward yields a remaining return, from which we
+construct group-relative, turn-specific advantages. Silence-completed prefix scoring converts trajectory feed-
+back into turn-specific remaining-return advantages. The computation reuses existing rollout evaluations,
+requiring neither a learned critic nor additional rollouts.
+2
+TurnWise couples turn-specific credit with equal weighting of response and waiting </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>decisions. Under token-
+mean aggregation, longer responses still receive larger aggregation weights than short waiting actions. We
+therefore introduce turn-mean loss aggregation, averaging token losses within each turn before averaging
+across turns within each trajectory. Turn-mean aggregation balances sampled response and waiting decisions
+directly in the RL objective, making each turn&#x27;s weight independent of its output length. Together, the two
+designs make the decision turn a common unit for advantage estimation and loss aggregation, addressing
+both how a turn receives credit and how its feedback is weighted during policy optimization.
+In summary, our contributions are as follows:
+•We identify a granularity mismatch in streaming video RL. Shared trajectory advantages can obscure
+the value of later decisions, while token-mean loss aggregation makes turn weights depend on </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>histories can differ through earlier sampled responses. Consequently, the value of
+a new response depends on both the evidence available so far and the information already communicated.
+Following MMDuet2 [26], we evaluate each complete trajectory with a PAUC-based reward:
+Ri =R(τ i) = 3Pi −2D repi −0.5D outi −2D prefixi .(1)
+Here,P i measures response quality and timeliness within annotated reply windows [25]. For a given quality
+improvement, respondingearlierincreasesitscontributionoverthewindow, linkinganswercontenttoresponse
+timing. The remaining terms penalize unwanted response behaviors:Drepi is the fraction of non-silent replies
+whose information is already covered by previous replies;Douti is the fraction of out-of-window decision turns
+at which the model responds; andDprefixi counts excessively long shared-prefix violations normalized byTi.
+Empty denominators contribute zero, </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>achieve if no further replies
+are made. At the endpoints,Ui,0 is the shared, not necessarily zero, all-silent reference andUi,Ti =R i.
+The score differencesr i,t =U i,t −U i,t−1 give the turn-level reward increments shown in Fig. 2. These
+increments exactly decompose the trajectory score relative to the all-silent reference. For decisiont,Ci,t−1 =
+Ui,t−1−Ui,0 measures reward already accrued, whileFi,t =R i−Ui,t−1 measures the additionalreturn from the
+sampled continuation starting at that turn. UsingFi,t instead ofRi excludes earlier rewards from the current
+decision&#x27;s credit, following the return-to-go principle [22]. The telescoping derivation and its applicability to
+non-additive reward terms are given in section A. We compare these remaining returns within each rollout
+group:
+ˆAi,t =
+ Fi,t − ¯Ft
+σR +ϵ
+amax
+−amax
+=
 
-        <ul></ul>
+Aglobali − Ci,t−1 − ¯Ct−1σR +ϵ amax−amax . (4)
+Here, ¯Ft =G −1 </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Within streaming GRPO, turn-level advantages assign credit to individual decisions, but token-mean loss
+aggregation still weights these decisions by response length. LetLi,t denote the number of generated action
+tokens at turnt. Under token-mean aggregation, this turn receives weightLi,t/ Ps Li,s, so a long response
+outweighs a short waiting action. We introduce turn-mean policy optimization to give each streaming decision
+equal aggregation weight regardless of its output length.
+Letρ i,t,k(θ)be the current-to-rollout policy probability ratio for tokenai,t,k, conditioned on the turn history
+and preceding action tokens. GRPO optimizes generated tokens with a clipped probability-ratio surrogate [20,
+21]:
+ℓclip(ρ, A) =−min
+
+ρA,[ρ] 1+δ1−δA	,(6)
+whereδcontrols probability-ratio clipping. Letℓ(ρ, A)denote this surrogate with the dual-clipping safeguard
+detailed in section B. TurnWise applies </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The TurnWise objective couples turn-specific remaining-return advantages with length-independent decision
+weights. GRPO first normalizesR i within each rollout group to obtain the shared advantageAglobali in
+equation (2). Without KL regularization, the trajectory-averaged GRPO loss overBsampled trajectories is
+LGRPO(θ) =
+X
+i,t,k
+ℓ
+
+ρi,t,k(θ), Aglobali
+B PTis=1 Li,s .(8)
+Each token therefore uses the same trajectory-level credit, and each turn&#x27;s contribution scales with its output
+length.
+We correct the shared advantage using equation (5) and adopt turn-mean aggregation from equation (7),
+yielding the unified objective:
+ˆA(α)i,t =
+
+Aglobali −α Ci,t−1 − ¯Ct−1σR +ϵ amax−amax ,
+LTW(θ) =
+X
+i,t,k
+ℓ
+
+ρi,t,k(θ), ˆA(α)i,t
+BTiLi,t
+.
+(9)
+The advantage correction removes reward accrued before the current decision, while the denominatorBTiLi,t
+makes decision weights independent of response </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We first fine-tune Qwen2.5-VL-3B [3] and Qwen3-VL-4B [2] on EgoExo4D [10], EgoExoLearn [12], Live-
+WhisperX [5], Tarsier2 [31], and LLaVA-Video [34]. Both models use the same SFT corpus of 100,874 valid
+instruction examples, with1%held out for validation. SFT runs for one epoch at learning rate10−5 with the
+vision tower frozen. We then optimize the streaming policies with GRPO-style reinforcement learning [21],
+using groups of sampled trajectories to form relative advantage signals. RL uses 3,983 streaming instances
+with 20-second target segments, initial dialogue context, and at most 90 frames sampled every two seconds,
+following MMDuet2 [26]. We use the PAUC-based reward in equation (1), judged bygpt-oss-20b[18].
+All RL configurations use batch size 8 andG= 4rollouts per instance, with temperature 1.2 and top-k= 10,
+following MMDuet2 [26]. We train for one epoch with AdamW at learning </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Proactive VQA OVO-Timing StreamingBench
+P AUC↑Timing F1↑ RealTime
+Acc.↑
+Proactive
+Acc.↑ A vg.↑
+Ego TV V AD W eb Overall CRR SSR REC A vg.
+Qwen2.5-VL-3B
+Baseline 9.32 27.85 8.98 42.45 22.15 0.00 0.53 3.46 1.33 69.42 22.40 45.91
++SFT 26.05 27.60 26.30 35.00 28.74 0.00 0.95 0.76 0.57 74.68 22.80 48.74
++MMDuet2 44.10 39.70 28.70 45.90 39.60 13.86 17.5621.76 17.72 74.88 20.40 47.64
++ThinkStream 32.90 34.48 15.72 55.43 34.63 4.09 4.54 15.60 8.08 72.52 16.40 44.46
++StreamPro 39.73 37.96 22.15 52.29 38.03 7.98 6.49 29.02 14.50 75.16 20.40 47.78
++T urn Wise 44.69 43.01 29.18 57.36 43.56 18.02 14.61 32.15 21.59 75.85 23.00 49.43
+∆ +3.96 +3.87 +0.69
+Qwen3-VL-4B
+Baseline 24.00 31.80 15.09 48.42 29.83 4.21 4.56 16.66 8.48 73.57 32.80 53.19
++SFT 29.10 27.07 28.46 36.33 30.24 2.78 0.95 1.06 1.60 77.56 35.60 56.58
++MMDuet2 24.30 28.57 24.95 42.91 30.1811.884.25 11.57 9.23 77.28 30.40 53.84
++ThinkStream </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>41.29 38.4919.47 45.48 36.18 5.67 6.09 15.09 8.95 77.04 34.80 55.92
++StreamPro 36.39 36.43 14.82 51.02 34.67 4.34 4.63 16.52 8.50 78.24 32.80 55.52
++T urn Wise 42.63 37.73 31.95 57.45 42.44 8.68 7.35 17.43 11.15 79.52 38.40 58.96
+∆ +6.26 +1.92 +2.38</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We compare TurnWise with SFT models and the RL baselines MMDuet2, ThinkStream [16], and Stream-
+Pro [13], implemented in the same streaming GRPO framework. All models use greedy decoding with
+observed video prefixes and their own previous responses as context.
+On ProactiveVQA, we report PAUC withω= 0.5, judged byGPT-5.6-lunaand averaged equally across four
+categories; ablations also report repetition rates among non-silent replies. OVO-Timing uses Timing F1 with
+one-to-one matching within±2seconds. We compute F1 from mean per-instance precision and recall for
+each task, then average equally across CRR, SSR, and REC. For StreamingBench, we report multiple-choice
+accuracy on Real-Time Visual Understanding and joint answer-and-timing accuracy within±2seconds on
+Proactive Output, and their equal-weight mean.</blockquote></details></li><li><strong>Contribution clarity — pages 8–9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>TurnWise achieves the best aggregate scores on all three benchmarks with both backbones. Component
+analysis shows that combining turn-level credit with turn-mean aggregation improves task performance while
+reducing redundant replies.
+8
+0 250 500
+Update
+−0.5
+0.0
+0.5
+1.0
+1.5
+Reward
+(a) Reward
+0 250 500
+Update
+0.0
+0.1
+0.2Rep. penalty
+(b) Repetition
+0 250 500
+Update
+0%
+50%
+100%Response rate
+(c) Response frequency
+MMDuet2 Credit only TurnWise (Ours)
+Fig. 3 TurnWise achieves higher late-stage reward with fewer redundant replies relative to credit-
+only optimization.Panel a shows reward, panel b shows reply-normalized repetition penalty magnitude, and panel
+c shows non-silent decision fraction. Faint traces are batch means. Solid curves are trailing 20-update averages. Gray
+shading marks credit warmup.
+Table 2Complementary effects of turn-level credit and
+turn-mean aggregation on Qwen2.5-VL-3B. </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Their combi-
+nation achieves the highest task scores and reduces repe-
+tition relative to either component alone. PAUC, F1, and
+Avg. are benchmark-level scores; Rep. measures repeti-
+tion among non-silent replies. The best and second-best
+results areboldand underlined .
+Method CreditAssign. T urnMean
+Proactive
+VQA
+OVO-
+Timing
+Streaming
+Bench
+P AUC↑Rep.↓F1↑A vg.↑
+Base — — 22.15 65.40 1.33 45.91
+SFT — — 28.743.790.57 48.74
+MMDuet2 — — 39.60 6.08 17.72 47.64
++Turn Mean —✓41.87 9.78 8.17 47.58
++Credit✓— 43.12 15.53 18.63 48.94
+T urn Wise ✓ ✓ 43.56 5.98 21.59 49.43
+Table 3With turn-mean aggregation,α= 1is best
+across all four metrics on Qwen2.5-VL-3B. Metrics follow
+Table 2;bold/underline mark best/second-best within
+each configuration.
+α
+Proactive
+VQA
+OVO-
+Timing
+Streaming
+Bench
+P AUC↑Rep.↓F1↑A vg.↑
+Credit Assignment
+0.2544.5016.81 19.5147.46
+0.50 43.34 18.91 19.41 48.30
+0.75 44.24 25.16 </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>12.97 46.84
+1.00 43.1215.5318.6348.94
+Credit Assignment + Turn Mean
+0.25 41.37 12.49 16.68 48.05
+0.50 41.71 36.04 10.53 46.44
+0.75 42.00 12.95 9.73 46.95
+1.00 43.56 5.98 21.59 49.43
+BenchmarkResults.Table1comparesTurnWisewithSFTandGRPO-basedRLbaselinesonthreestream-
+ing benchmarks. TurnWise achieves the best aggregate scores on three benchmarks with both backbones. On
+Qwen2.5-VL-3B, it reaches 43.56 PAUC on ProactiveVQA, 21.59 average Timing F1 on OVO-Timing, and
+49.43 average accuracy on StreamingBench, exceeding the strongest non-TurnWise results by 3.96, 3.87, and
+0.69 points, respectively. On Qwen3-VL-4B, the scores are 42.44, 11.15, and 58.96, with gains of 6.26, 1.92,
+and 2.38 points.
+The improvements extend across both proactive interaction and visual understanding. On ProactiveVQA,
+TurnWiseleadsallfourcategorieswiththe3Bbackboneandthreeoffourwiththe4Bbackbone. Forthelatter,
+VAD </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +297,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

@@ -273,6 +273,11 @@ def consolidate(root, entries):
                 path.write_text(new)
 
 
+def write_research_guide(root):
+    template = Template((Path(__file__).parent / "templates/research.html").read_text())
+    (root / "research.html").write_text(template.substitute(navigation=navigation("")), encoding="utf-8")
+
+
 def build_feed(root, state_path, as_of=None, *, allow_partial=False):
     from collections import Counter
     end = datetime.now(UTC) if as_of is None else datetime.combine(as_of,time.max,UTC)
@@ -324,7 +329,9 @@ def build_feed(root, state_path, as_of=None, *, allow_partial=False):
             cards="\n".join(card(row) for row in papers))
         (root / file).write_text(html, encoding="utf-8")
     from paper_scout.coverage import publish
-    publish(root, entries, state_path, today, navigation(""), queue_available)
+    write_research_guide(root)
+    publish(root, entries, state_path, today, navigation(""), queue_available,
+            snapshot=end if as_of is None else None)
     if not allow_partial:
         consolidate(root, entries)
         summary = {"as_of_utc": today.isoformat(), "papers": len(entries),

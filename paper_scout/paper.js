@@ -22,7 +22,10 @@
     for (const a of links) {
       if (a.getAttribute("href") === link.pathname.split("/").pop()) a.href = link.href;
     }
-    main.replaceWith(document.importNode(detail, true));
+    const restored = document.importNode(detail, true);
+    const notes = main.querySelector("#reading-notes");
+    if (notes) restored.querySelector("header")?.after(notes);
+    main.replaceWith(restored);
     if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
   } catch {
     status.textContent = "The full view is unavailable. Use the complete record linked above.";

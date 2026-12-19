@@ -13,12 +13,11 @@ import sqlite3
 from statistics import mean, stdev
 from string import Template
 
-from paper_scout.coverage_operations import operations, render_operations
+from paper_scout.coverage_operations import COMPLETED, latency, operations, render_latency, render_operations
 
 YEAR = 2026
 DAY = timedelta(days=1)
 WINDOW = 14
-COMPLETED = {"screened", "inconclusive", "insufficient"}
 
 
 def count(value):
@@ -162,18 +161,19 @@ def estimate(series, today, queued):
     return ceil(queued/rate), "At the trailing 14-day pace, if arrivals and throughput stay similar"
 
 
-def measure(entries, path, today, reports, queue_available, metrics_folder=None):
+def measure(entries, path, today, reports, queue_available, metrics_folder=None, *, snapshot=None):
     observations = observed_days(reports)
     ledger, revision = read_private(path, observations)
     history = daily(reports,ledger)
     statuses = Counter(e["status_key"] for e in entries)
     lanes = Counter(e.get("queue") for e in entries if e["status_key"] == "queued")
-    available = queue_available and not lanes[None]
+    available = queue_available and all(lane in ("recent", "backlog") for lane in lanes)
     queue = statuses["queued"] if available else None
     eta, reason = estimate(history, today, queue)
     completed = (entry for entry in entries if entry["status_key"] in COMPLETED)
     return dict(as_of_utc=today.isoformat(), year=YEAR, months=calendar(observations,today),
                 operations=operations(history, today, completed, metrics_folder),
+                latency=latency(entries, today, available, snapshot),
                 daily=history, revisions=revision, papers=len(entries), promoted=statuses["screened"],
                 completed=sum(statuses[k] for k in COMPLETED), held=statuses["held"] if available else None,
                 revised=statuses["revised"],
@@ -235,14 +235,14 @@ def render(data, navigation):
     template = Template((Path(__file__).parent/"templates/coverage.html").read_text())
     return template.substitute(navigation=navigation, asof=data["as_of_utc"], grids="".join(grids),
         rows="".join(rows), daily="".join(daily_rows) or '<tr><td colspan="8">No daily reports available</td></tr>',
-        **render_operations(data["operations"]),
+        **render_operations(data["operations"]), **render_latency(data["latency"]),
         update=escape(update), eta=eta, reason=escape(data["estimate_note"]), **metrics, **totals)
 
 
-def publish(root, entries, state_path, today, navigation, queue_available):
+def publish(root, entries, state_path, today, navigation, queue_available, *, snapshot=None):
     folder = Path("reports/paper_scout")
     reports = flow_reports(folder,today)
-    data = measure(entries,state_path,today,reports,queue_available,folder)
+    data = measure(entries,state_path,today,reports,queue_available,folder,snapshot=snapshot)
     (root/"data").mkdir(parents=True, exist_ok=True)
     (root/"data/coverage.json").write_text(json.dumps(data,indent=2)+"\n")
     (root/"coverage.html").write_text(render(data,navigation), encoding="utf-8")

@@ -64,8 +64,16 @@ def costs(path, day, reports):
         reconciled = row[0] is not None and router is not None and abs(row[0]-router) <= .00001
         usage = {p: _headroom(p, used.get(p, 0)/USD if p in used or row[0] is not None else None,
                               disputed, held) for p in LIMIT if p != "openrouter"}
-        usage["openrouter"] = _headroom("openrouter", row[0] if not report or reconciled else None,
-                                       disputed, held)
+        router_amount = row[0] if not report or reconciled else None
+        if "router_development_v1" in tables:
+            balance = db.execute("SELECT spent FROM operational_daily_budget WHERE day=?", (str(day),)).fetchone()
+            if db.execute("SELECT 1 FROM router_development_v1 WHERE debit IS NULL").fetchone():
+                held.add("openrouter")
+            if router_amount is not None and balance and balance[0] >= router_amount:
+                router_amount = balance[0]
+            else:
+                router_amount = None
+        usage["openrouter"] = _headroom("openrouter", router_amount, disputed, held)
         result = dict(providers=usage, experimental_slots=benchmark_attempts(db, day))
         result["allocation"] = review_capacity.measure(db, tables, day, disputed)
         if "discovery_notes_v1" in tables:

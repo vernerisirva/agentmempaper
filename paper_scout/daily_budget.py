@@ -18,9 +18,15 @@ def utc_day():
 
 
 def benchmark_attempts(db, day):
+    # Matched route requests reserve dollars in the shared router balance.
+    # Their separate slot receipts never inflate production completions.
+    routed = 0
+    if db.execute("PRAGMA table_info(router_development_v1)").fetchone():
+        routed, = db.execute("""SELECT count(*) FROM router_development_v1
+            WHERE day=? OR debit IS NULL""", (str(day),)).fetchone()
     if not db.execute("PRAGMA table_info(operational_provider_calls)").fetchone():
-        return 0
-    return db.execute("""SELECT count(*) FROM operational_provider_calls
+        return routed
+    return routed + db.execute("""SELECT count(*) FROM operational_provider_calls
                          WHERE benchmark=1 AND (? BETWEEN day AND ended OR debit IS NULL)""", (str(day),)).fetchone()[0]
 
 

@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment · Awaiting second AI review</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>Learning to Act with World Models by Valuing What Comes Next</h1>
           <p class="hero-copy">Chenghao Gao, Zhi Zhang, Dian Jin, Yihe Pan, Doudou Zhou</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,320 @@
             <p>A sparse terminal reward tells an agent little about its steps. Much of the missing information is implicit in the environment&#x27;s dynamics, because each state transition can change the conditions for success long before the reward arrives. A world model trained on real transitions can learn to predict what each actio...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>The first scientific assessment is complete; the independent second assessment is pending, so no promotion decision exists yet.</p>
-      <p>No promotion without an independent second assessment.</p>
+      <h2>Passed AI screen</h2>
+      <p>The manuscript satisfies high scientific standards: an elegant and thoroughly detailed method, extensive baseline benchmarking with controlled interaction budgets, sound ablation studies verifying each component&#x27;s utility, and clear discussion of limitations.</p>
+      <p>The manuscript transparently discusses key limitations including evaluation on a single 4B base model, deterministic environments required for rollout branch replaying, single greedy observation generation without outcome uncertainty modeling, and conditioning biases during branch action resampling.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: full_text.</p>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
         <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
-        <p>Assessed: 2026-12-19T11:18:26.438807+00:00.</p>
+        <p>Assessed: 2026-12-20T10:14:39.465500+00:00.</p>
         <p>Coverage: 217889 of 217889 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
-        <ul></ul>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>A sparse terminal reward tells an agent little about its steps. Much of the missing information
+is implicit in the environment&#x27;s dynamics, because each state transition can change the conditions
+for success long before the reward arrives. A world model trained on real transitions can learn
+to predict what each action changes, but a predicted observation does not by itself show whether
+success has become more likely. With a binary terminal reward, PPO&#x27;s critic makes this judgment
+by estimating the current policy&#x27;s probability of success, but only for states the agent reaches. Our
+method, WM-PPO, elegantly brings the two together. For each action the policy samples, executed
+or not, the world model predicts the next observation and the critic values the predicted successor.
+In the policy channel, comparisons among these values give the policy auxiliary advantages; in the
+value channel, </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>their mean gives the critic an auxiliary target. A shared gate weights both channels
+according to how reliably comparisons with similar margins predicted real outcomes earlier in
+training. The policy, critic and world model all learn from the agent&#x27;s own interaction, with no
+teacher or privileged information, and only the policy is used at inference. With a comparable
+number of real environment steps, WM-PPO raises success from PPO&#x27;s 63.5% to 87.5% on
+ALFWorld and from 39.3% to 52.9% on ScienceWorld. It matches the strongest PPO refinements
+we tested on ALFWorld and exceeds the best of them by 6.5 points on ScienceWorld. The trained
+policy more often completes prerequisite steps before placing an object or committing to an
+answer.</blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>WM-PPO, which incorporates this feedback through policy and value channels.
+At each state along the main training trajectory, the policy samples several candidate actions and
+executes the first as usual. The policy channel turns candidate comparisons into auxiliary advantages
+in PPO&#x27;s clipped objective, while the value channel uses the mean transition value as an additional
+one-step target for the critic at the current state. These critic updates also affect the advantages
+used in subsequent policy updates. Since value estimation in LLM reasoning can be biased and
+yield unreliable comparisons between candidate steps (Yuan et al., 2025; Kazemnejad et al., 2025),
+WM-PPO calibrates both channels against real outcomes. For each training task, it collects one main
+episode and three branches, each trying a different action at a randomly chosen step. A shared gate
+uses earlier branch outcomes </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>PPO&#x27;s existing critic. Both networks learn from the agent&#x27;s own interactions,
+turning predicted state changes into feedback for policy and value learning. The policy thus learns
+from this information during training, and no world model is needed at inference.
+We evaluate WM-PPO on the simpler ALFWorld and on the harder ScienceWorld (Wang et al.,
+2022), whose tasks often require establishing intermediate conditions before the agent commits to
+an answer. The comparisons test whether learning from predicted consequences improves success
+for a comparable amount of real interaction (Section 4). They cover PPO, its multi-turn refinements
+and group-based methods; structural controls that change one component at a time; and auxiliary
+supervision from observation prediction, agreement and teachers. The main table compares 17
+methods and variants, and the interaction-efficiency analysis places </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>itself as a stable signal grounded in real
+outcomes.
+• WM-PPO: transition values for policy and critic learning.We introduce two complementary
+learning channels: comparisons among transition values provide auxiliary policy advantages,
+while their mean supplies an auxiliary critic target. Only the policy is needed at inference.
+On ALFWorld and ScienceWorld, WM-PPO reaches PPO&#x27;s success levels with fewer real
+interaction steps and achieves higher success at comparable interaction budgets.</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>WM-PPO adds one learned component to PPO: a world model pϕ trained on real state transitions
+to predict the next observation after an action. The policy πθ keeps PPO&#x27;s clipped objective, and
+the critic Vψ learns primarily from real returns. At each training state, the world model predicts the
+consequences of the policy&#x27;s candidate actions, and the critic values the predicted successors. These
+transition values enter learning through two channels. Comparisons among the candidates supply
+auxiliary advantages for the policy (the policy channel), and the mean transition value supplies a
+one-step target for the critic (the value channel). Small rollout trees provide real branch outcomes,
+and a gate uses earlier branches to weight both channels by the reliability of their value margins.
+Section 3.1 defines the evaluation, Sections 3.2 and 3.3 the two channels, Section 3.4 the training
+loop, </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The state st is what the agent sees in its prompt at step t: the task, the step counter, the five most
+recent observations and actions, the current observation, and the admissible actions (ALFWorld) or
+the objects that can be referred to (ScienceWorld). It is not the simulator&#x27;s internal state, which no
+model sees. At a state st reached during training, the policy samples K responses y(1)t , . . . , y(K)t
+at temperature 1, and the actions a(1)t , . . . , a(K)t are parsed from them. The first action is executed,
+at =a (1)t with response yt =y (1)t , so collecting the candidates leaves the behavior policy unchanged.
+The success probability after an action and the value of a state (Equation (2)) are related by
+Qπ(st, a) =EV π(st+1)  st, at =a , V π(st) =E a∼π(·|st)Qπ(st, a),(5)
+where V π(st+1) =R if the step ends the episode. When at least two candidates differ, the world
+model </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>predicts the next observation of each distinct candidate a (Figure 2a), a successor state is
+assembled from the prediction, and the candidate is valued:
+ˆot+1(a) = greedyp ϕ
+
+· |xt, a
+
+,ˆs t+1(a) =C
+
+st, a,ˆot+1(a)
+
+,
+ˆqt(a) =
+
+
+
+1ifˆo t+1(a)reports that the task is completed
+0ifˆo t+1(a)reports that the episode has ended without completion
+Vψ
+
+ˆst+1(a)
+
+otherwise.
+(6)
+We call ˆqt(a) thetransition valueof a: the estimated value of the successor predicted for that action.
+It approximates Qπ(st, a)in Equation (5) using one predicted next observation. The change in
+state value across a transition also subtracts the current-state value. A predicted ending gives its
+outcome directly, without a value estimate; otherwise the critic values the predicted successor. Only
+ScienceWorld&#x27;s observations report the end of an episode, so in ALFWorld every transition value is a
+critic </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>channel · train the current-state value
+β wℓ(mt) (Vψ(st) − sg[qt])2
+Earlier real pairs set the same weight in both channels.
+sg: stop gradient
+Figure 2:Transition values for policy and value learning. a, Real state transitions train the world
+model; real returns are the main supervision for the critic. The policy samples K responses and
+executes the first. The world model predicts each candidate&#x27;s next observation. The same critic
+Vψ values real states for PPO&#x27;s advantages ˆAt and predicted successors for transition values ˆqt(a)
+(Equation (6); 1 or 0 at predicted endings). Comparisons supply auxiliary advantages Aauxt,k in PPO-
+clip (policy channel). The mean transition value ¯qt is held fixed as a target for Vψ(st) during the critic
+update (value channel). Both use the weight wℓ of the state&#x27;s margin bin ℓ(mt). Solid arrows carry
+information, and dashed arrows update models. At </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Among the distinct sampled actions, the preferred candidate isˆat = arg maxa ˆqt(a), whose predicted
+successor has the highest estimated probability of success. The margin mt = ˆqt(ˆat)−max a̸=ˆat ˆqt(a)
+measures how clearly it is preferred; a tie at the highest transition value (mt = 0) gives no preference.
+Each of the K sampled responses receives an auxiliary advantage, which is the advantage ˜At,k of the
+diagnostic in Section 2.3 (Equation (4)) scaled by a reliability weight:
+Aauxt,k =ν wℓ(mt)zt,k −¯zt, z t,k =1 a(k)t = ˆat,¯z t = 1K KXk′=1 zt,k′,(8)
+where ℓ(mt) is the margin bin into which mt falls, wℓ ∈[0,1] is that bin&#x27;s reliability weight
+(Section 3.5), andνsets the strength of the auxiliary term relative to the PPO term.
+Duplicate actions share one prediction, but advantages are assigned to all K responses, duplicates
+included. The samples of the preferred candidate receive </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The value channel uses predicted consequences to estimate how likely the current state is to lead to
+success. By the second part of Equation (5), the value of a state is the policy&#x27;s average action value.
+TheKsamples are draws fromπ θ(· |st)andˆqt(a)estimatesQ π(st, a), so their mean
+¯qt = 1K
+KX
+k=1
+ˆqt
+
+a(k)t  (11)
+is a one-step model-based estimate of V π(st): the critic&#x27;s own values one step ahead, averaged over
+the actions the policy proposes, with predicted endings valued at 1 or 0. This estimate supplies an
+auxiliary critic target, weighted by reliability,
+Lcons(ψ) =β
+X
+st∈D
+wℓ(mt)
+
+Vψ(st)−sg[¯qt]
+2
+,(12)
+where D is the set of evaluated chain states with mt &gt;0 , sg stops the gradient, and wℓ(mt) is the gate
+weight that also scales the state&#x27;s auxiliary advantages; we use β= 0.5 . Like the transition values,
+the target is computed with the critic before the update. The term is </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Each iteration uses one batch of branched real rollouts. Actions and returns train the policy and critic,
+observed transitions train the world model, and paired outcomes calibrate the gate (Figure 2; Table 4
+in Appendix B).
+Episodes and branches.Each iteration draws 64 training tasks. For each task, the policy plays one
+main episode, thechain, in which every step also records the K candidates. The policy then plays
+threebranchesfrom the chain. For each branch, we draw a step of the chain uniformly at random.
+Because the environments are deterministic, replaying the chain&#x27;s actions up to that step restores
+its state. We resample the policy&#x27;s first response at this state up to eight times, stopping when its
+action differs from the chain&#x27;s, and then continue the branch to the end. If all eight samples repeat the
+chain&#x27;s action, the branch continues with that action but yields no </blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Section 2 shows that value margins carry information about comparison reliability. Both the policy-
+dependent values V π and the models estimating them change during training, so the gate recalibrates
+the margins in every iteration using recent real outcomes. The first step of every branch that obtained
+a different action provides a test (Figure 3a). At the same state st, the chain took action acht and the
+branch took abrt ̸=a cht , and both continuations were played to the end, with returns Gch and Gbr.
+Before the iteration&#x27;s update, the world model and the critic value both actions as in Equation (6).
+We write ∆ˆq= ˆqt(acht )−ˆqt(abrt ) and ∆G=G ch −G br. The pair&#x27;s margin |∆ˆq|assigns it to one of
+three bins ℓ= 1,2,3 , ordered from the smallest to the largest margins, whose boundaries are the 0.5
+and 0.8 quantiles of that iteration&#x27;s nonzero candidate marginsm t (Figure 3b).
+For </blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>binℓ, the realized gain of following the preference is
+gℓ = 1nℓ Xpairs in binℓ ∆Gsign(∆ˆq),(16)
+computed over the nℓ pairs that the previous M iterations stored in the bin, each with the value
+difference and bin recorded in its own iteration. The gain is positive when the preferred actions led to
+better real outcomes. Because final rewards lie in {0,1} , ∆G∈ {−1,0,1}, and a pair contributes
+only when its two outcomes differ. A bin thus earns weight when its comparisons often decide the
+task and its preferences are then usually right (Section 5.1).
+The gate shrinks and rescales this gain to a weight capped at 1 (Figure 3c),
+wℓ =
+
+
+
+clip
+ nℓ
+nℓ +n 0
+· gℓ
+gref
+,0,1
+
+, n ℓ ≥n min,
+0, n ℓ &lt; nmin.
+(17)
+Here n0 sets how strongly a bin with few pairs is shrunk toward zero, gref is the shrunken gain at
+which a bin receives full weight, andn min is the number of pairs below which a bin stays </blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We test whether learning to value predicted consequences raises policy-only success for a comparable
+amount of real interaction. All methods share a 12-iteration PPO warm-up checkpoint and task order,
+and are evaluated as policies alone at fixed iterations. WM-PPO and PPO-160 use approximately
+the same number of real steps. WM-PPO, its policy-channel-only variant, PPO-160, PPO-256,
+Q-PPO and Wide-Tree-PPO have three training runs each, as does self-teacher OCSD on ALFWorld.
+WM-PPO&#x27;s hyperparameters are set once on ALFWorld; baselines are re-tuned by rules fixed in
+advance when their settings fail (Section 4.1).
+13</blockquote></details></li><li><strong>Contribution clarity — page 15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>WM-PPO 102k / 128k, WM-PPO (policy channel only) 97k / 130k, PPO-160 105k /
+113k, PPO-256 150k / 156k; Figure 4 and Appendix E give all methods. †: WM-PPO is significantly
+higher (p &lt;0.05, per-game paired test over the evaluated checkpoints, uncorrected). aScienceWorld:
+the best of three settings, clipping ranges for SO-PPO and loss coefficients for PaW (Appendix D).
+bScienceWorld: all three clipping settings of CAPO diverged; the entry uses clip 0.1 at iteration 18,
+its highest evaluation before divergence, without a test.
+ALFWorld, iteration 36 ScienceWorld, iteration 60
+Method Runs Greedy pass@1 Greedy pass@1
+WM-PPO (ours)3 / 3 87.5±0.987.8±1.752.9±2.351.6±4.8
+WM-PPO (policy channel only) 3 / 388.4±2.389.4±1.647.2 † ±2.847.2 † ±1.7
+Standard training and refinements
+PPO-160 3 / 3 63.5 † ±9.871.0 † ±6.039.3 † ±1.542.6 † ±2.5
+PPO-256 3 / 3 83.1 † ±3.184.8 † ±1.243.8 † ±8.743.5 † </blockquote></details></li><li><strong>Contribution clarity — page 15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>±6.6
+GRPO 1 / 1 59.5 † 67.8† 35.2† 35.7†
+GiGPO 1 / 1 78.1 † 81.0† 38.4† 36.3†
+CAPO 1 / 1 87.2 86.7 21.1 b 20.0b
+SO-PPOa 1 / 1 86.5 83.1 † 46.5† 49.4
+Turn-ratio PPO 1 / 1 85.8 85.0 25.0 † 26.5†
+Structural controls (Section 5)
+Q-PPO (learnedQvalues) 3 / 3 84.4 † ±9.088.6±3.346.1 † ±5.246.2 † ±2.5
+Wide-Tree-PPO (no aux. update) 3 / 3 78.5 † ±9.482.3 † ±5.240.8 † ±3.940.0 † ±3.3
+Fixed WM 1 / 1 76.3 † 79.4† 38.7† 39.0†
+Auxiliary feedback added to PPO-160
+PaWa 1 / 1 85.4 87.3 35.6 † 38.8†
+Majority-vote labels 1 / 1 17.2 † 17.6† 25.0† 25.0†
+OCSD (self teacher) 3 / 1 83.0 † ±1.882.7 † ±3.134.2 † 43.7†
+OCSD (32B teacher) 1 / 1 83.2 70.1 † 43.0† 41.5†
+OPD (32B teacher) 1 / 1 41.2 † 51.0† 36.3† 33.9†
+PPO-160 (Table 1). In practice, WM-PPO executed 3% fewer real steps than PPO-160 on ALFWorld
+and 13% more on ScienceWorld, where its 128k steps lie between those of PPO-160 (113k) and
+PPO-256 (156k). </blockquote></details></li><li><strong>Contribution clarity — page 15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We report gains relative to PPO-160. Restoring a branch point by replaying the
+chain&#x27;s prefix brings the total environment calls to about those of the 64×4 = 256 episodes of
+PPO-256, which we include as a supplementary reference. Within this budget, WM-PPO covers 43%
+of the ALFWorld training tasks, against 100% for PPO.
+Evaluation protocol.Checkpoints are evaluated with the policy alone. Greedy success is the
+success rate of one greedy episode per evaluation game; pass@1 is the success probability of a single
+temperature-1 episode, estimated from three episodes per game (pass@3 in Appendix E). Unless
+stated otherwise, success refers to greedy success. The main comparison reports iteration 36 on
+ALFWorld and iteration 60 on ScienceWorld, with the checkpoints and hyperparameters of WM-PPO
+and PPO fixed before evaluation. On ScienceWorld, SO-PPO and PaW each use the best of three
+settings </blockquote></details></li><li><strong>Contribution clarity — page 16</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Higher success at comparable real interaction.On ALFWorld at iteration 36, WM-PPO succeeds
+on 87.5% of the evaluation games under greedy decoding and on 87.8% under pass@1 evaluation
+(Table 2); WM-PPO (policy channel only) reaches 88.4% and 89.4%. PPO-160, whose budget of
+real steps is matched by design, reaches 63.5% and 71.0%, and every run of either variant is above
+every PPO-160 run. The supplementary PPO-256, with about 50% more real steps, reaches 83.1%
+and 84.8%, also significantly lower in the per-game comparison.
+On ScienceWorld at iteration 60, using the hyperparameters from ALFWorld, WM-PPO reaches
+52.9% greedy and 51.6% pass@1 success, against 39.3% and 42.6% for PPO-160 ( p &lt;0.001 ).
+Every WM-PPO run (50.4–54.9% greedy) is above every PPO-160 run (37.7–40.5%). PPO-256, with
+22% more real steps, is 9.2 points lower under greedy decoding and 8.0 points lower for pass@1
+(p </blockquote></details></li><li><strong>Contribution clarity — page 16</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>&lt;0.001). GRPO and GiGPO remain well below WM-PPO in both environments. They stay below
+when drawing 40 tasks of 4 episodes each, which covers 91% of the ScienceWorld variations (GiGPO
+on ScienceWorld only; Appendix E).
+ScienceWorld separates the strongest methods.On the simpler ALFWorld, CAPO, SO-PPO,
+Turn-ratio PPO, PaW and the two WM-PPO variants cluster at 85.4–88.4% greedy success, approach-
+ing the environment&#x27;s ceiling. This leaves limited room for success rates to distinguish the methods.
+The two WM-PPO variants have the highest greedy success, and adding the value channel gives no
+further gain at this level (87.5% against 88.4%, not significant). Under pass@1, WM-PPO (policy
+channel only) is ahead of CAPO by 2.7 points, SO-PPO by 6.3 (p &lt;0.001) and Turn-ratio PPO by
+4.4 (p= 0.002), and the full method is 4.7 points ahead of SO-PPO (p= 0.01).
+ScienceWorld, with its greater </blockquote></details></li><li><strong>Contribution clarity — page 16</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>demands on intermediate conditions, gives a clearer separation. WM-
+PPO reaches 52.9% greedy success against 46.5% for the best of SO-PPO&#x27;s three settings, the
+strongest baseline: a gain of 6.5 points ( p= 0.004 ). The lead under pass@1 is 2.2 points. Here,
+the value channel adds 5.8 greedy and 4.4 pass@1 points to the policy channel alone ( p &lt;0.001;
+Section 5.2). The PPO refinements change how executed actions are credited; WM-PPO adds
+comparisons with unexecuted actions and a critic target built from them.
+PaW reaches 85.4% success on ALFWorld, 2.1 points below WM-PPO. On ScienceWorld, the single
+run with its best of three loss weights reaches 35.6%, broadly at PPO-160&#x27;s level and slightly below
+its 39.3%. WM-PPO is 17.4 points higher (p &lt;0.001). WM-PPO uses the predicted observations to
+evaluate which consequences matter for task success.
+Higher success than the tested teacher-based </blockquote></details></li><li><strong>Contribution clarity — page 17</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>No other method achieves higher success with fewer real steps.Figure 4 compares each method&#x27;s
+success and real interaction. On ALFWorld, 18 of the 23 other methods lie in the region below and to
+the right of the evaluated checkpoints of the two WM-PPO variants; on ScienceWorld, 18 of 20 lie
+below and to the right of WM-PPO&#x27;s checkpoints. The methods outside the region used fewer real
+steps but reached lower success: on ALFWorld, CAPO (with two clipping ranges), Turn-ratio PPO,
+OCSD and PaW; on ScienceWorld, the tuned SO-PPO and OCSD with the 32B teacher. PPO-256
+uses 150k real steps against WM-PPO&#x27;s 102k on ALFWorld and 156k against 128k on ScienceWorld,
+and it ends below WM-PPO in both environments.
+The same success takes fewer real steps than with PPO.Figure 13 in Appendix E plots success
+against real interaction; Table 14 reports each run&#x27;s first evaluated checkpoint above a </blockquote></details></li><li><strong>Contribution clarity — page 20</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The comparisons supply information that additional branches alone do not. Wide-Tree-PPO keeps
+the trees and critic of WM-PPO (policy channel only) but drops the auxiliary update; across three
+runs per method, the policy-channel-only variant exceeds it in success by 10.0 percentage points on
+ALFWorld and 6.3 on ScienceWorld (Table 2). A single offline update on these comparisons alone
+also improves the policy (Section 2.3).
+The value channel adds feedback for the critic. Training the critic toward the mean transition value
+¯qt changes how it values the next round&#x27;s predicted successors, and hence the preferences used in
+later policy updates. In ScienceWorld iterations 13–36, the largest-margin comparisons favor the
+successful action in 78–82% of branch pairs with different outcomes, against 71–74% with the policy
+channel only (Figure 7b).
+13–24 25–36 37–48 49–60
+Training </blockquote></details></li><li><strong>Contribution clarity — page 22</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The trained WM-PPO policy more often completes prerequisites before taking the action that depends
+on them.
+ALFWorld.WM-PPO more often processes an object before placing it. Its gain over PPO-160
+is largest on tasks that require heating, cooling or cleaning before placement: 31.5 points, against
+21.5 on plain placing (Figure 10a). The action order helps explain this difference. On processing
+tasks, WM-PPO places the object before processing it in 17% of episodes in which the object was
+picked up, against 41% for PPO-160 (Appendix F.5). In the mug-heating game, both policies find the
+mug; WM-PPO takes it to the microwave, whereas PPO-160 puts it into the cabinet unheated and
+fails (Figure 11a). PPO-256 also learns the processing order with more interaction; WM-PPO learns
+it within PPO-160&#x27;s budget (Section 4.3).
+ScienceWorld.WM-PPO is more successful on tasks that require intermediate </blockquote></details></li><li><strong>Contribution clarity — page 26</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The value of a predicted consequence depends on what the current policy can still accomplish from
+the resulting state. As the policy improves, the same successor can acquire a different value. The
+world model learns which changes an action produces, and the critic relates those changes to task
+success using supervision from real returns. Evaluating alternatives in this way lets the policy learn
+preferences that a few realized outcomes leave unresolved, including between candidates whose
+observed continuations end with the same reward (Appendix B.2).
+Large margins increasingly identify choices that change what remains achievable (Section 5.1). A
+premature commitment can close off success, while a step that establishes a prerequisite can make
+it attainable. These are the decisions on which the comparisons are most reliable. The behavioral
+analyses show the corresponding change in the </blockquote></details></li><li><strong>Contribution clarity — pages 26–27</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>later in training
+(Figure 7; Section 5.2).
+WM-PPO trades additional prediction and evaluation during training for more learning from each real
+interaction. The benefit is higher success at comparable interaction budgets and fewer steps to reach
+PPO&#x27;s success levels. The extra computation is confined to training; the deployed policy acts alone.
+Limitations.Our main evaluation covers one 4B base model and two text environments, with
+episodes limited to 40 steps. Branching and gate calibration require a reproducible prefix, as in
+our deterministic environments, or a saved state. A branch&#x27;s first action is sampled conditional on
+differing from the chain&#x27;s action. The update does not correct for this conditioning.
+26
+A single greedy prediction of the next observation does not represent uncertainty over possible
+outcomes. Longer-range effects enter only through the critic. Prediction errors </blockquote></details></li><li><strong>Contribution clarity — page 27</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>can bias the auxiliary
+policy advantages and critic targets. Comparisons cover only the policy&#x27;s candidates, and many
+small-margin comparisons receive little or no weight. Extending the benefit to these decision points
+remains an open problem.</blockquote></details></li><li><strong>Contribution clarity — page 27</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Code and Data Availability
+The code, training configurations, evaluation scripts and per-game evaluation results are available
+at https://github.com/nuskonghou/wm-ppo , and the model checkpoints at https:
+//huggingface.co/nuskonghou/wm-ppo . Both environments and the base model are
+publicly available, and Appendix B describes the training and evaluation task sets.</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>

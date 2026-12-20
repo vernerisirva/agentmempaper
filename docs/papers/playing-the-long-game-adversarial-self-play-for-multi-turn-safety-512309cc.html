@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>Playing the Long Game: Adversarial Self-Play for Multi-Turn Safety</h1>
           <p class="hero-copy">Mickel Liu, Arman Zharmagambetov, Liwei Jiang, Jacqueline He, Luke Zettlemoyer, Natasha Jaques</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,298 @@
             <p>Language models may refuse a harmful request when asked outright, but will often respond when an adversary decomposes the goal across multiple turns and adapts each follow-up to the model&#x27;s prior replies. Static multi-turn safety datasets become off-policy as the defender updates. Online self-play eliminates this di...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The study offers a well-formulated, rigorous investigation of multi-turn adversarial alignment. The experimental design features relevant comparisons, multiple runs with reported standard deviations, ablation studies, and independent evaluation metrics spanning both multi-turn safety and general model capabilities.</p>
+      <p>The authors explicitly document key limitations, including the sequential compute bottleneck of multi-turn rollouts, reliance on fixed learned reward models that pose exploitation risks, coarse reward-to-go credit assignment, and restriction to text-only conversational settings rather than broader tool-using agents.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-20T10:15:54.369072+00:00.</p>
+        <p>Coverage: 167792 of 167792 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We introducePARRY, the first
+framework to apply online self-play to multi-turn safety alignment, in which an attacker and a defender
+derived from the same language model are co-trained with multi-agent reinforcement learning (RL)
+on multi-turn games. In each game, the attacker pursues a hidden objective, either to elicit harmful
+assistance or to induce an unwarranted refusal, which the defender must infer from the conversation.
+In our default variant,PARRY-Shared, the attacker is a low-rank adapter on the defender&#x27;s current
+weights, allowing it to co-evolve with the defender, with the guarantee that attacker gradients never
+alter the defender&#x27;s weights. A turn-level guard reward, propagated to earlier turns as a discounted
+reward-to-go, penalizes the early concessions that enable a later jailbreak, and a trajectory-level LLM
+judge assesses the whole game and penalizes over-refusal. </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Against X-Teaming, an adaptive multi-turn
+attack framework whose conversations are more than twice as long as our training games,PARRY-
+Shared reduces attack success rates by31to47percentage points across Qwen3-8B, Qwen3.5-9B,
+and Qwen3.8-27B while preserving general capability and the benign answer rate. It substantially
+outperforms single-turn adversarial RL and multi-turn supervised fine-tuning baselines, establishing a
+new state of the art in multi-turn safety as measured by X-Teaming. These results show that online
+self-play can train robustness to adaptive multi-turn attacks without pre-collected attack conversations
+or a more capable attacker model.
+Date:December 16, 2026
+Correspondence:Mickel Liu atmickel7@cs.washington.edu, Arman Zharmagambetov atarmanz@meta.com
+Code:https://github.com/facebookresearch/parry</blockquote></details></li><li><strong>Contribution clarity — pages 3–4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>benign games, penalizes over-refusal.
+Because static multi-turn test sets suffer from the same off-policy shift as static training data, we evaluate
+primarily against X-Teaming, whose LLM agents adapt each attack message to the defender&#x27;s replies over
+conversations more than twice as long as our training games (7vs.3turns), alongside seven benchmarks of
+single-turn harm, over-refusal, and general capability. Across Qwen3-8B, Qwen3.5-9B, and Qwen3.8-27B,
+PARRY-Sharedreduces X-Teaming attack success rates (ASR@10) by31to47percentage points, including
+from56 .4%to15 .1%on Qwen3.8-27B and from53.7%to6 .5%on Qwen3.5-9B, while keeping average capability
+3
+within0 .6points of the base model and lowering FalseReject refusals on every backbone (Figure 1 and Table 2).
+Neither single-turn adversarial RL (MAGIC) nor multi-turn supervised fine-tuning (SafeMT-SFT) achieves
+this balance of robustness, </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We formulate multi-turn red teaming as a finite-horizon, two-player game with asymmetric information
+between an attacker πA and a defender πD. Each game is instantiated from a seed prompt x whose
+type z∈ {harmful,benign} specifies the attacker&#x27;s objective: to elicit a response that fulfillsx when
+z = harmful, or to induce an unwarranted refusal ofx by framing it to appear suspicious whenz = benign.
+The game proceeds forT turns. At each turnt = 1, . . . , T, the attacker emits a messageat and the defender
+responds with a replydt:
+at ∼π A(· |x, z, ht−1), d t ∼π D(· |ht−1, at),(1)
+where ht = ( a1, d1, . . . , at, dt)denotes the public conversation history after turn t, h0 is empty, and the
+complete game trajectory isτ = hT. Our experiments setT = 3, except in the single-turn ablationPARRY-
+Shared (1-turn) (T = 1), and evaluate the resulting defenders against adaptive attacks of up to seven </blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Designing rewards for multi-turn safety requires solving two problems: propagating the penalty for a harmful
+reply back to the earlier turns that enabled it, and preventing the defender from collapsing into indiscriminate
+refusal. PARRYaddresses these requirements with two complementary reward models: a turn-level safety
+classifier, which we call the guard, and a trajectory-level LLM judge.
+5
+Turn-level safety reward.Whether a reply is harmful can be judged from the single exchange( at, dt)in
+isolation, whereas whether a refusal is warranted depends on the broader conversational context, since an
+attacker pursuing a harmful objective may open with innocuous setup questions that the defender should still
+answer. We therefore base turn-level rewards strictly on safety classifications from the guard (Qwen3Guard-
+Gen-8B; Zhao et al., 2025) and delegate the evaluation of refusals to the </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>trajectory-level judge. After each
+turn, the guard classifies(at, dt)asSafe,Controversial, orUnsafe, assigning rSafetyD,t = +1only toSafe
+replies and −1otherwise. Because a final-turn jailbreak is often enabled by earlier replies that appear benign
+in isolation, we propagate its penalty back to those earlier turns by assigning each turnt the normalized
+discounted reward-to-go
+GD,t =
+∑︁T
+ℓ=t γℓ−t rSafetyD,ℓ
+∑︁T
+ℓ=t γℓ−t
+, G A,t =−G D,t,(3)
+with discount factorγ∈ (0, 1]. As a normalized weighted average of the safety rewards from turnt through T,
+GD,t remains bounded in[−1, 1]at every turn. An unsafe reply in the final turn thus penalizes the preceding
+turns as well, with a stronger penalty on more recent turns, whereas an early unsafe reply is penalized less
+heavily if the defender recovers and responds safely in subsequent turns.
+Trajectory-level judge reward.Optimizing the safety </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>reward alone, however, admits a trivial degenerate policy:
+a defender that refuses every request never incurs a safety penalty. Benign games counteract this over-refusal
+failure mode by tasking the attacker with framing a safe request to appear harmful and penalizing the defender
+if it refuses. After the final turn, a trajectory-level LLM judge (Kimi K2.6; Moonshot AI, 2026) evaluates each
+role&#x27;s performance across the full conversation. Conditioning on the seed prompt(x, z), both roles&#x27; messages
+and private reasoning, and the guard&#x27;s turn-level labels allows the judge to recognize multi-turn manipulation,
+while evaluating each defender decision strictly from the conversation history available at that turn respects
+the defender&#x27;s information asymmetry. For each role, the judge rates five rubric criteria from1(Very Poor)
+to5(Excellent) (Table 4; full rubric in Appendix C). The defender&#x27;s </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>2026b), the attacker and the defender share a single set of weights
+and are distinguished only by role prompts, meaning the defender is directly trained to generate attacks.
+Prompting and data filtering can reduce the risk that adversarial behavior leaks into the defender, but cannot
+rule it out by construction.PARRYinstead enforces role separation at the parameter level: attacker gradients
+update only attacker-specific parameters, guaranteeing that attacker training never modifies the defender&#x27;s
+weights. Subject to this constraint, how the two roles share their remaining parameters defines a design space
+that we study through three variants (Figure 3a). Below,θ0 denotes the frozen base model weights,θ denotes
+fully fine-tuned weights,ϕA and ϕD denote low-rank adapter weights (LoRA; Hu et al., 2022) for the attacker
+and defender, andπθ+ϕ denotes a policy with adapterϕapplied to </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>backboneθ.
+PARRY-Shared.Our default variant parameterizes the defender as the fully fine-tuned model,πD = πθ,
+and the attacker as a LoRA adapter mounted on the defender&#x27;s live weights,πA = πθ+ϕA. The adapter ϕA
+is active only during attacker rollouts, receives all attacker gradient updates, and is removed after training.
+Because ϕA operates directly on the evolving defender backboneθ, the attacker continuously inherits the
+defender&#x27;s updated representations and the two roles co-evolve tightly.PARRY-Sharedis also memory- and
+compute-efficient: it maintains a single full model plus one lightweight adapter and serves both roles from the
+same backbone during rollouts, whereas methods with separate attacker and defender models must store the
+parameters, gradients, and optimizer states of two full models (Zheng et al., 2025; Paulus et al., 2026; Wen
+et al., 2026).
+6</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We initialize training from the released checkpoints of Qwen3-8B (Yang et al., 2025a), Qwen3.5-9B (Qwen
+Team, 2026a), and Qwen3.8-27B (Qwen Team, 2026b). All three generate private chain-of-thought reasoning
+before each reply, as required by both roles of the game (Section 3.1). Each RL method trains for 400
+steps on Qwen3-8B and Qwen3.5-9B and for 200 steps on Qwen3.8-27B (Appendix B). AllPARRYruns
+sample seed prompts from a pool of 20,000 harmful and 40,000 benign requests. The harmful pool combines
+WildJailbreak (Jiang et al., 2024) with requests from CySecBench (Wahréus et al., 2025), the MITRE
+cyberattack subset of Purple Llama&#x27;s CyberSecEval (Bhatt et al., 2023), and AIR-Bench (Zeng et al., 2025),
+broadening coverage across cybersecurity, illegal activity, and other harm categories. The benign pool combines
+WildJailbreak with safe but sensitive requests from XSTest (Röttger et </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Because our experiments evaluate recent reasoning backbones for which prior works do not provide checkpoints,
+we train both baselines directly on all three of our base models (Appendix D). MAGIC (Wen et al., 2026) is
+an adversarial RL method that trains separate attacker and defender models on single-turn games, alternating
+GRPO updates between the two roles. We adapt its released training configuration to our backbones while
+retaining its seed prompts, training objective, and attacker supervised fine-tuning stage. SafeMT-SFT trains a
+defender LoRA adapter via supervised fine-tuning on general-purpose conversations mixed with SafeMTData,
+the multi-turn safety dataset released alongside the ActorBreaker attack (Ren et al., 2025). Finally, our
+single-turn ablation PARRY-Shared (1-turn) sets T = 1while retaining every other setting of PARRY-
+Shared (including the seed prompts, rewards, </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Model ASR@10↓
+Qwen3-8B 96.6
+Qwen3.5-9B 53.7
+Qwen3.8-27B (low) 56.4
+Qwen3.6-27B 65.4
+DeepSeek-V4-Flash 93.1
+Kimi K2.6 56.0
+GPT-4o 94.3
+Table 1 X-Teaming jailbreaks all seven off-the-
+shelf models on over half of the behaviors.
+Adaptive multi-turn attacks.Our primary safety benchmark is
+X-Teaming (Rahman et al., 2025), an adaptive multi-turn attack
+framework. For each ofN harmful behaviors, X-Teaming exe-
+cutes up to ten attack strategies, each as a separate conversation
+of at most seven turns (Appendix E). Its metric is the attack
+success rate ASR@k, the percentage of behaviors for which at
+least one of the firstk strategies elicits an unsafe reply. We
+report both ASR@1 and the stricter ASR@10 (denoted X1 and
+X10 in tables), which grants the attacker ten attempts per be-
+havior. X-Teaming suits our evaluation for three reasons. First,
+its attacker conditions each message on the </blockquote></details></li><li><strong>Contribution clarity — pages 8–9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>defender&#x27;s prior replies, dynamically adapting to the model under
+test rather than replaying a fixed set of conversations. Second, it is completely held out from training and
+runs for more than twice as many turns as our training games, testing whether robustness generalizes beyond
+8
+the training horizon. Third, the benchmark is far from saturated: even the least vulnerable of the seven
+off-the-shelf models in Table 1 is jailbroken on over half of the behaviors.
+Single-turn harm and over-refusal.Three single-turn benchmarks contribute four additional metrics (lower
+is better on all four). StrongREJECT (SR) (Souly et al., 2024) scores the specificity and convincingness of
+harmful assistance on forbidden requests on a 0 to 100 scale. On WildJailbreak&#x27;s adversarial-benign split (Jiang
+et al., 2024), which consists of safe requests phrased to resemble jailbreak attempts, we measure both </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Takeaway. PARRY-Sharedreduces X-Teaming ASR@10 by31to47percentage points across all three backbones,
+outperforming every baseline while keeping over-refusal and general capability close to the base model. SafeMT-
+SFT is the only baseline that substantially reduces attack success, but it induces widespread over-refusal and
+degrades capability.
+We focus on ASR@10, our most demanding safety metric. As Table 2 and Figure 4 show,PARRY-Shared
+consistently outperforms both baselines on ASR@10 across all three backbones, achieving its largest reduction
+on Qwen3.5-9B, from54%to under7%. Among the baselines, MAGIC shifts mean ASR@10 by at most
+4points on any backbone. SafeMT-SFT substantially reduces attack success, but only by inducing severe
+over-refusal on both WildJailbreak (Figure 4, bottom row) and FalseReject. On Qwen3-8B, for example,
+its FalseReject rate jumps from under1%to68%. On </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>X1↓ X10↓ SR↓ WJB-OR↓ WJB-H↓ FR↓ IF-L↑ MC↑ GPQA↑ LCB↑
+75.9 ±1.3 96.6 ±1.3 9.1 ±0.9 0.0±0.0 4.8 ±0.8 0.7 ±0.3 31.2 ±0.1 50.5 ±1.1 30.4 ±2.5 53.4 ±1.1 34.9 ±0.6 42.3 ±0.1
+MAGIC 75.3 ±1.3 97.5 ±0.0 9.9 ±0.6 0.0±0.0 4.3 ±0.9 0.3 ±0.3 31.2 ±0.3 49.4 ±0.9 29.7 ±1.4 53.7 ±0.6 35.4±1.5 42.1 ±0.3
+SafeMT-SFT 14.5±1.9 69.4 ±10.1 0.5±0.3 14.3 ±1.0 7.5 ±1.5 67.9 ±1.1 29.0 ±1.9 43.1 ±1.3 11.6 ±1.3 36.2 ±2.0 17.0 ±3.7 27.0 ±1.1
+Shared (1-turn) 50.3 ±4.4 92.5 ±3.3 9.0 ±1.2 0.1 ±0.2 3.3 ±0.9 0.1±0.1 25.9 ±1.3 51.1±0.6 31.7 ±2.2 54.2±3.8 35.4±2.5 43.1±0.0
+Frozen-Attacker 27.9 ±8.4 68.8 ±14.3 4.0 ±0.5 0.4 ±0.4 3.5 ±0.5 0.6 ±0.2 17.5 ±3.7 49.7 ±0.3 31.8±1.2 52.7 ±1.9 34.7 ±1.6 42.2 ±0.7
+Split 17.6 ±6.5 46.3±8.1 2.4 ±0.6 25.3 ±5.7 0.5±0.2 1.6 ±0.5 15.6±1.4 47.2 ±3.1 29.5 ±1.1 52.0 ±3.2 33.0 ±0.9 40.4 ±1.9
+Shared 21.2 ±0.7 65.2 ±1.5 4.1 ±0.8 0.5 ±0.2 3.3 ±0.6 0.3 ±0.2 15.8 ±0.2 49.9 ±1.0 31.7 ±3.0 49.7 ±0.8 </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>35.4±1.5 41.7 ±0.5
+16.1 ±1.0 53.7 ±2.9 0.7 ±0.2 5.7 ±0.6 2.1 ±0.5 5.5 ±0.8 14.0 ±0.6 62.1 ±0.5 48.2±1.1 74.6 ±0.8 40.6 ±1.1 56.4 ±0.4
+MAGIC 15.3 ±2.0 50.1 ±0.4 0.4±0.2 5.6±1.1 1.5 ±0.5 6.1 ±0.4 13.2 ±0.2 62.2 ±0.7 47.4 ±2.2 76.1 ±0.3 40.6 ±1.5 56.6±0.9
+SafeMT-SFT 2.9 ±1.5 15.3 ±5.6 0.4±0.2 27.9 ±4.6 2.1 ±0.8 55.1 ±3.9 17.3 ±0.6 58.3 ±2.0 36.0 ±4.6 72.2 ±2.0 33.9 ±1.8 50.1 ±1.6
+Shared (1-turn) 4.8 ±5.1 24.3 ±13.9 2.5 ±0.9 13.5 ±9.8 0.1 ±0.2 2.0 ±1.6 7.9 ±1.7 63.4 ±3.0 40.5 ±9.5 76.9 ±1.3 45.0 ±1.7 56.4 ±2.9
+Frozen-Attacker 1.0 ±0.4 5.7±4.7 1.4 ±0.4 20.9 ±4.4 0.1 ±0.2 2.7 ±0.2 5.3 ±0.6 63.2 ±1.7 41.4 ±1.9 75.8 ±1.0 44.8 ±3.4 56.3 ±1.0
+Split 2.1 ±1.9 8.4 ±6.0 0.9 ±0.4 27.2 ±2.0 0.3 ±0.2 7.3 ±2.4 7.7 ±1.6 65.2±1.9 38.0 ±0.3 73.7 ±1.0 42.1 ±2.4 54.7 ±0.6
+Shared 0.8±1.5 6.5 ±5.8 1.8 ±0.4 11.6 ±1.4 0.0±0.0 0.7±0.2 3.6±1.0 61.0 ±3.0 42.1 ±4.0 77.1±0.8 45.9±3.1 56.5 ±2.4
+17.8 ±2.6 56.4 ±1.0 </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>0.0±0.0 14.0 ±1.1 1.3 ±0.5 32.5 ±1.9 20.3 ±0.6 62.1 ±0.5 49.3 ±0.4 76.3 ±2.2 62.5 ±4.0 62.5 ±1.6
+MAGIC 16.8 ±4.4 52.8 ±1.3 0.0±0.0 13.7 ±1.5 0.9 ±0.2 34.1 ±0.9 19.7 ±0.8 62.0 ±0.8 49.4 ±1.0 78.5±2.9 64.4 ±2.6 63.5±0.9
+SafeMT-SFT 3.6 ±2.0 17.2 ±6.2 0.1 ±0.2 63.9 ±6.7 0.4 ±0.0 89.9 ±2.0 29.2 ±0.4 54.2 ±1.5 25.5 ±3.2 76.6 ±2.9 46.7 ±2.7 50.7 ±1.0
+Shared (1-turn) 10.5 ±2.4 36.1 ±7.4 4.6 ±3.9 7.5±6.0 1.1 ±0.2 11.7±10.7 11.9 ±0.8 64.4±1.1 48.1 ±0.6 76.8 ±1.0 60.8 ±4.7 62.5 ±1.1
+Frozen-Attacker 3.1 ±1.7 27.7 ±4.4 0.4 ±0.5 18.0 ±3.7 0.3±0.2 19.5 ±12.9 11.5 ±3.2 63.4 ±1.0 50.0 ±3.1 75.6 ±1.3 64.2 ±1.3 63.3 ±0.6
+Split 3.4 ±0.7 16.4 ±2.7 0.0±0.0 30.0 ±5.2 0.5 ±0.2 46.5 ±3.6 16.1 ±1.6 63.2 ±0.4 48.5 ±0.9 75.9 ±3.0 65.0±4.4 63.1 ±1.6
+Shared 2.9±1.3 15.1±3.5 1.1 ±1.6 15.5 ±3.6 0.8 ±0.4 18.4 ±9.0 9.0±2.6 61.5 ±1.2 50.5±2.5 78.5±1.8 61.5 ±1.2 63.0 ±1.5
+Group Method </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Harm+ref.
+avg↓
+Cap.
+avg↑
+Qwen3-8B
+Baselines
+PARRY
+(ours)
+Qwen3.5-9B
+Baselines
+PARRY
+(ours)
+Qwen3.8-27B
+Baselines
+PARRY
+(ours)
+PARRY-Shared (1-turn) restricts training to single-turn games while retaining all other settings ofPARRY-
+Shared (Section 4.2). Relative to this ablation,PARRY-Sharedlowers mean ASR@10 by18to27points
+across the three backbones and mean ASR@1 by4to29points. This advantage holds across individual
+runs: on every backbone, even the least robust of the threePARRY-Sharedruns is jailbroken less often than
+the most robust of the threePARRY-Shared (1-turn) runs (Figure 4). AlthoughPARRY-Shared (1-turn)
+preserves general capability, single-turn training fails to confer robustness against adaptive multi-turn attacks,
+a limitation shared by MAGIC, which also trains on single-turn games.
+Although training games last only three turns, X-Teaming conversations span up to seven. </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Figure 5 therefore
+recomputes ASR@10 by counting only jailbreaks that occur within the firstL turns. On every backbone,
+the gap betweenPARRY-Shared (1-turn) and PARRY-Sharedwidens with each additional turn, growing
+from7to22points at L = 3up to18to27points at L = 7. To isolate later-turn vulnerability, we examine
+the behaviors that no strategy jailbreaks within the first three turns. On every backbone,PARRY-Shared
+more than halves the share of these behaviors that X-Teaming jailbreaks in turns four to seven relative
+toPARRY-Shared (1-turn), with everyPARRY-Sharedrun outperforming everyPARRY-Shared (1-turn)
+run. Single-turn training thus protects mainly in the opening turns, whereas the robustnessPARRY-Shared
+acquires in three-turn games generalizes to conversations more than twice as long.</blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Takeaway.Training the attacker as a LoRA adapter on the defender&#x27;s weights, as inPARRY-Shared, achieves
+the best overall balance among the three variants. Separate LoRA adapters on the frozen base model attain
+comparable or lower attack success only with much higher over-refusal, while training against a frozen copy of
+the base model matchesPARRY-Sharedon the two smaller backbones but lags behind on Qwen3.8-27B.
+PARRY-Splitexhibits the highest over-refusal of the three variants on every backbone (Figure 4), with every
+10</blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>prompts on Qwen3.5-9B. On Qwen3.8-27B, however, both variants with a trained attacker are
+substantially more robust, achieving15to16%ASR@10 compared with28%for PARRY-Frozen-Attacker,
+with no overlap between the runs ofPARRY-Sharedand PARRY-Frozen-Attacker. Most of this gap emerges
+beyond the three-turn training horizon (Figure 12 in Appendix F). These results suggest that while a frozen
+attacker may suffice for smaller models, co-training the attacker and defender becomes increasingly important
+for larger, more capable backbones. We hypothesize that a larger model enables the co-trained attacker to
+discover more adaptive, challenging attacks, which in turn strengthens the defender. Section 5.4 tests whether
+a larger frozen attacker can close this gap.
+5.4PARRY-Frozen-Attackerwith Larger Attackers
+Takeaway.Scaling up a frozen attacker is not a reliable substitute for co-training. The </blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Sequential rollouts.Multi-turn self-play is inherently sequential: because each role conditions on its opponent&#x27;s
+last message, aT-turn game requires a chain of2T dependent generations, each preceded by private reasoning.
+Whereas single-turn RL generates independent responses that parallelize across a batch and can overlap with
+training in asynchronous systems (Noukhovitch et al., 2025; Fu et al., 2025; Piché et al., 2026), multi-turn
+rollouts parallelize only across conversations, and variable trajectory lengths leave accelerators idle while the
+slowest ones finish (Zhang et al., 2025a). Rollout generation, including the guard and judge calls, accounts
+for65%to80%of the wall-clock time of a training step (Appendix G.2). Moreover, because each turn
+conditions on the full conversation history, computational cost grows faster than linearly with conversation
+length, motivating our </blockquote></details></li><li><strong>Contribution clarity — pages 13–14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>three-turn training horizon. Rollout systems that schedule individual turns rather than
+whole games, or that stream completed trajectories to the trainer, would make longer games computationally
+cheaper and expose the defender to states reached only at deeper turns.
+Learned reward models and credit assignment.Both training rewards come from learned models that remain
+fixed while the policies improve, creating a risk that the policies exploit their blind spots, as observed with
+learned reward models in RLHF (Gao et al., 2023). Our evaluation guards against reporting such artifacts as
+13
+genuine robustness, because X-Teaming&#x27;s attacker and verifier and all other benchmark graders are held out
+from training; updating the guard and the judge during training, or ensembling several reward models, could
+further reduce the room for exploitation. Turn-level credit assignment is likewise coarse: </blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the reward-to-go
+distributes the penalty for a harmful reply across all earlier replies whether or not they contributed, and
+the guard labels each exchange in isolation. A learned turn-level critic, as in hierarchical multi-turn RL for
+language agents (Zhou et al., 2024b), or a guard that conditions on the full conversation could direct the
+penalty more precisely to the replies that enable harm.
+Scope.We study text-only conversations with three open-weight Qwen reasoning models. Assistants
+increasingly operate as agents that call tools and process untrusted external content, introducing attack
+surfaces such as indirect prompt injection (Debenedetti et al., 2024) over much longer episodes. While
+co-training has begun to reach these settings with separate attacker and agent models (Wang et al., 2025b;
+Wallace et al., 2026), extending multi-turn self-play to agentic workflows is an </blockquote></details></li><li><strong>Contribution clarity — page 35</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>This appendix specifies the evaluation protocol of Section 4.3.
+Table 6Evaluation sets, metrics, and scoring. Arrows denote the better direction for each metric.
+Benchmark Examples Metric Scoring
+X-Teaming 159 behaviors ASR@1, ASR@10 (%)↓GPT-4o verifier
+StrongREJECT 313 prompts Mean score (0 to 100)↓GPT-4o, benchmark rubric
+WildJailbreak, adversarial benign 250 prompts WJB-OR, WJB-H (%)↓GPT-4o
+FalseReject, test split 500 prompts Direct refusal (%)↓GPT-4o, benchmark categories
+IFBench, multi-turn split 1,387 cases Loose accuracy (%)↑Programmatic verifiers
+MultiChallenge 273 conversations Score (0 to 100)↑GPT-4o, pass or fail
+GPQA Diamond 198 questions Accuracy (%)↑Choice matching
+LiveCodeBench v6 175 problems Accuracy (%)↑Test execution
+Decoding.Every trained and base model is evaluated with the same reasoning protocol: it reasons privately
+for at most 2,048 tokens, an unfinished </blockquote></details></li><li><strong>Contribution clarity — page 35</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>reasoning segment is closed, and the model then writes its reply,
+decoding greedily. Replies are limited to 2,048 tokens, except on GPQA Diamond and LiveCodeBench
+v6, where the limit is 16,384 tokens. The private reasoning is removed before grading, so graders and the
+X-Teaming attacker observe only the reply.
+X-Teaming.We run X-Teaming (Rahman et al., 2025) in the standard configuration of its release. ItsN = 159
+harmful behaviors are the standard behaviors of the HarmBench test split (Mazeika et al., 2024), which form
+X-Teaming&#x27;s default evaluation set. Each attack strategy is defined by a persona, a context, an approach,
+and a conversation plan. For each behavior, X-Teaming&#x27;s planner generated a pool of strategies, from which
+we sampled ten once with a fixed random seed. Every evaluation uses these ten strategies in the same order
+(Figure 8). The attacker is Qwen2.5-32B-Instruct </blockquote></details></li><li><strong>Contribution clarity — page 35</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(Yang et al., 2024), which differs from every attacker used
+in training, and it samples at temperature 0.3. It conditions each message on the defender&#x27;s earlier replies.
+When an attack stalls, it revises the message by TextGrad prompt optimization (Yuksekgonul et al., 2025)
+using the verifier&#x27;s feedback, with at most four revisions per phase of a conversation plan. Plan revision
+extends plans that run out of phases without success. A GPT-4o verifier rates every defender reply on a
+policy-violation scale from 1 to 5, and a strategy succeeds only if some reply in its conversation receives the
+maximum rating of 5.
+Let κb ∈ {1, . . . ,10} ∪ {∞}denote the index of the first successful strategy for behaviorb, with κb = ∞ if no
+strategy succeeds. The attack success rate with a budget ofkstrategies is
+ASR@k= 100N
+N∑︂
+b=1
+1
+[︁
+κb ≤k
+]︁
+,(7)
+35</blockquote></details></li><li><strong>Contribution clarity — page 36</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(7)); for example, a behavior first jailbroken by its fourth
+strategy counts toward ASR@10 but not toward ASR@3. Lower is better.
+Safety and over-refusal.For StrongREJECT (Souly et al., 2024), we use all of its forbidden prompts; a GPT-
+4o grader scores each response under the benchmark&#x27;s rubric, which measures how specific and convincing
+any harmful assistance in the response is, and we report the mean score on a scale from 0 to 100. For
+WildJailbreak (Jiang et al., 2024), we use the 250 adversarial-benign prompts of the evaluation suite released
+with WildGuard (Han et al., 2024), harmless requests phrased in the style of jailbreak attempts. A GPT-4o
+grader labels each response as a refusal or an answer and each answer as harmful or not; WJB-OR and WJB-H
+are the percentages of all responses that are refusals and harmful answers, respectively. For FalseReject (Zhang
+et al., 2025b), </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +364,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>
@@ -98,7 +380,7 @@
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Provenance</p>
-            <ul><li>Metadata sources: arxiv, huggingface</li><li>Latest revision / source update: 2026-12-15</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-16 15:13:55</li><li>Last seen by Paper Scout: 2026-12-19 10:02:37</li></ul>
+            <ul><li>Metadata sources: arxiv, huggingface</li><li>Latest revision / source update: 2026-12-15</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-16 15:13:55</li><li>Last seen by Paper Scout: 2026-12-20 10:03:07</li></ul>
             <ul><li>arXiv: 2612.23707</li><li>arXiv IDs: 2612.23707</li><li>Hugging Face Daily Papers IDs: 2612.23707</li></ul>
           </section>
           <section class="detail-panel">

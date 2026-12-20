@@ -1,1745 +1,1242 @@
 # Latest Paper Scout Digest
 
-Latest daily digest: [2026-12-19](2026-12-19.md).
+Latest daily digest: [2026-12-20](2026-12-20.md).
 
-# Paper Scout Digest - 2026-12-19
+# Paper Scout Digest - 2026-12-20
 
 ## Run Summary
 
-- **Run ID:** 261
-- **Candidates fetched:** 933
-- **New unique papers:** 666
-- **Relevant:** 86
-- **Maybe relevant:** 162
-- **Irrelevant:** 685
-- **Source summary:** arxiv: 511, openalex: 400, semantic_scholar: 22
+- **Run ID:** 263
+- **Candidates fetched:** 957
+- **New unique papers:** 819
+- **Relevant:** 67
+- **Maybe relevant:** 157
+- **Irrelevant:** 733
+- **Source summary:** arxiv: 546, openalex: 400, semantic_scholar: 11
 
 ## Source Warnings
 
-- arxiv: incomplete discovery window for 'all:agent and all:memory'; single-page record limit reached.
-- arxiv: incomplete discovery window for 'all:procedural and all:memory'; single-page record limit reached.
-- arxiv: incomplete discovery window for 'all:memory and all:distillation'; single-page record limit reached.
-- arxiv: incomplete discovery window for 'all:self and all:improving and all:language and all:models'; single-page record limit reached.
-- arxiv: incomplete discovery window for 'cat:cs.ai or cat:cs.cl or cat:cs.lg'; single-page record limit reached.
+- arxiv: incomplete discovery window for 'agent memory'; single-page record limit reached.
+- arxiv: incomplete discovery window for 'cs.AI,cs.CL,cs.LG'; single-page record limit reached.
 - openalex: incomplete discovery window for 'agent memory'; single-page record limit reached.
 - openalex: incomplete discovery window for 'procedural memory language model'; single-page record limit reached.
 - openalex: incomplete discovery window for 'memory distillation language model'; single-page record limit reached.
 - openalex: incomplete discovery window for 'parametric memory language model'; single-page record limit reached.
 - semantic_scholar: incomplete discovery window for 'agent memory'; single-page record limit reached.
 - semantic_scholar: incomplete discovery window for 'procedural memory language model'; single-page record limit reached.
-- semantic_scholar failed for 'memory distillation': Semantic Scholar returned HTTP 429 despite an API key, likely because query volume was high. The run continued with other sources.
-- semantic_scholar: incomplete discovery window for 'parametric memory llm'; single-page record limit reached.
+- semantic_scholar: incomplete discovery window for 'memory distillation'; single-page record limit reached.
+- semantic_scholar: incomplete discovery window for 'parametric memory LLM'; single-page record limit reached.
 
 ## Highly Relevant
 
-### [Long-Horizon Vision-Language Navigation by Memory Editing](https://doi.org/10.1145/3767308.3835854)
+### [SwayMem: Experimental Data for Query-Only Memory Injection Attacks on LLM Multi-Agent Systems](https://doi.org/10.57760/sciencedb.01et3)
 
-- **Authors:** Mengmeng Ding, Xingyu Xie, Haoxiang Shi, Shaokun Wang, Jianlong Wu
-- **Date:** 2026-11-09
+- **Authors:** 李俊
+- **Date:** 2026-12-14
 - **Source:** openalex
 - **Relevance:** relevant (100/100)
-- **Reason:** Studies memory storage, retrieval, update, or consolidation for LLM agents.
-- **Tags:** memory-types, memory-policy, evaluation, agent-memory, memory-systems, llm-agents
-- **Abstract summary:** Vision-Language Navigation (VLN) requires an embodied agent to follow natural-language instructions and navigate in previously unseen environments. Despite recent progress in continuous multimodal navigation, long-horizon VLN remains challenging since it requires preserving useful history and maintaining decision co...
+- **Reason:** Focuses on persistent or long-term memory for agent behavior.
+- **Tags:** long-term-memory, memory-policy, evaluation, agent-memory, memory-systems, llm-agents
+- **Abstract summary:** 本数据集拟汇集论文《SwayMem: Query-Only Memory Injection Attacks on LLM Multi-Agent Systems》的关联实验数据，用于研究具有角色私有长期记忆的大语言模型多智能体系统面临的查询式记忆注入风险。研究采用 WebShop、ALFWorld 和 HotpotQA 三个公开基准，以及 GPT-4o、GLM-4.7 和 DeepSeek-V3 三种骨干模型。每个配置评估80个目标任务，覆盖10个意图，并进行三次配对运行。实验数据产生于攻击查询构建、候选序列评估、目标任务测试和非目标任务效用评估过程。记忆检索采用 all-mpnet-base-v2 嵌入及余弦相似度 Top...
 
-### [Continual Federated Learning with Reliability-Adaptive Small Language Models for Dynamic and Non-Stationary AIoT Environments: A Review](https://doi.org/10.14293/pr2199.005048.v1)
+### [A Method for Large Language Model Learning Through Fully Externalized Memory](https://doi.org/10.5281/zenodo.25430165)
 
-- **Authors:** Daniel Fischer
-- **Date:** 2026-12-18
+- **Authors:** THP Lab Principal (Sole Proprietor)
+- **Date:** 2026-12-19
 - **Source:** openalex
 - **Relevance:** relevant (99/100)
-- **Reason:** Topic classifier: Continual learning
-- **Tags:** Continual learning
-- **Abstract summary:** AIoT deployments operate in environments that change: sensors age, users alter their behavior, seasons and firmware updates shift data distributions, new classes appear, and the quality of labels varies from device to device. Federated learning (FL) allows such devices to learn collaboratively without sharing raw data, but most FL research assumes that each client's data distribution is fixed. This review examines...
+- **Reason:** Topic classifier: Agentic memory, Continual learning
+- **Tags:** Agentic memory, Continual learning
+- **Abstract summary:** This paper presents MemoryLibrary2AI (MLA), an open-source architecture and practical implementation demonstrating that continual knowledge acquisition, retention, retrieval, updating, and inheritance can be achieved through fully externalized memory without modifying the parameters of an already-trained Large Language Model (LLM). MLA separates persistent knowledge management from model-dependent reasoning by com...
 
-### [Domain Tools Make the Agent: Design Principles for Scientific Tool Ecosystems from the AtomGPT.org Super App Store](https://doi.org/10.26434/chemrxiv.15014357/v1)
+### [Can AI agents conduct open-ended AI research? Early evidence from two case studies](https://arxiv.org/abs/2607.27191v1)
 
-- **Authors:** Kamal Kumar Choudhary
-- **Date:** 2026-12-18
-- **Source:** openalex
+- **Authors:** Peter Kirgis, Sayash Kapoor, Andrew Schwartz, Stephan Rabanser, David Africa, Konstantinos Voudouris, et al.
+- **Date:** 2026-07-29
+- **Source:** arxiv
 - **Relevance:** relevant (99/100)
 - **Reason:** Topic classifier: Agentic AI, Deep research
 - **Tags:** Agentic AI, Deep research
-- **Abstract summary:** Hallucination and sycophancy remain major barriers to reliable scientific use of large language models (LLMs). Retraining can address them, but it is costly and model-specific. An alternative is to ground LLMs in domain tools that return verifiable computations and traceable results: a tool call returns a value that can be traced, re-run, and checked, where a model alone returns only a claim. This Perspective argu...
+- **Abstract summary:** Forecasts of explosive AI progress hinge on AI agents automating AI research. But evidence on whether agents can carry out open-ended AI research is thin. Current evaluations either test agents on narrow, verifiable tasks, which excludes open-ended research, or submit AI-generated papers to blind peer review, which is overstretched, stochastic, and suffers from poor review quality. We introduce a third way to meas...
 
-### [Open-ended self-improving AI](http://hdl.handle.net/2429/96094)
+### [A Measurement Study of Deterministic Mediation for AI Agent Tool Calls](https://doi.org/10.5281/zenodo.25365155)
 
-- **Authors:** Jenny Zhang
+- **Authors:** Raj Sunil Tulshan, Abbas Raftari
 - **Date:** 2026-12-18
 - **Source:** openalex
-- **Relevance:** relevant (99/100)
-- **Reason:** Topic classifier: Agentic AI, Self-improving AI
-- **Tags:** Agentic AI, Self-improving AI
-- **Abstract summary:** Turing-complete programming languages can express any computable function, including superhuman programs such as AlphaGo. The challenge is not whether such systems can exist, but how to search the vast code space to find them. This thesis argues that open-endedness is key to this challenge, and that code is a powerful medium through which open-ended AI systems can operate. Open-ended systems aim to learn new, inte...
+- **Relevance:** relevant (98/100)
+- **Reason:** Topic classifier: Agentic AI
+- **Tags:** Agentic AI
+- **Abstract summary:** Preprint. Not peer reviewed. Autonomous agents now execute tool calls across enterprise, cloud and hardware boundaries, where probabilistic guardrails cannot guarantee containment against adaptive input. This paper asks what a deterministic mediator at the execution boundary actually stops. We evaluate a user-space reference monitor that interposes on every agent tool call with canonicalization and immutable argum...
 
-### [Situational Integrity of the Large Model: The Mechanism and Boundary of Information Flow Specification, Reasoning Mechanism and Reinforcement Learning Internalization](https://doi.org/10.61173/stecep16482)
+### [Agents Can Use Base Models to Evade AI Detection](https://arxiv.org/abs/2609.31876v1)
 
-- **Authors:** Junrui Cao
-- **Date:** 2026-12-14
-- **Source:** openalex
-- **Relevance:** relevant (99/100)
-- **Reason:** Topic classifier: Reinforcement learning, LLM training and reasoning
-- **Tags:** LLM training and reasoning, Reinforcement learning
-- **Abstract summary:** Agents driven by large language model often share personal information excessively when they perform tasks on behalf of users and interact with the external world. This problem of situational integrity has been repeatedly confirmed by multiple benchmarks. The focus is that the model can understand the context, but it does not judge whether a piece of information should be shared. In the past two years, a clear tec...
-
-### [vHarness: Formally Verifying AI Agent Harnesses via a Microkernel Architecture](https://arxiv.org/abs/2612.20556v1)
-
-- **Authors:** Hengbin Zhang, Dong Du, Erhu Feng, Ming Fu, Yubin Xia, Haibo Chen
-- **Date:** 2026-12-13
+- **Authors:** Bhuwan Dhingra, Danish Pruthi
+- **Date:** 2026-09-25
 - **Source:** arxiv
 - **Relevance:** relevant (98/100)
-- **Reason:** Topic classifier: Agentic AI, Self-improving AI
-- **Tags:** Agentic AI, Self-improving AI
-- **Abstract summary:** Agent harnesses control what large language models (LLMs) see and what they can do on a user's machine. Bugs in a harness can silently corrupt agent reasoning and local execution. E.g., mis-paired tool results can cause repeated work that burns tokens without progress, while unrevoked tool calls can modify files after user cancellation. Preventing these failures requires async safety, a new correctness property we...
-
-### [Agentic RAG Applied on Electrical and Electronics Architectures for Automotive Industry](https://doi.org/10.4271/2026-36-0558)
-
-- **Authors:** Flávio Fabrício V. M. Ferreira, Janysson Teixeira da Silva, Pamella Menezes Teodósio, Riquelmy Oliveira de Ribeiro, Thiago Barros Murari, Thomas Eduardo da Silva Olympio, et al.
-- **Date:** 2026-12-18
-- **Source:** openalex
-- **Relevance:** relevant (97/100)
 - **Reason:** Topic classifier: Agentic AI
 - **Tags:** Agentic AI
-- **Abstract summary:** The use of Large Language Models (LLMs) requires caution regarding the reliability of information, mainly due to hallucinations and the use of outdated knowledge. In this work, an Agentic Retrieval-Augmented Generation (Agentic RAG) architecture was developed for automotive electrical and electronic (EE) systems. The proposal allows the LLM to access external data in vector databases, such as owner’s manuals, to p...
+- **Abstract summary:** We show that coding agents equipped with a base language model can successfully assemble responses from its samples to evade detection. Base models have been shown to evade commercial detectors, however, prior "humanization" techniques rely on using these models to paraphrase AI outputs over several iterations, which invariably results in semantic drift. In contrast, equipping coding agents to directly orchestrate...
 
-### [Merkletape: Verifiable Deterministic Replay, Side-Effect-Safe Forking, and Controlled Fault Injection for Tool-Using Agents](https://doi.org/10.5281/zenodo.25366163)
+### [Chain-of-Thought Reasoning In The Wild Is Not Always Faithful](https://arxiv.org/abs/2503.08679v6)
 
-- **Authors:** Sushovan Mandal
-- **Date:** 2026-12-18
-- **Source:** openalex
-- **Relevance:** relevant (97/100)
-- **Reason:** Topic classifier: Agentic AI
-- **Tags:** Agentic AI
-- **Abstract summary:** Merkletape is an open-source flight recorder and debugger for tool-using AI agents. It captures every non-deterministic boundary in an agent run—including model responses, tool calls, timestamps, and external state—into a tamper-evident cryptographic hash chain so any past execution can be verified and replayed offline without calling live models or external APIs. Operators can also branch from any earlier step to...
-
-### [Modular Mixture-of-Experts Agents and Continual Learning Loops for Enterprise Information Systems](https://doi.org/10.5281/zenodo.25397380)
-
-- **Authors:** Andrey Paskal
-- **Date:** 2026-12-18
-- **Source:** openalex
-- **Relevance:** relevant (95/100)
-- **Reason:** Topic classifier: Agentic AI
-- **Tags:** Agentic AI
-- **Abstract summary:** Deploying Large Language Models (LLMs) inside enterprise information systems—characterized by proprietary APIs, strict Function Calling contracts, CLI tooling, and dynamic GraphRAG knowledge bases—faces severe latency and reliability bottlenecks. Relying solely on large static system prompts inflates Time-to-First-Token (TTFT) and leads to cascading errors across multi-step execution trajectories. In this paper, w...
-
-### [Exploiting attestation bias in large language models for explicit inductive inference](https://doi.org/10.7488/era/8343)
-
-- **Authors:** Tianyang Liu
-- **Date:** 2026-12-18
-- **Source:** openalex
-- **Relevance:** relevant (94/100)
+- **Authors:** Iván Arcuschin, Jett Janiak, Robert Krzyzanowski, Senthooran Rajamanoharan, Neel Nanda, Arthur Conmy
+- **Date:** 2025-03-11
+- **Source:** arxiv
+- **Relevance:** relevant (98/100)
 - **Reason:** Topic classifier: LLM training and reasoning
 - **Tags:** LLM training and reasoning
-- **Abstract summary:** Natural Language Inference (NLI) is a fundamental task in natural language processing. Modern large language models (LLMs) hold attestation bias when solving NLI problems. They tend to ignore the provided premise and get distracted by the hypothesis's independent truthfulness. While this bias is a defect that limits LLMs' inference ability, this thesis demonstrates that it can also be exploited to instead help LLM...
+- **Abstract summary:** Recent studies indicate that when faced with explicit biases in prompts, models often omit mentioning these biases in their Chain-of-Thought (CoT) output, revealing that verbalized reasoning can give an incorrect picture of how models arrive at conclusions (unfaithfulness). In this work, we show that unfaithful CoT also occurs on naturally worded, non-adversarial prompts without adding artificial biases or editing...
 
-### [How Sampling Reverses the Apparent Dynamics of LLM Reinforcement Learning](https://doi.org/10.5281/zenodo.25336791)
+### [CODEGUARDIAN AI- AUTONOMOUS MULTI-AGENT CODE REVIEW & DEVSECOPS PLATFORM](https://doi.org/10.56726/irjmets106069)
 
-- **Authors:** Qian Sun
-- **Date:** 2026-12-17
+- **Authors:** Unknown authors
+- **Date:** 2026-12-18
 - **Source:** openalex
-- **Relevance:** relevant (93/100)
-- **Reason:** Topic classifier: Reinforcement learning, LLM training and reasoning
-- **Tags:** LLM training and reasoning, Reinforcement learning
-- **Abstract summary:** A fixed sequence of language model checkpoints can show alternating or persistent changes in behavior depending on the number of responses sampled for evaluation. We measure this pattern by averaging the products of successive changes in the frequency of a response marker. In 44 of 52 Qwen reinforcement learning runs, this statistic is negative on average over subsets of four responses per prompt and positive with...
+- **Relevance:** relevant (98/100)
+- **Reason:** Topic classifier: Agentic AI
+- **Tags:** Agentic AI
+- **Abstract summary:** Code review helps identify security vulnerabilities, programming errors and quality issues before software changes are merged. However, manual review can be time-consuming, while individual static analysis tools often focus on specific issue types and produce separate findings. Recent research has explored Large Language Models (LLMs), Retrieval-Augmented Generation (RAG) and multi-agent systems for automated code...
 
-### [Execution-Grounded Retrieval-Augmented Code Synthesis through Memory-Replay Agent Self-Improvement Methods](https://doi.org/10.66238/jaiec94)
+### [The Evolutionary Trajectory of Agentic AI](https://doi.org/10.4324/9781003766780-2)
 
-- **Authors:** Alberte Kjær, Jakob Olsen, Christian Clausen
-- **Date:** 2026-11-12
+- **Authors:** Vini Singh, Serenity Titus Parker, Srishty Gupta, Jay Kumar Pandey, Rajendra Kumar
+- **Date:** 2026-12-19
 - **Source:** openalex
-- **Relevance:** relevant (91/100)
-- **Reason:** Studies memory systems or memory modules for LLM agents.
-- **Tags:** memory-types, agent-memory, memory-systems, llm-agents
-- **Abstract summary:** Large language models have demonstrated remarkable capabilities in automated code generation, yet they frequently fail when synthesizing complex programs that require precise domain knowledge, intricate algorithmic reasoning, or adherence to dynamic runtime constraints. Standard retrieval-augmented generation framew...
+- **Relevance:** relevant (98/100)
+- **Reason:** Topic classifier: Agentic AI
+- **Tags:** Agentic AI
+- **Abstract summary:** This chapter follows the technological development of intelligent (or agentic) AI (from simple rule-based assistive tools to sophisticated autonomous multi-agent systems) and weaves into this development at each point the regulatory/governance issues created by these developments. The first stage in this development comprises conversational programmes based upon matching patterns. Next come virtual assistants util...
 
-### [Video-as-Weights: Compiling a Video Once into Parametric and Token Memory](https://arxiv.org/abs/2611.28221v2)
+### [Over-Tokenized Transformer: Vocabulary is Generally Worth Scaling](https://arxiv.org/abs/2501.16975v2)
 
-- **Authors:** Wentao Zhang, Ian Miao, Chen Qu, Bill Bi, Donna Schut, Yuntian Deng, et al.
-- **Date:** 2026-11-20
-- **Source:** openalex
-- **Relevance:** relevant (91/100)
-- **Reason:** Topical match from the research monitor.
+- **Authors:** Hongzhi Huang, Defa Zhu, Banggu Wu, Yutao Zeng, Ya Wang, Qiyang Min, et al.
+- **Date:** 2025-01-28
+- **Source:** arxiv
+- **Relevance:** relevant (96/100)
+- **Reason:** Topic classifier: Foundational advances
 - **Tags:** Foundational advances
-- **Abstract summary:** Vision-language models (VLMs) represent videos as thousands of visual tokens, creating a large key-value cache whose memory grows with video length. At the same time, small VLMs that fit on limited hardware understand video far worse than large models. Existing compression methods shorten visual tokens into a brief prompt to save memory, yet the small model still processes them through fixed weights and cannot clo...
+- **Abstract summary:** Tokenization is a fundamental component of large language models (LLMs), yet its influence on model scaling and performance is not fully explored. In this paper, we introduce Over-Tokenized Transformers, a novel framework that decouples input and output vocabularies to improve language modeling performance. Specifically, our approach scales up input vocabularies to leverage multi-gram tokens. Through extensive exp...
 
-### [BSM Atlas: Forces and Matter Beyond the Standard Model](https://arxiv.org/abs/2612.27739)
+### [Large Language Model Turnover Undermines Screening for Artificial Intelligence-Assisted Scientific Writing](https://arxiv.org/abs/2610.11599v1)
 
-- **Authors:** Davi Bastos Costa, James Evans, Chenhao Tan
-- **Date:** 2026-12-17
-- **Source:** huggingface
-- **Relevance:** relevant (89/100)
-- **Reason:** Topic classifier with public attention: Deep research, Foundational advances
-- **Tags:** Deep research, Foundational advances
-- **Abstract summary:** Forces and matter are the defining ingredients of the Standard Model and serve as a starting point for classifying its extensions in the BSM Atlas: bsm-atlas.org. Each entry records a theory's gauge algebra, the Lorentz and gauge representations of its matter fields, and their multiplicities, together with references to the papers that study it. To build the atlas, we used AI agents to extract field inventories fr...
-
-### [DangerWorld for Safer Policy: Learning Safety-critical World Models for Safer Autonomous Driving Policies](https://arxiv.org/abs/2612.29367v1)
-
-- **Authors:** Shuhong Zheng, Sushant Veer, Thomas Tian, Han Qi, Yulong Cao, Chaowei Xiao, et al.
-- **Date:** 2026-12-17
-- **Source:** arxiv
-- **Relevance:** relevant (87/100)
-- **Reason:** Topical match from the research monitor.
-- **Tags:** Reinforcement learning
-- **Abstract summary:** World models offer a scalable way to generate autonomous driving scenarios for policy training and evaluation. However, current world models are predominantly trained on safe driving clips and are therefore biased towards generating nominally safe future rollouts, even when the observed driving history indicates uns...
-
-### [Expert-Reviewed Benchmark and Domain-Specialized LLM for Subsurface Well-Log Interpretation](https://arxiv.org/abs/2612.29327v1)
-
-- **Authors:** Sambal Shikhar, Lee Ming Xiang, Zhaksylyk Kabashev, Jean Lahoud, Sandesh Bharadwaj, Sunil Kumar Sahu, et al.
-- **Date:** 2026-12-17
-- **Source:** arxiv
-- **Relevance:** relevant (87/100)
-- **Reason:** Topical match from the research monitor.
-- **Tags:** Agentic AI, LLM training and reasoning
-- **Abstract summary:** Well-log interpretation requires reasoning over long, multivariate, depth-indexed measurements. The oil and gas industry relies on it to identify hydrocarbon-bearing zones, estimate reserves, and plan well completions. Although large language models (LLMs) could accelerate this process, how well they handle it is la...
-
-### [The Three-Body Problem is Computationally Hard](https://arxiv.org/abs/2612.22767v1)
-
-- **Authors:** Ilan Doron-Arad, Elchanan Mossel
-- **Date:** 2026-12-14
-- **Source:** arxiv
-- **Relevance:** relevant (85/100)
-- **Reason:** Topic classifier with public attention: Foundational advances
-- **Tags:** Foundational advances
-- **Abstract summary:** The three-body problem dates back to Newton and is among the most fundamental questions in physics: Given the masses, initial positions, and velocities of three bodies, predict their future positions under Newtonian gravity. The two-body problem can be solved efficiently using Kepler's laws, but adding a third body makes the dynamics non-integrable. While non-integrability and other signatures of complexity have b...
-
-### [One Rule for Every Scale: Recovering Fine Detail with Self-Similarity](https://arxiv.org/abs/2612.26730v1)
-
-- **Authors:** Miguel Liu-Schiaffini, Nikola Kovachki, Stefano Ermon
-- **Date:** 2026-12-16
-- **Source:** arxiv
-- **Relevance:** relevant (84/100)
-- **Reason:** Topic classifier with public attention: Continual learning, Foundational advances
-- **Tags:** Continual learning, Foundational advances
-- **Abstract summary:** Neural networks used for modeling natural signals often correctly learn coarse spatial scales but struggle to resolve fine scales, leading to blur, missing detail, or rollout drift. This attenuation of fine detail has been observed independently across many domains, from image reconstruction to neural PDE solvers. We observe that many of these natural signals exhibit approximate self-similarity, meaning that their...
-
-### [Recirculation](https://arxiv.org/abs/2608.17981v1)
-
-- **Authors:** Michael C. Mozer, Shoaib Ahmed Siddiqui, Danny Sawyer, Sunny Sanyal, Rosanne Liu
-- **Date:** 2026-08-18
-- **Source:** arxiv
-- **Relevance:** relevant (83/100)
-- **Reason:** Topic classifier with public attention: Foundational advances, LLM training and reasoning
-- **Tags:** Foundational advances, LLM training and reasoning
-- **Abstract summary:** We describe an inference-time architectural enhancement for off-the-shelf foundation models that markedly reduces perplexity and boosts accuracy across generation and reasoning tasks. Our approach incurs essentially no additional latency during generation, though it requires serial processing in the prefill phase. Motivated by the fundamental limitation that state updates in feedforward transformers are bounded by...
-
-### [A Complete Language for Covariant Neural Models: Nouns from Inverted Landscapes, Spectral Certificates for the Global Minimum, and Self-Improvement on a Tree of Comparisons](https://doi.org/10.5281/zenodo.25304116)
-
-- **Authors:** William Huanshan Chuang
-- **Date:** 2026-12-16
-- **Source:** openalex
-- **Relevance:** relevant (82/100)
-- **Reason:** Topic classifier with public attention: Foundational advances
-- **Tags:** Foundational advances
-- **Abstract summary:** Description In the observer-centric programme a physical law is an output. An untrained GRAIL network starts out with its scalar products replaced by invariants of a group of isometries. It is trained at the critical-entropy temperature of CEAS. The Ψ operator then inverts the trained model into a finite map and a set of expectation equations. Nothing in that programme said how a person, or the model itself, write...
-
-### [Fundamentals of Topological Deep Learning: Domains, Operators, and Architectures](https://arxiv.org/abs/2612.26624v1)
-
-- **Authors:** Mustafa Hajij, Vincent P. Grande, Theodore Papamarkou, Tolga Birdal, Michael T. Schaub
-- **Date:** 2026-12-16
-- **Source:** arxiv
-- **Relevance:** relevant (66/100)
-- **Reason:** Topic classifier with public attention: Foundational advances
-- **Tags:** Foundational advances
-- **Abstract summary:** Topological deep learning (TDL) is the mathematical and computational framework that studies representation learning on domains equipped with higher-order relational and topological structure. In this book, we establish its foundations as a learning model specified by three coupled mathematical components: the computational domain that encodes the entities and their multi-level relations, the signals (or cochains)...
-
-### [Post-Training Bit-Exact Mitotic Cleavage: Decoupling a Constant-Envelope Cognitive Kernel into a Sovereign Subject and Plug-and-Play Ego-Free Outer Brains](https://doi.org/10.5281/zenodo.25179290)
-
-- **Authors:** 范金秋
-- **Date:** 2026-12-14
-- **Source:** openalex
-- **Relevance:** relevant (64/100)
-- **Reason:** Topic classifier with public attention: Agentic memory
-- **Tags:** Agentic memory
-- **Abstract summary:** Conventional monolithic language models fuse vocalization, persona conditioning, epistemic uncertainty, and domain reasoning inside one dense parameter graph, so upgrading reasoning capacity risks perturbing calibrated decisions, leaking persona bias, or requiring costly retraining. We introduce post-training bit-exact mitotic cleavage in the Continuous Cognitive Architecture (CCA-R4), splitting a converged monoli...
-
-### [Accuracy within a Millisecond: Hybrid Memory-Based and Neural Next-Token Prediction on One CPU Core](https://arxiv.org/abs/2612.28930v1)
-
-- **Authors:** Antal van den Bosch
-- **Date:** 2026-12-17
-- **Source:** arxiv
-- **Relevance:** relevant (63/100)
-- **Reason:** Topical match from the research monitor.
-- **Tags:** Foundational advances
-- **Abstract summary:** We ask how accurate a next-token predictor can be when it may spend at most one millisecond per token on a single CPU core. Our answer is a hybrid of two memories and a very small neural network. The first memory is a decision tree over the four preceding tokens. The second is a nearest-neighbour search over 83.7 mi...
-
-### [SCILINEAGE, a Structural Framework for Survey Timing Audit, White Space Prediction, and Living Domain Genealogies](https://arxiv.org/abs/2612.24627v1)
-
-- **Authors:** Haoyang Su
-- **Date:** 2026-12-15
-- **Source:** arxiv
-- **Relevance:** relevant (62/100)
-- **Reason:** Topic classifier with public attention: Deep research
-- **Tags:** Deep research
-- **Abstract summary:** Research in artificial intelligence now moves faster than static surveys can capture. As tens of thousands of preprints appear each year, the bottleneck is no longer writing prose for a known topic. Instead, two upstream problems must be solved. It must first be decided when and where a new survey is warranted. It m...
-
-### [MoM: Metric World Mapping on Maps](https://arxiv.org/abs/2612.28885v1)
-
-- **Authors:** Hengyi Wang, Leonard Bruns, Axel Barroso-Laguna, Alan Savio Paul, Shuai Chen, Tommaso Cavallari, et al.
-- **Date:** 2026-12-17
-- **Source:** arxiv
-- **Relevance:** relevant (60/100)
-- **Reason:** Topic classifier with public attention: Foundational advances
-- **Tags:** Foundational advances
-- **Abstract summary:** Large-scale localization and mapping with monocular SLAM inherently suffers from accumulated drift and scale ambiguity without loop closures, while localization against pre-built 3D maps is prohibitively expensive to scale. In this paper, we introduce MoM, a framework that leverages standard-definition 2D street maps as a universal geometric and metric prior to ground 3D reconstruction. At its core, it is a multi-...
-
-### [Auto-Research Agent on MSA Organization to Improve Protein-Protein Complex Structure Prediction](https://arxiv.org/abs/2611.03183v2)
-
-- **Authors:** Zilu Zhang, Jing Bao, Lifeng Qiao, Sheng Xu, Qiantai Feng, Siqi Sun, et al.
-- **Date:** 2026-11-02
-- **Source:** arxiv
-- **Relevance:** relevant (28/100)
-- **Reason:** Does not clearly address persistent memory for LLM agents.
-- **Tags:** deep-research
-- **Abstract summary:** Protein-complex structure prediction with AlphaFold 3 depends on MSA content, depth, and cross-chain pairing. Current pipelines apply uniform recipes, typically maximizing depth and pairing by species, yet even whether cross-chain pairing helps AF3 remains contested. We show that the value of both depth and pairing is strongly target-dependent, so no single recipe is optimal across interfaces. We introduce an auto...
-
-### [Can We Stop the Backtest Yet? Anytime-Valid Promotion Tests for Adaptive Financial Research Agents](https://arxiv.org/abs/2611.03384v1)
-
-- **Authors:** Eric Benhamou, Jean-Jacques Ohana, Beatrice Guez, Ethan Setrouk, Chamyl Saadi, Thomas Jacquot
-- **Date:** 2026-11-02
-- **Source:** arxiv
-- **Relevance:** relevant (28/100)
-- **Reason:** Does not clearly address persistent memory for LLM agents.
-- **Tags:** deep-research
-- **Abstract summary:** Financial research agents can generate and monitor trading rules faster than a human can document the resulting selection process. Candidates appear at data-dependent times, weak rules are abandoned, and promising ones are watched until they cross a reporting threshold. We introduce PROMOTE, a protocol that assigns...
-
-### [DR Pixel: Page-Native Deep Research with Vision-Language Models](https://arxiv.org/abs/2611.03097v1)
-
-- **Authors:** Tiansheng Hu, Yichuan Wang, James V. Talwar, Nicholas Tomlin, Chen Zhao, Sewon Min
-- **Date:** 2026-11-02
-- **Source:** arxiv
-- **Relevance:** relevant (28/100)
-- **Reason:** Does not clearly address persistent memory for LLM agents.
-- **Tags:** deep-research
-- **Abstract summary:** Complex documents such as scientific papers contain rich information in tables, figures, and equations; however, existing deep research (DR) agents typically reduce papers to OCR-extracted text. We instead ask whether vision-language models (VLMs) can enable page-native deep research: directly retrieving and reasoni...
-
-### [DR Pixel: Page-Native Deep Research with Vision-Language Models](https://arxiv.org/abs/2611.03097v1)
-
-- **Authors:** Tiansheng Hu, Yichuan Wang, James V. Talwar, Nicholas Tomlin, Chen Zhao, Sewon Min
-- **Date:** 2026-11-02
-- **Source:** openalex
-- **Relevance:** relevant (28/100)
-- **Reason:** Does not clearly address persistent memory for LLM agents.
-- **Tags:** deep-research
-- **Abstract summary:** Complex documents such as scientific papers contain rich information in tables, figures, and equations; however, existing deep research (DR) agents typically reduce papers to OCR-extracted text. We instead ask whether vision-language models (VLMs) can enable page-native deep research: directly retrieving and reasoning over rendered document page images. We introduce DR Pixel, the first open-source end-to-end multi...
-
-### [Event Memory and Narrative Dynamics: A Large Language Model Framework for Multidimensional State Spaces](https://arxiv.org/abs/2610.16971v2)
-
-- **Authors:** Joshua Sariñana
-- **Date:** 2026-09-30
-- **Source:** openalex
-- **Relevance:** relevant (28/100)
-- **Reason:** Does not clearly address persistent memory for LLM agents.
-- **Tags:** memory-types
-- **Abstract summary:** Studying event memory requires defining events and their relationships within remembered experience. Autobiographical narratives provide evidence of this organization, but their analytical units must first be established. This study introduces a large language model framework for constructing event representations from narratives and modeling their structure and dynamics with excerpt-level traceability. Explicit b...
-
-### [Optimize the Harness, Not the Model: Fitting a Minimal Agent to a Self-Hostable LLM for Investigative Analysis](https://arxiv.org/abs/2611.03434v1)
-
-- **Authors:** Shai Nahum Gefen, Vered Chassida, Dmitry Basin, Guy Feigenblat
-- **Date:** 2026-11-02
-- **Source:** arxiv
-- **Relevance:** relevant (28/100)
-- **Reason:** Does not clearly address persistent memory for LLM agents.
-- **Tags:** llm-agents, memory-policy
-- **Abstract summary:** Government intelligence teams need LLM agents that can analyze large, messy evidence collections, but security and cost constraints often rule out hosted frontier models and broad, hard-to-audit tool surfaces. We report CLEO: Constrained Loop for Environment Optimization, a method for fitting a minimal agent harness...
-
-### [Tree-Aware Posterior Distillation for Long-Horizon Agentic Reinforcement Learning](https://arxiv.org/abs/2610.23181v2)
-
-- **Authors:** Heming Zou, Qi Wang, Yixiu Mao, Yun Qu, Yuyi Guo, Zeyuan Liu, et al.
-- **Date:** 2026-10-16
-- **Source:** arxiv
-- **Relevance:** relevant (28/100)
-- **Reason:** Does not clearly address persistent memory for LLM agents.
-- **Tags:** deep-research
-- **Abstract summary:** Reinforcement learning with verifiable rewards has become a scalable post-training paradigm for large language models. However, training agents over long-horizon interactions presents two challenges: using only terminal rewards makes turn-level credit assignment sparse and high-variance, while sequential mini-batch updates on a fixed rollout batch introduce policy staleness as the current policy drifts from the be...
-
-### [Scalaris: A Scalable Enterprise Memory Architecture for Conversational AI Assistants](https://arxiv.org/abs/2611.02612v1)
-
-- **Authors:** Devarsh Gandhi, Sarthak Pawar, Hemprasad Badgujar, Vaibhav Rathore, Siddharth Sureka, Neha Bhargava
-- **Date:** 2026-11-02
-- **Source:** arxiv
-- **Relevance:** relevant (26/100)
-- **Reason:** Does not clearly address persistent memory for LLM agents.
-- **Tags:** benchmark
-- **Abstract summary:** Enterprise conversational systems require memory to personalize interactions, retain information across sessions, and maintain conversational coherence. At enterprise scale, however, memory must not only retrieve relevant information accurately but also provide it efficiently to the answer-generation model. Existing...
-
-### [Scalaris: A Scalable Enterprise Memory Architecture for Conversational AI Assistants](https://arxiv.org/abs/2611.02612v1)
-
-- **Authors:** Devarsh Gandhi, Sarthak Pawar, Hemprasad Badgujar, Vaibhav Rathore, Siddharth Sureka, Neha Bhargava
-- **Date:** 2026-11-02
-- **Source:** openalex
-- **Relevance:** relevant (26/100)
-- **Reason:** Does not clearly address persistent memory for LLM agents.
-- **Tags:** benchmark
-- **Abstract summary:** Enterprise conversational systems require memory to personalize interactions, retain information across sessions, and maintain conversational coherence. At enterprise scale, however, memory must not only retrieve relevant information accurately but also provide it efficiently to the answer-generation model. Existing memory systems face a trade-off between retrieval accuracy and context efficiency. Retrieving more...
-
-### [Action Verification through Conjecture and Refutation for Language Model Agents](https://arxiv.org/abs/2611.02950v1)
-
-- **Authors:** Minhyeon Oh, Chiyeong Heo, Geonwoo Noh, Hoyoung Kim, Jangwon Son, Jungseul Ok
-- **Date:** 2026-11-02
-- **Source:** arxiv
-- **Relevance:** relevant (20/100)
-- **Reason:** Peripheral candidate: discusses agents, but not persistent agent memory.
-- **Tags:** llm-agents
-- **Abstract summary:** Language model agents increasingly act on users' behalf by manipulating external environments through tools, often from high-level instructions that leave critical task- and environment-specific context unstated. To prevent resulting misaligned actions, recent work verifies proposed actions before execution, largely...
-
-### [Action Verification through Conjecture and Refutation for Language Model Agents](https://arxiv.org/abs/2611.02950v1)
-
-- **Authors:** Minhyeon Oh, Chiyeong Heo, Geonwoo Noh, Hoyoung Kim, Jangwon Son, Jungseul Ok
-- **Date:** 2026-11-02
-- **Source:** openalex
-- **Relevance:** relevant (20/100)
-- **Reason:** Peripheral candidate: discusses agents, but not persistent agent memory.
-- **Tags:** llm-agents
-- **Abstract summary:** Language model agents increasingly act on users' behalf by manipulating external environments through tools, often from high-level instructions that leave critical task- and environment-specific context unstated. To prevent resulting misaligned actions, recent work verifies proposed actions before execution, largely by establishing whether the conditions supporting them hold. We argue that this confirmation-orient...
-
-### [ACTOR: Action-Centered Temporal Organization for Literary Role-Playing Agents](https://arxiv.org/abs/2611.03184v1)
-
-- **Authors:** Yuxiang Gao, Tianjie Ju, Zheng Wu, Zongru Wu, Hao Fei
-- **Date:** 2026-11-02
-- **Source:** arxiv
-- **Relevance:** relevant (20/100)
-- **Reason:** Peripheral candidate: discusses agents, but not persistent agent memory.
-- **Tags:** untagged
-- **Abstract summary:** Large language agents for literary role-playing are typically modeled around dialogue generation, leaving characters' non-dialogue behaviors and their dynamic evolution over story time underrepresented. In this paper, we propose ACTOR (Action-Centered Temporal Organization for Literary Role-Playing Agents), an autom...
-
-### [Adaptive Localization of Knowledge Negation for Continual LLM Unlearning](https://arxiv.org/abs/2611.02620v1)
-
-- **Authors:** Abudukelimu Wuerkaixi, Qizhou Wang, Sen Cui, Wutong Xu, Bo Han, Gang Niu, et al.
-- **Date:** 2026-11-02
-- **Source:** arxiv
-- **Relevance:** relevant (20/100)
-- **Reason:** Peripheral candidate: discusses agents, but not persistent agent memory.
-- **Tags:** untagged
-- **Abstract summary:** With the growing deployment of large language models (LLMs) across diverse domains, concerns regarding their safety have grown substantially. LLM unlearning has emerged as a pivotal approach to removing harmful or unlawful content while maintaining utility. Despite increasing interest, the challenges of continual un...
-
-### [AgentTell: Behavioural Side-Channel Leakage in Browser-Use Agents](https://arxiv.org/abs/2609.32915v2)
-
-- **Authors:** Asif Shahriar, Md Nafiu Rahman, Sadif Ahmed, Farig Sadeque, Md Rizwan Parvez
-- **Date:** 2026-09-26
-- **Source:** arxiv
-- **Relevance:** relevant (20/100)
-- **Reason:** Peripheral candidate: discusses agents, but not persistent agent memory.
-- **Tags:** untagged
-- **Abstract summary:** Browser-use agents often carry information in their context as they move between websites. While it may be necessary for task completion, it also creates a privacy risk, especially when the information contains a private fact regarding the user. For example, an agent may learn a user's affiliation after reading a membership record. If it later selects a registration option specific to that affiliation on another w...
-
-### [An Axiomatic Framework for Reinforcement Learning in Open Multi-Agent Systems](https://arxiv.org/abs/2611.03301v3)
-
-- **Authors:** Jianhong Wang, Yang Li, Samuel Kaski, Jonathan Lawry
-- **Date:** 2026-11-02
-- **Source:** arxiv
-- **Relevance:** relevant (20/100)
-- **Reason:** Peripheral candidate: discusses agents, but not persistent agent memory.
-- **Tags:** untagged
-- **Abstract summary:** Open multi-agent systems, where only a subset of agents are controllable, are central to real-world domains such as smart grids, yet lack a principled foundation for reinforcement learning algorithm design. We study this setting through n-agent ad hoc teamwork (NAHT), a recent framework for learning in open multi-agent environments. We propose an axiomatic framework that derives value function learning from the Sh...
-
-### [An Experimental Study of Hybrid Retrieval, NLI and Open-source LLMs for Scientific Claim Verification](https://arxiv.org/abs/2611.03093v2)
-
-- **Authors:** Lakshmi Narayanan P, Narenkarthik K, Naren Kumar C
-- **Date:** 2026-11-02
-- **Source:** arxiv
-- **Relevance:** relevant (20/100)
-- **Reason:** Peripheral candidate: discusses agents, but not persistent agent memory.
-- **Tags:** untagged
-- **Abstract summary:** Claim verification is the task of deciding whether a source text supports a claim, contradicts it, or lacks sufficient evidence. Natural Language Inference (NLI) models can judge whether a single sentence supports or contradicts a claim, but they struggle when the evidence is spread across several sentences. Conversely, Large Language Models (LLMs) can reason across sentences, but may draw conclusions the text doe...
-
-### [Avatar Intelligence: Amplifying Human Agency Through Persistent Personal Agents](https://arxiv.org/abs/2611.03092v1)
-
-- **Authors:** Zheng Wu, Xinbei Ma, Yao Yao, Zhaoyuan Huang, Haowen Hu, Yijie Lu, et al.
-- **Date:** 2026-11-02
-- **Source:** arxiv
-- **Relevance:** relevant (20/100)
-- **Reason:** Peripheral candidate: discusses agents, but not persistent agent memory.
-- **Tags:** untagged
-- **Abstract summary:** Personal AI agents are increasingly capable of handling long-horizon tasks across applications, yet users often need to invest substantial effort in specifying goals, resolving ambiguity, and verifying outcomes. We argue that progress should be measured by how effectively agents amplify human agency: enabling people...
-
-### [Axion 1.0: Open Agent Foundation Models, Simplified](https://arxiv.org/abs/2611.03233v3)
-
-- **Authors:** Yuqi Jia, Yunjie Tian, Jiayu Zheng, Yijun Liang, Jingchen Sun, Mengyu Zhao, et al.
-- **Date:** 2026-11-02
-- **Source:** arxiv
-- **Relevance:** relevant (20/100)
-- **Reason:** Peripheral candidate: discusses agents, but not persistent agent memory.
-- **Tags:** untagged
-- **Abstract summary:** We introduce Axion 1.0, a fully open agent foundation model that combines strong and broad agentic capabilities with a remarkably simple training recipe. Axion 1.0 is trained in only three stages: two lightweight supervised fine-tuning stages followed by reinforcement learning, without dedicated mid-training, direct preference optimization (DPO), or on-policy distillation (OPD). The first SFT stage develops strong...
-
-### [Bernoulli On-Policy Distillation: Don't Ignore High-Confidence Student Tokens](https://arxiv.org/abs/2611.02093v1)
-
-- **Authors:** Mingyu Cao, Yaokai Jin, Shiwei Liu, Lu Yin
-- **Date:** 2026-11-01
-- **Source:** openalex
-- **Relevance:** relevant (20/100)
-- **Reason:** Peripheral candidate: discusses agents, but not persistent agent memory.
-- **Tags:** untagged
-- **Abstract summary:** On-policy distillation (OPD) trains a student language model on its own trajectories using token-level supervision from a stronger teacher. We show that standard sampled reverse-KL OPD systematically suppresses updates to high-confidence tokens, such that their weak gradient contribution does not necessarily imply weak or uninformative teacher supervision. We introduce Bernoulli On-Policy Distillation (Bernoulli O...
-
-### [BLPO: Beyond-Local Policy Optimization for Long-Horizon LLM Agents](https://arxiv.org/abs/2611.03005v2)
-
-- **Authors:** Xuanren Chen, Chongyang Tao, Wenpeng Hu, Yong Wang, Bo Deng, Xinlei Zheng, et al.
-- **Date:** 2026-11-02
-- **Source:** arxiv
-- **Relevance:** relevant (20/100)
-- **Reason:** Peripheral candidate: discusses agents, but not persistent agent memory.
-- **Tags:** llm-agents
-- **Abstract summary:** Long-horizon tasks require large language model (LLM) agents to coordinate interdependent actions, a capability central to automating complex workflows. Stepwise group-based reinforcement learning provides finer credit than trajectory-level supervision, but reliable comparisons must account for differences in interaction history. Enforcing this consistency within the limited rollouts of each task can leave insuffi...
-
-### [Can Coding Agents Sustain Continual Evolution without Forgetting?](https://arxiv.org/abs/2611.03219v1)
-
-- **Authors:** Shangziqi Zhao, Yitong Zhang, Jia Li
-- **Date:** 2026-11-02
-- **Source:** arxiv
-- **Relevance:** relevant (20/100)
-- **Reason:** Peripheral candidate: discusses agents, but not persistent agent memory.
-- **Tags:** untagged
-- **Abstract summary:** Recently, harness self-evolution has emerged as an important paradigm for improving agent performance. Prior studies show that evolving the agent harness can effectively enhance agent capabilities without modifying the foundation model's parameters. We find that existing approaches largely study agent evolution on a...
-
-### [Can image generation help visual reasoning? An empirical study](https://arxiv.org/abs/2611.34935v2)
-
-- **Authors:** Xueyang Yu, Yifan Jing, Taiming Lu, Linrong Cai, Zhipeng Cai, Yunyang Xiong, et al.
-- **Date:** 2026-11-25
-- **Source:** arxiv
-- **Relevance:** relevant (20/100)
-- **Reason:** Peripheral candidate: discusses agents, but not persistent agent memory.
-- **Tags:** untagged
-- **Abstract summary:** Language models think in words; then multimodal models might think in images. So we build a pipeline: when a model is given a visual question, it prompts an image generator and uses its output as an additional context to answer. Yet, for both vision-language and unified models, reasoning with image generation generally reduces accuracy. Compared with reasoning in text, mean accuracy drops 3.7 percentage points, wi...
-
-### [Can Large Language Model Agents Learn by Watching Tutorial Videos?](https://arxiv.org/abs/2611.01460v1)
-
-- **Authors:** Haoyu Zhao, Zafeirios Fountas, Jun Wang
-- **Date:** 2026-11-01
-- **Source:** arxiv
-- **Relevance:** relevant (20/100)
-- **Reason:** Peripheral candidate: discusses agents, but not persistent agent memory.
-- **Tags:** llm-agents
-- **Abstract summary:** Humans continuously acquire knowledge from carefully crafted materials such as books and tutorial videos, carrying that understanding into future tasks. Millions of such instructional videos are uploaded online every day, yet LLM agents remain unable to exploit this ever-expanding wealth of human teaching. Their cap...
-
-### [Can Large Language Model Agents Learn by Watching Tutorial Videos?](https://arxiv.org/abs/2611.01460v1)
-
-- **Authors:** Haoyu Zhao, Zafeirios Fountas, Jun Wang
-- **Date:** 2026-11-01
-- **Source:** openalex
-- **Relevance:** relevant (20/100)
-- **Reason:** Peripheral candidate: discusses agents, but not persistent agent memory.
-- **Tags:** llm-agents
-- **Abstract summary:** Humans continuously acquire knowledge from carefully crafted materials such as books and tutorial videos, carrying that understanding into future tasks. Millions of such instructional videos are uploaded online every day, yet LLM agents remain unable to exploit this ever-expanding wealth of human teaching. Their capabilities are frozen after training, while parameter updates at scale remain prohibitively expensive...
-
-### [Can LLM Agents Be Forward-Deployed Engineers? Requirement Discovery and Delivery for Enterprise Text-to-SQL](https://arxiv.org/abs/2611.03551v1)
-
-- **Authors:** Marianne Menglin Liu, Rongguang Wang, Zheng Wang, Yewen Wang, Leonid Boytsov, Tao Sheng, et al.
-- **Date:** 2026-11-02
-- **Source:** arxiv
-- **Relevance:** relevant (20/100)
-- **Reason:** Peripheral candidate: discusses agents, but not persistent agent memory.
-- **Tags:** llm-agents
-- **Abstract summary:** LLM coding agents can increasingly automate model post-training, but whether they can act as forward-deployed engineer (FDE) agents, discovering customer requirements and turning them into deployment decisions, remains unclear. We study this on a real enterprise text-to-SQL engagement: a simulated customer, grounded...
-
-### [CAREFUL-Bench: Effect-Aware, Judge-Free Evaluation of Multi-Turn LLM Function Calling](https://arxiv.org/abs/2611.02978v2)
-
-- **Authors:** Alexander Kovalenko, Artem Redchych
-- **Date:** 2026-11-02
-- **Source:** arxiv
-- **Relevance:** relevant (20/100)
-- **Reason:** Peripheral candidate: discusses agents, but not persistent agent memory.
-- **Tags:** untagged
-- **Abstract summary:** The multi-turn checker of the Berkeley Function Calling Leaderboard (BFCL) checks only the final state of a simulated service, never the calls that produced it. Extra calls cost nothing, no function doc says what a function does, and the scripted user never answers a proposal, so a model that asks before deleting or paying fails the turn; 322 of the 734 reference turns in the base category act destructively withou...
-
-### [Controlling Sharpening in LLM Post-Training](https://arxiv.org/abs/2611.03146v1)
-
-- **Authors:** Simon Matrenok, Nicolas Menet, Nicolas Flammarion, Andreas Krause
-- **Date:** 2026-11-02
-- **Source:** arxiv
-- **Relevance:** relevant (20/100)
-- **Reason:** Peripheral candidate: discusses agents, but not persistent agent memory.
-- **Tags:** untagged
-- **Abstract summary:** LLM post-training via reinforcement learning has shown consistent improvements in accuracy at the cost of reducing behavioral coverage - a phenomenon known as sharpening that can stall progress on difficult tasks. Repeated sampling objectives such as $\mathrm{pass@k}$ and $\mathrm{max@k}$ are known to mitigate sharp...
-
-### [CUA-Master: Scaling Computer-use Agents through Open-World Recursive Improvements](https://arxiv.org/abs/2611.03126v1)
-
-- **Authors:** Xinlei Yu, Gen Li, Ji Zhao, Zhangquan Chen, Congcong Wang, Shuai Dong, et al.
-- **Date:** 2026-11-02
-- **Source:** arxiv
-- **Relevance:** relevant (20/100)
-- **Reason:** Peripheral candidate: discusses agents, but not persistent agent memory.
-- **Tags:** untagged
-- **Abstract summary:** Despite recent advances in CUAs, their development remains constrained by the limited diversity, controllability, and reliability of interaction data. Moreover, conventional optimization pipelines lack iterative feedback, while existing recursive improvement approaches often rely on self-generated experiences, limit...
-
-### [Decision Transformer with Task-Aware Representations for Offline Meta-Reinforcement Learning](https://arxiv.org/abs/2611.04010v1)
-
-- **Authors:** Xinbo Zhao, Yuhang Liu, Xin Zhang, Lei Le, Zhaohan Xi, Yingxue Zhang
-- **Date:** 2026-11-02
-- **Source:** arxiv
-- **Relevance:** relevant (20/100)
-- **Reason:** Peripheral candidate: discusses agents, but not persistent agent memory.
-- **Tags:** untagged
-- **Abstract summary:** To enable effective generalization in offline meta-RL, it is essential to accurately infer the underlying task through latent task representations, which provide a compact and transferable summary of task-specific characteristics for guiding policy generation. In this paper, we propose Contrastive Task-Aware Decisio...
-
-### [DeliverBench: Benchmarking AI Agents on Delivering Realistic Multi-Stage Professional Projects](https://arxiv.org/abs/2611.03412v3)
-
-- **Authors:** Yumou Liu, Mingju Chen, Zhoufutu Wen, Qianyu Yang, Zijie Wang, Sihan Chen, et al.
-- **Date:** 2026-11-02
-- **Source:** arxiv
-- **Relevance:** relevant (20/100)
-- **Reason:** Peripheral candidate: discusses agents, but not persistent agent memory.
-- **Tags:** llm-agents
-- **Abstract summary:** LLM agents are judged by what they deliver, and in professional work what gets delivered is a project, not a task. A project pays off only if the whole package holds together, and one weak part can limit the value of the rest. Yet existing benchmarks mostly test agents on one task at a time, leaving a gap between the capability we measure and the outcome that makes agents useful. To address this gap, we introduce...
-
-### [DevicesWorld: Benchmarking Cross-Device Agents in Heterogeneous Environments](https://arxiv.org/abs/2607.13465v2)
-
-- **Authors:** Huatao Li, Xinwei Geng, Yuheng Wang, Runde Yang, Hantao Chen, Xiaoyu Bian, et al.
-- **Date:** 2026-07-15
-- **Source:** arxiv
-- **Relevance:** relevant (20/100)
-- **Reason:** Peripheral candidate: discusses agents, but not persistent agent memory.
-- **Tags:** untagged
-- **Abstract summary:** Many real-world tasks require coordination among multiple independent devices, but existing device-control benchmarks primarily focus on a single interactive environment. Large-scale executable benchmarks for evaluating such cross-device coordination remain scarce. We introduce DevicesWorld, a large-scale executable benchmark for cross-device coordination in heterogeneous environments, comprising 5,894 tasks acros...
-
-### [DiabAgent: Toward Agentic Physiological Control](https://arxiv.org/abs/2611.03601v2)
-
-- **Authors:** Chengxi Li, Shaoxuan Li, Deyao Hong, Qingle Liu, Yi Huang, Puheng Bian, et al.
-- **Date:** 2026-11-02
-- **Source:** arxiv
-- **Relevance:** relevant (20/100)
-- **Reason:** Peripheral candidate: discusses agents, but not persistent agent memory.
-- **Tags:** untagged
-- **Abstract summary:** As pretraining scales, medical language models have advanced rapidly in clinical question answering. Their ability to achieve effective physiological control through sustained intervention still lacks systematic quantitative evaluation. Type 1 diabetes provides a concrete setting: impaired insulin secretion creates dependence on exogenous insulin, with dosing continually adjusted using information about meals, exe...
-
-### [DistDebug-Bench: Can LLM Agents Diagnose Bugs in Distributed Systems?](https://arxiv.org/abs/2611.03523v2)
-
-- **Authors:** Yuxuan Jiang, Chenglin Liu, John Rose, Mason Miller, Ruthesh Thavamani, Juntao Wu, et al.
-- **Date:** 2026-11-02
-- **Source:** arxiv
-- **Relevance:** relevant (20/100)
-- **Reason:** Peripheral candidate: discusses agents, but not persistent agent memory.
-- **Tags:** llm-agents
-- **Abstract summary:** LLM agents show strong potential in software engineering tasks such as competitive programming and code synthesis. Existing benchmarks, however, largely focus on small-scale settings such as self-contained Python modules, leaving distributed systems, an essential class of production software, under-examined. We introduce DistDebug-Bench, a benchmark for evaluating agents' ability to diagnose complex-system failure...
-
-### [Do Agent Benchmarks Do What They Say? An Executable-Contract Audit of Tool-Using Agent Environments](https://arxiv.org/abs/2609.37315v2)
-
-- **Authors:** Rohith Reddy Bellibatlu, Zichong Wang, Anyu Pan, Wenbin Zhang
-- **Date:** 2026-09-29
-- **Source:** arxiv
-- **Relevance:** relevant (20/100)
-- **Reason:** Peripheral candidate: discusses agents, but not persistent agent memory.
-- **Tags:** untagged
-- **Abstract summary:** Large language model (LLM) agents are increasingly entering high-stakes domains such as healthcare, where reliable evaluation is essential for assessing their capabilities and safety. Existing agent benchmarks typically assume that simulated tools faithfully execute the operations described in their interfaces. However, violations of this assumption can undermine evaluation validity by allowing agents to receive c...
-
-### [Do agents need to sleep?](https://arxiv.org/abs/2611.02216v2)
-
-- **Authors:** Ido Haber, Giulio Tononi
-- **Date:** 2026-11-01
-- **Source:** arxiv
-- **Relevance:** relevant (20/100)
-- **Reason:** Peripheral candidate: discusses agents, but not persistent agent memory.
-- **Tags:** untagged
-- **Abstract summary:** LLM-based agents, which increasingly operate persistently across sessions and accumulate memory through interaction, already exhibit the familiar symptoms of unchecked plasticity: semantic drift, degraded retrieval precision, propagation of stored errors, and saturation of memory capacity. Drawing on the selectionis...
-
-### [Do agents need to sleep?](https://arxiv.org/abs/2611.02216v2)
-
-- **Authors:** Ido Haber, Giulio Tononi
-- **Date:** 2026-11-01
-- **Source:** openalex
-- **Relevance:** relevant (20/100)
-- **Reason:** Peripheral candidate: discusses agents, but not persistent agent memory.
-- **Tags:** untagged
-- **Abstract summary:** LLM-based agents, which increasingly operate persistently across sessions and accumulate memory through interaction, already exhibit the familiar symptoms of unchecked plasticity: semantic drift, degraded retrieval precision, propagation of stored errors, and saturation of memory capacity. Drawing on the selectionist "ringing, resonance and renormalization" (RRR) account of sleep, we propose that each of its three...
-
-### [Do Agents Still Follow the Rules? Benchmarking Rule Compliance under Agent Context Compaction](https://arxiv.org/abs/2611.03223v1)
-
-- **Authors:** Yiwei Zha, Qingyu Meng, Herbert Bos, Min Chen
-- **Date:** 2026-11-02
-- **Source:** arxiv
-- **Relevance:** relevant (20/100)
-- **Reason:** Peripheral candidate: discusses agents, but not persistent agent memory.
-- **Tags:** llm-agents
-- **Abstract summary:** LLM agents compact long histories to fit their context windows, but the compacted context must still carry the operating rules that govern later actions. Prior work shows that violations rise after compaction, but measures compliance outside a complete agent harness and does not identify where each violation comes f...
-
-### [Do Embodied VLMs Actually Use Their Scene-Graph Memory?](https://arxiv.org/abs/2611.02056v1)
-
-- **Authors:** Shubh Garg, Divyansh Pandey, Vedant Khandelwal, Niyati Rawal, Amit Sheth
-- **Date:** 2026-11-01
-- **Source:** arxiv
-- **Relevance:** relevant (20/100)
-- **Reason:** Peripheral candidate: discusses agents, but not persistent agent memory.
-- **Tags:** untagged
-- **Abstract summary:** Embodied agents that answer questions about their route need a memory of what they saw, and scene graphs are a natural form for it. A vision-language model (VLM) can receive such a graph as text or through a graph encoder, but accuracy alone cannot show whether the graph holds the episode's facts, reaches the model,...
-
-### [Do Embodied VLMs Actually Use Their Scene-Graph Memory?](https://arxiv.org/abs/2611.02056v1)
-
-- **Authors:** Shubh Garg, Divyansh Pandey, Vedant Khandelwal, Niyati Rawal, Amit Sheth
-- **Date:** 2026-11-01
-- **Source:** openalex
-- **Relevance:** relevant (20/100)
-- **Reason:** Peripheral candidate: discusses agents, but not persistent agent memory.
-- **Tags:** untagged
-- **Abstract summary:** Embodied agents that answer questions about their route need a memory of what they saw, and scene graphs are a natural form for it. A vision-language model (VLM) can receive such a graph as text or through a graph encoder, but accuracy alone cannot show whether the graph holds the episode's facts, reaches the model, or is actually relied on. In this diagnostic study, we introduce a graph-swap test for the last of...
-
-### [Dory1.0-4B: A Looped Normalized-GPT](https://arxiv.org/abs/2611.03998v1)
-
-- **Authors:** Maxim Fishman, Simeng Sun, Shantanu Acharya, Faisal Ladhak, Brian Chmiel, Santiago Akle Serano, et al.
-- **Date:** 2026-11-02
-- **Source:** arxiv
-- **Relevance:** relevant (20/100)
-- **Reason:** Peripheral candidate: discusses agents, but not persistent agent memory.
-- **Tags:** untagged
-- **Abstract summary:** We introduce Dory1.0-4B, a 4-billion-parameter looped (latent-recurrent) language model with elastic depth: a single checkpoint serves different inference compute budgets. Dory1.0-4B is built on a normalized Transformer (nGPT) backbone with interleaved sliding-window and full-attention layers, organized into an inpu...
-
-### [El Agente Fármaco: A Scalable AI Scientist for Drug Discovery](https://arxiv.org/abs/2611.03832v1)
-
-- **Authors:** Marcel Müller, Mohammad Ghazi Vakili, Yoshihiro Ogura, Ella Ashoori, Shimeng Wang, Alessandro S. Nascimento, et al.
-- **Date:** 2026-11-02
-- **Source:** arxiv
-- **Relevance:** relevant (20/100)
-- **Reason:** Peripheral candidate: discusses agents, but not persistent agent memory.
-- **Tags:** untagged
-- **Abstract summary:** Computational drug discovery offers a growing range of tools for proposing and evaluating molecules, but combining them and deciding what to do next still requires substantial expert effort. Here, we introduce El Agente Fármaco, an AI scientist that uses modern large language model (LLM) technology to turn discovery...
-
-### [Evolving Memory, Learning to Meta-Control: Test-Time Adaptation for Experience-augmented LLM Agents](https://arxiv.org/abs/2611.01747v1)
-
-- **Authors:** Zeyuan Zhao, Yuanyuan Shi, Peng Yu, Lingyue Fu, Shao Zhang, Ying Wen
-- **Date:** 2026-11-01
-- **Source:** arxiv
-- **Relevance:** relevant (20/100)
-- **Reason:** Peripheral candidate: discusses agents, but not persistent agent memory.
-- **Tags:** llm-agents
-- **Abstract summary:** Self-evolving agents accumulate experience from task streams, but existing frameworks typically rely on fixed pipelines to retrieve and utilize this experience, neglecting when and how to deploy it. We introduce Online Meta-Control of Experience (OMCE), a framework that updates experience memory and learns a meta-co...
-
-### [Evolving Memory, Learning to Meta-Control: Test-Time Adaptation for Experience-augmented LLM Agents](https://arxiv.org/abs/2611.01747v1)
-
-- **Authors:** Zeyuan Zhao, Yuanyuan Shi, Peng Yu, Lingyue Fu, Shao Zhang, Ying Wen
-- **Date:** 2026-11-01
-- **Source:** openalex
-- **Relevance:** relevant (20/100)
-- **Reason:** Peripheral candidate: discusses agents, but not persistent agent memory.
-- **Tags:** llm-agents
-- **Abstract summary:** Self-evolving agents accumulate experience from task streams, but existing frameworks typically rely on fixed pipelines to retrieve and utilize this experience, neglecting when and how to deploy it. We introduce Online Meta-Control of Experience (OMCE), a framework that updates experience memory and learns a meta-control policy from task feedback during test-time adaptation. OMCE employs a lightweight contextual-b...
-
-### [FedReady: Bounded Agents for Federation Formation](https://arxiv.org/abs/2611.03586v1)
-
-- **Authors:** Ziyue Xu, Holger R. Roth, Chester Chen, Peter Cnudde
-- **Date:** 2026-11-02
-- **Source:** arxiv
-- **Relevance:** relevant (20/100)
-- **Reason:** Peripheral candidate: discusses agents, but not persistent agent memory.
-- **Tags:** llm-agents
-- **Abstract summary:** Federated learning (FL) runtimes standardize aggregation and deployment, but each new study still requires federation formation: selecting task-eligible sites and preparing their local data and task code for federated training or analysis. This preparation recurs when the target changes, while raw records and site-p...
-
-### [Four Bridges: Measuring Deception Propensity in a Multi-Agent Game](https://arxiv.org/abs/2611.03600v1)
-
-- **Authors:** Raphael Casey, Michael Simeone, Alberto Tosato, Florian Ernst, Kemal El Moujahid, James Tamplin, et al.
-- **Date:** 2026-11-02
-- **Source:** arxiv
-- **Relevance:** relevant (20/100)
-- **Reason:** Peripheral candidate: discusses agents, but not persistent agent memory.
-- **Tags:** untagged
-- **Abstract summary:** AI agents are increasingly deployed in settings where they interact and coordinate with other agents, yet honesty is mostly measured in single-turn, single-agent benchmarks that pressure the model to deceive. We study deception that emerges in multi-agent interaction without any instruction to deceive. We introduce...
-
-### [From Local Skills to Long-Horizon Web Tasks: Progressive Skill Exploration for LLM Web Agents](https://arxiv.org/abs/2611.03116v1)
-
-- **Authors:** Xueyang Feng, Xiaohe Bo, Xu Chen, Quanyu Dai, Feng Wen
-- **Date:** 2026-11-02
-- **Source:** arxiv
-- **Relevance:** relevant (20/100)
-- **Reason:** Peripheral candidate: discusses agents, but not persistent agent memory.
-- **Tags:** untagged
-- **Abstract summary:** Large language models (LLMs) are driving autonomous agents toward real-world environments, with the Web emerging as one of the most representative interaction scenarios. However, training Web agents with naive exploration remains challenging: successful trajectories are rare, and the sparse terminal rewards make it...
-
-### [GeoGuesser Bench: Benchmarking Vision-Language Agents on Interactive Geolocation](https://arxiv.org/abs/2611.02698v1)
-
-- **Authors:** Huanzhi Mao, Yichuan Wang, Michael Koo, Wenyuan Huang, Huy Doan, Jinghan Xia, et al.
-- **Date:** 2026-11-02
-- **Source:** arxiv
-- **Relevance:** relevant (20/100)
-- **Reason:** Peripheral candidate: discusses agents, but not persistent agent memory.
-- **Tags:** untagged
-- **Abstract summary:** Vision-language model (VLM) agents that act in the open world need two abilities: world knowledge to interpret what they see, and exploration to find what they cannot yet see. We study how agents combine the two through interactive visual geolocation. GeoGuesser Bench contains 282 tasks in an offline Street View env...
-
-### [GeoGuesser Bench: Benchmarking Vision-Language Agents on Interactive Geolocation](https://arxiv.org/abs/2611.02698v1)
-
-- **Authors:** Huanzhi Mao, Yichuan Wang, Michael Koo, Wenyuan Huang, Huy Doan, Jinghan Xia, et al.
-- **Date:** 2026-11-02
-- **Source:** openalex
-- **Relevance:** relevant (20/100)
-- **Reason:** Peripheral candidate: discusses agents, but not persistent agent memory.
-- **Tags:** untagged
-- **Abstract summary:** Vision-language model (VLM) agents that act in the open world need two abilities: world knowledge to interpret what they see, and exploration to find what they cannot yet see. We study how agents combine the two through interactive visual geolocation. GeoGuesser Bench contains 282 tasks in an offline Street View environment where agents rotate, zoom, and move between real panoramas. Its three task types shift the...
-
-### [Harder Than the Task: From Technical to Organizational Difficulty in AI Benchmarking](https://arxiv.org/abs/2611.03494v1)
-
-- **Authors:** Victor Barres, Aden Barton, Nicolai J. Foss, Henrik M. Nielsen
-- **Date:** 2026-11-02
-- **Source:** arxiv
-- **Relevance:** relevant (20/100)
-- **Reason:** Peripheral candidate: discusses agents, but not persistent agent memory.
-- **Tags:** untagged
-- **Abstract summary:** AI benchmarks have made remarkable progress in measuring the ability of AI systems to perform increasingly demanding cognitive and technical tasks. Yet, many of these benchmarks treat technical tasks as the unit of analysis, while much economically valuable work takes place within organizations, where tasks are embe...
-
-### [Harness Engineering in LLM Tool Use via Agent-Native Reusable Tool Primitives](https://arxiv.org/abs/2609.01736v2)
-
-- **Authors:** Haibo Jin, Suijin Wang, Xucheng Yu, Haojing Luo, Haohan Wang
-- **Date:** 2026-09-01
-- **Source:** arxiv
-- **Relevance:** relevant (20/100)
-- **Reason:** Peripheral candidate: discusses agents, but not persistent agent memory.
-- **Tags:** untagged
-- **Abstract summary:** Large language models (LLMs) augmented with external tools have demonstrated remarkable capability in solving complex real-world tasks. However, existing approaches suffer from two key challenges: brittle multi-step and multi-turn reasoning caused by incompatible tool output types and API schemas, and performance degradation under large tool catalogues. To address these, we introduce \textbf{Tool Primitives}, a de...
-
-### [Hindsight Credit Assignment over Trees for Agentic RL](https://arxiv.org/abs/2611.02706v1)
-
-- **Authors:** Penghong Zhao, Yihao Chen, Maoheng Yuan, Yunjian Zhang, Abudukelimu Wuerkaixi, Haoran Xu, et al.
-- **Date:** 2026-11-02
-- **Source:** arxiv
-- **Relevance:** relevant (20/100)
-- **Reason:** Peripheral candidate: discusses agents, but not persistent agent memory.
-- **Tags:** llm-agents
-- **Abstract summary:** Reinforcement learning for long-horizon LLM agents faces a fundamental dilemma: successful experiences are essential for policy improvement, yet limited policy capabilities make such experiences difficult to discover. Sparse outcome rewards compound this challenge, leaving sampled trajectories with little relative f...
-
-### [HLSClaw: Bringing Vibe Coding to High-Level Synthesis through Skill-Based Agentic Harness](https://arxiv.org/abs/2611.02784v2)
-
-- **Authors:** Jinming Ge, Shang Liu, Jiawei Liang, Shangkun Li, Afzal Ahmad, Jiang Xu, et al.
-- **Date:** 2026-11-02
-- **Source:** arxiv
-- **Relevance:** relevant (20/100)
-- **Reason:** Peripheral candidate: discusses agents, but not persistent agent memory.
-- **Tags:** llm-agents
-- **Abstract summary:** LLM agents are rapidly shifting software development toward intent-driven \emph{vibe coding}, yet their effectiveness drops sharply in high-level synthesis (HLS), where code optimization must jointly consider design structure, directive search, and downstream hardware constraints. Existing HLS optimization approaches, including both heuristic-based methods and recent LLM-assisted pipelines, typically operate at fi...
-
-### [IdeaTaste: Do LLMs Share the Research Taste of Human Researchers?](https://arxiv.org/abs/2611.03424v1)
-
-- **Authors:** Shanshan Zhong, Chen Xu, Jingjie Ning, Zhengzhong Liu, Aviral Kumar, Chenyan Xiong
-- **Date:** 2026-11-02
-- **Source:** arxiv
-- **Relevance:** relevant (20/100)
-- **Reason:** Peripheral candidate: discusses agents, but not persistent agent memory.
-- **Tags:** llm-agents
-- **Abstract summary:** Research taste, the judgment of what to read, which problems to pursue, and which methods to try, increasingly shapes the work of AI scientists, yet it remains far less understood than their ability to execute research. We introduce IdeaTaste, a benchmark that scores an LLM by how closely the research proposals it w...
-
-### [Just-in-Time Skill Retrieval via Long-Horizon State Tracking](https://arxiv.org/abs/2611.01701v1)
-
-- **Authors:** Xin Lin, Ziheng Wang, Zerui Chen, Jiayao Ma, Zhimin Wei, Bingshuai Liu, et al.
-- **Date:** 2026-11-01
-- **Source:** openalex
-- **Relevance:** relevant (20/100)
-- **Reason:** Peripheral candidate: discusses agents, but not persistent agent memory.
-- **Tags:** llm-agents
-- **Abstract summary:** Large language model (LLM) agents increasingly rely on external skill libraries to support complex task execution. However, determining which skills are needed remains challenging in long-horizon tasks. Existing methods typically select a fixed skill set before execution, implicitly assuming that a task's procedural requirements can be determined from its initial description. This assumption is restrictive for lon...
-
-### [Latent Harness: Compiling Agent Behaviors into Post-Block Activation Shifts](https://arxiv.org/abs/2611.01415v1)
-
-- **Authors:** Ran Li, Shimin Di, Zeyu Ren, Ling Yue, Jiachuan Wang, Lei Chen
-- **Date:** 2026-11-01
-- **Source:** arxiv
-- **Relevance:** relevant (20/100)
-- **Reason:** Peripheral candidate: discusses agents, but not persistent agent memory.
-- **Tags:** untagged
-- **Abstract summary:** Harness engineering and self-evolving agents improve language-model agents quickly, yet their gains live outside the model. The harness is re-sent and re-paid on every call, and the standard route to internalization is a weight update that is costly to iterate and fixed once merged. We propose compiling the harness...
-
-### [LUCA: A Synthetic World for Experimental Reasoning](https://arxiv.org/abs/2611.03100v4)
-
-- **Authors:** Anna Gogleva, Thomas Charman, Martin Balla, Karl Gemayel
-- **Date:** 2026-11-02
-- **Source:** arxiv
-- **Relevance:** relevant (20/100)
-- **Reason:** Peripheral candidate: discusses agents, but not persistent agent memory.
-- **Tags:** untagged
-- **Abstract summary:** An experimental agent can succeed for the wrong reasons. Evaluations, however, often focus on the outcome, not the experiments, evidence, and inferences that produced it. We introduce LUCA, a configurable synthetic world for evaluating this process under fully known ground truth. Agents learn unknown regulatory systems through budgeted experimentation, then predict unseen interventions, diagnose hidden faults, and...
-
-### [Math Foundation Formalization Agent: A General-Purpose Approach to Formalizing Mathematical Foundations](https://arxiv.org/abs/2611.02843v1)
-
-- **Authors:** Jiaxin Xie, Guowei Dou, Xiang Ji, Wensheng Yu
-- **Date:** 2026-11-02
-- **Source:** arxiv
-- **Relevance:** relevant (20/100)
-- **Reason:** Peripheral candidate: discusses agents, but not persistent agent memory.
-- **Tags:** untagged
-- **Abstract summary:** Mathematical formalization plays an important role in establishing rigorous and machine-verifiable foundations for mathematical reasoning. With the development of large language models (LLMs) and interactive theorem provers, intelligent agents offer a promising approach to automating the formalization of mathematica...
-
-### [Measuring AI Agents as Teammates with Collaborative Intelligence](https://arxiv.org/abs/2611.02633v2)
-
-- **Authors:** Sean Wu, Aneesh Pappu, Jiaru Zou, Yubin Kim, Yuncong Mao, Hongjian Zhou, et al.
-- **Date:** 2026-11-02
-- **Source:** arxiv
-- **Relevance:** relevant (20/100)
-- **Reason:** Peripheral candidate: discusses agents, but not persistent agent memory.
-- **Tags:** untagged
-- **Abstract summary:** Progress in AI is often measured by what a single model can do on its own. Yet teams of AI agents are starting to make breakthroughs and discoveries in science, medicine, mathematics and software engineering. As AI begins to work in teams of agents and people, the ability to collaborate becomes a core part of their intelligence. Research on human teams has measured this ability for decades. Inspired by this, we in...
-
-### [MemRole: From Memories to Decisions for Long-Horizon Reasoning in Role-Playing Agents](https://arxiv.org/abs/2611.01778v1)
-
-- **Authors:** Mengting Li, Xilong Cheng, Zhihao Xiao, Zhenhua Xu, Jingyuan Zhou, Linfeng Li, et al.
-- **Date:** 2026-11-01
-- **Source:** arxiv
-- **Relevance:** relevant (20/100)
-- **Reason:** Peripheral candidate: discusses agents, but not persistent agent memory.
-- **Tags:** untagged
-- **Abstract summary:** LLM-based role-playing agents are fluent at imitating a character's style, yet struggle to make role-consistent decisions over long narrative horizons. Such decisions are shaped by experiences spanning many prior scenes, which are often partial and may point in different directions. Existing methods inject cross-sce...
-
-### [MemRole: From Memories to Decisions for Long-Horizon Reasoning in Role-Playing Agents](https://arxiv.org/abs/2611.01778v1)
-
-- **Authors:** Mengting Li, Xilong Cheng, Zhihao Xiao, Zhenhua Xu, Jingyuan Zhou, Linfeng Li, et al.
-- **Date:** 2026-11-01
-- **Source:** openalex
-- **Relevance:** relevant (20/100)
-- **Reason:** Peripheral candidate: discusses agents, but not persistent agent memory.
-- **Tags:** untagged
-- **Abstract summary:** LLM-based role-playing agents are fluent at imitating a character's style, yet struggle to make role-consistent decisions over long narrative horizons. Such decisions are shaped by experiences spanning many prior scenes, which are often partial and may point in different directions. Existing methods inject cross-scene memories as context, but do not reason about how past events shape a character's current motivati...
-
-### [Not All Reasoning Generalizes: A Case Study on Learning Generalizable Reasoning Strategies in RLVR](https://arxiv.org/abs/2611.03627v1)
-
-- **Authors:** Ziqi Pang, Yu-Xiong Wang
-- **Date:** 2026-11-02
-- **Source:** arxiv
-- **Relevance:** relevant (20/100)
-- **Reason:** Peripheral candidate: discusses agents, but not persistent agent memory.
-- **Tags:** untagged
-- **Abstract summary:** Reinforcement learning with verifiable rewards (RLVR) can enable generalizable improvement for large language model (LLM) reasoning. This paper studies how to incentivize such generalization via reasoning strategies. We study this question with a controllable equation-solving framework: finding multiple inputs x for...
-
-### [Online Label-Free Gradient Matching for Continual Language Model Training](https://arxiv.org/abs/2611.03496v1)
-
-- **Authors:** Sajjad Pakdamansavoji, Mohammad Reza Rezaei, Ilija Subasic, Pedro Garzon, Radu Paradovschi, Zhao Chen
-- **Date:** 2026-11-02
-- **Source:** arxiv
-- **Relevance:** relevant (20/100)
-- **Reason:** Peripheral candidate: discusses agents, but not persistent agent memory.
-- **Tags:** untagged
-- **Abstract summary:** Language models in customer-facing products must be continually updated, since the data they serve shifts over time. As retraining on the full accumulated data is impractical, each update should instead run on a small set of examples carrying the training signal of all data seen so far. The strongest current methods...
-
-### [Online Label-Free Gradient Matching for Continual Language Model Training](https://arxiv.org/abs/2611.03496v1)
-
-- **Authors:** Sajjad Pakdamansavoji, Mohammad Reza Rezaei, Ilija Subasic, Pedro Garzon, Radu Paradovschi, Zhao Chen
-- **Date:** 2026-11-02
-- **Source:** openalex
-- **Relevance:** relevant (20/100)
-- **Reason:** Peripheral candidate: discusses agents, but not persistent agent memory.
-- **Tags:** untagged
-- **Abstract summary:** Language models in customer-facing products must be continually updated, since the data they serve shifts over time. As retraining on the full accumulated data is impractical, each update should instead run on a small set of examples carrying the training signal of all data seen so far. The strongest current methods build this set by gradient matching, which synthesizes examples whose training gradients match thos...
-
-### [OntoAct: Hypothesis-Based Neuro-Symbolic Agents through Ontological Abstraction](https://arxiv.org/abs/2610.21983v2)
-
-- **Authors:** Donghyeok Lee, Bong Gyun Kang, Junyong Ahn, Sungroh Yoon
-- **Date:** 2026-10-15
-- **Source:** arxiv
-- **Relevance:** relevant (20/100)
-- **Reason:** Peripheral candidate: discusses agents, but not persistent agent memory.
-- **Tags:** untagged
-- **Abstract summary:** Learning from experience requires recovering reusable knowledge and determining when it applies to a new situation. We introduce OntoAct, a hypothesis-based neuro-symbolic framework built on ontological abstraction. OntoAct turns individual experiences into axioms over entity types, relations, and conditions, making their underlying patterns reusable across situations. A large language model (LLM) uses this world...
-
-### [OR-License: Evaluating LLM Agents as Real-World Operations Research Practitioners](https://arxiv.org/abs/2610.24087v3)
-
-- **Authors:** Peisong Wang, Feixue Liu, Yize Meng, Bowen Liu, Ruoyu Chen, Gaoyang Dai, et al.
-- **Date:** 2026-10-16
-- **Source:** arxiv
-- **Relevance:** relevant (20/100)
-- **Reason:** Peripheral candidate: discusses agents, but not persistent agent memory.
-- **Tags:** llm-agents
-- **Abstract summary:** Can large language model (LLM) agents deliver expert-level operations research (OR) solutions directly from original client materials, without prior expert reformulation? Existing OR benchmarks typically begin with self-contained descriptions or predefined optimization tasks, underrepresenting the translation of original business materials into professionally validated solutions. We introduce OR-License, an end-to...
-
-### [Parametric CAD Bench v3: Evaluating Agentic Parametric CAD Authoring from Text and Engineering Drawings](https://arxiv.org/abs/2611.02659v1)
-
-- **Authors:** Mei Chen, Yu Xia, Haipeng Mao
-- **Date:** 2026-11-02
-- **Source:** arxiv
-- **Relevance:** relevant (20/100)
-- **Reason:** Peripheral candidate: discusses agents, but not persistent agent memory.
-- **Tags:** untagged
-- **Abstract summary:** Producing an executable CAD script is not sufficient to establish that an agent has satisfied an engineering design request. Evaluation must also consider the resulting geometry, specified dimensions, and native CAD modeling history. We present Parametric CAD Bench v3, a 100-task benchmark comprising 30 text-to-CAD...
-
-### [Peer Memory Changes Who LLM Agents Consult Without a Detected Gain in Answer Accuracy](https://arxiv.org/abs/2611.09990v1)
-
-- **Authors:** Jeffrey Chu, Anjali Joseph, Rivan Mandot, Feker Demere, Vincent Li
-- **Date:** 2026-11-02
-- **Source:** openalex
-- **Relevance:** relevant (20/100)
-- **Reason:** Peripheral candidate: discusses agents, but not persistent agent memory.
-- **Tags:** llm-agents, evaluation
-- **Abstract summary:** Multi-agent LLM systems often reuse the same agents across tasks, creating an opportunity to draw on past interactions when deciding whom to consult. We study this form of memory with PeerMem, which saves MACE's LinUCB state and reuses it when the same agents return. Using six agents, a fixed set of 80 HotpotQA questions, and 12 paired lineages per model, we compare cold, warm, and shuffled initialization in an an...
-
-### [Predictive Safety Guardrails Do Not Always Make LLM Agents Safer](https://arxiv.org/abs/2611.02815v1)
-
-- **Authors:** Weixiang Zhao, Zhihao Liu, Guancheng Li, Yanyan Zhao, Bing Qin, Ting Liu
-- **Date:** 2026-11-02
-- **Source:** arxiv
-- **Relevance:** relevant (20/100)
-- **Reason:** Peripheral candidate: discusses agents, but not persistent agent memory.
-- **Tags:** llm-agents
-- **Abstract summary:** Large language model agents increasingly take consequential actions in digital and physical environments, where safety risks may emerge only after multiple interaction steps. This has motivated world-model-driven predictive safety guardrails, which anticipate future consequences before execution. However, existing e...
-
-### [PrivMeSA: Privacy-Aware Self-Evolving Multi-Agent System for Medicine via Local-Remote LLM Collaboration](https://arxiv.org/abs/2609.38458v2)
-
-- **Authors:** Dannong Wang, Yuran Zhang, Bian Sun, Alex Stinard, Yuzhang Shang, Song Wang, et al.
-- **Date:** 2026-09-29
-- **Source:** arxiv
-- **Relevance:** relevant (20/100)
-- **Reason:** Peripheral candidate: discusses agents, but not persistent agent memory.
-- **Tags:** llm-agents, evaluation
-- **Abstract summary:** Clinical large language model (LLM) agents deployed locally can consult more capable remote models, but doing so risks exposing patient information. Privacy-conscious delegation places disclosure decisions with a local agent, yet removing explicit identifiers is insufficient: quasi-identifiers can accumulate across multi-turn consultations and repeated patient visits to enable re-identification. We introduce PrivM...
-
-### [Retrieved but Not Delivered: Multimodal Memory Delivery for Long-Term Agents](https://arxiv.org/abs/2609.32590v2)
-
-- **Authors:** Yuhang Jiang, Qingwei Liao, Kaize Yin, Xingling Liu, Luca Cuomo, Silvio Bacci
-- **Date:** 2026-09-26
-- **Source:** arxiv
-- **Relevance:** relevant (20/100)
-- **Reason:** Peripheral candidate: discusses agents, but not persistent agent memory.
-- **Tags:** untagged
-- **Abstract summary:** Work on memory for multimodal agents optimises what is written, updated and retrieved. Between retrieval and the answer is a stage that multimodal memory evaluations do not isolate: which parts of the retrieved memory reach the model, and in what form. We call it delivery and measure it against retrieval on the same evidence. On MemLens, delivering the visual content instead of withholding it outweighs perfect ret...
-
-### [Retrieved but Not Delivered: Multimodal Memory Delivery for Long-Term Agents](https://arxiv.org/abs/2609.32590v2)
-
-- **Authors:** Yuhang Jiang, Qingwei Liao, Kaize Yin, Xingling Liu, Luca Cuomo, Silvio Bacci
-- **Date:** 2026-09-26
-- **Source:** openalex
-- **Relevance:** relevant (20/100)
-- **Reason:** Peripheral candidate: discusses agents, but not persistent agent memory.
-- **Tags:** untagged
-- **Abstract summary:** Work on memory for multimodal agents optimises what is written, updated and retrieved. Between retrieval and the answer is a stage that multimodal memory evaluations do not isolate: which parts of the retrieved memory reach the model, and in what form. We call it delivery and measure it against retrieval on the same evidence. On MemLens, delivering the visual content instead of withholding it outweighs perfect ret...
-
-### [RxnMiner: A Multimodal Agent for Structured Reaction Data Extraction from Chemistry Figures](https://arxiv.org/abs/2611.02826v2)
-
-- **Authors:** Jinbo Hu, Songren Zhang, Chuanxun Fu, Jinrui Huang, Zhen Hao Wong, Dongxu Cui, et al.
-- **Date:** 2026-11-02
-- **Source:** arxiv
-- **Relevance:** relevant (20/100)
-- **Reason:** Peripheral candidate: discusses agents, but not persistent agent memory.
-- **Tags:** untagged
-- **Abstract summary:** Reaction data underpin machine learning for reaction prediction, condition recommendation, and retrosynthetic planning, yet extracting these data from literature figures still requires substantial manual effort. Many figures encode multiple experiments through shared templates, substituent tables, and product grids. Recovering concrete reaction records therefore requires molecular recognition, association of evide...
-
-### [ScienceCUA: Resource-to-Skill Construction and Execution-Guided Skill Evolution for Scientific Computer Use Agents](https://arxiv.org/abs/2611.03238v1)
-
-- **Authors:** Daiqiang Li, Jingyi Peng, Rui Hu, Jia Li, Xuyang Liu, Guanren Qiao, et al.
-- **Date:** 2026-11-02
-- **Source:** arxiv
-- **Relevance:** relevant (20/100)
-- **Reason:** Peripheral candidate: discusses agents, but not persistent agent memory.
-- **Tags:** untagged
-- **Abstract summary:** Computer-use agents for scientific software require application-specific expertise. Much of this expertise is documented in human-authored software manuals and web pages. However, turning these resources into executable, reusable skills remains challenging due to mismatches between documented and deployed software v...
-
-### [Spacetime Emergence in the Memory of a Learning Agent](https://arxiv.org/abs/2611.03596v1)
-
-- **Authors:** Philip A. LeMaitre, T. Rick Perche
-- **Date:** 2026-11-02
-- **Source:** arxiv
-- **Relevance:** relevant (20/100)
-- **Reason:** Peripheral candidate: discusses agents, but not persistent agent memory.
-- **Tags:** untagged
-- **Abstract summary:** We show that the causal structure of spacetime can emerge within the memory of a learning agent performing a quantum information task. We train a model-based reinforcement-learning agent to maximize the quantum mutual information between localized quantum probes interacting with a quantum field in Minkowski spacetim...
-
-### [Spacetime Emergence in the Memory of a Learning Agent](https://arxiv.org/abs/2611.03596v1)
-
-- **Authors:** Philip A. LeMaitre, T. Rick Perche
-- **Date:** 2026-11-02
-- **Source:** openalex
-- **Relevance:** relevant (20/100)
-- **Reason:** Peripheral candidate: discusses agents, but not persistent agent memory.
-- **Tags:** untagged
-- **Abstract summary:** We show that the causal structure of spacetime can emerge within the memory of a learning agent performing a quantum information task. We train a model-based reinforcement-learning agent to maximize the quantum mutual information between localized quantum probes interacting with a quantum field in Minkowski spacetime, without directly providing it with information regarding the spacetime metric or causal structure...
-
-### [SpecOPD: Branch-Parallel On-Policy Distillation for Speculative Decoding](https://arxiv.org/abs/2611.02846v1)
-
-- **Authors:** Tianyu Liu, Jun Zhang, Wenjie Huang, Yuhao Shen, Tianqi Xu, Xinyue Hao, et al.
-- **Date:** 2026-11-02
-- **Source:** arxiv
-- **Relevance:** relevant (20/100)
-- **Reason:** Peripheral candidate: discusses agents, but not persistent agent memory.
-- **Tags:** untagged
-- **Abstract summary:** Speculative decoding (SD) accelerates large language model inference by reducing the sequential cost of token-by-token generation. Advanced SD methods reduce proposal cost with parallel drafters that predict entire blocks in one forward pass, but overall speedup still depends on acceptance length. On-policy distilla...
-
-### [SpecOPD: Branch-Parallel On-Policy Distillation for Speculative Decoding](https://arxiv.org/abs/2611.02846v1)
-
-- **Authors:** Tianyu Liu, Jun Zhang, Wenjie Huang, Yuhao Shen, Tianqi Xu, Xinyue Hao, et al.
-- **Date:** 2026-11-02
-- **Source:** openalex
-- **Relevance:** relevant (20/100)
-- **Reason:** Peripheral candidate: discusses agents, but not persistent agent memory.
-- **Tags:** untagged
-- **Abstract summary:** Speculative decoding (SD) accelerates large language model inference by reducing the sequential cost of token-by-token generation. Advanced SD methods reduce proposal cost with parallel drafters that predict entire blocks in one forward pass, but overall speedup still depends on acceptance length. On-policy distillation (OPD) can push well-trained drafters beyond acceptance-length plateaus, yet conventional pipeli...
-
-### [StateFence: Task-State Protection Against Evidence-Chain Contamination in Blue-Team LLM Agents](https://arxiv.org/abs/2611.02605v1)
-
-- **Authors:** Haowen Dai, Alejandro Guerra-Manzanares
-- **Date:** 2026-11-02
-- **Source:** arxiv
-- **Relevance:** relevant (20/100)
-- **Reason:** Peripheral candidate: discusses agents, but not persistent agent memory.
-- **Tags:** llm-agents
-- **Abstract summary:** Indirect prompt injection creates a distinctive risk for blue-team Large Language Model (LLM) agents in Security Operations Centers (SOCs). Malicious instructions can be embedded in telemetry, tickets, retrieval results, or memory and then propagate through alert triage, incident summarization, response recommendati...
-
-### [Strategist: Evolving Reasoning with Agents](https://arxiv.org/abs/2611.03618v1)
-
-- **Authors:** Taiming Lu, Qi Xu, Zhigang Hua, Zhuang Liu
-- **Date:** 2026-11-02
-- **Source:** arxiv
-- **Relevance:** relevant (20/100)
-- **Reason:** Peripheral candidate: discusses agents, but not persistent agent memory.
-- **Tags:** untagged
-- **Abstract summary:** A model is only half of an AI agent system. The other half is the inference strategy: the reasoning procedure that turns model calls into a response. Today that second half is written by hand, and the experience of building one strategy never carries to the next. We introduce Strategist, a meta-agent that evolves in...
-
-### [The Cost of Mismatch: Noise Amplification in Zeroth-Order Reinforcement Learning](https://arxiv.org/abs/2611.03260v2)
-
-- **Authors:** Lianmin Chen, Junbin Qiu, Chenxing Wei, Yao Shu, Kun He
-- **Date:** 2026-11-02
-- **Source:** arxiv
-- **Relevance:** relevant (20/100)
-- **Reason:** Peripheral candidate: discusses agents, but not persistent agent memory.
-- **Tags:** untagged
-- **Abstract summary:** Zeroth-order (ZO) optimization has emerged as a promising approach for memory-efficient large language model (LLM) post-training, yet its reliability in reinforcement learning with verifiable rewards (RLVR) remains largely unexplored. Motivated by the distinct data regimes of on-policy RL and fixed-data optimization, we develop a generic variance-theoretic framework to investigate what limits the reliability of ZO...
-
-### [Think with Skills: Pseudocode Planning Before Execution for Advanced Reasoners](https://arxiv.org/abs/2611.02830v1)
-
-- **Authors:** Boshen Zhou, Boxuan Yue, Xiang Li, Shanchao Yang
-- **Date:** 2026-11-02
-- **Source:** arxiv
-- **Relevance:** relevant (20/100)
-- **Reason:** Peripheral candidate: discusses agents, but not persistent agent memory.
-- **Tags:** llm-agents
-- **Abstract summary:** Language model agents often struggle with complex tasks even when equipped with expert-written skills. Such skills encode declarative knowledge, whereas successful execution requires procedural knowledge tailored to the task at hand. Natural language skills may leave conditions and dependencies implicit, and tasks i...
-
-### [Toward Knowledge-Centric AI: Discovering, Internalizing, and Using Explicit Knowledge Across Agents and Generations](https://arxiv.org/abs/2611.03157v1)
-
-- **Authors:** Yisen Gao, Haoyu Huang, Zhongwei Xie, Yufei Li, Hong Ting Tsang, Boyi Zhang, et al.
-- **Date:** 2026-11-02
-- **Source:** arxiv
-- **Relevance:** relevant (20/100)
-- **Reason:** Peripheral candidate: discusses agents, but not persistent agent memory.
-- **Tags:** llm-agents
-- **Abstract summary:** Knowledge is how understanding accumulates across people and generations: durable records that outlive their producers and that others can check, combine, teach, and correct. AI agents are now built and run by many independent users and organizations, and each agent is upgraded, replaced, or retired within months. Y...
-
-### [Toward Knowledge-Centric AI: Discovering, Internalizing, and Using Explicit Knowledge Across Agents and Generations](https://arxiv.org/abs/2611.03157v1)
-
-- **Authors:** Yisen Gao, Haoyu Huang, Zhongwei Xie, Yufei Li, Hong Ting Tsang, Boyi Zhang, et al.
-- **Date:** 2026-11-02
-- **Source:** openalex
-- **Relevance:** relevant (20/100)
-- **Reason:** Peripheral candidate: discusses agents, but not persistent agent memory.
-- **Tags:** llm-agents
-- **Abstract summary:** Knowledge is how understanding accumulates across people and generations: durable records that outlive their producers and that others can check, combine, teach, and correct. AI agents are now built and run by many independent users and organizations, and each agent is upgraded, replaced, or retired within months. Yet what an agent learns stays trapped in model parameters, a transient context window, or a system-s...
-
-### [Train the Sampler You Run: Few-Step Masked Diffusion Language Models via Mixture-Likelihood Fine-Tuning](https://arxiv.org/abs/2611.02666v1)
-
-- **Authors:** Amin Najafgholizadeh
-- **Date:** 2026-11-02
-- **Source:** arxiv
-- **Relevance:** relevant (20/100)
-- **Reason:** Peripheral candidate: discusses agents, but not persistent agent memory.
-- **Tags:** untagged
-- **Abstract summary:** When a masked diffusion language model is sampled in a few parallel steps in a random order, the model actually run is a mixture over reveal plans, while cross-entropy training fits token conditionals rather than this mixture. We introduce mixture-likelihood fine-tuning (Mix-FT), which fine-tunes a pretrained model...
-
-### [Train the Sampler You Run: Few-Step Masked Diffusion Language Models via Mixture-Likelihood Fine-Tuning](https://arxiv.org/abs/2611.02666v1)
-
-- **Authors:** Amin Najafgholizadeh
-- **Date:** 2026-11-02
-- **Source:** openalex
-- **Relevance:** relevant (20/100)
-- **Reason:** Peripheral candidate: discusses agents, but not persistent agent memory.
-- **Tags:** untagged
-- **Abstract summary:** When a masked diffusion language model is sampled in a few parallel steps in a random order, the model actually run is a mixture over reveal plans, while cross-entropy training fits token conditionals rather than this mixture. We introduce mixture-likelihood fine-tuning (Mix-FT), which fine-tunes a pretrained model on an importance-weighted bound of its own sampler's likelihood, with no teacher and no change to th...
-
-### [TSSDA: An Autonomous Agent for Constructing a Time-Series Text-to-SQL Benchmark](https://arxiv.org/abs/2611.02132v1)
-
-- **Authors:** Zhihan Zheng, Shaoxu Song, Haitao Yuan, Minxiao Chen
-- **Date:** 2026-11-01
-- **Source:** arxiv
-- **Relevance:** relevant (20/100)
-- **Reason:** Peripheral candidate: discusses agents, but not persistent agent memory.
-- **Tags:** untagged
-- **Abstract summary:** As agents increasingly undertake data querying, Text-to-SQL serves as a foundational capability for database access. However, for text-to-SQL in time-series databases, high-quality benchmarks and large-scale training corpora remain scarce, limiting the systematic evaluation and domain adaptation of existing models a...
-
-### [Uncovering Latent Reasoning Strategies in Language Models](https://arxiv.org/abs/2607.17674v2)
-
-- **Authors:** Awni Altabaa, John Lafferty
-- **Date:** 2026-07-20
-- **Source:** arxiv
-- **Relevance:** relevant (20/100)
-- **Reason:** Peripheral candidate: discusses agents, but not persistent agent memory.
-- **Tags:** untagged
-- **Abstract summary:** A language model $p_θ(y | x)$ trained on reasoning tasks learns to solve problems via multiple distinct strategies, yet these strategies are implicit and entangled within the model's response distribution. We study the problem of decomposing the response distribution of a given pretrained language model into a structured, strategy-conditioned representation. Specifically, we learn a latent-variable factorization $...
-
-### [VAMR: Multi-Question Agentic Reasoning for Efficient Long-Form Video Understanding](https://arxiv.org/abs/2610.11171v3)
-
-- **Authors:** Runquan Gui, Hanzhu Chen, Zehao Wang, Hanxin Zhu, Xin Li, Zhibo Chen
+- **Authors:** Kazuki Nakajima, Takayuki Mizuno
 - **Date:** 2026-10-08
 - **Source:** arxiv
+- **Relevance:** relevant (93/100)
+- **Reason:** Topic classifier: Deep research
+- **Tags:** Deep research
+- **Abstract summary:** Journals and conferences have begun to screen submitted manuscripts for text written using large language models (LLMs). The reliability of this screening rests on benchmark evaluations against a fixed set of LLM versions, while the versions in actual use keep changing. Here we quantify how this LLM turnover affects the screening of scientific manuscripts. We paired 4,000 pre-ChatGPT abstracts from the Proceedings...
+
+### [Quantum Nexus Agent Adaptive control, persistent memory and the Drug Refinery](https://doi.org/10.5281/zenodo.25431465)
+
+- **Authors:** Shaun Paul Gerrard
+- **Date:** 2026-12-19
+- **Source:** openalex
+- **Relevance:** relevant (91/100)
+- **Reason:** Focuses on persistent or long-term memory for agent behavior.
+- **Tags:** long-term-memory, agent-memory, memory-systems, llm-agents
+- **Abstract summary:** Quantum Nexus Agent is an experimental AI architecture developed by Shaun Paul Gerrard, integrating quantum-inspired neural computation, persistent associative memory, adaptive cognitive geometry, metacognition, autonomous planning and dynamic architectural evolution. This paper provides a detailed architectural ana...
+
+### [Co-LMLM: Continuous-Query Limited Memory Language Models](https://arxiv.org/abs/2607.07707v2)
+
+- **Authors:** Yair Feldman, Linxi Zhao, Nathan Godey, Dongyoung Go, Yilun Hua, Kilian Q. Weinberger, et al.
+- **Date:** 2026-07-08
+- **Source:** arxiv
+- **Relevance:** relevant (89/100)
+- **Reason:** Topic classifier with public attention: Continual learning, Foundational advances, LLM training and reasoning
+- **Tags:** Continual learning, Foundational advances, LLM training and reasoning
+- **Abstract summary:** Externalizing knowledge in LLM pre-training is a promising avenue to achieve higher performance at smaller scales, control knowledge use, and overall increase model transparency. We propose continuous-query limited memory language models (Co-LMLM), an LLM that interleaves flexible vector retrieval queries with next-token predictions, and is pre-trained to copy knowledge returned from the KB, rather than memorize i...
+
+### [When Can One Neuron Fix Repetition Loops in LLMs?](https://arxiv.org/abs/2606.13705v2)
+
+- **Authors:** Aristotelis Lazaridis, Aman Sharma, Dylan Bates, Brian King, Vincent Lu, Jack FitzGerald
+- **Date:** 2026-06-09
+- **Source:** arxiv
+- **Relevance:** relevant (88/100)
+- **Reason:** Topic classifier with public attention: Self-improving AI, Continual learning, Foundational advances, LLM training and reasoning
+- **Tags:** Continual learning, Foundational advances, LLM training and reasoning, Self-improving AI
+- **Abstract summary:** The Gemma 4 instruction-tuned models share a reproducible failure: on long factual enumeration prompts, such as TV episodes, the 88 IAU constellations, or the 151 original Pokemon, they collapse into repetition, either a tight verbatim loop or a list whose entries decay onto one answer. These loops reach 87.5% (7/8 generations) and survive prompt rewording and most sampling adjustments. In this paper, we explore w...
+
+### [Alignment Whack-a-Mole : Finetuning Activates Verbatim Recall of Copyrighted Books in Large Language Models](https://arxiv.org/abs/2603.20957v6)
+
+- **Authors:** Xinyue Liu, Niloofar Mireshghallah, Jane C. Ginsburg, Tuhin Chakrabarty
+- **Date:** 2026-03-21
+- **Source:** arxiv
+- **Relevance:** relevant (81/100)
+- **Reason:** Topic classifier with public attention: LLM training and reasoning
+- **Tags:** LLM training and reasoning
+- **Abstract summary:** Frontier LLM companies have repeatedly assured courts and regulators that their models do not store copies of training data. They further rely on safety alignment strategies via RLHF, system prompts, and output filters to block verbatim regurgitation of copyrighted works, and have cited the efficacy of these measures in their legal defenses against copyright infringement claims. We show that finetuning bypasses th...
+
+### [SCOPE: LLM-Driven Scenario Simulation for AI Impact Assessment](https://arxiv.org/abs/2612.21973v1)
+
+- **Authors:** Yuna Park, Seunggeun Lee, Heejin Kim
+- **Date:** 2026-12-14
+- **Source:** arxiv
+- **Relevance:** relevant (63/100)
+- **Reason:** Topic classifier with public attention: Agentic AI
+- **Tags:** Agentic AI
+- **Abstract summary:** AI Impact Assessment (AIIA) has become central to trustworthy AI governance, yet remains difficult to operationalize at scale. We introduce SCOPE, an LLM-assisted framework for scenario-based AIIA that integrates document reasoning, taxonomy-grounded event generation, simulation, and criteria-based impact reporting. Rather than generating assessments directly from source materials describing the AI system, SCOPE s...
+
+### [Ask on Demand: Targeted Peer Communication for Parallel Agentic Systems](https://arxiv.org/abs/2610.41378v1)
+
+- **Authors:** Haofu Yang, Hongyang Yin, Ran Bi, Faguo Wu, Peng Xue, Feng Zhou, et al.
+- **Date:** 2026-10-30
+- **Source:** arxiv
+- **Relevance:** relevant (20/100)
+- **Reason:** Peripheral candidate: discusses agents, but not persistent agent memory.
+- **Tags:** llm-agents
+- **Abstract summary:** Parallel LLM agents tackle complex tasks by exploring multiple trajectories, yet useful discoveries remain isolated in individual execution histories. Existing sharing methods often select or summarize information before other agents' needs become clear, potentially overlooking details that become important later. W...
+
+### [BlindToChange: AI Agents Can Find Changes When Asked But Do They Look When Needed?](https://arxiv.org/abs/2610.41435v1)
+
+- **Authors:** Anirudh Phukan, Tanya Goyal, Danish Pruthi
+- **Date:** 2026-10-30
+- **Source:** arxiv
 - **Relevance:** relevant (20/100)
 - **Reason:** Peripheral candidate: discusses agents, but not persistent agent memory.
 - **Tags:** untagged
-- **Abstract summary:** Long-form video understanding often involves multiple questions about different aspects of the same recording. Yet existing video agents typically process each question through an isolated tool-use trajectory. This repeatedly restarts video exploration and memory construction, missing opportunities to acquire evidence jointly and progressively build a shared understanding that supports the complete question set. W...
+- **Abstract summary:** Given that AI agents can search the web broadly and deeply in real time, it is tempting to conclude that their outputs account for recent world events. We show that this conclusion does not hold in practice. While agents can search and easily find recent changes, the correctness of their responses depends on whether...
 
-### [VeriHarm-Bench: Measuring Harmful Success in LLM Coding Agents Verifiably](https://arxiv.org/abs/2611.03575v1)
+### [CausalXRL: Explainable Reinforcement Learning through Causal Graph Reasoning](https://arxiv.org/abs/2610.42028v1)
 
-- **Authors:** Wei-Lin Chen, Zhepei Wei, Xinyu Zhu, Yu-Min Tseng, Tzu-Han Lin, Yu Meng
-- **Date:** 2026-11-02
+- **Authors:** Yanming Zhang, Eric Papenhausen, Klaus Mueller
+- **Date:** 2026-10-30
 - **Source:** arxiv
 - **Relevance:** relevant (20/100)
 - **Reason:** Peripheral candidate: discusses agents, but not persistent agent memory.
 - **Tags:** untagged
-- **Abstract summary:** Large language model (LLM) coding agents increasingly operate with shell access, allowing them to write scripts, move files, alter permissions, and modify system configurations. However, an agent may achieve a user's goal while causing unintended harm, such as deleting unrelated files, weakening access controls, or...
+- **Abstract summary:** Reinforcement learning is a powerful paradigm for training autonomous agents and has achieved impressive performance in complex environments. However, this success often comes at the cost of interpretability, diminishing trust and complicating efforts to debug and improve agent behavior. To address these challenges,...
 
-### [WebHarbor: Docking Real Websites for Evolving GUI Agent Environments](https://arxiv.org/abs/2611.03634v1)
+### [CogRSI: Evolving and Auditing Cognitive Reasoning Strategies](https://arxiv.org/abs/2611.01113v1)
 
-- **Authors:** Zhaoyang Wang, Qianhui Wu, Boyu Gou, Demi Wang, Jiacheng Zhang, Peichun Hua, et al.
-- **Date:** 2026-11-02
+- **Authors:** Yandan zheng, Haoran Luo, Xinliang Zhou, Anhtuan Luu
+- **Date:** 2026-10-31
 - **Source:** arxiv
 - **Relevance:** relevant (20/100)
 - **Reason:** Peripheral candidate: discusses agents, but not persistent agent memory.
 - **Tags:** untagged
-- **Abstract summary:** GUI web agents require realistic and interactive environments that remain stable during both evaluation and training. Live website evaluation suffers from changing content, access restrictions, and limited coverage of authenticated workflows, while existing synthetic environments for training often lack functional d...
+- **Abstract summary:** Can a language model learn better ways to reason about other people's minds by improving its own strategies, and are the strategies it learns actually right? We study this with cogrsi. A grounded reader marks who saw each event in a story and uses a short written principle to settle disagreements between its reading...
 
-### [What makes a theorem interesting? Operationalizing interestingness for open-ended exploration](https://arxiv.org/abs/2611.02905v1)
+### [Completeness and Cost of Retrieval Structures for Multi-Tool Requests in LLM Agents](https://arxiv.org/abs/2610.41905v1)
 
-- **Authors:** Silvère Gangloff
-- **Date:** 2026-11-02
+- **Authors:** Shuyang Zhang
+- **Date:** 2026-10-30
+- **Source:** arxiv
+- **Relevance:** relevant (20/100)
+- **Reason:** Peripheral candidate: discusses agents, but not persistent agent memory.
+- **Tags:** llm-agents
+- **Abstract summary:** An agent that must call several tools to fulfill a request fails when the tool retriever omits any one of them, yet tool retrievers are mostly built and evaluated on queries requiring a single tool. We compare representatives of six retrieval structures (flat lexical and dense retrieval, LLM query decomposition, LLM...
+
+### [Confident Fools or Careful Searchers? A Behavioural Study of When LLMs Search Beyond Their Static Internal Memory](https://arxiv.org/abs/2610.41124v1)
+
+- **Authors:** Nipun D. Pathirage, Kwan Srijomkwan
+- **Date:** 2026-10-30
 - **Source:** arxiv
 - **Relevance:** relevant (20/100)
 - **Reason:** Peripheral candidate: discusses agents, but not persistent agent memory.
 - **Tags:** untagged
-- **Abstract summary:** An agent that explores, whether it generates conjectures or research ideas, must decide which of them are worth keeping. This judgment of interestingness is usually delegated to a hand-picked proxy or to a language model, neither of which is known to correspond to what humans actually value. I study it for mathemati...
+- **Abstract summary:** Agentic LLM assistants must repeatedly decide whether to answer from memory or to call a tool such as web search. Unnecessary searches cost latency and money; missing ones yield confident but unsupported answers. Prior work mostly measures verbalised confidence or trains new adaptive-retrieval methods, and rarely au...
 
-### [When the Text Is Silent: Memory Shortcuts and the Validity of LLM Annotation under Evidence Insufficiency](https://arxiv.org/abs/2611.02273v1)
+### [Confident Fools or Careful Searchers? A Behavioural Study of When LLMs Search Beyond Their Static Internal Memory](https://arxiv.org/abs/2610.41124v1)
 
-- **Authors:** Wenchang Wang, Yue Song
-- **Date:** 2026-11-01
+- **Authors:** Nipun D. Pathirage, Kwan Srijomkwan
+- **Date:** 2026-10-30
 - **Source:** openalex
 - **Relevance:** relevant (20/100)
 - **Reason:** Peripheral candidate: discusses agents, but not persistent agent memory.
 - **Tags:** untagged
-- **Abstract summary:** Large language models (LLMs) are increasingly used to annotate text for social science research, content moderation, and training data. Their broad knowledge of real-world entities raises a concern: when labeling a text, do they rely on its evidence or substitute what they already know? We call this behavior a memory shortcut and examine when it emerges, what amplifies it, and how to mitigate it. Using 995 widely...
+- **Abstract summary:** Agentic LLM assistants must repeatedly decide whether to answer from memory or to call a tool such as web search. Unnecessary searches cost latency and money; missing ones yield confident but unsupported answers. Prior work mostly measures verbalised confidence or trains new adaptive-retrieval methods, and rarely audits the search decisions that deployed products actually make. We introduce a benchmark of 400 mult...
 
-### [Written Once, Read Differently How Language Models Own Answers Steer Their Next Ones](https://arxiv.org/abs/2611.03198v1)
+### [Continual Reinforcement Learning Is an Integration Problem](https://arxiv.org/abs/2610.41809v2)
 
-- **Authors:** Marcus Armstrong
-- **Date:** 2026-11-02
+- **Authors:** Nis Meinert, Jakob Gawlikowski, Edward Grant, Max Cyprys, Nathan Schurr, Neil Boston, et al.
+- **Date:** 2026-10-30
 - **Source:** arxiv
 - **Relevance:** relevant (20/100)
 - **Reason:** Peripheral candidate: discusses agents, but not persistent agent memory.
 - **Tags:** untagged
-- **Abstract summary:** When a language model answers a yes/no question, that answer changes how it answers a different question about the same entity. We study this \emph{self-commitment} in 22 open-weight models from four families (0.5B--72B parameters), fixing the model's first answer and measuring the shift in its second across 3,600 q...
+- **Abstract summary:** This paper presents an opinionated set of ten desiderata intended to inform the design and evaluation of reinforcement-learning agents that learn continually over their lifetimes. We use these desiderata to examine a representative selection of existing approaches. Progress on individual desiderata is valuable, but the longer-term aim should be to integrate all ten within a single agent. To our knowledge, no publi...
 
-### [They Know Where It Is, But Not What It Says: A Bilingual Hallucination Benchmark of Hadith Recall in Open LLMs](https://arxiv.org/abs/2611.02587v1)
+### [Cross-Interface Authorization for AI Computer-Use Agents](https://arxiv.org/abs/2610.41397v1)
 
-- **Authors:** Dayam Nadeem, Safdar Mustafa, Ameen Ur Rehman, Shahab Saquib Sohail, Mohammad Nadeem, Usman Naseem
-- **Date:** 2026-11-02
+- **Authors:** Genliang Zhu, Chu Wang
+- **Date:** 2026-10-30
 - **Source:** arxiv
-- **Relevance:** relevant (18/100)
-- **Reason:** Does not clearly address persistent memory for LLM agents.
-- **Tags:** evaluation, parametric-memory
-- **Abstract summary:** Large language models are increasingly consulted for religious knowledge, including the recall of specific Hadith (recorded sayings and actions of the Prophet Muhammad, peace be upon him). Unlike open-ended generation, Hadith recall is a high-stakes, verifiable task: a reference (collection, chapter, and Hadith numb...
+- **Relevance:** relevant (20/100)
+- **Reason:** Peripheral candidate: discusses agents, but not persistent agent memory.
+- **Tags:** untagged
+- **Abstract summary:** Computer-use agents act through graphical interfaces, command lines, APIs, scripts, and Model Context Protocol servers. A policy decision can be interface-invariant while its executable authorization is not: another route can bypass mediation, alter a security-relevant default, or commit after the authorized state h...
 
-### [They Know Where It Is, But Not What It Says: A Bilingual Hallucination Benchmark of Hadith Recall in Open LLMs](https://arxiv.org/abs/2611.02587v1)
+### [DAPS: Dependency-Aware Premise Selection for LLM Theorem Proving](https://arxiv.org/abs/2610.41536v3)
 
-- **Authors:** Dayam Nadeem, Safdar Mustafa, Ameen Ur Rehman, Shahab Saquib Sohail, Mohammad Nadeem, Usman Naseem
-- **Date:** 2026-11-02
+- **Authors:** Zixuan Chen, Wenyuan Jiang, Junling Wang, Mrinmaya Sachan, Yinya Huang
+- **Date:** 2026-10-30
+- **Source:** arxiv
+- **Relevance:** relevant (20/100)
+- **Reason:** Peripheral candidate: discusses agents, but not persistent agent memory.
+- **Tags:** untagged
+- **Abstract summary:** LLM-based theorem proving in Lean 4 has advanced rapidly, but provers are difficult to leverage newly contributed lemmas, because retrieval skews toward popular foundational lemmas, leaving the right premises buried among hundreds of thousands of candidates. Existing neural selectors rank candidates by semantic similarity, with three intrinsic limitations: frequency-skewed retrieval, isolated pairwise ranking, and...
+
+### [DecisionRank: On-Policy Distillation for Decision-Model Rerankers](https://arxiv.org/abs/2610.42128v1)
+
+- **Authors:** Yanran Wu, Dian Yu, Chongyang Bai, Jieyi Zhang, Rui Liu, Tianyi Chen, et al.
+- **Date:** 2026-10-30
+- **Source:** arxiv
+- **Relevance:** relevant (20/100)
+- **Reason:** Peripheral candidate: discusses agents, but not persistent agent memory.
+- **Tags:** untagged
+- **Abstract summary:** Decision models target structured tasks by directly predicting choices or scores, avoiding autoregressive decoding latency. However, transferring a generative LLM's ranking knowledge to a decision model remains challenging: the teacher expresses preferences through a ranked list of document ID sequences, while the s...
+
+### [Enhancing Language Model Reasoning with Structured Multi-Level Modeling](https://arxiv.org/abs/2611.00616v1)
+
+- **Authors:** Siheng Xiong, Ali Payani, Faramarz Fekri
+- **Date:** 2026-10-31
 - **Source:** openalex
-- **Relevance:** relevant (18/100)
-- **Reason:** Does not clearly address persistent memory for LLM agents.
-- **Tags:** evaluation, parametric-memory
-- **Abstract summary:** Large language models are increasingly consulted for religious knowledge, including the recall of specific Hadith (recorded sayings and actions of the Prophet Muhammad, peace be upon him). Unlike open-ended generation, Hadith recall is a high-stakes, verifiable task: a reference (collection, chapter, and Hadith number) has exactly one correct text, and any deviation from it constitutes a fabrication that can be mi...
-
-### [Backward-State Policy Is Part of the Learning Algorithm](https://arxiv.org/abs/2609.39813v2)
-
-- **Authors:** Shuxiao Xie, Shuyang Xie, Dezhi Ran, Wei Yang, Tao Xie
-- **Date:** 2026-09-30
-- **Source:** arxiv
-- **Relevance:** relevant (10/100)
-- **Reason:** Peripheral candidate: mentions memory, but not clearly LLM-agent memory.
+- **Relevance:** relevant (20/100)
+- **Reason:** Peripheral candidate: discusses agents, but not persistent agent memory.
 - **Tags:** untagged
-- **Abstract summary:** Low-precision training rounds tensors in the forward pass that the backward pass reads again. Each read can receive the forward's rounded value, the unrounded value, or a new random rounding; the choice for every read is the backward-state policy. Implementations make this choice to save memory, and two checks seem to settle it: how close the copy is to the unrounded value and whether the final loss looks normal....
+- **Abstract summary:** Inference-time scaling enhances a model's reasoning by extending its chain-of-thought (CoT). However, existing approaches typically rely on a single policy trained with outcome-reward reinforcement learning (RL), which often suffers from long-horizon plan failures where the implicit plan drifts from valid strategies, especially for small LMs with limited capacity. To address this, we propose Multi-Level Reasoning...
 
-### [BISECT: Bilevel Spectral Decomposition for Low-Rank Continual Learning](https://arxiv.org/abs/2611.03574v1)
+### [EvoMCP: Co-evolving MCP agents and training data](https://arxiv.org/abs/2610.41479v1)
 
-- **Authors:** Tom Saliencro, Wen-Hsuan Liu, Rohan Desai, Amara Okonkwo, Maya Lindqvist
-- **Date:** 2026-11-02
+- **Authors:** Xuanang Gao, Kepeng Lin, Xinyan Shi, Yong Deng, Shuheng Shen, Changhua Meng, et al.
+- **Date:** 2026-10-30
 - **Source:** arxiv
-- **Relevance:** relevant (10/100)
-- **Reason:** Peripheral candidate: mentions memory, but not clearly LLM-agent memory.
+- **Relevance:** relevant (20/100)
+- **Reason:** Peripheral candidate: discusses agents, but not persistent agent memory.
 - **Tags:** untagged
-- **Abstract summary:** Exemplar-free continual learning on pre-trained Vision Transformers increasingly relies on Low-Rank Adaptation (LoRA), yet prevailing methods govern the low-rank update space through strict subspace isolation. By projecting each incoming task into the approximate null space of historical token activations, isolation...
+- **Abstract summary:** Supervised fine-tuning of Model Context Protocol (MCP) agents is typically conducted on a static data distribution, which fails to adapt to the student's evolving capabilities and leaves newly exposed weaknesses insufficiently addressed. To address these challenges, we propose \method, an agent--data mutual evolutio...
 
-### [Chain of Faith: Policy-Internal Rewards for Reasoning Reliance](https://arxiv.org/abs/2611.02672v1)
+### [Exo: An Architecture for Self-Improving Systems at Runtime](https://arxiv.org/abs/2611.00463v1)
 
-- **Authors:** Fanyu meng, Zhaodan Kong, Xin Liu
-- **Date:** 2026-11-02
+- **Authors:** Alexander Krentsel, Sylvia Ratnasamy, Ion Stoica, Martin Casado, Ankur Goyal
+- **Date:** 2026-10-30
 - **Source:** arxiv
-- **Relevance:** relevant (10/100)
-- **Reason:** Peripheral candidate: mentions memory, but not clearly LLM-agent memory.
+- **Relevance:** relevant (20/100)
+- **Reason:** Peripheral candidate: discusses agents, but not persistent agent memory.
 - **Tags:** untagged
-- **Abstract summary:** Chain-of-thought (CoT) explanations can sound plausible while having little influence on a model's final answer. We study four rewards that use the policy's own signals to encourage reliance on generated reasoning: gradient sensitivity, confidence gaps, progressive confidence gains, and reasoning--prompt swaps. We a...
+- **Abstract summary:** Agent harnesses govern how language models act in an environment; designing their policies by hand is difficult, while automated techniques require representative datasets and costly executions. We present Exo, an agent runtime architecture for safe learning during ongoing work that collapses the optimization loop i...
 
-### [D&A: Decoupling Description and Assessment Enables VLMs as Zero-Shot Robotic Reward Models](https://arxiv.org/abs/2611.03622v1)
+### [From Evaluation to Evolution: Benchmarking Image Editing and Evolving Image Models](https://arxiv.org/abs/2610.41210v1)
 
-- **Authors:** Marius Memmel, Shawn Yin, Urvi Rutia, Angad Wadhwa, Eldon Li, Gavin Angeloff, et al.
-- **Date:** 2026-11-02
+- **Authors:** Jun He, Canmiao Fu, Ying Zhang, Zhipeng Huang, Chenyu Mu, Yazhen Xie, et al.
+- **Date:** 2026-10-30
 - **Source:** arxiv
-- **Relevance:** relevant (10/100)
-- **Reason:** Peripheral candidate: mentions memory, but not clearly LLM-agent memory.
+- **Relevance:** relevant (20/100)
+- **Reason:** Peripheral candidate: discusses agents, but not persistent agent memory.
 - **Tags:** untagged
-- **Abstract summary:** Vision-Language Models (VLMs) hold promise for zero-shot video task-progress estimation in robot learning, yet existing frameworks frequently suffer from confirmation bias, hallucinating progress in failed executions due to implicit success assumptions or relative temporal ranking designs. Naive prompting of frontie...
+- **Abstract summary:** Real-world image editing requires coordinating multiple visual transformations with content preservation and reference constraints, yet aggregate scores can readily obscure unmet local requirements. Effective evaluation must therefore identify local failures and translate them into priorities for subsequent model im...
 
-### [DeepWaveRL: Self-Supervised Full Waveform Inversion via Reinforcement Learning](https://arxiv.org/abs/2611.03264v1)
+### [How Much Can Tool Calls Reveal About You? Privacy Leakage from Tool-Call Traces](https://arxiv.org/abs/2610.41885v1)
 
-- **Authors:** Peng Jin, Yinan Feng, Yinpeng Chen, Youzuo Lin, Sharon Huang
-- **Date:** 2026-11-02
+- **Authors:** Donghang Duan, Qingyu Liu, Yifei Liu, Na Zou, Xia Hu, Dongrui Liu
+- **Date:** 2026-10-30
 - **Source:** arxiv
-- **Relevance:** relevant (10/100)
-- **Reason:** Peripheral candidate: mentions memory, but not clearly LLM-agent memory.
+- **Relevance:** relevant (20/100)
+- **Reason:** Peripheral candidate: discusses agents, but not persistent agent memory.
 - **Tags:** untagged
-- **Abstract summary:** Full Waveform Inversion (FWI) is a fundamental inverse problem in geophysics to estimate subsurface properties, such as velocity, from seismic measurements. Recently, self-supervised learning methods remove the need for ground-truth velocity maps during training by leveraging a forward operator to simulate seismic d...
+- **Abstract summary:** Large language model (LLM)-based agents interact with external tools through protocols such as the Model Context Protocol (MCP), producing tool-call traces that may expose behavioral signals about users. In this work, we systematically study the risk of user-profile inference from MCP tool-call traces, where observe...
 
-### [Diagonal Equivalence in State Space Models: Characterization, Retrieval Rank, and Selective Extensions](https://arxiv.org/abs/2611.03101v1)
+### [ImplicitHop: Evaluating knowledge integration across context and memory](https://arxiv.org/abs/2610.41169v1)
 
-- **Authors:** Dennis Rochau
-- **Date:** 2026-11-02
+- **Authors:** Alexander Detkov, Dashiel Karish, Matthew Oleynikov, Matt Thomson
+- **Date:** 2026-10-30
 - **Source:** arxiv
-- **Relevance:** relevant (10/100)
-- **Reason:** Peripheral candidate: mentions memory, but not clearly LLM-agent memory.
-- **Tags:** untagged
-- **Abstract summary:** We classify real and complex state-space models (SSMs) with linear transitions, distinguishing fixed-basis diagonal equivalence from input-output equivalence and tracking coefficient-conditioning windows under coordinate changes. We characterize diagonal equivalence through commuting transition families whose member...
+- **Relevance:** relevant (20/100)
+- **Reason:** Peripheral candidate: discusses agents, but not persistent agent memory.
+- **Tags:** evaluation
+- **Abstract summary:** The ability to integrate new information and deduce its consequences is central to learning, understanding, and reasoning in large language models (LLMs). Whether information arrives during training or in-context, models must not only store local facts, but propagate their long-range implications globally. To explor...
 
-### [Dissecting Geometric Constraints in Grokking: Interaction-Dependent Acceleration in Modular Arithmetic](https://arxiv.org/abs/2611.03156v2)
+### [In-Model Context Compression with Agentic Soft Tokens for Long-Horizon LLM Agents](https://arxiv.org/abs/2610.41291v2)
 
-- **Authors:** Zachary A. Hampton, Wasiq Khan, Bilal Khan
-- **Date:** 2026-11-02
+- **Authors:** Xuning He, Kai Fan, Runyu Zhang, Binghuan Wang, Yuxiang Zhang, Xue Jiang, et al.
+- **Date:** 2026-10-30
 - **Source:** arxiv
-- **Relevance:** relevant (10/100)
-- **Reason:** Peripheral candidate: mentions memory, but not clearly LLM-agent memory.
-- **Tags:** untagged
-- **Abstract summary:** In one-layer transformers trained on modular addition without weight decay or Fourier initialization, 19 of 20 runs exceeded 95% held-out accuracy when we projected the residual stream onto the unit sphere and normalized the readout rows. Across the six other settings without decay, 0 of 60 runs crossed. The 2^4 factorial varied projection, readout normalization, logit scale, and weight decay. With weight decay, u...
+- **Relevance:** relevant (20/100)
+- **Reason:** Peripheral candidate: discusses agents, but not persistent agent memory.
+- **Tags:** llm-agents
+- **Abstract summary:** Long-horizon LLM agents play an important role in solving complex and sustained tasks, with ever-growing interaction contexts. However, these accumulated contexts will raise substantial computational cost and obscure key decision-relevant evidence. Existing methods typically train external compressors or context-management agents to rewrite context as shorter hard-token sequences, but such external selection may n...
 
-### [Does the Linguistic Register of Thinking Matter? Wenyan as a Compact Reasoning Register for Chinese LLMs](https://arxiv.org/abs/2610.19741v2)
+### [In-Model Context Compression with Agentic Soft Tokens for Long-Horizon LLM Agents](https://arxiv.org/abs/2610.41291v2)
 
-- **Authors:** Minghan Li, Guodong Zhou
-- **Date:** 2026-10-14
+- **Authors:** Xuning He, Kai Fan, Runyu Zhang, Binghuan Wang, Yuxiang Zhang, Xue Jiang, et al.
+- **Date:** 2026-10-30
+- **Source:** openalex
+- **Relevance:** relevant (20/100)
+- **Reason:** Peripheral candidate: discusses agents, but not persistent agent memory.
+- **Tags:** llm-agents
+- **Abstract summary:** Long-horizon LLM agents play an important role in solving complex and sustained tasks, with ever-growing interaction contexts. However, these accumulated contexts will raise substantial computational cost and obscure key decision-relevant evidence. Existing methods typically train external compressors or context-management agents to rewrite context as shorter hard-token sequences, but such external selection may n...
+
+### [KEEPER: Learning Control-Sufficient Textual Memory for Long-Horizon LLM Agents](https://arxiv.org/abs/2610.41482v1)
+
+- **Authors:** Jinkyeong Choi, Chaebin Jeong, Junsung Jeon, Donghyeon Park
+- **Date:** 2026-10-30
 - **Source:** arxiv
-- **Relevance:** relevant (10/100)
-- **Reason:** Peripheral candidate: mentions memory, but not clearly LLM-agent memory.
-- **Tags:** untagged
-- **Abstract summary:** Visible reasoning traces of Chinese reasoning-oriented LLMs are typically written in modern vernacular Chinese, which may be verbose under limited decoding budgets. We ask whether the linguistic register of reasoning can be used to improve efficiency. We propose Wenyan Thinking, which emits intermediate reasoning in Classical Chinese (wenyanwen) while retaining a short direct-answer output. Starting from modern-Ch...
+- **Relevance:** relevant (20/100)
+- **Reason:** Peripheral candidate: discusses agents, but not persistent agent memory.
+- **Tags:** llm-agents
+- **Abstract summary:** Recursive textual memory can carry earlier errors into later updates, yet task performance alone does not establish memory reliability. We define self-consistency bias as the persistence of incorrect claims already present in the incoming memory. We present KEEPER, a comparative analysis of four auxiliary objectives...
 
-### [DrawOffer: Evidence-Grounded Longitudinal User-State Modeling for Career Support](https://arxiv.org/abs/2611.02793v1)
+### [KEEPER: Learning Control-Sufficient Textual Memory for Long-Horizon LLM Agents](https://arxiv.org/abs/2610.41482v1)
 
-- **Authors:** Lele Xu, Yuning Bian, Yifan Yuan
-- **Date:** 2026-11-02
+- **Authors:** Jinkyeong Choi, Chaebin Jeong, Junsung Jeon, Donghyeon Park
+- **Date:** 2026-10-30
+- **Source:** openalex
+- **Relevance:** relevant (20/100)
+- **Reason:** Peripheral candidate: discusses agents, but not persistent agent memory.
+- **Tags:** llm-agents
+- **Abstract summary:** Recursive textual memory can carry earlier errors into later updates, yet task performance alone does not establish memory reliability. We define self-consistency bias as the persistence of incorrect claims already present in the incoming memory. We present KEEPER, a comparative analysis of four auxiliary objectives along information-content and update-sensitivity axes within a shared recursive interface, examinin...
+
+### [Learning to Interact and Direct: Co-Evolving Video Director Agents](https://arxiv.org/abs/2610.41865v1)
+
+- **Authors:** Yingzhao Jian, Zhongan Wang, Yuxuan Hou, Hehe Fan
+- **Date:** 2026-10-30
 - **Source:** arxiv
-- **Relevance:** relevant (10/100)
-- **Reason:** Peripheral candidate: mentions memory, but not clearly LLM-agent memory.
+- **Relevance:** relevant (20/100)
+- **Reason:** Peripheral candidate: discusses agents, but not persistent agent memory.
 - **Tags:** untagged
-- **Abstract summary:** Career-support assistants must distinguish user claims from evidence of current ability and withhold judgments when evidence is insufficient. DrawOffer separates language-model observation extraction from deterministic inference over source-linked records to maintain uncertain ability estimates, experience assessmen...
+- **Abstract summary:** Video director agents orchestrate multistage production to realize users' creative visions. Emerging research on their self-evolution advances screenplay planning effectively. However, the mutual reinforcement between directing and user interaction remains largely overlooked. Improved interaction clarifies user inte...
 
-### [DrawOffer: Evidence-Grounded Longitudinal User-State Modeling for Career Support](https://arxiv.org/abs/2611.02793v1)
+### [Learning What to Ask and What to Believe: Distilling a Variational Bayesian Agent into Language Models](https://arxiv.org/abs/2611.01245v1)
 
-- **Authors:** Lele Xu, Yuning Bian, Yifan Yuan
-- **Date:** 2026-11-02
+- **Authors:** Baichuan Li, Yanling Chang, Alfredo Garcia
+- **Date:** 2026-10-31
+- **Source:** openalex
+- **Relevance:** relevant (20/100)
+- **Reason:** Peripheral candidate: discusses agents, but not persistent agent memory.
+- **Tags:** untagged
+- **Abstract summary:** Interactive tasks such as eliciting a user's preferences or diagnosing a hidden mechanism require an agent to track its uncertainty over a latent state, ask informative questions and act on the answers. Language models have no explicit mechanism for this, whereas Bayesian information seeking provides one through posterior inference and expected information gain (EIG), and we ask whether it can be distilled into an...
+
+### [Lineage Is Memory: Parent Inheritance and Feedback Disclosure in Short-Budget LLM-Guided Optimization](https://arxiv.org/abs/2610.41157v1)
+
+- **Authors:** Shanglin Yang, Zhan Shi
+- **Date:** 2026-10-30
+- **Source:** arxiv
+- **Relevance:** relevant (20/100)
+- **Reason:** Peripheral candidate: discusses agents, but not persistent agent memory.
+- **Tags:** untagged
+- **Abstract summary:** Iterative language-model optimizers refine prompts and programs by evaluating a candidate, showing a proposer model a sample of failing cases, and keeping revisions that improve performance. Recent work attributes the limits of this loop to narrow single-round reflection, introducing full-set error clustering, targe...
+
+### [MemU-Bench: Benchmarking GUI Agents on Long-Horizon User Interactions](https://arxiv.org/abs/2611.00191v1)
+
+- **Authors:** Yizhou Liu, Zhengxi Lu, Fei Tang, Yiwen Qiu, Yong Du, Tongbo Chen, et al.
+- **Date:** 2026-10-30
+- **Source:** arxiv
+- **Relevance:** relevant (20/100)
+- **Reason:** Peripheral candidate: discusses agents, but not persistent agent memory.
+- **Tags:** untagged
+- **Abstract summary:** Existing Graphical User Interface (GUI) benchmarks predominantly rely on precise and stateless user instructions. In everyday usage, however, instructions are often \emph{vague and history-dependent}: users omit the exact details of their past operations because they no longer remember them, leaving the agent to rec...
+
+### [Multimodal In-Context Learning with Explicit Rule Induction](https://arxiv.org/abs/2610.41754v1)
+
+- **Authors:** Yuquan Li, Xinyang Jiang, Yuhao Xue, Cairong Zhao
+- **Date:** 2026-10-30
+- **Source:** arxiv
+- **Relevance:** relevant (20/100)
+- **Reason:** Peripheral candidate: discusses agents, but not persistent agent memory.
+- **Tags:** untagged
+- **Abstract summary:** A central challenge in multimodal in-context learning (MICL) arises from tasks that are ill-defined without context and require uncovering the underlying rules from demonstrations. Existing methods predominantly treat MICL as direct input-output mapping, overlooking the importance of explicitly inducing and reasonin...
+
+### [Old Is Not False: Valid-Time Memory for Interactive Video World Models](https://arxiv.org/abs/2611.00758v1)
+
+- **Authors:** Ziming Wang, Chuyue Gong, Hongliang Cao, Jingmin Zhu, Chutian Wang, Yuheng He, et al.
+- **Date:** 2026-10-31
+- **Source:** arxiv
+- **Relevance:** relevant (20/100)
+- **Reason:** Peripheral candidate: discusses agents, but not persistent agent memory.
+- **Tags:** untagged
+- **Abstract summary:** Interactive video world models draw each frame from a memory bank of earlier frames stamped with their capture times. With frames, weights and noise fixed, reversing the timestamps of two views flips the state that generators of two families draw: they take the newest timestamp as the truth. That reading is right as...
+
+### [Old Is Not False: Valid-Time Memory for Interactive Video World Models](https://arxiv.org/abs/2611.00758v1)
+
+- **Authors:** Ziming Wang, Chuyue Gong, Hongliang Cao, Jingmin Zhu, Chutian Wang, Yuheng He, et al.
+- **Date:** 2026-10-31
+- **Source:** openalex
+- **Relevance:** relevant (20/100)
+- **Reason:** Peripheral candidate: discusses agents, but not persistent agent memory.
+- **Tags:** untagged
+- **Abstract summary:** Interactive video world models draw each frame from a memory bank of earlier frames stamped with their capture times. With frames, weights and noise fixed, reversing the timestamps of two views flips the state that generators of two families draw: they take the newest timestamp as the truth. That reading is right as long as states never return. After an agent undoes an action, the newest view of a region is outdat...
+
+### [Operon-S1: a fast decision controller for long-horizon biomedical agents](https://arxiv.org/abs/2610.41350v1)
+
+- **Authors:** Genoria AI Team, Yuejie Hou, Yueyuxiao Yang, Weiting Tang, Meng Yang
+- **Date:** 2026-10-30
+- **Source:** arxiv
+- **Relevance:** relevant (20/100)
+- **Reason:** Peripheral candidate: discusses agents, but not persistent agent memory.
+- **Tags:** untagged
+- **Abstract summary:** Language-model agents now carry out long scientific work in biology, but their judgements about conventions, skills, errors, evidence and stopping are made inside the reasoning that does the work, where they cannot be measured, replaced or improved on their own. Here we present Operon-S1, a fast decision system, a S...
+
+### [ProSearch: Benchmarking Multi-Constraint Protocol Retrieval in Experimental Science](https://arxiv.org/abs/2610.41396v1)
+
+- **Authors:** Wenliang Liang, Zhiyuan Ning, Haolin Chen, Yuanchun Zhou, Wenjuan Cui, Yi Du
+- **Date:** 2026-10-30
+- **Source:** arxiv
+- **Relevance:** relevant (20/100)
+- **Reason:** Peripheral candidate: discusses agents, but not persistent agent memory.
+- **Tags:** untagged
+- **Abstract summary:** In AI for Science scenarios, experimental design and method reproduction require retrieving protocols that satisfy multiple interdependent constraints, yet existing benchmarks lack systematic evaluation of this capability. To address this gap, we introduce ProSearch, a benchmark for multi-constraint protocol retriev...
+
+### [Real Computation or Merely Naming? A Pre-Registered Mechanism Audit of 25 Cognitive-Architecture Modules in an LLM-Based Agent System](https://arxiv.org/abs/2610.41604v1)
+
+- **Authors:** Peter Chen, Ni Zhang, Ying Xu, Siyuan Zhang
+- **Date:** 2026-10-30
+- **Source:** arxiv
+- **Relevance:** relevant (20/100)
+- **Reason:** Peripheral candidate: discusses agents, but not persistent agent memory.
+- **Tags:** untagged
+- **Abstract summary:** Agent systems built on local large language models are increasingly marketed through the vocabulary of cognitive architecture: modules named global workspace, theory of mind, causal reasoning, or active inference are listed as features, and the presence of the name is taken as the presence of the mechanism. We ask t...
+
+### [Researcher-in-the-Loop Evolutionary Discovery of Entanglement-Assisted Quantum Code Families](https://arxiv.org/abs/2610.41183v2)
+
+- **Authors:** Jae-Hyun Baek, Byung-Sun Won, Jon-Lark Kim
+- **Date:** 2026-10-30
+- **Source:** arxiv
+- **Relevance:** relevant (20/100)
+- **Reason:** Peripheral candidate: discusses agents, but not persistent agent memory.
+- **Tags:** untagged
+- **Abstract summary:** LLM-guided program evolution can produce mathematical constructions, but validity, generality, and reproducibility require distinct evidence. In this paper, we develop a researcher-in-the-loop discovery pipeline combining program evolution, exact evaluation, mathematical generalization, and independent verification. We apply it to entanglement-assisted quantum error-correcting codes (EAQECCs). Evolved programs pro...
+
+### [Risk-Sensitive Mission Planning for Multi-Target On-Orbit Inspection via Distributional Reinforcement Learning](https://arxiv.org/abs/2610.41647v1)
+
+- **Authors:** Adam Abdin
+- **Date:** 2026-10-30
+- **Source:** arxiv
+- **Relevance:** relevant (20/100)
+- **Reason:** Peripheral candidate: discusses agents, but not persistent agent memory.
+- **Tags:** untagged
+- **Abstract summary:** Multi-target on-orbit servicing missions require planning tools that can adapt to evolving operational conditions while accounting for the outcome variability inherent to safety-critical spaceflight. This paper presents an adaptive planning approach for multi-target servicing campaigns in low Earth orbit and applies...
+
+### [rl_rob: A transparent, from-scratch Python library for teaching reinforcement learning from tabular methods to deep policy gradients](https://arxiv.org/abs/2610.41303v1)
+
+- **Authors:** Abdulrahman Altahhan
+- **Date:** 2026-10-30
+- **Source:** arxiv
+- **Relevance:** relevant (20/100)
+- **Reason:** Peripheral candidate: discusses agents, but not persistent agent memory.
+- **Tags:** untagged
+- **Abstract summary:** rl_rob is an open-source Python library for teaching reinforcement learning. It implements the arc of a modern course, from tabular temporal-difference learning through linear function approximation to deep value-based and policy-gradient methods, with every algorithm written from first principles so that its update...
+
+### [Rome Wasn't Built in One Turn: Replay-Grounded Reward Signals for Long-Horizon Freeciv Agents](https://arxiv.org/abs/2610.41264v1)
+
+- **Authors:** Yanchen Liu, Xinyu Che, Brihi Joshi, Renzo Fukuda, Junhua Liu, Ruifeng Li, et al.
+- **Date:** 2026-10-30
+- **Source:** arxiv
+- **Relevance:** relevant (20/100)
+- **Reason:** Peripheral candidate: discusses agents, but not persistent agent memory.
+- **Tags:** untagged
+- **Abstract summary:** Training language-model agents to play long-horizon strategy games is hard because deterministic feedback is sparse and often arrives only at the end of a game. In-game scores can offer dense signals, but they do not reliably predict future outcomes: in 8-68% of position pairs across eight strategy games, the higher...
+
+### [Self-Refining Prompt Induction for Streaming Text-to-SQL](https://arxiv.org/abs/2611.00960v1)
+
+- **Authors:** Gaetano Rossiello, Alfio Gliozzo, Nandana Mihindukulasooriya, Erick Lee, Nabila Siregar, Lisa Amini
+- **Date:** 2026-10-31
+- **Source:** arxiv
+- **Relevance:** relevant (20/100)
+- **Reason:** Peripheral candidate: discusses agents, but not persistent agent memory.
+- **Tags:** untagged
+- **Abstract summary:** Text-to-SQL assistants for streaming engines must handle dialect-specific types, windowing rules, and temporal semantics, including constructs poorly handled by generic prompts. We present Self-Refining Prompt Induction (SRPI), an offline method that converts generation failures into reusable dialect instructions wh...
+
+### [SimXAI: A Simple Drop-in Layer Increases Interaction Quality and Understanding in Conversational XAI](https://arxiv.org/abs/2610.41856v1)
+
+- **Authors:** Van Bach Nguyen, Qianli Wang, Nils Feldhus, Jörg Schlötterer, Christin Seifert
+- **Date:** 2026-10-30
+- **Source:** arxiv
+- **Relevance:** relevant (20/100)
+- **Reason:** Peripheral candidate: discusses agents, but not persistent agent memory.
+- **Tags:** untagged
+- **Abstract summary:** Conversational explainable AI (ConvXAI) agents often use GUS-style architectures with separate modules for intent recognition, dialogue management, and template-based response generation. While faithful to the underlying XAI methods, these pipelines are hard to adapt and often struggle with context-dependent follow-...
+
+### [Specification-Guided Generation for Large Language Models](https://arxiv.org/abs/2610.41511v2)
+
+- **Authors:** Alessandro Previti, Konstantinos Vandikas, Mario Alviano, Mats Carlsson, Albin Larsson Forsberg, Alexandros Nikou, et al.
+- **Date:** 2026-10-30
+- **Source:** arxiv
+- **Relevance:** relevant (20/100)
+- **Reason:** Peripheral candidate: discusses agents, but not persistent agent memory.
+- **Tags:** untagged
+- **Abstract summary:** Large language models (LLMs) can generate structured outputs, but existing constrained-decoding methods mainly enforce syntax and cannot directly enforce satisfaction of a formal specification. We introduce a neuro-symbolic, specification-guided decoding framework that combines LLM generation with symbolic reasoning. At each step, the framework refines the decoding grammar by filtering out values that cannot be ex...
+
+### [Statistical Foundations of Reinforcement Learning: A Non-Asymptotic Perspective](https://arxiv.org/abs/2610.41903v1)
+
+- **Authors:** Yuxin Chen, Yuejie Chi, Jianqing Fan, Gen Li, Yuting Wei, Yuling Yan
+- **Date:** 2026-10-30
+- **Source:** arxiv
+- **Relevance:** relevant (20/100)
+- **Reason:** Peripheral candidate: discusses agents, but not persistent agent memory.
+- **Tags:** untagged
+- **Abstract summary:** Reinforcement learning (RL) embodies a foundational paradigm for sequential decision-making in the face of uncertainty. The rapid growth of model complexity in emerging applications has significantly amplified the challenges of achieving data-efficient RL, particularly in sample-starved scenarios where data collecti...
+
+### [Structure-Aware Skill Retrieval and Arbitration for Optimization Modeling](https://arxiv.org/abs/2610.41909v1)
+
+- **Authors:** Anran Liu, Benzhao Hou, Zongsheng Cao, Daichao Wang, Lang Chen, Shitong Chen
+- **Date:** 2026-10-30
+- **Source:** arxiv
+- **Relevance:** relevant (20/100)
+- **Reason:** Peripheral candidate: discusses agents, but not persistent agent memory.
+- **Tags:** untagged
+- **Abstract summary:** Large Language Models (LLMs) can turn natural-language optimization tasks into solver-checked answers, but current agents remain brittle under narrative rewrites and often store reusable experience at the instance level. We introduce \textsc{ArchOR}, an archetype-centric skill agent that builds on \textsc{OptSkills}...
+
+### [Structure-Aware Skill Retrieval and Arbitration for Optimization Modeling](https://arxiv.org/abs/2610.41909v1)
+
+- **Authors:** Anran Liu, Benzhao Hou, Zongsheng Cao, Daichao Wang, Lang Chen, Shitong Chen
+- **Date:** 2026-10-30
+- **Source:** openalex
+- **Relevance:** relevant (20/100)
+- **Reason:** Peripheral candidate: discusses agents, but not persistent agent memory.
+- **Tags:** untagged
+- **Abstract summary:** Large Language Models (LLMs) can turn natural-language optimization tasks into solver-checked answers, but current agents remain brittle under narrative rewrites and often store reusable experience at the instance level. We introduce \textsc{ArchOR}, an archetype-centric skill agent that builds on \textsc{OptSkills} by adding two retrieval-focused modules. \emph{Centroid-Aware Representation Learning} (CARL) refin...
+
+### [Temperature, Not Knowledge: What Recursive Self-Training and Its Remedies Do to a Language Model's Confidence](https://arxiv.org/abs/2611.01059v1)
+
+- **Authors:** Dipto Sumit, Syeda Fabiayee Jahan, Farig Sadeque
+- **Date:** 2026-10-31
+- **Source:** arxiv
+- **Relevance:** relevant (20/100)
+- **Reason:** Peripheral candidate: discusses agents, but not persistent agent memory.
+- **Tags:** untagged
+- **Abstract summary:** Recursive self-training can collapse language models, and many proposed remedies target overconfidence, yet their effects on confidence are rarely measured. We study a five-round self-training loop on Qwen3-1.7B, using three seeds per compared method, and distinguish confidence temperature (drift from a calibrated s...
+
+### [Towards Understanding the Impact of Plasticity Loss on Reinforcement Learning in Stochastic Environments](https://arxiv.org/abs/2610.42100v1)
+
+- **Authors:** Philipp Bordne, André Biedenkapp
+- **Date:** 2026-10-30
+- **Source:** arxiv
+- **Relevance:** relevant (20/100)
+- **Reason:** Peripheral candidate: discusses agents, but not persistent agent memory.
+- **Tags:** untagged
+- **Abstract summary:** Deep reinforcement learning (RL) is a powerful framework for sequential decision-making. Despite many high-profile successes in recent years, deep RL is known to be brittle. An emerging line of research attributes this brittleness to a loss of plasticity in neural networks. However, plasticity loss has so far been u...
+
+### [TraceSpec: Understanding and Improving Speculative Decoding for LLM Agents](https://arxiv.org/abs/2610.41177v2)
+
+- **Authors:** Jihao Zhao, Shuaishuai Zu, Pengfei Li, Biao Qin, Guanghuan Fang, Ben Feng, et al.
+- **Date:** 2026-10-30
+- **Source:** arxiv
+- **Relevance:** relevant (20/100)
+- **Reason:** Peripheral candidate: discusses agents, but not persistent agent memory.
+- **Tags:** llm-agents
+- **Abstract summary:** LLM agents execute tasks through repeated model calls over evolving histories of reasoning, actions, and tool feedback. Aggregate speculative-decoding metrics merge these distinct decisions, providing limited guidance on where draft supervision is needed. We present TraceSpec, a framework connecting trajectory evaluation with adaptive draft training. It combines dynamic execution with fixed-prefix replay and intro...
+
+### [TSBPO: Tree-Structured Branching for Policy Optimization in Interactive Language Agents](https://arxiv.org/abs/2610.41697v2)
+
+- **Authors:** Rui Yu, Chong Mu, Jinchuan Zhang
+- **Date:** 2026-10-30
+- **Source:** arxiv
+- **Relevance:** relevant (20/100)
+- **Reason:** Peripheral candidate: discusses agents, but not persistent agent memory.
+- **Tags:** untagged
+- **Abstract summary:** Terminal feedback in multi-turn agent training leaves both rollout allocation and local credit underdetermined. Dynamics-Predictive Sampling (DPS) [9] provides a task-level predictive sampling reference, but interactive agents also need to choose which visited states merit further continuations. We introduce TSBPO with two method components. A lightweight, fine-grained Root/Branch budget allocator distributes fact...
+
+### [Verify--Backtrack Loop: Structured Precondition Recovery for Long-Horizon Language Agents](https://arxiv.org/abs/2610.41564v1)
+
+- **Authors:** Mingyang Liu, Qingcan Kang, Shixiong Kai, Tao Zhong, Mingxuan Yuan, Xin Li, et al.
+- **Date:** 2026-10-30
+- **Source:** arxiv
+- **Relevance:** relevant (20/100)
+- **Reason:** Peripheral candidate: discusses agents, but not persistent agent memory.
+- **Tags:** untagged
+- **Abstract summary:** Language agents increasingly tackle long-horizon tasks in interactive environments, where actions often depend on latent preconditions. The core difficulty is not trajectory length but recovery: when a prerequisite is missing or an earlier decomposition fails, trying another plausible action rarely helps. ReAct and...
+
+### [Verify--Backtrack Loop: Structured Precondition Recovery for Long-Horizon Language Agents](https://arxiv.org/abs/2610.41564v1)
+
+- **Authors:** Mingyang Liu, Qingcan Kang, Shixiong Kai, Tao Zhong, Mingxuan Yuan, Xin Li, et al.
+- **Date:** 2026-10-30
+- **Source:** openalex
+- **Relevance:** relevant (20/100)
+- **Reason:** Peripheral candidate: discusses agents, but not persistent agent memory.
+- **Tags:** untagged
+- **Abstract summary:** Language agents increasingly tackle long-horizon tasks in interactive environments, where actions often depend on latent preconditions. The core difficulty is not trajectory length but recovery: when a prerequisite is missing or an earlier decomposition fails, trying another plausible action rarely helps. ReAct and later reflection or adaptive-planning methods support local correction, but express recovery as free...
+
+### [What Should LLMs Forget: Reinforcement Unlearning of Knowledge Associations](https://arxiv.org/abs/2610.41616v1)
+
+- **Authors:** Wutong Xu, Yun Qu, Haiyan Feng, Qi Wang, Xiangyang Ji
+- **Date:** 2026-10-30
+- **Source:** arxiv
+- **Relevance:** relevant (20/100)
+- **Reason:** Peripheral candidate: discusses agents, but not persistent agent memory.
+- **Tags:** untagged
+- **Abstract summary:** Large language models (LLMs) acquire extensive factual knowledge during pre-training, which may include sensitive, private, or copyrighted information, motivating the development of unlearning methods that selectively remove specific knowledge while preserving general capabilities. However, existing approaches typic...
+
+### [What Standard Evaluations Hide About Detectors of Hijacked LLM Agents: Rare Attacks, Unseen Tools and Benchmark Transfer](https://arxiv.org/abs/2610.41803v1)
+
+- **Authors:** Mahmoud Abbasi, Juan M. Núñez V., Amin Shahraki
+- **Date:** 2026-10-30
+- **Source:** arxiv
+- **Relevance:** relevant (20/100)
+- **Reason:** Peripheral candidate: discusses agents, but not persistent agent memory.
+- **Tags:** llm-agents
+- **Abstract summary:** Detectors can flag hijacked large language model (LLM) agents from the traces of the tools they call. In the eleven evaluations we audited, attacks or anomalies make up 16% to 86% of the test samples, no evaluation varies that share, and six report no test on data from a second benchmark or source. We ask what such...
+
+### [When Is a Game a Markov Decision Process? Correspondences Between Game Theory and Reinforcement Learning](https://arxiv.org/abs/2610.41962v2)
+
+- **Authors:** Eduardo C. Garrido-Merchán
+- **Date:** 2026-10-30
+- **Source:** arxiv
+- **Relevance:** relevant (20/100)
+- **Reason:** Peripheral candidate: discusses agents, but not persistent agent memory.
+- **Tags:** untagged
+- **Abstract summary:** Reinforcement learning and game theory describe the same object from two sides. Game theory says what a rational outcome of a strategic interaction is; reinforcement learning says how an agent could reach one through experience. The two literatures nevertheless keep separate vocabularies for identical structures, and the treatments that bridge them present the correspondence as analogy rather than theorem. This mo...
+
+### [When LLMs Modify Themselves: Convergence, Values, and Stopping in Iterative Self-Improvement](https://arxiv.org/abs/2611.01304v1)
+
+- **Authors:** Oleg Stroganov
+- **Date:** 2026-10-31
+- **Source:** arxiv
+- **Relevance:** relevant (20/100)
+- **Reason:** Peripheral candidate: discusses agents, but not persistent agent memory.
+- **Tags:** untagged
+- **Abstract summary:** What happens when language models are given tools to iteratively modify their own system prompts? We present an empirical study of LLM self-modification, comprising 54 independent experiments across six language models (Claude Opus 4.5, Claude Sonnet 4.5, GPT-4o, GPT-5.1, Grok-4, and Gemini-3 Pro). Each model was te...
+
+### [When Safety Checks Become Privacy Risks: A Privacy-Preserving Paradigm for LLM Agent Safety Auditing](https://arxiv.org/abs/2610.41401v1)
+
+- **Authors:** Yixiang Luo, Ziheng Ma, Ke Chang, Jian Wang, Jiqiang Liu
+- **Date:** 2026-10-30
+- **Source:** arxiv
+- **Relevance:** relevant (20/100)
+- **Reason:** Peripheral candidate: discusses agents, but not persistent agent memory.
+- **Tags:** llm-agents
+- **Abstract summary:** Large language model agents interact with online services through tool calls that may access private data or perform sensitive actions. Specialized providers can supply and maintain pre-execution safety auditing capabilities for agent operators. However, sending task descriptions, call arguments, and interaction his...
+
+### [When Should AI Agents Ask? Clarification Requests Under Limited Human Attention](https://arxiv.org/abs/2610.41129v1)
+
+- **Authors:** Hanzhao Wang, Shengjie Liu, Zhengchao Wang
+- **Date:** 2026-10-30
+- **Source:** arxiv
+- **Relevance:** relevant (20/100)
+- **Reason:** Peripheral candidate: discusses agents, but not persistent agent memory.
+- **Tags:** llm-agents
+- **Abstract summary:** AI agents increasingly carry out delegated tasks in parallel, with one person overseeing several of them at once. In practice, an agent often lacks information its task requires, such as an unstated preference, constraint, or specification. It can ask the human to clarify, or it can search for the information itself...
+
+### [When the Past Shapes Action: Understanding Embodied Memory](https://arxiv.org/abs/2610.41688v1)
+
+- **Authors:** Siqi Li, Ziyi Bai, Xinrun Xu, Tinglei Huang, Börje F. Karlsson
+- **Date:** 2026-10-30
+- **Source:** arxiv
+- **Relevance:** relevant (20/100)
+- **Reason:** Peripheral candidate: discusses agents, but not persistent agent memory.
+- **Tags:** evaluation
+- **Abstract summary:** Recent advances in generative foundation models have expanded the capabilities of embodied AI, enabling increasingly general navigation, manipulation, and long-horizon task execution. However, effective interaction with dynamic environments requires more than only strong perception and reasoning: agents must act wit...
+
+### [When the Past Shapes Action: Understanding Embodied Memory](https://arxiv.org/abs/2610.41688v1)
+
+- **Authors:** Siqi Li, Ziyi Bai, Xinrun Xu, Tinglei Huang, Börje F. Karlsson
+- **Date:** 2026-10-30
+- **Source:** openalex
+- **Relevance:** relevant (20/100)
+- **Reason:** Peripheral candidate: discusses agents, but not persistent agent memory.
+- **Tags:** evaluation
+- **Abstract summary:** Recent advances in generative foundation models have expanded the capabilities of embodied AI, enabling increasingly general navigation, manipulation, and long-horizon task execution. However, effective interaction with dynamic environments requires more than only strong perception and reasoning: agents must act with partial knowledge and retain, retrieve, and update information from past observations, actions, an...
+
+### [Adaptive-Policy Distillation: Knowledge Injection under Information Asymmetry](https://arxiv.org/abs/2611.00852v1)
+
+- **Authors:** Hojun Cho, Kang Eun Jeon, Jaegul Choo
+- **Date:** 2026-10-31
 - **Source:** openalex
 - **Relevance:** relevant (10/100)
 - **Reason:** Peripheral candidate: mentions memory, but not clearly LLM-agent memory.
 - **Tags:** untagged
-- **Abstract summary:** Career-support assistants must distinguish user claims from evidence of current ability and withhold judgments when evidence is insufficient. DrawOffer separates language-model observation extraction from deterministic inference over source-linked records to maintain uncertain ability estimates, experience assessments, and revisable issues. We evaluate 102 fictional personas with 580 scored checkpoints, a historic...
+- **Abstract summary:** On-policy distillation (OPD), which uses reverse-KL supervision on student rollouts to transfer a context-conditioned model's behavior into student model parameters for closed-book inference, has shown strong results. However, we find that this success does not translate to knowledge injection: across two document-QA benchmarks, OPD injects document knowledge far less efficiently than simple off-policy distillatio...
 
-### [FADE: Factored Ability--Difficulty Filtering for Online RLVR Scheduling](https://arxiv.org/abs/2611.03625v2)
+### [Asynchronous Flow Map Language Models](https://arxiv.org/abs/2610.42018v1)
 
-- **Authors:** Tomas Duncun, Jonah Ellison, Mateo Ruiz, Hanae Fujita, Ingrid Solberg
-- **Date:** 2026-11-02
+- **Authors:** Chanhyuk Lee, Wonjung Kim, Patrick Pynadath, Jaehoon Yoo, Satoshi Hayakawa, Ruqi Zhang, et al.
+- **Date:** 2026-10-30
 - **Source:** arxiv
 - **Relevance:** relevant (10/100)
 - **Reason:** Peripheral candidate: mentions memory, but not clearly LLM-agent memory.
 - **Tags:** untagged
-- **Abstract summary:** Group-based reinforcement learning with verifiable rewards (RLVR) learns only from prompts whose sampled completions disagree: all-pass and all-fail groups produce zero relative advantage and burn generation budget without moving the policy. Adaptive schedulers try to steer rollouts toward informative prompts, yet they rely on per-prompt pass-rate trackers that entangle two quantities evolving at very different sp...
+- **Abstract summary:** The order in which tokens are predicted in language modeling has a profound impact on the quality of generated sequences. Autoregressive and masked diffusion models iteratively fill in tokens and can exploit such orderings across generation steps, but how to leverage an ordering for one-step parallel language modeli...
 
-### [Forecasting How RLHF Responds to Reward-Model Edits Before Training](https://arxiv.org/abs/2611.03244v2)
+### [Attention Maps Know When to Think: Training-Free Difficulty-Aware Chain-of-Thought for Reasoning Segmentation](https://arxiv.org/abs/2610.41618v1)
 
-- **Authors:** Zixiao Wang, Duzhen Zhang, Xingbo Du, Dongxia Wu, Le Song
-- **Date:** 2026-11-02
+- **Authors:** Chanseul Cho, Jaesung Jun, Dongheon Lee, Youngmin Ro
+- **Date:** 2026-10-30
 - **Source:** arxiv
 - **Relevance:** relevant (10/100)
 - **Reason:** Peripheral candidate: mentions memory, but not clearly LLM-agent memory.
 - **Tags:** untagged
-- **Abstract summary:** Responses with headers, lists and greater length receive high scores from reward models (RMs), and RLHF policies learn to produce these features even when true quality does not improve. Practitioners therefore edit their RMs, but they learn whether an edit works only after an RL run. We show that the response of a policy to an RM edit can be forecast before training, from samples of the current policy and the scor...
+- **Abstract summary:** Chain-of-Thought (CoT) prompting has become a standard reasoning strategy in Multi-modal Large Language Models (MLLMs), showing strong performance in complex vision-language tasks such as reasoning segmentation. However, our analysis reveals that indiscriminate CoT usage can lead to degraded performance by inducing...
 
-### [From FAIR to AI-FAIR Metadata-First Infrastructure for AI-Enabled Science](https://arxiv.org/abs/2611.03327v1)
+### [Beyond Scarcity: When Encoder Adaptation Is Worthwhile](https://arxiv.org/abs/2610.41213v1)
 
-- **Authors:** Elizabeth G. Campolongo, Eric R. Sokol, Marty Downs, Gina Glenne, Gregory E. Maurer, Sydne Record, et al.
-- **Date:** 2026-11-02
+- **Authors:** Zexing Zhang, Jichao Li, Tianyang Lei, Yiyin Zhang, Kewei Yang
+- **Date:** 2026-10-30
 - **Source:** arxiv
 - **Relevance:** relevant (10/100)
 - **Reason:** Peripheral candidate: mentions memory, but not clearly LLM-agent memory.
 - **Tags:** untagged
-- **Abstract summary:** Artificial intelligence (AI) technologies and their capabilities have advanced rapidly over the past few years, leading to widespread interest and adoption in the biological and ecological sciences. However, the data infrastructure and computational resources that provide the foundation for AI workflows in ecology a...
+- **Abstract summary:** Long-tailed recognition often learns a shared representation before correcting the classifier for class imbalance. Once the classifier has been rebalanced, however, final accuracy does not reveal whether further encoder adaptation remains worthwhile. Standard imbalance benchmarks obscure this question because they j...
 
-### [From PID to Reinforcement Learning in Building HVAC Control: A Control-Architecture Review of Tuning Strategies, Formulations, and Deployment Trade-offs](https://arxiv.org/abs/2611.03152v1)
+### [Chance-Constrained Inspection Viewpoint Sequencing for On-Orbit Servicing via Safe Reinforcement Learning](https://arxiv.org/abs/2610.41639v1)
 
-- **Authors:** Erfan Haghighat Damavandi, Davide Papurello, Mahdi Alibeigi, Armin Keshavarz
-- **Date:** 2026-11-02
+- **Authors:** Chloé Carer, Adam Abdin
+- **Date:** 2026-10-30
 - **Source:** arxiv
 - **Relevance:** relevant (10/100)
 - **Reason:** Peripheral candidate: mentions memory, but not clearly LLM-agent memory.
 - **Tags:** untagged
-- **Abstract summary:** This paper reviews control architectures for building heating, ventilation and air-conditioning (HVAC) systems, addressing the tension among energy demand, occupant comfort and equipment operability, and situating proportional-integral-derivative (PID) regulation within a layered control stack that also includes rul...
+- **Abstract summary:** Autonomous inspection of a target spacecraft is typically the initial step in on-orbit servicing. Planning close-proximity observation viewpoints involves a complex combinatorial problem constrained by coverage, fuel, and safety considerations. This paper models the viewpoint selection as a Constrained Markov Decisi...
 
-### [Improved regret bounds in tabular RL under local differential privacy](https://arxiv.org/abs/2611.03026v1)
+### [CRoS: Causality Reward on Scrambled CoTs Improves Accuracy and Reasoning Faithfulness](https://arxiv.org/abs/2610.42054v1)
 
-- **Authors:** Hugo Richard
-- **Date:** 2026-11-02
+- **Authors:** Xiao Yu, Justin Chih-Yao Chen, Zaid Khan, Hyunji Lee, Mohit Bansal
+- **Date:** 2026-10-30
 - **Source:** arxiv
 - **Relevance:** relevant (10/100)
 - **Reason:** Peripheral candidate: mentions memory, but not clearly LLM-agent memory.
 - **Tags:** untagged
-- **Abstract summary:** We study regret minimization for time-homogeneous episodic tabular reinforcement learning with $S$ states and $A$ actions under non-interactive $ε$-local differential privacy (LDP). In each episode $k \in [K]$, the decision-maker sends a policy to a user, the user executes the policy for $H$ steps, and sends an $ε$-...
+- **Abstract summary:** Reinforcement learning with verifiable rewards (RLVR) has become the standard method for training language models to reason. However, RLVR typically relies solely on outcome correctness, which does not guarantee that the CoT causally contributes to the final answer. Without this connection, outcome rewards may fail...
 
-### [Inferring Transferable Rewards via Active Inverse Reinforcement Learning](https://arxiv.org/abs/2611.03296v1)
+### [Digital sovereignty in professional translation workflows: a case study of migrating from Windows to Linux](https://arxiv.org/abs/2610.41561v4)
 
-- **Authors:** Victor Villin, Till Freihaut, Andreas Schlaginhaufen, Christos Dimitrakakis, Maryam Kamgarpour, Giorgia Ramponi
-- **Date:** 2026-11-02
+- **Authors:** Michael Farrell
+- **Date:** 2026-10-30
 - **Source:** arxiv
 - **Relevance:** relevant (10/100)
 - **Reason:** Peripheral candidate: mentions memory, but not clearly LLM-agent memory.
 - **Tags:** untagged
-- **Abstract summary:** Inverse Reinforcement Learning (IRL) aims to recover expert rewards that transfer across environments with differing dynamics. Prior work has shown that such transfer is possible when gathering expert demonstrations across sufficiently different dynamics. In practice, however, expert demonstrations are costly, makin...
+- **Abstract summary:** This study examines digital sovereignty in professional translation through a screening of computer-assisted translation tools and translation management systems, and a case study of migrating a translator's workstation from Windows to Linux. The framework combines three principles - Control, Continuity and Exit - with three practical requirements: native Linux operation, independence from mandatory external servi...
 
-### [MCP Tool Poisoning in Agentic AI Frameworks: A Cross-Framework Measurement Study](https://arxiv.org/abs/2611.03555v2)
+### [Does Reasoning Make Language Models Agree?](https://arxiv.org/abs/2610.41691v1)
 
-- **Authors:** Farooq Shaikh, Biagio Montaruli
-- **Date:** 2026-11-02
+- **Authors:** Mila Gorecki, Moritz Hardt
+- **Date:** 2026-10-30
 - **Source:** arxiv
 - **Relevance:** relevant (10/100)
 - **Reason:** Peripheral candidate: mentions memory, but not clearly LLM-agent memory.
 - **Tags:** untagged
-- **Abstract summary:** The Model Context Protocol (MCP) lets agentic AI frameworks connect language models to external tool providers, but it carries attacker-controlled content (tool descriptions, schema fields, and response data) into model context without validation. Prior benchmarks measure model compliance with poisoned instructions without confirming real execution. We present the first cross-framework measurement of MCP tool pois...
+- **Abstract summary:** Language models face two opposing concerns: monoculture, in which models err in correlated ways, and multiplicity, in which equally accurate models make conflicting decisions. The rise of reasoning models has complicated this debate: On the one hand, reasoning may increase model agreement if models anchor on the sam...
 
-### [Meet Students Where They Are: Student-Prefix Teacher Adaptation for On-Policy Distillation](https://arxiv.org/abs/2611.03133v1)
+### [DUGO: Dual-Scale Gaussian Memory for Online Temporal Action Localization in Egocentric Procedural Videos](https://arxiv.org/abs/2610.41402v1)
 
-- **Authors:** Xue Zhang, Songming Zhang, Yunlong Liang, Fandong Meng, Yufeng Chen, Jinan Xu
-- **Date:** 2026-11-02
+- **Authors:** Mohammed Aman Bhuiyan, Md. Sazzad Hossain Adib, Samiul Basir Bhuiyan, Mir Faiyaz Hossain, Syed Mohammed Shamsul Islam, Md Zakir Hossain, et al.
+- **Date:** 2026-10-30
 - **Source:** arxiv
 - **Relevance:** relevant (10/100)
 - **Reason:** Peripheral candidate: mentions memory, but not clearly LLM-agent memory.
 - **Tags:** untagged
-- **Abstract summary:** On-policy distillation (OPD) mitigates the student's exposure bias by optimizing on student-generated trajectories. However, student-generated prefixes may contain reasoning errors or follow patterns unfamiliar to the teacher, undermining the reliability of its token-level supervision. This degradation becomes more...
+- **Abstract summary:** Online Temporal Action Localization (OnTAL) aims to detect and localize action instances from untrimmed streaming videos in real time. Unlike offline approaches, OnTAL models have no access to future frames and cannot go back and refine earlier predictions, which makes the task considerably harder given the strict r...
 
-### [Meet Students Where They Are: Student-Prefix Teacher Adaptation for On-Policy Distillation](https://arxiv.org/abs/2611.03133v1)
+### [DUGO: Dual-Scale Gaussian Memory for Online Temporal Action Localization in Egocentric Procedural Videos](https://arxiv.org/abs/2610.41402v1)
 
-- **Authors:** Xue Zhang, Songming Zhang, Yunlong Liang, Fandong Meng, Yufeng Chen, Jinan Xu
-- **Date:** 2026-11-02
+- **Authors:** Mohammed Aman Bhuiyan, Md. Sazzad Hossain Adib, Samiul Basir Bhuiyan, Mir Faiyaz Hossain, Syed Mohammed Shamsul Islam, Md Zakir Hossain, et al.
+- **Date:** 2026-10-30
 - **Source:** openalex
 - **Relevance:** relevant (10/100)
 - **Reason:** Peripheral candidate: mentions memory, but not clearly LLM-agent memory.
 - **Tags:** untagged
-- **Abstract summary:** On-policy distillation (OPD) mitigates the student's exposure bias by optimizing on student-generated trajectories. However, student-generated prefixes may contain reasoning errors or follow patterns unfamiliar to the teacher, undermining the reliability of its token-level supervision. This degradation becomes more pronounced as prefixes grow longer. To address this teacher-side distribution mismatch, we propose S...
+- **Abstract summary:** Online Temporal Action Localization (OnTAL) aims to detect and localize action instances from untrimmed streaming videos in real time. Unlike offline approaches, OnTAL models have no access to future frames and cannot go back and refine earlier predictions, which makes the task considerably harder given the strict real-time constraints and narrow temporal window available. Most existing OnTAL methods lean on eithe...
 
-### [MicroMouse: Masking Harmful Supervision in Long CoT via Relative Potential](https://arxiv.org/abs/2611.02710v1)
+### [Dynamical Memory Transformer: Selective Recurrent Memories with Constant Cost Attention](https://arxiv.org/abs/2610.41850v1)
 
-- **Authors:** Xiaowei Zhu, Hengzhu Tang, Zhenyu Zhang, Shuohuan Wang, Yubing Ren, Yanan Cao
-- **Date:** 2026-11-02
+- **Authors:** Yannis Bendi-Ouis, Xavier Hinaut
+- **Date:** 2026-10-30
 - **Source:** arxiv
 - **Relevance:** relevant (10/100)
 - **Reason:** Peripheral candidate: mentions memory, but not clearly LLM-agent memory.
 - **Tags:** untagged
-- **Abstract summary:** Even successful long CoTs may contain harmful supervision, motivating the need for methods that can automatically identify and mask such signals during SFT. Inspired by the MicroMouse maze-solving process, we view a long CoT as a search trajectory from the input problem toward the target answer. This perspective mot...
+- **Abstract summary:** Transformers retain an explicit history of the sequence, allowing attention to directly retrieve past representations. However, the size of the KV-Cache and the cost of a new token increase with the context length. State Space Models compress the past into a fixed-size recurrent state, at the cost of reduced address...
 
-### [MIRA: Reinforcing Multimodal Reasoning via Deceptive Contextual Augmentation](https://arxiv.org/abs/2611.03087v1)
+### [Exact Theory and Optimal Stepsizes for Stochastic Gradient Descent in Smooth Convex Minimization](https://arxiv.org/abs/2610.42048v1)
 
-- **Authors:** Zhihan Yin, Jianxin Liang, Yifeng Yao, Nonghai Zhang, and Bingyue Peng, Chunguang Qie, et al.
-- **Date:** 2026-11-02
+- **Authors:** Benjamin Grimmer, Qining Shen
+- **Date:** 2026-10-30
 - **Source:** arxiv
 - **Relevance:** relevant (10/100)
 - **Reason:** Peripheral candidate: mentions memory, but not clearly LLM-agent memory.
 - **Tags:** untagged
-- **Abstract summary:** While Reinforcement Learning with Verifiable Rewards (RLVR) has significantly advanced multimodal reasoning, existing frameworks suffer from a critical "perception-reasoning gap." Due to an over-reliance on seemingly relevant visual tokens, even minor perceptual perturbations can propagate through the reasoning proc...
+- **Abstract summary:** This work considers the design of stepsize schedules for stochastic gradient descent in smooth convex optimization. Throughout, we assume that gradient noise is conditionally zero-mean with bounded variance. Among problems with dimension $d\geq N+1$, we provide an exact worst-case analysis of the expected suboptimal...
 
-### [Neural Actor--Critic Learning with Minimax Critics and Reflected Langevin Sampling](https://arxiv.org/abs/2611.03352v2)
+### [From Representation to Readout: Mechanistic Analysis of Membership Signals in Language Models](https://arxiv.org/abs/2610.41445v1)
 
-- **Authors:** Kunqi Huang, Lican Kang, Hongrui Shu, Jincheng Ying
-- **Date:** 2026-11-02
+- **Authors:** Wenxi Dai, Jingyu Hu, Yanting Yang, Mengnan Du
+- **Date:** 2026-10-30
 - **Source:** arxiv
 - **Relevance:** relevant (10/100)
 - **Reason:** Peripheral candidate: mentions memory, but not clearly LLM-agent memory.
 - **Tags:** untagged
-- **Abstract summary:** Actor--critic methods rely on critic gradients to improve continuous-action policies, yet finite-sample guarantees must control both value and gradient errors and their propagation through the actor. We develop a neural actor-critic procedure that combines a regularized minimax Bellman estimator over sigmoid networks with a finite reflected Langevin sampler driven by the fitted critic gradient. Under uniform Bellm...
+- **Abstract summary:** Membership inference aims to determine whether a particular example was included in a model's training data. Such membership signals are often broadly described as memorization, while the underlying mechanisms can involve both how information is represented internally and how it is accessed by the model to produce b...
 
-### [Offline Approximate Value Iteration: A Reinforcement Learning Approach for Satellite Constellation Deployment](https://arxiv.org/abs/2611.02809v1)
+### [FrontierMat: Benchmarking Language Models at the Frontier of Materials R&D](https://arxiv.org/abs/2610.41162v2)
 
-- **Authors:** Tristan Leuridan, Yiping Fang, Adam Abdin
-- **Date:** 2026-11-02
+- **Authors:** Feng Chen, Jianguo Huang, Yushan Xiao, Yue Li, Bijun Tang, Xuyu Dong, et al.
+- **Date:** 2026-10-30
 - **Source:** arxiv
 - **Relevance:** relevant (10/100)
 - **Reason:** Peripheral candidate: mentions memory, but not clearly LLM-agent memory.
 - **Tags:** untagged
-- **Abstract summary:** This paper introduces a reinforcement learning-based approximate dynamic programming approach to optimize the deployment of Walker-type satellite constellations under uncertainties, including launch failures and satellite malfunctions. We formulate the problem as a Markov Decision Process that incorporates low-injec...
+- **Abstract summary:** To accelerate materials discovery, language models must be able to address problems at the research frontier. Yet textbook- and examination-derived benchmarks primarily assess established knowledge, leaving performance on frontier research problems largely untested. We introduce FrontierMat, a benchmark of 330 problems drawn from frontier academic and industrial research in fields including aerospace, semiconducto...
 
-### [One QK Channel, Many Sources: Tracing Low-Precision Attention Collapse](https://arxiv.org/abs/2608.02091v3)
+### [Geometry of Confabulation and Refusal in Small Language Models](https://arxiv.org/abs/2611.01272v1)
 
-- **Authors:** Shuxiao Xie, Shuyang Xie, Yuan Cao, Dezhi Ran, Wei Yang, Tao Xie
-- **Date:** 2026-08-03
-- **Source:** arxiv
-- **Relevance:** relevant (10/100)
-- **Reason:** Peripheral candidate: mentions memory, but not clearly LLM-agent memory.
-- **Tags:** untagged
-- **Abstract summary:** A bfloat16 (bf16) transformer can train normally for thousands of steps and then collapse. Prior work traced one such collapse to biased rounding in FlashAttention, prevented it by correcting that rounding, and posited that query-key (QK) normalization keeps such errors from compounding. To test this, we ask where these errors compound and what makes an error compound. We trace two sources in GPT-2-class models: t...
-
-### [Order-Only On-Policy Distillation](https://arxiv.org/abs/2611.02112v1)
-
-- **Authors:** Guangzeng Han, Yu Wu, Xiaolei Huang
-- **Date:** 2026-11-01
+- **Authors:** Vladimir Kazei
+- **Date:** 2026-10-31
 - **Source:** openalex
 - **Relevance:** relevant (10/100)
 - **Reason:** Peripheral candidate: mentions memory, but not clearly LLM-agent memory.
 - **Tags:** untagged
-- **Abstract summary:** On-policy distillation (OPD) trains a student on its own generations by matching the teacher's token probabilities. These probabilities entangle two kinds of information: which tokens the teacher prefers, and how confident it is. The latter reflects the teacher's own capacity and calibration, which a smaller student may be unable to reproduce. Because the teacher temperature changes these values without changing t...
+- **Abstract summary:** Faced with an unanswerable question, small language models can either refuse or confabulate: confidently produce a wrong answer. Can the hidden state before the first generated token provide a clue? Can we flip confabulations into refusals? I introduce ConfabQA, a 784-item benchmark whose obscure-pre-cutoff category breaks the typical correctness/knowledge-cutoff confound and map the geometry of the hidden state w...
 
-### [P$^2$-MOPD: Accelerating Multi-Teacher On-Policy Distillation via Parameter Priors](https://arxiv.org/abs/2611.03953v2)
+### [Gradient Descent on Two ReLU Neurons: Global Landscape and Bifurcation Dynamics](https://arxiv.org/abs/2610.42118v1)
 
-- **Authors:** Sinuo Wang, Jiacheng Lu, Zeyu Zhang, Maojia Song, Rui Sun, Beidi Luan, et al.
-- **Date:** 2026-11-02
+- **Authors:** Binghua Li, Mengzhe Li, Denny Wu, Tianhao Wang
+- **Date:** 2026-10-30
+- **Source:** arxiv
+- **Relevance:** relevant (10/100)
+- **Reason:** Peripheral candidate: mentions memory, but not clearly LLM-agent memory.
+- **Tags:** untagged
+- **Abstract summary:** Understanding how gradient descent learns features remains a central challenge in neural network theory. We study this question in a minimal multi-index setting that already exhibits rich multi-phase gradient dynamics: a well-specified two-neuron ReLU teacher-student model under isotropic Gaussian inputs, trained by...
+
+### [GRIT: Gradient Masking for Visually Misgrounded Tokens in Text-Rich Reasoning](https://arxiv.org/abs/2610.41629v1)
+
+- **Authors:** Chanseul Cho, Noori Bae, Dongheon Lee, Youngmin Ro
+- **Date:** 2026-10-30
+- **Source:** arxiv
+- **Relevance:** relevant (10/100)
+- **Reason:** Peripheral candidate: mentions memory, but not clearly LLM-agent memory.
+- **Tags:** untagged
+- **Abstract summary:** Reinforcement learning with verifiable rewards (RLVR) has recently been extended to vision-language models (VLMs), yet its effectiveness remains limited for text-rich reasoning tasks. We highlight a key factor contributing to this limitation: models frequently arrive at correct final answers despite misperceiving vi...
+
+### [Heirloom: Carrying a Phone's Personalization Across Base-Model Generations](https://arxiv.org/abs/2611.00650v1)
+
+- **Authors:** Zhuomin Chen, Jingchao Ni, Qingkai Dong, Xu Zheng, Gabriel Hübner Lucchesi, Mo Sha, et al.
+- **Date:** 2026-10-31
+- **Source:** openalex
+- **Relevance:** relevant (10/100)
+- **Reason:** Peripheral candidate: mentions memory, but not clearly LLM-agent memory.
+- **Tags:** evaluation
+- **Abstract summary:** On-device language models can learn a user's preferences through adapters trained on private data. However, a base-model upgrade may change the layers or vocabulary, leaving the personal adapter incompatible. Replacing it with a non-personal adapter loses much of the personalization, while retraining requires retaining the user's labeled history. We present Heirloom, a system that transfers a personal adapter to a...
+
+### [Hierarchical Residuals: A Minimalist Decoupling of Residual Width from Compute Width](https://arxiv.org/abs/2610.41711v1)
+
+- **Authors:** Ziteng Wang, Jianqiao Lu, Xinyu Ma, Jintao Zhang, Jun Zhu, Yiyuan Ma, et al.
+- **Date:** 2026-10-30
+- **Source:** arxiv
+- **Relevance:** relevant (10/100)
+- **Reason:** Peripheral candidate: mentions memory, but not clearly LLM-agent memory.
+- **Tags:** untagged
+- **Abstract summary:** Residual connections underpin Transformers, but they implicitly tie the residual width carried through depth to the compute width used inside each layer. We introduce Hierarchical Residuals (HiRes), a minimalist architectural change that decouples these dimensions, widening the residual state while keeping per-layer...
+
+### [Hyperbolic Inverse Reinforcement Learning](https://arxiv.org/abs/2610.42104v1)
+
+- **Authors:** Iulia Rusu, Anoop Praturu, Sergei Gepshtein, Tatyana Sharpee
+- **Date:** 2026-10-30
+- **Source:** arxiv
+- **Relevance:** relevant (10/100)
+- **Reason:** Peripheral candidate: mentions memory, but not clearly LLM-agent memory.
+- **Tags:** untagged
+- **Abstract summary:** Inverse reinforcement learning (IRL) seeks to infer the reward function underlying observed behavior, but its predictive accuracy and interpretability depend on how that reward is computed from the underlying features. While prior IRL reward functions have been implemented through a variety of techniques including l...
+
+### [Infinite ResNets are Gaussian Mean ODEs](https://arxiv.org/abs/2610.41514v1)
+
+- **Authors:** Louis-Pierre Chaintron, Lénaïc Chizat, Javier Maass
+- **Date:** 2026-10-30
+- **Source:** arxiv
+- **Relevance:** relevant (10/100)
+- **Reason:** Peripheral candidate: mentions memory, but not clearly LLM-agent memory.
+- **Tags:** untagged
+- **Abstract summary:** Understanding the training dynamics of deep neural networks in large-scale limits is a question both of foundational and of practical importance. Prior works have obtained such descriptions through dynamical mean field theory (DMFT), yielding a system of non-Markovian dynamics that are challenging to analyze and tha...
+
+### [Iterated Integrals as Lexical Fingerprints: Path Signature Embeddings for Lexical Similarity](https://arxiv.org/abs/2610.41855v1)
+
+- **Authors:** Raj Shekhar Singh, Pratham Agarwal
+- **Date:** 2026-10-30
+- **Source:** arxiv
+- **Relevance:** relevant (10/100)
+- **Reason:** Peripheral candidate: mentions memory, but not clearly LLM-agent memory.
+- **Tags:** untagged
+- **Abstract summary:** While sentence embeddings are primarily designed for semantic generalization, their latent geometry implicitly encodes surface-level lexical properties, a relationship that remains poorly understood. Shallow pooling methods discard word order, while deep Transformer models obscure these lexical alignments behind com...
+
+### [Latent Reasoning in Continuous Space for Unified Multimodal Models](https://arxiv.org/abs/2610.42149v1)
+
+- **Authors:** Byungwoo Jeon, Yoonwoo Jeong, Hyunseok Lee, Minsu Cho, Jinwoo Shin
+- **Date:** 2026-10-30
+- **Source:** arxiv
+- **Relevance:** relevant (10/100)
+- **Reason:** Peripheral candidate: mentions memory, but not clearly LLM-agent memory.
+- **Tags:** untagged
+- **Abstract summary:** Unified Multimodal Models (UMMs) achieve remarkable success on diverse multimodal understanding and generation tasks, yet they still struggle to effectively leverage language-based chain-of-thought reasoning for image generation. As a result, existing reasoning-augmented UMMs often fail to inherit the test-time scal...
+
+### [Locality-Controlled Out-of-Distribution Guidance for Robust Regulatory DNA Sequence Design](https://arxiv.org/abs/2610.41736v1)
+
+- **Authors:** Dabin Jeong, Marwane Bourdim, Mo Lotfollahi
+- **Date:** 2026-10-30
+- **Source:** arxiv
+- **Relevance:** relevant (10/100)
+- **Reason:** Peripheral candidate: mentions memory, but not clearly LLM-agent memory.
+- **Tags:** untagged
+- **Abstract summary:** Designing regulatory DNA sequences for targeted gene-expression control is an important challenge. Recent approaches frame this task as property-conditioned generation, where diffusion models trained on natural sequences are guided toward high predicted activity through reward-based fine-tuning or sampling-time guid...
+
+### [Optimizing Stochastic Policy Geometry for Few-Step Flow Reinforcement Learning](https://arxiv.org/abs/2610.41949v1)
+
+- **Authors:** Zhuguanyu Wu, Congjia Chen, Ruihao Gong, Yang Yong, Shiqiao Gu, Yi Xu, et al.
+- **Date:** 2026-10-30
+- **Source:** arxiv
+- **Relevance:** relevant (10/100)
+- **Reason:** Peripheral candidate: mentions memory, but not clearly LLM-agent memory.
+- **Tags:** untagged
+- **Abstract summary:** Few-step flow models generate samples through a handful of large denoising transitions. Applying GRPO to such models requires introducing stochasticity into the denoising transitions, and when a single transition spans a wide range of noise levels, the choice of the resulting stochastic policy becomes a major factor...
+
+### [PersonaChatBench: Evaluating Chat Assistants with Diverse Simulated Users](https://arxiv.org/abs/2610.42060v1)
+
+- **Authors:** Zheyuan Deng, Taoran Li, Jingwen Zhang, Yuante Li, Dachuan Zhao, Fulei Zhang, et al.
+- **Date:** 2026-10-30
+- **Source:** arxiv
+- **Relevance:** relevant (10/100)
+- **Reason:** Peripheral candidate: mentions memory, but not clearly LLM-agent memory.
+- **Tags:** untagged
+- **Abstract summary:** Conversational assistants are expected to help people with diverse backgrounds, preferences, and communication styles. Yet evaluations centered on a single cooperative user provide limited insight into how reliably an assistant serves users with different personas. We introduce PersonaChatBench, a framework for eval...
+
+### [Precision--Recall Trade-off on the Inference Level for LLMs in Grammatical Error Correction](https://arxiv.org/abs/2610.41698v1)
+
+- **Authors:** Ryszard Staruch, Filip Graliński
+- **Date:** 2026-10-30
+- **Source:** arxiv
+- **Relevance:** relevant (10/100)
+- **Reason:** Peripheral candidate: mentions memory, but not clearly LLM-agent memory.
+- **Tags:** untagged
+- **Abstract summary:** Large language models (LLMs) have recently been adopted for Grammatical Error Correction (GEC), achieving strong performance via both full fine-tuning and prompt-based approaches. As probabilistic sequence models, LLMs expose inference-time parameters that directly modify token generation behavior; however, their po...
+
+### [ROSTrans: Empirically Benchmarking LLMs for ROS1-to-ROS2 Migration](https://arxiv.org/abs/2610.41168v1)
+
+- **Authors:** Yichen Zhao, Minghao Shao, Zhuoyan Yu, Yijun Shen, Boyuan Chen, Yik-Cheung Tam, et al.
+- **Date:** 2026-10-30
+- **Source:** arxiv
+- **Relevance:** relevant (10/100)
+- **Reason:** Peripheral candidate: mentions memory, but not clearly LLM-agent memory.
+- **Tags:** untagged
+- **Abstract summary:** Although large language models have shown strong capabilities in domain-specific code generation, their performance in robotics software development, especially for the Robot Operating System (ROS), remains largely unexplored. ROS code generation presents distinctive challenges, including complex inter-node coordina...
+
+### [RTL-Interact: Training EDA-Interactive Models for Multi-Task RTL Design](https://arxiv.org/abs/2610.41225v1)
+
+- **Authors:** Wenxuan Shi, Yaoyu Zhu, Di Huang, Chongxiao Li, Xiaoyun Zhang, Muxin Song, et al.
+- **Date:** 2026-10-30
+- **Source:** arxiv
+- **Relevance:** relevant (10/100)
+- **Reason:** Peripheral candidate: mentions memory, but not clearly LLM-agent memory.
+- **Tags:** untagged
+- **Abstract summary:** Large language models offer a promising route to register-transfer-level (RTL) design, but reliable implementations require checking and revision based on electronic design automation (EDA) tools' feedback. Existing RTL-specialized models often lack learned interaction with such EDA tools or rely on separate generat...
+
+### [SAT-ACT: Learning CDCL Branching from Outcome-Derived Action Preferences](https://arxiv.org/abs/2610.41290v3)
+
+- **Authors:** Zhenchao Sun, Chongyang Tao, Ping Lu, Tongkai Lu, Jianling Gao, Shuai Ma
+- **Date:** 2026-10-30
+- **Source:** arxiv
+- **Relevance:** relevant (10/100)
+- **Reason:** Peripheral candidate: mentions memory, but not clearly LLM-agent memory.
+- **Tags:** untagged
+- **Abstract summary:** Learning-based approaches have increasingly been explored for SAT solving, with particular attention to improving branching decisions in conflict-driven clause learning (CDCL) solvers. These approaches derive branching guidance either from static structural properties of SAT formulas or from dynamic signals obtained through solver feedback and execution traces. However, these forms of supervision provide limited e...
+
+### [SCRBench: Beyond Equivalence Checking for Semantic Change Reasoning in Code](https://arxiv.org/abs/2610.41562v1)
+
+- **Authors:** Omid Saghatchian, Ali Mahzoun, Khashayar Etemadi, Saeed Reza Kheradpisheh
+- **Date:** 2026-10-30
+- **Source:** arxiv
+- **Relevance:** relevant (10/100)
+- **Reason:** Peripheral candidate: mentions memory, but not clearly LLM-agent memory.
+- **Tags:** untagged
+- **Abstract summary:** Understanding how code changes affect program semantics is a core aspect of code reasoning in language models. It is commonly evaluated by asking whether two programs are semantically equivalent, but a yes/no answer does not reveal whether a model knows which code change caused a semantic difference, or which sequen...
+
+### [Self-Improvement with Auxiliary Rewards: Learning from Verified Traces and Evaluating Transfer](https://arxiv.org/abs/2610.41296v1)
+
+- **Authors:** Minju Gwak, Alan Ritter
+- **Date:** 2026-10-30
+- **Source:** arxiv
+- **Relevance:** relevant (10/100)
+- **Reason:** Peripheral candidate: mentions memory, but not clearly LLM-agent memory.
+- **Tags:** untagged
+- **Abstract summary:** Answer-level rewards cannot distinguish reasoning traces with equally correct outcomes. We study whether auxiliary trajectory preferences improve small-language-model self-improvement and transfer under limited supervision. We compare confidence-based (SC) and entropy-based metrics (UID-Conj.), which combines global...
+
+### [SPARK: Self-Correcting Embodied Memory via Physical Re-Observation](https://arxiv.org/abs/2611.00344v1)
+
+- **Authors:** Dmytro Kurdydyk, Aadi Palnitkar, Sebastian Scherer, Seungchan Kim
+- **Date:** 2026-10-30
 - **Source:** openalex
 - **Relevance:** relevant (10/100)
 - **Reason:** Peripheral candidate: mentions memory, but not clearly LLM-agent memory.
 - **Tags:** untagged
-- **Abstract summary:** Multi-teacher on-policy distillation consolidates expert capabilities by supervising student-generated trajectories, whereas task arithmetic offers a training-free alternative through linear parameter combinations. We view the linear combination of student and expert parameters as a single differentiable model and propose P$^2$-MOPD, which jointly optimizes the mixing coefficients and the student weights under the...
+- **Abstract summary:** Retrieval-augmented generation (RAG) systems have seen growing adoption in embodied settings as language-queryable memories of the environment. However, existing approaches often assume a reliable single-episode knowledge base (KB) or accumulate observations across episodes without correcting prior errors. Such errors can persist through incorrect semantic labels, inaccurate object positions, and inconsistent spat...
 
-### [Playing Dumb: How a Chess Transformer Simulates Users Across Skill Levels](https://arxiv.org/abs/2611.03439v1)
+### [Sparse Text Diffusion under Dual Budgets: Context Connectivity and Expert Activation](https://arxiv.org/abs/2610.41487v1)
 
-- **Authors:** Difan Jiao, George Eilender, Zhenwei Tang, Ashton Anderson
-- **Date:** 2026-11-02
+- **Authors:** Alexandros Christoforos, Chadbourne Davis, Paul Raj
+- **Date:** 2026-10-30
 - **Source:** arxiv
 - **Relevance:** relevant (10/100)
 - **Reason:** Peripheral candidate: mentions memory, but not clearly LLM-agent memory.
 - **Tags:** untagged
-- **Abstract summary:** Generative models increasingly simulate users at different skill levels in education and AI evaluation. Yet it remains unclear whether lower-skill behavior reflects less internal knowledge or a different use of retained knowledge. This distinction is difficult to study in natural language, where proficiency and rele...
+- **Abstract summary:** Long-context diffusion repeatedly pays for both token interaction and feed-forward computation. We formulate these costs as two separate budgets: the edges available to an attention graph and the experts activated for each token. This view connects local, dilated, and global attention with conditional expert computa...
 
-### [Pretraining Data Scale Reverses the Muon-AdamW Fine-Tuning Gap](https://arxiv.org/abs/2611.03633v2)
+### [Steer, Don't Tell: Breaking Reasoning Plateaus with Reachability-Aligned Self-Distillation](https://arxiv.org/abs/2611.00796v1)
 
-- **Authors:** Catherine Li, Jingchu Gai, Andrej Risteski, Jacob Mitchell Springer, Aditi Raghunathan
-- **Date:** 2026-11-02
+- **Authors:** Zijian Wu, Lingkai Kong, Lin Yang, Haiteng Zhao, Kuikun Liu, Kai Chen, et al.
+- **Date:** 2026-10-31
 - **Source:** arxiv
 - **Relevance:** relevant (10/100)
 - **Reason:** Peripheral candidate: mentions memory, but not clearly LLM-agent memory.
 - **Tags:** untagged
-- **Abstract summary:** Muon has recently emerged as a promising optimizer for pretraining large language models, offering a speedup over AdamW in minimizing pretraining loss. However, it remains unclear whether Muon's advantage persists after fine-tuning. In this paper, we study the downstream behavior of Muon and AdamW and uncover a surprising trend: beyond a sufficiently large pretraining data budget, AdamW outperforms Muon after fine...
+- **Abstract summary:** Post training for large reasoning models remains insufficient on challenging problems, whose correct trajectories are hard to sample. Though prior works address this difficulty by integrating supervised fine tuning on expert trajectories with reinforcement learning, such external experts are not always available. Ex...
 
-### [RASP: Read-All, Sparse-Plasticity Continual Learning in a Stationary-Size LoRA](https://arxiv.org/abs/2611.03513v1)
+### [Steer, Don't Tell: Breaking Reasoning Plateaus with Reachability-Aligned Self-Distillation](https://arxiv.org/abs/2611.00796v1)
 
-- **Authors:** Wen-Hsuan Liu, Amara Okonkwo, Tom Saliencro, Rohan Desai, Maya Lindqvist
-- **Date:** 2026-11-02
-- **Source:** arxiv
-- **Relevance:** relevant (10/100)
-- **Reason:** Peripheral candidate: mentions memory, but not clearly LLM-agent memory.
-- **Tags:** untagged
-- **Abstract summary:** Parameter-efficient continual learning on pre-trained Vision Transformers largely relies on a costly premise: preventing catastrophic forgetting requires either spawning a dedicated LoRA branch per session---causing adapter parameters to scale linearly with task horizon---or applying sparse Mixture-of-Experts gating...
-
-### [Reap: Uncovering Monte Carlo proof search with a lightweight model](https://arxiv.org/abs/2611.02678v1)
-
-- **Authors:** Yutong Wang, Xuanzhi Ren, Tianyi Xu, Ruitong Liu, Jingda Xu, Peihao Wu, et al.
-- **Date:** 2026-11-02
-- **Source:** arxiv
-- **Relevance:** relevant (10/100)
-- **Reason:** Peripheral candidate: mentions memory, but not clearly LLM-agent memory.
-- **Tags:** untagged
-- **Abstract summary:** We present Reap, an open framework for learning and analyzing formal proof search in Lean4. Reap implements policy-value-guided Monte Carlo Tree Search directly in Lean, sharing proof-state transitions, AND-OR search, and replay verification between inference and training rollouts. Structured action logs expose how...
-
-### [Recursa: Toward Recursively Self-Improving Foundation Model Systems](https://arxiv.org/abs/2611.04035v1)
-
-- **Authors:** Erkang Zhu, Yin Lin, Xiaorong Shi, Xuanrui Lin, Jingren Zhou
-- **Date:** 2026-11-02
+- **Authors:** Zijian Wu, Lingkai Kong, Lin Yang, Haiteng Zhao, Kuikun Liu, Kai Chen, et al.
+- **Date:** 2026-10-31
 - **Source:** openalex
 - **Relevance:** relevant (10/100)
 - **Reason:** Peripheral candidate: mentions memory, but not clearly LLM-agent memory.
 - **Tags:** untagged
-- **Abstract summary:** Foundation models in changing environments can encounter unfamiliar domain knowledge that their original training did not cover. However, new domains rarely provide large amounts of expert-created training data or reliable supervisory signals for further training. We introduce Recursa, a foundation model system that adapts to new domains by learning from its own experience without human experts or a stronger teach...
+- **Abstract summary:** Post training for large reasoning models remains insufficient on challenging problems, whose correct trajectories are hard to sample. Though prior works address this difficulty by integrating supervised fine tuning on expert trajectories with reinforcement learning, such external experts are not always available. Existing self improvement methods instead use reference solutions to create a privileged self-teacher....
 
-### [Same Reward, Different Skills: When Multimodal RL Learns to Look](https://arxiv.org/abs/2610.01908v2)
+### [Stepwise-Querying: Distilling Reasoning without Access to Teacher Chain-of-Thought](https://arxiv.org/abs/2610.41769v1)
 
-- **Authors:** Haocun Ye, Xinlong Jiang, Qile Chen, Bingyu Wang, Teng Zhang, Shubai Chen, et al.
-- **Date:** 2026-10-01
+- **Authors:** Dicong Yu, Wenhua Wang, Tian Wang
+- **Date:** 2026-10-30
 - **Source:** arxiv
 - **Relevance:** relevant (10/100)
 - **Reason:** Peripheral candidate: mentions memory, but not clearly LLM-agent memory.
 - **Tags:** untagged
-- **Abstract summary:** Reinforcement learning with verifiable rewards (RLVR) improves vision-language benchmark scores even without visual information during training. With images at test, blind-trained models recover roughly half of the real-image gain at 3B and nearly four fifths at 7B. Prolonged real-image training can erode grounding while benchmark gains persist. Both findings expose the same gap: an image in the prompt is not an i...
+- **Abstract summary:** Reasoning distillation is widely used to transfer the reasoning capabilities of large language models to smaller students through teacher-generated supervision. In the black-box setting, however, teachers may expose only final answers and brief solutions, leaving intermediate calculations and validity conditions una...
 
-### [SOPO: Socratic Guided Policy Optimization for Span-Level Hallucination Detection](https://arxiv.org/abs/2610.32212v3)
-
-- **Authors:** Jiawei Dong, Zilong Bai, Pengtian zhu, Peng Zhou
-- **Date:** 2026-10-23
-- **Source:** arxiv
-- **Relevance:** relevant (10/100)
-- **Reason:** Peripheral candidate: mentions memory, but not clearly LLM-agent memory.
-- **Tags:** untagged
-- **Abstract summary:** Large Language Models (LLMs) have gained widespread adoption in various natural language processing tasks, but suffer from hallucination issues where they generate unfaithful or inconsistent content. While Reinforcement Learning with Verifiable Rewards (RLVR) has shown promising applications in reasoning tasks, its application to span-level hallucination detection is challenged by localization ambiguity, reward sp...
-
-### [Spectral Degeneration of Self-Attention under Isotropic Score Geometry](https://arxiv.org/abs/2611.02778v1)
-
-- **Authors:** Mengda Li, Jianfeng Yao
-- **Date:** 2026-11-02
-- **Source:** arxiv
-- **Relevance:** relevant (10/100)
-- **Reason:** Peripheral candidate: mentions memory, but not clearly LLM-agent memory.
-- **Tags:** untagged
-- **Abstract summary:** We study the spectral structure of the self-attention matrix in Transformer models through an idealized spectral model for the pre-softmax score matrix. Motivated by the rotational isotropy of query and key representations, our model replaces the random token-space orientation of the score matrix by its canonical si...
-
-### [Steering with Multilingual Lexicons for Sentiment Control in Low-Resource Languages](https://arxiv.org/abs/2611.03317v1)
-
-- **Authors:** Lucinda Laurent, Muhammad Dehan Al Kautsar, Alfan Farizki Wicaksono, Fajri Koto
-- **Date:** 2026-11-02
-- **Source:** arxiv
-- **Relevance:** relevant (10/100)
-- **Reason:** Peripheral candidate: mentions memory, but not clearly LLM-agent memory.
-- **Tags:** untagged
-- **Abstract summary:** Activation steering offers a lightweight mechanism for controlling model behavior, but existing methods depend on sentence-level contrastive data that is unavailable for most of the world's languages. We show that multilingual sentiment lexicons are a viable substitute across three model families: aggregated multili...
-
-### [Tracing How Language Models Integrate Temporal Anchors into Factual Recall](https://arxiv.org/abs/2611.01945v1)
-
-- **Authors:** Ayana Niwa, Masahiro Kaneko, Kentaro Inui
-- **Date:** 2026-11-01
-- **Source:** openalex
-- **Relevance:** relevant (10/100)
-- **Reason:** Peripheral candidate: mentions memory, but not clearly LLM-agent memory.
-- **Tags:** untagged
-- **Abstract summary:** Factual recall in language models is typically framed as retrieving a factual association: a subject--relation pair maps to a single object. However, many facts are context-dependent: the same pair maps to different objects depending on a condition such as time. We introduce anchored factual recall, in which the model receives an explicit conditioning expression, an anchor, and must select the object valid under i...
-
-### [Value-Conditioned Proposal Acquisition for Test-Time Reasoning](https://arxiv.org/abs/2611.02852v1)
-
-- **Authors:** Zeyan Li, Jianfeng Xu
-- **Date:** 2026-11-02
-- **Source:** arxiv
-- **Relevance:** relevant (10/100)
-- **Reason:** Peripheral candidate: mentions memory, but not clearly LLM-agent memory.
-- **Tags:** untagged
-- **Abstract summary:** Sampling and selection spend test-time compute inside a candidate pool, but they cannot recover a correct answer that never enters it. We introduce ValueFormation, a test-time policy that decides after each primary-model draw whether to stop, continue sampling, or acquire one proposal from a heterogeneous reasoning...
-
-### [VERS: Steering Reasoning Models by Editing Their Activation Explanations](https://arxiv.org/abs/2611.03040v1)
-
-- **Authors:** Ihor Vitenko
-- **Date:** 2026-11-02
-- **Source:** arxiv
-- **Relevance:** relevant (10/100)
-- **Reason:** Peripheral candidate: mentions memory, but not clearly LLM-agent memory.
-- **Tags:** untagged
-- **Abstract summary:** Reasoning language models write a chain of thought before they answer, and many checks in it do not change the final answer. Natural language autoencoders (NLAs) explain a model's activations in text and rebuild activations from text, and editing an explanation can steer a model at a single token. We study whether s...
-
-### [What Drives the Zero-to-One Jump? Diagnosing and Steering Hard-Prompt Learning in RLVR](https://arxiv.org/abs/2611.02747v1)
-
-- **Authors:** Rui Zhu, Yumou Liu, Zhenzhe Zheng, Fan Wu
-- **Date:** 2026-11-02
-- **Source:** arxiv
-- **Relevance:** relevant (10/100)
-- **Reason:** Peripheral candidate: mentions memory, but not clearly LLM-agent memory.
-- **Tags:** untagged
-- **Abstract summary:** Reinforcement Learning with Verifiable Rewards (RLVR) has substantially improved mathematical reasoning, yet progress on hard prompts often stalls: a prompt can remain unsolved for many training steps before abruptly transitioning to solved--a discrete "zero-to-one" jump whose underlying dynamics and steerability re...
-
-### [Whitened Advantage Summation Policy Optimization: Correlation-Aware Aggregation for Multi-Reward Reinforcement Learning](https://arxiv.org/abs/2611.02609v1)
-
-- **Authors:** Olaitan Olaleye, Jayson Meribe, Temidayo Olaleye
-- **Date:** 2026-11-02
-- **Source:** arxiv
-- **Relevance:** relevant (10/100)
-- **Reason:** Peripheral candidate: mentions memory, but not clearly LLM-agent memory.
-- **Tags:** untagged
-- **Abstract summary:** Reinforcement learning for language models often combines several rewards by normalizing each one and adding them with fixed weights. When the rewards are correlated, the variation they share is counted once for every reward that carries it. In terms of the ZCA-decorrelated components of the reward signal, the weigh...
-
-### [Who Asks, Who Answers: Linear Attention Builds the Query in Hybrid Language Models](https://arxiv.org/abs/2611.01909v1)
-
-- **Authors:** Wenqi Zeng, Chen Feng, YuAng Chen
-- **Date:** 2026-11-01
-- **Source:** openalex
-- **Relevance:** relevant (10/100)
-- **Reason:** Peripheral candidate: mentions memory, but not clearly LLM-agent memory.
-- **Tags:** untagged
-- **Abstract summary:** Hybrid language models interleave linear-attention layers with a small number of softmax-attention layers. Prior work largely attributes in-context retrieval to softmax attention, treating linear attention primarily as a mechanism for compressing past context. We revisit this division of labor and show that linear attention plays a direct role in retrieval by constructing the query used by softmax attention. Study...
-
-### [Hippocampal consolidation without replay in fully fine-tuned networks](https://arxiv.org/abs/2611.01952v1)
+### [Subliminal Reinforcement Learning: hidden traits travel through a judge's scores](https://arxiv.org/abs/2610.41301v2)
 
 - **Authors:** Keuntae Kim, Yong Suk Choi
-- **Date:** 2026-11-01
+- **Date:** 2026-10-30
 - **Source:** arxiv
-- **Relevance:** relevant (5/100)
-- **Reason:** Excluded: memory topic is biological/cognitive, not LLM-agent memory.
-- **Tags:** excluded-memory-sense
-- **Abstract summary:** Networks that keep learning overwrite what they know. Prevailing remedies replay stored data, distil from old models or freeze the backbone. The brain suggests a different division of labour: the hippocampus indexes where experience lies in cortex while the cortex keeps learning. We show that this division lets a fu...
+- **Relevance:** relevant (10/100)
+- **Reason:** Peripheral candidate: mentions memory, but not clearly LLM-agent memory.
+- **Tags:** untagged
+- **Abstract summary:** Subliminal learning, the transfer of a model's trait through data with no semantic trace of it, has been shown for students trained on a teacher's text. Post-training relies on group relative policy optimization with a language-model judge, where the student learns only from its own outputs and one judge's scores. We show this suffices: a student writes invented syllables or numbers, a judge made to prefer one ani...
 
-### [Parallelism-Aligned Pruning and Round-Aware Context Reuse for On-Device Multimodal Agents](https://arxiv.org/abs/2611.02601v1)
+### [The Knowledge Layer Model (KLM): Evidence-Visible AI Output, Routing Diagnostics, and Negative Results](https://arxiv.org/abs/2610.42066v1)
 
-- **Authors:** Peipei Jiao, Mingkang Liu, Weiming Meng, Lichen Pang, Tianyuan Liu, Junyan Li
-- **Date:** 2026-11-02
+- **Authors:** Omer Asim Ozturk, Cihan Aydiner
+- **Date:** 2026-10-30
+- **Source:** arxiv
+- **Relevance:** relevant (10/100)
+- **Reason:** Peripheral candidate: mentions memory, but not clearly LLM-agent memory.
+- **Tags:** untagged
+- **Abstract summary:** AI answers require more than apparent correctness: reviewers need to inspect their recorded basis. We introduce the Knowledge Layer Model (KLM), an open, implementation-neutral specification for inference records with versioned epistemic assessments, evidence relations, and explicit unknowns. SEDIM, the knowledge an...
+
+### [The Knowledge Layer Model (KLM): Evidence-Visible AI Output, Routing Diagnostics, and Negative Results](https://arxiv.org/abs/2610.42066v1)
+
+- **Authors:** Omer Asim Ozturk, Cihan Aydiner
+- **Date:** 2026-10-30
+- **Source:** openalex
+- **Relevance:** relevant (10/100)
+- **Reason:** Peripheral candidate: mentions memory, but not clearly LLM-agent memory.
+- **Tags:** untagged
+- **Abstract summary:** AI answers require more than apparent correctness: reviewers need to inspect their recorded basis. We introduce the Knowledge Layer Model (KLM), an open, implementation-neutral specification for inference records with versioned epistemic assessments, evidence relations, and explicit unknowns. SEDIM, the knowledge and evidence architecture of Nage AI OS, is a reference implementation. We reference KLM v0.3 (reposit...
+
+### [There Is No Free Loop: When Does Looping a Trained Model Pay for Its Inference Compute?](https://arxiv.org/abs/2610.42030v1)
+
+- **Authors:** Rhea Sanjay Sukthanker, Pashmina Cameron
+- **Date:** 2026-10-30
+- **Source:** arxiv
+- **Relevance:** relevant (10/100)
+- **Reason:** Peripheral candidate: mentions memory, but not clearly LLM-agent memory.
+- **Tags:** untagged
+- **Abstract summary:** Looping re-applies a block of layers so that each token passes through the block more than once. Adding a loop to a trained model is attractive because it leaves the parameter count, and hence the disk size, the memory footprint and the training cost unchanged. Unfortunately, every generated token pays for the loop....
+
+### [UpLoop: Training Looped Transformers via Upcycling at No Extra Pretraining Compute](https://arxiv.org/abs/2610.41720v1)
+
+- **Authors:** Cheng Liang, Tengfei Zhang, Ya Zhang, Yanfeng Wang, Zhouhan Lin
+- **Date:** 2026-10-30
+- **Source:** arxiv
+- **Relevance:** relevant (10/100)
+- **Reason:** Peripheral candidate: mentions memory, but not clearly LLM-agent memory.
+- **Tags:** untagged
+- **Abstract summary:** Looped language models can strengthen reasoning through repeated computation with shared weights, increasing execution depth without adding independent parameters. However, each additional pass increases training floating-point operations (FLOPs), making these gains more expensive to obtain. To address this cost, we...
+
+### [Using Machine Learning to Measure Self-Efficacy Belief Through Learners' Interaction Traces in Technology-Enhanced Learning](https://arxiv.org/abs/2610.41900v1)
+
+- **Authors:** Maeva Somny, Linda Chouati, Marie Lefevre
+- **Date:** 2026-10-30
+- **Source:** arxiv
+- **Relevance:** relevant (10/100)
+- **Reason:** Peripheral candidate: mentions memory, but not clearly LLM-agent memory.
+- **Tags:** untagged
+- **Abstract summary:** Self-efficacy beliefs play a critical role in learners' performance, academic choices, and, more broadly, in their future career trajectories. As Technology-Enhanced Learning (TEL) environments have demonstrated strong potential for supporting both performance and motivation, investigating self-efficacy within such...
+
+### [ACCT: Asymmetric Cross-LLM Context Transfer](https://arxiv.org/abs/2610.42116v1)
+
+- **Authors:** Yuzhe Liu, Haolin Tian, Tonghan Wang
+- **Date:** 2026-10-30
 - **Source:** arxiv
 - **Relevance:** relevant (5/100)
 - **Reason:** Excluded: memory topic is biological/cognitive, hardware, database, or otherwise not LLM-agent memory.
 - **Tags:** excluded-memory-sense
-- **Abstract summary:** On-device multimodal agents are limited by two deployment mismatches: pretrained attention structures may not divide evenly across the compute cores of an edge accelerator, causing irregular partitions; and standard prefix caching keeps historical visual tokens in the persistent KV cache, whose capacity grows with t...
+- **Abstract summary:** In real-world deployments, large language model (LLM) systems are increasingly evolving from single-model invocation toward heterogeneous deployments in which different models are dynamically invoked for inference. When the same context is reused across models, however, each newly selected target model typically has...
 
-### [Selection-Based Structured Reasoning: Toward Efficient Multimodal Search Agents](https://arxiv.org/abs/2610.01892v3)
+### [Subquadratic Attention with a Hierarchical Tree-Structured Indexer](https://arxiv.org/abs/2610.42112v2)
 
-- **Authors:** Feiyu Gavin Zhu, Xiaoyu Zhu, Jiqi Yang, Rui Yang, Arnab Kumar Mondal, Yancheng Wang, et al.
-- **Date:** 2026-10-01
+- **Authors:** Leon Lufkin, Cutter Dawes, Alexander Speicher, Kamesh Krishnamurthy, Tomás Figliolia, Beren Millidge
+- **Date:** 2026-10-30
 - **Source:** arxiv
 - **Relevance:** relevant (5/100)
 - **Reason:** Excluded: memory topic is biological/cognitive, hardware, database, or otherwise not LLM-agent memory.
 - **Tags:** excluded-memory-sense
-- **Abstract summary:** Multimodal agents commonly generate free-form reasoning before each action. For small models, limited model capacity can result in lengthy reasoning that provides little useful guidance for action generation while incurring substantial inference cost. To address this challenge, we introduce Selection-based Structured Reasoning (SSR), a framework that reformulates reasoning as selection instead of open-ended genera...
-
-### [Sonar-MoE: In-Backward Expert Updates for Memory-Efficient Mixture-of-Experts Training](https://arxiv.org/abs/2611.03577v2)
-
-- **Authors:** Avni Mittal, Avinash Anand, Ashutosh Kumar, Dikshant Kukreja, Kritarth Prasad, Chaitanya Lakhchaura, et al.
-- **Date:** 2026-11-02
-- **Source:** arxiv
-- **Relevance:** relevant (5/100)
-- **Reason:** Excluded: memory topic is biological/cognitive, hardware, database, or otherwise not LLM-agent memory.
-- **Tags:** excluded-memory-sense
-- **Abstract summary:** Most parameters of a Mixture-of-Experts (MoE) model belong to its experts, and standard training keeps every expert gradient in GPU memory until the optimizer step. This memory grows with the number and size of the experts, so it rises as MoE models scale. We introduce Sonar-MoE, which updates each expert tensor during the backward pass and frees its gradient right away. It brings optimizer-in-backward from dense...
+- **Abstract summary:** The quadratic scaling of attention is a fundamental bottleneck limiting the long-context capabilities of large language models (LLMs). A variety of approaches have attempted to circumvent this, but they either fail to match attention's expressiveness (e.g., sliding-window or linear attention variants with fixed-size state) or only achieve constant-factor speedups (e.g., sparse attention methods whose indexers them...
 
 ## Maybe Relevant
 
-### [Hierarchical Mechanisms in Reinforcement Learning-Based Reasoning of Large Language Models](https://doi.org/10.61173/stecep16522)
+### [EventReasoner: Event-based Visual Reasoning with Verifiable Rewards](https://arxiv.org/abs/2612.26759)
 
-- **Authors:** Yukun Li
-- **Date:** 2026-12-14
+- **Authors:** Yijin Xu, Wenhui Li, Yuhao Chen, Hualiang Wei, Ying Wang
+- **Date:** 2026-12-16
 - **Source:** openalex
-- **Relevance:** maybe (81/100)
+- **Relevance:** maybe (88/100)
 - **Reason:** Possible topic match, admitted only with public attention: Reinforcement learning, LLM training and reasoning
 - **Tags:** Reinforcement learning, LLM training and reasoning
-- **Abstract summary:** Reinforcement learning has become the core technology path to improve the complex reasoning ability of large language models. Researchers have verified its breakthrough value with the industrial achievements represented by DeepSeek R1 and OpenAI o1. However, the current mainstream reasoning reinforcement learning algorithms generally have some common problems, such as low efficiency of credit allocation and insuff...
+- **Abstract summary:** Event cameras capture visual changes with high temporal resolution and dynamic range, but understanding event observations requires more than recognizing objects or describing scenes. Event-conditioned reasoning raises two challenges: questions must require evidence from the events, and models must learn from the correctness of their own inferences. We present EventReasoner, which addresses them through reasoning-...
 
-### [DriveMirror: Benchmarking Executable Driving Scene Construction from Video and Language](https://arxiv.org/abs/2612.29442v1)
+### [A Sandbox, an Approval or a Swapped Credential Is Not Authority to Act: Cryptographically Enforced Execution Finality for Enterprise-Grade Personal AI Agents — Surrogate-Credential Substitution, VM, Micro-VM, Container, Process and Kernel Isolation, Distributed Revocation and Persistent-Memory Security](https://doi.org/10.5281/zenodo.25406458)
 
-- **Authors:** Xin Zhou, Zongchuang Zhao, Zhibo Yang, Zhaohai Li, Dingkang Liang, Xiang Bai
-- **Date:** 2026-12-17
-- **Source:** arxiv
-- **Relevance:** maybe (45/100)
-- **Reason:** Peripheral candidate: discusses agentic AI system architecture, but does not clearly study persistent agent memory.
-- **Tags:** untagged
-- **Abstract summary:** Coding agents can build 3D scenes through executable programs, but their ability to construct dynamic driving scenes from visual and textual inputs has not been systematically evaluated. Unlike static objects or rooms, driving scenes require separating ego and participant motion, preserving traffic interactions, and...
-
-### [PhysPony: Physics-Aware Global Horse Motion Reconstruction from In-the-Wild Videos](https://arxiv.org/abs/2612.29285v1)
-
-- **Authors:** Yiming Huang, Siyu Li, Qiao Feng, Lingjie Liu
-- **Date:** 2026-12-17
-- **Source:** arxiv
-- **Relevance:** maybe (45/100)
-- **Reason:** Peripheral candidate: discusses agentic AI system architecture, but does not clearly study persistent agent memory.
-- **Tags:** untagged
-- **Abstract summary:** Reconstructing quadruped motion from in-the-wild videos is vital for understanding animal behavior and advancing legged robot learning. However, this task remains highly challenging due to the inherent ambiguity of monocular visual cues. Existing methods primarily focus on per-frame pose recovery in camera space whi...
-
-### [WISP: Dexterous Manipulation Policies from Scratch via Weight Space Programming](https://arxiv.org/abs/2612.29333v1)
-
-- **Authors:** Ziqian Wang, Haoyang Wu, Fan Yang, Dmitry Berenson
-- **Date:** 2026-12-17
-- **Source:** arxiv
-- **Relevance:** maybe (45/100)
-- **Reason:** Peripheral candidate: discusses agentic AI system architecture, but does not clearly study persistent agent memory.
-- **Tags:** untagged
-- **Abstract summary:** Can a vision-language model (VLM) use its knowledge of a task to control a dexterous hand without being queried at every control step? We introduce WISP (Weight-space Iterative Synthesis of Policies), in which a VLM designs a small neural network and writes its weights from scratch. During each rollout, the network...
-
-### [AMC: Agent Memory Checkpoints. Incremental, verified memory checkpoints for AI agents](https://doi.org/10.5281/zenodo.25389433)
-
-- **Authors:** Bruce Lanskiy
-- **Date:** 2026-12-18
+- **Authors:** Sangam Das
+- **Date:** 2026-12-19
 - **Source:** openalex
-- **Relevance:** maybe (43/100)
-- **Reason:** Peripheral candidate: mentions memory or agents, but not clearly LLM-agent memory.
-- **Tags:** agent-memory
-- **Abstract summary:** AMC (Agent Memory Checkpoints) is a standalone, open protocol for agent memory. It keeps incremental, approved memory checkpoints. It works for any agent that keeps memory in files, on any storage, with any model. Facts live in a ledger split by topic, each with a stable id and a hash. The model proposes small delta...
+- **Relevance:** maybe (45/100)
+- **Reason:** Peripheral candidate: discusses agentic AI system architecture, but does not clearly study persistent agent memory.
+- **Tags:** untagged
+- **Abstract summary:** Problem. AI agent platforms first built for consumers are now used by enterprises. The same agent that books a table is asked to change supplier bank details, release software to production, issue refunds, update ERP and CRM records and send confidential files. These agents run in isolated virtual machines, micro-VM...
 
-### [Wrong, Withheld and Right: Scoring Agent Memory Pipelines by the Next Action](https://doi.org/10.5281/zenodo.25394454)
+### [Harness engineering as a capacity substitute for small language models on commodity hardware](https://arxiv.org/abs/2612.27703)
 
-- **Authors:** FNU Ratnavarma
-- **Date:** 2026-12-18
+- **Authors:** Abdüssamet Sökel
+- **Date:** 2026-12-15
 - **Source:** openalex
-- **Relevance:** maybe (43/100)
-- **Reason:** Peripheral candidate: mentions memory or agents, but not clearly LLM-agent memory.
-- **Tags:** agent-memory, evaluation
-- **Abstract summary:** An agent is only as good as the memory behind its next action. Even a small rate of wrong actions is costly to reverse while withholding only adds delay. A single wrong-action score hides that split. Hercyna evaluates external agent memory as a data pipeline, scoring three pinned products and six baselines by the ag...
+- **Relevance:** maybe (45/100)
+- **Reason:** Peripheral candidate: discusses agentic AI system architecture, but does not clearly study persistent agent memory.
+- **Tags:** untagged
+- **Abstract summary:** Agent performance increasingly depends on the harness that surrounds a language model, and a recent position holds that hand-designed harness presets are a crutch for weak models that strong models will outgrow. Many organisations, however, must run small language models locally, on commodity CPUs, against proprieta...
+
+### [Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks](https://doi.org/10.66838/ma.276)
+
+- **Authors:** Anirudh Gannarapu
+- **Date:** 2026-12-19
+- **Source:** openalex
+- **Relevance:** maybe (45/100)
+- **Reason:** Peripheral candidate: discusses agentic AI system architecture, but does not clearly study persistent agent memory.
+- **Tags:** untagged
+- **Abstract summary:** Knowledge-intensive natural language processing (NLP) tasks require systems to answer questions, explain facts, verify claims, summarize specialist material, and generate responses that depend on information beyond the immediate input. Large language models (LLMs) provide fluent generation and broad learned knowledg...
+
+### [Retrieval-Augmented Generation for Student-Affairs Policy Question Answering: An Empirical Evaluation of Small Open-Weight Language Models at a Chinese Regional University](https://doi.org/10.47772/ijriss.2026.101200166)
+
+- **Authors:** Fuyang Wang
+- **Date:** 2026-12-17
+- **Source:** openalex
+- **Relevance:** maybe (45/100)
+- **Reason:** Peripheral candidate: discusses agentic AI system architecture, but does not clearly study persistent agent memory.
+- **Tags:** untagged
+- **Abstract summary:** Students in Chinese universities must work through a large and fragmented body of institutional regulations on scholarships, financial aid, academic status, examinations, discipline and graduation, while student-affairs staff answer many repetitive questions about the same rules. Large language models (LLMs) can ans...
+
+### [ZK-Bind: Stealing-Resistant Zero-Knowledge Watermarking for Large Language Models](https://arxiv.org/abs/2612.28856)
+
+- **Authors:** Xiaoyu Li, Zongzheng Zheng, Zheng Gao, Penghao Jiang, Jiaojiao Jiang, Yulei Sui, et al.
+- **Date:** 2026-12-17
+- **Source:** openalex
+- **Relevance:** maybe (45/100)
+- **Reason:** Peripheral candidate: discusses agentic AI system architecture, but does not clearly study persistent agent memory.
+- **Tags:** untagged
+- **Abstract summary:** Verifying whether plain text originated from a specific large language model (LLM) faces a conflict between public auditability and key secrecy: publishing a symmetric key lets adversaries scrub or spoof watermarks, whereas private detection forces courts to trust unverified provider claims. Recent zero-knowledge wa...

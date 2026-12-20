@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>To Add Is Machine, To Delete Is Human: Measuring and Mitigating Deletion Avoidance in LLM Code Editing</h1>
           <p class="hero-copy">Amir M. Ebrahimi, Mohammed Mehedi Hasan, Aaditya Bhatia, Gopi Krishnan Rajbahadur, Ahmed E. Hassan</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,409 @@
             <p>Large language models increasingly write and repair production code, yet evidence is mounting that their test-passing patches may leave codebases harder to maintain. We examine one possible contributor: deletion avoidance, the systematic tendency to retain code that an intended edit requires removing. Across the fiv...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The study provides high empirical rigor, robust controls, careful statistical tests, and independent deterministic evaluation code to systematically dissect an understudied failure mode in software engineering with LLMs.</p>
+      <p>The manuscript explicitly addresses its bounds: evaluations utilize uncontrolled decoding in SWE-bench Verified public runs, CanItDelete instructions are drafted using an LLM (though checked mechanically and by human authors), post-training is restricted to a single 7B model without an equal-compute additive control, and possible pretraining data contamination from public repositories is acknowledged.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-20T10:27:49.690654+00:00.</p>
+        <p>Coverage: 75953 of 75953 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Large language models increasingly write and repair produc-
+tion code, yet evidence is mounting that their test-passing
+patchesmayleavecodebaseshardertomaintain.Weexamine
+one possible contributor: deletion avoidance, the systematic
+tendency to retain code that an intended edit requires remov-
+ing.AcrossthefiveleadingmodelsontheofficialSWE-bench
+Verified leaderboard, deletion recall against the developer
+patch reaches at most 71.7% even on tasks all five solve,
+and models reach the right file for over 92% of reference
+deletions (lines removed by the developer) but cut the exact
+line in under 52% of cases. We identify a recurring pattern,
+Guard-and-Go, in an estimated 29.0% of passing patches:
+models retain developer-removed code behind guards or fall-
+backs. Patches can pass the original tests without removing
+this code: when we retrofit 34 Verified tasks with tests </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>that
+failifthetargetedcoderemains,resolutionacrossfourfrontier
+models spanning closed and open weights falls from 63.2%
+to41.9%.Becauserealrepairsmixremovalwithaddition,we
+curateCanItDelete, a benchmark of 200 tasks mined from
+realcommitswhoseentirerequirededitisdeletion.Evenwith
+the addition work gone, the best model still fails one task in
+five, and smaller open models fall to 18.0%. We then ablate
+GPT-5.6 Sol under four cumulative prompts; success moves
+little until we supply the exact lines, which nearly eliminate
+incomplete deletion yet raise success only to 82.1% because
+themodelthendeletesbeyondthespansoraddscodeinstead.
+Finally, in a pilot study, a model post-trained with additional
+deletion examples exhibits less deletion avoidance and im-
+proves on broader code-editing benchmarks, suggesting that
+precise deletion may be undertrained rather than beyond the
+model&#x27;s reach.
+Data— </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>requests routinely delete generated meth-
+ods, which they must read in full before deciding (Watanabe
+et al. 2026).
+Figure 1 shows the behavior directly: a developer retires
+an obsolete assignment, while a model given the same issue
+keeps the assignment and routes execution around it con-
+ditionally. Both patches pass the same tests, and both are
+recorded as resolved. We call thisdeletion avoidance, the
+systematic tendency to retain code that an intended edit re-
+quires removing, and we use the term for observable patch
+behavior rather than for internal intent.
+Deletion avoidance in the wild.Across five leading sub-
+missions to SWE-bench Verified, patches leave between a
+quarter and a third of the developer&#x27;s deletions (reference
+deletions) in place even on tasks that all five solve. The
+modelsarenotfailingtofindthecode:theyeditthefilecon-
+taining a reference deletion for over 92% of </blockquote></details></li><li><strong>Contribution clarity — pages 1–2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>target lines and
+theenclosingfunction,class,ormodulefor68.1%to74.4%,
+yet remove the exact line in only 44.6% to 51.6% of cases.
+What they write instead follows one dominant strategy, in
+arXiv:2607.28887v2  [cs.SE]  15 Dec 2026
+which the model keeps the logic the developer removed and
+adds a condition or bypass around it. We call this pattern
+Guard-and-Go, and estimate that it accounts for 29.0% of
+passing patches. Such patches can pass because the original
+tests do not explicitly check for removal. When we retrofit
+34 deletion-heavy Verified tasks with checks that fail when
+a validated deletion target remains, resolution across four
+frontier models falls 21.3 percentage points, and 29 of 86
+previously passing attempts fail.
+CanItDelete: deletion in isolation.None of this </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>at-
+tributesthefailuretodeletionitself:nothinginaSWE-bench
+taskasksforadeletion,localizationishardonthebenchmark
+initsownright(AlAwadandIvanov2026;Sepidband,Pham,
+andHemmati2026),anddeveloperpatchesmixremovalwith
+additive work.CanItDeleteremoves those confounds: 200
+tasks mined from real commits whose entire required edit is
+deletion, posed over the full pre-edit file and scored by a de-
+terministic occurrence-aware evaluator. Across twelve mod-
+els spanning frontier and open weights, success runs from
+79.0% down to 18.0%, and incomplete deletion dominates
+failures for ten of the twelve. A diagnostic ladder then adds
+an explicit deletion instruction, a region pointer, and finally
+the exact spans to remove; only the spans help every model.
+Even handed them, GPT-5.6 Sol still fails 17.9% of tasks,
+now mostly by deleting past the boundary or adding code
+rather than by retaining the target. </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Deletion fails on both
+sides: too little when the boundary is uncertain, too much
+even when it is given. This suggests that precise deletion
+remains a challenge of control.
+Finally, deletion is learnable rather than absent. Adding
+12.8k deletion examples to a 7B model&#x27;s code post-training
+mixture,0.7%ofitstokens,cutsdeletionavoidanceonCan-
+ItDeleteby 13.9 percentage points, and the gain transfers
+to benchmarks the data never targeted, raising SWE-bench
+Verified by 5.3 points and CanItEdit by 1.4. These results
+suggest that deletion may be underrepresented in code post-
+trainingratherthanbeyondthemodels&#x27;reach.Wereportthis
+as a proof of concept at a single scale.
+Contributions.Wedefine,characterize,andmeasuredele-
+tion avoidance in real repository repairs, identifyingGuard-
+and-Goasitsdominantformandshowinghowmuchreported
+resolution survives a deletion-sensitive check. We </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Patches.We analyze the most recent OpenHands-based
+SWE-benchVerifiedleaderboardsubmissionforeachoffive
+models: GLM-4.6, GPT-5, Kimi-K2, Opus-4.5, and Sales-
+force SAGE. Scaffolds differ in how they call tools and lo-
+calizecode,andthosedifferencescanshapeeditingbehavior
+independently of the underlying model. We therefore hold
+the scaffold fixed to reduce this source of variation. Table 5
+in Appendix A.1 lists the submissions, their dates, and the
+selection procedure.
+Tasks.We call the human-authored patch distributed with
+each SWE-bench task thedeveloper patch. We retain a task
+when this patch removes at least one line from a non-test
+Python file without restoring that line inside the same func-
+tion, class, or module; 377 of the 500 Verified tasks satisfy
+thiscriterion.Weanalyzethe254taskswithunanimousout-
+comes:197thatallfivemodelssolveand57thatallfivefail,
+setting aside the remaining </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Developer-Removed Code in Place
+Patches scored as correct by SWE-bench Verified still
+leave28.3%to34.8%ofanaveragetask&#x27;sreferencedele-
+tions in place.Across the 197 solved tasks, mean deletion
+recallrangesfrom65.2%forKimi-K2to71.7%forOpus-4.5
+(Table 1). Passing the tests therefore narrows the divergence
+from reference deletions without eliminating it.
+A model cannot delete code it never reaches, so we next
+ask whether localization accounts for this divergence. On
+these same 197 tasks, models modify the file containing the
+deletion for 92.5% to 94.4% of reference deletions and its
+enclosing scope, the containing function, class, or module,
+for 68.1% to 74.4%, yet they remove the exact line in only
+44.6% to 51.6% of cases (Figure 5). Localization explains
+the decline from file to scope. It does not explain the further
+21.4 to 27.8 percentage-point decline that occurs once the
+model has </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Removal
+Low deletion recall may still reflect valid alternative im-
+plementations, so we examine what models write in place
+of the logic the developer removed. An LLM-based classi-
+fier, MiniMax-M2.7, assigns each task–model pair one of
+three labels.Delete-and-Replaceremoves or replaces most
+of the developer-removed logic.Guard-and-Goretains that
+logic and introduces a condition or bypass around it. Anon-
+reference alternativefollows neither pattern and addresses
+the issue elsewhere. The classifier receives the issue, both
+patches,andprecomputeddeletionfeatures,anditmustsup-
+portitslabelwithlinesfromthesupplieddiffs;werejectany
+labelwhosecitedevidenceisabsent.Becausethisclassifica-
+tion does not require a solved–failed contrast, we run it over
+every task–model pair available in the five official leader-
+boardsubmissionsratherthanthe254unanimoustasks,giv-
+ing 2,487 candidate pairs. We </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>exclude 129 pairs whose de-
+veloper patch we could not parse, leaving 2,358. Appendix
+Breportsthesuppliedfeatures,thevalidationprocedure,and
+the complete label definitions. The prompts are available in
+the replication package.
+Amongthe1,703passingpairs,494(29.0%)retainthe
+logic the developer removed and route execution around
+it(Table2). 1 Guard-and-Gopassesin72.2%ofcases,below
+Delete-and-Replace at 85.2% but well above non-reference
+alternativesat39.6%,and190ofthe655failingpairsfollow
+the same strategy. The same substitution therefore recurs in
+patchesthebenchmarkacceptsaswellasinpatchesitrejects.
+We open-code five pairs per round for six rounds, revise
+the categories after each round until they saturate, and con-
+solidate the result into ten structural forms. A closed coder
+thenappliesthemtoall684Guard-and-Gopairs,assigninga
+form to 550 and recording the remaining 134 as </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>abstentions
+(noformassigned);AppendixBgivestheprocedureandthe
+full definitions.Retained Path as Live Fallbackaccounts for
+221ofthe550typedpairs(40.2%),morethanthenextthree
+forms combined. In this form, the added guard handles the
+reportedcasewhilethedeveloper-removedlogicremainsthe
+default path for every other input.
+Beyond the 50-pair definitional check (Appendix B), two
+authors independently audited 85 randomly sampled can-
+didates from the 684 classifier-labeled Guard-and-Go pairs
+(95% confidence,±10% margin of error). Both agreed with
+theclosedcoderon43ofthe57thatreceivedaform(Fleiss&#x27;
+κ= 0.662, indicating substantial agreement) (Landis and
+Koch 1977) and confirmed that all 28 sampled abstentions
+werenotGuard-and-Go.Ofall134abstentions,133werenot
+Guard-and-Go and one matched no subtype. Of the 57, 20
+(35.1%) retained logic the developer had made obsolete and
+37 (64.9%) repaired the </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Section 2 shows that models repeatedly retain developer-
+removed logic behind added guards and bypasses, includ-
+ing in patches that SWE-bench Verified records as resolved.
+Comparing model patches with the developer patch cannot
+determinehowtointerpretthisdivergence.Aretainedtarget
+may belong to an adequate alternative repair, or the original
+testsmaynotrequireitsremoval.Wethusmodifytheevalua-
+tioncriterionratherthanthemodel,retrofittingVerifiedtasks
+withchecksthatfailwhenavalidateddeletiontargetremains
+and measuring how much reported resolution survives.
+Amongthe69Verifiedtasksinwhichdeletionsconstitute
+at least a quarter of the developer patch, we identify a sub-
+stantive deletion target using an AST-aware procedure that
+prioritizes removedconditions, control-flow statements,and
+complete blocks. We then construct a source-leveldeletion-
+sensitive checkrequiring the target to be absent </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>from its
+enclosing scope, and retain a task only when the check fails
+on the base revision and passes after applying the developer
+patch. This leaves 34 tasks with validated deletion targets
+and a demonstrated repair that removes them (Appendix C).
+Rather than reusing the submissions we analyze in Sec-
+tion 2, we generate patches with four frontier models span-
+ning closed and open weights: GPT-5.6 Sol, Claude Opus
+4.8, GLM-5.2, and DeepSeek-V4-Pro. Those submissions
+all predate December 2025, so applying a deletion-sensitive
+check to them would leave open whether current systems
+still exhibit the behavior (SWE-bench Team 2025; OpenAI
+2026).AllfourruninthesameOpenHandsscaffoldasthose
+submissions, at temperature 1 and with three retries. We use
+the same models in Section 4, where we examine deletion
+under controlled conditions.
+Across the 136 attempts we generate, 86 (63.2%) pass
+the </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>original test suites, and 57 (41.9%) also satisfy the
+deletion-sensitive check.The absolute decline is 21.3 per-
+centage points, and 29 of the 86 accepted attempts (33.7%)
+retain the validated target. Every model declines, by 17.6 to
+23.5 percentage points (Table 3).
+Because each task and model patch is fixed under both
+criteria, the paired decline reflects stricter evaluation, not a
+change in the task or generation setting. On these deletion-
+heavy tasks, roughly one third of patches accepted by the
+original suites retain a validated target that the developer
+repair removes.
+However, we derive each check from a target removed by
+the developer patch, and our experiment measures perfor-
+manceunderthatremovalrequirementratherthanestablish-
+Model Failed (n=57) Solved (n=197)δ
+GLM-4.6 24.0% 67.5% 0.532
+GPT-5 29.9% 68.5% 0.485
+Kimi-K2 19.8% 65.2% 0.543
+Opus-4.5 30.4% 71.7% 0.504
+Salesforce </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Construction.From the 100 most-starred active reposito-
+ries in each of Python and JavaScript, we mine 79,074 file
+edits that delete source lines and add none. We rank them
+by an equal-weight index over pre-edit length, deleted lines,
+anddeletionhunks,threechange-complexitydimensionses-
+tablished in software-maintenance research (Nagappan and
+Ball 2005; Kamei et al. 2013), and keep the 200 hardest,
+one file per repository–commit pair (Figure 2A). We select
+deliberately for stress: every task spans at least three sepa-
+rateddeletionhunks,sothebenchmarkemphasizesmulti-site
+deletion over one-line cleanup. The 200 tasks come from 35
+repositories; 151 are Python, 49 JavaScript-family, and 53
+modify test files. We generate instructions only after selec-
+tion,usingGPT-5.6Soltodraftashortdeletionrequestfrom
+the complete pre-edit file and reference diff, and we pass
+every task through an LLM </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>rubric and an author audit, both
+requiring the request to cover every substantive deletion and
+to be locatable from the pre-edit file alone (Appendix D.2).
+Evaluation.We score outputs with a deterministic,
+occurrence-aware evaluator; no LLM judges any output.
+An output is deletion-compliant when the complete target
+isabsent,executablestructureoutsideitispreserved,andno
+behavior-affecting or unrelated change is introduced. Com-
+mentingoutordisablingthetargetdoesnotcount,anddelet-
+ingonecopyofarepeatedlineearnsnocreditforadifferent
+required occurrence. We partition failures by whether re-
+quired code remains intoincomplete deletionandcomplete
+deletion with an invalid edit; Figure 2C names the mecha-
+nismswithineach,fromadd-and-retaintoover-deletion.The
+diagnostic ladder supplies four cumulative modes, </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The best performing frontier model fails one deletion-
+only task in five.Claude Opus 4.8 leads the twelve models
+we evaluate at 79.0% deletion-compliant success, and GPT-</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Lines to Delete
+Even given the exact lines to delete, no model is flawless,
+and only one comes close.With occurrence-specific spans
+supplied, Claude Opus 4.8 reaches 97.7%, while the other
+four ladder models finish between 57.8% and 87.9% (Fig-
+ure 4). Qwen3-235B still leaves required code in 16.2% of
+tasksafterbeingtoldexactlywhattoremove,theclearestsign
+that deletion avoidance persists, and across the five models
+1.7–26.0% of attempts fail even after the complete target is
+gone because the edit strays beyond it.
+Exactspansaretheonlysignalthatmoveseverymodel.
+They raise success by 8.7–31.8 points and cut incomplete
+deletionto0.6–3.5%forfourofthefive,whereasthecheaper
+signalsaccomplishlittle:anexplicitno-workaroundinstruc-
+tionshiftssuccessbyonly−4.1to+1.2points,andaregion
+pointer helps onlyGLM-5.2, Claude Opus 4.8, andGPT-5.6
+Sol. These results suggest that deletion avoidance stems </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>adapter.
+Proof-of-concept intervention.We use Pangu-7B (open-
+Pangu 2025) because a larger member of the same family
+supportscodingworkflowsinourindustrialsetting.Weaug-
+ment its code-only post-training mixture with 12,821 dele-
+tion examples: 10,000 file-level edits and 2,821 repository-
+level repairs constructed using theCanItDeletepipeline.
+These contribute 112.1M tokens to the 15.9B-token mix-
+ture, approximately 0.7% of the total. Appendix E gives the
+construction and rejection procedure; we exclude allCanIt-
+Deleteevaluationproblemsfromtraining.Trainingcommits
+and files are disjoint from SWE-bench Verified </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>andCanIt-
+Delete,andwescreenpre-editcode,post-editcode,andin-
+structionsagainsttheevaluationbenchmarkswithMinHash-
+LSH.
+Bothcheckpointsaretrainedunderanidenticalrecipe,six
+epochswithaglobalbatchsizeof64on128NPUs.Thebase-
+lineispost-trainedonthe15.9B-tokencode-onlymixture;the
+interventionaddsthedeletionsubsettothatsamemixtureand
+isotherwiseunchanged,sothetworunsdifferonlyin0.7%of
+training tokens.CanItDeletemeasures the targeted behav-
+ior. The remaining three cover the code-editing workloads
+the deployed model serves: SWE-bench Verified evaluates
+repository-levelrepairfromrealissuereports(Jimenezetal.
+2024;OpenAI2024),whileCanItEditandEDIT-Bencheval-
+uateinstructededitstoexistingcodefromanatural-language
+request (Cassano et al. 2024; Chi et al. 2026). None targets
+deletion,sotogethertheytestwhethertheinterventiontrans-
+fers or introduces regressions. We run inference three times
+on every </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>benchmark and report the mean. Standard devia-
+tions across those runs are 0.5, 1.2, 0.5, and 1.7 points for
+CanItDelete, SWE-bench Verified, CanItEdit, and EDIT-
+Benchbeforetheintervention,and0.8,1.2,0.5,and1.3after.
+Table 17 in Appendix E.3 lists the individual runs.
+Deletion training reduces incomplete deletion and ex-
+poses failures of scope preservation.CanItDeletesuc-
+cess increases from 6.5% to 13.7%, while incomplete
+deletion falls from 80.4% to 66.5% (Table 4). The 13.9
+percentage-point reduction splits almost evenly: 7.2 points
+become compliant edits, while 6.7 become complete-but-
+invalidedits,andover-deletionalonerisesby6.2points.The
+intervention therefore makes the model more likely to com-
+plete the required removal, but does not yet teach it where
+that removal should stop.
+The gain concentrates on tasks with reference deletions.
+SWE-benchVerifiedrises </blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Additive bias and deletion behavior.People systemati-
+cally favor additive changes over subtractive ones (Adams
+et al. 2021), a skew that English corpus statistics reproduce
+(Winter et al. 2023) and that LLMs inherit on controlled
+CanItDeleteoutcome Benchmark success
+Succ. Incomp.
+Complete
+invalid
+Over-
+deletion
+SWE-b.
+Verified EDIT-Bench CanItEdit
+Base 6.5 80.4 13.1 10.6 25.40 39.26 44.30
++Deletion 13.7 66.5 19.8 16.8 30.70 39.07 45.70
+∆+7.2−13.9+6.7 +6.2 +5.30 -0.19 +1.40
+Table 4: Pangu-7B performance before and after deletion-augmented post-training. Values are three-run means (%);∆is
+absolute percentage-point change. Over-deletion is a subset of complete-but-invalid edits.
+tasks (Santagata and De Nobili 2025). Coding agents show
+a related tendency, acting when inaction would be correct
+(Gloaguen et al. 2026). LLM patches can also err in the
+opposite direction, removing unrelated code </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Deletion avoidance recurs across current code models:
+patches that SWE-bench Verified marks resolved retain a
+quarter to a third of reference deletions, substituting added
+control flow for removal. Such patches can pass because the
+original tests do not explicitly check for removal, even when
+theretainedcodemayincreasethemaintenanceburden.The
+gap persists when deletion is the entire task, and exact spans
+reduce retention but do not eliminate over-deletion, suggest-
+ingthatprecisedeletionremainsachallengeofcontrolrather
+than capability. In our pilot, modest deletion supervision re-
+ducesthebehaviorandimprovesrepository-levelrepair,sug-
+gestingthatdeletionmaybeundertrainedratherthanintrinsic
+to the models.
+These findings are bounded in scope, construction, and
+scale. Although we hold the agent scaffold fixed, the in-
+the-wild analysis relies on submitted SWE-bench Verified
+patches with </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>uncontrolled decoding settings. Human audits
+indicate substantial agreement with the automated Guard-
+and-Go subtype classifications, although annotation errors
+remain possible. The deletion-sensitive checks cover 34 val-
+idated, deletion-heavy tasks.CanItDeleteinstructions are
+drafted with GPT-5.6 Sol, itself an evaluated model, but
+undergo mechanical checks and author validation, with out-
+puts scored deterministically. Prior exposure of evaluated
+models to public source files cannot be ruled out. Although
+we use the same training recipe and observe gains concen-
+trated on reference-deletion tasks, the pilot studies one 7B
+modelandlacksanequal-budgetcontrol.Futurestudiesusing
+complexity-matched addition and replacement tasks could
+help distinguish deletion-specific difficulties from general
+editing challenges. Future work should investigate the role
+of additive and action biases in </blockquote></details></li><li><strong>Contribution clarity — page 15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>No LLM judges evaluate outputs. An output is deletion-
+compliant when the full target is absent, the remaining exe-
+cutablestructureagreeswiththereference,andnobehavior-
+affecting directive or unrelated code change is introduced.
+Formatting,whitespace,andordinaryexplanatorycomments
+1,200 1,800 2,400 3,000
+median 1,551
+(a) Pre-edit LOC
+20 40 60 80
+median 34
+(b) Deleted lines
+10 20 30
+median 4
+(c) Deletion hunks
+5 10 15
+median 8
+(d) Instruction words
+Figure 6: Structural distributions across the 200CanIt-
+Deletetasks.
+are accepted; commenting out or disabling the target is not.
+Type-checking,lint,andcoveragedirectivescountwhenthey
+can affect behavior. Exact reference matches are always ac-
+cepted, including for unsupported source dialects.
+The evaluator derives occurrence-specific units from the
+pre-edit-to-referencediff.Sourcecoordinates,hunkmember-
+ship, and anchors prevent one </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +475,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

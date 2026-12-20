@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment · Awaiting second AI review</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>Generative Verification of Evolving Code States for Early Feedback and RL Rewards</h1>
           <p class="hero-copy">Zihan Ma, Taolin Zhang, Jiahao Wang, Shudong Liu, Jiashuai Liu, Yifei Li, Zhuoyi Lin, Minnan Luo</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,621 @@
             <p>Code generation in competitive programming and repository-level engineering is a sequence of decisions over code states: complete programs, ongoing edits, and repository patches. Reinforcement learning with verifiable rewards improves these decisions beyond demonstrations when the policy gets reliable feedback befor...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>The first scientific assessment is complete; the independent second assessment is pending, so no promotion decision exists yet.</p>
-      <p>No promotion without an independent second assessment.</p>
+      <h2>Passed AI screen</h2>
+      <p>The manuscript presents a substantial and methodologically rigorous framework addressing signal cancellation in multi-field code verification, corroborated by detailed ablations, theoretical grounding, and multiple downstream evaluation benchmarks.</p>
+      <p>The work explicitly notes constraints regarding execution dependencies for gold grounding during training, trajectory prefix coordinate limitations, and evaluations limited to supported language ecosystems.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: full_text.</p>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
         <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
-        <p>Assessed: 2026-12-18T18:33:41.237538+00:00.</p>
+        <p>Assessed: 2026-12-20T10:13:12.752450+00:00.</p>
         <p>Coverage: 159932 of 159932 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
-        <ul></ul>
+        <ul><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Generative Verification of Evolving Code States
+based judges such as CodeJudge query a general model for
+each program (Tong &amp; Zhang, 2024), and outcome reward
+models such as CodeScaler, AceCodeRM, CodeRM-NT,
+and SWE-RM return one scalar per program or patch (Zhu
+et al., 2026; Zeng et al., 2025; Xia et al., 2026; Shum et al.,
+2026). Each line covers a single input form and leaves the
+location of a failure unspecified.
+CODEVERIFIERsupplies this signal before final tests return.
+It maps a task and a code state (a complete program, an
+intermediate edit, or a patch-linked repository view) to a
+structured judgment consisting of a rationale, repair regions,
+and a verdict. Two observations shape its training. First,
+development histories already contain localization labels:
+execution outcomes record whether a state succeeds, and
+the subsequent successful repair records where a failed state
+had </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>to change. Regions are scored by line overlap with that
+repair, directing inspection while accommodating the sev-
+eral valid fixes a failure may admit. Teacher judgments do
+not supply this grounding on their own; at 9B, fine-tuning
+on verdict-correct responses from a Qwen3.5-397B-A17B
+teacher (Qwen Team, 2026) leaves region IoU below the un-
+trained base (0.284 versus 0.304), whereas Stage I (evidence
+projection) snaps teacher regions onto observed repairs and
+raises it to 0.387. Second, among judgments with nonzero
+feedback on both fields, 18.15% receive verdict and region
+feedback of opposite sign, causing a merged scalar reward
+to cancel the two signals. Stage II, Region-aware Verifier
+Policy Gradient (RVPG), routes each advantage to its own
+output tokens: using the exact same rewards and updated
+tokens, a merged scalar advantage ends below its SFT ini-
+tialization at all three </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>scales, whereas field-wise routing
+raises the joint score G by 0.064–0.082 over Projected SFT
+(0.072–0.086 over the merged control). Because the verifier
+scores every rollout at every policy update, we train compact
+2B, 4B, and 9B models:
+• We formulate verification over evolving code states with
+one structured interface for programs, edits, and reposi-
+tory views, trained by repair-grounded evidence projec-
+tion and field-wise RVPG. At 9B, G rises from 0.462
+(teacher-target SFT) to 0.553 (projection) and 0.617
+(RVPG), and full RVPG attains the highest G in all 21
+comparisons against seven Stage-II ablations across three
+scales.
+• We show that compact structured verifiers outperform
+scalar code reward models and prompting-based judges.
+On 1,435 held-out states, CODEVERIFIER-9B reaches
+84.87% balanced accuracy, 12.41 and 12.84 points
+above AceCodeRM-7B and CodeScaler-8B, exceeds </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>size-
+matched CodeJudge by 3.2 points on average, and sur-
+passes its 397B teacher in binary accuracy (87.67% versus
+85.37%); a verdict-only SFT model on the same backbone
+and splits reaches76.52%.
+• We show that early judgments accelerate feedback and im-
+prove policy learning. One 9B judgment detects 81.25%
+of LiveCodeBench errors surviving the first eight tests,
+matching eight additional uniformly sampled tests; for in-
+correct TACO candidates passing at least 99% of the full
+suite, matched-recall execution takes419× longer serially
+and 6.5× longer under idealized 64-process parallelism.
+As an RLVR reward for a Qwen3.5-4B policy, CODEV-
+ERIFIERoutperforms five-test execution and Qwen3.5-9B
+rewards in all six paired seeds (exact sign test, p= 0.031 )
+on 236 OpenR1, 175 LiveCodeBench v6, and 500 SWE-
+bench Verified tasks.</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Each training instance is a tuple di = (gi,z i, v⋆i ,Γ ⋆i ) with
+gi ∈ {sol,repo}, where execution supplies the verdict v⋆i
+and subsequent successful repairs supply visible repair-
+associated intervals Γ⋆i ={γ ⋆i,h}Kih=1. Successful instances
+have Γ⋆i =∅ (Ki = 0); failed instances used for region
+supervision haveK i ≥1.
+A teacher model πteach, instantiated as Qwen3.5-397B-
+A17B (Qwen Team, 2026), generates candidate responses
+Yi ={y i,j}Jij=1. Execution determines the verdict target,
+while successful repairs determine which lines enter region
+supervision. With Λ(·) denoting the union of lines cov-
+ered by a region set, line-level overlap IoUline(B,Γ) =
+|Λ(B)∩Λ(Γ)|/|Λ(B)∪Λ(Γ)| filters candidates and scores
+evaluation, and one-dimensional generalized IoU (GIoU)
+replaces it during online training to account for distance
+between disjoint intervals.
+For a failed instance, let J oki index </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>teacher responses with
+the correct verdict and define the best teacher-region overlap
+ηteachi = maxj∈J oki IoUline(Bi,j,Γ ⋆i ).(4)
+Let ccovi indicate that every repair interval overlaps a region
+from a verdict-correct teacher response. Failed instances
+split into two training stages:
+I −SFT ={i|K i ≥1, η teachi &gt;0.80, ccovi = 1},
+I −online ={i|K i ≥1,0.60≤η teachi ≤0.80}.(5)
+High-overlap cases form supervised targets, while
+intermediate-overlap cases retain execution and repair ev-
+idence for online optimization. Successful instances are
+partitioned by source and form; those entering SFT have a
+verdict-correct teacher response with empty regions.
+For each failed SFT instance, evidence projection fixes the
+verdict to v⋆i , projects region coordinates onto retained re-
+pair intervals B⋆i , and selects a verdict-correct rationale χ⋆i
+(successful instances take v⋆i , empty regions, and the </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>teacher
+rationale):
+y⋆i := Πev(Yi;v ⋆i ,Γ ⋆i ) = (χ⋆i ,B ⋆i , v⋆i ).(6)
+Both stages combine competitive programs from AtCoder
+and NowCoder with repository views from SWE-Gym and
+R2E-Gym (Pan et al., 2025; Jain et al., 2025d). All splits
+are disjoint at the problem or repository-task level and or-
+dered chronologically by release or issue creation time, with
+earlier tasks for training, intermediate tasks for validation,
+and the latest tasks for testing. Teacher candidates are gen-
+erated strictly after fixing the split (Appendices A.5 and A;
+Figure 7).</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>CODEVERIFIERis trained in two stages (Figure 2), each
+targeting a specific failure mode of naive training. Teacher
+regions only approximate the lines a repair changes, so
+Stage I snaps them onto observed repair intervals before
+likelihood training. A single sequence-level reward cannot
+distinguish a correct verdict with a misplaced region from
+the reverse, so Stage II (RVPG) assigns each output field
+its own advantage. Both stages optimize parameters θ, and
+the final checkpoint ϕ provides verdicts, sampled utilities,
+and label scores.</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>During Stage II, for each input zi the old policy samples
+Mi ≥2 responses yi,j = (χ i,j,B i,j,ˆ︁vi,j)∼π old(· |zi).
+Execution evaluates the verdict through a nonnegative
+misclassification-cost matrixC (g) with zero diagonal:
+rvi,j =
+{︄
+ζv,ˆ︁v i,j =v ⋆i ,
+−ζv[C(gi)]v⋆i ,ˆ︁vi,j ,ˆ︁v i,j ̸=v ⋆i , ζv &gt;0.(8)
+Predicted regions are matched one-to-one with repair-
+associated intervals by one-dimensional GIoU (Rezatofighi
+et al., 2019). Match quality defines each region block&#x27;s
+local utility sBi,j,a, with a penalty for unmatched predictions.
+Global utility svi,j combines verdict reward with region com-
+pleteness: failed states penalize missed repair regions and
+incomplete line coverage, whereas successful states reward
+empty region outputs.
+A judgment with the correct verdict and a misplaced region
+earns a positive verdict advantage and a negative region
+advantage; summing them into one scalar </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>can reinforce
+the wrong lines or erase the verdict signal (Proposition 1).
+RVPG prevents this cancellation by routing each advan-
+tage to its own output tokens. Let T vi,j and T Bi,j,a be the
+pairwise disjoint token index sets for the verdict and for
+region block a∈ {1, . . . ,|Bi,j|}. With global group mean
+¯svi = 1Mi ∑︁Mij=1 svi,j and local reference µBi (group mean op-tionally blended with a fixed quality anchor; Appendix A.6),
+the field-wise token advantage is
+Atoki,j,t =
+⎧
+⎪⎨
+⎪⎩
+αB(sBi,j,a −µ Bi ), t∈ T Bi,j,a,
+αv(svi,j −¯svi ), t∈ T vi,j,
+0,otherwise,
+(9)
+with positive scales αv, αB. Verdict tokens receive the
+global advantage, each region block receives its own match-
+ing advantage, and rationale tokens are regularized by a
+Kullback–Leibler (KL) surrogate.
+Let wi,j,t ∈ {0,1} mark non-padding tokens, ni,j =∑︁
+t wi,j,t &gt;0 , and hi,j,t, holdi,j,t, hrefi,j,t denote token </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>log-
+probabilities under πθ, πold, and πref. The length-
+normalized sequence ratio and its position-wise stop-
+gradient surrogate are
+ρi,j = exp
+[︄
+1
+ni,j
+∑︂
+t
+wi,j,t
+(︁
+hi,j,t −h oldi,j,t)︁
+]︄
+,
+˜︁ρi,j,t = sg[ρi,j] exp
+(︁
+hi,j,t −sg[h i,j,t]
+)︁
+.(10)
+The geometric mean ρi,j sets a shared clipping scale fol-
+lowing GSPO (Zheng et al., 2025), while stop-gradient sg[·]
+removes cross-token derivatives so each token receives only
+its assigned field advantage. Defining di,j,t =h refi,j,t −h i,j,t,
+ki,j,t =e di,j,t −di,j,t−1, and ¯ρi,j,t = clip(˜︁ρi,j,t,1−ϵ −,1+
+ϵ+), RVPG minimizes over batchB:
+LR VPG(θ) = 1|B| ∑︂(i,j)∈B 1ni,j ∑︂t wi,j,t[︂βki,j,t
+−min
+{︁
+˜︁ρi,j,tAtoki,j,t,¯ρi,j,tAtoki,j,t}︁]︂,(11)
+with PPO/GRPO-style clipping widths 0&lt; ϵ− &lt;1 , ϵ+ &gt;
+0, and KL weight β≥0 (Schulman et al., 2017; Shao
+et al., 2024). When the task advantage dominates the local
+KL contribution and the </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Generative Verification of Evolving Code States
+Table 1.Main results and ablations. Verdict rows report structured-output binary (Bin.) and four-way (Exact) accuracy on competitive
+programs and repository-view accuracy (Repo); dedicated binary-protocol results appear in Figure 3. Joint rows pool exact accuracy A
+and failed-instance repair-region IoU I, with G=
+√
+AI computed before rounding. Darker cells indicate higher values, and ♦ marks the
+full model.
+2B 4B 9B
+VERDICT Bin. Exact Repo Bin. Exact Repo Bin. Exact Repo
+♦ CODEVERIFIER 0.804 0.696 0.846 0.839 0.757 0.850 0.887 0.807 0.861</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>JOINT A I G A I G A I G
+♦ CODEVERIFIER 0.747 0.374 0.528 0.789 0.446 0.593 0.825 0.461 0.617
+ABLATIONSStage I — Evidence projection
+Base 0.526 0.144 0.276 0.659 0.274 0.425 0.724 0.304 0.469
+Teacher SFT 0.675 0.222 0.387 0.758 0.283 0.463 0.753 0.284 0.462
+Projected SFT 0.718 0.293 0.458 0.736 0.355 0.511 0.792 0.387 0.553
+Stage II — Field-wise online optimization
+w/o R-adv. 0.725 0.285 0.455 0.739 0.349 0.508 0.797 0.386 0.555
+Shared adv. 0.730 0.305 0.472 0.758 0.375 0.533 0.794 0.392 0.558
+Shared, routed 0.725 0.283 0.453 0.737 0.349 0.507 0.781 0.380 0.545
+w/o repo 0.676 0.298 0.449 0.793 0.373 0.544 0.803 0.384 0.555
+w/o sol. 0.732 0.307 0.474 0.800 0.393 0.561 0.804 0.389 0.559
+w/o empty fb. 0.732 0.310 0.476 0.794 0.378 0.548 0.795 0.384 0.553
+w/o line cov. 0.698 0.311 0.466 0.806 0.376 0.551 0.800 0.384 0.554</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Our main test spans two code domains with the verdict
+interfaces defined in Section 2: chronologically held-out
+competitive programs from AtCoder and NowCoder and
+patch-linked repository views from SWE-Gym and R2E-
+Gym, totaling 1,435 held-out code states. We train CODE-
+VERIFIERon Qwen3.5 backbones at 2B, 4B, and 9B and
+compare on this identical input pool against size-matched
+base models, released CodeScaler (Zhu et al., 2026) and
+AceCodeRM (Zeng et al., 2025) checkpoints, and the pub-
+lished two-pass semantic judge CodeJudge (Tong &amp; Zhang,
+2024) under a dedicated binary protocol. All checkpoints
+are selected on validation and fixed prior to testing.
+The structured main test uses one deterministic judgment
+per record and reports exact task-label accuracy Aexact (ab-
+breviated A), binary success accuracy Abin, failed-instance
+repair-region line IoU Ierr (abbreviated I), and their </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>• Repair grounding and field-wise routing drive every
+scale(Table 1). At 9B, teacher-target SFT leaves G at the
+Base level (0.462 versus 0.469), whereas evidence pro-
+jection on identical instances lifts G to 0.553 and raises
+region IoU I across all scales. Online optimization im-
+proves over SFT only when advantages are routed: Shared,
+routed updates the same verdict and region tokens with
+one merged advantage and finishes below Projected SFT
+at all three scales (0.453, 0.507, 0.545), while full RVPG
+reaches G= 0.528 , 0.593, and 0.617, winning all 21
+comparisons against seven Stage-II ablations.
+• Compact structured verifiers outperform scalar re-
+ward models and larger judges(Table 2, Figure 3).
+Table 2.Balanced accuracy (BAcc) against released scalar
+reward-model checkpoints on the 1,435-state test set.
+Model Scale Test BAcc (%)
+CodeScaler 1.7B 65.77
+CodeScaler 8B 72.03
+AceCodeRM 7B </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Q1 Q2 Q3 Q4
+Conflict quartile
+50
+75
+100
+Retained
+magnitude (%)
+91 77
+64
+53
+(b)
+Separated
+Summed
+0 .2 .4 .6 .8
+Verdict-utility effect
+Repair
+Dfix
+Dbug
+0.54
+0.39
+0.24
+(c)
+0 2 4 6 8
+First-region IoU (%)
+2B
+4B
+9BModel size
+5.7
+6.4
+6.7
+(d)
+Figure 4.Field feedback and repair correspondence. (a) Centered verdict/region signals; shading marks sign agreement and the anti-
+diagonal exact cancellation ( Av +A B = 0 ). (b) Summed-signal retention; dashed line: separated-field reference; error bars: one
+candidate-group bootstrap SD. (c) 9B verified-repair, Dfix, and Dbug effects (95% bootstrap intervals). (d) UOJ-Bench first-region IoU;
+open diamonds, open circles, and filled circles mark same-file translations, Base, and CODEVERIFIER.
+On the 1,435-state test set, CODEVERIFIER-9B achieves
+84.87% balanced accuracy, exceeding AceCodeRM-7B
+(72.46%) by 12.41 pp, CodeScaler-8B (72.03%) by 12.84
+pp, and </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>CodeScaler-1.7B (65.77%) by 19.10 pp. Under
+the dedicated binary protocol, CODEVERIFIERbeats size-
+matched CodeJudge by 3.2 pp on average; its 9B accuracy
+(87.67%) surpasses the 397B teacher ( 85.37%) in both
+domains, while 4B (84.32%) approaches 9B CodeJudge
+(85.44%).
+• Matched controls and downstream decisions confirm
+the gain.On the same 9B backbone and splits, verdict-
+only SFT reaches 76.52% binary accuracy (1,098/1,435)
+versus 87.67% for CODEVERIFIER; across three 100-
+update seeds, full RVPG beats Shared, routed in every
+seed (mean G: 0.603 versus 0.530; Appendix F.1). Five
+judgments raise Top-1 by up to +6.46 pp, and CODEV-
+ERIFIERrewards exceed Tests/Qwen by +1.69, +1.52,
+and +1.33 pp on OpenR1, LiveCodeBench v6, and SWE-
+bench Verified.</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The main test evaluates a fixed code state. During develop-
+ment, the state changes, execution may reveal only a partial
+signal, and an agent must turn a judgment into a choice or
+a policy update. We therefore examine four questions: re-
+sponse to code changes, judgment under limited execution,
+success prediction during editing, and the use of structured
+judgments for candidate selection and policy learning.
+RQ1: Do verdicts and regions respond to repair-
+associated code changes?We test two forms of evidence
+response: bidirectional edits that keep task, language, and
+surrounding code fixed while flipping correctness, and real
+human repairs from UOJ-Bench (Xu et al., 2026) that reveal
+the lines programmers actually modified.
+On a fixed 9B checkpoint, 18.15±0.76% of judgments
+with nonzero feedback on both fields carry opposite signs
+(Figure 4a,b); merging them into a shared scalar </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>reverses
+or zeroes 34.7% of region advantages, lowers region-token
+gradient cosine to 0.431, and reduces the gradient-norm ra-
+tio to 0.684, consistent with Proposition 1. Compared with
+correctness-preserving edits, successful repairs produce a
+larger rise in verdict utility (Dfix) while defect-inducing ed-
+its produce a larger fall (Dbug; Figure 4c). On UOJ-Bench,
+the first predicted region overlaps the programmer&#x27;s sub-
+sequent edit more closely than length-preserving same-file
+translations (by 0.0478 IoU at 9B) and improves mono-
+tonically with scale (Figure 4d; Appendix B adds defect-
+injection and repeated-judgment analyses).
+RQ2: Can model judgments reduce execution cost?Af-
+ter partial execution, candidates passing the visible prefix
+remain tied until deeper tests run. LiveCodeBench retains
+per-test outcomes on candidate pools from the same prob-
+lem for discrimination and </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Generative Verification of Evolving Code States
+Table 3.BigCodeBench balanced accuracy (BAcc) and Col-
+labLLM editing-state AUC gain over size-matched Base.
+BAcc (%) Edit AUC gain
+Size Complete Edit Rel.↑
+2B 58.8 70.0 +2.3%
+4B 65.0 71.0 +4.5%
+♦ 9B 72.1 73.2 +6.8%
+Table 4.Complete-code BAcc by candidate generator and Coder-
+Forge repository edit response (∆D: gain over Base).
+Source BAcc (%) Repo edit
+Size Teacher Qwen MiniMax Drepo ∆D↑
+2B 56.5 60.6 66.0 .046 +.087
+4B 65.6 62.4 67.4 .388 +.134
+♦ 9B 71.6 69.4 77.8 .410 +.089
+fier&#x27;s recall.
+On LiveCodeBench, a single 9B judgment detects 81.25%
+of incorrect candidates surviving the first eight tests, match-
+ing the mean detection rate of eight additional uniformly
+sampled tests from each candidate&#x27;s remaining suite. In-
+creasing scale improves accuracy across serving budgets
+(Figure 5a), and five-judgment tie-breaking raises Top-1
+selection </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>across every test budget k= 1, . . . ,10by up to
++6.46 pp, with the largest gain when execution provides the
+least information (Figure 5c). On TACO, errors surfacing
+later demand deeper suites: for incorrect candidates pass-
+ing ≥99% of the full suite, matched-recall execution takes
+419× longer serially than one 9B judgment and remains
+6.5× longer even under an idealized 64-process parallel
+estimate (Figure 5b,d; Appendix C).
+RQ3: Does success prediction remain useful during edit-
+ing?Training uses only complete programs and repos-
+itory views, so we test transfer to unseen editing states
+and benchmarks using BigCodeBench complete functions,
+CollabLLM multi-turn editing states, and CoderForge pre-
+/post-edit repository views. Across all scales, BAcc rises
+monotonically on both complete code and editing states,
+and editing-state ROC AUC improves over the size-matched
+base at every scale, </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>reaching a +6.8% relative gain at 9B
+(Table 3). Complete-code BAcc also rises across teacher-,
+Qwen-, and MiniMax-generated candidates, and positive
+CoderForge Drepo at every scale confirms that eventually
+passing patches receive larger before-to-after label-margin
+increases than failing patches (Table 4; Appendix D).
+RQ4: Can structured judgments improve code de-
+cisions?Code decisions span both candidate selection
+and policy learning. On HumanEvalPack pairwise pref-
+erence (five judgments per program) and BigCodeBench
+within-task ranking (one discrete verdict with uniform tie-
+breaking) (Lambert et al., 2025; Zhuo et al., 2025), CODE-
+VERIFIERoutperforms size-matched base models across all
+three scales (Figure 6a).
+For RLVR policy learning, all arms start from the same
+Qwen3.5-4B policy over the same tasks, update window, and
+paired random seeds. Competitive programming trains </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>three
+seeds evaluated on 236 OpenR1 and 175 LiveCodeBench
+v6 problems, comparing five-test mean pass rate, released
+CodeRM-NT, and one binary CODEVERIFIER-4B judg-
+ment; repository repair trains three seeds on BugsInPy eval-
+uated on 500 SWE-bench Verified instances (Jimenez et al.,
+2024), comparing released CodeRM-NT, Qwen3.5-9B nor-
+malized PASS scores, and 9B CODEVERIFIERnormalized
+PASS scores averaged over patch views. CODEVERIFIER
+achieves the highest mean pass rate on all three bench-
+marks (Figure 6b,c), outperforming Tests/Qwen by +1.69,
++1.52, and +1.33 pp, respectively. Across all six indepen-
+dently trained seed pairs, CODEVERIFIERsolves more tasks
+than its paired Tests/Qwen counterpart in every run (+3–5
+on OpenR1, +2–3 on LiveCodeBench v6, and +3–12 on
+SWE-bench Verified per seed; exact two-sided sign test,
+p= 0.031 ). In an independent 107-task repository-repair
+sampling </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>diagnostic, CODEVERIFIERassigns distinct scores
+to most same-task patch groups and raises expected solved
+tasks at five samples from 5.49 (untrained) to 8.52±1.49
+across four runs (Appendix E.2).
+2B 4B 9B
+65
+75
+85Pairwise (%)
+(a)
++3.2 +4.2
++4.7Base CV
+2B 4B 9B
+54
+60
+66Top-1 (%)
++5.6 +4.4
++6.4
+1 75 150
+0.0
+0.5
+1.0Reward
+(b)
+Tests CV
+1 75 150
+−1
+1
+3CRM
+RM score
+OpenR1 LCB v6
+20
+24
+28
+32Pass (%)
+21.3
+26.1
+20.9
+28.4
+20.5
+29.0
+22.6
+29.9Untr. Tests CRM CV
+1 20 40
+0.00
+0.25
+0.50Reward
+(c)
+Qwen CV
+1 20 40
+−5
+−2
+1CRM
+RM score
+Untr. Qwen CRM CV18
+20
+22
+24Resolve (%)
+21.1 20.7 20.6
+22.1
+Figure 6.Code decisions. (a) HumanEvalPack pairwise accuracy and BigCodeBench Top-1 selection. (b,c) Reward traces and final pass
+rates on competitive programming and repository repair for Tests/Qwen, CodeRM-NT (CRM, right axis), and CODEVERIFIER(CV);
+Untr. marks untrained Qwen3.5-4B. Dark lines show moving means; </blockquote></details></li><li><strong>Contribution clarity — page 19</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The training data contain successful and failed examples from competitive programs and patch-linked repository views.
+Competitive programs come from chronological AtCoder and NowCoder submission histories; repository data come from
+SWE-Gym (Pan et al., 2025) and R2E-Gym (Jain et al., 2025d). Structured supervision treats one prompt and its target as
+an example, whereas RVPG treats a group of responses to the same prompt as its unit of training. Failed instances with
+visible repair evidence enter structured supervision when ηteachi &gt;0.80 and every repair interval overlaps a verdict-correct
+teacher region; those with 0.60≤η teachi ≤0.80 enter online optimization. These stage criteria use teacher regions before
+coordinate projection. Successful instances have no region IoU and are assigned to disjoint stage sets matched by input form
+and source; both their structured targets and online </blockquote></details></li><li><strong>Contribution clarity — page 19</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>feedback require an empty region set. Table 6 summarizes both stages.
+The three models are initialized from Qwen3.5-2B, Qwen3.5-4B, and Qwen3.5-9B. For each zi, the Qwen3.5-397B-A17B
+teacher generates Ji structured candidates, which are then filtered by the task outcome and repair-associated regions;
+candidate-group sizes follow the source rollout batches. The online stage samples eight responses for each prompt and
+constructs advantages within that group. Appendix A.8 gives the output conventions.
+Teacher-target SFT and evidence-projected SFT in the first stage share training instances, model initialization, and output
+structure. The former learns the selected teacher response, while the latter learns the target after evidence projection. Every
+second-stage ablation starts from the same evidence-projected SFT checkpoint; &quot;w/o repo&quot; and &quot;w/o sol.&quot; remove the
+corresponding prompt family </blockquote></details></li><li><strong>Contribution clarity — page 19</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>only from online optimization.
+Training, validation, and main test examples are ordered chronologically at the task level. Earlier tasks form the training set,
+subsequent tasks form the validation set, and the newest tasks form the main test set; all code states from one competitive-
+programming problem or repository task remain in the same split. The validation and main test sets contain 760 and
+1,435 code states, respectively, with 947 competitive programs and 488 repository code states in the main test set. The
+LiveCodeBench instances used in this paper postdate the competitive-programming training cutoff and are not included in
+the training collection. Teacher candidates are generated after the temporal split, and evaluation on the remaining public
+datasets begins only after checkpoint selection.</blockquote></details></li><li><strong>Contribution clarity — page 34</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The three competitive-programming training arms start from the same Qwen3.5-4B policy and use GRPO on the same tasks
+and update window. They use the mean pass rate over five tests, the released CodeRM-NT scalar, or one binary judgment
+from 4B CODEVERIFIER. For a policy-generated candidate c, let xℓ(c)∈ {0,1}indicate whether test ℓ passes, let y(c) be
+the response from CODEVERIFIER, and let RNT(c) be the released CodeRM-NT score on the terminal code. The three
+rewards are
+rtest(c) = 15
+5∑︂
+ℓ=1
+xℓ(c), r NT(c) =R NT(c), r CV(c) =1[verdict(y(c)) = AC].
+Each arm is evaluated for accuracy on OpenR1 and LiveCodeBench v6 after the same update window for three paired
+random seeds.
+Project-repair training uses the same Qwen3.5-4B policy, full-parameter GRPO on BugsInPy tasks, repositories separate
+from final evaluation, and three paired random seeds. The reward models are Qwen3.5-9B, the released </blockquote></details></li><li><strong>Contribution clarity — page 34</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Rishubi/CodeRM-
+NT model, and 9B CODEVERIFIER. Qwen and CODEVERIFIERprovide normalized PASS probabilities; CodeRM-NT
+contributes its released raw scalar. Let Z(c) be the code views associated with a candidate patch and σ the logistic function.
+ForR∈ {Qwen,CV}, the normalized PASS-label scorea R and repository reward are
+aR(z) =s lab,repo,binR (z) =σ (︂mrepo,binR (z))︂ , r R(c) = 1|Z(c)| ∑︂z∈Z(c) aR(z),
+where mrepo,binR is given by Equation (17). For CodeRM-NT, rNT(c) =R NT(c) uses the released scalar on the terminal
+code under the same task interface. Final patch pass rate is evaluated on SWE-bench Verified (Jimenez et al., 2024).
+Table 18 contains six independently trained seed pairs, three for competitive programming and three for repository repair. In
+every pair, the CODEVERIFIER-rewarded policy exceeds its Test/Qwen counterpart on every evaluated benchmark (exact
+two-sided sign test </blockquote></details></li><li><strong>Contribution clarity — page 35</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>k⋆sel Tests only Fewer test calls
+1 80.71% 3 85.02% 66.7%
+2 84.42% 3 85.02% 33.3%
+4 90.45% 6 91.35% 33.3%
+8 94.25% 10 94.64% 20.0%
+(c) Fixed five-candidate groups: absolute gain (pp)
+Size k= 1 k= 2 k= 4 k= 8
+2B +2.70 +1.83 +1.12 +.74
+4B +4.30 +2.90 +1.47 +.84
+♦ 9B +6.46 +5.00 +2.55 +1.38
+(b) Fixed-support candidate-pool size and absolute gain (pp)
+k Mixed-label ties2→5 2 candidates 5 candidates Difference
+1 17.79%→46.18% +2.57 +6.46+3.89±.58
+2 12.97%→35.26% +1.82 +5.00+3.18±.51
+4 7.03%→20.53% +.84 +2.55+1.72±.35
+8 4.12%→11.84% +.43 +1.38+.95±.28
+Table 18.Final task success after training with different rewards (%). The Test/Qwen column is the execution-reward arm for competitive
+programming and the Qwen-reward arm for repository repair. Mean±one sample SD is computed across three paired seeds.
+Evaluation Seed Test/Qwen CodeRM-NT CODEVERIFIER
+OpenR1 S42 20.76 19.0722.46
+S43 21.61 </blockquote></details></li><li><strong>Contribution clarity — pages 35–36</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>22.0323.73
+S44 20.34 20.3421.61
+Mean 20.90±0.65 20.48±1.49 22.60±1.07
+LiveCodeBench v6 S42 28.57 29.1429.71
+S43 29.14 29.7130.86
+S44 27.43 28.0029.14
+Mean 28.38±0.87 28.95±0.87 29.90±0.87
+SWE-bench Verified S42 20.2 20.822.6
+S43 22.2 21.422.8
+S44 19.8 19.620.8
+Mean 20.7±1.3 20.6±0.9 22.1±1.1
+35
+Generative Verification of Evolving Code States
+1
+2 3 8 9 10 75
+80
+85
+90
+95
+100
+Top-1 correctness (%)
+a
+T
+ests only9B
+4B
+2B
+1
+2 3 8 9 10 9B · N=5
+9B · N=4
+9B · N=3
+9B · N=2
+4B · N=5
+4B · N=4
+4B · N=3
+4B · N=2
+2B · N=5
+2B · N=4
+2B · N=3
+2B · N=2
+b
+0
+1
+2
+3
+4
+5
+6
+Executed tests k Executed tests k
+Top1 (%)
+Figure 10.Candidate-selection frontier across scales on the fixed five-candidate support. (a) Top-1 using tests or CODEVERIFIER
+judgments. (b) Gain by pool sizeNand test countk.
+0.0 0.5 1.0
+Training progress
+0
+25
+50
+75
+100Groups with distinct scores (%)
+(a)
+1 5 10 15
+Sample budget k
+0
+5
+10
+15Issues </blockquote></details></li><li><strong>Contribution clarity — page 37</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>This control holds the labeled data fixed and varies only the supervised output. Both arms start from the evidence-projected
+SFT checkpoint (Table 1), use the same 1,941 online records in the same order, the same 60-update budget, and the same
+held-out 1,435-state test set. The verdict-only arm is rewarded on the verdict alone; the joint arm receives the verdict-and-
+region utility as one response-level advantage, as in the &quot;Shared adv.&quot; configuration. Absolute values therefore remain
+near the projected-SFT row, and the comparison isolates the effect of region supervision. Line recall and coverage hit are
+localization readouts, and joint F1 is the combined verdict–IoU readout of the frozen evaluator.
+Table 19.Three-seed matched control on the fixed 1,435-state test set. Values are mean ± sample SD; the last column is joint minus
+verdict-only.
+Metric Verdict-only Joint ∆(pp)
+Verdict </blockquote></details></li><li><strong>Contribution clarity — page 37</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>accuracy (%)78.82±.37 78.84±.15 +0.02±.26
+Line recall (%)53.52±.38 54.19±.25 +0.67±.18
+Coverage (%)77.10±.47 77.82±.50 +0.72±.08
+Joint F1.5419±.0029.5458±.0033 +.0038±.0031
+The verdict field remains stable across the matched seeds, while region recall, coverage, and joint F1 improve in every seed
+(Table 19).
+To further separate structured supervision from training scale on the same 9B backbone, splits, decoding protocol, and
+frozen 1,435-state test pool, we trained a verdict-only SFT baseline that retains only the binary verdict target. Verdict-only
+SFT achieves 1,098/1,435 = 76.52% binary accuracy, compared with 87.67% for full CODEVERIFIER.
+To verify that the Stage-II routing gain in Table 1 exceeds training-seed variance, Table 20 evaluates three independent
+100-update seeds of Full RVPG against Shared, routed on the frozen 1,435-state test set. Full RVPG improves over Shared,
+routed </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -98,7 +703,7 @@
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Provenance</p>
-            <ul><li>Metadata sources: huggingface, arxiv</li><li>Latest revision / source update: unknown</li><li>Publication date source: huggingface</li><li>Publication date precision: day</li><li>Publication date confidence: medium</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-18 10:27:35</li><li>Last seen by Paper Scout: 2026-12-19 10:05:08</li></ul>
+            <ul><li>Metadata sources: huggingface, arxiv</li><li>Latest revision / source update: unknown</li><li>Publication date source: huggingface</li><li>Publication date precision: day</li><li>Publication date confidence: medium</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-18 10:27:35</li><li>Last seen by Paper Scout: 2026-12-20 10:04:50</li></ul>
             <ul><li>arXiv: 2612.29253</li><li>Hugging Face Daily Papers IDs: 2612.29253</li><li>arXiv IDs: 2612.29253</li></ul>
           </section>
           <section class="detail-panel">

@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../../index.html">Research feed</a> <a href="../../most-cited.html">Most cited</a> <a href="../../trending.html">Trending AI &amp; LLM</a> <a href="../../leaderboard.html">Popularity leaderboard</a> <a href="../../coverage.html">Coverage</a> <a href="../../archive.html">Archive</a> <a href="../../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment · <a href="../../papers/from-lookups-to-lessons-turning-retrieved-knowledge-into-parametric-memory-1ac2b8db.html">Current research card and receipt</a></p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>From Lookups to Lessons: Turning Retrieved Knowledge into Parametric Memory</h1>
           <p class="hero-copy">Changjiang Han, Bowei He, Ye Yuan, Weixu Zhang, Haolun Wu, Xue Liu, Jikun Kang</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,314 @@
             <p>Retrieval-augmented generation (RAG) helps large language models (LLMs) answer factual questions beyond their training data, but it adds storage and inference costs. Distilling previously retrieved information into parametric memories enables reuse without online retrieval. However, training the memory to mimic a re...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The study offers a clear conceptual contribution, sound mathematical formulation, reproducible methodology with complete hyperparameter and architecture details, and extensive empirical validation with matched controls and significance bounds.</p>
+      <p>The authors explicitly acknowledge that the memory only observes hidden states from a single layer and modifies output logits additively without intermediate multi-layer interaction.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-20T10:21:34.470472+00:00.</p>
+        <p>Coverage: 55633 of 55633 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Retrieval-augmented generation (RAG) helps large language models (LLMs) an-
+swer factual questions beyond their training data, but it adds storage and inference
+costs. Distilling previously retrieved information into parametric memories en-
+ables reuse without online retrieval. However, training the memory to mimic a
+retriever rewards accurate independent predictions, which do not necessarily im-
+prove the final output quality when combined with the LLM&#x27;s existing predictions.
+To address this, we introduceResMem, in which the LLM reads retrieved text
+offline to generate teacher targets. This design avoids storing massive token rep-
+resentations, unlike existing parametric memory approaches such as MLP Mem-
+ory, which relies on k-nearest neighbor (kNN) datastores. Furthermore, by using
+the LLM as an offline teacher that reads privileged retrieved evidence alongside
+the input, we train a </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>parametric memory to learn an additive logit residual. This
+residual aligns the predictions of a student sharing the same backbone with the
+teacher distribution, while self-distillation updates remain confined to the para-
+metric memory. On a Wikipedia subset, ResMem reduces the storage retained for
+teacher construction by 94.7% compared with the evaluated kNN pipeline. Across
+five question answering datasets, ResMem raises mean token F1 from 32.83% for
+the frozen LLM to 34.48%. It also breaks 21% fewer of the LLM&#x27;s correct answers
+than a kNN-trained memory. These findings validate our motivation of treating re-
+trieval as a learning resource, with parametric memory shaped by how retrieved
+knowledge is used to inform the model&#x27;s future predictions. Code and model
+weights are available at https://github.com/SSRand/From-Lookups-to-Lessons
+and </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>with
+compression and sharding (Wei et al., 2026). An evidence-reading teacher needs no such datastore.
+ResMem retrieves passages with BM25 and caches only the teacher&#x27;s top-64 targets, which cuts
+retained construction storage from 602.0 to 32.0 GiB on a subset of English Wikipedia, a 94.7%
+(18.8×) reduction (Section 5.2).
+On five knowledge-QA datasets, ResMem improves exact match (EM) and token F1 over the base
+model on every dataset and raises mean F1 from 32.83 to 34.48. Compared with MLP Memory, it
+corrects 11% more base errors and breaks 21% fewer correct base answers, so most of its advantage
+comes from avoided harms. Under a shared teacher, the residual objective mainly preserves correct
+answers, and its extra repairs come with the evidence-reading teacher. Memory Decoder falls below
+both memories under the same teacher.
+Our main contributions are: (i) We introduce residual </blockquote></details></li><li><strong>Contribution clarity — pages 2–3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>self-distillation, which trains an additive logit
+residual through the joint base-plus-memory prediction and keeps it at inference. (ii) We replace the
+kNN datastore with text retrieval and an evidence-reading teacher. This cuts retained construction
+storage by 94.7% (18.8×). The teacher&#x27;s targets also keep the shape of the base prediction. The kNN
+targets are much sharper. (iii) We evaluate the recipe and its parts on knowledge QA, answer-level
+corrections and harms, and shared-teacher ablations.
+2
+Preprint</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Distilling the privileged gain into memory.On-policy self-distillation (OPSD) (Zhao et al., 2026)
+turns privileged input into supervision: the same model, given information the student lacks, pro-
+duces a dense token-level output distribution. Teacher and student share one backbone, so this dis-
+tribution lives in the base model&#x27;s own output space. It differs from the base prediction only through
+what the privileged input adds. A residual on the base must learn exactly this part (Eq. 2). ResMem
+uses retrieved evidence as the privileged input, as in context distillation (Lopez-Paz et al., 2016;
+Snell et al., 2022), and distills this gain into the parametric memory. The teacherπ T (· |c, x≤t)is
+the frozen model reading passagescretrieved by BM25 (Robertson &amp; Zaragoza, 2009) before the
+spanx. The studentπ S(· |x≤t) = softmax(zB,t +s θ,t)is the same model reading onlyx, plus the
+memory&#x27;s </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>residual. Training minimizes the per-token divergence between the two roles over corpus
+prefixes,
+min
+θ
+Ex
+X
+t
+DKL
 
-        <ul></ul>
+πT (· |c, x≤t)
+
+
+ πS(· |x≤t).(1)
+Only the memory is updated. The gain that the evidence gives the teacher is written intoθ, and the
+backbone stays fixed.
+Teacher targets.Teacher and student follow the same continuation under teacher forcing. After
+the evidence prefix, teacher outputs are aligned to the student&#x27;s next-token targets. The evidence
+changes the supervision, while the memory input remainsh t from the student base. Retrieval and
+teacher forwarding run once, offline. At each supervised position, we cache the teacher&#x27;s top-K
+token probabilities withK= 64. We renormalize them and put zero mass elsewhere, which gives
+p(K)T,t . This target is zero outsideKtokens, whileπ S has full support. Eq. 1 uses the forward KL,
+because the reverse direction would be infinite. </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Algorithm 1 summarizes the procedure, and the
+paragraphs below specify the student and the loss.
+Joint prediction.We train the memory through its joint prediction with the base (⊕in Figure 1b),
+zR,t =z B,t +s θ,t andq R,t = softmax(zR,t). During training the residual enters at unit scale, which
+corresponds toγ= 1in the inference rule of Section 3.3. Because the loss evaluatesq R,t withz B,t
+fixed, the memory learns the change needed by the combined prediction.
+Loss components.LetCcontain all valid causal prediction positions in a training batch andA ⊆ C
+the positions selected for label supervision. As in knowledge distillation with soft targets and labels
+(Hinton et al., 2015), we combine teacher-to-student KL,L KL =|C| −1 Pt∈C DKL(p(K)T,t ∥q R,t),
+with next-token cross-entropy,L CE =−|A| −1 Pt∈A logq R,t(yt). KL transfers the teacher&#x27;s dis-tribution over possible continuations; CE </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>supervises the observed target token. A hyperparameter
+α∈[0,1]weighs the two,L=αL KL + (1−α)L CE. Each term is averaged over its own selected
+positions, excluding padding. In corpus-continuation training, both terms cover the complete valid
+span, soA=C.
+What the residual learns.WithA=C, each position contributesℓ t =− Pv∈V ˜pt(v) logq R,t(v)
+up to a constant, where the training target˜pt =α p(K)T,t + (1−α)e yt mixes the teacher with the one-
+hot labele yt. The gradient ofℓ t with respect to the residual logits is∂ℓ t/∂sθ,t = softmax(zB,t +
+sθ,t)−˜pt. A position whose joint prediction already matches the target therefore produces no update.
+While the residual is small, these are the positions where the base already agrees with the target. Let
+St be the support of˜pt, theKcached tokens andy t. If the memory could fit every position exactly,
+the loss would approach its infimum withs θ,t → </blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>At each decoding step, the base suppliesh t andz B,t, and the memory producess θ,t. A residual
+scaleγ≥0multiplies the memory logits before the final softmax:
+zfinal,t =z B,t +γs θ,t, p final,t = softmax(zfinal,t).(3)
+4
+Preprint
+Algorithm 1Residual self-distillation
+Require:frozen language modelf, corpus spansX, retrieverR, cache sizeK, loss weightα
+1:for allx∈ Xdo
+2:c←R(x);p (K)T ←renormalized top-Koff(· |[c;x])at every position
+3:end for
+4:repeat
+5:sample spansx∼ X;(h t, zB,t)←f(x)
+6:q R,t ←softmax
+
+zB,t +m θ(ht)
+
+7:L ←αL KL + (1−α)L CE
+8:θ←θ−η∇ θL
+9:untilthe token budget is spent
+10:returnm θ; inference usessoftmax
+
+zB,t +γ mθ(ht)
+
+This retains the additive structure used in training;γ= 0recovers the base prediction. Evidence
+retrieval and teacher forwarding are offline; inference uses only the base and learned memory (cost in
+Appendix D). At the optimum of Eq. 2, the scaled logits </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>onSt become(1−γ)z B,t +γ(log ˜pt +c t),
+andc t cancels in the softmax. In this limit, tokens outsideS t receive zero probability forγ &gt;0,
+and onS t the scaled readout is a geometric interpolation between the base distributionp B,t =
+softmax(zB,t)and the training target:
+pfinal,t ∝p 1−γB,t ˜pγt ,(4)
+soγmoves the prediction along a log-linear path from Base atγ= 0to the fitted target atγ= 1.
+The residual can still suppress a base answer, as the condition below shows.
+For the shared-teacher standalone control, we reuse the architecture, targets, examples, position
+masks, loss weights, and optimizer. Its loss replacesq R,t with the memory-only distributionq M,t =
+softmax(sϕ,t), wheres ϕ,t are the logits of a separately trained memory with parametersϕ. Inference
+follows the MLP Memory probability mixture, with interpolation weightλ∈[0,1]:
+pfinal,t = (1−λ) softmax(z B,t) +λ qM,t.(5)
+Both </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>readouts recover Base at zero. The mixture interpolates linearly between Base and the memory,
+and the additive readout interpolates geometrically (Eq. 4). We therefore selectλandγseparately
+for each readout (Section 5.4).
+When a readout overrides the base.Consider a position where the base prefers tokenytov, both
+inS t, with log-odds marginm B = logp B,t(y)−logp B,t(v)&gt;0, while the fitted target prefersv
+with marginm T = log ˜pt(v)−log ˜pt(y)&gt;0. By Eq. 4, the readout&#x27;s log-odds ofvoveryare
+log pfinal,t(v)pfinal,t(y) =γ mT −(1−γ)m B,
+so the additive readout switches tovif and only if
+γ mT &gt;(1−γ)m B,(6)
+whereas the mixture of Eq. 5, with the memory at its standalone optimumq M,t = ˜pt, switches
+if and only ifλ[˜p t(v)−˜p t(y)]&gt;(1−λ) [p B,t(y)−p B,t(v)]. The additive rule compares log-
+odds, so overriding a confident base token requires a correspondingly confident target. The </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Models.We use Mistral-7B-v0.3 (Jiang et al., 2023) as the base model. ResMem and MLP Mem-
+ory each attach an eight-layer memory with hidden size 4096, intermediate size 14336, and approx-
+imately 1.54B parameters. Additional baselines are BM25-RAG (Robertson &amp; Zaragoza, 2009;
+Lewis et al., 2020), LoRA (Hu et al., 2022), and Memory Decoder (Cao et al., 2025). On the
+Wikipedia subset, we train two memories with this architecture on a kNN teacher built from the
+subset. Both start from the same initialization, follow the same example order, and train for three
+epochs (220.8M tokens). One uses the standalone objective, and the other uses the residual objective
+(Section 5.3; Appendix A). For knowledge QA, the correction analysis, HaluEval, and the precision
+study, ResMem, MLP Memory, and Memory Decoder are each trained for one epoch on full En-
+glish Wikipedia. MLP Memory and Memory Decoder </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The QA checkpoints are each trained for one epoch on full Wikipedia (Section 4). We report EM,
+token F1, and reference-answer PPL on 38,627 questions, averaging the five datasets equally. For
+each memory and dataset, we selectλorγto maximize EM on the validation set. We then use
+that coefficient to compute EM, F1, and PPL on the evaluation set (Appendix A). A QA-supervised
+tokenwise gate changes mean EM by only+0.07points and mean F1 by−0.02points, so ResMem
+is reported without it (Table 6 in Appendix E).
+ResMem has the highest EM and F1 and the lowest PPL in all three task families (Table 1). Over
+Base, it raises mean EM from 25.91 to 26.74 and mean F1 from 32.83 to 34.48. Both metrics
+improve on every dataset (Appendix B). Its F1 margin over MLP Memory grows from 0.32 points
+on open-domain QA to 1.08 on long-tail and 1.77 on multi-hop QA. On HaluEval hallucination
+detection, the same </blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We measure both routes of Eq. 7 on nested shard sets of the corpus, from the Wikipedia subset to
+652M positions (Figure 2). At every set, the kNN datastore files match(2d+ 4)nbytes. A BM25
+index and its passages, built on the same shards, grow linearly at 3.5 to 3.7 bytes per position.
+6
+Preprint
+Table 1: Knowledge QA on 38,627 questions. Open-domain QA averages NQ, WebQuestions, and
+TriviaQA; long-tail QA is PopQA; multi-hop QA is HotpotQA (per-dataset results in Appendix B).
+Subscripts give changes from Base: percentage points for EM and F1, and the relative reduction for
+PPL. Bold marks the best value per column.
+Open-domain QA Long-tail QA Multi-hop QA
+Method EM↑F1↑PPL↓EM↑F1↑PPL↓EM↑F1↑PPL↓
+Base 29.97 38.51 11.11 22.01 25.15 11.96 17.64 23.47 6.27
+Non-parametric methods
++ BM25-RAG 24.54 -5.42 31.87-6.64 10.02↓9.82% 22.65+0.64 25.86+0.71 12.29↑2.72% 18.51+0.87 26.27+2.80 </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>5.88↓6.28%
+Parametric methods
++ LoRA 30.00 +0.03 38.71+0.20 10.60↓4.67% 22.43+0.42 26.51+1.36 11.61↓2.99% 17.63-0.01 25.32+1.85 5.93↓5.42%
++ Memory Decoder 30.19 +0.23 38.95+0.44 10.84↓2.47% 22.12+0.11 25.40+0.24 11.80↓1.38% 17.77+0.14 23.76+0.28 6.17↓1.66%
++ MLP Memory 30.40 +0.44 39.41+0.90 10.43↓6.12% 22.38+0.37 25.83+0.68 11.07↓7.47% 18.30+0.66 24.52+1.05 6.02↓4.01%
++ ResMem (Ours) 30.61+0.65 39.73+1.22 9.77↓12.09% 22.85+0.84 26.91+1.75 10.99↓8.13% 19.03+1.39 26.29+2.82 5.75↓8.30%
+0 200 400 600
+Effective positions (millions)
+0
+2
+4
+6Retained storage (TB)
+18.8×
+slope ratio
+kNN route
+RAG route (ResMem)
+Storage gap
+Figure 2: Retained storage of the kNN and RAG
+routes, measured on nested shard sets of English
+Wikipedia up to 652M positions.
+The index over all of English Wikipedia takes</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>stored files add small overheads, such as span
+token IDs. They take 8665 and 461 bytes per
+position, a ratio of 18.8. The kNN route re-
+tains a 570.011 GiB datastore and a 5.069 GiB
+FAISS index. The RAG route retains 5.067 GiB
+of retrieved text and BM25 index. Both cache
+26.967 GiB of targets. The totals are 602.047 ver-
+sus 32.033 GiB, a 94.7% (18.8×) reduction in re-
+tained assets.</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>A change in mean EM is the net of two opposing
+effects: the memory fixes some questions the base
+model answers wrongly and breaks some it an-
+swers correctly. We pair the answers to all 38,627
+questions with the frozen Base answers and count correctionsC(Base wrong, memory right) and
+harmsH(Base right, memory wrong) under normalized EM. The net EM gain is(C−H)/Qover
+theQquestions. Each method uses one global coefficient chosen on 4,091 NQ/TriviaQA develop-
+ment questions disjoint from the test sets:λ ∗ = 0.3for MLP Memory,γ ∗ = 0.3for ResMem,
+andλ ∗ = 0.2for Memory Decoder. Figure 3a traces correction against harm rate as the coefficient
+varies. Net EM rises while a curve is steeper than the∆EM = 0line. Figure 3b splits the net gain
+into corrections and harms at the selected coefficients.
+ResMem corrects 704 answers and harms 381, against 633 and 482 for MLP Memory. Its net
+EM gain is </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>0.84 points, against 0.39 (paired difference 0.45, 95% interval [0.25, 0.64]). Most of
+this difference comes from the 101 avoided harms. Memory Decoder nets−0.04points, with 124
+corrections and 138 harms.
+One source of the harm gap is the shape of the kNN target (Figure 4a). Over all 74.6M cached
+positions, a single token carries at least 95% of its mass at 87% of positions. Its median entropy is 0,
+and its mean top-1 probability is 0.95. The evidence-reading teacher is shaped like the base instead.
+It does so at 24% of 1.05M positions, and the base at 22%. Their mean top-1 probabilities are
+0.60 and 0.59. This sharpness is a known property of kNN-LM. The kNN distribution comes from
+k≪ |V|neighbors through a softmax over negative distances, so it is sharper than a model&#x27;s output
+(Xu et al., 2023). A higher temperature spreads the mass (Khandelwal et al., 2021). However, it also
+gives </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>25.91 32.83 2.295
+Standalone + mixture 25.87 33.12 2.291
+Memory Decoder + mixture 25.90 32.87 2.329
+Residual + additive 26.03 33.24 2.273
+Training objective Mixture readout Additive readout
+Standalone 32.65 / 21.87 32.29 / 28.44
+Residual 32.29 / 0.06 32.66 / 30.68</blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The comparisons above differ in teacher, objective and readout, and memory architecture at once.
+Holding the teacher fixed, we first vary the objective and readout, and then the architecture.
+Objective and readout.Both memories use the same BM25-RAG teacher, cached inputs, eight-
+layer architecture, paired initialization, and example order. Eight paired seeds each receive
+8,388,608 supervised-position exposures over eight epochs. Each configuration selects one coef-
+ficient on 1,024 development questions disjoint from the test sets. Pairing the seeds lets each com-
+parison share its initialization and data order.
+We call the standalone objective with mixture readout and the residual objective with additive read-
+out the native configurations. Both improve mean F1 over Base (Table 2). The residual configu-
+ration leads by 0.117 points, with a 95% question-cluster bootstrap interval </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>of[−0.020,0.258], or
+[−0.180,0.477]when seeds are also resampled.
+In the four-cell diagnostic on 4,096 shared questions, both crossed configurations select coefficient
+zero and recover Base. Residual scores read as a standalone distribution yield an F1 of 0.06, so they
+are useful only when added to the base logits. Pooled over the eight runs at native operating points,
+the residual configuration preserves 96.11% of Base-correct answers, against 94.05%. It repairs
+1.51% of Base errors, against 2.25% (point estimates). With the teacher fixed, it thus trades some
+repair for preservation.
+Architecture.Memory Decoder replaces the hidden-state memory with a separate 0.47B-parameter
+decoder that reads the token sequence (Appendix A). With the same supervision, exposure, and
+optimizer schedule and a mixture readout, it reaches F1 32.87. This is 0.26 and 0.37 points below the
+standalone and </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>ResMem distills a retrieval-augmented teacher into an additive logit residual on a frozen base model.
+On a Wikipedia subset, it cuts retained construction storage by 94.7% (18.8×). On five knowledge-
+QA datasets, it raises mean F1 from 32.83 to 34.48. It also corrects more base errors and harms fewer
+correct answers than MLP Memory. With a shared teacher, the residual objective mainly preserves
+correct answers, and the extra repairs come with the evidence-reading teacher. The storage saving
+and the extra repairs thus share one source, the teacher that reads retrieved text.
+With only the parametric memory trained, the base model stays unchanged. A limitation of this
+design is that the memory reads one hidden state and writes only to the output logits. The teacher&#x27;s
+gain is therefore not integrated through the base model&#x27;s intermediate layers. Memories that read
+from and write to several </blockquote></details></li><li><strong>Contribution clarity — pages 9–10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>layers are a natural next step.
+9
+Preprint</blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>A IMPLEMENTATION DETAILS
+Memory input.In the Mistral backbone,h t is the state after the attention residual connection and
+its following RMS normalization (Zhang &amp; Sennrich, 2019). Base logits are computed separately
+through the remaining feed-forward computation, final normalization, and frozen vocabulary head.
+Subset kNN teacher and Memory Decoder.The kNN teacher for the Wikipedia subset is built with
+the original teacher&#x27;s builder. It reproduces the original position count and 26.967 GiB target cache.
+Memory Decoder uses a Qwen3-0.6B-Base body with the Mistral vocabulary (0.47B parameters).
+Knowledge-QA configuration.For each dataset, we selectλfor MLP Memory and Memory De-
+coder andγfor ResMem by the highest EM on the validation set. Each memory then uses its
+selected coefficient for all three metrics on the evaluation set: EM, F1, and PPL, with EM and F1
+computed from the same </blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>C HALLUCINATION DETECTION
+Knowledge stored in the memory may also help the model judge whether a given answer is sup-
+ported. HaluEval tests this with few-shot Yes/No hallucination detection. We reuse the QA
+checkpoints and method-specific coefficients without task-specific tuning; BM25-RAG supplies five
+Wikipedia passages. ResMem raises mean detection accuracy from 54.83 for Base to 63.09, com-
+pared with 60.34 for MLP Memory (Table 4). Its margin over MLP Memory is 7.00 points on QA
+and 1.48 on summarization, while MLP Memory is 0.22 points higher on dialogue.</blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>D PRECISION AND DEPLOYMENT COST
+The construction saving leaves open how much computation the memory adds at inference and
+whether lower precision can reduce it. We load the knowledge-QA checkpoints with FP32 or BF16
+memory, keeping a BF16 Base and fixed coefficientsλ= 0.25andγ= 0.4for all datasets. Across
+all 38,627 questions, BF16 changes mean F1 by−0.0159points for ResMem (95% paired question-
+cluster interval[−0.0539,0.0195]),+0.0227for MLP Memory ([−0.0195,0.0684]), and+0.0129
+for Memory Decoder ([−0.0063,0.0338]).
+BF16 loading lowers latency and memory (Table 5). At batch 16, BF16 ResMem reduces fixed-
+length total latency from 1,254 to 1,098 ms and raises decode throughput from 595 to 727 tokens/s.
+Its additional peak allocated memory over Base falls from 5.750 to 2.875 GiB. It adds 8.6% latency
+over Base, or 16.3% at batch one. Memory Decoder is smaller (0.47B parameters) and </blockquote></details></li><li><strong>Contribution clarity — page 16</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>E TOKENWISE GATE ABLATION
+Table 6: Fixed-strength ResMem with and without the tokenwise gate. ResMem matches Table 1.
+ResMem ResMem + gate
+Dataset EM F1 EM F1
+NQ 18.98 25.69 19.20 25.95
+WebQ 17.32 31.94 17.13 31.65
+TriviaQA 55.55 61.57 55.68 61.61
+Open-domain mean 30.61 39.73 30.67 39.74
+PopQA (long-tail) 22.85 26.91 22.91 26.81
+HotpotQA (multi-hop) 19.03 26.29 19.15 26.30
+Five-dataset mean 26.74 34.48 26.81 34.46
+The gate decides when the memory should act on the base output. The residual matters only at
+decoding steps where it changes the base&#x27;s top token. At such a step, it either repairs a base error or
+overrides a correct base token. The gate aims to keep the repairs and block the overrides, using only
+signals available during decoding.
+At stept, we compute the base logitsz B,t and the fused logitsz B,t +γs θ,t. From both, we form 22
+features. They describe each distribution </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +380,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

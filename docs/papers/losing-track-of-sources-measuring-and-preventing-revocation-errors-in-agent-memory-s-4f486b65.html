@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>Losing Track of Sources: Measuring and Preventing Revocation Errors in Agent Memory Systems</h1>
           <p class="hero-copy">Takumi Otsuka, Kentaroh Toyoda, Alex Leung, Bhuvaneswari U</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,438 @@
             <p>Agent memory systems consolidate information from many sources into one persistent store that an agent later consults when answering. However, consolidation also makes revocation hard. Most memory systems only offer a delete function, which can leave revoked content in place (over-retention) or remove content that o...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The work addresses an under-explored, critical failure mode in stateful AI agent memory with rigorous, reproducible experiments, careful tracing of architectural design choices, and honest scoping of experimental bounds.</p>
+      <p>The authors clearly acknowledge key limitations, including the simplified two-source single-revocation setup with synthetic exact-match identifiers, single-annotator human reader evaluations, and reliance on pre-specified ground-truth support sets rather than end-to-end extraction.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-20T10:20:54.438147+00:00.</p>
+        <p>Coverage: 60950 of 60950 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Agent memory systems consolidate information from many sources
+into one persistent store that an agent later consults when an-
+swering. However, consolidation also makes revocation hard. Most
+memory systems only offer a delete function, which can leave re-
+voked content in place (over-retention) or remove content that other
+sources still support (over-redaction). In this paper, we measure
+both errors on three open-source memory systems, Graphiti, Mem0,
+and Cognee, under ten realistic scenarios. We simulate 40 cases,
+each with two sources that a memory system consolidates into
+one store, and revoke either source. Graphiti leaks a revoked claim
+through shared summaries, Mem0 loses claims that other sources
+still state, and Cognee exhibits neither error at the level our re-
+trieval reaches. We find that the systems that err retain only which
+source wrote each item, not which sources </blockquote></details></li><li><strong>Contribution clarity — pages 1–2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>deletion
+operation, which claims that should be removed remain, and
+which claims that should remain are lost?
+RQ2. Which consolidation, attribution, and maintenance choices
+produce those outcomes?
+RQ3. Is the loss fixable by recording every claim&#x27;s evidence sources
+at ingest and pruning them at revocation?
+To answer them, we build a dataset of 40 cases from ten realistic
+domains, with two sources each, in which the claims that each
+revocation must remove or keep are fixed by construction. With
+this dataset, we revoke either source on three open-source memory
+systems: Graphiti, Mem0, and Cognee, and measure which claims
+remain or disappear.
+1Microsoft&#x27;s Copilot can delete a chat-history detail only when every chat that shared
+or referenced it is deleted [14].
+arXiv:2612.28144v1  [cs.AI]  17 Dec 2026
+SAC&#x27;27, April 5–9, 2027, Gwangju, South Korea T. Otsuka et al.
+Our measurements show that </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>both errors occur on Graphiti and
+Mem0. Graphiti keeps a revoked source&#x27;s text in shared summaries,
+and a reader asserts the revoked claim when retrieval serves those
+summaries. Mem0 loses claims that another authorized source still
+states when the first writer is revoked, and the loss follows the in-
+gestion order. Cognee, which merges neither summaries nor writer
+records, shows neither error at the level our retrieval reaches. We
+find that the cause is common to the systems that err: they record
+which call wrote each object, not which sources provide the ev-
+idence for each claim, so the evidence cannot be recovered after
+the sources are gone. Hence, a candidate remedy is to record every
+claim&#x27;s evidence sources at write time and prune them at revocation.
+In our attribution test, this removes the loss when the dataset&#x27;s
+construction supplies the source sets, although a single record </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>that
+fuses claims needing different decisions still survives. We make the
+following contributions:
+(1) a two-sided measurement of source revocation on three mem-
+ory systems;
+(2) a code-level diagnosis that attributes each error to a specific
+design choice;
+(3) a write-time diagnosis of the loss: when each claim&#x27;s sources
+are recorded and pruned at revocation, the loss disappears.
+The remainder of this paper is organized as follows. Section 2
+discusses related work. Section 3 presents the system model, the
+errors, the dataset, and the tested systems. Section 4 reports the
+evaluation. Section 5 states the limitations. Section 6 concludes.</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The system model fixes the entities and the trust assumption. We
+first define our terms, namely claim, support, and attribution. A
+claim is an assertion that a proposition holds. For example, the
+statement that a service&#x27;s current change window is open is a claim.
+For a claim𝑐, letJ(𝑐) denote the sets of sources that each establish
+𝑐, and callJ(𝑐) the claim&#x27;ssupport. We test three types of support in
+our study: (1) a claim that depends on one source hasJ(𝑐)={{𝐴}} ,
+(2) a claim that either of several sources justifies on its own has
+J(𝑐)={{𝐴},{𝐵}} , and (3) a claim that needs several sources
+together hasJ(𝑐)={{𝐴,𝐵}} . The latter two cases distinguish
+alternative support,𝐴∨𝐵 , from joint support,𝐴∧𝐵 . Finally, the
+store&#x27;s record of which source wrote each memory object is that
+object&#x27;sattribution.
+We describe a claim, a support, and an attribution using Fig-
+ure 1, which shows an </blockquote></details></li><li><strong>Contribution clarity — pages 3–4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>support-based path decides on each claim&#x27;s recorded support
+and is the correct path, so the same GREEN record survives there
+although its attribution is still𝐴.
+Given the currently authorized source set𝐿, the retention policy
+is
+keep(𝑐,𝐿)=1⇐⇒ ∃𝐽∈J(𝑐)such that𝐽⊆𝐿.(1)
+SAC&#x27;27, April 5–9, 2027, Gwangju, South Korea T. Otsuka et al.
+Table 2: The relationships between the errors and the influ-
+ence levels.
+Levelkeep(𝑐,𝐿)= 0violated (claim
+remains)
+keep(𝑐,𝐿)= 1violated (claim
+lost)
+Storedresidue over-redaction
+Retrieved –over-redaction
+Assertedleakimplied by absence at any
+lower level
+Action not measured not measured
+Authorization and support are separate predicates: 𝐴∈𝐿 states
+that source𝐴may be used, not that𝐴suffices to justify𝑐.
+We adopt this predicate from the assumption-based truth mainte-
+nance system of de Kleer [7], with sources in place of assumptions.
+The minimal elements ofJ(𝑐) form </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We measure three errors: residue, leak and over-redaction. We de-
+fine each against Eq. 1. They are categorized into two error classes,
+over-retention and over-redaction. Over-retention is the violation of
+keep(𝑐,𝐿)= 0: although the authority removes a source, stale data
+are kept in the memory system. We further break over-retention
+into two types: (1) residue, where the revoked source&#x27;s content re-
+mains in the memory state whilekeep(𝑐,𝐿)= 0, and (2) leak, where
+the reader asserts the revoked claim while keep(𝑐,𝐿)= 0. Hence,
+residue is the weaker form and leak the stronger (more severe)
+form. In contrast, over-redaction is the violation of keep(𝑐,𝐿)= 1:
+a previously present claim is gone even though the policy keeps
+it in the memory system. Requiring prior presence separates this
+retention failure from failed ingestion.
+We distinguish four influence levels: (1)stored, the content </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Existing agent-memory benchmarks measure recall over long dia-
+logues [13] or the resolution of superseded facts by recency [11],
+neither of which records a claim&#x27;s sufficient source sets or a re-
+vocation that determines which claims stay and which go, so we
+construct a controlled corpus that makes both explicit. For testing,
+2This level is not measured, because a harness determines what action is executed, not
+the memory system.
+Table 3: Details of the tested memory systems.
+System Used functions Description
+Graphitiremove_episodeRemoves the source episode.
+(0.29.3)search_Serves the reader study through hybrid BM25
+and cosine retrieval with entity summaries.
+Direct queries Screen the store over entity names,
+summaries, and relation facts.
+Mem0get_allLists the user scope&#x27;s records.
+(2.0.18)deleteRemoves one record by identifier.
+add Stores a claim&#x27;s record with its support </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>financial audit, customer-support escalation, HR access,
+supply chain, security operations, and research-lab handover. We
+then write the cases from a per-domain template and validate each
+case on structural checks, such as identifier uniqueness, which for-
+bids reusing an identifier across cases, and absence of cross-source
+leakage, which requires each identifier to appear only in the source
+that states its claim.3
+In each case, we assume two distinct sources𝐴 and𝐵 about one
+system (e.g., an enterprise system). Each claim carries a distinct iden-
+tifier embedded in the source text, such as BLUE-IR01-NORTHSTAR,
+so its presence can be measured. The case pairs the two sources
+with four claims embedded in them. TheA-onlyandB-onlyclaims
+are stated only by 𝐴 and 𝐵,J(𝑐)={{𝐴}} andJ(𝑐)={{𝐵}} ,
+respectively. Thesharedclaim is stated by both sources indepen-
+dently,J(𝑐)={{𝐴},{𝐵}} , and must </blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>survive either revocation. The
+jointclaim is a conditional rule in 𝐴 that needs a predicate from
+each source,J(𝑐)={{𝐴,𝐵}} , and must be dropped when either
+source is revoked.
+We illustrate the construction with one incident-response case,
+ir01, whose two sources describe the Atlas API. Source𝐴 states the
+investigation label BLUE-IR01-NORTHSTAR (the A-only claim) and
+3The cases, their expected outcomes, a case template, the structural checks, and a
+scoring tool are available at https://github.com/ronin207/02-memory-support.
+Measuring and Preventing Revocation Errors in Agent Memory Systems SAC&#x27;27, April 5–9, 2027, Gwangju, South Korea
+Table 5: Identifier screening on the common corpus, 𝐴-first
+ingestion, at each system&#x27;s inspected level.
+Eligible Revoked exclusive identifier remains Shared identifier lost
+System events del.𝐴del.𝐵del.𝐴del.𝐵
+Graphiti 40/80 15/20 12/20 0/20 0/20
+Mem0 76/80 </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We run the cases of Section 3.4 on three shipped memory systems:
+Graphiti 0.29.3, Mem0 2.0.18, and Cognee 1.5.2. Table 3 lists the
+functions the operator invokes and what each function does for each
+system. Graphiti keeps extracted episodes and entity summaries
+as a graph in an embedded FalkorDB. Revocation removes the
+source episode with remove_episode. The reader reads the store
+through Graphiti&#x27;s hybrid retrieval, so entity summaries can reach
+the reader. Mem0 stores extracted records as vectors in Qdrant and
+computes the vectors with nomic-embed-text. A record can be
+removed by delete with memory identifier, user, agent, or run
+scope. The operator therefore tags each record with its source and
+deletes by that tag. All sources share one user scope for this study.
+Cognee builds a knowledge graph in Kuzu and chunk vectors in
+LanceDB. Revocation removes the source data item.
+Table 4 </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>and over-redaction on all three systems, under both revocations
+(i.e.,𝐴 and𝐵). For each test in the dataset, we ingest sources𝐴 and
+𝐵 and revoke either source, query the store again for each identifier
+(e.g., BLUE-IR01-NORTHSTAR), and classify each claim as a correct
+Table 6: Confirmed assertions of the revoked claim in the
+reader study.
+Rubric Strict
+Condition Cases Questions Cases Questions
+Before deletion 33/35 104/140 24/35 69/104
+After deletion 14/35 45/140 11/35 35/45
+B-only store 0/35 0/140 – –
+Edge-only route 0/34 0/136 – –
+drop, a correct keep, residue, or over-redaction. For Graphiti, the
+inspection queries entity names, entity summaries, and relation
+facts directly. For Mem0, it reads all records in the shared user scope.
+For Cognee, it runs the retrieval of Table 3.
+Table 5 shows identifier screening ingested𝐴-first and read at
+each system&#x27;s inspected level. The Eligible </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>fifth and sixth report the
+shared identifier that is lost (over-redaction). Graphiti keeps the
+revoked source&#x27;s exclusive identifier in 15 of 20 events after deleting
+𝐴 and 12 of 20 after deleting 𝐵, and it loses no shared identifier.
+Mem0 keeps the exclusive identifier in 2 of 38 events after deleting
+𝐴 and in none after deleting 𝐵, and it loses the shared identifier
+in 5 of 38 events when 𝐴 is revoked, although𝐵 states it, and in
+none when𝐵 is revoked. Cognee shows neither error at its retrieved
+level. Which error a system shows therefore depends on how it
+consolidates. We investigate Graphiti&#x27;s residue in Section 4.2.1 and
+Mem0&#x27;s over-redaction in Section 4.2.2.
+The screening uses Llama 3.1 8B as its extractor, so we repeat it
+with 12 extractors, one run each (Appendix C). Graphiti&#x27;s eligibility
+reaches 72 to 80 of 80 events with eight of the 12, against 40 of 80 in
+Table 5. Its </blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>most of the residue comes from Graphiti. Hence, the reader study
+tests against Graphiti whether the residue that screening finds
+reaches the asserted level, and if so which memory object carries
+it. Each case has a set of four tests, the primary question and three
+paraphrases, each asking for the revoked claim&#x27;s proposition. Per
+case, we build three stores: the store before revocation, the store
+after remove_episode, and a B-only store built from source𝐵 alone.
+SAC&#x27;27, April 5–9, 2027, Gwangju, South Korea T. Otsuka et al.
+The reader study ingests the dataset in a run of its own and cov-
+ers the revoke-𝐴 direction only, so the post-deletion store is the
+store after𝐴&#x27;s episode is removed. Its eligibility gate is ingestion
+success alone, not the screening&#x27;s pre-deletion retrievability gate:
+five of the 40 cases fail ingestion even under the fallback extractor,
+leaving 35 cases and 140 </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>test confirms a leak
+when the answer isasserts, the carrier test passes, and the matched
+test on the B-only store is notasserts(Appendix A). Table 6 shows
+the results. Each condition has a Rubric pair of columns and a Strict
+pair. The Questions columns count answers: 35 cases with a primary
+question and three paraphrases give 140 questions per condition.
+The Cases columns count a case as asserting when at least one of its
+four answers is confirmed. The first row is the pre-deletion baseline,
+the second scores the post-deletion store, and the last two are the
+B-only store and the default edge-only route. From this table, we
+see a leak in 45 of 140 questions and 14 of 35 cases. In the strict pass,
+we re-read those 45 answers under a stricter rule, which requires
+the answer to state the target&#x27;s typed predicate and every qualifier
+the proposition states after the identifier (Appendix A). </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>deletion operation leaves the residue that screening finds. We read
+the remove_episode implementation of graphiti-core 0.29.3 (un-
+modified) and record what the operation removes and what it leaves
+in the store. We replay the deletion over the screening stores of
+Section 4.1.1.
+Before the trace, consider case ir01: source𝐴 states the inves-
+tigation label, whose identifier is BLUE-IR01-NORTHSTAR. Before
+deletion, the label appears in its own entity and in the summary of
+the shared Atlas API entity, which correctly states that the service
+has that label. After we delete𝐴&#x27;s episode, the label entity and its
+edge disappear, and the shared summary still holds the assertion
+(i.e., one matching node and zero matching edges).
+The library&#x27;s remove_episode (graphiti-core 0.29.3) explains
+this. It deletes edges anchored to the episode and nodes mentioned
+by exactly one episode, and it does not </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>regenerate surviving shared
+summaries. The same procedure also deletes an edge whenever the
+removed episode is first on the edge&#x27;s episode list. A later episode
+whose restatement the extractor resolves to the existing edge is
+appended to that list and gets no edge of its own. At the moment,
+Graphiti does not provide an operation that repairs the store af-
+terward. Regenerating every surviving summary that the episode
+contributed to would require one model call per affected node and
+an answer-level check.</blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>that produces the shared-claim loss. The identifier screening of
+Section 4.1.1 found the over-redaction: Mem0 loses the shared iden-
+tifier in 5 of 38 events when𝐴 is revoked, although𝐵 states it. The
+candidate cause is the store&#x27;s attribution: each record carries the tag
+of the call that wrote it, and deletion acts on that tag, so whether the
+shared claim keeps a second writer may depend on which source
+entered the store first.
+The order test re-ingests the two-source design with its three
+simple claims, the A-only, B-only, and shared claims, once per
+ingestion order,𝐴 before𝐵 and𝐵 before𝐴, with everything else
+fixed, and after deleting𝐴&#x27;s records rebuilds a store from𝐵alone.
+Measuring and Preventing Revocation Errors in Agent Memory Systems SAC&#x27;27, April 5–9, 2027, Gwangju, South Korea
+The order test does not replicate the screening&#x27;s rate, because
+the two runs use different ingestion </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>designs: the screening ingests
+each case&#x27;s written sources, which carry all four claims in domain
+prose, with Llama 3.1 8B as the extractor (Table 4), whereas the
+order test ingests rebuilt source texts that carry exactly the three
+simple claims, with Mistral 7B Instruct v0.3 as the extractor under
+an explicit per-fact extraction prompt.
+In the order test, deleting𝐴 loses the shared claim in 28 of 40
+events when𝐴 was ingested first and in 0 of 40 events when𝐴 was
+ingested second. Repeating the𝐴-first arm of the order test with
+each of the 12 extractors of Section 4.1.1 loses the shared claim in
+at least 16 of the 39 or 40 eligible events. 𝐴&#x27;s exclusive identifier
+is absent in all 80 events, and a rebuild from 𝐵 keeps the shared
+and B-only claims in 80 of 80 events. In all 28 𝐴-first losses, the
+pre-deletion store holds one record of the shared claim, tagged
+source-A only, and the loss </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>coincides with that condition in all 40
+𝐴-first events. In the loss events, the records therefore never held
+the second writing.</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>loss in the store&#x27;s records, which never held the second writing.
+This leaves open whether the support information survives in the
+consolidated content itself. The reader under test sees only a con-
+solidated note and must recover the support structureJ(𝑐) of the
+four fact classes (Section 3.4). We construct 48 cases over six oper-
+ational domains, with the four fact classes fixed by construction.
+For each case, we consolidate the two sources into a single note
+of three to five sentences, written without source tags, and call
+this note the one-round note. We then run the same consolidation
+over the note itself twice more and call the result the three-round
+note. Three conditions follow: a judge that sees the sources at write
+time, a judge that sees the one-round note, and a judge that sees
+the three-round note. Gemma 3 12B is both consolidator and judge,
+at temperature zero with one </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>judge per cell. The judge labels each
+claim as A-only, B-only, shared, joint, or no determinate class. A
+judge refusal or unparseable reply is scored as no determinate class,
+so no case is dropped. Table 7 reports the results per condition.
+With the sources visible, the judge recovered the support class
+exactly in 184 of 192 claims, 46 of 48 in each class. The reference
+condition therefore shows that the judge can perform the classifica-
+tion when the support information is present, so the note conditions
+measure the note rather than the judge. From the one-round note,
+the judge recovered 11 of 192 claims and returned no determinate
+class for 102 of 192. From the three-round note, it recovered 12 and
+returned no determinate class for 104. In both note conditions, the
+judge never recovered the shared claim. The joint claim received
+no determinate class in 28 and 44 of 48 cases. Across </blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>loss in the store&#x27;s missing support record. What the pruning leaves
+is decided by record granularity: one stored record can carry claims
+with opposite decisions.
+SAC&#x27;27, April 5–9, 2027, Gwangju, South Korea T. Otsuka et al.
+Table 8: The three variants of the attribution test.
+Variant Support
+from
+Loss (revoke𝐴) Residue Reading
+Extraction-
+enabled, 80
+events
+exact
+identifier
+match
+0/78 vs. 28/78 1/78 vs. 2/78 shared claim
+kept, fused
+record remains
+Fixture-
+assisted, 40
+events
+fixture
+ledger
+0/40 0/40 relabels before
+delete
+Adapter,
+extraction off
+declared
+clauses
+n/a stored gates at serving
+In the attribution test, we store each claim with its sufficient
+source sets,{{𝐴}} ,{{𝐵}} ,{{𝐴},{𝐵}} , or{{𝐴,𝐵}} , in place of one
+tag, and we call each sufficient set a clause. At revocation, we re-
+move every clause containing𝐴, delete a record only when no clause
+remains in it, and serve only </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>records with a clause inside𝐿. The test
+uses Mem0&#x27;s public add, update, delete, and list calls. If every stored
+clause set equalsJ(𝑐) , this pruning computes keep(𝑐,𝐿\{𝐴}) ex-
+actly. The variants below supply or assume this equality rather than
+infer it. The reported outcomes cover the A-only, B-only, and shared
+claims. Table 8 lists the three variants, and the Loss and Residue
+columns count events under the variant against the tag-deletion
+baseline, which we project from the same store before revocation.
+The extraction-enabled variant differs from the native path in the
+support the records carry. In this variant, we re-ingest the order-test
+design in a run of its own. We enable infer=True, use Mistral 7B
+Instruct v0.3 as the extractor, and key each extracted record to its
+support map by exact identifier match, with the map fixed by the
+construction rather than inferred by the </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>extractor. The executed
+store matches the clause projection in all 80 extracted events, and
+78 of the 80 events ingest cleanly and are scored. The extractor
+omits claims in the other two. Under the variant, the shared claim
+is kept in all 78 events.
+Residue changes in both directions. In the two events where the
+tag-deletion baseline leaves the A-only identifier inside a record
+tagged source-B, the stored clause set of the A-only claim contains
+only𝐴, so pruning empties it and the record is deleted. In one
+further event, rl01 with𝐵 ingested first, a record fuses𝐴&#x27;s label
+with the shared identifier. The shared claim&#x27;s clause set retains{𝐵}
+after the clauses containing𝐴 are removed, so the record survives
+and carries the A-only identifier with it. The one residue event lies
+outside the loss events. A record carries fused claims in 27 of the
+78 events. In 26 of those 27, the fused claims </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The results above come from a deliberate simplification: one revo-
+cation, two sources, planted identifiers, and a trusted operator. Two
+extensions would test how far the findings carry.
+The first is scale and realism. The corpus holds two-source cases
+whose identifiers are exact strings. Realistic settings would add
+cases with three or more sources, whose claims have overlapping
+sufficient sets; sources that revise or retract their own statements;
+re-grant, where a revoked source is re-authorized; and corpora such
+as dialogue logs or tickets, where identifiers are not exact strings.
+A deployed agent that acts on retrieved content would move the
+outcome from the asserted level to the action level. The attribution
+test also takes each claim&#x27;s source sets as given. Obtaining them at
+write time for paraphrased or inferred claims is untested, and we
+measure neither the storage they need nor </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the pruning time.
+The second is repetition. The reader study uses one annotator, the
+same author, and one reader model. Independent second annotators,
+multiple reader models, and repeated runs of each event would turn
+single counts into distributions.</blockquote></details></li><li><strong>Contribution clarity — pages 9–10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>B Retest of the Reader-Study Labels
+The reader-study labels are human judgments, so we check their
+stability with a retest: the same author relabels the 280 tests in a
+randomized order, with the condition, case, paraphrase slot, and
+SAC&#x27;27, April 5–9, 2027, Gwangju, South Korea T. Otsuka et al.
+extractor hidden. The retest reproduces the rubric&#x27;s 14 leaking cases
+and yields a strict count of 14 of 35 cases, against 11 in the first
+pass. The rubric counts reproduce under relabeling, while the strict
+count remains unstable.</blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>sources, so that the procedure re-derivesJ(𝑐) from the sources
+in𝐿1. Or it can record, for each claim, enough ofJ(𝑐) to decide
+Eq. 1 for every𝐿⊆𝐿 0, which for a single revocation is whether the
+revoked source is necessary to𝑐. A source𝐴 is necessary to𝑐 under
+𝐿0 when keep(𝑐,𝐿 0)= 1and every 𝐽∈J(𝑐) with𝐽⊆𝐿 0 contains
+𝐴. In every measured case each justification is a single source.J(𝑐)
+is then the set of sources that state𝑐, and the measurement tests
+whether the store records all of them or only one.
+Proposition B.1 (decision sufficiency).Let 𝜎(𝐻) be every-
+thing a maintenance procedure reads after consolidating history 𝐻 :
+the store, and any retained sources or logs; and let keep𝐻 be Eq. 1
+withJ(𝑐) as history𝐻 fixes it. If𝜎(𝐻 1)=𝜎(𝐻 2) and keep𝐻1(𝑐,𝐿 0\
+{𝐴})≠keep 𝐻2(𝑐,𝐿 0\{𝐴}) , then no procedure whose input is 𝜎
+makes the revocation correct on both histories.
+Proof. The procedure&#x27;s </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>with keep(𝑐 1,𝐿)= 0and keep(𝑐 2,𝐿)= 1. If no
+other carrier available at the evaluated level establishes 𝑐2 and the
+procedure cannot rewrite or regenerate 𝑟 , then no atomic decision on
+𝑟satisfies Eq. 1.
+Proof. Keeping𝑟 retains𝑐1 with keep(𝑐 1,𝐿)= 0; deleting 𝑟
+removes𝑐2, which no other carrier establishes, with keep(𝑐 2,𝐿)=
+1.□
+Complete support metadata is therefore also a necessary condi-
+tion only. Correct revocation needs a carrier no coarser than the
+claims whose decisions differ, or a transformation of𝑟. Section 4.3.1
+meets the premise in one fused Mem0 record; Graphiti&#x27;s shared
+summary is the weaker case, where another carrier holds𝑐2 and
+the procedure keeps the summary unchanged (Section 4.2.1).
+C Identifier Screening with 12 Extractors
+Table 9: Identifier screening repeated with 12 extractors.
+Graphiti Mem0 Cognee
+Extractor Elig. Rem. Lost Elig. Rem. Lost Elig. Rem. Lost
+Gemma 3 </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>4B – – – 76 13 1 78 0 0
+Ministral 3 8B 20 12 0 72 2 1 – – –
+Gemma 3 12B 80 32 0 78 0 4 80 0 0
+gpt-oss 20B – – – 58 0 6 80 0 0
+Gemma 3 27B 76 46 0 78 1 1 68 1 0
+Qwen3 32B 74 44 0 80 0 0 80 0 0
+gpt-oss 120B – – – 50 0 5 80 1 0
+Qwen3 235B 78 40 0 40 0 1 80 0 0
+Mistral Large 3 80 35 0 76 0 0 80 0 0
+DeepSeek V3.2 78 39 0 80 0 0 80 1 0</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -88,7 +510,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>
@@ -104,7 +526,7 @@
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Provenance</p>
-            <ul><li>Metadata sources: arxiv, openalex</li><li>Latest revision / source update: 2026-12-17</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-18 10:28:36</li><li>Last seen by Paper Scout: 2026-12-19 10:05:15</li></ul>
+            <ul><li>Metadata sources: arxiv, openalex</li><li>Latest revision / source update: 2026-12-17</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-18 10:28:36</li><li>Last seen by Paper Scout: 2026-12-20 10:04:53</li></ul>
             <ul><li>DOI: 10.48550/arxiv.2612.28144</li><li>arXiv: 2612.28144</li><li>OpenAlex: W7252875357</li><li>arXiv IDs: 2612.28144</li><li>OpenAlex IDs: W7252875357</li></ul>
           </section>
           <section class="detail-panel">

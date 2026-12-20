@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>Mark Now, Sweep Later: Scheduling Context Edits under Prefix Caching in LLM Agents</h1>
           <p class="hero-copy">Haoxuan Jia, Yingguang Yang, Yang Liu, Shang Luo, Chenhao Wu, Yangming Li, Yancheng Chen, Kefu Xu, Congjing Ran, Hao Peng, Philip S. Yu, Bin Chong</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,282 @@
             <p>LLM agents process their full context on each call, and prefix caching makes this affordable: a token behind an unchanged prefix costs 10-50x less than a recomputed one. Agent harnesses still replace old tool results with stubs, but every edit forces the context after it to be recomputed. How often to edit is a hand...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>This manuscript demonstrates exceptional scientific rigor, addressing an important operational problem in LLM agent deployment with sound theoretical modeling, tight empirical tracking against optimal hindsight baselines, hardware validation, and pre-registered confirmatory trials.</p>
+      <p>The authors thoroughly discuss limitations, including dependence on fixed marking rules, lack of worst-case competitive bounds for arbitrary cuts or priors, assumptions regarding cache retention, and performance shifts under extreme GPU memory pressure.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-20T10:22:18.410371+00:00.</p>
+        <p>Coverage: 151460 of 151460 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>LLM agents process their full context on each call, and prefix caching makes this affordable: a token
+behind an unchanged prefix costs 10–50× less than a recomputed one. Agent harnesses still replace
+old tool results with stubs, but every edit forces the context after it to be recomputed. How often
+to edit is a hand-set constant, and the evidence conflicts: masking halves a coding agent&#x27;s cost in
+one study and raises it in others. No timing rule has yet been compared with the optimal schedule
+in hindsight on real sessions. Separating marking (what is dead) from sweeping (deciding when
+to remove them), as CADOC does, makes sweeping a rent-or-buy problem with a changing price.
+A dead token incurs a cache-read rent at every call, and a sweep pays to recompute everything
+it retains. We compute the exact optimal schedule in hindsight and propose LazySweep, which
+sweeps once the rent paid </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>reaches the current price. For full sweeps it is 2(1 + η)-competitive, with
+η the price&#x27;s rise within a cycle, and in steady state it loses only to second order. Across 7,215
+sessions and seven price ratios, LazySweep always stays within 6.8% of the optimum, whereas a
+fixed schedule tuned to each ratio is up to 13.5% off, and CADOC&#x27;s rule costs up to 19.4% more
+when results die out of order. In five preregistered live runs on SWE-bench Verified, LazySweep
+solves as many issues as eager masking and overflow-only sweeping to within 2 points, while eager
+masking pays 1.6–2.3× as much for input.
+Correspondence: Bin Chong ( chongbin@pku.edu.cn)</blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>sweeping
+(when it is removed) and focus on the sweeping rule. On a recorded Codex session (Figure 1b), eager masking
+sweeps 18 times and pays 2.35 × the optimal input cost, never sweeping pays 1.11 ×, and LazySweep, our
+rule, sweeps once and pays 1.01 ×. Our contributions are:
+• The reversal. Re-pricing the publicly released runs from the masking study shows that its cost advantage
+reverses once a cache miss costs about ten times a hit (Section 2).
+• A yardstick and its theory . We split the cost of any sweep schedule into rent and price, exactly also
+for engine time, and compute the best schedule in hindsight. The break-even rule LazySweep is 2(1 +η)-
+competitive for full sweeps, where η measures how far the price moves within a cycle, a dependence no
+deterministic rule avoids. In steady state its loss is only second order, while CADOC&#x27;s tail price is near
+optimal there but has no </blockquote></details></li><li><strong>Contribution clarity — pages 2–3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>worst-case guarantee (Section 3).
+• Timing rules against the optimum. On 7,215 recorded sessions from 9 trace sets and seven price
+ratios, every fixed schedule fails at some ratio, while LazySweep stays within 6.8% of the optimum and,
+with a session-length prior, within 6.0% under all six marking rules we tested. When rerun commands kill
+results out of order, as in harnesses that drop superseded file reads, CADOC&#x27;s rule costs 7.4–19.4% more.
+2
+Figure 2 Input cost of the masked arm relative to the unedited arm of the same released runs, as a function of the
+price ratio between an uncached and a cached token. Masking pays off without a cache discount and costs more from
+about w/r = 10 on.
+On vLLM, LazySweep shortens sessions while the cache holds them, and counting evicted tokens as rent
+recovers the decisions of eager masking when it does not (Sections 4 and 5).
+• Live behaviour. In five </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>preregistered runs on real issues with agents from two model families,
+LazySweep solves as many issues as eager masking and as sweeping only on overflow within 2 points
+when pooled, while eager masking pays 1.6–2.3 × as much for input (Section 5.4).</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Let nt be the tokens of the segments appended at call t, let It = Pi: ai&lt;t(ei if di≤ t else si) be the lengththe old context would have if dead segments vanished for free, and let
+At(c) =
+X
+i≥c, a i&lt;t
 
-        <ul></ul>
+ei if di≤ t else si
+
+be the tokens retained from the cut onwards after a sweep (t, c). Write Gt(σ) for the reclaimable tokens of
+segments dead but unswept after the sweep (if any) of call t.
+Lemma 1 (Decomposition). The cost of a schedule σ is
+X
+t
+
+rIt + w nt
+
+| {z }
+base
++ r
+X
+t
+Gt(σ)
+| {z }
+rent
++ (w− r)
+X
+(t,c)∈σ
+At(c)
+| {z }
+price
+.
+The base cost is the same for every schedule, and CADOC uses the same split. A dead token that stays pays
+r at every call, and a sweep pays w− r on every token it retains after the cut, regardless of how few tokens
+it removes (Figure 3; proofs in Appendix A). A sweep that reclaims g tokens therefore pays off only if the
+session lasts at least (κ− </blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>In hindsight, the best schedule can be computed exactly. Let x1 &lt;··· &lt; x G be the segments that die within
+the session.
+4
+Algorithm 1 LazySweep (one call)
+Require: unswept dead segments c1 &lt;··· &lt; c k with rent paid pc1 , . . . , pck
+1: for j = 1, . . . , k do ▷ deepest suffix first
+2: if Rt(cj)≥ Kt(cj) then ▷ Eq. ( 1)
+3: replace cj, . . . , ck by their stubs; break
+4: send the prompt
+5: pc← pc + r gc for every dead segment c still unswept
+Theorem 1 (Offline optimum) . The schedule that minimizes rent plus price can be computed in O(G T 3)
+time.
+The price At(c) of a sweep depends only on (t, c) and not on earlier sweeps, so a dynamic program over time
+windows and dead segments finds the optimum (Appendix A). The optimum over full sweeps, which always
+cut at the earliest unswept dead segment, takes O(T 2) time and is the comparator for position-blind rules
+and for engine time.</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>A harness does not know how long a session will last or what will die next. Like CADOC&#x27;s commit rule,
+LazySweep (Algorithm 1) keeps, for every unswept dead segment i, the rent pi it has paid so far. Before
+call t it compares, for each unswept dead segment c, the rent that the suffix from c has paid and owes at this
+call with the price of sweeping it,
+Rt(c) =
+X
+i≥c
+
+pi + r gi
+
+, K t(c) = ( w− r) At(c), (1)
+the sum running over unswept dead segments, and it sweeps the deepest suffix with Rt(c)≥ Kt(c) (Figure 3).
+Counting the rent due makes the rule sweep at once a large result that dies near the end of the context. The
+rule has no parameter beyond the price sheet. With w = r it sweeps at every death, like eager masking; as
+κ grows it waits longer, and if the rent never reaches the price it never sweeps.</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The rule applies the ski-rental principle [ 19] to a suffix, and for full sweeps it inherits a guarantee in the style
+of the TCP acknowledgment problem [ 9]. Unlike in the classical setting, the price is not constant. It grows
+while the rule waits, as live tokens arrive after the dead ones, and it drops when later segments die. We
+define a cycle as the sequence of calls between two consecutive sweeps performed by the rule. The calls after
+its last sweep form a final cycle.
+Theorem 2 (Competitive bound) . Let LazySweep be restricted to full sweeps, and let 1 + η be the largest
+ratio between the highest and the lowest price that the rule faces within one of its cycles, the final one
+included. Then its rent plus price is at most 2(1 + η) times that of the best full-sweep schedule in hindsight.
+No deterministic online rule has a ratio below 2.
+With a constant price this is the classical </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>tokens: b permanent ones and a tool result that dies M calls later,
+leaving a stub of e. Let g = D− b− e, ν = b + e and A0 = (M− 1)D− b. A full sweep after n deaths retains
+A0 + nν tokens, so sweeping every n calls costs, per call, the amortized price plus the rent of the garbage
+that piles up in a cycle,
+ϕ(n) = r
+h (κ− 1)A0
+n + g (n− 1)2 + (κ− 1)νi. (2)
+Theorem 3 (Steady state) . In the uniform session, as T →∞ , the rent plus price per call of the best
+full-sweep schedule tends to Φ⋆ = min n≥1 ϕ(n). LazySweep makes only full sweeps, one every L calls, L
+the least integer with gL(L + 1)/2≥ (κ− 1)(A0 + Lν). If (κ− 1)ν≥ g/2, then with S =
+p
+2(κ− 1)A0 g and
+δ = ((κ− 1)ν− g/2)/S,
+ϕ(L)
+Φ⋆ ≤ δ +
+√
+1 + δ2
+1 + δ + g2S≤ 1 + δ22 + g2S . (3)
+The rule that prices only the tail behind the newest dead segment sweeps every LC calls, LC the least integer
+with gLC(LC + 1)/2≥ (κ− 1)(M− 1)D, and </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Prices summarize what a token costs a provider to serve. An operator who runs the engine pays in time
+instead, and time is not linear in token counts. We measured vLLM 0.11 serving Qwen3-8B (FP8 weights)
+with automatic prefix caching on one NVIDIA H20, using 168 requests with cached prefixes of up to 164k
+tokens (Appendix B). The time of a call with c cached, u uncached and o generated tokens is
+τ (c, u, o) = λc + αu + α2 u
+
+c + u2  + β + γ(c + u) o, (4)
+with α = 0.058 ms, α2 = 4.5 ns, β = 14.0 ms, γ = 87 ns and λ = 0.45 µs (median relative error 2.9% on time
+to first token and 0.2% on decode time per token; Figure 5).
+Rent and price carry over exactly.
+Lemma 2 (Engine decomposition) . Under Eq. (4) the time of a schedule σ is a base that does not depend
+on σ plus Pt ¯rt Gt + P(t,c)∈σ ¯Kt(c), where
+¯rt = λ + α2ut + γot, ¯Kt(c) = ( α− λ)A + α2AP + A2 ,
+ut and ot are the uncached </blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>T races. We use 9 sets of recorded agent sessions, with 7,215 sessions and 311,690 LLM calls in total (Table 9,
+Appendix D). Seven are coding agents: Codex CLI with GPT-5.4 on SWE-bench Pro [CX; 43]; the unedited
+and masked arms of SWE-agent with Gemini 2.5 Flash (SG, SG-m) and Qwen3-Coder 480B (SQ, SQ-m) on
+SWE-bench Verified [ 26], which show different real behaviour on the same tasks; and OpenHands (OH) and
+SWE-agent (NS) sessions sampled from two public releases [ 36]. The other two are deep-research runs on
+BrowseComp-Plus [BR; 5] and a Claude Sonnet 4.6 assistant on GAIA [GA; 45].
+7
+Table 1 Worst input cost relative to the offline optimum over seven price ratios ( M =10). Best: the fixed rule with
+the best worst case per trace set, chosen in hindsight among eleven. LS, LS +: LazySweep, LazySweep+. All ratios
+in Appendix D.
+fixed schedule ours
+Eager Never Ev-5 Ev-20 Cl-5k Cl-50k </blockquote></details></li><li><strong>Contribution clarity — pages 8–9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 1 and Figure 4 give the main result. Without a cache discount, eager masking is optimal and
+LazySweep reproduces it exactly. As the ratio grows, eager masking drifts away from the optimum, to
+1.74–3.05× at 12.5× and up to 5.15× at 50×, while never sweeping approaches it from as far as 3.43 ×. Every
+fixed rule is good only at some ratios. A harness knows its ratio, so the fair baseline is a fixed rule chosen
+for each ratio. Picked on the other eight trace sets, it is up to 10.0% off at 12.5 × and 13.5% at 50×, against
+5.3% and 6.3% for LazySweep. LazySweep is within 6.8% of the optimum in all 63 settings (median
+8
+2.6%), no single session is more than 24.9% above it at 12.5 × (Table 12), and at that ratio it costs 42–66%
+less than eager masking. Against not editing, the gain depends on session length. It reaches 50% on long
+coding sessions; on short research sessions, where not </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We evaluate every rule on all traces under Eq. ( 4) (Table 4). Ratios are smaller than those for prices because
+session time includes decoding, which no rule changes. Eager masking makes sessions 1.06–1.57 × as long
+as the optimum and is slower than never sweeping on every trace set, while LazySweep deciding with the
+engine model is within 1.4% of the optimum. Deciding with a price sheet instead costs up to 3.0% at 12.5 ×
+and 7.1% at 50×, because this engine&#x27;s exchange rate is nearer 10 and moves with the output length.
+We then replay 12 recorded Codex sessions of 30–43 calls, 71k–108k tokens at their longest, on the engine
+itself. Every prompt is rebuilt under each policy and sent with the recorded output length and a salt of its
+own, and plans use only what is known before each call (Appendix B). The engine&#x27;s cache hit rates agree with
+the simulator within 0.16%, so the accounting of </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The replays above hold each session fixed. For cost this matters little: the cost ratios of Table 1 differ by at
+most 3.7% between the trajectories of the two extremes, which the released study ran live (Table 8). Whether
+a rule changes what agents solve needs live runs.
+Live, with edits and tests. We ran Qwen3-Coder-30B-A3B on 300 Django and SymPy issues of SWE-
+bench Verified, 5 issues of one repository per session, with results dead M =5 calls after they arrive; every
+patch is graded by the issue&#x27;s own tests (Appendix E.2). All rules see identical prompts and share one
+trajectory until their sweep decisions first differ, each using its own cache salt (Appendix E.1). The analysis
+was fixed before grading: LazySweep against eager masking over 5 rounds and, only if that comparison
+meets the criterion, against sweeping only on overflow over 3 rounds, each with a margin of 5 </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>points.
+LazySweep minus eager masking was−1.4 points of solve rate (95% interval−3.4 to +0.6), which excludes a
+loss of 5 points, and eager masking paid 1.63 × as much for input at 12.5× and 1.39× as much per solved issue.
+Against sweeping only on overflow the difference was −2.8 points (−5.5 to−0.2), so a loss of 5 points could
+not be excluded. We found no mechanism for this shortfall (Appendix E.1) and preregistered a confirmation
+with new seeds and all five rules, which did not reproduce it (+0.7 points, −1.5 to +2.7). Three further
+preregistered runs, with M =10 marking, with gpt-oss-20b from a second model family and with one issue
+per session, all exclude a loss of 5 points against both rules. Pooled over all five runs, an analysis we did not
+plan, LazySweep minus sweeping only on overflow is −0.8 points (−1.8 to +0.2), minus eager masking +0.2
+(−0.9 to +1.2) and minus CADOC −0.8 </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(−1.7 to +0.1), so a loss of more than 2 points is excluded against
+each.</blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Most results replay recorded trajectories, and live evidence on behaviour covers two open models on two
+Python repositories, not frontier models or other languages. Seven of the 9 trace sets are coding agents, and
+four share one study&#x27;s tasks. The price model assumes a cache that lasts the session and bills per token; idle
+gaps between user turns, where the cache is lost and a sweep is free, are outside our traces. The engine model
+is calibrated for one GPU and one stream. Under memory pressure, reloads add to the rent and sweeping
+sooner pays: CADOC is then cheaper on average in simulation, eager masking finishes first on the engine,
+and live on shared GPUs eager masking paid less by the engine&#x27;s count (Appendices B, E.1). LazySweepq
+was only replayed, and its running share q adapts slowly to changing pressure. Marks are taken as given. We
+run CADOC&#x27;s commit rule without its retrieval </blockquote></details></li><li><strong>Contribution clarity — page 15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>A Theoretical Analysis
+This appendix states and proves the results of Sections 3 and 4: the cost decomposition and its variants for
+engine time and eviction ( A.1), the offline optimum ( A.2), the worst case ( A.3), the steady state ( A.4) and
+the use of predictions ( A.5). Table 2 lists the results with the numerical checks run against each; a check
+that finds a counterexample would have been reported, and none did.
+Table 2 The results of the analysis and the numerical checks run against them, on random and adversarial instances
+unless stated otherwise.</blockquote></details></li><li><strong>Contribution clarity — page 15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Lemma 1 rent and price replay on the engine (Section 4)
+Lemma 2 the same for engine time token-level replay, 20,000 sessions
+Corollary 1 eviction share q token-level replay, 20,000 sessions
+Theorem 1 offline optimum exhaustive search, 259 instances
+Lemma 3 sweeps at deaths exhaustive search, 5,000 instances
+Theorem 2 worst case, 2(1 + η) 40,000 and 20,164 instances</blockquote></details></li><li><strong>Contribution clarity — page 16</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Proof of Theorem 1. Let x1 &lt; ··· &lt; x G be the segments with di ≤ T , with death times δj and
+reclaimable sizes γj. By Lemma 1 a schedule is described by the cut ct∈{ x1, . . . , xG, ∅} chosen at each call;
+item j pays rent rγj at every call from δj until the first call t≥ δj with ct≤ xj, and a sweep (t, xj) costs
+Kt(j) = ( w− r)At(xj), a quantity that does not depend on other sweeps. We set Kt(j) =∞ for t &lt; δ j; a
+sweep whose cut is already swept is dominated by the sweep that cuts at the next unswept dead segment,
+which has the same effect and a lower price, so restricting cuts to dead segments and charging Kt(j) loses
+nothing. For −1≤ t0 &lt; t 1≤ T (with call indices 0, . . . , T− 1) let Cj(t0, t1) be the least rent plus price
+incurred at calls strictly between t0 and t1 by items j, . . . , G, when sweeps with cut at most xj occur at t0
+and at t1 and all sweeps in between have cuts at </blockquote></details></li><li><strong>Contribution clarity — page 16</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Proof of Theorem 2. Lower bound. Take one dead segment with reclaimable size g behind which a
+suffix of A tokens is retained, and let later calls append a negligible number of tokens, so that the price
+K = ( w− r)A stays constant. This is ski rental with rent rg per call and purchase price K; an adversary
+that ends the session right after the rule sweeps forces a ratio arbitrarily close to 2 as rg/K→ 0 [19].
+Upper bound. Before call u let Uu be the garbage the rule holds (the segments that died after its last sweep),
+ρu = r Pi∈Uu gi the rent it would pay at call u, Ku the price of sweeping Uu at call u, and Ru the rent ithas paid since its last sweep. The rule sweeps at u iff Uu̸= ∅ and Ru + ρu≥ Ku. We assume prices are
+positive (a sweep retains at least one token). Let the rule sweep at τ1 &lt; τ 2 &lt; . . . ; cycle k consists of the calls
+in (τk−1, τk], and the calls after the last sweep </blockquote></details></li><li><strong>Contribution clarity — page 17</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(heavy-tailed sizes, six price pairs): no violation, and the largest attained fraction of
+the bound is 99.8%. An independently written check on 20,164 further instances, with the optimum of small
+instances found by exhaustive search, found none either.
+How tight the bound is. The bound is tight in the worst case: the numerical attack above attains 99.8%
+of it, and the same instances produce 3,151 violations for our first rule, which did not count the rent that is
+due (Appendix F). It is loose on real sessions: over 3,076 session–price pairs the certified factor has a median
+of 3.5–8.4 across trace sets, because the highest price in a cycle is typically 1.8–4.2 times the lowest, while
+the ratio actually attained on rent plus price has a median of 1.00–1.24 and never exceeds 3.49; in total cost
+this is the few percent reported in Section 5.
+Proposition 1 (Ski rental with inflation) . In </blockquote></details></li><li><strong>Contribution clarity — pages 21–22</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>prefix caching, chunked prefill of 8,192 tokens, Qwen3-8B with
+FP8 weights, one NVIDIA H20 (96 GB) without other tenants, maximum sequence length raised to 200k
+tokens. For each cached prefix length L we send the prefix once (cold), then requests that append n∈
+{16, 256, 1024, 4096, 8192} fresh tokens and generate 48 tokens, plus one that generates 256, in three passes
+with shuffled order. Prompts are random token ids, so no request shares content with another beyond the
+intended prefix; the engine reports the cached token count of every request, which always equalled L up to
+the 16-token block size. We fit Eq. ( 4) by relative least squares on the per-configuration minimum over passes.
+21
+A first calibration on a GPU shared with another job gave values of α2 and γ that were 13% and 45% larger;
+all results use the uncontended fit. In all, the 168 requests have a cached prefix of 1k to </blockquote></details></li><li><strong>Contribution clarity — page 22</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>1.0 94.0 93.9 27 194 192 0.96 0.96
+LS (engine) 1.9 92.2 92.1 29 193 190 0.95 0.95
+Replay . Sessions are tokenized with the serving model&#x27;s tokenizer. For each policy the simulator fixes
+the plan on the token counts, deciding at each call with the information available before it: the tokens
+appended at the call and the mean output length of the earlier calls. The harness then builds every prompt
+as token ids, with a 16-token random salt in front, and requests exactly the recorded number of output tokens
+(capped at 384), so that every policy faces the same workload. Sessions are run one at a time and policies
+in random order within a session. For the concurrent replay the 12 sessions form three fixed batches of four;
+one thread per session waits at a barrier, then sends its calls one after another, and a batch ends with its
+last session. Policies run in random order within a batch, every </blockquote></details></li><li><strong>Contribution clarity — page 33</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>of the repository. When the rules of a group decide differently,
+the group splits and each part continues in a copy of the history and the repository. The seed of each call
+depends only on the round, the session and the call index. Sharing the output is needed: on the pilot run,
+the same request in different batches gave a different output in about half of the calls. LazySweep and
+eager sweeping ran 5 rounds of all 60 sessions with different seeds, the other rules 3.
+Pre-registration. We wrote the analysis plan before the run and fixed and hashed the analysis code before
+grading any patch; the plan, its dated log of changes and the hashes are in the supplementary material. The
+plan sets the comparisons, the margin of 5 points, the three wordings of the result and the sensitivity analyses.
+Within a session, a rule&#x27;s solve rate averages all issues of all rounds that both rules of a pair </blockquote></details></li><li><strong>Contribution clarity — page 33</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>ran; sessions
+count equally. The 95% interval of a confirmatory comparison takes, at each end, the bound less favourable
+to LazySweep from a cluster bootstrap over sessions, stratified by repository (10,000 resamples, shared by
+all comparisons), and a t interval. The three descriptive comparisons report bootstrap intervals and sign-flip
+permutation p values with Holm&#x27;s correction. After the run started and before grading, fewer sessions ran in
+parallel, because six sessions of five rules overflowed the engine&#x27;s KV cache; the two sessions finished before
+that change were discarded unread. A check for patches that fail to apply at grading was added to the audits
+below, and the log lists every later correction of the analysis code.
+Results. Table 23 gives the outcome per rule, Table 24 all paired comparisons, Table 25 the sensitivity
+analyses. The ratio of the solve rates of LazySweep and </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +348,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>
@@ -98,7 +364,7 @@
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Provenance</p>
-            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-12-17</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-18 10:28:39</li><li>Last seen by Paper Scout: 2026-12-19 10:02:04</li></ul>
+            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-12-17</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-18 10:28:39</li><li>Last seen by Paper Scout: 2026-12-20 10:02:39</li></ul>
             <ul><li>arXiv: 2612.28038</li><li>arXiv IDs: 2612.28038</li></ul>
           </section>
           <section class="detail-panel">

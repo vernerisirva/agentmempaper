@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment · Awaiting second AI review</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>LuthorSQL: A One-Pass Text-to-SQL Model as System 1 for a Slower LLM Agent</h1>
           <p class="hero-copy">Ibrahim Memon, Armin Karamzade, M. Hanif Jhaveri, Roy Fox</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,522 @@
             <p>Frontier LLM agents that query databases with tools are among the most accurate text-to-SQL systems, but per-query calls to a hosted model are slow, costly, and expose sensitive organizational queries to external APIs. For example, a Claude Opus 5.5 agent serving 10,000 queries a day costs over $70,000 a year at lis...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>The first scientific assessment is complete; the independent second assessment is pending, so no promotion decision exists yet.</p>
-      <p>No promotion without an independent second assessment.</p>
+      <h2>Passed AI screen</h2>
+      <p>The work provides rigorous, reproducible engineering and extensive empirical validation. The cascading setup is evaluated under objective execution accuracy benchmarks with well-documented pre-registrations and contamination investigations.</p>
+      <p>The authors document the plan grammar coverage boundary (84.6%), dependence on Steiner tree joins over declared foreign keys, lack of cascade hidden-test runs, and the finding that candidate handoff confers accuracy retention rather than substantial raw accuracy improvements.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: full_text.</p>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
         <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
-        <p>Assessed: 2026-12-18T18:45:36.100535+00:00.</p>
+        <p>Assessed: 2026-12-20T10:14:20.892599+00:00.</p>
         <p>Coverage: 101657 of 101657 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
-        <ul></ul>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Frontier LLM agents that query databases with
+tools are among the most accurate text-to-SQL
+systems, but per-query calls to a hosted model
+are slow, costly, and expose sensitive organi-
+zational queries to external APIs. For exam-
+ple, a Claude Opus 5.5 agent serving 10,000
+queries a day costs over $70,000 a year at
+list price. To what extent can local hard-
+ware already owned by an organization of-
+fload this burden without compromising the
+agent&#x27;s accuracy? We present LuthorSQL, a
+non-autoregressive 7B text-to-SQL model that
+serves as a rapid System 1 gate for a slower
+LLM agent (System 2), escalating queries only
+when uncertain. LuthorSQL makes a sin-
+gle forward pass to predict slot scores over
+a bounded grammar for query plans, com-
+piles and runs up to 32 candidate plans, and
+chooses an answer using a trained validator.
+On its own, LuthorSQL reaches 68.03% ex-
+ecution accuracy on </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>BIRD&#x27;s hidden test set
+at 0.84 s per question on a single GPU, main-
+tains its accuracy in 9 GB with 8-bit quantized
+weights, and transfers zero-shot to Snowflake,
+BigQuery, MySQL, PostgreSQL, and DuckDB
+within 3.1 points of its native SQLite accu-
+racy. Combined with Claude Opus 5.5 in
+a pre-registered confidence cascade over 227
+questions on databases published after Opus&#x27;s
+training cutoff, LuthorSQL answers nearly half
+of all questions locally and cuts API cost by
+33.3% at the same accuracy. Finally, contam-
+ination probing shows that Opus reproduces
+48–92% of public benchmark gold queries ver-
+batim without seeing the schema; however,
+its tool-assisted accuracy holds on renamed
+schemas and reaches 95.6–97.4% on post-
+cutoff databases. Code and data: https://
+github.com/IAMIbrahimmemon/luthorsql.</blockquote></details></li><li><strong>Contribution clarity — pages 1–2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>how far an agent&#x27;s accuracy on
+public benchmarks can be trusted when the agent
+may have seen them.
+LuthorSQL goes back to slot filling (Xu et al.,
+2017; Yu et al., 2018a). A LoRA adapter (Hu et al.,
+2022) on OmniSQL-7B (Li et al., 2025) reads the
+schema and question once and fills every slot of a
+bounded plan grammar in parallel; a deterministic
+1
+arXiv:2611.17780v1  [cs.CL]  13 Nov 2026
+Evidence: movie Batman refers to title = &#x27;Batman&#x27;; tallest refers to max(height_inches)
+Question: Among the actors who starred in the movie Batman , which one of them is the tallest ?
+movie
+MovieID Title Rating . . .
+characters
+MovieID ActorID . . .
+actor
+ActorID Name Date of Birth Height (Inches) . . . schema, encodedonce per database
+Plan (one forward pass):
+projectionagg = none,actor.Name
+filtermovie.Title= &#x27;Batman&#x27;
+orderactor.&quot;Height (Inches)&quot;DESC
+limit1distinctnogroup </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>bynone
+requirecharacters
+Compiled SQL:
+SELECT T1.Name FROM actor AS T1
+JOIN characters AS T2 ON T1.ActorID = T2.ActorID
+JOIN movie AS T3 ON T2.MovieID = T3.MovieID
+WHERE T3.Title = &#x27;Batman&#x27;
+ORDER BY T1.&quot;Height (Inches)&quot; DESC LIMIT 1
+compiler
+column chosen by a slot (word links drawn for illustration) stored value (pointed at, never written)
+foreign key (known) join built by the compiler (the plan listscharactersonly in its require slot)
+schema + question:
+one pass, slot heads
+up to 32 distinct plans
+(21 for this question)
+compile
+(Steiner tree over FKs)
+execute
+(read-only)
+validator scores
+each candidate
+pick: best live
+candidate
+Figure 1: How LuthorSQL answers a question. The slot heads, read after the question, point to schema columns and
+to a stored value; the word links are drawn for illustration, since the model scores slot states, not word alignments.
+No question word names </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>design
+and failed attempts: Appendices A and B).
+Contributions.
+• LuthorSQL, a one-pass slot-filling System 1
+on a 7B backbone with a typed plan gram-
+mar, lazy k-best candidates and a validator
+trained on hard negatives: 68.03% on BIRD&#x27;s
+hidden test set at 0.84 s per question on one
+GPU, the same accuracy with 8-bit weights in
+about 9 GB, and, translated without retrain-
+ing, 57.1–59.3% on Snowflake, BigQuery,
+MySQL, PostgreSQL and DuckDB against
+60.17% in SQLite on BIRD dev.
+• A confidence cascade with an LLM agent,
+tested in registered experiments on data that
+played no part in choosing it. Calling Opus 5.5
+only below a validator margin of 3.0 answered
+about half of the questions locally and cut the
+cost per question by 24.8%, 32.9% and 32.5%
+in three runs on 348 held-out BIRD questions
+(30.1% pooled) and by 19.9% on 693 Kag-
+gleDBQA and Spider-Realistic questions com-
+pared with </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Opus alone, at accuracy within 1.2
+points of it (none of the differences signifi-
+cant; Figure 2, Table 2). Against Opus called
+directly through the API, the saving is 33.3%
+on 227 questions over unseen databases at
+equal accuracy.
+• A memorization check for LLM baselines,
+which we recommend other work run. With-
+out any schema, Opus reproduces 48–92%
+of the gold queries of BIRD train, KaggleD-
+BQA and Spider-Realistic verbatim, so thinly
+prompted LLM scores on these sets partly
+reflect recall; with every name in the test
+databases changed, and on 227 new questions
+over databases published after its training cut-
+off (97.4% for Opus alone, 94.3% for the cas-
+cade), its accuracy with a tool holds up (Sec-
+tion 6.4).
+2</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>A query plan p is a bounded record of discrete
+choices that abstracts away surface SQL syntax
+while capturing the semantic intent of a query. For-
+mally, each slot σ represents a single structural
+decision over a finite option set Oσ(q, D), where
+options correspond to schema items in S, small
+closed label sets, or grounded literal candidates. A
+complete plan p assigns one choice to each active
+slot, and our plan grammar G defines the space of
+all valid combinations of slot choices.
+To ensure the model never invents filter values,
+filter slots can only point to a finite set of literal
+candidates L(q, D)extracted from three sources:
+(1) database values matched by a text span in q or
+e; (2) numbers, dates, quoted strings, and capital-
+ized phrases parsed directly from q and e; and (3)
+the complete value lists of low-cardinality columns
+containing at most 12 distinct values. A plan </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>holds
+one to four projections—each pairing a schema
+column or row count with an aggregation oper-
+ator ( none, count, count distinct , sum, avg,
+min, or max) and an optional expression template—
+alongside up to four filters, each specifying a col-
+umn, an operator, and a pointer into L(q, D). Ad-
+ditional slots govern grouping, ordering, limits,
+DISTINCT, date parts, ratios, OR groups, and a sin-
+gle level of derived tables (full slot specification
+and mined template counts in Appendix J).
+We define the coverage of G as the proportion
+of benchmark queries with at least one plan p∈ G
+that when compiled becomes a query that returns
+exec(y∗, D). We observe 1,297/1,534 (84.6%) of
+the BIRD dev queries and 670/796 (84.2%) of the
+DECISION queries covered by converting the gold
+queries to plans and testing them by execution. An
+oracle slot model would return 1,280 (83.4%) of
+the dev responses. </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Our generator scores every slot in a single forward
+pass so that the log-probability of any complete
+plan decomposes as a sum over its individual de-
+cisions. We use OmniSQL-7B (Li et al., 2025;
+Hui et al., 2024) equipped with a LoRA adapter as
+the encoder backbone. We serialize the database
+schema S (tables, columns, types, descriptions, and
+sample values) as a text prefix, followed by q, e,
+and one learned embedding token per slot σ. A
+single forward pass over this sequence produces a
+contextualized hidden stateh σ for every slot.
+To represent the option set Oσ(q, D), each
+schema item is encoded as the mean of the hid-
+den states across its serialized schema line, while
+each literal candidate in L(q, D)combines the hid-
+den state of its mention span in q, the schema state
+of its host column, and an optional &quot;Values:&quot; suf-
+fix entry. Specialized lightweight heads then score
+the </blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>decisions:pointer headscompare hσ against
+schema options;choice headsapply a softmax over
+small categorical label sets;pairwise headspass
+4
+(hσ,option) pairs through a small MLP to score
+aggregations, operators, templates, and constants
+conditioned on the chosen column; andvalue heads
+score literal candidates. Because these decisions
+factorize, the total score of a plan p is the sum of
+log-probabilities over the active decisionsd∈p:
+score(p) =
+X
+d∈p
+logP(d|q, e, D)
+We train the generator with cross-entropy against
+execution-verified gold plans. For set-valued slots
+such as filters and literal candidates, where multiple
+target choices P are simultaneously valid against a
+negative set N, we optimize a multi-positive cross-
+entropy objective in which each positive i∈P
+competes against all negatives without suppressing
+other positives:
+Lset =−
+X
+i∈P
+log esi
+esi + Pj∈N esj</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>A deterministic compiler translates each planp into
+executable SQL and constructs all table joins auto-
+matically, ensuring that a join fails only if a model
+hint is incorrect or the shortest relational path does
+not match the question&#x27;s intent. Given the set of
+tables referenced by a plan&#x27;s columns, the com-
+piler connects them via a minimum-cost Steiner
+tree over the database&#x27;s foreign-key graph, guided
+by optional model-predicted join hints that specify
+required bridge tables or preferred foreign keys (de-
+clared keys cost 1, inferred keys more and hinted
+keys less; dead-end bridge tables are pruned). The
+compiler emits native SQLite syntax and transpiles
+queries to other enterprise SQL dialects when tar-
+geting external database engines.</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Because score(p) decomposes additively across
+slots, we can extract the top-k highest-scoring plans
+directly from the single forward pass without rerun-
+ning the backbone. A best-first priority queue pops
+plans in increasing order of their log-probability
+gap from the greedy best plan, lazily expanding
+only the conditional decisions that a plan actively
+uses. We discard plans that fail to compile or that
+compile to a duplicate SQL string already in the
+pool, filling any remaining shortfall via fixed-seed
+sampling from the slot distributions. This yields
+up to k= 32 distinct SQL queries per question,
+each executed read-only against D with a 3 s time-
+out to form our set of executedcandidates. We
+partition these candidates intoresult groups, where
+each group consists of all candidates that return an
+identical execution result table.</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Because slot decisions are scored factorially, the
+generator cannot evaluate global interactions across
+a complete SQL query; we therefore introduce a
+validator, VALHARD, to inspect and score each
+compiled candidate in full. VALHARD is a sec-
+ond LoRA adapter attached to the same frozen
+OmniSQL-7B backbone with a linear scoring head.
+For each candidate c, it reads the serialized schema
+S, question q, evidence e, and compiled SQL string,
+outputting a scalar quality score s(q, c)without ac-
+cess to the candidate&#x27;s generation rank, plan score,
+or execution result. We define a candidate asliveif
+it executes within the timeout and returns at least
+one non-NULL value. At inference time, LuthorSQL
+outputs the highest-scoring live candidate:
+ˆy= arg max
+clive
+s(q, c)
+falling back to the highest-scoring candidate overall
+if no candidate is live.
+We train VALHARD with the generator&#x27;s k=
+32 </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>candidate lists of BIRD-train databases. It is
+trained using hard negatives covering common
+ranking errors: near-miss wrong result groups
+and synthetic query perturbations (e.g., COUNT→
+COUNT DISTINCT switching, filter removal, ORDER
+BY switching) kept only if they return a new, wrong,
+non-null result on execution. Although the valida-
+tor scores each candidate on its own, its training
+loss treats each result group as one composite op-
+tion. The log-mean-exp of the result group can-
+didates&#x27; scores is used to compute the probability
+mass to avoid overestimating the probability mass
+for replicated SQL strings (Appendix D).</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>agent. We test
+whether checking a short list of executed answers
+takes fewer tool rounds than building a query from
+the schema up.
+Confidence cascade.System 1 answers alone
+when it is confident and passes the question to the
+handoff setup otherwise. Confidence is the valida-
+tor&#x27;s score margin between its top two result groups,
+and on DECISION the 126 out-of-grammar ques-
+tions always go to the agent; the held-out tests route
+every question by the margin alone, with no gold.
+We pick the threshold with a rule written down be-
+fore the run: on a 0.25 grid from 2.0 to 6.0, take
+the threshold that maximizes accuracy minus cost,
+valuing a right answer at $1 and an agent call at its
+list price.
+Neither setup changes System 1.</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Data and splits.All training data is public:
+BIRD train (Li et al., 2023b), Spider train (Yu et al.,
+2018b) and a sample of SynSQL-2.5M (Li et al.,
+2025), each gold query kept only if its compiled
+plan returns the gold result (details in Appendix E).
+BIRD dev (1,534 questions, 11 databases) is scored
+with the original 2024-06-27 gold, as in most prior
+work, and we label rescoring against BIRD&#x27;s 2025
+revision (BIRD Team, 2025a) wherever it appears.
+From October 8 on, every design choice was made
+on DECISION, 796 questions from 8 BIRD-train
+databases that our adapters never trained on; RE-
+SERVED holds 348 more questions from the same
+databases. OmniSQL&#x27;s own fine-tuning data in-
+cludes all of BIRD train, so these databases are
+held out from our adapters but not from the back-
+bone; Appendix E lists the databases and other
+limits on how clean the splits are. We allowed
+at most three looks </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>at BIRD dev from October 8:
+LuthorSQL used the first and the System 2 dev run
+the second.
+Metric and tests.For queries that lie outside the
+plan grammar G, System 1 still outputs its highest-
+scoring valid plan when evaluated on BIRD dev,
+whereas on our held-out DECISION split out-of-
+grammar questions are strictly scored as incorrect
+in all standalone System 1 arms. Latency measure-
+ments are reported on a seeded 200-question DE-
+CISION sample at batch size 1 (averaging 29.6 dis-
+tinct candidates per question; full hardware details
+in Appendix E). Paired comparisons use an exact
+two-sided sign-flip test over per-database summed
+differences, with 95% intervals by inversion; with 8
+databases the smallest attainablep is 2/28 ≈0.008 ,
+so we also report question-level McNemar wins
+and losses.
+System 2 runs.Each agent run gives one Claude
+Code subagent 25 questions at a time, with </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the
+read-only SQL tool and the prompts in Appendix K.
+The handoff comparison uses a fixed 400-question
+DECISION sample with the two arms interleaved;
+the cascade threshold is chosen on all 796 questions
+after a second handoff run on the other 396. Costs
+are Opus 5.5 list prices applied to the subagents&#x27;
+usage logs, not invoices (Appendix E).
+Held-out tests.The cascade was tested on three
+held-out sets, each registered before any agent
+ran on it: RESERVED; KaggleDBQA&#x27;s test split
+(Lee et al., 2021) and Spider-Realistic (Deng et al.,
+2021), on 27 databases, two of which overlap Sys-
+tem 1&#x27;s training data (Section 6.3); and a new set
+of 227 questions over 8 databases built from public
+data dated after the agent&#x27;s training cutoff (Ap-
+pendix G.3). Memorization probes, a renamed-
+schema test and attempts to raise accuracy were
+6</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Set
+On BIRD&#x27;s official hidden test set of 1,789 ques-
+tions, LuthorSQL reaches 68.03% execution ac-
+curacy (69.26% Soft F1, 65.17% R-VES; Ta-
+ble 1), and our single-adapter variant achieves
+68.19% (Appendix C), matching the published
+single-model leaderboard score of the 32B Arctic-
+ExCoT model (Zhai et al., 2025) at a fraction of
+Simple Moderate Challenging Total
+Test EX 77.24 64.86 43.51 68.03
+Test Soft F1 77.79 66.74 45.77 69.26
+Test R-VES 75.04 60.85 40.69 65.17
+Dev EX 69.41 45.69 39.31 59.39
+Test−dev EX +7.83 +19.17 +4.20 +8.64
+Table 1: LuthorSQL (two adapters) on BIRD&#x27;s hidden
+test set (1,789 questions: 949 simple, 555 moderate, 285
+challenging), run by BIRD, against our single BIRD dev
+scoring (original gold, 1,534 questions).
+RES run 1 RES pool External Fresh
+Questions / DBs 348 / 8 3×348 / 8 693 / 27 227 / 8
+Agent calls 50.9% 50.9% 51.9% 55.1%
+EX Opus (B0) 80.17 79.50 88.31 </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>97.36
+EX Opus + cands (B1) 80.46 80.75 86.87 –
+EX cascade (C) 81.32 80.46 88.17 94.27
+EX System 1 63.22 – 70.27 63.88
+C−B1 +0.86−0.29 +1.30 –
+95% interval [−2.6, 3.6] [−2.8, 1.5] [−2.0, 4.9]
+C−B0 +1.15 +0.96−0.14−3.08
+95% interval [0.0, 3.0] [−0.6, 2.9] [−3.4, 3.2] [−6.0, 0.0]
+Table 2: The four pre-registered tests of the t= 3.0 cas-
+cade (EX in %; differences in points with database sign-
+flip intervals). RES: RESERVED; pool: three complete
+runs of every arm, EX averaged; External: KaggleD-
+BQA test and Spider-Realistic; Fresh: new questions on
+post-cutoff databases (no B1 arm). Cost savings are in
+Figure 2.
+the parameter count. Our test score is 8.64 points
+above our dev score, a gap we cannot explain with-
+out test labels, so we rely on BIRD dev and our
+held-out splits for all controlled ablations.</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Routing queries between System 1 and the Claude
+Opus 5.5 agent via our pre-registered validator mar-
+gin threshold (t= 3.0 ) answers roughly half of all
+questions locally and reduces API costs by 16–34%
+with no significant loss of accuracy (Figure 2, Ta-
+ble 2). Across three complete runs on RESERVED
+(348 held-out BIRD questions), the cascade han-
+dled 49.1% of queries locally on System 1 and
+cut total list-price cost by 34.3% pooled against
+Opus with candidates (and 20.9% against Opus
+alone in Run 1, including rented H100 GPU cost),
+while matching the agent&#x27;s accuracy within sta-
+tistical noise ( −0.29 points pooled against Opus
+with candidates, +0.96 points against Opus alone).
+On our second pre-registered benchmark combin-
+ing KaggleDBQA test and Spider-Realistic (693
+questions across 27 databases), the cascade routed
+51.9% of questions to the agent, reducing cost by
+7</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>0 10 20 30 40 50
+Fresh vs B0
+External vs B1
+External vs B0
+RES pool vs B1
+RES pool vs B0
+RES run 1 vs B1
+RES run 1 vs B0
+Cost saving of the cascade (%, 95% interval)
+Figure 2: Cost saving of the t= 3.0 cascade in the held-
+out tests against Opus alone (B0, circles) and Opus with
+System 1&#x27;s candidates on every question (B1, squares),
+with System 1 on local hardware. RES: RESERVED
+(348 BIRD questions; pool: three runs); External: Kag-
+gleDBQA and Spider-Realistic (693); Fresh: 227 post-
+cutoff questions. Dashed line: 30%.
+31.7% against Opus with candidates (+1.30 points
+accuracy) and 16.2% against Opus alone ( −0.14
+points accuracy). While the first RESERVED
+run failed our pre-registered rule, missing its cost,
+time-saving and lower-bound bars (29.9% vs. 30%,
+12.3% vs. 25%, and −2.60 vs. −2.50 points), the
+pooled runs and external benchmarks confirm that
+validator-margin routing </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Generalization
+Because frontier LLMs may have memorized pub-
+lic text-to-SQL benchmarks during pretraining,
+we ran pre-registered contamination probes be-
+fore trusting our System 2 baseline. Given only a
+question and database name—with no schema and
+no database tool—Opus 5.5 generated executable
+queries that returned the gold result on 79–95% of
+instances across four public splits and reproduced
+48–92% of gold SQL queries verbatim, down to
+dataset-specific alias conventions and backtick for-
+matting (Table 8 in Appendix F). Standard schema-
+prompted evaluations on these public sets therefore
+mix reasoning with verbatim recall.
+However, two controlled robustness tests suggest
+that Opus&#x27;s high accuracy as a tool-using agent
+comes mostly from database exploration rather
+than memorization. First, when we systemati-
+cally renamed every table and column in the RE-
+SERVED databases using a </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>non-Claude model and
+paraphrased the questions, the routed agent&#x27;s accu-
+racy remained unchanged (72.88% vs. 72.32% on
+original schemas, p= 1.0 ). Second, on our newly
+constructed benchmark of 227 verified questions
+over 8 databases published after the agent&#x27;s train-
+ing cutoff (July–October 2026), System 1 answered
+96.1% of its kept questions correctly, the routed
+agent scored 92.80% against 95.2% for Opus alone
+on the same questions (the registered endpoint),
+and the full cascade achieved 94.27% accuracy
+against 97.36% for Opus alone (a 3.08-point gap,
+not significant) while cutting cost by 20.1% (Ta-
+ble 2).</blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Limitations and Future Work
+Limitations.The grammar expresses 84.6% of
+BIRD dev gold queries; questions needing CTEs,
+correlated subqueries, window functions or unseen
+templates usually go wrong, which is one reason
+to route them to an agent. The cascade has not
+yet been run on BIRD&#x27;s hidden test set, and its
+held-out tests are small (8, 27 and 8 databases), so
+intervals are wide and results vary between runs;
+RESERVED&#x27;s first registered run failed its regis-
+tered bars (Section 6.3). Time savings hold against
+Opus with candidates but not against Opus alone,
+since the routed questions are the slow ones, and
+agent time depends on load. Costs are list prices ap-
+plied to logged usage, not invoices, and the agents
+ran inside Claude Code, whose fixed per-session
+cost makes part of the saving come from running
+fewer sessions; through the plain API the saving
+is registered on the fresh set </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>only. Opus has prob-
+ably seen every public set we used (Section 6.4);
+the renamed-schema test blocks verbatim recall but
+not recall of a query&#x27;s structure, and the fresh set is
+easier than BIRD and was checked by LLM agents
+and spot-checked by hand rather than reviewed in
+full. On BIRD dev the agent is much stronger on
+confident questions, so the t= 3.0 threshold lost
+2.93 points there; on DECISION, out-of-grammar
+questions were routed by gold coverage, which the
+held-out tests avoid. These questions were identi-
+fied by converting their gold SQL, information a de-
+ployed system would not have, so the DECISION
+cascade results assume a perfect out-of-grammar
+detector, and in the handoff the agent saw an empty
+list on these questions (70 of the 400) instead of
+System 1&#x27;s usually wrong candidates, which can
+mislead it; this may flatter the handoff&#x27;s accuracy
+and change its time savings. </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>DECISION and RE-
+SERVED&#x27;s databases are in OmniSQL&#x27;s fine-tuning
+data. In designing VALHARD, the hard-negative
+perturbation categories were chosen after inspect-
+ing an earlier validator&#x27;s errors on DECISION, the
+same split used to evaluate VALHARD, so its
++1.76-point gain on DECISION may be optimistic
+(the BIRD dev score of 59.39% played no part in
+its design). Furthermore, VALHARD narrowly
+missed our pre-written database-level significance
+bar on DECISION (database sign-flip p= 0.19 ,
+question-level McNemarp= 0.04), though we re-
+tained it as no subsequent validator modification
+outperformed it (Appendix B). BIRD&#x27;s test score
+is 8.64 points above our dev score and we cannot
+say why without test labels; it comes from BIRD&#x27;s
+emailed result and is not yet on the public leader-
+board. Everything here is English with foreign-
+key joins; System 1 runs on MySQL, PostgreSQL,
+DuckDB, Snowflake </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>

@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>ODFuse: Observation-Dependency-Guided Step Fusion for Efficient Tool-Use Agents</h1>
           <p class="hero-copy">Hyunwoo Jung, Sieun Park, Minkyu Shim, Youngki Lee</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,342 @@
             <p>A multi-step tool-use LLM agent must end a step before any operation with an observation dependency: it cannot determine how it uses an intermediate result until it observes that result. Existing agents such as vanilla CodeAct satisfy this dependency only implicitly: they stop after every short block of code and pay...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The contribution is scoped, well formulated, and evaluated rigorously across multiple state-of-the-art models and benchmarks with appropriate controls and statistical significance testing.</p>
+      <p>The manuscript transparently discusses failure cases on specific domains (e.g., small negative deltas or extra under-fusions in location navigation), limitations of eager-ready planning, prompt-wording sensitivities, and safety considerations in stateful tool environments.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-20T10:27:32.712621+00:00.</p>
+        <p>Coverage: 88710 of 88710 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>A multi-step tool-use LLM agent must end a step before any operation with an
+observation dependency: it cannot determine how it uses an intermediate result
+until it observes that result. Existing agents such as vanilla CodeAct satisfy this
+dependency only implicitly: they stop after every short block of code and pay for
+a new round of model reasoning at every stop. Fusing regardless removes those
+stops, but the agent then acts on evidence it has not seen. We introduceODFuse,
+a prompt-only extension of CodeAct agents that constructs each execution step
+according to observation dependency: it fuses observation-resolved operations and
+defers unresolved ones until their required evidence has been observed. On two
+popular tool-use benchmarks (AppWorld and MCP-Universe) with four backbones,
+ODFusetakes 27–78% fewer steps than vanilla CodeAct, which cuts per-task cost
+by up to 50% in most </blockquote></details></li><li><strong>Contribution clarity — pages 1–2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>cuts per-task cost sharply
+while keeping accuracy close to vanilla CodeAct&#x27;s; it is given to the model as a prompt instruction
+and needs no additional component. To realize this rule, we developeager-ready fusion: each step
+takes every operation that is ready, meaning the observations it needs are already in hand, including
+the lookups that deferred operations wait on, so the evidence those operations need is observed by the
+next step.
+We evaluateODFuseon two tool-use agent benchmarks (AppWorld and MCP-Universe) with four
+reasoning-augmented LLM backbones (Gemini-2.5-Pro, GPT-5, Gemma-4-31B, and Qwen3.6-27B).
+Compared with vanilla CodeAct,ODFusetakes 27–78% fewer steps, which cuts per-task cost by
+1
+arXiv:2612.28010v1  [cs.CL]  17 Dec 2026
+Preprint. Under review.
+Pink is what a step wrote without observing; grey is the observing step it skipped; blue is whatODFuseobserved before writing </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>which call exists, how a free-form result
+is laid out, or what a message means; the right column shows the same operations written after
+the observation. To see what over-fusion costs, we run an aggressive-fusion probe (AggFuse): the
+same vanilla CodeAct agent simply instructed to pack as many operations as possible into each
+step. We count its over-fusions with afusion detectorthat extracts candidate over-fusions from the
+emitted code. Static analysis settles the candidates its rules cover, and an LLM judge settles the rest
+(Appendix B). AggFuse over-fuses often and is also less accurate (Table 1): across the six task sets it
+commits up to 10.7 over-fusions per task and loses between 3.2 and 60.2 percentage points (pp) of
+accuracy.
+The naive way to avoid over-fusion, stopping after each short group of operations as vanilla CodeAct
+does, leads to high cost. Each stop costs a fresh round </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>needs are in hand, enters the current block, including the lookup each deferred operation is waiting
+on whenever that lookup is itself ready. The right column of Figure 1 shows whereODFuse&#x27;s steps
+end on real AppWorld tasks.
+Eager-ready fusion judges readiness only for the operations the agent is about to write, to strike a
+balance between theper-step overheadand theplanning overhead(Figure 4). The per-step overhead
+is the history the model re-reads and the goal and plan it restates at every step, so it grows as
+steps get smaller. The planning overhead is the reasoning spent deciding which operations may
+join a step, and it grows steeply as the agent plans the rest of the task to find every operation the
+observation-dependency rule allows. Planning that far ahead of what the agent has observed is a
+form of overthinking (Cuadron et al., 2025), where a model favors extended internal </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>operations before the results they need (red).
+[ODFuse- Observation Dependency Instruction (condensed)]
+Plan each step&#x27;s code block in two phases. The step bundles exactly what Phase 1 selects -
+neither smaller (which skips fusible operations) nor larger (which includes
+operations Phase 1 rejects).
+* Phase 1 (select operations). Include (a) every operation whose observation dependency is
+already satisfied, and (b) for every operation deferred to a later step, a fetch of
+the observation it is missing, if that fetch can be written from observations already
+in hand so that the next step can run it.
+* Phase 2 (observation policy). For each selected operation, print what the next step
+needs to read; a value used only as an argument passes on as a variable without
+printing.
+Figure 5:ODFuse&#x27;s instruction, condensed to the parts that construct a step: which operations enter
+the block, including </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>that lookup,D would reach the next step with its dependency
+still unmet, and the agent would have to defer it again or over-fuse it. The second phase decides what
+the block prints: what the next step must read, here A&#x27;s result andX, while a value used only as an
+argument passes on as a variable. Step t+1 then runsC andD together, and the four operations take
+two steps. Vanilla CodeAct runsA alone at step t andB at step t+1, soC andD still need steps of their
+own.
+We implement the procedure as a prompt instruction inside a standard CodeAct loop (Wang et al.,
+2024): the model writes a single block, a stateful runtime executes it against the available apps, and
+whatever the block prints becomes its observation and is appended to the history for the next pass.
+1https://anonymous.4open.science/r/odfuse-anon-B865/
+5</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Benchmarks.We evaluateODFuseonAppWorld(Trivedi et al., 2024) (TEST_NORMAL, 168
+tasks;TEST_CHALLENGE, 417 tasks) andMCP-Universe(Luo et al., 2025) (FINANCIALANALYSIS,
+40; LOCATIONNAVIGATION, 35; REPOSITORYMANAGEMENT, 28; 3D DESIGN, 19). In MCP-
+Universe, we restrict to domains where vanilla CodeAct on Gemini-2.5-Pro scores above 50%,
+excluding WEBSEARCH( 24%) and BROWSERAUTOMATION( 30%); below that, the baseline
+completes too few tasks for a cost–accuracy trade-off to be read off the domain at all. For MCP-
+Universe, we complete the tool descriptions with the output schemas that the released wrappers omit,
+identically for all methods (Appendix C.1). We refer to each AppWorld split and each MCP-Universe
+domain as atask set, and to a (backbone, task set) pair as aconfiguration.
+Backbone models.We use four reasoning-augmented backbones from three developers, spanning
+both access regimes: </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the proprietary Gemini-2.5-Pro (Google DeepMind, 2025) and GPT-5 (OpenAI,
+2025), and the open-weight Gemma-4-31B (Google DeepMind, 2026) and Qwen3.6-27B (Qwen
+Team, 2026), both served locally. Decoding is fixed per backbone and identical across the compared
+methods; Appendix C.2 gives the setting for every backbone.
+Compared methods.We compare three prompt-only variants that bracket the fusion axis, all sharing
+the same backbone, decoding settings, and tool interfaces to isolate the effect of the fusion scaffolding.
+Vanilla CodeAct(Wang et al., 2024), the most accurate on average of the training-free baselines in
+Table 3, is the CodeAct loop under the benchmark&#x27;s released prompt. Its step policy is the instruction
+write small chunks of code and only one chunk of code in every step, which restates the original
+CodeAct prompt&#x27;sattempt fewer things at a time; AggFuse andODFusemodify this </blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>system prompt.
+AggFuseis a vanilla CodeAct variant whose prompt instructs the agent to look as far ahead as possible
+and fuse as many operations as it can into a single step (prompt in our released code).ODFuse
+6
+Preprint. Under review.
+Vanilla CodeAct AggFuseODFuse
+AppWorld MCP-U AppWorld MCP-U AppWorld MCP-U
+Backbone TGC m$ AE m$ TGC m$ AE m$ TGC m$ AE m$
+Gemini-2.5-Pro 65.9 114.7 72.0 88.5 15.2 145.4 62.0 77.9 64.7 93.8 70.6 79.7
+GPT-5 75.5 240.7 69.0 115.1 13.5 413.5 71.2 65.3 76.4 129.4 72.8 89.0
+Gemma-4-31B 73.1 11.3 74.6 8.9 37.9 7.6 66.7 2.8 76.7 9.8 75.5 5.8
+Qwen3.6-27B 61.8 52.9 70.4 41.3 24.8 72.7 61.4 29.7 79.9 42.8 70.4 37.0
+Table 2: Task Goal Completion (TGC, %) on AppWorld (mean of
+TEST_NORMAL/TEST_CHALLENGE) and Average Evaluator Score (AE, %) on MCP-Universe
+(MCP-U; macro-averaged over its four domains), with per-task cost (m$) in milli-USD under ideal
+prompt-cache </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>AWNORMALAWCHALLENGEFINANCIALLOCATIONREPOSITORY3D DESIGN
+Method TGC m$ TGC m$ AE m$ AE m$ AE m$ AE m$
+Vanilla CodeAct 83.3 8.91 62.8 13.70 79.9 4.02 87.4 6.46 67.8 19.86 63.2 5.42
+ODFuse(ours) 84.5 8.18 68.8 11.39 79.9 2.89 85.3 6.10 63.2 10.02 73.7 4.25
+AggFuse (ablation) 47.0 5.69 28.8 9.47 72.7 1.37 83.5 1.64 50.0 5.39 60.5 2.97
+One-line rule (ablation) 76.2 6.62 57.3 9.63 70.8 2.66 87.1 5.70 64.7 9.16 68.4 2.55
+ReAct 67.9 21.04 48.0 20.80 61.7 5.95 86.3 11.33 54.9 39.24 65.8 5.96
+ReWOO 19.0 7.02 12.5 7.56 48.3 4.59 70.3 6.49 50.5 7.69 50.0 2.87
+LLMCompiler 68.5 18.73 54.0 18.72 70.0 13.45 82.9 20.71 51.0 34.91 68.4 3.78
+TALE-EP 79.2 9.29 54.4 13.01 55.7 5.63 78.9 20.79 55.3 35.71 68.4 3.84
+Chain-of-Draft 82.7 11.22 57.6 15.17 59.2 4.06 86.1 14.92 53.7 34.94 63.2 3.40
+ACON 81.5 12.25 56.1 15.57 51.7 8.79 84.5 10.59 58.1 32.58 60.5 6.56
+Table 3: Efficiency baselines on Gemma-4-31B; </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>metrics, pricing, and task sets as in Table 2. AW =
+AppWorld. Methods: vanilla CodeAct (Wang et al., 2024), ReAct (Yao et al., 2023), ReWOO (Xu
+et al., 2023), LLMCompiler (Kim et al., 2024), TALE-EP (Han et al., 2025), Chain-of-Draft (Xu
+et al., 2025c), ACON (Kang et al., 2025). The One-line rule (ablation) is vanilla CodeAct with its
+step policy replaced by a one-sentence statement of the criterion (Section 5.7).
+(ours)applies selective fusion under the explicit observation-dependency check of Section 4. Table 3
+further compares against six training-free efficiency methods from prior work, on Gemma-4-31B.
+Evaluation metrics.For AppWorld, we useTask Goal Completion(TGC) (Trivedi et al., 2024):
+binary pass/fail based on state-based unit tests. For MCP-Universe, we useAverage Evaluator Score
+(AE) (Luo et al., 2025): fraction of evaluators passed per task (partial credit). Cost is per-task </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>spend,
+computed from token-type accounting under an ideal prompt cache that bills every repeated prefix at
+the cached-input rate (Table 7); since whether a provider serves a prefix from cache depends on server
+load and provider policy, we assume the theoretically attainable 100% prefix hit rate. Appendix A.1
+re-runs the same runs at the providers&#x27; actual charges and with the cache disabled; the trend is
+unchanged, withODFuse&#x27;s savings equal to or larger in most settings.</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>ODFusetakes fewer steps than vanilla CodeAct in every one of the 24 configurations, by 27–78%,
+and costs less per task in 22 of them, by up to 50% (Table 6); averaged over each benchmark&#x27;s
+task sets, it is cheaper for every backbone on both benchmarks (Table 2). The two configurations
+where cost rises are both Qwen3.6-27B: on FINANCIALANALYSIS( +5.7%) the higher cost buys
++4.9 pp accuracy, while on 3D DESIGN( +27.5%) accuracy is unchanged. No prior efficiency
+method matches the saving: under one protocol on Gemma-4-31B,ODFuseis cheaper than every
+prior method in Table 3 except ReWOO on five of the six task sets, and on the sixth, 3D DESIGN,
+the three further methods that undercut it give up 5.3 to 10.5 AE for the saving. ReWOO is cheaper
+only because it rarely finishes a task: it fixes its plan before observing a result, scores 19.0 and 12.5
+7</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Accuracy drops no more than 5 pp below vanilla CodeAct in every configuration, and improves in
+12 of the 24, by up to +24.2 pp (Qwen3.6-27B on AppWorldTEST_CHALLENGE; Table 6). Nine
+repeated runs on Gemma-4-31B confirm this: accuracy falls significantly on only one of the six task
+sets, by 1.29 pp (Section 5.5). Fusing without the dependency check does not preserve accuracy:
+across the four backbones, AggFuse&#x27;s AppWorld TGC collapses to 13.5–37.9 againstODFuse&#x27;s
+64.7–79.9, and on MCP-Universe its AE is 1.6–9.0 pp lower (Table 2). We attribute much of this
+difference to where the steps end (Appendix B.2). The fusion detector of Section 3 (Appendix B)
+shows thatODFuse, on Gemini-2.5-Pro andTEST_NORMAL, stops needlessly far less often than
+vanilla CodeAct (2.06 against 8.23 under-fusions per task) and fuses too early more often but still
+rarely (0.26 against 0.04 over-fusions). Against </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Most of the savings come from generating fewer rounds of hidden reasoning. On the proprietary
+backbones, averaged over the six task sets, hidden reasoning is 5–17% of vanilla CodeAct&#x27;s token
+volume but 52–76% of its bill (Figure 8), and the model reasons once per step, so every step removed
+is one round of reasoning not generated. Across the twelve configurations of Figure 8,ODFuse
+cuts 32–78% of the steps; reasoning tokens fall on ten of them, by as much as 55%, and within each
+backbone, apart from 3D DESIGNand the two configurations where reasoning rises, the task sets
+where reasoning falls more are the ones where cost falls more. The cost saving is smaller than the
+step saving in every configuration (Figure 7) because a fused step reasons over more of the task
+than any step it replaced. The two configurations where reasoning rises instead, Gemini-2.5-Pro on
+FINANCIALANALYSISand </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Gemma-4-31B. Accuracy (TGC on AppWorld (AW), AE on MCP-
+Universe) is the mean over runs with its 95% confidence interval; p is the p-value from a paired
+Wilcoxon signed-rank test over seed-matched runs; δ⋆ is the accuracy loss ruled out by a one-sided
+95%bootstrap lower bound on the mean of the nine per-seed differences.
+and scores lower than vanilla CodeAct on five of the six task sets, spending3.4× whatODFusedoes
+on LOCATIONNAVIGATION(20.7against6.1m$).</blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Repeated nine times, the single-run findings hold: on all six task setsODFusetakes 26–65%
+fewer steps, a reduction significant on every one, and costs 7.6–42.0% less, while accuracy falls
+significantly on only one, LOCATION, by 1.29 pp (Table 4). We repeat the comparison on Gemma-
+4-31B, changing only the sampling seed, nine runs per method on each AppWorld split and each
+MCP-Universe domain, and report beside each difference δ⋆, the tightest cap on accuracy loss the
+nine runs support: with 95% confidenceODFuseloses less than δ⋆.TEST_CHALLENGEgains on
+both axes: +7.99 pp, ahead in all nine seeds (p= 0.004 ), for 15.3% less cost. The mean accuracy
+is lower on three domains: LOCATIONby 1.29 pp, REPOSITORYby 1.46 pp, and FINANCIALby
+2.04pp, withδ ⋆ of2.1,3.2, and4.4pp.</blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>RewritingODFuse&#x27;s instruction three ways keeps its step saving and most of its cost saving, and
+costs at most 5.3 pp of accuracy in all but one of the eighteen (task set, rewrite) configurations
+(Table 5). We wrote three variations ofODFuse&#x27;s fusion instruction in Figure 5 and ran each on
+Gemma-4-31B: OD1 keeps the same sentences with different words, OD2 phrases the same rules as
+commands to the model, and OD3 rewrites the instruction from scratch. All eighteen configurations
+stay 20 to 69% below vanilla CodeAct in steps, and the cost saving holds in sixteen of the eighteen.
+The accuracy gain is robust on AppWorld too, where five of the six configurations beat vanilla
+CodeAct and the sixth is 0.6 pp below it, and onTEST_CHALLENGEthe three rewrites finish within
+three tasks of one another (293–296of417), above bothODFuse&#x27;s287and vanilla CodeAct&#x27;s262.
+On MCP-Universe, four of the twelve </blockquote></details></li><li><strong>Contribution clarity — pages 9–10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To see the effect of eager-ready fusion&#x27;s procedure, we give vanilla CodeAct only the criterion it
+follows, as a single instruction in place of its step policy:batch as many operations as possible into
+one code block; stop when deciding what to do next requires inspecting an intermediate result. On
+AppWorld and FINANCIALANALYSISthis One-line rule costs less thanODFuseon Gemma-4-31B
+but is less accurate: 76.2 and 57.3 against 84.5 and 68.8 TGC on the two AppWorld splits, and 70.8
+against 79.9 AE, below even vanilla CodeAct (83.3, 62.8, and 79.9); on the other three domains the
+two are within 5.3 AE (Table 3). The criterion alone keeps the saving, but without the procedure that
+carries it out, it loses the accuracy that vanilla CodeAct keeps.
+9
+Preprint. Under review.
+Accuracy (%) Steps Cost (m$)
+Task set CA OD OD 1 OD2 OD3 CA OD OD 1 OD2 OD3 CA OD OD 1 OD2 OD3
+AWNORMAL83.3 84.5 83.9 82.7 </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Which operations a tool-use agent may commit together is decided byobservation dependency:
+an operation is ready only once the model can determine how it uses the intermediate results it
+depends on.ODFuseapplies that criterion as a prompt-only step-construction rule, fusing what past
+observations already resolve and deferring the rest. It takes fewer steps than vanilla CodeAct, which
+cuts per-task cost in most settings at a limited loss of accuracy, and commits fewer over-fusions than
+an agent that fuses regardless (Section 5).
+ETHICSSTATEMENT
+Benchmarks, licenses, and data.We evaluate on AppWorld (Trivedi et al., 2024) and MCP-
+Universe (Luo et al., 2025), both released under the Apache License 2.0, and use them consistently
+with their intended research use; the code we release builds on both and is released under the same
+license. All API calls were issued by the authors; no end-user </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>data was collected or processed.
+Potential risks.Reducing inference cost for tool-use agents lowers the barrier to deploying au-
+tonomous agents that act on user accounts (e.g., email, calendars, payments).ODFusedoes not
+change the safety properties of the underlying model or scaffolding, and failure modes such as
+silent mis-execution after fusing past an unobserved result (Section 3) can cause side effects in
+stateful environments if deployed without appropriate guardrails such as dry-run previews, per-action
+confirmation for sensitive operations, and human-in-the-loop review for high-stakes tasks.
+REPRODUCIBILITYSTATEMENT
+All code, prompts, decoding settings, and analysis scripts used to produce the reported results,
+including both parts of the fusion detector and its recorded verdicts, are in our anonymized repository
+athttps://anonymous.4open.science/r/odfuse-anon-B865/; the </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>de-anonymized link will be
+added to the camera-ready version. Appendix C gives the model versions, decoding settings, and step
+limits of every run, and every way our harness differs from the released benchmarks.
+Two parts of MCP-Universe need care to reproduce. LOCATIONNAVIGATIONqueries live mapping
+and routing services, both through the agent&#x27;s tools and for the ground truth of its elevation checks,
+so we score every method against the same recorded tool responses. Each domain also reaches its
+service through a separate tool server that the harness launches by name, without a version; our
+release pins a version for every such server, though the runs reported here predate that pinning.</blockquote></details></li><li><strong>Contribution clarity — page 15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Score (%) Cost (m$/task) Steps
+Backbone Task setNVanilla CodeActODFuse∆pp Vanilla CodeActODFuse∆%Vanilla CodeActODFuse
+Gemini-2.5-Pro AWNORMAL168 79.8 75.6−4.2103.47 79.48−23.215.79 6.39
+AWCHALLENGE417 52.0 53.7+1.7125.98 108.11−14.219.85 9.00
+FINANCIAL40 72.7 72.1−0.658.03 52.07−10.34.60 2.65
+LOCATION35 81.7 78.3−3.497.91 91.97−6.19.46 6.40
+REPOSITORY28 65.1 60.8−4.3123.36 104.09−15.611.18 4.50
+3D DESIGN19 68.4 71.1+2.674.61 70.52−5.58.89 4.21
+GPT-5 AWNORMAL168 82.1 81.0−1.2203.76 109.67−46.219.96 4.89
+AWCHALLENGE417 68.8 71.9+3.1277.58 149.20−46.226.15 6.34
+FINANCIAL40 64.7 67.2+2.547.89 42.42−11.42.85 1.35
+LOCATION35 84.6 82.1−2.678.46 51.99−33.74.51 1.26
+REPOSITORY28 52.8 65.4+12.6164.93 104.42−36.79.11 2.04
+3D DESIGN19 73.7 76.3+2.6169.08 157.29−7.07.37 4.16
+Gemma-4-31B AWNORMAL168 83.3 84.5+1.28.91 8.18−8.213.88 5.82
+AWCHALLENGE417 62.8 68.8+6.013.70 11.39−16.918.06 </blockquote></details></li><li><strong>Contribution clarity — page 15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>7.30
+FINANCIAL40 79.9 79.9+0.04.02 2.89−28.13.45 2.30
+LOCATION35 87.4 85.3−2.06.46 6.10−5.55.57 4.06
+REPOSITORY28 67.8 63.2−4.619.86 10.02−49.610.86 3.96
+3D DESIGN19 63.2 73.7+10.55.42 4.25−21.49.68 2.95
+Qwen3.6-27B AWNORMAL168 72.6 84.5+11.943.89 33.42−23.915.49 6.10
+AWCHALLENGE417 51.1 75.3+24.261.87 52.09−15.820.22 7.96
+FINANCIAL40 64.2 69.1+4.915.13 15.99+5.73.58 2.62
+LOCATION35 85.2 83.6−1.631.11 26.44−15.07.66 4.69
+REPOSITORY28 71.6 68.2−3.375.53 50.18−33.614.21 8.43
+3D DESIGN19 60.5 60.5+0.043.31 55.24+27.510.68 5.68
+Table 6: All 24 configurations. Score is TGC on AppWorld and AE on MCP-Universe; cost is
+milli-USD per task on the ideal prompt-cache basis of Table 7. A step is one model call.</blockquote></details></li><li><strong>Contribution clarity — page 15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Cost throughout this paper assumes an ideal prompt cache, billing every repeated prefix at the cached-
+input rate of Table 7. Table 8 re-bills the same trajectories at what the providers charged and with
+the cache disabled: on the two API backbones,ODFuse&#x27;s savings under the charged price equal or
+exceed the reported one in 11 of 12 configurations (mean −21.3% to −28.1%), and with the cache
+offODFuseis cheaper in23of24(mean−29.6%).</blockquote></details></li><li><strong>Contribution clarity — page 20</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(a) What the rules use
+Each result, as the tool documentation describes it
+search_songs(query)→[{&quot;song_id&quot;: 1, ...}, ...]
+Alist, ranked by relevance to the query;song_idis an identifier.
+show_song(song_id)→{&quot;album_id&quot;: 1, ...}
+Onesong;album_idis an identifier.
+show_venmo_balance()→{&quot;venmo_balance&quot;: 12.5}
+Onenumber.
+show_note(note_id)→{&quot;content&quot;: &quot;...&quot;, ...}
+contentis free text with no documented format.
+Operations on a path from a result to a later call
+Operation Needs an observation
+a field of one result,
+r[&quot;album_id&quot;]
+no
+for x in resultsno
+arithmetic,lenno
+results[0]yes; if the documentation fixes an
+order, the judge decides
+first match,next(...)yes, unless it matches on an
+identifier
+max, a filter,if x &lt; cno if its constants were known; else
+the judge
+parsing free text yes
+anything else an LLM judge decides
+A constant is known when it appears in the task, the documentation,
+or an </blockquote></details></li><li><strong>Contribution clarity — page 20</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>argument of that call or through the condition
+that decides whether, or how often, the call runs; across steps, it also tracks values copied from an
+earlier output as literals. The operations along the path, or the operation needed to select a copied
+value, determine whether the result needs to be observed (Figure 9). Over-fusion and under-fusion
+are the same analysis started from different results: inside a step, from the results the model has not
+yet observed; at a stop between two steps, from the results the earlier step printed. We run it on the
+trajectories of vanilla CodeAct, AggFuse, andODFuseon the six task sets with each of the four
+backbones; Table 1 reports Gemini-2.5-Pro, and Appendix B.2 reports all four.
+Counting over-fusions.Inside a step, the sources are the results the step itself receives. A result
+counts as already observed when an earlier step printed the result of </blockquote></details></li><li><strong>Contribution clarity — page 21</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the observation when any operation on it does. Using an undocumented API or field
+likewise presumes an unobserved result unless an earlier step looked up its documentation. Because
+MCP-Universe provides tool documentation in the first prompt, only fields that documentation leaves
+open count there.
+LLM judge.The judge is Claude Opus 5.5, run with no tools. Each question concerns one operation
+on one path and shows the task, the documentation of the APIs involved, the code with comments and
+the agent&#x27;s reasoning removed, the path, and the outputs observed so far; it does not name the agent.
+The judge answers whether the operation could have been written before the result was observed.
+Only questions whose answer can change a count are asked, since the others lie on a call or stop a
+rule has already decided. The verdicts are recorded with the model version and released with the
+code.</blockquote></details></li><li><strong>Contribution clarity — pages 21–22</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Most vanilla CodeAct stops are unnecessary.Under the detector above, 1,383 of the 2,130
+eligible vanilla CodeAct stops on AppWorldTEST_NORMAL( 64.9%) and 4,745 of 6,855 on
+TEST_CHALLENGE( 69.2%) are under-fused with Gemini-2.5-Pro. Across the four backbones
+the fraction ranges from 64.9–87.1% on AppWorld and 65.6–99.6% on the four MCP-Universe
+21
+Preprint. Under review.
+All stops
+Needs the
+observation Under-fused
+Over-fused
+calls
+Task set CA AF OD CA AF OD CA AF OD CA AF OD
+Gemini-2.5-Pro
+AWNORMAL14.79 6.46 5.39 4.45 2.12 2.76 8.23 0.64 2.06 0.04 5.78 0.26
+AWCHALLENGE18.85 9.56 8.00 5.06 3.18 3.54 11.38 0.99 3.35 0.16 10.67 0.55
+FINANCIAL3.60 2.62 1.65 0.28 0.00 0.28 0.53 0.07 0.93 0.00 0.80 0.10
+LOCATION8.46 1.63 5.40 1.20 0.06 0.74 5.83 0.49 2.31 0.03 1.74 0.09
+REPOSITORY10.18 1.50 3.50 0.14 0.04 0.29 9.18 0.32 1.96 0.00 1.14 0.50
+3D DESIGN7.89 4.26 3.21 0.37 0.05 0.32 6.89 0.16 1.84 </blockquote></details></li><li><strong>Contribution clarity — page 24</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The MCP-Universe tool descriptions specify input arguments only, and several wrappers reshape
+what the provider returns (renaming fields, or wrapping the payload in a JSON string), so an agent
+relying on the provider&#x27;s native schema indexes into fields that never arrive. We add to each affected
+description a Returns: block giving the structure the wrapper actually returns, taken from the
+provider&#x27;s own specification; the change is documentation-only and applied identically to every
+compared method.
+When these blocks are removed, only AggFuse loses accuracy (Table 12). We ran vanilla CodeAct,
+AggFuse, andODFusewith Gemma-4-31B on the four domains twice on the same day, with and
+without the Returns: blocks, and compare the two runs of each method task by task. AggFuse loses
+36.9 pp of AE on FINANCIALANALYSISand 15.1 pp on LOCATIONNAVIGATION. Its code uses
+tool outputs before observing </blockquote></details></li><li><strong>Contribution clarity — pages 24–25</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The two proprietary backbones are gemini-2.5-pro (Google) and gpt-5-2025-08-07 with
+reasoning_effort=medium (OpenAI), both accessed through their providers&#x27; paid APIs; the two
+open-weight backbones are the checkpoints google/gemma-4-31B-it and Qwen/Qwen3.6-27B. De-
+coding is fixed per backbone and identical across the compared methods and both benchmarks:
+Gemini-2.5-Pro is greedy (temperature=0), the two open-weight backbones usetemperature=0.6
+in thinking mode, and GPT-5 usestemperature=1, the only value its API accepts. The one exception
+is the WEBSEARCHscore quoted in Section 5.1, which comes from an earlier Gemini-2.5-Pro run at
+temperature=1.
+24
+Preprint. Under review.</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +408,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>
@@ -98,7 +424,7 @@
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Provenance</p>
-            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-12-17</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-18 10:28:40</li><li>Last seen by Paper Scout: 2026-12-19 10:02:04</li></ul>
+            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-12-17</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-18 10:28:40</li><li>Last seen by Paper Scout: 2026-12-20 10:02:40</li></ul>
             <ul><li>arXiv: 2612.28010</li><li>arXiv IDs: 2612.28010</li></ul>
           </section>
           <section class="detail-panel">

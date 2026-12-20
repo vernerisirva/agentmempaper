@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>A Reinforcement Learning Method to Navigate SMEFT Operator Space</h1>
           <p class="hero-copy">Jacky Kumar</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,287 @@
             <p>In particle physics, discrepancies between experimental measurements and Standard Model (SM) predictions are commonly interpreted within new theoretical models. In this context, the Standard Model Effective Field Theory (SMEFT) provides a general framework encompassing a broad class of models. However, exploring the...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The paper presents a well-scoped, rigorously described, and empirically validated combinatorial search methodology for effective field theory exploration, complete with appropriate baseline comparisons and open-source implementation details.</p>
+      <p>The study relies on a linearized approximation of observable dependencies (omitting quadratic WC terms) and tests the method on a hypothetical benchmark dataset containing fictitious and non-updated experimental values.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-20T10:22:02.970064+00:00.</p>
+        <p>Coverage: 51786 of 51786 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>In particle physics, discrepancies between experimental measurements and Stan-
+dard Model (SM) predictions are commonly interpreted within new theoretical
+models. In this context, the Standard Model Effective Field Theory (SMEFT)
+provides a general framework encompassing a broad class of models. However,
+exploring the enormous space of possible SMEFT operators rapidly becomes a
+challenging combinatorial problem: many operators can contribute simultaneously
+to different observables, their effects are correlated, and distinct operator combi-
+nations can provide comparably good descriptions of the data. In this work, we
+formulate the exploration of the SMEFT operator space as a sequential decision-
+making problem using reinforcement learning (RL). Our RL agent employs a
+lightweight &quot;actor–critic&quot; architecture with approximately 40K trainable param-
+eters in total. Rather than searching for </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>a single best-fit theory, our method is
+designed to discover a diverse set of high-quality theory hypotheses. We test the
+method in a complex phenomenological environment comprising 132 observables
+across several sectors of particle physics, including 24 measurements that deviate
+from their SM predictions by more than 1.5σ. We show that the learned RL policy
+efficiently constructs multi-operator theories that substantially improve the global
+fit. Comparisons with independent random-subset and random-sequential searches
+demonstrate the ability of the RL policy to navigate this large combinatorial space.
+Our results establish RL as a systematic framework for exploring diverse patterns
+of new physics (NP) interactions within SMEFT.1</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>In what follows, we provide details of our RL formulation of the SMEFT problem and its imple-
+mentation. Starting from the SM, the RL agent proposes one SMEFT operator at each time step t.
+The Wilson coefficients (WCs) of the currently proposed operators are optimized by minimizing the
+global χ2, and the resulting improvement in the fit along with diversity criteria provides the primary
+feedback to the agent in terms of rewards. The correspondence between the RL and the SMEFT
+problem is, therefore:
+•Actiona t: proposing an SMEFT operator;
+•Rewardr t: improvement in fit quality and solution diversity3;
+• State st: contains the features – current observable pulls, χ2, selected operators, previously
+evaluated operators, and trajectory stept;
+• Policy πθ(at|st): is the rule of decision to be learned that assigns probabilities to candidate
+SMEFT operators or actionsa t,θare learnable </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>state of the environment after
+the first t operators have been selected. Initially, a proposed operator is temporarily added to the
+currently accepted operator set and the corresponding χ2 is minimized. The operator is retained if
+it improves the fit by more than ∆χ2min = 2 and is rejected otherwise. In either case, it is marked
+as evaluated so that the same operator is not proposed again during the trajectory. The process is
+repeated for at mostT= 10steps (i.e., the trajectory length).
+At each step, the state encodes information about the current quality of the global fit, together with
+the operators selected and evaluated up to that point. Based on the current state, the policy assigns a
+probability to each available operator
+Ot+1 ∼π θ(O|s t),(3)
+and the selected operator determines the transition from st to st+1. During training, the policy learns
+to assign larger probabilities to </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The &quot;actor–critic&quot; algorithm is used to train the policy. The basic idea of the actor–critic algorithm is
+straightforward: actor is simply the policy πθ(at|st), which we parameterize by a small transformer-
+based NN. It determines the probability of selecting action at (or an SMEFT operator Ot) in a given
+state st. The critic estimates the expected future return from the current state and thereby provides a
+baseline for the policy-gradient update.
+Here, the return is defined by the cumulative discounted reward obtained from the current state
+onward when following the current policy πθ. For a sampled trajectory, the return at step t is
+Gt = PT−tk=0 γkrt+k, wherer t+k is the reward received at a future step andγis the discount factor.
+The actor, with learnable parametersθ, is optimized using the loss
+Lactor(θ) =− 1N Xt At logπ θ(at|st).(4)
+Here, At is the advantage, which quantifies </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>At each stept, the RL agent observes the Markov state
+st =
 
-        <ul></ul>
+pt, χ2t ,m activet ,m evalt , t (8)
+where pt = (p1,t, . . . , pNobs,t) contains the pulls which quantify the deviations of the observables
+w.r.t. the SM, χ2t quantifies the overall agreement with the data, mactivet specifies the operators
+currently included in the SMEFT scenario, and mevalt records the operators that have already been
+evaluated during the trajectory. The latter prevents the duplicate operator from being proposed
+repeatedly. The step number t provides information about the position within the trajectory. Both the
+actor and critic receive this same state representation.
+As we have a fixed number of SMEFT operators in the problem, each candidate operator Oi can be
+represented by a trainable embedding
+Oi − →eopi ∈R d.(9)
+In our implementation, the latent dimension (d) is 32. Each observable pull is projected </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>In our setup, at each interaction, the environment provides feedback to the policy through a scalar
+reward signal. In addition to improving the quality of the fit, our goal is to encourage the policy to
+explore distinct regions of the SMEFT operator space. Accordingly, the reward function consists
+of two components: a physics reward associated with the improvement in fit quality and a diversity
+reward that promotes the discovery of distinct operator combinations. The diversity reward is
+evaluated and added at the end of each trajectory. The total reward is therefore defined as
+rt =r fitt +λ div 1−J Amax I(t=T).(18)
+Here, parameter λdiv controls the relative importance of diversity compared to improvement of the
+physics fit and I(t=T) is an indicator function that equals 1 only at the final step t=T , and 0 at all
+earlier steps, ensuring that the novelty reward is added only at the end </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The SMEFT operators are sampled sequentially using the current policy πθ. After each operator is
+sampled in a trajectory, our framework invokes an internalχ2-minimization procedure to evaluate
+the resulting fit and determine the corresponding reward. Since training the RL policy requires
+a large number of such interactions with the environment, this procedure must be repeated many
+times. A direct evaluation of the χ2 function would require performing the full RG evolution within
+SMEFT and WET, followed by the computation of the relevant observables, for every proposed
+set of operators. Combined with the repeated χ2 minimization, this would render the RL training
+prohibitively expensive.
+To overcome this computational bottleneck, we precompute semi-analytic expressions for the ob-
+servables, retaining their linear dependence on the SMEFT WCs defined at the NP scale. The
+computationally </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>At dimension-six level in SMEFT, the theoretical prediction for an observableacan be written as
+Oth,a({Ci}) =O SM,a +
+X
+i
+αaiCi(Λ) +
+X
+j,k, j≤k
+βa,jk Cj(Λ)Ck(Λ)(20)
+where Ci(Λ) are the WCs defined at the NP scale Λ. The coefficients αai and βa,jk encode,
+respectively, the linear and quadratic dependence of observable a on the SMEFT WCs, including the
+effects of RG evolution and matching at the electroweak scale. We assume a CP-conserving SMEFT
+scenario, such that the WCs are real. In the present analysis, we retain only the linear contribution
+proportional to αai and construct the corresponding semi-analytic expression for each observable
+included in the global fit. We emphasize, however, that the RL method itself is not restricted to the
+linear approximation and can also be applied when quadratic terms are retained.
+Theχ 2 function is defined as
+χ2({Ci}) = X
+a
+[Oth,a({Ci})− </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To test the RL method introduced in this work, we construct a sufficiently complex benchmark environ-
+ment. For this purpose, we consider a hypothetical dataset4 consisting of 132 observables drawn from
+several sectors of particle physics, including electroweak precision observables, B- and K-meson
+processes, τ decays, leptonic magnetic moments, Higgs observables, and scattering measurements.
+Within SMEFT, these sectors are not independent: correlations arise through gauge symmetry, RG
+evolution, matching, and dimension-six modifications of SM input parameters Aebischer et al. [2026].
+Among the 132 observables in our dataset, 24 differ from their chosen SM predictions by more than
+1.5σ, resulting in χ2SM = 273. These observables are listed in Tab. 1. The remaining measurements
+act as constraints on the candidate operator sets.
+The sole purpose of this dataset is to provide a challenging </blockquote></details></li><li><strong>Contribution clarity — pages 8–9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The objective of RL training is to learn a policy (or policies) through repeated interaction with
+the environment. The SMEFT operators that produce large improvements in the fit and satisfy
+the diversity criteria become more likely, whereas choices associated with poor trajectories are
+suppressed.
+4Although real measurements are used for some observables, we refer to the overall dataset as hypothetical because it also
+contains fictitious measurements. In addition, the real measurements included in the benchmark are not necessarily up to date.
+The SM predictions and their corresponding uncertainties, on the other hand, are computed usingflavio.
+8
+As an example, for training, we use 300 batches, with 25 stochastic trajectories sampled per batch
+and at most T= 10 proposals per trajectory. Since the RL search is sequential, in total, it involve
+300×25×10 = 75 K calls to the internal </blockquote></details></li><li><strong>Contribution clarity — pages 9–10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>In this section, we analyze the viable SMEFT solutions 5 discovered by the RL agent. To identify
+these solutions, post-training, we collect all candidate solutions sampled by the policy during training
+and rank them according to their∆χ 2 values w.r.t. the SM.
+5We use the terms solutions, hypotheses, theories or operator sets interchangeably throughout the text.
+9
+We stress that, a policy optimized solely for fit quality can repeatedly return to the neighborhood
+of a previously discovered high-quality operator set, generating many solutions that differ by only
+one or a few operators. Such solutions can be distinct as exact operator sets while representing
+essentially the same underlying neighborhood in operator space. Our objective is instead to discover
+both high-quality solutions and a broad range of structurally distinct operator combinations. The
+diversity term in Eq. (18) addresses </blockquote></details></li><li><strong>Contribution clarity — pages 10–11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>50 100 150 200 250 300
+Training batch
+0
+20
+40
+60
+80
+100
+120
+140Cumulative number of solutions
+Random seq. (families)
+Random subsets (families)
+RL (families)
+RL (exact)
+¢Â2 &gt; 100
+J ∙ 0:5(families)
+Figure 2: Cumulative number of high-quality SMEFT solutions discovered during the training as
+a function of batch. Only theories with ∆χ2 &gt;100 relative to the SM are retained. Exact operator
+sets and Jaccard families are shown for the RL agent and the random-search baselines. The random-
+sequential baseline follows the same step-wise construction and acceptance procedure as the RL
+agent but proposes operators uniformly at random.
+To benchmark the RL search, we consider two random-search baselines with comparable compu-
+tational budgets. In therandom-subsetbaseline, the number of operators in each subset is chosen
+10
+randomly, and the corresponding operators are then sampled independently from </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the full opera-
+tor space and evaluated directly. This provides a simple measure of how frequently high-quality
+hypotheses can be found through unguided sampling of the combinatorial operator space.
+The second benchmark, therandom-sequentialbaseline, follows the same sequential construction
+and acceptance rule as the RL agent, but selects each proposed operator uniformly at random. This
+provides a more direct algorithmic comparison because both methods construct theories sequentially
+and receive the same physics evaluation, but only the RL agent uses a learned state-dependent policy
+to select the next operator.
+Fig. 2 compares the cumulative discovery of solutions satisfying ∆χ2 &gt;100 during the RL training.
+This threshold deliberately focuses the comparison on high-quality theories rather than on the total
+number of sampled configurations. The exact-solution count measures the number of </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Because RL training is stochastic, independent runs can converge toward different regions of the
+SMEFT operator space. However, this feature can be exploited by combining the solution archives
+obtained from multiple training seeds. Fig. 3 shows the cumulative coverage obtained by combining
+1 2 3 4 5 6 7 8 9 10
+RL training seeds
+0
+200
+400
+600
+800
+1000
+1200Cumulative number of solutions
+RL (exact)
+RL (families)
+¢Â2 &gt; 100
+J ∙ 0:5 (families)
+Figure 3: Cumulative coverage of the SMEFT solution space obtained by combining independent RL
+training runs. Only theories satisfying ∆χ2 &gt;100 are included. The curves show the cumulative
+numbers of distinct exact operator sets and Jaccard families as additional training seeds are included.
+ten independently trained RL policies. Exact operator sets typically grow more rapidly than the
+number of families because different runs can discover variations of </blockquote></details></li><li><strong>Contribution clarity — pages 11–12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the same underlying structures.
+The family curve therefore provides the more informative measure of whether additional independent
+training runs continue to probe genuinely different regions of operator space.
+In this figure, the continued growth of the family count indicates that additional runs still uncover new
+structures, whereas saturation would suggest that the dominant families accessible to the search have
+largely been identified. In total, we identified 26 solutions with ∆χ2 &gt;100 and with J≤0.1 , which
+11
+# WCs ∆χ2
+1C (1)lequ
+3332
+,C (3)lequ
+2232
+,C Hd
+33
+,C (3)Hq
+12
+,C Hu
+33
+,C (1)quqd
+2311
+,C (1)quqd
+2323
+142.9
+2C dB
+33
+,C dG
+22
+,C ld
+1112
+,C ledq
+3333
+,C (3)lequ
+2213
+,C Hd
+33
+,C (1)qd
+2223
+,C (8)qd
+1321
+,C (8)qd
+2223
+,C (1)quqd
+1321
+137.6
+3C dW
+22
+,C eW
+11
+,C ld
+1123
+,C ledq
+3332
+,C (1)lq
+1123
+,C Hd
+33
+,C (1)qq
+2223
+,C (8)quqd
+3312
+,C (1)ud
+2321
+135.7
+4C dG
+22
+,C dd
+2223
+,C </blockquote></details></li><li><strong>Contribution clarity — pages 12–13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>In order to interpret complex patterns of anomalies with respect to the SM, we have formulated an
+RL method that can be used to search for viable SMEFT operator hypotheses sequentially. This
+12
+addresses the central challenge of the combinatorial explosion of possible hypotheses within SMEFT.
+Our formulation provides a novel approach to this problem by learning an &quot;actor–critic&quot; RL policy.
+Importantly, our objective differs from a naive optimization problem in an important respect. We are
+not interested only in the SMEFT hypothesis that maximizes the improvement in χ2. Because several
+structurally different SMEFT scenarios may provide good descriptions of the same data, mapping
+this degeneracy is crucial for NP model building in a bottom-up approach. We therefore introduced a
+diversity reward based on Jaccard similarity, turning the search into a quality–diversity problem in
+which the RL </blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>policy is rewarded both for improving the global fit and for exploring operator sets
+different from those already discovered.
+We tested the framework in a challenging environment containing 132 observables from several sec-
+tors, including 24 hypothetical measurements with discrepancies larger than 1.5σ relative to the SM
+predictions. The RL agent searched over 912 candidate SMEFT operators and constructed hypotheses
+sequentially while accounting for the effects of each operator proposal on all observables. The
+resulting learning behaviour shows that the policy is able to identify 26 high-quality solutions with
+Jaccard indices below 0.1. Our comparisons with random-subset and random-sequential search base-
+lines provide a direct benchmark of both search efficiency and solution diversity, while independent
+training seeds offer a systematic way of extending the coverage of the operator </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +353,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

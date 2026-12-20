@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>Overcoming Replay in Online Continual Self-Supervised Learning via Multi-Patch Representations</h1>
           <p class="hero-copy">Giacomo Cignoni, Andrea Cossu, Alexandra Gomez-Villa, Joost van de Weijer, Antonio Carta</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,303 @@
             <p>Online Continual Learning methods train a model on a non-stationary data stream in a single pass, with access to only a few examples at each step. To mitigate catastrophic forgetting in this setting, most approaches rely on replay strategies. However, in applications with strict privacy regulations the usage of repl...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The manuscript presents a clear, well-motivated, and sound methodological contribution addressing practical constraints in online continual self-supervised learning without replay memory. The experiments are extensive, well-controlled for compute and parameters, clearly aligned with the claims, and include meaningful ablations.</p>
+      <p>The authors document that CMP exhibits higher peak GPU memory usage due to larger effective batch sizes per step, saturates at higher patch counts due to patch redundancy, and has not yet been extended to supervised online CL or broader SSL pretext paradigms.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-20T10:28:24.214681+00:00.</p>
+        <p>Coverage: 64714 of 64714 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Online Continual Learning methods train a model on a non-stationary
+data stream in a single pass, with access to only a few examples at each step.
+To mitigate catastrophic forgetting in this setting, most approaches rely on
+replay strategies. However, in applications with strict privacy regulations the
+usage of replay is forbidden. To address this limitation, we propose Continual
+MultiPatches (CMP), an effective plug-in for existing Self-Supervised Learn-
+ing (SSL) strategies that avoids the use of replay samples. CMP generates
+multiple patches from a single example and projects them into a shared fea-
+ture space, where patches coming from the same example are pushed together
+without collapsing into a single point. Enforcing multi-patch relationships
+improves convergence and creates a robust latent space, compared to conven-
+tional SSL losses. Through extensive evaluation on Online </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The challenges of the OCSSL scenario – having a one-pass continual
+stream with small incoming minibatches – require injecting fast adapta-
+tion capabilities into SSL models, which are typically slow to converge [60].
+For these reasons, we adapt previous works on SSL multi-patch represen-
+tations [18, 17] to this scenario, by proposing Continual MultiPatches, an
+add-on strategy for SSL methods that allows them to converge fast in OC-
+SSL. CMP is i) replay-free, ii) does not require knowledge about boundaries
+in the stream and iii) is easily applicable on top of most existing SSL strate-
+gies. As shown in Figure 1, CMP extracts a set ofNpatchesx 1, ..., xN by
+applying different transformations to the original samplex. Then, given an
+encoder networkθ, CMP computes the latent representationsz 1, ...zN for
+each patch:z i =θ(x i). Let us callL SSL the loss of the underlying </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>instance
+discrimination SSL method, then CMP loss reads:
+LCMP =
+N∑︂
+i=1
+LSSL(zi) +βL T CR([z1, ..., zN ]),(1)
+whereL SSL(zi)is a variation of the original SSL loss that also enforces multi-
+patch relationships,βis a scalar hyperparameter, andL TCR is Total Coding
+Rate loss [61, 62, 18], defined as:
+LTCR([z1, ..., zN ] =Z) =− 12 log det(︃I+ dbϵ2 ZZ ⊤)︃ ,(2)
+wherebisthebatchsize,ϵ &gt;0achosensizeofdistortion, anddthedimension
+of the feature vectors. Unlike previous works [18], our formulation of the
+multipatch loss grants modularity with respect to the SSL loss, and, to our
+knowledge, we are the first to combine it with a TCR loss in a continual
+setting.</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>network, called the
+predictorP, to further project the two representationsz1, z2, such thatp1 =
+P(z 1), p2 =P(z 2). Given the cosine similarity functionS C, SimSiam loss
+reads:
+LSimSiam =−S C(stopgradient(z1), p2)−S C(stopgradient(z2), p1),(3)
+where representation collapse is avoided by preventing gradient flow through
+z1 andz 2. We design SimSiam-CMP, which applies our CMP on top of
+SimSiam, with the following loss:
+LSimSiam-CMP =
+N∑︂
+i=1
+−SC(stopgradient(zavg), pi)+βL T CR([z1, ..., zN ]).(4)
+BYOL-CMP.Like SimSiam, BYOL also uses the predictorP. BYOL keeps
+a copy of the encoderθ, calledθ ′, updated via the Exponential Moving
+Average (EMA) ofθweights. Givenz ′1, z′2 the representations extracted
+withθ ′, BYOL loss is defined as follows:
+LBYOL =MSE(¯z′1,¯p2) +MSE(¯z′2,¯p1),(5)
+where MSE is the mean squared error andz′1, z′2, p1,¯p2 are theℓ2-normalized
+z′1,z ′2,p 1,p 2, respectively. We </blockquote></details></li><li><strong>Contribution clarity — pages 8–9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>adopt the same approach as for SimSiam and
+propose BYOL-CMP with the following loss:
+LBYOL-CMP =
+N∑︂
+i=1
+MSE(¯z′avg,¯pi) +βL T CR([z1, ..., zN ]).(6)
+Unlike SimSiam, BYOL-CMP leverages the normalized features encoded by
+θ′ instead of the ones encoded byθ.
+8
+SimCLR-CMP.Unlike the previous methods, it employs a contrastive loss
+which, for each minibatchx={x j}Bj=1, enforces the latent representations of
+two augmentations of eachxj to be close, while distancing them from those
+of all other samples in the minibatch.
+ℓSimCLR(zak, zbk) =−log exp(SC(zak, zbk)/τ)∑︁
+˜z∈N∪zbk exp(SC(zak,˜z)/τ) (7)
+LSimCLR = 12B
+B∑︂
+k=1
+[ℓSimCLR(z1k, z2k) +ℓ SimCLR(z2k, z1k)],(8)
+whereN= ⋃︁Bj=1, j̸=k ⋃︁Ni=1 zij, i.e. the set of negatives composed of feature
+views from all other samples.
+Similarly as for non-contrastive methods, with SimCLR-CMP we enforce
+similarity between each view of a samplezik and its </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>averagezavgk . In addition,
+the contrastive loss introduces negatives, which must be carefully managed
+in a multi-view setup. We chose to employ as negatives all the other views
+from all other samples. The resulting loss reads as follows:
+ℓSimCLR-CMP(zak, zavgk ) =−log exp(SC(zak, zavgk )/τ)∑︁
+˜z∈N∪zavgk exp(SC(zak,˜z)/τ) (9)
+LSimCLR-CMP = 1B
+B∑︂
+k=1
+1
+N
+N∑︂
+i=1
+[ℓSimCLR-CMP(zik, zavgk )] +βL T CR([z1, ..., zN ]),
+(10)</blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>patch
+features after the decoder. Following these works, we decide to employ addi-
+tional contrastive and TCR losses on the encoder[CLS]tokenzi to enforce
+multipatch relationships.
+In summary, the resulting loss for CMP-MAE reads as follows:
+LM AE−CM P= 1N
+N∑︂
+i=1
+LM AE(xi, mi)+LCM P contr(zi, zavg)+βLT CR([z1, ..., zN ]),
+(12)
+whereL CM P contris the same as SimCLR-CMP loss (Eq. 9) calculated on the
+entire minibatch ,LCM P contr(zi, zavg) = 1B ∑︁Bk=1 ℓSimCLR-CMP(zik, zavgk ).</blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We conducted experiments on two OCSSL class-incremental streams:
+Split CIFAR-100 and Split ImageNet100, with 20 splits each. We set the
+streaming minibatch sizeBto 10 (i.e., number of examples available at each
+training iteration), and, for each, CMP extractsN= 20patches, resulting in
+a final batch size of200(see Figure 4). We treatNas an environmental vari-
+able of the OCSSL scenario, indicating the maximum allowable compute per
+incoming stream batch; settingN= 20allows us to align with the minibatch
+size used in other OCSSL papers [14, 13, 55]. More details and ablation on
+augmentations and patch protocols in Appendix A. For CMP, we setϵ= 0.2
+andβ= 0.01forL TCR (ablation follows in Sec. 6.2). We selectedβafter
+a coarse grid search on a validation set comprising 10% of the data, explor-
+ing the same values as in Section 6.2. We chose standard ResNet-18 as
+the backbone network, </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>optimized using SGD with0.9momentum and10−4
+weight decay. We employed the same learning rate of 0.1 for all methods,
+except for Subsequent Passes, which required learning rate of0.01due to the
+higher number of training steps. After training on the data stream, evalua-
+tion was performed via linear probing, as commonly done in SSL. The probe
+was trained with SGD with decaying learning rate, which reduces by one
+third whenever the validation accuracy stops improving. Training stopped
+after 100 epochs or when the learning rate decreased below1e−4.</blockquote></details></li><li><strong>Contribution clarity — pages 12–13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>replay-free strategies, we compare CMP with naive finetuning and
+12
+Table 2: Linear probing accuracy on Split CIFAR-100 and Split ImageNet100. We report
+results mean and standard deviation across 3 runs. Best inbold.
+†: CaSSLe requires task boundaries and this violates online assumptions.
+SSL Method StrategyMsize Probing AccuracyCIFAR-100 ImageNet100
+EMP-SSL -0 28.5±0.632.7±1.1
+SimSiam
+i.i.d.0 26.8±0.334.6±1.1
+CaSSLe† 0 21.3±1.319.7±0.2
+finetuning0 17.9±0.711.7±0.5
+Subsequent Passes0 24.9±0.727.9±0.9
+FIFO ER90 25.5±0.530.0±1.7
+Reservoir ER2000 27.6±0.439.5±0.5
+MinRed2000 30.6±0.339.4±0.4
+CLA-E2000 24.4±0.432.3±0.1
+CLA-R2000 31.4±0.741.1±0.1
+CMP(our)036.9±0.642.1±1.5
+BYOL
+i.i.d.0 31.2±0.341.3±0.2
+CaSSLe† 0 16.4±1.215.3±1.2
+finetuning0 13.3±0.011.3±0.2
+Subsequent Passes0 24.5±1.028.7±0.6
+FIFO ER90 27.6±0.729.8±0.8
+Reservoir ER2000 32.0±0.140.3±0.7
+MinRed2000 32.4±1.141.5±0.7
+CLA-E2000 </blockquote></details></li><li><strong>Contribution clarity — pages 13–14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>30.5±0.239.7±0.3
+CLA-R2000 30.9±0.740.6±0.2
+CMP(our)040.2±0.649.3±0.4
+SimCLR
+i.i.d.0 30.2±0.635.8±0.8
+CaSSLe† 0 19.9±1.220.8±0.6
+finetuning0 18.0±0.120.3±0.2
+Subsequent Passes0 28.2±0.630.4±0.5
+FIFO ER90 30.2±0.632.6±1.4
+Reservoir ER2000 34.8±0.437.3±0.4
+MinRed2000 35.1±0.336.2±1.0
+SCALE2000 23.7±0.523.1±0.4
+CLA-E2000 33.9±0.440.4±0.1
+CLA-R2000 35.1±0.240.9±0.4
+CMP(our)041.1±0.248.0±1.1
+13
+Subsequent Passesnaive strategy, which consists in iterating training on the
+same streaming minibatch–a common approach in Online CL [66, 42]– for
+N
+2 times, equaling the number of backward passes as ER and CMP methods
+(see Figure 4). We also include EMP-SSL [18] and CaSSLe [56] among the
+compared methods. CaSSLe should not be applicable in OCSSL as it requires
+task boundaries which are not available online, but, for comparison purposes,
+we still provide this information to the model in our </blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>In Tab. 2, we report the linear probing accuracy computed at the end of
+training on all the stream. CMP surpasses all ER-based methods. This is
+surprising, as ER is often considered the best-performing method in online
+CL [42], if not even a requirement needed to mitigate the small amount of
+streaming examples available at each step. In particular, BYOL-CMP is the
+best-performing method on ImageNet100, while SimCLR performs the best
+in CIFAR100. This clarifies and explains the advantage of CMP compared
+to EMP, since CMP is able to combine the benefits of respectively the EMA-
+updated encoder from BYOL and the contrastive loss from SimCLR with the
+multiple views per minibatch of CMP. A similar protocol could improve the
+performance of other SSL methods as well. Our hypothesis that increasing
+the minibatch size at each training step is crucial for the final performance is
+validated by </blockquote></details></li><li><strong>Contribution clarity — pages 15–16</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 3 examines three architectural and training choices underlying
+CMP: the use ofreplay, the extraction ofN= 20patches rather than the
+conventional two augmented views (MultiPatches), and the proposed loss for-
+mulation,L CMP. All variants use the same number of per-sample backward
+passes for each stream batch, following the protocol illustrated in Fig. 4 and
+used in the main experiments.
+Consistent with our earlier analysis,Subsequent Passesunderperforms
+Reservoir ER, supporting the benefit of incorporating replay samples. To
+assess whether extracting additional patches alone improves performance,
+we evaluateMultiPatches + pair loss, which partitions theNpatches into
+15
+Table 3: Architectural Ablation of CMP components and training strategy.
+Replay MultiPatchesL CMP CIFAR-100 ImageNet100
+SimSiam
+Subsequent Passes✗ ✗ ✗24.9±0.727.9±0.9
+Reservoir ER✓ ✗ ✗27.6±0.439.5±0.5
+MultiPatches + </blockquote></details></li><li><strong>Contribution clarity — page 16</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>pair loss✗ ✓ ✗9.6±1.28.4±1.5
+CMP–Replay Only✓ ✓ ✓27.1±0.731.0±0.4
+CMP–Replay Hybrid✓ ✓ ✓34.3±3.142.4±1.2
+CMP (Ours)✗ ✓ ✓36.9±0.642.1±1.5
+BYOL
+Subsequent Passes✗ ✗ ✗24.5±1.028.7±0.6
+Reservoir ER✓ ✗ ✗32.0±0.140.3±0.7
+MultiPatches + pair loss✗ ✓ ✗18.5±0.127.5±1.3
+CMP–Replay Only✓ ✓ ✓31.6±0.240.7±0.3
+CMP–Replay Hybrid✓ ✓ ✓37.8±2.443.9±1.1
+CMP (Ours)✗ ✓ ✓40.2±0.649.3±0.4
+SimCLR
+Subsequent Passes✗ ✗ ✗28.2±0.630.4±0.5
+Reservoir ER✓ ✗ ✗34.8±0.437.3±0.4
+MultiPatches + pair loss✗ ✓ ✗29.8±0.536.1±0.2
+CMP–Replay Only✓ ✓ ✓32.4±0.537.1±1.1
+CMP–Replay Hybrid✓ ✓ ✓39.7±0.241.4±0.6
+CMP (Ours)✗ ✓ ✓41.1±0.248.0±1.1
+N/2pairs and applies the standard paired SSL loss to each. This variant per-
+forms particularly poorly with SimSiam and falls below other replay-based
+baselines with BYOL and SimCLR. These results suggest that increasing
+the number of patches alone is insufficient and highlight the importance of </blockquote></details></li><li><strong>Contribution clarity — page 17</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Figure 5 presents an ablation study on the coefficientβ, which controls
+the strength of the additional TCR loss in CMP formulation. We report lin-
+ear probing accuracy for SimSiam, SimCLR, and BYOL on both CIFAR-100
+and ImageNet-100. Across all settings, a small value ofβ= 0.01consis-
+tently yields the best overall performance. In contrast, removing the TCR
+loss entirely (β= 0.0) results in the worst outcomes for SimSiam and BYOL,
+highlighting the importance of this regularization term. However, for Sim-
+CLR, the impact of TCR loss is more limited, with performance varying
+only marginally asβchanges and results withβ= 0.0remaining compet-
+itive. This behavior is consistent with the inherently contrastive nature of
+the SimCLR objective, which already provides a strong mechanism for pre-
+venting representational collapse [29], thereby reducing reliance on the addi-
+tional TCR loss. </blockquote></details></li><li><strong>Contribution clarity — pages 18–19</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>consistently outperformsMultiPatches + pair loss, indicating that
+its gains cannot be attributed solely to extracting more patches. CMP also
+surpasses ER in nearly all settings, with the sole exception of SimSiam on
+ImageNet-100 atN= 40. These results suggest that a moderate number of
+patches is sufficient to benefit from CMP. However, ER generally improves
+asNincreases, while CMP tends to saturate, achieving its highest accuracy
+atN= 20across most SSL backbones and datasets. This is easily explained
+18
+Table 4: MAE and CMP experiments. Linear probing accuracy on Split ImageNet100 and
+CLEAR100. We report results mean and standard deviation across 3 runs. Best inbold.
+StrategyMsize Probing AccuracyImageNet100 CLEAR100
+finetuning0 11.2±1.415.3±0.5
+Subsequent Passes0 14.8±0.616.8±2.8
+FIFO ER90 13.9±1.118.0±0.4
+Reservoir ER2000 13.0±2.918.6±0.2
+MinRed2000 12.9±0.216.0±0.3
+CMP-MAEw/oL </blockquote></details></li><li><strong>Contribution clarity — page 19</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>CMPcontr 0 20.8±0.621.4±0.4
+CMP-MAE023.1±0.532.8±0.6
+by the limited diversity of patches extracted from the same samples: as their
+number grows, some patches become increasingly similar, introducing redun-
+dancy within the batch. In contrast, ER retrieves additional samples from
+the replay buffer, increasing sample diversity without the same constraint.</blockquote></details></li><li><strong>Contribution clarity — page 19</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 4 reports linear probing accuracy for CMP-MAE and competing
+MAE-based baselines. We follow the same experimental protocol as in the
+previous experiments, with two differences: we adopt a ViT-Tiny [67] back-
+bone and use MAE as the underlying self-supervised method, replacing the
+ResNet-18 architecture and instance-discrimination objectives. In addition,
+we evaluate on CLEAR100 [23], a domain-incremental benchmark in which
+images exhibit a smooth temporal evolution across 10 tasks. Appendix B
+analyzes results with a ViT-Tiny backbone but with a SimCLR objective
+instead.
+CMP consistently outperforms all baselines on both ImageNet-100 and
+CLEAR100. In this setting, replay-based strategies are less effective: Minred,
+ER Reservoir and FIFO perform only marginally better than simple fine-
+tuning and, on ImageNet-100, are even outperformed by Subsequent </blockquote></details></li><li><strong>Contribution clarity — page 20</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 5 reports the training time, total FLOPs, and peak GPU memory
+usage on CIFAR-100 for all strategies using the evaluated SSL backbones. All
+experiments were run on a single NVIDIA A100 GPU with 64 GB of mem-
+ory. Replay-based methods (including MinRed) exhibit comparable train-
+ing times, while CMP is slightly faster, likely due to the removal of buffer
+management overhead. CMP also requires a similar number of FLOPs to
+FIFO and Reservoir ER, with less than 1% overhead, and fewer FLOPs than
+MinRed. However, its peak GPU memory usage is higher (1.71–1.80 GB
+versus 1.06–1.24 GB for these replay-based methods), indicating that remov-
+ing replay does not necessarily reduce peak training memory. In contrast,
+SCALE is moderately slower than other replay approaches, presumably due
+to the additional regularization term, which requires an extra forward pass
+through the frozen model from the </blockquote></details></li><li><strong>Contribution clarity — page 21</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>While this study provides a solid basis for extending the CMP framework
+to diverse SSL paradigms—including instance discrimination methods like
+SimCLR and masked reconstruction models like MAE—there remain several
+avenues for further exploration. Future research could investigate the inte-
+gration of CMP with other popular SSL architectures, such as contrastive
+MoCo [26] or alternative reconstruction-based models like BeiT [34]. Fur-
+thermore, it would be valuable to evaluate CMP&#x27;s performance with less
+common classes of SSL methods, such as augmentation prediction (e.g., Rot-
+Net [32]). Expanding the CMP framework to these varied objectives will
+further validate its versatility and robustness as a general-purpose,memory-
+and-replay-freesolution for online continual learning.
+Moreover, in this work, we focus exclusively on the OCSSL setting and
+do not investigate the offline continual </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +369,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>
@@ -98,7 +385,7 @@
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Provenance</p>
-            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-12-17</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-18 10:28:10</li><li>Last seen by Paper Scout: 2026-12-19 10:02:00</li></ul>
+            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-12-17</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-18 10:28:10</li><li>Last seen by Paper Scout: 2026-12-20 10:04:51</li></ul>
             <ul><li>DOI: 10.1016/j.imavis.2026.106293</li><li>arXiv: 2612.28898</li><li>arXiv IDs: 2612.28898</li></ul>
           </section>
           <section class="detail-panel">

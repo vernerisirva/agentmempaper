@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment · Awaiting second AI review</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>Seeing Is Not Using: Revisiting Visually Grounded Reasoning in Multimodal Reasoning Models</h1>
           <p class="hero-copy">Song Jin, Jinmin Li, Chenglei Shen, Sai Wang, Haozhe Chi, Guangting Wang, Fengyun Rao, Yong Liu, Rui Yan</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,292 @@
             <p>Visually grounded reasoning writes the coordinates of the image regions it refers to into the reasoning chain, with the expectation that reasoning tied to explicit regions is more accurate. Existing evidence for this expectation is confounded: most methods fine-tune instruct models, build their traces by distilling...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>The first scientific assessment is complete; the independent second assessment is pending, so no promotion decision exists yet.</p>
-      <p>No promotion without an independent second assessment.</p>
+      <h2>Passed AI screen</h2>
+      <p>This work addresses critical confounding factors in multimodal chain-of-thought literature through exceptional experimental controls, transparent null/neutral results, and rigorous diagnostic probing that convincingly explains the phenomenon.</p>
+      <p>The authors explicitly delineate the study scope, noting that experiments were conducted on a single 8B base model, a specific training scale (~15k traces), and focusing solely on coordinate-based inline grounding rather than dynamic visual prompting or tool use.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: full_text.</p>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
         <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
-        <p>Assessed: 2026-12-18T18:43:26.980601+00:00.</p>
+        <p>Assessed: 2026-12-20T10:13:55.677567+00:00.</p>
         <p>Coverage: 86290 of 86290 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
-        <ul></ul>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>training questions, we construct
+traces from the model itself, from a stronger teacher, and from scene graphs. We pair each grounded trace
+with a text-only copy that has its boxes removed, train all variants with the same recipe, and evaluate them
+on 17 benchmarks spanning eight capability groups. The trained models generate accurate boxes, yet for all
+three trace sources, grounding changes the average score by at most 0.2 points. The only clear gain is on
+counting with synthesized traces. The trace source, in contrast, moves the average score by up to 2.5 points.
+Our analysis indicates that the model learns accurate grounding, but mostly the format of grounded reasoning.
+The boxes point to regions the model already attends to, the reasoning that follows depends on the coordinates
+far less than on the words, and the boxes add coordinates to the reasoning rather than reasoning steps. </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>trace.
+rather than from the boxes. Third, the evaluation: each method is usually tested on a few categories close to
+its training data, and rarely against a text-only baseline trained on the same samples. Multimodal reasoning
+models (Bai et al., 2025, Sarch et al., 2026a), which already reason at length, remove the first confound and
+leave the other two to be controlled.
+We therefore build a controlled testbed on such a model, Qwen3-VL-8B-Thinking (Bai et al., 2025). On the
+same training questions, we construct traces from three sources: the model&#x27;s own reasoning with inserted
+boxes (Self), a stronger model&#x27;s reasoning with inserted boxes (Teacher), and reasoning synthesized from a
+scene graph (Synthetic). The last two re-implement the two dominant ways of building grounded traces in
+prior work. Each grounded trace (+G) is paired with a matched text-only trace (−G), obtained by </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>deleting
+its boxes and leaving the text unchanged. The resulting six variants are trained with the same SFT and RL
+recipe and evaluated on 17 benchmarks spanning eight capability groups, the same groups that organize
+the training data. The difference between the+G and −G variants of a source thus isolates the effect of
+grounding. Figure 1 illustrates the testbed on a training sample.
+The testbed yields a consistent picture.The grounding is accurate.Annotators judge all boxes correct in 71
+of 72 sampled training traces, and the trained models localize the queried objects with Acc@0.5 between
+89.9% and 96.9%.Yet it brings little gain.For all three sources, the average effect of grounding lies within
+±0.2 points, and every 95% confidence interval includes zero, as shown in Figure 2. The one clear exception
+is counting with synthesized traces, which improves by 7.7 points.The trace source </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>matters far more.
+Without boxes, training on Teacher traces raises the average score of the base model by 1.7 points, and
+training on Synthetic traces lowers it by 2.5, an order of magnitude more than grounding moves it within any
+source. Compared only against the base model, Teacher+G would appear to gain 1.8 points from grounding,
+almost all of which Teacher−G obtains without boxes.
+2</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>is not to dismiss grounded reasoning, but
+to identify why current recipes fail to realize its potential.
+Our contributions are as follows.
+• A controlled testbed.On the same model and training questions, we construct grounded traces from
+three sources, including re-implementations of the two dominant paradigms. Each grounded trace is
+paired with a matched text-only trace, and all variants are trained with the same recipe and evaluated
+on 17 benchmarks spanning eight capability groups. We release the code and the constructed training
+data.
+• An empirical finding.On a reasoning model, accurate boxes change the average score by at most
+0.2 points relative to matched text-only traces, with counting on synthesized traces as the only clear
+exception. The trace source, in contrast, moves it by up to 2.5 points, so differences between training
+recipes come largely from the trace source rather </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We build a controlled testbed that isolates the effect of grounding from three factors entangled in prior
+evidence: the base model, the source of the reasoning traces, and the coverage of evaluation. As illustrated in
+Figure 1, all variants start from the same base model, are trained on the same questions with the same recipe,
+and are evaluated on the same benchmarks. They differ only in how their training traces are constructed.</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>for OCR and Knowledge. We keep
+only questions for which every trace source in Section 3.2 yields an accepted trace, so that all sources are
+compared on identical inputs. From this shared pool, we sample up to 2,000 questions per group. Quotas
+within a group are allocated across its source datasets in proportion to the square root of their available
+questions, and sampling is stratified by trace length and the number of grounded mentions to cover a range
+of reasoning styles. This yields 15,364 questions over 15,049 images. Every variant is trained on exactly
+these questions, with the same images and in the same order.
+Evaluation benchmarks.We evaluate on 17 public benchmarks with 25,825 questions in total, using their
+official evaluation splits and pinned dataset revisions, as summarized in Table 1. Grouping the benchmarks
+by the same capabilities as the training data allows us to locate </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>where grounding helps and where it does
+not, rather than relying on a few benchmarks aligned with a particular training set.
+4</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 2:Statistics of the training traces, averaged over the
+15,364 questions shared by all sources. Tokens are counted
+with the tokenizer of Qwen3-VL-8B-Thinking, excluding
+image tokens. The+G and −G variants of a source share
+the same answers. Boxes counts every box in a+G trace,
+and Unique counts distinct coordinates within a trace.
+Reasoning tokens Answer Boxes / trace
+Source−G+G tokens Boxes Unique
+Self 199.8 284.6 108.9 4.43 2.35
+Teacher 561.7 768.8 69.7 10.85 4.75
+Synthetic 72.7 114.6 6.4 2.17 2.12
+Trace sources.We consider three sources for
+the same training questions.Selftraces are sam-
+pled from the base model itself, so the supervi-
+sion stays within the model&#x27;s own reasoning dis-
+tribution.Teachertraces re-implement the teacher-
+distillation paradigm (Wang et al., 2026b,a, Sarch
+et al., 2026b), in which a stronger model, Qwen3.5-
+122B-A10B, reasons freely over the image and </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the
+question. For both sources, we sample one trace
+per question (temperature 0.6, top-p 0.95) without
+access to the reference answer, and keep the trace
+only if its final answer is correct and it follows the
+thinking format.Synthetictraces re-implement the
+annotation-based paradigm (Li et al., 2025, Shao et al., 2024a, Wu et al., 2026). Qwen3.5-397B-A17B first
+extracts a question-relevant scene graph from the image, consisting of objects, their boxes, attributes, and
+relations, which is then verified. The same model writes step-by-step reasoning conditioned on the image,
+the scene graph, and the reference answer, citing scene-graph boxes as it refers to objects. The resulting trace
+5</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Seeing Is Not Using: Revisiting Visually Grounded Reasoning in Multimodal Reasoning Models
+is checked for answer correctness, visual support, and evidence completeness. The three sources thus cover
+the two dominant ways of building grounded traces in prior work, alongside the model&#x27;s own reasoning.
+Table 2 summarizes the resulting traces. Teacher traces are the longest and Synthetic traces the shortest,
+and depending on the source, the boxes add 42 to 207 tokens to the reasoning.
+Grounding variants.For Self and Teacher traces, boxes are added after the reasoning is generated, as in
+prior work (Wang et al., 2026b,a). An external grounder, Qwen3.5-397B-A17B, identifies the clauses that
+make a visual observation, localizes the entities they refer to, and verifies each box and its placement over
+multiple rounds, followed by a global quality check. A box is inserted only where a clause </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>directly observes
+the image, not where the reasoning reuses an earlier observation. The same entity keeps the same box, and
+a phrase referring to several instances receives one box per instance. Boxes are written inline as &quot;phrase [x1,
+y1, x2, y2]&quot; in the model&#x27;s native coordinate format. The grounder supplies localization only: removing the
+inserted coordinates recovers the original reasoning and answer exactly. In Synthetic traces, boxes come
+from the scene graph and are written in during generation. Since boxes in all three sources are produced by
+the same model, their quality is comparable across sources. Three annotators independently checked 72
+randomly sampled traces, three per group from each source, and by majority vote judged all boxes to be
+correct in 71 of them.
+For each trace with grounding, we construct its matched counterpart without grounding by deleting the
+inserted </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>coordinate spans and leaving all other text unchanged. We denote the two variants by appending
++G or −G to the source name,e.g. Self+G and Self−G. The two variants of a source share the same questions,
+reasoning text, and answers, and differ only in the presence of boxes. This pairing allows us to attribute any
+difference between them to grounding itself. Further implementation details are given in Appendix B, and
+all prompts used in trace construction in Appendix F.</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Training.Each variant is trained in two stages with an identical recipe. We first apply full-parameter
+supervised fine-tuning (SFT) on its 15,364 traces for one epoch, with a learning rate of1×10 −5, a batch
+size of 32, and a maximum sequence length of 32,768 tokens. The loss is computed on the reasoning and
+answer tokens only. We then train the SFT model with GRPO (Shao et al., 2024b) on a shared set of 16,000
+questions with verifiable answers (2,000 per group), drawn from the same data collections and covering
+the same eight groups. Questions whose prompts exceed 8,192 tokens are filtered out, leaving 15,835 for
+training. Each step samples 8 rollouts for each of 128 questions at temperature 1.0, and we train for one
+epoch (123 steps) with a learning rate of1×10 −6. The reward is0.8r answer +0.2r format, where ranswer is
+computed by the task-specific verifiers of Vero (Sarch et al., </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>2026a) andrformat checks the thinking template.
+Neither term depends on boxes in the reasoning. This choice is deliberate: in a preliminary experiment,
+adding a box-format reward led the model to avoid the penalty by emitting fewer boxes. Without such a
+reward, the model keeps using boxes after RL, and these boxes remain accurate, as shown in Section 4.1.
+The RL data and reward are identical for all variants, so the variants differ only in their SFT traces. We
+report all results with the final models after RL. All training uses VERL (Sheng et al., 2025) on 8 A800 GPUs,
+and the full configuration of both stages is given in Table 8 of Appendix C.
+Evaluation.We run all benchmarks with lmms-eval version 0.7.2 (Zhang et al., 2025) and evaluate every
+model under the same inference setting, detailed in Table 9 of Appendix C: greedy decoding with up to
+16,384 new tokens in a 32,768-token </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>context, a presence penalty of 1.5, and no system prompt or grounding-
+specific instruction beyond what each benchmark defines. Only the final answer after the thinking process is
+6</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Seeing Is Not Using: Revisiting Visually Grounded Reasoning in Multimodal Reasoning Models
+scored, and a response that reaches the token limit before giving an answer is counted as incorrect. We keep
+rule-based scoring where it is standard (counting benchmarks, TextVQA, and OCRBench). For the other
+benchmarks, a single text-only judge, Qwen3-30B-A3B-Instruct-2507, extracts the final answer or verifies it
+against the reference, which makes the scores less sensitive to answer formatting. The judge uses the same
+prompts and settings for all models.
+Metrics.Each benchmark is scored with its standard metric on a 0–100 scale. A group score is the mean
+over the benchmarks in that group, and Avg is the unweighted mean over all 17 benchmarks. Our primary
+quantity is the grounding effect within each trace source,
+∆ground =Score(+G)−Score(−G),(1)
+computed between the+G and −G variants of the same </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>source, which are trained on the same questions
+and the same reasoning text. Because both variants are evaluated on the same questions, we report 95%
+confidence intervals for∆ground from a paired bootstrap over evaluation questions.</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 3:Grounding behavior of the+G models after
+RL: localization accuracy on CV-Bench and box usage on
+all 17 benchmarks. The−G models and the base model
+produce boxes in at most 0.01% of responses.
+Accuracy Usage
+Model Acc@0.5 mIoU Box rate Boxes/resp.
+Self+G 89.9 0.75 91.7 8.7
+Teacher+G 90.7 0.78 93.0 9.9
+Synthetic+G 96.9 0.85 99.1 2.9
+Accuracy.We evaluate localization on the depth and
+distance subsets of CV-Bench (1,200 questions), where
+each question refers to two or three objects with anno-
+tated boxes. For each box that a model generates for a
+queried object, we compute its IoU with the annotated
+box. We report the mean IoU (mIoU) and the fraction
+of boxes with an IoU of at least 0.5 (Acc@0.5). Boxes
+for objects that the question does not ask about have
+no annotation and are excluded. As shown in Table 3,
+all three models localize the queried objects accurately,
+with Acc@0.5 </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>between 89.9% and 96.9% and mean
+IoU between 0.75 and 0.85.
+Usage.The models also keep generating boxes after RL. Although the RL reward does not depend on boxes,
+91.7% to 99.1% of their responses on the 17 benchmarks contain at least one box, with 2.9 to 9.9 boxes per
+response on average. In contrast, the−G models and the base model almost never produce boxes. Training
+with and without grounding therefore leads to clearly different reasoning behaviors, even when the resulting
+scores are close.
+Finding 1
+The boxes that models generate in their reasoning are accurate, and models keep generating them after
+RL.</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Seeing Is Not Using: Revisiting Visually Grounded Reasoning in Multimodal Reasoning Models
+Table 4:Main results after SFT and RL on all 17 benchmarks, grouped by capability. Base: Qwen3-VL-8B-Thinking.
+Within each trace source, the+G and −G variants share the same questions, reasoning text, and answers, and differ
+only in the inserted boxes. HallusionBench is scored by question-level accuracy (qAcc). Avg is the unweighted mean
+over the 17 benchmarks.∆ground is the score of+G minus that of−G. Gains are in green and drops in red.± denotes
+the half-width of the 95% confidence interval of∆ground, computed by a paired bootstrap over evaluation questions.
+Bold marks the best score in each row. Table 10 in Appendix E aggregates these results by group.
+Self Teacher Synthetic
+Group Benchmark Base−G+G ∆ground −G+G ∆ground −G+G ∆ground
+Counting CountBenchQA 89.4 84.1 88.8 +4.7±3.392.193.5 </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>−1.5±0.876.2 76.9 +0.7±0.876.4 74.9 −1.5±0.8
+Knowledge AI2D81.878.1 81.6 +3.5±1.280.3 79.5 −0.7±1.379.5 78.1 −1.4±1.2
+MMMU-Pro 47.951.750.3 −1.4±2.043.9 47.7 +3.8±2.237.5 33.8 −3.8±2.2
+Hallucination HallusionBench 39.342.041.5 −0.4±2.441.1 39.3 −1.8±3.236.3 34.5 −1.8±2.9
+Avg66.2 66.2 66.0 −0.2±0.667.968.0 +0.1±0.663.7 63.9 +0.2±0.6
+the model. The average score of Self+G is 0.2 points lower than that of Self−G, with a 95% confidence
+interval of[−0.8,+0.4] . As shown in Figure 2, only three groups have confidence intervals that exclude zero:
+Counting improves by 2.0 points, whereas Math (−3.8) and OCR (−1.0) decline.
+The absence of a gain is not because training leaves the model unchanged. Self−G obtains the same average
+score as the base model, 66.2, but gains 2.3 points on Spatial and loses 2.0 points on Counting and 1.4 points
+on OCR, all with confidence intervals that exclude zero. </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Grounding brings no gain for the other two sources either. As shown in Table 4, the average∆ground is
++0.1 for Teacher, with a 95% confidence interval of[−0.5,+0.7] , and +0.2 for Synthetic, with an interval of
+8</blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Seeing Is Not Using: Revisiting Visually Grounded Reasoning in Multimodal Reasoning Models
+[−0.5,+0.8] . The lack of a gain is therefore not specific to the model&#x27;s own traces, and also holds for traces
+built by teacher distillation and from scene graphs.
+What does change the results is the source of the traces. We measure this effect on the−G variants to
+exclude the influence of grounding. Teacher−G improves the average score of the base model by 1.7 points
+[+1.0,+2.4] , with large gains on Counting (+6.6), Spatial (+3.0), and Perception (+3.1). Synthetic−G
+lowers it by 2.5 points[−3.2,−1.8] , mainly on Math (−9.5), Knowledge (−6.3), and Chart (−4.7). Both
+effects are an order of magnitude larger than the average effect of grounding within any source.
+This has a direct consequence for how grounded reasoning is evaluated. Measured against the base model,
+Teacher+G gains 1.8 points on </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>−6 −4 −2 0 2 4 6 8 10
+Δground (points)
+Counting
+Spatial
+Perception
+Math
+Chart
+OCR
+Knowledge
+Hallucination
+Avg
+Self Teacher Synthetic
+Figure 2:Effect of grounding,∆ground, for each capabil-
+ity group and on average, with 95% confidence inter-
+vals from a paired bootstrap over evaluation questions.
+Groundingbringsnogainoveramatchedtext-onlytrace,
+except for counting with Synthetic traces.
+Although grounding brings no gain on average, its ef-
+fect varies across capabilities, as shown in Figure 2.
+The clearest case is counting with Synthetic traces.
+GroundingimprovestheCountingscoreofSyntheticby
+7.7 points[+5.9,+9.5], with gains on all three bench-
+marks: CountBenchQA (+4.7), CountQA (+10.7), and
+PixMo-Count (+7.7). This gain is not merely a recov-
+ery from a weak Synthetic−G, which scores 1.7 points
+below the base model on Counting. Synthetic+G ex-
+ceeds the base model itself by 6.0 </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>A box can add information only if it leads the model to look at something it would otherwise miss. We
+therefore ask whether the model attends to the boxed region only after writing the box, or already before.
+−20 −10 0 10 20 30 40
+Token position (0 = end of the object phrase)
+0
+5
+10
+15Attention ratio
+coordinates
+Self+G
+Self−G
+Figure 3:Attention ratio of the boxed region at each
+token position, aligned at the end of the object phrase.
+Shaded bands are 95% confidence intervals. The gray
+area marks the coordinates, which only Self+G writes.
+Attentionratio.We measure how strongly the model
+attends to a region using the attention ratio defined
+in prior work (Khayatkhoei et al., 2025). For each
+reasoning token, we first divide its attention over the
+image tokens by the attention that the same image
+receives under a generic instruction, &quot;Write a general
+description of the image.&quot; This relative </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>compared on identical text,
+and any difference between them reflects whether they were trained with boxes.
+Results.Table 5 shows that the model attends to the region before it writes the box. At the object phrase,
+the attention ratio is already 7.5, far above the level of a random region. It rises to 10.8 on the coordinate
+tokens, where the model writes out the location, but falls to 3.5 after the box, 3.9[3.1, 4.7] below its value
+10</blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>continues from the unedited prefix.
+(b) Increase in the NLL of the next 32 tokens of the
+original continuation over the unedited prefix, on the
+194 questions where all edits apply (log scale). Error
+bars are 95% confidence intervals.
+Effectontheanswer.We cut the response right after
+the edited box and let Self+G continue from there
+with greedy decoding until it answers. The rest of the
+reasoning is thus newly generated rather than copied
+from the original response. Since re-feeding a prefix
+can itself change the continuation, we also continue
+from the unedited prefix (Identity) and compare each
+edit against it. Figure 5a reports the results on the
+900 questions where both Box-Random and Text-Swap
+apply. Box-Random changes the answer in 9.9% of
+the cases, against 9.2% for Identity, a difference of 0.7
+points [−0.9,+2.2] . Text-Swap changes it in 15.6%
+of the cases, 6.3 points[4.0, 8.7] </blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Self+G after the coordinates are deleted from its responses. Truncated is the fraction of responses
+that reach the 16,384-token limit. Brackets show 95% confidence intervals of the difference.
+Thinking tokens
+All Coordinates w/o coordinates Paragraphs Truncated (%)
+Self−G 612 0 612 9.1 1.24
+Self+G 700 159 541 9.7 0.77
+Difference+87[65, 110]+159[151, 167]−71[−93,−50]+0.6[0.2, 1.1]−0.46[−0.62,−0.31]
+Finding 6
+The reasoning that follows a box depends on its coordinates far less than on its words.</blockquote></details></li><li><strong>Contribution clarity — page 15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Our study uses a single 8B base model. The training data are also limited: each variant is fine-tuned on
+15,364 traces and further trained with RL on 15,835 questions. We study coordinate boxes written into the
+reasoning, the form adopted by most grounded reasoning methods, and our conclusions are scoped to this
+form. Finally, this study is diagnostic. It identifies why current recipes do not pay off and what a method
+would need to change, and we leave the design of such a method to future work.</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>

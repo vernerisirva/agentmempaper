@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment · Eligible for a technical retry</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>Write, Evolve, Read: Streaming Cameras into a Persistent World State for 4D Occupancy Forecasting</h1>
           <p class="hero-copy">ZiAn Wang, Tianyi Wang, Zhihao Chen, Manni Cui, Junkai Chen, ZhiJin Chen, Ruiqi Liu, Junfei Wu, Huanyu Zhang, Shu Wu</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,456 @@
             <p>4D occupancy forecasting predicts the 3D semantic occupancy of a driving scene seconds ahead. Over a few seconds, the scene changes little while the vehicle moves, so most of the space ahead has already been seen. Sorting the future into unchanged, changed, and unseen space, we find that current camera-based world m...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific response or integrity validation failed; technical review pending.</p>
-      <p>No promotion; review candidates may remain pending indefinitely.</p>
+      <h2>Passed AI screen</h2>
+      <p>The work provides a well-reasoned decomposition of the 4D occupancy forecasting task and delivers strong, carefully validated architectural improvements supported by thorough ablations and multi-faceted benchmark evaluations without circular evaluation signals.</p>
+      <p>The authors transparently report failure modes where the model struggles, such as predicting motion that initiates after the last observed frame without prior cues, completing complex unseen areas, and minor performance degradation during sharp turns or non-ground-truth trajectories.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: full_text.</p>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
         <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
-        <p>Assessed: 2026-12-18T18:48:10.939564+00:00.</p>
+        <p>Assessed: 2026-12-20T10:18:05.454540+00:00.</p>
         <p>Coverage: 61200 of 61200 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
-        <ul></ul>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>4D occupancy forecasting predicts the 3D semantic occu-
+pancy of a driving scene seconds ahead. Over a few seconds,
+the scene changes little while the vehicle moves, so most of
+the space ahead has already been seen. Sorting the future
+into unchanged, changed, and unseen space, we find that
+current camera-based world models fall short on the un-
+changed part: they fail to hold on to what they have already
+seen, rather than to forecast what will change. We therefore
+make what the model has seen its state. PersistWorld streams
+camera frames into a persistent 3D world state anchored in
+the scene, writing each frame once instead of rebuilding the
+state from past frames. The state is learned end to end with
+the forecast, and an evolver predicts it at any queried time
+along the ego trajectory. On Occ3D-nuScenes, PersistWorld
+raises the IoU of the best camera-based world model by 19
+points at </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>2):unchangedspace, seen and
+still the same;changedspace, seen but different by then; and
+unseenspace, never seen. One second ahead, four fifths of
+the occupied future is unchanged space; changed space stays
+small, and unseen space grows only as the vehicle moves
+into regions it could not see.
+Current camera-based world models lose much of exactly
+this part. SparseWorld-TC [9], the strongest of them, reaches
+an IoU of only 51.07 on unchanged space (Fig. 1), where
+the scene as seen is already the answer. Its own estimate
+of the current frame, moved to the target time without any
+forecasting, already reaches 48.68 there, and the occupancy
+that STCOcc [25] predicts for two-stage methods reaches
+46.31 (Sec. 4.3). Where forecasting is actually needed, on
+changed and unseen space, SparseWorld-TC is far ahead of
+carrying the seen scene forward, with an IoU of 45.35 and
+40.92 against 26.33 and </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>state is updated frame by frame as the
+images stream in: each new frame only adds its own ev-
+idence, as in streaming models that estimate the present
+scene [5, 32, 49] or keep a memory for forecasting [ 29].
+Each image is thus processed once, and no separate percep-
+tion network is needed, whereas sparse end-to-end models
+re-derive the scene from the image history for every fore-
+cast [7, 9] and two-stage methods first run a perception net-
+work [6, 11, 26, 35]. Since a forecast needs only a recent
+view of the surroundings, the state is reset periodically and
+keeps only the last few seconds of observation.
+On Occ3D-nuScenes, our model raises the IoU and mIoU
+of the best camera-based world model by 19.13 and 3.32 at
+1–3 s and runs more than twice as fast. Its IoU rises from
+51.07 to 70.86 on unchanged space and from 40.92 to 62.71
+on unseen space, and the same model leads by 18.19 to </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>24.41
+IoU at every horizon up to 8 s. Our contributions are:
+• An analysis that sorts the future scene into unchanged,
+changed, and unseen space, and shows that camera-based
+world models fall short in holding on to what they have
+already seen rather than in forecasting what will change.
+• A camera-based occupancy world model that holds what it
+has seen in a 3D world state anchored in the scene, written
+from images, learned end to end with the forecast, updated
+as a stream, and reset periodically.
+• State-of-the-art camera-based forecasting on Occ3D-
+nuScenes at 1–3 s and 1–8 s with a single model, which is
+also the fastest of the compared methods.</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Overview.PersistWorld holds what its cameras have seen
+in a world state S on a fixed 3D lattice and updates it as
+a stream, once per capture group. A capture group, which
+we also call a frame, is the surround-view images taken at
+one time, together with their camera parameters and the
+ego pose (Fig. 3). When a group arrives, the State Evolver
+carries S to its capture time (Sec. 3.3), the Visibility-aware
+State Writer writes the evidence of the new images into it
+(Sec. 3.2), and the Pose-queried Occupancy Reader decodes
+the current occupancy (Sec. 3.4). To forecast, the Evolver
+predicts the state at each queried time from S and the ego
+trajectory, and the Reader decodes occupancy in the queried
+ego frame. All components are trained end to end together
+with the image backbone (Secs. 3.5 and 3.6).</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The state lives on a lattice of 1.6 m cells anchored in the
+scene, so a cell keeps its address while the vehicle moves.
+The region queried at any time is the occupancy volume
+around the ego, 80×80×6.4 m on Occ3D, and spans 50×
+50×4 cells. Each cell stores a feature that packs the features
+of its 2×2×2 sub-cells of 0.8 m, together with the time
+of its estimate and the time of its last observation, which
+condition the Evolver (Sec. 3.3). Packing keeps attention
+in the Evolver over a compact lattice, while the Writer and
+Reader operate on the finer sub-cells; the Reader decodes
+each sub-cell into 2×2×2 voxels of 0.4 m (Sec. 3.4). The
+state is stored only where it has been written; an unwritten
+cell takes a learned initial feature of its ego-relative position.
+3</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Images are encoded by a DINOv3 ViT-B/16 [36] whose last
+blocks are fine-tuned, and key and value maps are projected
+from its feature map. Each capture group is encoded and
+written once, into the state that the Evolver has just carried
+to its capture time. For a sub-cell with center x, the Writer
+samples keys and values bilinearly at the projection of x into
+each camera, shifted by a small image-plane offset predicted
+from the sub-cell&#x27;s feature, and adds a learned camera em-
+bedding. Because the state is already at the capture time, the
+Writer only places what the new images show and needs no
+motion model; all motion is left to the Evolver.
+Ray-depth sections.All sub-cells along a pixel ray project
+to the same image location and sample the same feature, so
+projection alone cannot tell them apart. We split each patch
+ray into depth sections of 0.8 m and let a light head predict,
+for </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The Evolver advances the state from the time of its estimate
+to a target time under the ego trajectory. It carries the state
+to the capture time before writing and predicts the state
+at each queried future time. Its inputs are the state in a
+window around the ego at the target time and the sequence
+of ego poses since the last reset (Sec. 3.6) up to the target
+pose. Motion tokens are formed from the relative SE(3)
+transforms between consecutive poses and the time steps;
+each cell attends only to the motion that follows its own
+estimate, and is conditioned on the age of its estimate and of
+its last observation. A context of the observed state, encoded
+by further axial blocks over all stored cells, is computed once
+per update of the state, shared by every advance from it, and
+added to the cell features before the residual blocks. Residual
+blocks, with adaptive layer normalization </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The Reader unpacks the sub-cells and applies a local residual
+block of a depth-wise 33 convolution and point-wise mixing,
+followed by a linear layer that predicts class logits for the
+2×2×2 voxels of 0.4 m inside each sub-cell; the logits
+are resampled into the queried ego frame. The same Reader
+decodes the current occupancy right after writing and the
+future occupancy from the predicted states.</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Each voxel is supervised with a focal score on the soft-
+max probabilities pc of its class distribution, applied to
+every class as a binary event. With the focal term
+f(q) =−(1−q) 2 logq, a voxel with labelyreceives
+ℓ(p, y) =ωy
+h
+a+y f(p y) +X
+c̸=y
+a−c f(1−p c)i,(1)
+where the class weights follow the class priors πc measured
+on the training set, a+c ∝π −1/2c and a−c ∝(1−π c)−1/2
+with a shared normalization constant, and ωy=4 for free
+voxels and 1 otherwise. Classes absent from a scene still
+receive the negative term, so rare classes are supervised in
+every scene. The grid term Lgrid(t) averages Eq. (1) over the
+voxels inside the target mask at timet.
+Grid and ray views.The ray-depth head of Sec. 3.2 pre-
+dicts, for each patch ray, which section is occupied: it is a
+view of the same occupancy field along camera rays. We
+render the per-section occupancy of the current frame from
+the </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>ground-truth grid and supervise the ray view with the
+same focal objective. The ray term Lray averages Eq. (1)
+over the valid sections, separately from the grid term, so the
+two views have equal weight. The loss at a framet 0 is
+L= 1|K| Xk∈K Lgrid(tk) + 0.25Lgrid(t0) +Lray,(2)
+where K is the set of supervised future horizons at that frame.
+Horizons.Each loss supervises 1, 2, and 3 s, plus one
+horizon drawn uniformly from the available ones in 4–8 s. A
+single model therefore serves all horizons from 1 to 8 s.</blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Memory span.What a forecast needs from the past is
+a recent view of the surroundings, so the state holds only
+recent observations. We reset it to the initial state at the
+start of each scene and after every eight capture groups, the
+history length used by SparseWorld-TC, so it holds between
+one and eight capture groups. Each keyframe is answered
+with the state it holds at that moment.
+4
+Table 1. Forecasting results on Occ3D-nuScenes [37] at 1, 2, and 3 s. Input: the input apart from the ego trajectory; -STC: forecasts from
+the occupancy predicted by STCOcc [25]; Avg.: mean over 1–3 s; FPS of two-stage methods includes their perception network; bold and
+underlined: best and second best camera-based result; –: not reported or not measured.
+Method Input mIoU IoU FPS
+1 s 2 s 3 s Avg. 1 s 2 s 3 s Avg.
+OccWorld-O [47] Occ GT 25.78 15.14 10.51 17.14 34.63 25.07 20.18 26.63 –
+DOME [11] Occ GT </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>35.11 25.89 20.29 27.10 43.99 35.36 29.74 36.36 1.04
+I2-World [26] Occ GT 47.62 38.58 32.98 39.73 54.29 49.43 45.69 49.80 8.21
+GenieDrive [45] Occ GT 50.47 41.47 35.83 42.59 56.87 51.46 47.08 51.80 5.24
+CascadeOcc [15] Occ GT 31.17 17.91 11.94 20.34 39.72 28.60 22.50 30.28 –
+GAST [6] Occ GT 52.61 44.53 38.84 45.33 59.37 54.90 50.99 55.09 17.41
+OccW AM [12] Occ GT 34.02 23.12 15.55 24.23 43.76 32.30 25.57 33.88 –
+OccWorld-D [47] Camera 11.55 8.10 6.22 8.62 18.90 16.26 14.43 16.53 –
+DOME-F [11] Camera 24.12 17.41 13.24 18.25 35.18 27.90 23.44 28.84 0.99
+PreWorld [20] Camera 12.27 9.24 7.15 9.55 23.62 21.62 19.63 21.62 0.95
+DTT [41] Camera 24.87 18.30 15.63 19.60 38.98 37.45 31.89 36.11 –
+COME [35] Camera 26.56 21.73 18.49 22.26 48.08 43.84 40.28 44.07 0.25
+I2-World-STC [26] Camera 28.15 23.62 20.08 23.95 43.93 40.59 37.37 40.63 2.87
+SparseWorld [7] Camera 14.93 13.15 11.51 13.20 22.96 </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>22.10 21.05 22.03 12.16
+SparseWorld-TC [9] Camera 27.81 25.31 23.09 25.40 50.24 48.82 47.01 48.69 9.36
+SparseOccVLA [8] Camera 15.86 13.54 11.72 13.71 – – – – 5.47
+ForecastOcc [31] Camera 27.40 21.26 19.31 22.66 45.07 39.44 37.50 40.67 2.49
+GEM [4] Camera 15.71 13.62 11.46 13.60 25.56 24.03 21.86 23.82 –
+LiAuto-GeoX [24] Camera 26.75 24.47 22.58 24.63 49.09 47.81 46.12 47.67 –
+GAST-STC [6] Camera 29.22 24.42 20.46 24.70 45.91 42.56 38.94 42.47 3.48
+PersistWorld (Ours) Camera 30.85 28.59 26.72 28.72 68.43 67.88 67.15 67.82 23.15
+Training on streams.Training runs the model as at infer-
+ence. A training segment is a run of up to eight consecutive
+capture groups of one scene, starting from the initial state;
+losses are placed at keyframes whose state depths, the num-
+ber of capture groups written since the reset, are drawn
+uniformly from one to eight, so the model is trained at every
+depth </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Dataset and metrics.Occ3D-nuScenes [ 37] provides 700
+training and 150 validation scenes with 18-class labels at
+0.4 m. Following SparseWorld-TC [ 9], a forecast uses at
+most the last eight capture groups and the ground-truth fu-
+ture ego poses. We forecast 1, 2, and 3 s ahead from every
+validation keyframe, which gives 6019 anchor keyframes
+with 5719, 5419, and 5119 targets at 1, 2, and 3 s. We report
+the intersection over union of occupied voxels, IoU, and its
+mean over the semantic classes, mIoU, inside the camera
+mask of the target frame. For long-horizon forecasting, we
+query the same model at every horizon from 1 to 8 s.
+Streaming evaluation.Our model processes each valida-
+tion scene as a stream of keyframes, as it would run on a
+vehicle. Each capture group is written into the state once,
+and each keyframe is answered with the state at that moment,
+which holds one to eight </blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>capture groups (Sec. 3.6). As in
+training, the state is reset at the start of each scene and after
+every eight capture groups.
+Implementation details.The state is written at every
+keyframe, 0.5 s apart. We train for 20 epochs with AdamW
+at a learning rate of 3×10−4; Sec. A gives the remaining
+settings.
+Baselines.Methods marked Occ GT forecast from the
+ground-truth occupancy, and camera-based methods forecast
+5
+Table 2. Long-horizon forecasting results on Occ3D-nuScenes [37] at 1 to 8 s. Avg.: mean over 1–8 s; bold: best camera-based result.
+Method Input 1 s 2 s 3 s 4 s 5 s 6 s 7 s 8 s Avg.
+mIoU
+DOME [11] Occ GT 30.10 21.35 17.36 14.86 12.61 11.03 10.00 9.34 15.83
+COME [35] Occ GT 33.78 24.57 21.35 18.25 15.84 13.85 12.99 11.96 19.07
+SparseWorld-TC [9] Camera 27.81 25.31 23.09 21.06 18.45 15.90 13.67 11.90 19.65
+PersistWorld (Ours) Camera 30.85 28.59 26.72 24.86 22.93 20.99 19.03 16.94 </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>23.86
+IoU
+DOME [11] Occ GT 39.04 31.20 27.14 24.73 22.32 20.28 19.05 17.97 25.21
+COME [35] Occ GT 44.20 36.25 32.86 30.03 26.93 24.70 23.30 21.44 29.96
+SparseWorld-TC [9] Camera 50.24 48.82 47.01 45.43 42.70 39.67 36.92 34.37 43.15
+PersistWorld (Ours) Camera 68.43 67.88 67.15 66.21 64.87 63.23 61.33 58.76 64.73
+0.2 0.5 1 2 5 10 20
+FPS (log scale)
+5
+10
+15
+20
+25
+30
+35
+mIoU, avg. over 1–3 s (%)
+30 50 70
+SparseWorld-TC
+COME
+GAST-STC
+ForecastOcc
+I2-World-STC
+DOME-F
+SparseWorld
+PreWorld
+Ours
+Bubble area: IoU (%)
+Figure 4. Speed and accuracy of forecasters on Occ3D-nuScenes.
+Bubble area: IoU averaged over 1–3 s; FPS as in Tab. 1.
+from images. Two-stage methods marked -STC forecast
+from the occupancy that STCOcc [ 25] predicts from the
+images. We measure the speed in frames per second, FPS,
+for every method with released code and weights on one
+A800 with batch size one, from the inputs on the </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Short-horizon forecasting.Tab. 1 compares forecasts at 1,
+2, and 3 s. Our model leads SparseWorld-TC, the strongest
+prior camera-based world model, at every horizon, and the
+lead grows with the horizon, from 18.19 to 20.14 IoU and
+from 3.04 to 3.63 mIoU. With future ego poses planned
+by BEV-Planner [23] instead of the ground truth, the lead
+widens to 22.63 IoU and 4.00 mIoU, so it does not rest on
+the ground-truth future poses; Sec. E gives the details. Two-
+stage methods are limited by their input: with ground-truth
+occupancy, GAST leads I2-World by 5.60 mIoU, but from
+the occupancy that STCOcc predicts, the two are within 0.75
+Table 3. Ablations of the world state on Occ3D-nuScenes. Each
+variant changes one property of the state and is trained with the
+same schedule. Scores are averaged over 1–3 s; Unch., Chg., and
+Unseen: IoU on unchanged, changed, and unseen space (Fig. 2);
+FPS as </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>in Tab. 1.
+Variant Overall IoU by space FPS
+mIoU IoU Unch. Chg. Unseen
+Full model 28.72 67.82 70.86 45.30 62.71 23.15
+Ego-centric state 26.39 63.96 66.48 44.88 59.69 21.29
+Frozen encoder 24.65 65.37 68.08 43.67 60.96 23.15
+No Evolver 24.78 62.25 67.20 42.87 50.49 37.52
+Windowed 29.26 67.97 71.47 46.82 61.51 12.02
+From STCOcc 28.39 67.73 72.06 45.64 58.85 3.61
+mIoU and both fall below SparseWorld-TC (Sec. 4.3). Our
+model is also the fastest of all methods with a measured
+speed, at 23.15 FPS (Fig. 4), since it processes each image
+once and runs no separate perception network.
+Long-horizon forecasting.Tab. 2 queries the model of
+Tab. 1 at every horizon from 1 to 8 s. It leads SparseWorld-
+TC by 18.19 to 24.41 IoU at every horizon, and by 21.58
+IoU and 4.21 mIoU on average over 1–8 s. The lead holds
+at 8 s, where most of the occupied future lies in space that
+no input frame saw (Fig. 2), so </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Where forecasts fall short.We split the occupied future
+by the two questions of Sec. 1, using the ground truth of the
+input frames. Unchanged space makes up 80.85% of it at
+1 s and 34.87% at 8 s, unseen space grows from 14.39% to
+62.06%, and changed space stays below 5% (Fig. 2). Fig. 5a
+scores the forecasts at 1–3 s on each kind. As a reference,
+copying the ground truth of the input frames forward with
+the ego poses scores 100 IoU on unchanged space, 26.33
+6</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Unchanged Changed Unseen
+0
+25
+50
+75
+100
+IoU, avg. over 1–3 s (%)
+100
+51.07
+68.60 70.86
+26.33
+45.35 40.84 45.30
+0
+40.92
+25.23
+62.71
+(a) Kind of space
+Copy GT forward
+SparseWorld-TC
+Perception + warp
+Ours
+Visible now Seen only in history Never seen
+0
+25
+50
+75
+100
+50.13
+68.99
+52.90
+70.41
+40.92
+62.71
+(b) Visibility at the last input frame
+Figure 5. IoU of forecasts on Occ3D-nuScenes, averaged over 1–3 s, split by kind of space in (a) and by visibility at the last input frame in
+(b). Copy GT forward: ground-truth occupancy of the input frames moved to the target frame with the ego poses; Perception + warp: our
+estimate of the current frame moved in the same way.
+on changed space, and 0 on unseen space. SparseWorld-TC
+does far better than this copy on changed and unseen space
+but reaches only 51.07 IoU on unchanged space, where the
+seen scene is already the answer. Our model reaches </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>70.86
+there and 62.71 on unseen space, 19.79 and 21.79 above it.
+What is seen and what is forecast.To see what forecast-
+ing adds, we copy each model&#x27;s estimate of the current frame
+forward in the same way; for our model, this is Perception
++ warp in Fig. 5a. On unchanged space, the copy already
+reaches 68.60 IoU for our model and 48.68 for SparseWorld-
+TC, close to their forecasts of 70.86 and 51.07, and the
+occupancy that STCOcc [25] predicts for two-stage methods
+reaches 46.31. Forecasting adds about as much there to both
+models, 2.26 and 2.39 IoU. Accuracy on unchanged space
+is thus decided before forecasting, and our lead there comes
+from how well the model holds on to what it has seen. On
+changed and unseen space, our forecast exceeds the copy by
+4.46 and 37.48 IoU; this is what forecasting adds.
+Visibility.The state also keeps what has left the view of
+the cameras. Fig. 5b splits </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Properties of the state.Tab. 3 changes one property of
+the state at a time and scores each variant on the three kinds
+of space. The state must be anchored in the scene: with an
+ego-centric state, whose lattice moves with the vehicle and
+is resampled into the ego frame of every new capture group,
+as in temporal fusion of bird&#x27;s-eye-view features [21], the
+IoU falls by 3.86, most on unchanged space, by 4.38, and
+by 3.02 on unseen space, against 0.42 on changed space.
+Resampling the state at every capture group blurs what it has
+seen, and the extra resampling lowers the speed to 21.29 FPS.
+1 2 4 8 12 16
+60
+63
+66
+69
+trained
+IoU (%)
+1 2 4 8 12 16
+22
+26
+30
+34
+trained
+mIoU (%)
+Reset period N at evaluation (capture groups)
+Current frame Forecast 1–3 s Forecast 1–8 s
+Figure 6. Effect of the reset period N of the state at evaluation on
+Occ3D-nuScenes, for the model trained with N=8. Current </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>frame:
+estimate of the current frame; forecasts averaged over 1–3 s and
+1–8 s. Shaded band: the reset period used in training.
+The image features must be learned: with the image encoder
+frozen, the mIoU falls by 4.07 and the IoU on unchanged
+space by 2.78. The Evolver is what completes unseen space:
+without it, the state is read unchanged at each target pose,
+and the IoU on unseen space falls by 12.22, against 3.66
+and 2.43 on unchanged and changed space. Removing the
+depth conditioning or attention of the Writer, or the shared
+context of the Evolver, also lowers the accuracy of both the
+current frame and the forecasts, as the component ablations
+in Sec. C show.
+Streaming.Updating the state as a stream doubles the
+speed at nearly the same accuracy. Rebuilding the state for
+every query from the last eight capture groups reaches 29.26
+mIoU and 67.97 IoU, against 28.72 and 67.82, but even </blockquote></details></li><li><strong>Contribution clarity — pages 11–12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Per class.Tab. 7 lists the IoU of every class. Our model
+gains most on terrain, manmade, drivable surface, sidewalk,
+and pedestrian, by 12.20 to 5.90 IoU, and SparseWorld-
+TC remains ahead on construction vehicle and barrier, by
+3.97 and 1.40 IoU. The large static classes, drivable surface,
+sidewalk, terrain, manmade, and vegetation, make up most
+of the occupied space, and our model is ahead on all five of
+them.
+11
+Table 4. Forecasting from occupancy on Occ3D-nuScenes. + warp: the input occupancy of the current frame moved to the target frame with
+the ego poses; Avg.: mean over 1–3 s. Rows with STCOcc input are scored inside the camera mask, rows with ground-truth input on the full
+volume. Bold and underlined: best and second best within each block, + warp rows excluded.
+Method mIoU IoU
+1 s 2 s 3 s Avg. 1 s 2 s 3 s Avg.
+Input: occupancy predicted by STCOcc
+STCOcc + warp 25.66 21.87 19.11 </blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>over 1–3 s.
+Trajectory L2 (m) SparseWorld-TC PersistWorld (Ours)
+mIoU IoU mIoU IoU
+Ground truth 0 25.40 48.69 28.72 67.82
+BEV-Planner 0.48 18.37 38.79 22.37 61.42
+Constant velocity 0.80 17.56 37.84 21.34 60.29
+E. Trajectory conditioning
+Following the protocol of prior work [9, 11, 26, 35], Tab. 1
+gives every method the ground-truth future ego poses. A
+deployed system would instead forecast along a planned
+trajectory, so we query both models with trajectories that
+are not the ground truth. Constant velocity extrapolates the
+last observed ego motion; the planned trajectories are the
+BEV-Planner [23] predictions released by COME [35], from
+the planner that SparseWorld-TC also uses. SparseWorld-TC
+uses its released checkpoint with the same trajectories, so all
+its rows in Tab. 12 come from our runs. As in [9], a forecast
+made along a trajectory is scored against the ground truth of
+the </blockquote></details></li><li><strong>Contribution clarity — pages 16–17</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>voxels revealed at 3 s,
+our forecast fills about 60% and gives 46% the correct class:
+it continues the street, but the revealed buildings and trees
+come out thinner and more scattered than in the ground truth.
+Such space can only be completed from what is typical of a
+street, not from the inputs.
+Summary.Across these scenes, the structure that the input
+frames observed and that stays in place is kept by the state,
+while moving agents and newly revealed space are left to the
+Evolver. The errors arise where the input frames carry no
+evidence: a motion that has not yet started, and space that
+no camera has seen.
+16
+Current 1 s 2 s 3 s
+(a) GT(a) Ours(b) GT(b) Ours
+(a) where the vehicle stood at the last input frame (b) GT: space not observed in the input frames(a) where the vehicle stood at the last input frame (b) GT: space not observed in the input frames
+Figure 11. Forecasts of </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>

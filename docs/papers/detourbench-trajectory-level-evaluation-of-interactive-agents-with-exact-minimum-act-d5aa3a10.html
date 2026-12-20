@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>DetourBench: Trajectory-Level Evaluation of Interactive Agents with Exact Minimum-Action Bounds</h1>
           <p class="hero-copy">Hanlin Tian, Sihan Zhu, Zhao Yang, Yuxiang Wang, Zhiquan Hu, Yu Mi, Hongquan Zhu, Qiufei Hu</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,255 @@
             <p>Benchmarks judge language-model agents mainly by whether they reach the correct final state, not by how they got there. Endpoint scoring cannot separate an agent that retrieved exactly the evidence a decision required from one that read most of the environment, nor an agent that never located the evidence from one t...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>DetourBench provides an exceptionally well-specified, mathematically grounded, and transparently validated approach to trajectory evaluation for language-model agents, with reproducible audit protocols and open-source artifacts.</p>
+      <p>The authors transparently document key limitations, including the hindsight advantage inherent in omniscient graph bounds, the dependence of semantic necessity on scenario authoring outside counterfactual-tested tasks, and the intentional selection of tasks to isolate cost and outcome variance.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-20T10:21:49.238847+00:00.</p>
+        <p>Coverage: 46967 of 46967 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Benchmarks judge language-model agents mainly by whether they reach the correct
+final state, not by how they got there. Endpoint scoring cannot separate an agent
+that retrieved exactly the evidence a decision required from one that read most of
+the environment, nor an agent that never located the evidence from one that stopped
+a single action short. Settling this needs a reference cost, and authored solutions
+establish only that a task is solvable, not that no shorter route exists.
+We present DetourBench, which constrains the environment until that minimum
+is computable. Each task is a finite, partially observable transition system with
+unit-cost accesses whose resources become globally addressable after discovery.
+Exhaustive search yields the full-information minimum action count Lo with a
+replayable witness; from graph-recoverable terminal states it also yields exact
+residual work RT </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>, which separates an episode that stopped one access short from
+one that wandered, while an irreversible wrong commitment is recorded as having
+no finite residual distance rather than assigned one. Success, attainment, resid-
+ual progress, and normalized detour are reported separately. Across 375 scored
+episodes — five model endpoints, 25 integrated tasks, three repeats — success
+ranges from 58.7% to 96.0% while conditional attainment ranges from 0.803 to
+0.890 and orders the models differently. Among recoverable failures, residual work
+separates near-complete trajectories from costly incompletion and from irreversible
+commitment. We open-source the instances, oracle witnesses, and evaluation
+harness at https://github.com/DatagridsAI/DetourBench.</blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Figure 1:Endpoint evaluation versus trajectory-aware measurement.Endpoint success conflates
+direct and circuitous successful trajectories and assigns the same outcome to recoverable near-misses
+and irreversible failures. DetourBench compares charged accesses with the full-information minimum
+Lo and computes residual work RT from recoverable terminal states, separating outcome, oracle-
+relative excess interaction, and residual-distance progress.
+under uniform access costs. We restrict each task to a finite transition system in which resources are
+partially observable but become globally addressable after discovery: once an identifier is revealed,
+the agent can invoke it directly without navigation or backtracking costs. Exhaustive search over
+the complete transition graph then computes the minimum number of charged accesses required for
+success, denotedL o, and produces a replayable </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>shortest-path witness.
+The same search supports failure-aware evaluation. For an unfinished episode whose terminal state
+remains graph-recoverable, it computes the exact residual work RT : the minimum number of further
+accesses needed for success. This allows success, oracle-relative attainment, normalized detour, and
+residual-distance progress to be reported separately. An irreversible wrong commitment is represented
+explicitly rather than assigned a finite residual distance. Lo is an offline optimum over the declared
+transition system, not the cost of an optimal policy under partial observability; §3 bounds what that
+leaves out.
+DetourBench applies this measurement contract to two complementary collections. TheControlled
+Mechanism Suiteholds graph structure, targets, and oracle bounds fixed while varying a local
+information cue. TheIntegrated Workflow Suitecombines multiple records, </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>constraints, and workflow
+actions in longer authored tasks. Both use the same transition semantics, solver, evaluator, and
+artifact-versioning protocol. Mechanical replay, provenance, necessity audits, pair diffs, and hash
+consistency gate which artifacts and trajectories may be reported.
+The measurement finds cases endpoint scoring cannot. On eight of twenty-five tasks every model
+succeeds on every repeat, so success separates nothing at all, and conditional attainment still spreads
+the models by 0.07 to 0.19 — three to nine times the variation across repeats of the same model. On
+the failing side, residual work tells a trajectory that stopped one access short from one that exhausted
+its budget far from the goal and from one that committed irreversibly — three situations a binary
+score records identically.
+Our contributions are:</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>An instance defines a finite action set, a deterministic transition functionδ, and states
+st = (Vt, Kt, zt),(1)
+where Vt is the set of accessed resources, Kt is the set of acquired credentials, and zt ∈
+{active,success,wrong} is the outcome state. Seed resources belong to V0. Each environment
+action a has a source σ(a), resource prerequisites RV (a), and credential prerequisites RK(a). While
+the task is active, the enabled actions are
+A(st) ={a:σ(a)∈V t, RV (a)⊆V t, RK(a)⊆K t}.(2)
+The agent observes only ot = Ω(st). Accessing a resource may reveal additional action identifiers or
+credentials. While zt = active, both Vt and Kt grow monotonically, and previously enabled actions
+remain available. Once an identifier has been revealed, it can be invoked directly; the environment
+has no current-location or backtracking cost.
+At model turn u, the agent may emit an ordered batch of candidate </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Let G be the set of success states. Exhaustive breadth-first search over the finite reachable state space
+computes
+Lo = minτ:s 0→G Cτ ,(4)
+where only charged accesses contribute to path cost. The search predecessor map yields a shortest
+successful trajectory τo, which is replayed under the same transition function used for model episodes.
+The graph, success conditions, oracle length, and replayable witness are frozen together. All admitted
+instances satisfyL o ≥1.
+For an episode ending in an active states T , residual work is
+RT =d ∗(sT ,G),(5)
+the minimum further charged accesses required for success. Resources and credentials are monotone,
+so nothing already enabled becomes unavailable, and the one-shot actions some instances declare are
+terminal: spending one leaves the active state rather than stranding the episode inside it. Every active
+terminal snapshot is therefore </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>graph-recoverable. Consequently,
+0≤R T ≤L o, C τ +R T ≥L o.(6)
+Successful episodes have RT = 0; no finite residual distance is assigned after an absorbing wrong
+commitment. Graph-recoverability refers to the transition system and does not imply sufficient
+remaining budget to execute the residual path.</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>LetS τ ∈ {0,1}indicate terminal success. For successful episodes, conditional attainment is
+Aτ =
+Lo/Cτ , S τ = 1,
+undefined, S τ = 0. (7)
+Thus, Aτ ∈(0,1] measures successful interaction relative to the full-information minimum. It is
+reported jointly with success rather than used as a stand-alone model score.
+For successful or active graph-recoverable episodes, we define
+Pτ = 1− RTLo ,NDR τ = Cτ +R T −L oLo .(8)
+Here Pτ ∈[0,1] is normalized residual-distance reduction, while NDRτ ≥0 is excess charged
+interaction relative to the offline optimum. For wrong-terminal episodes, RT , Pτ , and NDRτ are
+undefined; their frequency is reported separately.
+What an omniscient reference does and does not concede. Lo is computed by a searcher that
+knows the whole graph, so it is fair to ask whether NDR charges an agent for discovery no policy
+could avoid. The construction rule in §4 bounds how much </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Construction begins with source records rather than a prompt alone. A builder emits the resource and
+action graph, prerequisites, terminal conditions, and authored scenario facts. Source-derived content
+is linked to supporting spans, while authored overlays are labeled separately. A removal audit deletes
+each node on the oracle route and re-runs the exact search; for tasks 21–24 we also execute content
+counterfactuals that change one fact and check that the decision flips. Elsewhere semantic roles are
+documented, not executed (Appendix C).
+The solver computes Lo, generates a shortest-path witness, and replays it under the model-facing
+evaluator. Each released task ships its graph, initial state, task specification, source corpus, oracle,
+replayable witness, budget, verifier report, and freeze manifest, and every trajectory records the graph
+and oracle hashes it ran against.
+A controlled </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Every reported artifact passes four gates:mechanical validityrequires schema checks and witness
+replay;construct validityrequires source provenance, labeled overlays, and a structural removal
+audit, with documented semantic roles for most tasks and executed content counterfactuals for
+four (Appendix C);generation validitychecks uniqueness, answer degeneracy, and controlled-pair
+integrity; andartifact validityfreezes the graph, oracle, prompt, metric, evaluator, and budget, with
+the graph and oracle carrying cryptographic hashes that every trajectory records and every analysis
+re-checks before reporting.
+Development pilots identify malformed graphs, shortcut answers, ambiguous prompts, and evaluator
+defects. A repair creates a new artifact version and invalidates earlier trajectories. Because model
+behavior informed some revisions, freezing guarantees artifact consistency but does not </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The mechanism suite lets one variable move. Both arms share graph, targets, oracle bound, and
+correct answer, and the point-in-time view is an available action with its URL on the edge in each;
+only the seed sentence naming it is removed. We run 40 paired problems, four models, three repeats
+per arm: a balanced 4×40×3×2 = 960 -episode design, 120 episodes per model per arm; Table 1
+reports both arms.
+Across 160 pairs, removing the sentence drops view use by 63 points and success by 41, while raising
+out-of-scope reads by 2.9 per episode. In view use, 131 of the 160 model–problem pairs move toward
+the unsignposted arm, 27 do not move, and 2 move the other way. Successful episodes take longer
+routes: conditional attainment falls from 0.826 to 0.644 on Qwen and 0.794 to 0.629 on Claude. The
+endpoint was never withheld, only the sentence pointing at it.
+7</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 2: Results on the 25-task Integrated Workflow Suite (N= 375 ). Conditional attainment and
+RSR are averaged over successful episodes (best in bold; lower RSR is better). Model identifiers
+correspond to endpoints in Section 5.
+Model Episodes Successes Success rate Cond. attainment Succ. RSR
+Claude 7572 96.0% 0.8900.026
+Kimi 75 69 92.0% 0.8610.023
+DeepSeek 75 46 61.3% 0.8030.023
+Qwen 75 45 60.0% 0.806 0.040
+GLM 75 44 58.7% 0.836 0.034
+passk separates two failure modes pass@1 conflates: in the unsignposted arm deepseek-v3.2 holds
+38% under pass@1 but 8% under pass3, landing the answer occasionally rather than reliably, while
+claude-opus-4-8 falls less underpass 3, so its failures are a stable per-problem property.
+In the signposted arm 32 of the 40 problems pass above 70% against 13 in the unsignposted arm, so
+the signposted arm is near a ceiling for current models and the </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>intervention stays measurable because
+the other one is not.
+Because the intervention changes which episodes succeed, we also compare attainment only where
+both arms succeed: on the n= 176 model–problem–repeat pairs that succeed in both arms, drawn
+from 31 problems, withholding the signpost lowers conditional attainment from 0.763 to 0.637
+(∆ =−0.126 ; 95% problem-cluster bootstrap interval [−0.156,−0.099] , 20,000 resamples of
+problems with all their pairs, seed 20261107) and raises out-of-scope reads from 0.91 to 2.72.
+Averaged per problem, the decline holds on 23 of the 31 problems (t30 =−6.1).</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The Integrated Workflow Suite contains 25 versioned tasks: 20 frozen before review (tasks 1–20),
+four authored afterwards (tasks 21–24), and one run alongside tasks 1–20 but left out of their
+manifest (task 25). We evaluate five model endpoints (claude-opus-5, deepseek-v4-pro,
+qwen3.6-plus, glm-5.2, kimi-k3) attempting every task three times through a shared scaffold
+(25×5×3 = 375episodes).
+Fixed budgets are enforced without runtime unlocking. Infrastructure aborts were rerun; all valid,
+invalid, and duplicate accesses are charged. In this suite, all completions occurred through charged
+terminal accesses. All 375 runs carry cryptographic graph and oracle hashes; six tasks (17, 20, and
+21–24) ran under a later prompt revision (Appendix G). The task is the unit of comparison: repeats
+characterize within-task variability, not 75 independent samples.</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 2 reports endpoint success together with attainment and RSR on successful episodes. These
+conditional metrics should be read jointly with success because models need not succeed on the same
+tasks.
+Across models, 276 of 375 episodes succeed. Claude and Kimi obtain the highest success rates and
+conditional attainment. Among the remaining models, however, outcome and efficiency orderings
+differ: GLM has the lowest success rate but higher conditional attainment than DeepSeek and Qwen.
+This is a descriptive ranking reversal because conditional attainment is computed on model-specific
+successful subsets. Averaging per task rather than per episode keeps GLM above both (0.811 vs.
+0.793 for Qwen and 0.789 for DeepSeek). Restricting to the thirteen tasks solved by all models again
+puts GLM third (0.851 vs. 0.829 for Qwen and 0.824 for DeepSeek). Qwen and DeepSeek differ by
+at most 0.005 and </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Eight tasks—2, 3, 4, 5, 6, 14, 19, and 25—are solved in all three repeats by all five models. Their
+between-model attainment spreads range from 0.074 to 0.190. Because every episode succeeds, these
+differences cannot be attributed to unequal success counts.
+The widest is task 3 ( Lo = 15, spread 0.190), where mean accesses run from 17.0 to 21.7 across
+models. The extra cost is not repetition: the best and worst models both record RSR= 0.000 (zero
+repeats or invalid calls) yet differ in attainment by 0.189. RSR detects overt repeats; attainment also
+catches valid but unnecessary exploration (Appendix D). These tasks establish cost variation exists,
+not prevalence, as separation was a screening criterion.</blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Of the 375 scored episodes, 99 fail: 95 exhaust the access budget, two stop in a recoverable state, and
+two enter an absorbing wrong state. Table 5 (Appendix E) reports progress and NDR over the 97
+failures that remain active and recoverable. Wrong-terminal episodes are excluded because they have
+no finite residual distance.
+These columns are not a model comparison: the five models fail on largely disjoint task sets (Claude
+on 1 instance, Kimi on 4, DeepSeek on 13, GLM on 14, Qwen on 16). Across all 97 recoverable
+failures, progress ranges from well short of the goal to one access away, and the two absorbing
+commitments have no residual distance at all. On task 18 ( Lo = 20), six failures collapse to one
+binary score; our decomposition separates two that stopped one access from success, three that
+exhausted budget at 0.85–0.95 progress, and one absorbing commitment with no residual </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The 20-task manifest was frozen on August 28, 2026; model behavior informed authoring for eight
+tasks and replacement of two uninformative instances. Tasks 21–24 were authored after review; two
+of them (21 and 22) were revised after earlier model runs, and only the final revision, on which all five
+models were run, is reported. Task 25 was run with tasks 1–20 under the original prompt and passes
+the same screen, but was left out of the frozen manifest; we add it here. The 8/17 cost/outcome split
+reflects selection choices rather than prevalence. Retention rules, excluded candidates, and hashes are
+in Appendix B.</blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>DetourBench evaluates interactive agents through trajectory-level transition systems with provable
+minimum-action bounds Lo and exact residual work RT , preventing efficient success, exploratory
+success, recoverable near-misses, and irreversible error from collapsing into one score. Experiments
+confirm this distinction is practical: one withheld sentence moves the same model on the same task,
+eight tasks separate models purely by cost under 100% success, and binary failure scores decompose
+into near-complete, costly-incomplete, and irreversible cases.
+Four limitations bound this: model-informed screening reflects released suite properties rather than
+population prevalence; three repeats limit stochastic analysis; the omniscient oracle does not net
+out lookalike selection advantage; and exactness holds under authored semantics, whose semantic
+necessity is executed for only four tasks. </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>B Construction and selection audits
+Construction audits materially restricted which artifacts were eligible for analysis. The counts below
+are paired artifacts as they stood at audit time, before repair and freeze, and each pair is two renderings
+of one problem. Table 3 summarizes the principal findings and the corresponding corrective actions.
+Rejected artifacts remain available in the release but are not used to support the reported comparisons.
+Table 3: Summary of benchmark-construction audits.</blockquote></details></li><li><strong>Contribution clarity — pages 11–12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>ized before semantic compari-
+son.
+The formal 20-task evaluation set was selected after observing model behavior. Two instances that sep-
+arated the models by neither measure were replaced by tasks 1 and 14. A task was retained if models
+differed in empirical success rate or, when all models succeeded, if the between-model conditional-
+11
+Table 4: Task 3, exact oracle Lo = 15, three repeats per model. RSR counts invalid and duplicate
+accesses only.
+Model Mean charged Attainment RSR
+Claude 17.00.882 0.000
+Kimi 17.7 0.850 0.019
+Qwen 21.0 0.717 0.014
+DeepSeek 21.3 0.705 0.015
+GLM 21.70.693 0.000
+attainment spread was at least twice the mean within-model standard deviation across the three
+repeats. This rule and the excluded candidates are recorded in paper_selection_20.json.
+Tasks 21–24 were authored after review and did not pass through this screen; each separates the
+models by outcome. </blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Task 25 was evaluated in the same August runs as tasks 1–20 but is not in that
+manifest; it passes the screen by cost (attainment spread 0.074 against a mean within-model standard
+deviation of 0.020, ratio 3.8). Tasks 21–25 are released with their own frozen graphs, oracles, and
+hashes.
+C Necessity audits: what is checked
+Structural removal.For every task we delete each node on the oracle route (all edges into it and
+out of it) and re-run the exact search of Appendix I. Of the 314 such nodes across the 25 tasks,
+removing 309 leaves the target unreachable. The other five have substitutes: one section in task 1 (the
+bound rises from 9 to 10), three records in task 9 (bounds 13, 11, and 11), and one search page in task
+19 (bound unchanged at 16). This check shows that the route needs these nodes; it does not show that
+their content matters to the decision, because necessity is enforced </blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>through prerequisites.
+Executed content counterfactuals.Tasks 21–24 each ship a frozen necessity_audit.json
+in which a domain decision function is re-run on edited inputs. Each task runs four edits: change
+one key fact, change a relation or scope, remove a required piece of evidence, and, as a negative
+control, replace the distractor records. In all four tasks every edit gives the expected result, and an
+independent reference implementation agrees on the baseline and all four edits. In task 23 (customs
+ruling revocation), for example, the baseline determination is reliance protection at a 5.3% duty rate.
+Moving the entry date from 1993-04-15 to 1993-06-01, or setting good-faith reliance to false, changes
+it to the revocation tariff at 20.0%. Removing required evidence leaves no determination. Replacing
+the twelve distractor records leaves the baseline unchanged. These counterfactuals </blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>are authored edits
+to the inputs, not revised observations, and they cover a finite set of edits rather than every node.
+Documented roles.For tasks 8–20 the release records an authored semantic role for each evidence
+node or edge, without an executed content counterfactual; tasks 1–7 and 25 carry the structural
+check only. For these 21 tasks semantic necessity rests on the authored scenario, which is part of the
+limitation stated in Section 6.
+D Task 3, transitive policy check: per-model costs
+All five models solve task 3 on every repeat, so endpoint success assigns them the same score. Their
+charged accesses do not agree, and neither does what the extra accesses consist of (Table 4).
+The two models with an RSR of exactly zero are the most and least efficient on this task. Neither
+repeats an access or issues an invalid one, so a redundancy measure rates them identically, while </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -94,7 +333,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

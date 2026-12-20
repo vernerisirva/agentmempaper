@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../../index.html">Research feed</a> <a href="../../most-cited.html">Most cited</a> <a href="../../trending.html">Trending AI &amp; LLM</a> <a href="../../leaderboard.html">Popularity leaderboard</a> <a href="../../coverage.html">Coverage</a> <a href="../../archive.html">Archive</a> <a href="../../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment · <a href="../../papers/dynamical-memory-transformer-selective-recurrent-memories-with-constant-cost-attenti-5c9e299d.html">Current research card and receipt</a></p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>Dynamical Memory Transformer: Selective Recurrent Memories with Constant Cost Attention</h1>
           <p class="hero-copy">Yannis Bendi-Ouis, Xavier Hinaut</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,422 @@
             <p>Transformers retain an explicit history of the sequence, allowing attention to directly retrieve past representations. However, the size of the KV-Cache and the cost of a new token increase with the context length. State Space Models compress the past into a fixed-size recurrent state, at the cost of reduced address...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>This paper presents a complete, novel, and mathematically sound architectural variant. The experimental evaluation is exceptionally honest and extensive, providing balanced comparisons, extensive ablations, and clear negative results without inflated claims.</p>
+      <p>The authors clearly document DMT&#x27;s limitations, including quadratic scaling in memory unit count M for decoder attention, underperformance relative to Mamba in language generation, and training budget limits on larger models.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-20T10:13:35.632870+00:00.</p>
+        <p>Coverage: 127816 of 127816 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Transformers retain an explicit history of the sequence, allowing attention to directly retrieve
+past representations. However, the size of the KV-Cache and the cost of a new token increase
+with the context length. State Space Models compress the past into a fixed-size recurrent
+state, at the cost of reduced addressability. We present the Dynamical Memory Transformer
+(DMT), a hybrid architecture that separates sequence encoding from information reading.
+The encoder uses several memory units, each implemented by a dynamical system with a
+complex diagonal recurrent matrix. An input-dependent leak rate controls their updates. The
+decoder then uses attention to read and combine their outputs, without going through the
+token history. The formulation of the recurrence allows an associative scan withO(T )total
+work andO(logT )parallel depth, with fixed dimensions. During autoregressive </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>inference,
+the recurrent states and the convolution cache remain fixed in size. We compare DMT with
+Mamba and Transformer on cognitive and language modeling tasks, and show its strengths
+and limitations: DMT achieves the best results on several cognitive tasks and language
+modeling performance close to that of Transformer, but remains behind Mamba in language
+modeling. On selective copy, DMT also shows stronger length extrapolation than Mamba
+and Transformer. These results demonstrate that parallel dynamical memory units are a
+promising mechanism for retaining and using information over sequences.</blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Transformer (DMT)
+uses M memory units, each with its own recurrent parameters. At each step, an input-dependent leak rate
+controls the interpolation between the previous state and a candidate state. Together, these units serve as an
+encoder of the sequence. The decoder then uses attention to read and combine the resulting representations,
+rather than going through past tokens. In a functional sense, these states constitute working memory: a
+temporary representation of information useful for the current sequence.
+Our contributions are as follows:
+• a hybrid architecture that separates an encoder with selective memory units from an attention
+decoder, with a fixed-size memory medium during inference;
+• an exact formulation of the recurrence through associative scan, which distinguishes total work, the
+parallel depth of the algorithm and the limitations of the chunked implementation;
+• a </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Each unit has an independent input projectionWproj,m∈R D×D. The projection, RMS normalization and
+temporal convolution prepare the input used to update its state:
+zm,t = SiLU(ConvK(Wproj,mx1:t)t)(1)
+αm,t =σ(W α,mzm,t +bα,m)∈(0,1) N (2)
+The leak rateαm,t depends on the input and is computed for each element of the state. The learned vector
+λm∈C N contains the diagonal entries of the recurrent matrixWrec,m = diag(λm)∈C N×N. Its components
+are initialized on the unit circle, then their real and imaginary parts are trained without additional constraints.
+The update coefficients are
+am,t = (1−α m,t) +αm,t⊙λm (3)
+bm,t =α m,t⊙(W in,mzm,t)(4)
+whereW in,m∈C N×D. The recurrence is written as:
+hm,t =a m,t⊙hm,t−1 +bm,t (5)
+This update corresponds to an interpolation between the previous state and a candidate state that combines
+the new input and the transformation of the previous state by the </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Equation 5 allows online computation: the current state is obtained from the previous state and the current
+input. During training, however, the entire input sequence is known. To avoid a chain ofT sequential updates,
+we represent each transitionft(h) = at⊙h +bt by a pair(at,bt). Two successive steps can then be grouped
+into a new pair of the same size:
+(a1,b 1)⊗(a 2,b 2) = (a 2⊙a 1, a2⊙b 1 +b 2)(7)
+This operator corresponds to the composition of transitions and is associative. Their grouping can therefore
+be changed without changing the result. For three steps, both parenthesizations give
+(a3a2a1, a3a2b1 +a 3b2 +b 3)(8)
+where products are performed elementwise. However, temporal order must be preserved: the operator is
+generally not commutative. An associative prefix scan (Blelloch, 1990) allows transitions to be grouped into
+a tree and all statesht to be computed. With fixed </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>At timet, the outputs of the memory units are grouped intoSt∈R M×D. The first decoder block applies
+self-attention to theseM representations. For subsequent blocks, queries come from the output of the previous
+block, while keys and values still come from the encoder outputs. Each block includes attention with a
+residual connection, RMS normalization and a feedforward layer. AfterL blocks, theM representations are
+concatenated, projected into dimensionD, then transformed into logits to predict the next token.
+Attention thus allows the information retained by the different units to be read and combined. Its addressability
+concerns these representations, not the complete token history. If information has been erased from all states,
+the decoder can no longer retrieve it. The capacity of the encoder and the selection performed during updates
+therefore determine what the decoder can read.</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Experimental protocol.The two CogScale figures show results forbracket_matching, induction_heads,
+selective_copy, simple_copy and sorting_problem, at the small and medium difficulty levels.
+bracket_matching asks whether a bracket sequence is valid.induction_heads asks for the value asso-
+ciated with a key when that key appears a second time.simple_copy consists of reproducing a sequence after
+a delay, whileselective_copy asks for only the marked symbols to be reproduced. Finally,sorting_problem
+asks for symbols to be reordered according to the position indices provided in the input. The budgets studied
+are 1k, 10k and 100k parameters. Since we could not know which architecture would favor which configuration
+with which hyperparameters, we performed a grid search. Thus, for each architecture, each budget, each task
+and each difficulty, we train 500 models: 10 configurations, 5 learning </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>rates, 2 weight decays and 5 seeds
+ranging from 0 to 4. This gives a total of 45,000 models. Training uses Adam, batches of 10, a maximum of
+200 epochs and a patience of 10 epochs. The five tasks evaluate different operations on sequences.
+Task Difficulty Architecture Accuracy (%) Task Difficulty Architecture Accuracy (%)
+Bracket
+matching
+Small
+DMT88.20±9.55
+Induction
+heads
+Small
+DMT99.98±0.05
+Mamba72.40±12.20Mamba53.26±5.29
+Transformer60.20±10.80Transformer100.00±0.00
+Medium
+DMT98.14±0.15
+Medium
+DMT99.87±0.29
+Mamba98.44±0.71Mamba90.12±4.39
+Transformer93.96±3.41Transformer100.00±0.00
+Selectivecopy
+Small
+DMT57.80±28.37
+Simple
+copy
+Small
+DMT99.82±0.26
+Mamba57.56±13.87Mamba50.99±0.80
+Transformer39.96±15.12Transformer100.00±0.00
+Medium
+DMT98.68±2.40
+Medium
+DMT99.76±0.39
+Mamba93.53±6.17Mamba87.89±10.18
+Transformer85.82±14.51Transformer100.00±0.00
+Sorting
+problem
+Small
+DMT48.26±1.59
+Mamba61.24</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>±5.51
+Transformer100.00±0.00
+Medium
+DMT62.03±5.55
+Mamba95.55±5.40
+Transformer100.00±0.00
+Table 2: Results averaged over 5 seeds for the best configuration obtained through grid search. The reported
+score is mean accuracy in % and its standard deviation. The best score for each task, difficulty and architecture
+is shown in bold.
+Results.Table 2 presents, for each task, difficulty, architecture, budget and hyperparameter, the configura-
+tion achieving the best mean accuracy over five seeds. On tasks such asinduction_heads and simple_copy,
+DMT achieves performance close to that of Transformer with accuracy above 99% at both difficulty levels.
+Forselective_copy, it achieves the best mean, particularly atmedium difficulty, with98.68%, compared
+with93 .53%for Mamba and85.82%for Transformer. For thebracket_matching task, DMT outperforms
+both other architectures atsmall difficulty and is very </blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Experimental protocol.After studying performance on CogScale, we sought to determine whether the
+learned dynamics could be used on sequences longer than those seen during training. For this purpose, we
+selected theselective_copy task, which requires retaining ten relevant symbols within a sequence, then
+reproducing them. We train each architecture with approximately 100k parameters on five seeds ranging
+from 0 to 4, for a total of 15 models. Training sequences have a length of 256, corresponding to 277 tokens
+once control and response symbols are added. Each training run uses Adam for 25000 steps, with a new
+7
+batch of 64 examples generated at each step. We then evaluate these same models, without further training,
+on sequences with lengths ranging from 64 to 262144. For each example, we measure the error on the ten
+tokens to predict and exact-match accuracy, which equals 1 only if all </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>ten answers are correct. For sequences
+of length 2048 or less, the number of test examples per seed is 2048. Beyond this length, the number of
+examples progressively decreases to 16. To process these sequences, DMT and Mamba traverse the entire
+sequence while maintaining their recurrent state. Transformer, in contrast, has a sliding context window of
+277 tokens, allowing it to see only the end of the sequence when making its prediction.
+Results.Figure 3 presents the evolution of performance as length increases. When the test length matches
+the training length, median performance is close to 100% for all models. DMT and Mamba then maintain a
+median token-level error below 1% up to length 1024. Beyond this, DMT maintains a consistently lower
+error than Mamba until the two meet at length 65,536. We can therefore observe that, on this task, DMT
+manages to retain information over a greater </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Experimental protocol.We then sought to understand what the memory units encode and whether
+they learn to specialize. For this purpose, we use the CogScalecross_situation task atmedium difficulty.
+Each sample contains a sentence that successively describes two situations, and the model must perform
+multi-label classification over 28 binary classes indicating the presence of an object, its color and its position.
+Some words can be ambiguous, as is the case for &quot;orange&quot;, which can be an object or a color. Two different
+words can indicate the same class to predict, as is the case for &quot;centre&quot; and &quot;milieu&quot;, which indicate the same
+position. Each of these words is labeled according to its role in the sentence asObjects,Colors,Positions,
+RelationsorGrammar.
+To conduct this experiment, we trained the same DMT configuration with 4 memory units and 111,312
+parameters on 5 seeds (0 to 4). Each </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>agnostic to their position, their roles can switch from one seed to another. For this
+reason, we aligned the units based on their prediction profiles. Finally, we sought to measure the importance
+of each memory unit for the model and their redundancy. For this purpose, we ablated these units, compared
+the similarity of their final states and observed the mean attention score assigned by the decoder to each unit.
+Results.The five models achieve a mean exact-match accuracy of99.08%± 0.70%on the test set. DMT
+therefore correctly learns thecross_situationtask with four memory units.
+Figure 4 shows the mean leak rate of each unit and its mean variation for each word. We can observe that
+unit U1 is the only one interested inPositions. Objects and colors are more shared across the other units,
+although we can note thatU4 seems to specialize more inRelationsandGrammar, and U3 </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Experimental protocol.To evaluate DMT for small-scale text generation, we started with the Tiny
+Shakespeare dataset. The model must learn to predict the next character from a vocabulary of 65 characters,
+with a context length of 64. The complete dataset contains just over 1.1M characters, or just over 17k
+samples once divided into windows. Samples are not shuffled and are split as follows: 85% for training, 5%
+for validation and 10% for testing. The recurrent state is reset between samples. We compare the three
+architectures with approximately 300k parameters and an arbitrary configuration (based on the literature
+for Mamba and Transformer). To find their training hyperparameters, we perform a grid search over six
+learning rates and four weight decays, with ten seeds ranging from 0 to 9. This represents 720 trained models.
+Training uses AdamW, one H100 GPU, a batch of 64, a learning </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>rate with cosine decay and early stopping.
+We will first compare the learning curves of DMT, Mamba and Transformer, then their performance as a
+function of the number of epochs.
+Results.For each architecture, we retained the learning rate/weight decay combination with the best
+mean validation accuracy. Figure 7 presents the evolution of training loss, validation loss and validation
+accuracy for the ten selected seeds of each architecture. All three architectures learn the task, but Mamba
+and Transformer generally achieve a lower validation loss than DMT: 1.56 for Mamba and Transformer versus
+1.61 for DMT, with mean test accuracy of 51.1% for Mamba, 50.6% for Transformer and 50.1% for DMT.
+We can also note that, depending on the model, early stopping is triggered sooner or later. Thus, Mamba
+reaches convergence very quickly, in approximately 20 epochs, while DMT requires approximately 45 </blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Experimental protocol.We then evaluated the three architectures on TinyStories, with approximately
+10M parameters and next-token prediction. We use a byte-level BPE tokenizer, which we trained ourselves
+with a vocabulary of 2048 tokens, and windows of 256 tokens on 1% of the training set. The dataset
+contains a total of nearly 2.1M samples of 256 tokens; the first 98% of samples form the training set, the
+next 1% the validation set and the remaining 1% the test set. The latter two therefore each represent nearly
+21,000 samples. Training uses AdamW, four H100 GPUs, a batch of 256, a learning rate with cosine decay,
+cross-entropy and early stopping. Validation is performed every 500 samples. For each model, test perplexity
+is computed by taking the exponential of its test loss; we then average perplexities across seeds. Unlike the
+CogScale experiment, here we separated the hyperparameter </blockquote></details></li><li><strong>Contribution clarity — pages 14–15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>10 compares the best configuration obtained for each architecture, with the validation results
+of each seed and their mean test perplexity. DMTc21 achieves a mean perplexity of 4.29, compared with
+3.60 for Mambac58 and 4.02 for Transformerc45. Their best mean validation losses are 1.47, 1.29 and 1.40,
+respectively. Despite the configuration search, DMT therefore remains behind the other two architectures on
+TinyStories, and Mamba achieves by far the best results.
+14
+0 1 2 3 4
+Seed
+1.300
+1.325
+1.350
+1.375
+1.400
+1.425
+1.450
+1.475Best validation loss (seeds 0–4, ↓)
+DMT c21 Mamba c58 Transformer c45
+DMT Mamba Transformer0
+1
+2
+3
+4T est perplexity (seeds 0–4, ↓)
+4.297
+3.609
+4.028
+Figure 10: Comparison of the best configuration obtained for each architecture. Left: the best validation loss
+for each seed from 0 to 4. Right: mean test perplexity and its mean standard deviation over the 5 seeds.</blockquote></details></li><li><strong>Contribution clarity — page 15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Experimental protocol.To study scaling to a larger size, we trained the architectures on OpenWebText
+with a target budget of approximately 125M parameters. As explained in Section 3, our memory units in
+DMT approximate the actual state value by interpolation between the previous state and the candidate state
+(through the leak rate). As described by Equation(5), this interpolation is less precise than the solution
+used by Mamba, which aims to compute the actual state value if time were continuous, rather than an
+approximation. In this experiment, in addition to DMT, Mamba and Transformer, we wanted to evaluate
+another hybrid solution inspired by DMT, where we apply attention to memories implemented by Mamba
+SSMs. Overall, the resulting architecture is very similar to DMT, with the main difference being how the
+state update is computed. In the figures and text below, we will call this </blockquote></details></li><li><strong>Contribution clarity — page 15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>here, performed over a single epoch.
+For each architecture studied, we present its learning curve, final validation loss, final validation perplexity
+and next-token prediction accuracy on the 49 test shards. We also evaluate these architectures zero-shot
+on the WikiText-2, LAMBADA OpenAI, PIQA, ARC-Easy, HellaSwag, OpenBookQA and SciQ language
+benchmarks. For multiple-choice tasks, we measure accuracy by choosing the answer with the highest total
+log-likelihood, then the one obtained after normalizing by answer length.
+Results.Figure 11 presents the results of the four runs. As with the TinyStories results, Mamba achieves
+by far the best validation loss, at 3.00, a validation perplexity of 20.15 and a test accuracy of 42.37%. DMT
+ranks last, slightly behind Transformer, with a validation loss of 3.52, a perplexity of 33.93 and an accuracy
+of 36.54%. The most interesting score comes from </blockquote></details></li><li><strong>Contribution clarity — pages 15–16</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Transba, which very slightly beats Transformer, with
+1The reason is as follows: the run reached its maximum 20-hour allocation, and we did not have the resources to resume it.
+However, DMT had not finished learning. That said, the gain over the last 51 shards would certainly not have exceeded 0.02
+validation loss points.
+15
+a validation loss of 3.35 versus 3.38, a perplexity of 28.64 versus 29.27 and an accuracy of 38.89% versus
+38.63%. That said, since Transba has 20% more parameters than its competitors, this gain is too small to
+place it above Transformer. Thus, in this comparison, the DMT architecture and its Transba variant remain
+behind the two reference architectures, Mamba and Transformer.
+DMT MambaTransformerTransba
+0
+1
+2
+3
+4Loss
+3.52
+3.00
+3.38 3.35
+(a) Validation loss
+DMT MambaTransformerTransba
+0
+10
+20
+30
+40Perplexity
+33.93
+20.15
+29.27 28.64
+(b) Validation perplexity
+DMT </blockquote></details></li><li><strong>Contribution clarity — page 16</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>training does
+not drop like the other architectures, accumulating a delay that it eventually catches up with by crossing
+DMT&#x27;s curve around 3B tokens and progressively approaching Transba. If training had been performed on
+more data, Transformer would certainly have ended up surpassing Transba. However, it should be noted that
+the instability observed for Transformer (and, by extension, DMT) may be related to a poor selection of
+training hyperparameters for this dataset.
+DMT MambaTransformerTransba
+0
+20
+40
+60
+80
+100Word perplexity
+89.8
+41.3
+61.2
+74.4
+(a) WikiText-2
+DMT MambaTransformerTransba
+0
+5
+10
+15
+20
+25
+30Last-word accuracy (%)
+5.6
+28.3
+18.1
+12.9
+(b) LAMBADA
+DMT MambaTransformerTransba
+102
+103
+Last-word perplexity
+1272
+51
+242
+407
+(c) LAMBADA
+Figure 12: Zero-shot evaluation of the models obtained after training on OpenWebText on the WikiText-2
+and LAMBADA OpenAI language </blockquote></details></li><li><strong>Contribution clarity — pages 16–17</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>benchmarks.
+Figure 12 presents the results obtained on the WikiText-2 (Merity et al., 2017) language modeling benchmark,
+which evaluates the prediction of text from Wikipedia articles, and LAMBADA (Paperno et al., 2016), which
+asks for the last word of a narrative passage to be predicted. For WikiText-2, we measure perplexity: the
+16
+lower it is, the better the model predicts the text. For LAMBADA, we measure perplexity and the accuracy
+of the word to predict. We observe that Mamba retains first place. In particular, we note that despite worse
+scores than Transba during training, Transformer takes second place on these benchmarks, well ahead of
+Transba and well behind Mamba. It therefore seems to have learned to generalize much better to data whose
+distribution is not part of training. Finally, as could be expected from the training results, DMT ranks last
+on both tasks. It seems less </blockquote></details></li><li><strong>Contribution clarity — page 17</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>margin. Surprisingly, DMT achieves relatively good scores, regularly in
+second place behind Mamba, as is the case for PIQA (tied with Transba), ARC-Easy and OpenBookQA.
+In contrast, when information must be retrieved from a passage, as with SciQ, it ranks last. We also note,
+surprisingly, that Transformer does not particularly excel on these tasks, regularly ranking last. Transba has
+a fairly varied profile, between DMT and Transformer. Thus, although DMT&#x27;s training on OpenWebText did
+not lead to generalization as advanced as the other architectures, it nevertheless produced enough factual
+knowledge to achieve respectable scores on PIQA, ARC-Easy and OpenBookQA.
+0 20 40 60 80
+DMT
+Mamba
+Transformer
+Transba
+PIQA
+0 20 40 60 80
+DMT
+Mamba
+Transformer
+Transba
+ARC-Easy
+0 20 40 60 80
+DMT
+Mamba
+Transformer
+Transba
+HellaSwag
+0 20 40 60 80
+DMT
+Mamba
+Transformer
+Transba
+OpenBookQA
+0 20 40 60 </blockquote></details></li><li><strong>Contribution clarity — pages 17–18</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Experimental protocol.We then measured the architectures&#x27; memory and time costs during training,
+initial context processing and autoregressive inference. We measure GPU time, peak allocated hardware
+memory and the size of the memory medium retained between two steps. We use DMT c21, Mamba c58
+17
+and Transformer c45, which we previously selected on TinyStories validation. We add DMT c05, the fastest
+of the 60 configurations we tested, and DMT c03, the one that maximizes the number of units and their
+dimension. In this way, we study DMT with different configurations. For this test, we use one H100 80 GB
+GPU, random weights and tokens, in FP32/complex64. We progressively test seven lengths, from 128 to
+8192 tokens. Training includes the forward pass, cross-entropy, backpropagation, clipping and AdamW, with
+a batch of 4. Initial context processing uses the entire sequence with a batch of 1. </blockquote></details></li><li><strong>Contribution clarity — page 19</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the time taken to generate a token and the size of the state used (recurrent state
+or KV-cache) as a function of sequence length. DMT clearly wins on both plots. First in latency, at
+approximately 1.6 ms per token for DMT c21, compared with 5.0 ms for Mamba and 3.9 ms for Transformer.
+And in its constant hardware memory cost of 68 KB for DMT c21, compared with approximately 1000KB,
+also constant, for Mamba and a growing, consistently higher cost for Transformer.
+128 256 512 1k 2k 4k 8k
+Sequence length (tokens)
+2
+3
+4
+5GPU time (ms)
+(a) Time per token generated
+128 256 512 1k 2k 4k 8k
+Sequence length (tokens)
+102
+103
+104
+105
+State size (KiB)
+(b) State size after prefill
+DMT c21 DMT c05 (low cost) DMT c03 (wide) Mamba c58 Transformer c45
+Figure 16: Time to generate a token during autoregressive inference, with a batch of 4 (left), and size of the
+recurrent state or KV-cache after initial </blockquote></details></li><li><strong>Contribution clarity — page 19</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Experimental protocol.To measure the role of the different DMT c21 modules, we remove the adaptive
+leak rate, temporal convolution and attention, separately and then simultaneously. Removing the adaptive
+leak rate amounts to using a fixed, learned leak rate. For attention, we retain the feedforward layers that
+follow the QKV attention layers. Thus, while the DMT c21 decoder initially had 4 layers composed of an
+attention layer followed by a feedforward layer, in this experiment it has only 4 feedforward layers. The
+removed weights are not reallocated elsewhere in the model. Thus, removing the adaptive leak rate removes
+5,120 parameters, convolution 20,480 and attention 1,638,400 out of a total of 10,851,792 parameters. The
+seven variants are trained on three seeds (0 to 2) for 5 epochs, then compared with the first five epochs of the
+corresponding complete runs.
+19</blockquote></details></li><li><strong>Contribution clarity — page 20</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Results.Figure 17 shows that all variants perform worse than the corresponding complete variant. That
+said, not all modules seem to have the same value. Indeed, while the adaptive leak rate does not seem to
+greatly affect validation loss, which goes from 1.47 to 1.48, convolution seems to play a major role, with
+validation loss going from 1.47 to 1.59. Yet it represents only 0.2% of the model&#x27;s parameters. We now come
+to one of the most interesting results of this work: the contribution of attention in this model. While we can
+observe that removing this module significantly increases validation loss, from 1.47 to 1.52, we must also
+note that we removed 1,638,000 parameters from the model, or more than 16% of it. Thus, proportionally,
+attention does not seem to play an important role in DMT. However, it is the layer that requires the most
+computation as the number of memory unitsM grows, </blockquote></details></li><li><strong>Contribution clarity — page 21</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>What the experiments show.The experiments show that several recurrent memory units in parallel can
+encode a sequence and allow next-token prediction, while retaining a fixed-size state during inference. DMT
+is able to learn different cognitive tasks, shows activity that differs across its memory units and can extend
+learned rules beyond the training length. Our language modeling experiments show that this organization also
+works at different scales, from a few hundred thousand to approximately 125 million parameters. Nevertheless,
+these results do not place DMT ahead of the reference architectures: Mamba achieves by far the best language
+modeling results. That said, although slightly inferior, DMT competes closely with Transformer, while having
+fixed incremental complexity thanks to its fixed-size memory and logarithmic parallel depth in sequence
+length thanks to the associative </blockquote></details></li><li><strong>Contribution clarity — page 21</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>necessary
+with 8 memory units, we think it may prove useful as the number of memory units increases. Indeed, a
+leak rate of 0 over several time steps can freeze a unit&#x27;s state over a long period. We therefore think that,
+in addition to allowing dynamic selectivity, this mechanism may allow better information retention. That
+said, when the number of memory units is relatively small, it becomes very difficult to freeze units, since
+this reduces the state capacity available for subsequent incoming information. Unexpectedly, attention also
+seems superfluous. Yet, for only 16% of the studied configuration&#x27;s weights, it accounts for nearly 40% of the
+computation. Future experiments should therefore replace these attention layers with other mechanisms, less
+costly thanM 2 attention. Although more suitable solutions must exist, the most straightforward would be
+21</blockquote></details></li><li><strong>Contribution clarity — page 22</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We proposed Dynamical Memory Transformer (DMT), a hybrid architecture inspired by Reservoir Computing
+and Transformers that combines several memory units with an attention decoder. These units are adaptive
+dynamical systems that encode the sequence in parallel. By applying attention to their outputs rather than
+to past tokens, we obtain attention whose cost does not depend on context length. The associative scan
+allows state computations to be parallelized along the temporal dimension, while autoregressive inference
+retains a fixed-size state and a constant cost per new token. The experiments show that this architecture
+can learn different cognitive tasks and model language at several scales. DMT achieves results competitive
+with those of Transformer, without surpassing it in text modeling. Mamba retains a clear advantage in
+most comparisons. Nevertheless, DMT shows an interesting </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +488,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

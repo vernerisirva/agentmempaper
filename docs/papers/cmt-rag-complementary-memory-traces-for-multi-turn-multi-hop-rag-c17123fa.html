@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment · Awaiting second AI review</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>CMT-RAG: Complementary Memory Traces for Multi-turn Multi-hop RAG</h1>
           <p class="hero-copy">Lang Zhou, Yingjian Chen, Shuxuan Li, Kun-Yu Lin, Zhilin Zhao</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,551 @@
             <p>Multi-turn information-seeking conversations require both multi-hop reasoning and long-range dependency tracking across turns. However, existing RAG systems typically represent conversational memory as raw dialogue history, rewritten queries, or unstructured summaries, making it difficult to recover the specific pri...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>The first scientific assessment is complete; the independent second assessment is pending, so no promotion decision exists yet.</p>
-      <p>No promotion without an independent second assessment.</p>
+      <h2>Passed AI screen</h2>
+      <p>The manuscript presents a scoped contribution with rigorous experimental controls, thorough ablation studies, and robust out-of-domain transfer evaluation. Leakage controls and baseline comparisons are detailed carefully.</p>
+      <p>The authors explicitly acknowledge limitations regarding dependency and decomposition error propagation across turns, as well as evaluating sensitivity across hyperparameters.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: full_text.</p>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
         <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
-        <p>Assessed: 2026-12-18T18:44:30.629712+00:00.</p>
+        <p>Assessed: 2026-12-20T10:15:05.523104+00:00.</p>
         <p>Coverage: 83254 of 83254 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
-        <ul></ul>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Multi-turn information-seeking conversations
+require both multi-hop reasoning and long-
+range dependency tracking across turns. How-
+ever, existing RAG systems typically represent
+conversational memory as raw dialogue his-
+tory, rewritten queries, or unstructured sum-
+maries, making it difficult to recover the spe-
+cific prior reasoning steps and evidence re-
+quired for follow-up queries. Our key in-
+sight is to align conversational memory with
+retrieval by representing dialogue context as
+sub-question-level reasoning traces. Building
+on this insight, we introduceMuMu-QA, a
+benchmark for multi-turn multi-hop RAG with
+explicit cross-turn sub-question dependency an-
+notations, andCMT-RAG, a complementary
+memory framework for this setting. At each
+turn, CMT-RAG employs a state-space trace
+generator to incorporate recent conversational
+context and decompose the current query into
+structured </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>on
+earlier traces. After answer-reference resolution,
+fresh evidence is retrieved for each sub-question,
+and the draft is completed by attaching the corre-
+sponding paragraph identifiers. Dependency links
+access prerequisite DAG nodes, while trace key-
+words retrieve an additional historical trace through
+lexical matching. The reader transiently combines
+the accessed historical evidence with the freshly
+retrieved evidence. After answering, the completed
+trace and its sub-answer are appended to the DAG.
+The recurrent state thus maintains local discourse
+continuity, while the trace DAG preserves explicit
+long-range dependencies and reusable evidence.
+The downstream reader remains stateless, receiving
+only the resolved sub-question and its assembled
+evidence.
+To study this problem directly, we introduce
+MuMu-QA, a benchmark that reorganizes multi-
+hop questions into multi-turn dialogues </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>MuMu-QA instantiates this formulation as a bench-
+mark for multi-turn multi-hop RAG. Existing multi-
+turn C-RAG benchmarks supervise standalone-
+query rewriting or turn-level answers (Ali et al.,
+2026; Cheng et al., 2025; Katsis et al., 2025),
+without annotating dependencies at sub-question
+granularity. We constructMuMu-QAfrom
+MuSiQue (Trivedi et al., 2022), using its sub-
+question decompositions, intermediate answers,
+and supporting paragraphs to derive supervision
+for trace generation.
+As illustrated in Figure 2, dialogues are synthe-
+sized using two operators.Sub-question Relocation
+moves a sub-question from a multi-hop question
+into a separate turn and rewrites the remaining ques-
+tion as a follow-up that depends on the relocated
+answer.Graph Splicinglinks two reasoning chains
+through a shared bridge answer: a seed turn first
+resolves the bridge entity, and a later turn contin-
+ues </blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The trace generator is trained with curriculum-
+based supervised fine-tuning under progressively
+longer conversational contexts, followed by DPO
+to align generated traces with downstream retrieval
+and question answering.
+Three-stage curriculum.Supervised training
+follows a three-stage curriculum. Stage 1 trains on
+single-turn examples to learn the trace syntax and
+basic decomposition structure. Stage 2 introduces
+short multi-turn dialogues, and Stage 3 further ex-
+tends training to longer dialogues. Throughout all
+4
+stages, the primary objective is the autoregressive
+language modeling loss Llm over the linearized
+gold trace sequence. For a training instancex 1:T ,
+Llm =−
+T∑︂
+t=1
+logp θ(xt |x &lt;t).(7)
+Later stages progressively increase dialogue length
+and cross-turn dependency density, while replaying
+earlier-stage examples to preserve the basic trace
+representation.
+DPO training.The DPO </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>stage samples mul-
+tiple candidate traces per turn from the long-
+dialogue model and executes them through the
+fixed retrieval–reader pipeline. Candidate traces
+are ranked using a composite reward combining
+final-answer F1 (Ffinal) and matched sub-answer
+F1 (Fsub):
+R(τ;c) =F final(τ) +γF sub(τ),(8)
+where c denotes the current dialogue context for
+the policy. Ffinal is computed between the reader&#x27;s
+final answer induced by candidate trace τ and the
+ground truth, while Fsub averages intermediate sub-
+answer F1 over lexically matched generated and
+reference sub-questions. Invalid traces are filtered
+after pair construction rather than rewarded explic-
+itly. Preference pairs are formed from sufficiently
+separated high- and low-reward traces, and DPO
+trains the trace generator to assign higher probabil-
+ity to preferred traces than rejected ones under the
+frozen long-dialogue SFT reference </blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>reasoning
+5
+Reader Method Top-k ⋆ Avg. Paras. EM↑(%) F1↑(%) GoldCtx↑(%)
+Qwen3-32B
+Direct C-RAG 20 20 35.66 48.81 88.42
+Direct C-RAG (With Thinking Mode) 20 20 38.23 50.20 88.42
+ReAct (Yao et al., 2023) 20 20 23.70 37.80 90.70
+Self-Ask (Press et al., 2023) 20 20 27.90 38.50 84.00
+HippoRAG (Gutiérrez et al., 2024) 20 20 28.17 40.49 72.15
+SuRe (Kim et al., 2024) 20 20 30.30 43.00 89.70
+Adaptive-RAG (Jeong et al., 2024) 20 20 30.30 43.70 88.50
+IRCoT (Trivedi et al., 2023) 20 20 33.10 46.20 88.80
+ChatQA (Liu et al., 2024b) 20 20 34.93 47.19 86.14
+ConvSearch-R1 (Zhu et al., 2025a) 20 20 33.39 47.9693.38
+RQ-RAG (Chan et al., 2024) 5 14.72 28.05 38.82 77.95
+RQ-RAG† 5 14.72 31.26 42.34 77.95
+ChainRAG† (Zhu et al., 2025b) 20 21.76 35.54 48.72 83.88
+LogicRAG† (Chen et al., 2026) 20 26.83 37.32 51.69 82.28
+RLTST (Fan et al., 2023) 20 20 32.20 44.70 89.60
+StructuredDDP (Chi and Rudnicky, 2022) 20 20 </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>36.30 50.80 85.60
+CMT-RAG (ours) 5 14.15 39.21 53.83 86.30
+Oracle traces 5 15.31 41.85 55.87 87.01
+Llama-3.3-70B-Instruct
+IRCoT (Trivedi et al., 2023) 20 20 37.27 48.72 88.77
+StructuredDDP (Chi and Rudnicky, 2022) 20 20 37.81 49.31 85.56
+ConvSearch-R1 (Zhu et al., 2025a) 20 20 40.57 52.5793.88
+LogicRAG† (Chen et al., 2026) 20 32.13 39.29 53.15 80.39
+Direct C-RAG 20 20 40.62 53.70 88.42
+CMT-RAG (ours) 5 16.83 44.68 57.51 85.53
+Oracle traces 5 15.70 47.07 60.66 88.71
+Table 1: Main results on the MuMu-QA long-dialogue test split. All non-oracle systems use DRAGON retrieval.
+Top-k⋆ is selected from k∈ {5,10,20}by F1 for each baseline. Avg. Paras. denotes the mean number of unique
+paragraphs in the reader context per turn after deduplication, and GoldCtx the mean recall of gold supporting
+paragraphs. † denotes replaying the accumulated question–answer history before answer generation. Oracle </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We evaluate on the MuMu-QA long-dialogue test
+set (548 dialogues, 5,396 turns) with Qwen3-
+32B (Qwen Team, 2025) and Llama-3.3-70B-
+Instruct (Llama Team, 2024) as stateless readers.
+The two CMT-RAG variants share the same SFT
+checkpoint, while each uses a DPO adapter trained
+from preference pairs generated with the corre-
+sponding reader. This protocol evaluates compati-
+bility with two readers rather than zero-shot reader
+swapping. At inference, CMT-RAG carries the
+SSM state across turns, retrieves fresh paragraphs
+with DRAGON (Lin et al., 2023) from resolved
+sub-questions, and uses trace keywords for long-
+range DAG lookup.
+Table 1 shows that the iterative baselines do not
+surpass Direct C-RAG under the shared evalua-
+tion protocol. ConvSearch-R1 obtains the highest
+GoldCtx recall without attaining the highest an-
+swer accuracy. CMT-RAG achieves the best non-
+oracle EM/F1 with </blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Qwen3-32B (39.21/53.83) and
+Llama-3.3-70B-Instruct (44.68/57.51). Relative to
+Direct C-RAG, the gains are 5.02 F1 and 3.55 EM
+with Qwen and 3.81 F1 and 4.06 EM with Llama.
+These gains are obtained with fewer paragraphs
+per turn than the 20 used by Direct C-RAG. CMT-
+RAG does not attain the highest GoldCtx recall,
+6
+so the improvement cannot be explained by better
+supporting-paragraph retrieval alone. We attribute
+this to how evidence is consumed. Most baselines
+feed the reader a single pool of up to 20 mixed para-
+graphs retrieved for an unresolved query, forcing
+it to resolve references and filter distractors in one
+call. CMT-RAG instead decomposes each turn into
+reference-resolved sub-questions, each answered
+over its own focused evidence, reducing both ref-
+erential ambiguity and multi-hop distraction. Or-
+acle traces add 2.04 F1 with Qwen and 3.15 F1
+with Llama, quantifying the </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To isolate the contributions of the CMT frame-
+work and the trained trace generator, we compare
+three settings. (1) A control setting that performs
+reader-based query decomposition without con-
+structing memory traces or modeling explicit cross-
+turn dependencies. (2) A CMT-only setting that
+introduces the complete trace-management frame-
+work but uses the reader, instead of a trained SSM,
+to generate trace drafts. (3) The full CMT-RAG
+model, in which the trace drafts are generated by
+the SFT+DPO-trained trace generator.
+Components Qwen3-32B Llama-3.3-70B-It
+CMT L. Gen. MP EM↑(%) F1↑(%) MP EM↑(%) F1↑(%)
+✕ ✕9.80 35.54 47.23 9.88 39.51 51.80
+✓ ✕12.32 36.27 49.13 12.73 42.14 54.94
+✓ ✓14.1539.21 53.8316.8344.68 57.51
+Table 2: Contributions of CMT execution and the
+learned trace generator (L. Gen.). CMT performs trace
+construction, persistence, and DAG lookup. When L.
+Gen. is disabled, the </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>reader generates trace drafts. MP
+denotes the mean number of unique paragraphs pro-
+vided to the reader per turn.
+Table 2 separates the gain from complementary
+memory traces and the learned generator. With
+reader-generated traces, enabling CMT raises F1
+by 1.90 points for Qwen and 3.14 F1-points for
+Llama. Replacing reader-generated drafts with the
+trained SSM trace generator yields a further 4.70
+and 2.57 F1-point gain, respectively. Although
+CMT and the trained trace generator increase the
+average number of retrieved paragraphs, the con-
+sistent improvements in EM and F1 indicate that
+the additional evidence is effectively utilized rather
+than introducing distracting context.
+6–11 12–28 33–67
+Dialogue length (turns)
+43
+46
+49
+52
+55F1
+54.67
+52.82
+51.19
+54.53
+52.79
+49.6349.97
+48.45
+45.87
+ultra-long split
+CMT-RAG w/o DAG w/o SSM state carry-over
+Figure 4: Ablation of the two complementary </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We conduct an ablation study to evaluate the
+two complementary memory components of CMT-
+RAG under the same Qwen3-32B setup as Table 1,
+and extend evaluation to the MuMu-QA ultra-long
+split (33–67 turns) to test length generalization be-
+yond training.
+Figure 4 reports F1 across three length regimes:
+6–11, 12–28, and 33–67 turns. Disabling cross-turn
+SSM state carry-over lowers F1 by 4.70, 4.37, and
+5.32 points across the three bins, confirming that
+the recurrent state acts as an always-on local mem-
+ory channel across all lengths. By contrast,w/o
+DAGablates only the keyword-based long-range
+evidence lookup beyond the 10-turn recency win-
+dow, while retaining explicit dependency resolu-
+tion. This lookup is triggered on only 6.6% of
+sub-question steps in 6–28 turn dialogues, where
+removing it changes F1 by merely 0.14 and 0.03
+points. In 33–67 turn ultra-long dialogues, the trig-
+ger </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>rate rises to 64.3%, and removing it lowers
+F1 by 1.56 points. Together, these profiles ver-
+ify a clean division of labor: recurrent SSM state
+sustains local discourse continuity throughout the
+dialogue, while persistent DAG lookup activates
+on demand to recover distant evidence in extended
+sessions.</blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We further evaluate a Transformer-based variant of
+CMT-RAG by replacing the original SSM back-
+bone with Pythia-2.8B (Biderman et al., 2023),
+whose parameter scale is comparable to that of
+the original Mamba2-2.7B backbone. We train the
+model on MuMu-QA using the same curriculum
+SFT and DPO procedure as the SSM-based counter-
+part. The resulting model serves as the decomposer
+7
+and produces the same structured trace format de-
+scribed in Section 3.1.
+Model Group EM↑(%) F1↑(%) Avg. Paras. E2E Time↓(s)
+Trans. SFT39.64 53.5413.37 1.36
+SSM SFT 39.16 53.42 13.79 0.57
+Trans. +DPO39.8153.32 13.38 1.57
+SSM +DPO 39.21 53.83 14.15 0.82
+Table 3: Comparison of SSM- and Transformer-based
+trace generators on the MuMu-QA long-dialogue test
+set using Qwen3-32B as the reader. The SSM and Trans-
+former are instantiated with Mamba-2-2.7B and Pythia-
+2.8B, respectively. E2E time (s/turn) includes </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>decompo-
+sition, retrieval, and reader inference.
+As shown in Table 3, the SSM and Transformer
+decomposers achieve comparable answer quality
+under both training settings, with F1 differing by at
+most 0.51 points (e.g., 53.83 vs. 53.32 after DPO).
+The SSM, however, requires substantially less ob-
+served end-to-end time, 0.57 vs. 1.36 seconds per
+turn under SFT and 0.82 vs. 1.57 seconds after
+DPO, corresponding to approximately 2.4× and
+1.9× speedups, respectively. We attribute this gap
+to the fact that the Transformer decomposer re-
+plays the accumulated dialogue history at each turn,
+whereas the SSM carries a fixed-size recurrent state
+and processes only the current query.</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We further evaluate transfer on two multi-turn con-
+versational benchmarks, RECOR (Ali et al., 2026)
+and MTRAG (Katsis et al., 2025) (a benchmark
+of naturally occurring, human-authored multi-turn
+dialogues), as well as the single-turn multi-hop QA
+benchmark 2WikiMultiHopQA (Ho et al., 2020),
+using Qwen3-32B as the reader. All methods re-
+trieve over full domain corpora on RECOR and
+MTRAG (366,479 passages across four domains)
+and a merged benchmark-level corpus on 2Wiki-
+MultiHopQA; all baselines adopt a top-k=20
+retrieval budget, whereas CMT-RAG keeps its
+top-k=5 setting with DRAGON (Lin et al., 2023)
+and no external reranking. We report F1, BLEU-1,
+and ROUGE-L across dialogue turns on RECOR
+and MTRAG, and EM and token-level F1 on 2Wiki-
+MultiHopQA.
+Table 4 compares CMT-RAG with the strongest
+implemented representative from each baseline
+family. Across both multi-turn benchmarks, </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>CMT-
+RAG achieves the best results on all reported accu-
+racy metrics despite using a smaller per-query re-
+trieval budget (top-k=5 vs. top-k=20), demonstrat-
+ing that complementary memory traces generalize
+beyond MuMu-QA, especially to the natural hu-
+man conversations of MTRAG (33.48% F1, +1.31
+over Direct C-RAG). On single-turn 2WikiMul-
+tiHopQA, CMT-RAG also remains competitive,
+achieving the second-best EM and F1. Although
+LogicRAG attains slightly stronger accuracy on
+2WikiMultiHopQA, it relies on multiple iterative
+LLM calls, incurring substantially higher end-to-
+end runtime overhead across all three benchmarks.
+By contrast, CMT-RAG delegates conversational
+parsing and memory management to a lightweight
+SSM trace generator, achieving a substantially bet-
+ter accuracy–efficiency trade-off while remaining
+competitive on single-turn multi-hop QA.</blockquote></details></li><li><strong>Contribution clarity — pages 8–9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>30.40 23.43 933 32.17 26.62 24.00 1203 28.42 34.08 358
+CMT-RAG (ours) 36.67 33.78 25.90 2506 33.48 28.10 24.47 3686 35.00 41.26 430
+Table 4: Results on RECOR, MTRAG, and 2WikiMultiHopQA with Qwen3-32B. All methods retrieve from full
+benchmark-level corpora; all baselines follow a top-k=20 retrieval setting, whereas CMT-RAG retainstop-k=5
+per sub-question. We report reference-based token-level F1, BLEU-1, and ROUGE-L on RECOR and MTRAG;
+EM and token-level F1 on 2WikiMultiHopQA. E2E time (ms) includes reasoning, passage retrieval, and reader
+inference, averaged over dialogue turns.
+8
+mulation (Wu et al., 2022; Anantha et al., 2021).
+ChatQA (Liu et al., 2024b) encodes conversational
+context for retrieval, and ConvGQR (Mo et al.,
+2023) and ConvSearch-R1 (Zhu et al., 2025a) re-
+formulate context-dependent turns into standalone
+queries. These approaches effectively resolve local
+ambiguity and </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>CMT-RAG relies on accurate sub-question decom-
+position and dependency prediction. Errors in trace
+generation may propagate across turns, affecting
+subsequent dependency resolution and evidence
+reuse. Future work will focus on improving the
+robustness of trace generation.</blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>MuMu-QA is synthesized in two stages. First, the
+graph operations construct sub-question nodes, in-
+termediate answers, dependency edges, and evi-
+dence annotations directly from the MuSiQue rea-
+soning graphs. Second, an LLM realizes the re-
+sulting graph fragments as natural conversational
+questions while preserving the underlying reason-
+ing structure. Long- and ultra-long dialogues are
+subsequently obtained by interleaving synthesized
+sessions and globally remapping trace identifiers,
+dependencies, and trace-level paragraph identi-
+fiers. The subsequent interleaving and identifier-
+remapping stages require no additional LLM calls.
+Graph synthesis.MuMu-QA uses two comple-
+mentary graph-level synthesis operations.Sub-
+question Relocationrelocates an independently
+answerable sub-question between dialogue turns to
+transform an in-turn dependency into a cross-turn
+dependency. The </blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>affected questions are rewritten
+accordingly while preserving the remaining reason-
+ing graph and paragraph supervision.Graph Splic-
+ingchains multiple MuSiQue reasoning graphs by
+making a follow-up graph depend on an interme-
+diate answer established in an earlier turn. For
+each follow-up, we retain the minimal subgraph
+required to derive its final answer and reconnect
+the selected entry node to the preceding trace. A
+teacher LLM then rewrites the selected reasoning
+graph into a natural conversational question, while
+all intermediate answers, dependency relations, and
+supporting-evidence annotations are inherited di-
+rectly from the underlying MuSiQue graphs.
+LLM-based question realization.Only the
+reader-facing turn questions are generated by an
+LLM. All sub-question nodes, intermediate an-
+swers, dependency edges, and evidence annota-
+tions are deterministically inherited from the </blockquote></details></li><li><strong>Contribution clarity — page 15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We partition dialogues by grouped supporting-
+document titles and bridge entities rather than syn-
+thesized dialogue identifiers, preventing train and
+development splits from sharing nearly identical
+evidence configurations or intermediate answers
+under different surface forms. Supporting para-
+graphs inherited from MuSiQue serve as the gold
+evidence annotations. Table 6 summarizes the re-
+sulting dataset statistics. For each split, we report
+the dialogue count, total turns, and the minimum–
+maximum ranges of turns per dialogue (Turns/di-
+alogue), global sub-questions (SubQ), and cross-
+turn dependency edges (X-Edge), while Avg. SQ
+and Avg. X-E report the corresponding unweighted
+per-dialogue averages of global sub-questions and
+cross-turn edges. Here, X-Edge counts individual
+dependency links from a current-turn sub-question
+to prerequisite sub-questions introduced in earlier
+turns.
+An </blockquote></details></li><li><strong>Contribution clarity — page 15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>additional integrity audit found no overlap
+between the final short-dialogue train and devel-
+opment partitions in dialogue identifiers, source
+MuSiQue identifiers, exact normalized tuples of
+source question, answer, ordered decomposition,
+and dependency annotations, normalized final-step
+signatures, or exact question–answer pairs. Only
+three cross-split turn pairs exceeded a lexical Jac-
+card threshold of 0.82; these pairs used similar sur-
+face templates but differed in resolved antecedents
+and supporting evidence, and none matched under
+the exact decomposition–dependency signature.</blockquote></details></li><li><strong>Contribution clarity — page 17</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>1
+Batch / accumulation 4 / 1 1 / 8 1 / 8 1 / 1
+LoRA rank /α16 / 32 8 / 16 8 / 16 8 / 16
+LoRA dropout 0.05 0.10 0.10 0.00
+DPOβ– – – 0.05
+AdamW weight decay 0.05 0.05 0.05 0.01
+Training arithmetic FP16 FP16 FP16 FP32
+Table 8: Training configuration of the SSM trace gener-
+ator used for the reported results. Training-item counts
+denote single-turn examples, dialogue sessions, or of-
+fline preference pairs. Stage 3 continues training from
+the Stage 2 LoRA adapter.
+Unless otherwise specified, all SFT stages use
+AdamW with gradient clipping (maximum norm
+1.0), a linear warmup over the first 5% of optimiza-
+tion steps followed by linear learning-rate decay,
+and random seed 42.
+Preference Optimization.Preference pairs are
+constructed from the selected Stage-3 SFT policy.
+All candidate traces and preference pairs are gen-
+erated exclusively from the long-dialogue training
+split; no dialogue from </blockquote></details></li><li><strong>Contribution clarity — page 17</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the long-dialogue develop-
+ment split or the ultra-long test split is used for
+candidate sampling, reward computation, pair con-
+struction, or DPO training. For each training dia-
+logue turn with context c, we sample four candi-
+date traces using temperature 1.0 and top-k sam-
+pling (k= 40 ). Each candidate trace τ is executed
+through the fixed retrieval–reader pipeline and as-
+signed the reward
+R(τ;c) =F final(τ) +γF sub(τ).(9)
+where Ffinal is the final-answer F1 and Fsub is the
+average intermediate sub-answer F1 over lexically
+matched sub-questions, matched greedily to the
+reference decomposition using a minimum token-
+level F1 threshold of 0.55. Preference pairs are
+formed from the highest- and lowest-reward candi-
+dates whenever their reward difference is at least</blockquote></details></li><li><strong>Contribution clarity — page 17</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Protocol.The DPO reward in Equation 9 com-
+bines final-answer F1, Ffinal, with an auxiliary
+matched sub-question score, Fsub, weighted by
+γ. We select γ by maximizing final-answer F1
+on the MuMu-QA long-dialogue development
+split using our primary reader, Qwen3-32B. This
+procedure selects γ= 0.2 , and we directly transfer
+this value to the Llama-3.3-70B-Instruct main DPO
+experiment without an additional sweep.
+Controlled comparison.Starting from the
+same Stage-3 SFT checkpoint, we reuse the
+same candidate-trace pool sampled from the
+long-dialogue training split across γ∈
+{0,0.2,0.4,0.6,0.8,1.0} . At each value of γ, we
+recompute the composite rewards and rebuild the
+preference pairs using the same ranking proce-
+dure, reward-margin threshold, and validity fil-
+ters. We hold the optimizer configuration, DPO
+epoch count, and evaluation settings fixed across
+the sweep. Varying γ can change </blockquote></details></li><li><strong>Contribution clarity — pages 17–18</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>candidate rank-
+ings and which pairs satisfy the reward margin, so
+the resulting preference sets can differ in size and
+composition. Each configuration is evaluated on
+the same 3,974 development turns.
+17
+Results.As shown in Figure 6, Qwen achieves
+its highest observed development F1 of 57.65% at
+γ= 0.2 , compared with 57.22% at γ= 0 , and
+likewise attains its highest observed development
+EM of 46.88% at γ= 0.2 (versus 46.58% at γ=
+0). Across the sweep, F1 ranges from 57.22% to
+57.65%, and all paired 95% bootstrap confidence
+intervals for F1 differences relative to γ= 0.2
+include zero, indicating robustness across moderate
+values ofγ.
+C Inference and Evaluation</blockquote></details></li><li><strong>Contribution clarity — page 19</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>49.70
+StructuredDDP (Chi and Rudnicky, 2022) 20 20.00 32.10 46.50 20.00 34.50 44.60
+IRCoT (Trivedi et al., 2023) 20 19.98 30.70 42.50 19.98 33.00 43.60
+LogicRAG (Chen et al., 2026) 20 28.18 33.54 47.38 34.91 38.09 50.61
+CMT-RAG (ours) 518.90 37.80 51.19 19.43 40.97 52.75
+Table 9: Results on the MuMu-QA ultra-long test set (200 dialogues, 10,586 turns).</blockquote></details></li><li><strong>Contribution clarity — page 20</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>CMT-RAG configuration.For CMT-RAG and
+the Oracle-trace variant, the local DRAGON re-
+trieval depth is fixed at klocal = 5 per resolved
+sub-question in all MuMu-QA experiments; no
+development-set tuning is performed. Since each
+turn may generate multiple sub-questions and re-
+trieval calls, the total retrieval budget depends on
+both klocal and the number of generated traces. We
+therefore report Avg. Paras. as the realized reader-
+context size instead of comparing nominal per-call
+kacross methods.
+Baseline retrieval-depth selection.For baseline
+methods only, we evaluate k∈ {5,10,20} and re-
+port the configuration with the highest final-answer
+F1 on the long-dialogue development split. This
+procedure reports the best observed development-
+set retrieval configuration for each baseline and
+is not applied to CMT-RAG or the Oracle-trace
+variant. For clarity, the superscript ⋆ in the </blockquote></details></li><li><strong>Contribution clarity — page 20</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We evaluate on three corpus-level RAG bench-
+marks: RECOR (Ali et al., 2026), MTRAG (Katsis
+et al., 2025), and 2WikiMultiHopQA (Ho et al.,
+2020). RECOR is a conversational retrieval bench-
+mark comprising 707 multi-turn conversations and
+2,971 evaluation turns across 11 domains, where
+each turn requires resolving dialogue context be-
+fore retrieving supporting evidence. MTRAG is a
+benchmark of naturally occurring, human-authored
+multi-turn dialogues comprising 110 conversations
+and 842 evaluation turns across four domains
+(ClapNQ, Cloud, FiQA, and Govt). 2WikiMul-
+tiHopQA contains 12,576 single-turn development
+questions covering bridge, comparison, composi-
+tional, and inference reasoning over two to four
+Wikipedia documents.
+For all three benchmarks, every method retrieves
+from a shared corpus rather than an example-
+specific context pool. For RECOR and MTRAG,
+we directly use the </blockquote></details></li><li><strong>Contribution clarity — page 20</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To evaluate length extrapolation, we further com-
+pare CMT-RAG against representative conversa-
+tional and multi-hop RAG baselines on the MuMu-
+QA ultra-long test set (33–67 turns). Following the
+long-dialogue setting, all baselines retrieve up to
+20 passages, while CMT-RAG retrieves five para-
+graphs per resolved sub-question with at most one
+additional trace from the DAG.
+As shown in Table 9, CMT-RAG consistently
+achieves the best EM and F1 with both Qwen3 and
+Llama-3.3, while still using fewer retrieved para-
+graphs than all baselines (particularly compared
+with iterative LogicRAG). Notably, CMT-RAG&#x27;s
+average paragraph count increases relative to the
+long-dialogue split (e.g., from 14.15 to 18.90 on
+Qwen3, and from 16.83 to 19.43 on Llama-3.3).
+Although DAG retrieval remains capped at at most
+one added dependency per sub-question outside the
+10-turn recency window, ultra-long </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>

@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../../index.html">Research feed</a> <a href="../../most-cited.html">Most cited</a> <a href="../../trending.html">Trending AI &amp; LLM</a> <a href="../../leaderboard.html">Popularity leaderboard</a> <a href="../../coverage.html">Coverage</a> <a href="../../archive.html">Archive</a> <a href="../../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment · <a href="../../papers/acct-asymmetric-cross-llm-context-transfer-9b195808.html">Current research card and receipt</a></p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>ACCT: Asymmetric Cross-LLM Context Transfer</h1>
           <p class="hero-copy">Yuzhe Liu, Haolin Tian, Tonghan Wang</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,504 @@
             <p>In real-world deployments, large language model (LLM) systems are increasingly evolving from single-model invocation toward heterogeneous deployments in which different models are dynamically invoked for inference. When the same context is reused across models, however, each newly selected target model typically has...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The work presents a rigorous, well-scoped, and technically sound solution to context state transfer in heterogeneous LLM systems. Claims are supported by robust experiments across diverse models and benchmarks with solid baseline comparisons, rigorous component ablations, and detailed reproducibility specifications.</p>
+      <p>The authors explicitly delineate limitations, observing degraded performance when size asymmetry is large (such as Qwen3 14B to 4B) and showing task-dependent retention where complex multi-hop reasoning suffers more under sparse state compression than open-domain QA.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-20T10:17:45.776935+00:00.</p>
+        <p>Coverage: 77353 of 77353 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>In real-world deployments, large language model (LLM) systems are increas-
+ingly evolving from single-model invocation toward heterogeneous deployments
+in which different models are dynamically invoked for inference. When the same
+context is reused across models, however, each newly selected target model typi-
+cally has to process it again, repeatedly incurring substantial computational costs.
+Therefore, we propose ACCT (Asymmetric Cross-LLM Context Transfer), which
+targets KV cache transfer between models of different scales within the same
+model family. ACCT transforms the KV cache produced by a source model into
+sparse KV states that can be directly consumed by a target model, thereby en-
+abling cross-model reuse of context computation and decoupling context compu-
+tation from downstream inference. ACCT consists of three lightweight compo-
+nents: the Cartographer identifies </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>query-relevant context tokens for each target
+layer and KV head; the Allocator determines how many context tokens each tar-
+get layer and KV head retains under a shared total KV budget; and the Compiler
+transforms selected source KV into sparse target KV . The target model can there-
+fore perform inference using the transferred KV without reprocessing the origi-
+nal context. We evaluate ACCT in two complementary settings comprising five
+general-capability benchmarks and six highly context-dependent tasks. Experi-
+ments show that ACCT matches or exceeds the target model&#x27;s original inference
+performance even when reducing the KV cache size by 75%. At a context length
+of∼19K tokens, ACCT&#x27;s KV conversion achieves a6.5–21.2×speedup over tar-
+get context prefill. These results demonstrate the feasibility of transferring context
+computation across models under a limited KV budget.</blockquote></details></li><li><strong>Contribution clarity — pages 2–3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>ACCT converts context representations already computed by a source model into sparse target KV ,
+allowing the target model to answer queries without re-encoding the full context.
+2
+Lightweight Transfer InterfaceACCT ： Asymmetric Cross-model Context Transfer
+Cartographer Allocator
+Compiler
+Source Model
+Target Model
+Autoregressive
+Generation
+Transferred Sparse
+Context KV
+Native Query &amp;
+Generated KV
+Attention layers
+Selected Context Positions for
+Compilation Answer
+Context
+Rank Context
+Positions for
+Each Target
+KV Head
+Allocate Per-Head
+Capacity under a
+Global BudgetContext &amp; Query
+Hidden states &amp;
+Source KV
+encode
+Selection-conditioned
+Residual Refinement
+Bridge + Neural
+Residual
+Source Hidden States
+&amp; Source KV
+Sparse Target KV
+Figure 1: ACCT combines Cartographer selection, Allocator budgeting, and Compiler conversion
+to transfer source KV into sparse target KV for inference </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Consider frozen source and target modelsF S, FT from the same model family, with a contextc
+containingNtokens and a queryqcontainingQtokens. The source model processes the con-
+catenated context and query to obtain final-layer context and query hidden statesH c, Hq, selected
+intermediate-layer context states{H (r)c }r∈R, and context KV .Rindexes the selected source inter-
+mediate layers. The target hasL T layers andH T KV heads per layer, each storingd T -dimensional
+keys and values. We call KV headhin layerℓa target unitp= (ℓ, h), givingP=L T HT units.
+We collectively call the three modules that convert source representations into sparse target KV the
+transfer interface: Cartographer scores context tokens for each unit using context and query infor-
+mation; Allocator assigns retention capacities under a global budget (the total number of tokens
+allowed across all target units) and </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Target units may need different amounts of context, which uniform allocation under a fixed budget
+cannot accommodate. Allocator therefore learns a capacity for each unit, a trainable parameter
+controlling its retention count, and determines the retained tokens based on Cartographer&#x27;s ranking.
+To prevent context immediately preceding the query from being entirely discarded by ranking or ca-
+pacity competition, each unit reserves the finalτcontext tokens and allocates the remaining capacity
+to earlier context, and the prefix containsN−τtokens. Given retention ratioρ, the budget allows an
+average ofk= max(τ,⌈ρN⌉)context tokens per target unit, including the reserved tail.⌈·⌉rounds
+upward. Subtracting the reservedP τfrom total capacityP kleaves a global budget ofP(k−τ)for
+the prefix. Allocation must respect both prefix length and the total budget. Letαp be unitp&#x27;s learned
+capacity andb p </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The retained setI p determines which context tokens supply KV to target unitp, but their source
+KV cannot be used directly by the target model. Compiler therefore converts selected source KV
+into target KV , using final-layer statesH c and three selected intermediate-layer states{H (r)c }r∈R
+for context-dependent corrections. For each target unit, Bridge applies a linear transformation with
+bias to the selected tokens&#x27; source KV from a predetermined source layer and KV head, producing
+K Bp,i, VBp,i. A correction network predicts context-dependent corrections∆K p,i,∆V p,i based on the
+context. Adding them gives the result:
+bKp,i =K Bp,i + ∆Kp,i, bVp,i =V Bp,i + ∆Vp,i.(4)
+The correction network reads the final-layer source statesH c and the three selected intermediate-
+layer state sequences{H (r)c }r∈R, sharing the context computation and each selected token&#x27;s repre-
+sentation across </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We train the three components in stages. We first learn scoring and allocation with target-native
+KV , which is keys and values produced by the target itself when encoding context. We then fix
+the retained token sets and train Compiler to convert the selected source representations into the
+corresponding target KV . Only the transfer interface is updated in these stages, leaving the source
+and the target model intact.
+Scoring: learn to rank by the effect of token removal.To retain useful tokens, our supervision
+reflects the effect of discarding them. We remove a context token&#x27;s key and value while keeping
+the target model&#x27;s query vectors and the remaining keys and values fixed, then renormalize the
+remaining attention weights. A larger change in the attention output indicates a more important
+token. We collect this change at the query end and on subsequent tokens generated by the target </blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>for
+supervision, aggregating it per KV head as deletion utilityu p,i.
+4
+To train Cartographer before learning the Allocator, we temporarily assign equal retention capacity
+to every target unit. Within each unit, we rank prefix tokens by deletion utility; the boundary between
+the last retained token and the first discarded token defines the retention cutoff. Tokens on opposite
+sides of the retention cutoff often have similar deletion utilities, making them the hardest cases
+for the Cartographer to distinguish. We therefore sample training pairs near the retention cutoff.
+LetPdenote these pairs, each containing a higher-utility tokeniand a lower-utility tokeni ′, with
+up,i &gt; up,i′. The ranking loss encouragesS p,i &gt; Sp,i′. For clarity, we present the loss without score
+normalization; the implemented normalization and pair-sampling scheme are detailed in Appendix
+B.1:
+Lrank =− 1|P| </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>X(p,i,i′)∈P logσ(S p,i −S p,i′).(6)
+Allocation: learn to use limited capacity to support answer prediction.We then freeze Cartogra-
+pher and adjust capacity preferences using the target&#x27;s prediction of training answers. With the target
+model frozen, we optimize the capacity preferences to increase the probability of the next correct
+answer token given the preceding correct answer tokens and target-native KV of the context. Letα
+denote the capacity preferences of all target units, and letI(α) = (I p(α))Pp=1 denote their retained
+token-index sets. The cacheC T (c)|I(α) contains each unit&#x27;s target-native KV at its retained indices.
+Letybe the correct answer containing|y|tokens, withy j denoting tokenjandy &lt;j the preceding
+correct answer tokens;p T denotes the target model&#x27;s prediction probability. The allocation loss is
+Lalloc =− 1|y|
+|y|−1X
+j=0
+logp T
 
-        <ul></ul>
+yj |q, y&lt;j;C T </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(c)|I(α)
+
+.(7)
+Since rounding and discrete token selection are non-differentiable, to learnα, we introduce a soft-
+gate threshold that varies continuously with capacityb p, andb p is differentiable with respect to the
+capacity preferencesα. Therefore, gradients from the answer-prediction loss pass through the soft
+gates tob p, and then, by the chain rule, toα, updating the capacity preferences. The correct answer
+yis not provided to Cartographer or Allocator. Implementation details are given in Appendix C.
+Conversion: learn to transform KV .We fix the retained token sets, fit Bridge using paired source
+and target-native KV for the same tokens, then freeze Bridge and train the correction network so that
+the converted KV approximates the corresponding target-native KV . Converted KV should match
+native KV and support similar attention and predictions, motivating losses at three levels. </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>At the
+representation level,L K,norm compares the converted and target-native key vectors after root-mean-
+square normalization, whileL K,scale compares the logarithms of their root-mean-square magni-
+tudes.L V compares the directions and lengths of the converted and target-native value vectors. At
+the attention level,L K,attn compares attention distributions with target query vectors fixed and the
+selected target-native context keys replaced by their converted counterparts. At the prediction level,
+Lbeh compares the target model&#x27;s next-token distributions when the same query tokens are pro-
+cessed with the selected target-native KV and the converted KV . The query states are recomputed
+under each cache. The total loss is
+Lcomp =L K,norm + 10−4LK,scale +L K,attn +L V +L beh.(8)
+Normalization, distribution comparisons, and numerical stabilizers are detailed in Appendix B.</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Models and datasets.We evaluate bidirectional transfer between Qwen3-4B and Qwen3-8B,
+Llama-3.2-3B and Llama-3.1-8B, and Qwen2.5-7B and Qwen2.5-32B, yielding six directed set-
+tings. Each pair shares a token-to-ID mapping and uses the target tokenizer and prompts.
+Evaluation covers five general-capability benchmarks (HellaSwag, Winogrande, MMLU, PIQA, and
+WikiText2) and six context-dependent tasks (SearchQA, TriviaQA, BoolQ, RACE, WikiHop, and
+PubMedQA). We use 500 examples each from WikiText2 and PubMedQA and 1,000 from each
+remaining dataset, yielding the same fixed set of 10,000 evaluation examples for every direction.
+Comparison setup.We evaluate the reasoning performance supported by transferred states when
+the target does not re-encode the context, together with the computational cost of constructing these
+states. Target Full provides a task-performance reference by processing the </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>complete context na-
+tively, whereas ACCT supports target inference through cross-model state transfer. We assess this
+process in terms of both task performance and state-construction latency. DroidSpeak requires mod-
+els with the same architecture, whereas C2C relies on the target model&#x27;s own context prefill; neither
+directly satisfies our cross-scale setting without target-side context re-encoding, so we exclude them
+from the main-table comparison.
+Training setup.We train a separate interface for each transfer direction while keeping both source
+and target models frozen. Main experiments use4×compression, retaining approximately one
+quarter of target context KV slots under the budget rule in Section 3, including the most recent
+32 positions. The Cartographer and Allocator use 5,000 SearchQA training examples; the Compiler
+uses a fixed subset of 500 for four epochs. Training schedules, </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>model sources, and interface capacity
+rules are provided in Supplementary Material D–E.
+Evaluation metrics.We report token-level F1 for SearchQA and TriviaQA, PPL computed from
+mean token negative log-likelihood for WikiText2, and accuracy for the remaining tasks. General
+multiple-choice tasks use candidate-answer likelihoods; dataset sources and evaluation details ap-
+pear in Appendix G. F1 and accuracy are reported as percentages (higher is better); PPL is reported
+on its original scale (lower is better). For efficiency, we compare KV state-conversion latency with
+native target context prefill latency; the measurement protocol is given in Appendix K.</blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Longer contexts amplify reuse gains.Figure 2 shows faster state conversion in all six directions at
+every measured length. Speedups increase from1.5–8.6×on the shortest contexts (approximately
+1K tokens) to6.5–21.2×on the longest (approximately 19K tokens), where conversion requires only
+4.7–15.3%of target prefill time. Target prefill processes every context token through the full target
+network, whereas ACCT constructs target states from existing source representations using shared
+lightweight computation. Conversion latency grows more slowly with context length, making the
+savings from avoiding target re-encoding increasingly pronounced.
+6
+0 5k 10k 15k 20k
+0
+0.5
+1
+1.5
+2
+2.5
+Qwen3 4B → 8B
+0 5k 10k 15k 20k
+0
+0.5
+1
+1.5
+2
+2.5
+Llama 3B → 8B
+0 5k 10k 15k 20k
+0
+2
+4
+6
+8
+Qwen2.5 7B → 32B
+0 5k 10k 15k 20k
+0
+0.5
+1
+1.5
+2
+2.5
+Qwen3 8B → 4B
+0 5k 10k 15k 20k
+0
+0.5
+1
+1.5
+2
+2.5
+Llama 8B → 3B
+0 5k 10k </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 1: Task performance of ACCT at4×compression versus Target Full, which uses the target
+model&#x27;s full context KV . Even with 4×compression (75% reduction in the global cache usage) and
+up to 95.3% reduction in prefilling time, our method can outperform full target KV on several tasks.
+F1 and accuracy are percentages (higher is better); PPL is lower-is-better. Bold marks improvements
+over Target Full. Relative is ACCT/Target Full for F1 and accuracy, and Target Full/ACCT for PPL.
+General capability Context-dependent tasks
+Model pair Method
+Hella
+Swag
+Wino
+grande MMLU PIQA
+Wiki
+Text2
+Search
+QA
+Trivia
+QA BoolQ RACE WikiHop
+PubMed
+QA
+Acc. Acc. Acc. Acc. PPL↓F1 F1 Acc. Acc. Acc. Acc.
+Qwen3
+4B→8B
+Target Full 39.70 58.50 59.70 73.20 32.91 46.65 50.48 86.30 87.60 49.60 48.80
+ACCT 33.20 51.5065.7073.1025.94 67.07 66.3161.90 63.50 36.50 </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>40.20
+Relative0.84×0.88×1.10×1.00×1.27×1.44×1.31×0.72×0.72×0.74×0.82×
+Qwen3
+8B→4B
+Target Full 37.10 51.00 63.60 69.20 81.29 38.56 37.68 84.00 87.10 45.80 34.00
+ACCT 36.9051.3058.20 69.00 98.9250.33 54.5160.20 66.30 32.5049.60
+Relative0.99×1.01×0.92×1.00×0.82×1.31×1.45×0.72×0.76×0.71×1.46×
+Llama
+3B→8B
+Target Full 54.60 49.10 58.60 77.40 7.21 63.44 78.71 82.00 68.30 37.90 70.00
+ACCT 27.0050.1041.90 69.30 64.9166.8869.71 63.50 46.20 18.60 53.60
+Relative0.49×1.02×0.72×0.90×0.11×1.05×0.89×0.77×0.68×0.49×0.77×
+Llama
+8B→3B
+Target Full 50.20 49.30 45.20 73.80 9.04 37.96 69.50 69.00 57.60 29.60 66.00
+ACCT 27.0050.5033.00 68.70 65.3654.0056.45 42.60 32.20 16.80 33.20
+Relative0.54×1.02×0.73×0.93×0.14×1.42×0.81×0.62×0.56×0.57×0.50×
+Qwen2.5
+7B→32B
+Target Full 61.10 57.80 72.40 80.30 5.83 44.05 34.10 85.30 93.90 50.00 57.00
+ACCT 29.60 50.10 64.60 70.20 26.2446.4733.58 56.60 57.50 25.40 </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>47.00
+Relative0.48×0.87×0.89×0.87×0.22×1.05×0.98×0.66×0.61×0.51×0.82×
+Qwen2.5
+32B→7B
+Target Full 57.00 51.80 54.30 76.80 8.40 46.63 41.15 84.60 85.30 33.00 64.60
+ACCT 38.50 49.30 50.90 69.10 26.35 22.35 25.48 63.00 47.30 18.50 54.80
+Relative0.68×0.95×0.94×0.90×0.32×0.48×0.62×0.74×0.55×0.56×0.85×
+Table 2: Task performance of bidirectional Qwen3 4B↔8B transfer at1×and2×compression,
+compared with the4×setting used in the previous experiments. ACCT supports target inference at
+different compression ratios and outperforms full retention on multiple tasks with fewer KV states.
+Model pair Compression
+Hella
+Swag
+Wino
+grande MMLU PIQA
+Wiki
+Text2
+Search
+QA
+Trivia
+QA BoolQ RACE WikiHop
+PubMed
+QA
+Acc. Acc. Acc. Acc. PPL↓F1 F1 Acc. Acc. Acc. Acc.
+Qwen3
+4B→8B
+1×38.60 51.40 55.80 70.90 23.26 38.54 47.03 77.80 69.40 35.10 45.60
+2×36.80 53.10 62.70 73.20 22.16 67.59 74.92 70.30 71.10 39.10 27.60
+4×33.20 </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>51.50 65.70 73.10 25.94 67.07 66.31 61.90 63.50 36.50 40.20
+Qwen3
+8B→4B
+1×37.40 50.50 44.70 69.30 60.74 12.54 14.11 68.00 56.00 4.80 48.40
+2×32.80 52.50 53.60 70.10 142.09 61.54 57.65 62.60 66.80 36.10 55.20
+4×36.90 51.30 58.20 69.00 98.92 50.33 54.51 60.20 66.30 32.50 49.60
+Component ablations and state controls.At4×compression with the 32-token tail,Randomre-
+places Cartographer rankings with random orderings and retrains the Allocator and Compiler;Uni-
+formretains rankings, equalizes per-layer/head capacity, and retrains the Compiler. At unchanged
+positions,Bridge-onlyremoves the neural residual andNative KVuses target-native states, both
+without retraining. Table 3 reports both directions; matched training settings and the 80,000-example
+evaluation protocol are detailed in Appendix J.
+Learned localization is central to effective transfer.Random selection substantially degrades </blockquote></details></li><li><strong>Contribution clarity — pages 8–9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>di-
+verse tasks in both directions even after downstream components are retrained. Learned localization
+maintains advantages in QA, knowledge reasoning, and language modeling, showing that the Car-
+tographer retains more useful content under a fixed budget and provides an effective information
+basis for allocation and compilation.
+8
+Table 3: Component ablations for Qwen3 transfer at4×compression. Random replaces learned
+selection with random selection, Uniform replaces learned allocation with equal allocation, Bridge-
+only removes the correction procedure, and Native KV uses target-native states at the same positions.
+Cartographer, allocator, compiler all contribute significantly to the performance of ACCT.
+Model pair Method
+Hella
+Swag
+Wino
+grande MMLU PIQA
+Wiki
+Text2
+Search
+QA
+Trivia
+QA BoolQ RACE WikiHop
+PubMed
+QA
+Acc. Acc. Acc. Acc. PPL↓F1 F1 Acc. Acc. Acc. Acc.
+Qwen3
+4B→8B
+ACCT 33.20 </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>51.50 65.70 73.10 25.94 67.07 66.31 61.90 63.50 36.50 40.20
+Random 31.70 50.80 27.00 61.20 68.42 11.09 20.12 38.90 27.30 15.30 51.60
+Uniform 35.20 50.60 62.80 72.40 25.24 41.07 42.72 62.90 64.20 34.10 22.80
+Bridge-only 35.10 51.10 41.70 70.20 35.24 44.15 50.13 63.10 61.70 33.80 15.40
+Native KV 38.00 57.40 54.30 73.20 37.19 59.94 59.58 67.20 75.30 44.50 36.20
+Qwen3
+8B→4B
+ACCT 36.90 51.30 58.20 69.00 98.92 50.33 54.51 60.20 66.30 32.50 49.60
+Random 29.20 50.00 23.50 57.30 172.93 3.67 5.20 38.90 24.90 3.70 19.40
+Uniform 31.90 51.50 51.10 69.00 145.68 57.82 59.44 61.20 64.10 35.50 58.00
+Bridge-only 31.30 48.50 41.20 64.80 155.10 36.28 34.98 49.60 58.80 31.90 17.40
+Native KV 32.50 50.90 62.20 69.20 117.63 56.26 49.92 51.50 74.80 43.00 16.80
+Learned allocation benefits multiple benchmarks.At the same total budget, learned allocation
+improves performance on multiple benchmarks, including </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>forward open-domain QA and MMLU in
+both directions, but shows no advantage over uniform allocation on some benchmarks.
+Residual compilation strengthens cross-model state alignment.The full Compiler improves
+open-domain QA and MMLU and lowers language-modeling perplexity relative to Bridge-only in
+both directions; reverse-transfer gains cover every evaluated task. The residual network effectively
+complements affine mapping, making selected source representations more suitable for target con-
+sumption.
+Compiled states approach or surpass native KV on multiple tasks.With positions and capacity
+fixed, ACCT nearly matches Native KV on PIQA and outperforms it on TriviaQA, PubMedQA,
+and WikiText2 in both directions. This control evaluates the quality of Compiler-generated states,
+showing that source representations can be compiled into target states with inference performance
+approaching or </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>exceeding native KV on these tasks.</blockquote></details></li><li><strong>Contribution clarity — page 17</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Source hidden widthD S determines input projections;P=L T HT and target head dimensiond T
+determine output geometry. To adapt the shared trunk as well, letD T be target hidden width and
+define the following preset rule, where⌈x⌉ a =a⌈x/a⌉denotes upward alignment:
+s= max{1,
+p
+DS/1024,
+p
+DT /4096,
+p
+P/288},
+(wM , dM , cM ) = (⌈256s⌉32,⌈64s⌉ 16,⌈32s⌉ 8), m M = 4,
+wW =⌈256s⌉ 32, m W =⌈16s⌉ 4, D Z =D U = max(2,⌈2s⌉), f W =⌈2w W ⌉8.
+(E.1)
+Compiler attention uses dimension 32 per head, hencew W /32heads, and retains three intermedi-
+ate taps. The Allocator always contains onlyPparameters. This rule standardizes configurations
+rather than asserting an empirically optimal scaling law. Source width, target geometry, and shared
+capacity can all change in the reverse direction, whose interface is trained separately.
+Limitations under strong size asymmetry.The current rule sets interface capacity </blockquote></details></li><li><strong>Contribution clarity — pages 17–18</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>from source
+and target hidden widths and target KV geometry, without explicitly accounting for the directional
+model-size ratio, representation mismatch, or their training requirements. When the source is much
+larger than the target, a high source-to-target size ratio may lead to degradation under the current con-
+figuration; this ratio refers to model parameter counts, not KV compression. The Qwen314B→4B
+results in Appendix I show that the current capacity rule does not ensure contextual-task transfer
+quality. Our cross-model parameterization therefore remains incomplete. Future work will investi-
+17
+gate how asymmetric source and target scales affect context reuse, and how interface capacity, depth,
+and training budget should be adapted jointly.</blockquote></details></li><li><strong>Contribution clarity — page 20</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>H ADDITIONALANALYSIS OFRECORDEDRESULTS
+The following table is computed from the updated main-table entries. Retention is ACCT/Full for
+higher-is-better metrics and Full/ACCT for PPL. We average equally across five general benchmarks
+and separately across six contextual tasks.
+Table 9: Descriptive retention and task wins derived from the recorded main-table entries.
+Pair General retention Context retention Wins over Full
+Qwen3 4B→8B 101.7% 95.9% 4/11
+Qwen3 8B→4B 94.7% 106.6% 4/11
+Llama 3B→8B 64.7% 77.5% 2/11
+Llama 8B→3B 67.2% 74.7% 2/11
+Qwen2.5 7B→32B 66.8% 77.5% 1/11
+Qwen2.5 32B→7B 75.7% 63.4% 0/11
+Both Qwen3 directions improve open-domain QA, while Llama and Qwen2.5 have substantial gaps
+on some language-modeling, reading-comprehension, and multi-hop tasks. The results support
+directed-interface execution and task-specific transfer gains. In particular, original-scale PPL re-
+mains </blockquote></details></li><li><strong>Contribution clarity — page 21</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>I PER-DATASETRESULTS FORADDITIONALMODELPAIRS
+Table 10 supplements the main table with seven Qwen3 directions:0.6B→4B,0.6B→8B,0.6B→
+14B,4B↔14B, and8B↔14B. These runs use the mainline configuration of4×compression
+and 500 Compiler training examples for four epochs, with the same 10,000 evaluation examples
+and main-table metrics. All entries come from completed evaluations with zero execution failures;
+Target Full is the native target reference for the corresponding run.
+Table 10: Additional Qwen3 results on 11 datasets (F1/accuracy in %; PPL↓), with bold marking
+ACCT improvements over the corresponding Target Full.
+General capability Context-dependent tasks
+Model pair Method
+Hella
+Swag
+Wino
+grande MMLU PIQA
+Wiki
+Text2
+Search
+QA
+Trivia
+QA BoolQ RACE WikiHop
+PubMed
+QA
+Acc. Acc. Acc. Acc. PPL↓F1 F1 Acc. Acc. Acc. Acc.
+Qwen3
+0.6B→4B
+Target Full 37.10 51.00 63.60 69.20 81.29 38.56 37.68 84.00 </blockquote></details></li><li><strong>Contribution clarity — page 21</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>87.10 45.80 34.00
+ACCT 34.60 49.70 60.70 65.4046.66 44.29 45.6368.10 53.20 32.6049.00
+Qwen3
+0.6B→8B
+Target Full 39.70 58.50 59.70 73.20 32.91 46.65 50.48 86.30 87.60 49.60 48.80
+ACCT 33.50 50.40 59.00 65.30 38.10 40.29 41.70 62.80 53.90 28.20 43.40
+Qwen3
+0.6B→14B
+Target Full 36.60 59.20 72.30 73.90 19.74 65.45 52.83 88.60 91.10 49.10 47.40
+ACCT 36.30 52.00 68.20 69.80 21.37 57.4356.4464.00 60.20 36.50 19.00
+Qwen3
+4B→14B
+Target Full 36.60 59.20 72.30 73.90 19.74 65.45 52.83 88.60 91.10 49.10 47.40
+ACCT36.9049.30 52.40 68.20 24.02 53.9157.1367.10 59.10 35.10 39.80
+Qwen3
+14B→4B
+Target Full 37.10 51.00 63.60 69.20 81.29 38.56 37.68 84.00 87.10 45.80 34.00
+ACCT 25.60 50.40 25.50 55.40 98.38 0.31 0.66 0.60 13.80 0.60 0.60
+Qwen3
+8B→14B
+Target Full 36.60 59.20 72.30 73.90 19.74 65.45 52.83 88.60 91.10 49.10 47.40
+ACCT37.4049.50 69.00 70.4019.0358.9361.5969.10 59.00 37.40 </blockquote></details></li><li><strong>Contribution clarity — page 21</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>39.80
+Qwen3
+14B→8B
+Target Full 39.70 58.50 59.70 73.20 32.91 46.65 50.48 86.30 87.60 49.60 48.80
+ACCT 30.60 50.90 55.80 65.10 53.96 20.20 26.94 48.90 49.50 26.9054.00
+Performance across directions.The0.6B→4Bconfiguration exceeds Target Full on both open-
+domain QA tasks, and all three additional directions targeting 14B improve TriviaQA. Qwen3
+14B→4Bremains below 1% accuracy on several contextual tasks. Its contextual-task degradation
+should therefore be considered separately from language modeling, and transfer quality remains
+dependent on the pair and task.</blockquote></details></li><li><strong>Contribution clarity — page 22</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>K INFERENCELATENCYPROTOCOL ANDRESULTS BYCONTEXTLENGTH
+Hardware and concurrency.We launch six independent workers on a machine with eight
+NVIDIA A800 80GB GPUs, with one process per transfer direction. The four Qwen34B↔8B
+and Llama3B↔8Bdirections each occupy one of GPUs 0–3, placing the source, target, and three
+components on the same device. Each Qwen2.57B↔32Bdirection uses two GPUs, in groups
+4–5 and 6–7. Within each process, the source and components reside on its first visible GPU and
+the target on its second. This is concurrency across directions; individual directions use neither
+tensor nor data parallelism. We use PyTorch (Paszke et al., 2019) with BF16 and SDPA, disable
+torch.compile(SLOT COMPILE=0), and set OMP, MKL, and OpenBLAS CPU thread counts
+to 4.
+Samples and timing.Each fixed sample runs independently with batch size 1 and input shape
+[1, L]. Measurements useρ= 0.25and a </blockquote></details></li><li><strong>Contribution clarity — pages 22–23</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>L≥81921 2
+Comparison scope and results.KV state-conversion latency is the sum of synchronized wall-
+clock medians for Cartographer, Allocator, and Compiler. Speedup is target context prefill latency
+divided by this sum. Source prefill is tabulated separately; Section 3 and Appendix F.3 give the
+complete prefill cost decomposition. Tables 12–14 report stage times and three-component totals
+in ms; Cart., Alloc., and Comp. denote the Cartographer, Allocator, and Compiler. Figure 2 uses
+all 48 measurements. Tabulated times and speedups are rounded to one and two decimal places,
+respectively.
+22
+Table 12: Qwen3 stage latencies (ms) and state-conversion speedups by context length.
+DirectionLCart. Alloc. Comp. Convert Source Target Speedup
+4B→8B
+1001 7.0 7.4 12.8 27.2 69.4 91.13.35×
+1024 7.0 7.4 12.9 27.3 69.4 91.93.37×
+1729 7.0 7.9 17.0 31.9 106.1 159.04.98×
+1918 7.1 7.4 18.1 32.6 131.6 </blockquote></details></li><li><strong>Contribution clarity — page 25</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 15: Target-state construction latency (ms), including source encoding, on the shortest and
+longest contexts.
+DirectionLSource Transfer Total Target Speedup
+Qwen34B→8B1001 69.4 36.4 105.8 91.10.86×
+19070 1496.7 219.6 1716.3 1993.41.16×
+Llama3B→8B995 42.6 33.6 76.2 86.41.13×
+19047 995.8 202.9 1198.7 1837.51.53×
+Qwen2.57B→32B1001 85.7 52.3 138.0 308.52.24×
+19070 1607.3 397.4 2004.7 6706.33.35×
+Qwen38B→4B1001 102.5 36.5 139.0 69.30.50×
+19070 2127.7 222.2 2349.9 1456.30.62×
+Llama8B→3B995 90.7 35.4 126.1 39.80.32×
+19047 1905.4 173.9 2079.3 937.40.45×
+Qwen2.532B→7B1001 355.4 28.8 384.2 76.60.20×
+19070 6732.5 114.7 6847.2 1580.70.23×
+Transfer includes Cartographer, Allocator, Compiler, packing, and positional rotation. Total adds source
+prefill; speedup is Target/Total. Totals are computed from the reported stage medians before final display
+rounding.
+25</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +570,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

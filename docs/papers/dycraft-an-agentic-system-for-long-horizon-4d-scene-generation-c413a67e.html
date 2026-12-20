@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>DyCraft: An Agentic System for Long-Horizon 4D Scene Generation</h1>
           <p class="hero-copy">Jeff Tan, Hang Dai, Zeqian Long, Yanzhe Lyu, R. Kenny Jones, Shangzhe Wu, Chen Geng, Jiajun Wu</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,284 @@
             <p>While frontier coding agents can generate high-quality 3D scenes and articulated assets, they struggle to create coherent long-horizon animations. When equipped with general-purpose harnesses, they frequently produce physically implausible outputs, generating objects that interpenetrate, lack physical support, or mo...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The paper tackles long-horizon 4D scene authoring with an agentic design grounded in classical animation practices. The evaluation includes baseline comparisons, ablation studies, and independent human evaluation that corroborate the automated verification improvements.</p>
+      <p>The authors identify remaining physical errors primarily involving fine-grained contacts between characters and grasped objects or layered clothing parts.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-20T10:23:09.379319+00:00.</p>
+        <p>Coverage: 109748 of 109748 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>While frontier coding agents can generate high-quality 3D scenes and articulated
+assets, they struggle to create coherent long-horizon animations. When equipped
+with general-purpose harnesses, they frequently produce physically implausible
+outputs, generating objects that interpenetrate, lack physical support, or move un-
+naturally. Suchbare agentsstruggle to repair these errors because they default
+to scripting the full animation in one pass, making it difficult to verify their work
+and disentangle complex spatiotemporal constraints. Drawing on the practice of
+human animators, we introduceDYCRAFT, a system for animated 3D scene gen-
+eration that breaks animation into steps that coding agents can more reliably solve.
+DYCRAFTfirst expands the user&#x27;s prompt into a detailed plan and builds a static
+scene. It then creates a 3D storyboard of key animation poses, where each frame
+is a static </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>3D scene that the agent can build and debug in isolation. Storyboarding
+decomposes the problem into pairs of verified start and end states, allowing the
+agent to author local motion between them with a collection of motion author-
+ing tools. We evaluate DYCRAFTon 24 long-horizon, multi-shot animation tasks
+covering humanoid robots, human and animal characters, and physical mecha-
+nisms. Compared with a native GPT-6 agent in Codex and prior agentic baselines,
+DYCRAFTsubstantially reduces physical violations and generates higher-quality
+animated 3D scenes that are more often preferred by human raters.
+∗Co-first author. Work done when H. Dai was a visiting student at Stanford. †Equal advising.
+Correspondence tojefftan1@stanford.edu. Project page: https://dy-craft.github.io
+1
+arXiv:2610.40754v1  [cs.CV]  29 Oct 2026</blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>present DYCRAFT, which equips coding agents with an animation workflow,
+domain-specific authoring guidance, and systematic verification while leaving authoring autonomy
+to the agent. DYCRAFTcontains three components: (1) a planning stage that expands the user&#x27;s
+prompt into a detailed scene and motion plan; (2) an authoring stage that plans key states as a 3D
+storyboard, renders and reviews those states, then authors continuous motion between the reviewed
+states; and (3) a verification stage that validates per-frame geometry and motion for interpenetration,
+contact, and physical support. DYCRAFTalso provides domain guidance and solvers for locomotion
+and grasping, as well as a structured CAD-based representation for object and scene authoring.
+We evaluate DYCRAFTon a benchmark of 24 long-horizon multi-shot animation briefs covering
+humanoid robots, human and animal characters, and </blockquote></details></li><li><strong>Contribution clarity — pages 3–4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Planning via Prompt Rewriting.Given a user instruction, our harness first performs two rounds
+of prompt rewriting: one for the objects and scene, then one for the motion. User prompts are
+often sparse or incomplete, describing a few intended outcomes, while leaving many scene and
+motion details under-specified. We find that bare agents rarely develop these details beyond what
+the prompt explicitly states. We therefore use fresh-context prompt rewriters that read the instruction
+3
+Preprint
+0.0 s
+ 6.5 s
+ 10.9 s
+ 24.2 s
+31.3 s
+ 49.0 s
+ 62.3 s
+ 73.8 s
+before
+5.0 s 7.4 s6.6 s
+after
+5.0 s 7.4 s6.5 s
+ 41.4 s
+Prompt Prompt rewriting CAD scene 3D storyboard
+Motion authoring Verification Film
+0:17
+rewriting
+0:02
+planning
+0:55
+scene built
+1:30
+storyboard accepted
+2:08
+motion check
+2:29 3:56
+full verification
+4:35
+delivery
+A G1 robot
+carries a wide
+panel through
+a narrow door;
+it fits </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>addresses this limitation with a boundary-representation (B-rep) CAD interface (Maitland,
+2025; Open CASCADE S.A.S., 2026), which allows the agent to create precise solid geometry
+for animation in Blender. To support articulated object and scene construction, we supplement
+build123d with additional tools including parts and articulated joints, named coordinate frames,
+support for posed object instances, and joint limit inspection. This operation set is additive, and the
+agent retains access to native Blender tools for deformable characters, simulated fluids, and other
+dynamic phenomena that are difficult to model with CAD. The agent can also choose to incorpo-
+rate external human, animal, and robot characters from a generic character library (Appendix A.2).
+Overall, as shown in Fig. 4, CAD authoring improves the agent&#x27;s ability to write exact high-quality
+solid geometry needed for </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>3D Storyboarding.After constructing the static scene, the agent storyboards the animation before
+authoring continuous motion. We observe that bare Blender animation agents tend to script the entire
+motion in one pass, leaving unrepaired errors across the full animation. Layout and staging problems
+therefore surface late, intertwined with motion and logic errors, and are difficult to repair without
+rewriting the sequence as a whole. To address this, we require the agent to author key moments in
+3D (i.e.,storyboard) before writing continuous motion. The harness renders the storyboard through
+the film&#x27;s own cameras and checks each state with 3D verifiers (Sec. 3.4). Within each film segment,
+the agent must pass these verifiers and visually inspect the relevant storyboard frames before it can
+author motion. As rendering and verifying storyboard states is cheap, the agent can quickly iterate </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>on
+layout, pose, and camera choices, settling them before the motion is authored. Thus, the storyboard
+turns otherwise entangled animation problems into static 3D checks: whether a doorway is wide
+enough, a workspace is within reach, or a camera clearly shows the action.
+Motion Authoring Tools.The verified 3D storyboard anchors the agent&#x27;s continuous motion au-
+thoring: the generated animation must pass through the verified storyboard states. Although bare
+agents can in principle use any motion authoring method, they overwhelmingly favor kinematic
+scripting (Fig. 5): characters are manually keyframed without physical constraints, objects fall at a
+constant rate rather than accelerating under gravity, and liquids are represented as static cylinders.
+To address these motion authoring limitations, we provide a library of domain-specific skills. For
+example, to address implausible character </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To aid motion authoring, we provide the agent with scene and motion verifiers that perform correct-
+ness and physical plausibility checks. Without external verifiers, bare agents frequently violate basic
+physical constraints. For instance, they could produce objects that float unsupported, are moved by
+external ghost forces, or have interpenetrating geometry (Fig. 6). Even when explicitly prompted to
+ensure physical plausibility, agents do not reliably verify the full animation. Instead, they usually
+spot-check a few frames, leaving broader physical layout and timing issues unaddressed.
+Our numerical verifiers for objects and scenes require all geometry to pass the same standard set of
+checks. The agent can compile the scene and motion at any time to obtain a report with actionable
+diagnostics (e.g., penetration depth and separating axis for an intersection between two objects). </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Any
+failing verifier blocks clean task completion until the issue is addressed - delivering the film with
+exceptions is supported only as a fallback. Our animation verifiers check whether articulated objects
+collide with each other over their per-frame poses, whether all objects are physically supported (in
+a graph connectivity sense), whether articulated objects remain within their authored joint limits,
+and any custom assertions that the agent declares in its own code. Fig. 6 shows examples of errors
+detected by these verifiers during generation, together with the corrected states after repair.</blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We evaluate DYCRAFTacross a diverse set of long-horizon animation tasks, aiming to understand
+whether our harness design improves the animation capabilities of coding agents, as well as which
+components are responsible for the improved performance. We present qualitative and quantitative
+6
+Preprint
+Table 1:Human preference evaluation.Percent-
+age of pairwise judgments in which participants pre-
+ferred DYCRAFTgenerations over each baseline.
+Evaluation Aspect Ours vs. VIGA Ours vs. Bare Agent
+Overall 4D Realism (%) 92.0 75.6
+Physical Plausibility (%) 88.5 70.1
+Motion Quality (%) 88.5 71.0
+Overall Preference (%) 89.7 72.3
+Table 2:Physical Plausibility.Percentage of
+frames across all 24 delivered films where a
+dynamic object is penetrating or floating (Sec.
+4.4).
+Metric Bare Agent VIGA Ours
+Penetration Rate (%)↓80.1 74.913.0
+Floating Rate (%)↓15.7 26.12.7
+results that highlight DYCRAFT&#x27;s </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>visual fidelity and diverse capabilities across multiple domains, in-
+cluding humanoid motion, character animation, and physics-based phenomena. For all experiments
+and baselines, we use GPT-6-Astra within the Codex harness.</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Existing 4D generation benchmarks (Zhang et al., 2026b; Liu et al., 2026; Yin et al., 2026b; Lyu
+et al., 2026) do not target long-horizon, multi-shot animation with character motion and object inter-
+actions. We therefore introduce DYBENCHto stress-test this setting. DYBENCHincludes 24 text-
+to-4D generation prompts, split equally into three embodiments: humanoid robots, human/animal
+characters, and physical phenomena. Representative examples include: a humanoid robot mopping
+a break room from interior to exit; a barista serving takeaway coffee; a crow removing a peg to open
+a bird feeder; and an industrial bottling line that fills, caps, and labels beverage bottles. We provide
+full task briefs in Appendix C.2.
+Our baselines include bare agents using the same native coding agent harness and VIGA (Yin et al.,
+2026b), which uses a custom harness with a code-render-inspect loop. For fair </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Recognizing the difficulty of designing reliable automated metrics for dynamic scene generation,
+we mainly rely on human preference evaluation to assess generation quality. User study partici-
+pants were presented with generated films from our method alongside a baseline in random order.
+Participants were then asked three binary-choice questions for each pair: (1) which animation bet-
+ter resembled a real scene captured on camera, (2) which maintained plausible contact and support
+without interpenetration or floating, and (3) which showed more natural motion across characters,
+mechanisms, liquids, and other moving elements. We recruited 109 raters on Prolific, each evalu-
+ating five video pairs and answering 15 binary-choice questions. As shown in Tab. 1, participants
+preferred our results over VIGA in 89.7% of judgments and over the bare agent in 72.3% of judg-
+ments. We provide more </blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We further evaluate physical plausibility of the delivered animated scenes using two automated
+metrics.(1) Penetration rateis the fraction of frames with at least one dynamic mesh penetration
+above a 5mm tolerance, averaged over all 24 delivered films. We exclude persistent construction
+7
+Preprint
+G1 mops a break room, working backward toward the exit
+9 s
+ 48 s
+ 74 s
+ 179 s
+ 207 s
+ 236 s
+3 s
+ 11 s
+ 18 s
+ 32 s
+ 42 s
+ 48 s
+4 s
+ 17 s
+ 34 s
+ 22 s
+ 64 s
+ 70 s
+Sets sign at door Wrings the mop Mops figure-eights Scrubs coffee stain Wheels bucket out Mops the final strip
+DyCraftBare agentVIGA
+Barista serves a takeaway coffee
+26 s
+ 37 s
+ 72 s
+ 80 s
+ 90 s
+ 96 s
+16 s
+ 24 s
+ 35 s
+ 40 s
+ 48 s
+ 53 s
+not performed
+ 3 s
+ not performed
+ 6 s
+ not performed
+ 8 s
+Customer pays Tamps the grounds Steams the milk Pours milk into cup Fits the cup sleeve Calls name again
+DyCraftBare agentVIGA
+Crow opens a puzzle </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>action.
+overlaps in the static scene, directly connected structural parts, liquid or effect meshes, and food that
+has been fully consumed by a character. The metric includes both self- and cross-object penetration.
+(2) Floating rateis the fraction of dynamic body-frames that lack a valid support path to the ground
+through physical contact, structural attachment, deformable carriers, or grasping, averaged over
+all 24 delivered films. We construct a per-frame support graph and determine support by graph
+reachability from the ground to each moving body.
+As shown in Tab. 2, DYCRAFTsubstantially improves physical consistency over both baselines.
+Across the 24 shared tasks, the penetration rate reduces from 80.1% for a bare agent and 74.9% for
+VIGA to 13.0% for DYCRAFT. The remaining failures are primarily between characters and held
+objects (e.g. a dog&#x27;s mouth sinking into the newspaper) or </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>layered parts (e.g. stitches on a weight
+belt). DYCRAFTfurther achieves a floating rate of only 2.7%, compared to 15.7% and 26.1% for
+the bare agent and VIGA, respectively. These results indicate that DYCRAFTproduces animations
+with substantially fewer geometric interpenetrations and unsupported moving objects.</blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We evaluate four method variants in Fig. 8 by removing one component at a time: a) w/o planning
+via prompt rewriting, b) w/o 3D storyboarding, c) w/o domain-specific motion authoring tools,
+and d) w/o external scene and motion verifiers. Without our full system, all ablation arms exhibit
+planning or physical plausibility errors, while our complete system has improved performance.</blockquote></details></li><li><strong>Contribution clarity — page 26</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>In total, 109 individuals participated in the study, and 1,538 binary-choice judgments were recorded.
+Each participant was assigned five film pairs, with three questions per pair. To ensure response
+quality, we discarded judgments on pairs where either film played for less than 1 second.
+Table 3:Detailed human preference results.Percentage of binary-choice judgments favoring
+DYCRAFTover each baseline for each prompt in DYBENCH. The three aspects are overall 4D
+realism, physical plausibility, and motion quality. We recommend viewing these results alongside
+Fig. S1 and the videos.
+Ours vs. VIGA (%) Ours vs. Bare Agent (%)
+Prompt 4D Physical Motion 4D Physical Motion
+A humanoid cooks scrambled eggs, fridge to plate 91 82 91 78 89 78
+Flat-pack office chair assembly 100 100 100 91 100 100
+Loading a pottery kiln 92 91 91 80 80 60
+Mopping a room toward the exit 91 91 91 100 91 82
+Carrying a </blockquote></details></li><li><strong>Contribution clarity — page 26</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>wide panel through a doorway 90 90 90 82 73 64
+Sorting mail with exceptions 100 100 80 91 73 73
+Handling an urgent job and resuming a tray transfer 100 100 100 60 60 50
+Carrying a loaded tray through a crowded room 91 82 82 90 100 90
+Moving an upright piano up a stairwell 100 100 100 90 80 90
+A coffee order from arrival to handoff 100 100 100 88 75 75
+A film crew prepares and executes a shot 100 91 82 70 60 60
+An unsuccessful lift followed by putting the equipment away 100 100 100 80 100 90
+A dog fetches the newspaper 100 91 82 56 44 67
+A crow opens a puzzle feeder 100 100 100 78 89 78
+Teaching a dog to sit and stay 100 91 100 70 80 70
+A young macaque learns to crack a nut 100 100 100 80 60 70
+Marble route with a counterweight lift 82 91 82 40 40 44
+Branching domino circuit 64 82 73 40 30 40
+Parcel sorting machine 82 73 82 91 91 82
+Water tank mechanism 100 100 100 89 67 89
+Bottle </blockquote></details></li><li><strong>Contribution clarity — pages 26–27</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>filling and capping line 100 100 100 82 80 78
+Automated drawbridge 73 45 55 90 60 90
+Spring-powered cart obstacle course 100 91 100 55 36 36
+Weight-driven clock 55 36 45 45 27 50
+All tasks 92 89 89 76 70 71
+26
+Preprint</blockquote></details></li><li><strong>Contribution clarity — page 27</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>DyBench consists of 24 text prompts for long-horizon, multi-shot 4D scene generation. The prompts
+vary along two axes: (1) theembodiment, i.e., the primary actor that drives the motion; and (2)
+theorganizing ideaof the motion, i.e., the structure that links the events of the animation (e.g., a
+multi-step procedure, a causal chain, recovery from a failed attempt, or an interruption that must be
+handled). The benchmark contains 8 tasks driven by a humanoid robot (Unitree G1), 8 tasks driven
+by human or animal characters, and 8 tasks driven by physical mechanisms. Fig. S2 shows all 24
+scenes, and Sec. C.2 lists the full prompts.
+Figure S2: Overview of DyBench. The 24 DyBench scenes generated by DyCraft, arranged on a
+5×5board. Colored curves show the trajectories of key moving objects in each scene.</blockquote></details></li><li><strong>Contribution clarity — page 35</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>D BAREAGENTGUIDANCE
+To compare fairly with bare agents, we append the same natural-language guidance to every Dy-
+Bench prompt given to the bare-agent baselines. The guidance sets out the quality and delivery
+requirements for the final animation (completeness, physically credible motion and causality, visual
+finish, and the required output files). It does not prescribe DyCraft&#x27;s prompt rewriting, planning, 3D
+storyboarding, motion authoring tools, or verifiers, and it leaves the choice of workflow, methods,
+and validation to the agent. We reproduce the guidance verbatim below.
+Animation design and delivery guidance
+Create a complete, polished Blender animation realizing the task above. Author the scene and animated
+performance, and deliver the editable project, complete rendered film, and supporting evidence. Reuse
+any explicitly supplied assets as directed, preserving the identity, </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +350,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

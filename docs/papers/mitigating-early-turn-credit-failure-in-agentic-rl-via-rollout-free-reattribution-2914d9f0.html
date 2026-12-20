@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>Mitigating Early-Turn Credit Failure in Agentic RL via Rollout-Free Reattribution</h1>
           <p class="hero-copy">Xuyuan Liu, Yeon Seonwoo, Limeng Cui, Tianyu Cao, Duanshun Li, Zhenyu Liao, Sheikh Muhammad Sarwar, Haiyang Zhang, Yujun Yan</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,323 @@
             <p>Long-horizon capabilities are essential for LLM agents to solve complex tasks that require iterative tool use and multi-step interaction. Reinforcement learning, the predominant training paradigm for such agents, typically provides no intermediate rewards and reveals success only through a terminal reward. Learning...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The manuscript combines clear theoretical motivation with solid empirical evidence of early-turn credit noise, establishes a principled rollout-free reattribution technique, and confirms effectiveness across diverse agent environments and algorithms.</p>
+      <p>The authors explicitly acknowledge limitations, including FOLIA&#x27;s reliance on redistributing existing trajectory-level rewards (struggling in purely all-negative or all-positive episodes) and the restriction to critic-free methods rather than explicit value function critics.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-20T10:24:50.794149+00:00.</p>
+        <p>Coverage: 82773 of 82773 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>tool use and multi-step interaction. Reinforcement learning, the predominant training paradigm for such agents,
+typically provides no intermediate rewards and reveals success only through a terminal reward. Learning
+from this sparse feedback requires turn-level credit assignment to estimate how each action contributes to the
+outcome and therefore determine its learning signal. In this work, we show theoretically and empirically that
+current critic-free methods suffer fromearly-turn credit failure, yielding unreliable credit in early turns. At
+these turns, Monte Carlo estimates are dominated by sampling noise, while final-outcome surrogate methods
+suffer from the weak connection between early actions and the outcome. Consequently, crucial early actions
+that shape the subsequent trajectory receive weak learning signals, limiting effective training on long-horizon
+tasks. To address this, </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>estimates under practical rollout budgets during training. Ob-
+taining reliable estimates requires a rollout budget that grows exponentially with the remaining horizon,
+making repeated generation and environment interaction prohibitively costly for long-horizon training.
+We therefore proposeFOLIA(Fusing TerminalOutcomes andLocalInfluence for Credit ReAttribution), a
+rollout-free plug-in method for more accurate turn-level credit assignment. Its core insight is to assess an
+action&#x27;s intermediate influence and ground this assessment in outcome-based hindsight. Specifically,FOLIA
+uses counterfactual ablation to estimate the magnitude of each turn&#x27;s influence on the subsequent action and
+applies terminal hindsight to determine the credit direction based on whether the turn contributes to the
+final outcome. A confidence gate fuses the two signals to reattribute the base method&#x27;s original </blockquote></details></li><li><strong>Contribution clarity — pages 3–4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>passing through intermediate steps in sequence, we use
+the following assumption to capture how their difficulty accumulates.
+Assumption 1(Sequential hardness).For a context c, let h(c) denote the number of unresolved ordered
+bottlenecks, i.e., necessary intermediate steps that every successful continuation must pass in sequence, and, when
+Vπ(c)&gt;0 , letqj(c) be the conditional probability of passing bottleneckj after all preceding bottlenecks have
+3
+Mitigating Early-Turn Credit Failure in Agentic RL via Rollout-Free Reattribution
+been passed. There exist constantsλ&gt;0 and h0 ≥1 such that every context withVπ(c)&gt;0 and h(c)≥h 0
+satisfies
+1
+h(c)
+h(c)∑︁
+j=1
+−logq j(c)≥λ.
+This assumption suits real trajectories: it only requires non-vanishing average difficulty across the remaining
+stages and does not require the bottlenecks to be independent or equally difficult. Since every </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>successful
+continuation must pass all remaining bottlenecks, it impliesVπ(c)≤ ∏︀h(c)j=1 qj(c)≤e −λh(c) for Vπ(c)&gt;0
+andh(c)≥h 0; the final bound also holds trivially whenVπ(c) =0.
+Proposition 2(Early-turn SNR collapse).Consider a turn t with min{h(c t−1),h(c t)} ≥h. Under
+Assumption 1, ifh≥max{h 0,(log 2)/λ}, then
+SNRt ≤2
+√
+K e−λh/2 .
+Consequently, maintainingSNRt ≥η&gt;0 requires K≥(η 2/4)eλh. Maintaining a non-vanishing SNR
+with this MC estimator therefore requires an exponentially growing rollout budget.
+Proof sketch. Let ρt :=p t +p t−1. Sequential hardness givesρt ≤2e −λh. Using |∆t| ≤ρt and Varaux( ˆ∆t)≥
+ρt/(2K), we obtain
+SNRt ≤
+√︀
+2Kρ t ≤2
+√
+K e−λh/2 .
+The complete proof is provided in Appendix A.1.
+The proposition identifies a fundamental signal–noise mismatch: the true credit magnitude is at mostρt,
+whereas the standard deviation of its MC estimate is of order
+√︀
+ρt/K. </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We further examine whether the theoretically establishedearly-turn failureoccurs under practical training
+conditions. Specifically, we train Qwen2.5-3B-Ins [29] with GRPO [30] and use checkpoints from training
+steps 40 and 60 (out of 100) as fixed policies to sample trajectories from the evaluation set. We then assess
+these trajectories using a post hoc diagnostic based on VinePPO-style prefix resampling [21] to obtain
+MC-based turn-level credit estimates. For each trajectory, we truncate it at the end of each turn, sample
+continuations using the corresponding policy, and estimate turn-level credit as the difference between the
+estimates of consecutive prefixes. To mirror a common training group size for this task, we useK=8
+continuations per prefix for the limited-budget estimate andK=256for the high-budget reference.
+With this method, we test whether the practical rollout budget </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>early-turn MC credit estimates. Violin width indicates density at each metric value,
+while dashed lines mark means. (a) Inverse SNR, where higher values indicate weaker signals relative to sampling noise.
+(b) Absolute deviation from high-budget estimates; higher values indicate larger errors. Early turns show higher values
+and greater density at large values on both metrics, indicating less reliable credit estimates under limited sampling.
+We present the results in Fig. 1, using inverse SNR for clearer visualization. Both inverse SNR and absolute
+deviation are highest at early turns and decrease as the trajectory progresses. This pattern remains consistent
+at both Steps 40 and 60, indicating that the training process does not naturally alleviate the issue. These
+results confirm that early-turn failure is a practical training phenomenon beyond a theoretical concern.
+Under practical </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The preceding analysis traces early-turn failure in MC estimation to the impractical cost of sampling long,
+low-probability successful continuations. A natural remedy is to infer turn-level credit directly from the
+terminal outcome without additional rollouts: IGPO [31] measures how each prefix shifts the likelihood of
+the ground-truth answer, and HCAPO [23] evaluates an action&#x27;s compatibility with the revealed outcome.
+These methods avoid auxiliary-rollout sampling noise, but they still assign credit by directly measuring an
+action&#x27;s association with the final outcome. For early actions, this association is often weak because their
+influence on the outcome is mediated by many subsequent decisions, making direct outcome-based credit
+estimates unreliable.
+1 2 3 4
+Turn Index
+0.20
+0.25
+0.30
+0.35
+0.40
+0.45
+0.50|estimated - grounded |
+0.38 0.38 0.39
+0.31
+0.49
+0.38 0.38
+0.330.33
+0.27 </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Directly estimating an early turn&#x27;s contribution from the terminal reward is difficult. We instead use its
+earliest observable footprint in the trajectory. In agent–environment interaction, the actionrt elicits an
+observation et, which updates the decision context and shifts the agent&#x27;s next-turn behavior. We quantify this
+response-mediated policy shift as an ablation-based proxy for turnt&#x27;s effect on subsequent behavior, without
+yet determining whether that effect supports the final outcome.
+Formally, let¯ct = (ct−1,r t) denote the context immediately before observinget, such thatct = (¯ct,e t). We
+construct an ablated contextc∅t = (¯ct,∅) by replacing et with ∅, the tool&#x27;s empty-result message. The
+substitution is textual and therefore requires no further environment interaction. Under the frozen behavior
+policyπ θold, we define the counterfactual influence score of turntas
+δt = </blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>1|rt+1|
+|rt+1|∑︁
+i=1
+log πθold(rt+1,i |c t,r t+1,&lt;i )πθold(︀rt+1,i |c ∅t ,r t+1,&lt;i )︀ ,t=1, . . . ,T−1.
+Thus, δt is the average token-level log-likelihood ratio of the observed next turn under the factual and ablated
+contexts. Lettingπ t =π θold(· |ct)andπ ∅t =π θold(· |c∅t ), we get
+|rt+1|δ t =log πt(rt+1)π∅t (rt+1) ,E rt+1∼πt [|rt+1|δ t] =D KL(︁πt ∥π ∅t )︁ ,
+6
+Mitigating Early-Turn Credit Failure in Agentic RL via Rollout-Free Reattribution
+where πt and π∅t are distributions over complete next turns. Under this formulation,δt measures the policy
+shift along the realized next turn, while its length-weighted expectation quantifies the overall divergence
+between the factual and ablated next-turn policies. Computingδt requires only teacher-forced likelihood
+evaluation, without additional sampling.
+For an individual trajectory,δt reveals the direction of this shift: positive, near-zero, and </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Immediate influence reveals whether a turn changes subsequent behavior, but not whether that change is
+beneficial. We therefore apply a rollout-free terminal anchor based on the existing trajectory&#x27;s outcome,
+inspired by hindsight credit [32], to determine whether the change supports the final answer.
+LetGdenote terminal information used as a hindsight anchor. The ideal hindsight score for turntis
+η⋆t :=log Pπθold (rt,e t |c t−1,G)Pπθold (rt,e t |c t−1)
+10 20 30 40 50 60 70 80 90 100
+Training Steps
+0.2
+0.4
+0.6
+0.8Sign-Alignment Rate
+Sign Alignment with MC-Grounded Credit
+Chance
+Hindsight
+Counterfactual
+Figure4: Sign alignment of hindsight and coun-
+terfactual signals with MC-grounded credit across
+training steps. Hindsight shows strong alignment,
+while Counterfactual approximates random guess-
+ing (Chance).
+by definition. Both terms are joint turn likelihoods,
+so Bayes&#x27; rule can be </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>applied directly without sepa-
+rately estimating the environment likelihood. Byct =
+(ct−1,r t,e t),
+η⋆t =log Pπθold (G|c t)Pπθold (G|c t−1) .
+Thus, hindsight measures how a completed turn
+changes the log-likelihood of terminal information.
+Computing this exactly requires marginalizing over all
+future policy actions and is intractable. We instead set
+G=y , using the trajectory&#x27;s answer as the hindsight an-
+chor,andapproximateitslikelihoodbyteacher-forcing y
+under each prefix. Normalizing by|y| makes the scores
+comparable across answer lengths and yields a tractable,
+rollout-free surrogate forη⋆t /|y|:
+vt := 1|y|
+|y|∑︁
+i=1
+logπ θold(yi |c t,y &lt;i) ,η t :=v t −v t−1.
+Under this approximation,ηt is a rollout-free proxy for ideal outcome lift:ηt &gt;0 indicates increased support
+for y under the frozen policy. Following Sec. 3.2, we compare hindsight and counterfactual credit directions
+with a </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Local influenceδt quantifies the behavioral effect of a turn but is agnostic to the terminal outcome; hindsight
+credit ηt provides an outcome-aligned direction, but is less reliable in magnitude for the early turns. We
+therefore fuse them asymmetrically to combine their complementary strengths:δt sets the credit weight,
+whileη t provides a bounded, outcome-based directional correction.
+Specifically, we first transform the noisy local influence into a stable within-trajectory salience score. Given
+the raw signed local influenceδt, let vδ,t denote its squared standard error, which captures the variability of
+the per-token log-ratios. We scale|δt| by a reliability factor that decreases as its variability increases to obtain
+˜δt, compute the length-weighted trajectory average¯δ, and normalize˜δt against this reference to obtain the
+final salience ˆδt:
+˜δt := δ2t
+δ2t +v δ,t +ϵ 0 |δt|, </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>¯δ:=
+∑︀
+j |rj| ˜δj∑︀
+j |rj| , ˆδt := ˜δt˜δt + ¯δ+ϵ 0 ∈[0, 1),
+where ϵ0 &gt;0 is a stability constant. This transformation is applied to suppress small estimates that may
+reflect noise while preserving strong, consistent signals.
+We then map the hindsight lift to a bounded confidence score,κt =tanh(a|η t|/2), whereacontrols sensitivity.
+We choosetanh here because it remains sensitive to small lifts near zero while saturating for large inputs,
+preventing extreme hindsight values from dominating. Withs(τ) =1[R(τ) =1] , we fuse the two signals as
+ut = ˆδt [1+s(τ)κ t1[ηt &gt;0] ] .
+The bounded multiplier lies in[1, 2), so hindsight won&#x27;t overwhelm the local signal.
+Finally, letp0t := |rt||A baset |∑︀j |rj||A basej | be turn t&#x27;s share of the token-weighted base advantage, whereAbaset is supplied
+by the base algorithm and shared across all tokens inrt. We then compute the credit redistribution </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>weight
+mt as follows:
+mt := exp(ut)∑︀
+j p0j exp(u j) ,A newt =clip (︀mt, 1−ϵ clip, 1+ϵ clip)︀ Abaset ,
+where ϵclip ∈(0, 1) and all sums run over the reattributed turnst={1, . . . ,T−1} . Before clipping, the
+normalization preserves the total token-weighted absolute advantage, since∑︀j p0j mj =1 . Clipping is then
+applied to bound changes in each advantage&#x27;s magnitude relative to its initial value, after whichAnewt replaces
+Abaset for training. In this way, the new credit signal contains bothˆδt, which determines the magnitude of the
+reallocated credit, and the outcome-anchored signalηt, which acts as a grounding gate.</blockquote></details></li><li><strong>Contribution clarity — pages 8–9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Benchmarks.We train and evaluate our method on search-based QA benchmarks and the long-horizon
+agentic benchmark. For search-based QA, the LLM searches the knowledge base to answer questions. We
+8
+Mitigating Early-Turn Credit Failure in Agentic RL via Rollout-Free Reattribution
+Table 1:Performance of RL methods and theirFOLIA-enhanced variants (shaded). We report token-level F1 on
+the search datasets and compute the average across four multi-hop QA benchmarks. IGPO is omitted on WebShop
+because it collapses beyond 10 turns.FOLIAconsistently improves performance across benchmarks, demonstrating its
+effectiveness as a credit-reattribution method.
+Method Single-hop Multi-hop WebShop
+PopQA MuSiQue 2Wiki HotpotQA Bamboogle Avg. Score Succ.Rate
+Qwen2.5-3B-Instruct
+Prompting 0.159 0.070 0.249 0.197 0.100 0.154 0.081 0.018
+GRPO 0.476 0.254 0.473 0.495 0.495 0.4290.774 ±0.007 </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>0.510±0.028
+GRPO+FOLIA 0.482 0.269 0.490 0.514 0.537 0.453 0.795 ±0.026 0.567 ±0.009
+IGPO 0.474 0.261 0.477 0.501 0.502 0.435 — —
+IGPO+FOLIA 0.480 0.280 0.492 0.517 0.539 0.457 — —
+HCAPO 0.452 0.240 0.473 0.496 0.472 0.4200.782 ±0.017 0.589±0.020
+HCAPO+FOLIA 0.465 0.266 0.482 0.508 0.489 0.437 0.835 ±0.017 0.606 ±0.018
+GiGPO 0.479 0.272 0.481 0.504 0.511 0.4420.831 ±0.011 0.573±0.033
+GiGPO+FOLIA 0.484 0.273 0.496 0.516 0.533 0.456 0.852 ±0.008 0.648 ±0.039
+Qwen2.5-7B-Instruct
+Prompting 0.198 0.095 0.264 0.244 0.310 0.228 0.059 0.016
+GRPO 0.517 0.331 0.573 0.564 0.574 0.5110.831 ±0.010 0.670±0.024
+GRPO+FOLIA 0.520 0.340 0.587 0.570 0.597 0.524 0.857 ±0.007 0.697 ±0.004
+IGPO 0.511 0.328 0.573 0.561 0.601 0.516 — —
+IGPO+FOLIA 0.517 0.335 0.597 0.572 0.608 0.528 — —
+GiGPO 0.516 0.328 0.574 0.576 0.595 0.5180.865 ±0.016 0.701±0.019
+GiGPO+FOLIA 0.509 0.339 0.579 0.588 0.599 0.527 0.878 ±0.004 </blockquote></details></li><li><strong>Contribution clarity — pages 9–10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We first evaluate the effect ofFOLIAon the performance of existing RL algorithms. Tab. 1 reports token-level
+F1 for Search-QA benchmarks and Task Score and Success Rate for WebShop, whereFOLIAconsistently
+improves performance across the long-horizon benchmarks. On the 3B model,FOLIAraises average F1 across
+9
+Mitigating Early-Turn Credit Failure in Agentic RL via Rollout-Free Reattribution
+multi-hop benchmarks from0.429to 0.453for GRPO, from0.435to 0.457for IGPO, and from0.442to 0.456for
+GiGPO. Although designed for long-horizon tasks, it also improves performance on the shorter-horizon PopQA
+benchmark. The gains extend to WebShop, where human-expert trajectories average about 10 interaction
+turns:FOLIAraises GRPO Success Rate from 0.510 to 0.567 and improves the stronger GiGPO baseline
+from 0.573 to 0.648. Improvements are also observed on the larger 7B model, further </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>illustratingFOLIA&#x27;s
+applicability to larger models. Together, the gains across tasks, algorithms, and model scales supportFOLIA
+as a broadly applicable plug-in method, particularly for long-horizon settings.
+We further evaluateFOLIAon ALFWorld [41], a benchmark in which agents carry out household tasks by
+issuing text commands and responding to environmental observations. For example, to place a clean apple in
+a refrigerator, the agent must first locate the apple, wash it, and then put it away. In this setting, completing
+a task takes more than 30 environment interactions on average. We useQwen2.5-1.5B-Ins as the base
+model and GiGPO as the training algorithm. Table 2 reports validation success rates overall and for each of
+the six task types.
+Table 2: Task-wise and overall success rates (%) on ALFWorld for GiGPO and GiGPO + FOLIA.
+Method ALFWorld
+Pick Look Clean Heat Cool Pick2 </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>All
+GiGPO91.05 ±3.89 60.25±12.04 89.23 ±1.91 94.56±9.42 90.63±1.93 76.10±6.47 85.50±1.59
+GiGPO + FOLIA 94.60 ±1.51 74.60 ±8.85 87.07±3.43 96.27 ±6.47 91.07 ±2.89 83.67 ±3.30 88.80 ±0.30
+On ALFWorld,FOLIAraises GiGPO&#x27;s overall validation success rate from85.50% to 88.80%. Success rates
+improve on five of six task types, with the largest gains on Look and Pick2 (14.35 and 7.57 percentage points,
+respectively). These gains suggest that turn-level credit redistribution can improve training on tasks with
+longer interaction horizons.
+Beyond performance, our analyses in the appendix show thatFOLIA&#x27;s rollout-free design introduces only
+negligible computational overhead (App. A.2) and enables base methods to break through their late-training
+performance plateaus and continue improving (App. A.3).</blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>GRPO GiGPO HCAPO
+0.0
+0.1
+0.2
+0.3
+0.4
+0.5Credit Error
+0.379
+0.306 0.3000.289 0.278 0.271
+23.6%
+9.2%
+ 9.5%
+Before FOLIA After FOLIA
+Figure5:Averageearly-turncredit-estimation
+error across methods.FOLIAconsistently im-
+proves estimation accuracy across all meth-
+ods.
+We further examine whetherFOLIAimproves turn-level
+credit assignment during training. Following Sec. 3.2, we
+randomly sample 200 examples from the evaluation set and
+use the step-40 checkpoint to collect trajectories. We then
+derive turn-level reference credits through large-scale MC
+sampling, providing a grounded and accurate reference.
+Based on this, we measure how much the original and re-
+distributed credits deviate from this reference, focusing on
+the first two turns of each trajectory.
+As shown in Fig. 5, the redistributed advantages show lower
+deviation from the high-budget MC reference at early turns
+across different </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 3: Ablation study ofFOLIAon WebShop
+using Success Rate.
+Variant GRPO GiGPO
+Vanilla 0.510 0.573
+Hindsight only 0.546 0.563
+Local influence only 0.530 0.582
+Linear reweighting 0.501 0.568
+Hard gate 0.540 0.596
+FullFOLIA0.567 0.648
+Finally, we isolate the effect of eachFOLIAcomponent
+through an ablation study on the Qwen2.5-3B-Ins. Us-
+ing GRPO and GiGPO with all other settings fixed, we
+evaluate a hindsight-only variant that retains the out-
+come anchor but removes the local influence signal, and
+a local-influence-only variant that excludes hindsight in-
+formation. We further incorporate additional ablations
+on the gating mechanism by settingκt ≡1 and study
+linear reweighting,mlint = ut∑︀j p0j uj, which scales weights
+proportionally to fusion scores.
+As shown in Table 3, hindsight alone improves GRPO but is not beneficial to the GiGPO baseline, while
+local influence alone yields </blockquote></details></li><li><strong>Contribution clarity — pages 21–22</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>while the end-to-end step times are
+included for reference.
+Table 4: Efficiency ofFOLIAon WebShop with Qwen2.5-3B-Instruct. Time denotes the average wall-clock
+time per training iteration, while GPU memory denotes the peak allocated memory during training.FOLIA
+introduces negligible time and memory overhead.
+Time per training iteration (s) GPU Memory
+Method Base→FOLIAChange Base→FOLIAChange
+GRPO216.5→224.1s+3.5% 64.1→64.3GB+0.3%
+GiGPO206.8→217.6s+5.2% 62.6→63.2GB+1.0%
+As shown in Table 4,FOLIAincreases the cost of each training step by only 3.5–5.2%. Meanwhile, peak
+allocated GPU memory increases by at most 0.6 GB. These results confirm thatFOLIAcan be integrated into
+existing RL algorithms with low computational overhead and negligible additional memory usage.
+21
+Mitigating Early-Turn Credit Failure in Agentic RL via Rollout-Free Reattribution</blockquote></details></li><li><strong>Contribution clarity — page 24</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>In this work, we characterize and empirically examine the challenge of early-turn credit estimation in training
+long-horizon agents. We then introduceFOLIA, a rollout-free method that improves credit estimation by
+combining intermediate local influence with a terminal hindsight signal. As a plug-in framework,FOLIAcan
+be integrated into different RL algorithms and potentially extended beyond search and shopping to broader
+agentic tasks, such as coding.
+Despite its broad applicability,FOLIAhas limitations. First, it redistributes the original trajectory-level
+learning signal rather than creating supervision when that signal is absent. Its effectiveness may therefore be
+limited in all-negative or all-positive settings, where terminal outcomes provide little discriminative credit.
+Second,FOLIAis designed to mitigate unreliable early-turn credit in critic-free methods. Integrating it </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +389,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>
@@ -98,7 +405,7 @@
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Provenance</p>
-            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-12-17</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-18 10:28:17</li><li>Last seen by Paper Scout: 2026-12-19 10:02:00</li></ul>
+            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-12-17</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-18 10:28:17</li><li>Last seen by Paper Scout: 2026-12-20 10:04:51</li></ul>
             <ul><li>arXiv: 2612.28717</li><li>arXiv IDs: 2612.28717</li></ul>
           </section>
           <section class="detail-panel">

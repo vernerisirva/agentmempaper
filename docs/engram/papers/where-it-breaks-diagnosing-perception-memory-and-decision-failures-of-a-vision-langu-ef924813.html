@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../../index.html">Research feed</a> <a href="../../most-cited.html">Most cited</a> <a href="../../trending.html">Trending AI &amp; LLM</a> <a href="../../leaderboard.html">Popularity leaderboard</a> <a href="../../coverage.html">Coverage</a> <a href="../../archive.html">Archive</a> <a href="../../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment · Awaiting second AI review</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>Where It Breaks: Diagnosing Perception, Memory, and Decision Failures of a Vision-Language Agent in Pac-Man</h1>
           <p class="hero-copy">Xinglu Wang, Edward Wang, Yong Zhang, Zhenan Fan</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,336 @@
             <p>Spatial agents must interpret observations, maintain consistent spatial memory and make decisions over long interactions. We use Pac-Man as a testbed to study the training challenges behind these capabilities in a Qwen3.5-9B-based agent. Our research trajectory progresses from primitive-action RL on text-based mazes...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>The first scientific assessment is complete; the independent second assessment is pending, so no promotion decision exists yet.</p>
-      <p>No promotion without an independent second assessment.</p>
+      <h2>Passed AI screen</h2>
+      <p>The manuscript offers an exceptionally rigorous, transparent, and comprehensive investigation of agent failure modes in an interactive environment. Rather than presenting inflated success metrics, it methodically interrogates where and why learned policies break, backed by controlled experiments, paired statistical checks, and honest appraisals of negative transfer.</p>
+      <p>The authors systematically document their limitations, highlighting single-game and single-model-family focus, lack of full visual unseen-layout evaluations, local rather than causal full-episode memory ablations, and historical missing data or prefix caching artifacts.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: full_text.</p>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
         <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
-        <p>Assessed: 2026-12-18T18:50:27.454996+00:00.</p>
+        <p>Assessed: 2026-12-20T10:15:12.210792+00:00.</p>
         <p>Coverage: 126691 of 126691 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
-        <ul></ul>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Spatial agents must interpret observations, maintain consis-
+tent spatial memory and make decisions over long interac-
+tions.WeusePac-Manasatestbedtostudythetrainingchal-
+lengesbehindthesecapabilitiesinaQwen3.5-9B-basedagent.
+Our research trajectory progresses from primitive-action RL
+on text-based mazes to visual inputs with an internal-state-
+assistedharness,thentowardobservation-drivenmemoryand
+joint policy–harness improvement. The main analysis fo-
+cuses on text-based maze RL; supplementary sections report
+visual-adaptationandharnessexperimentsanddiscusssubse-
+quentdirections.Text-basedmazeRLrequirescurriculumand
+training-recipe design to overcome cold starts; normal-start
+clear rates on eight held-out mazes rise from 0% to a peak
+of 81.25%. In the second step, model adaptation and harness
+improvementsraisetheclearratefrom26.6%to96.9%onone
+fixed map with three extra lives. These </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>extra
+lives.
+These experiments provide three development lessons.
+First, use curriculum design to address cold starts.Pro-
+gressingfromeasiertasksprovidesalearnablestartingpoint
+for primitive-action RL.Second, stage visual grounding
+andlanguageadaptation.Wefirstfreezethelanguagecom-
+ponentwhiletrainingvision,thenfreezevisionwhileadapt-
+inglanguage,toreducetheriskofrelyingontraining-layout
+shortcutswhileneglectingvisualinputs.Third,harnessde-
+sign affects realized capability.Candidate strategies, risk
+checks, and execution and fallback rules determine what the
+model can choose and execute, and their limitations affect
+final performance. As an early exploration, this study also
+draws on experimental and development records to identify
+keyobstaclesthatmayariseinmovingfromtextualdecision-
+makingtovisualspatialagents,includingperceptionadapta-
+tion, spatial memory maintenance, and </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Wetrainwithaclipped,group-relativepolicyobjectivebased
+on GRPO (Shao et al. 2024). Each group contains complete
+episodes sampled from a shared starting state. Episode re-
+turns include life and speed bonuses; their group mean pro-
+videsthebaseline,withoutgroup-standard-deviationscaling.
+The resulting episode-level advantage is shared across sam-
+pled actions. This supplies coarse credit for a long action
+sequence: a positive-advantage episode can reinforce a poor
+move even when later actions compensate for it. We there-
+fore examine training dynamics alongside completion rates.
+AppendixA.8specifiestheobjectivevariantsandimplemen-
+tation details.</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Evaluation setup.Step 1 uses the textual primitive-action
+loop in Figure 1. Normal-start validation uses the ordinary
+reset, three extra lives (besides the current life) and a 512-
+environment-action cap, with no restored state, action prefix
+or outcome filtering. A clear requires collecting all ordinary
+pelletsbeforelifeexhaustionorthecap.Eachstagehaseight
+fixedheld-outlayoutswithtwelvesampleseach;completion
+is the fraction of these 96 attempts that clear.
+Initial and trained policies are evaluated on the same lay-
+outs with matched environment seeds and action-sampling
+settings. The validation panel supports monitoring, check-
+point selection (including 335) and reporting. Sampling and
+map-separation limitations are detailed in Appendix I.1.</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>difficulty
+The trained policy transfers to held-out layouts at the same
+difficulty: optimizer checkpoint 335 clears 78/96 normal-
+start attempts (81.25%) on eight held-out layouts. The final-
+stagepretrainedbaselineclears0/96.Checkpoint270already
+clears 77/96 (80.2%), with the pretrained and 270 policies
+evaluated on matched initial states and execution seeds (Ap-
+pendix A.9).
+Figure 2 shows how training and normal-start validation
+performance evolve through the curriculum.
+The policy also improves across stages beyond direct re-
+hearsal. After main training shifts to T7 at update 250, only
+T6receivesasmallrehearsalshare.T4andT5receivenofur-
+ther direct training yet improve from 91/96 and 83/96 clears
+at update 249 to 96/96 each at 335. The exposure settings
+and validation records are documented in Appendix I.1.</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>remaining task
+Restart-training success measures a different task from
+normal-start completion. After restarts are introduced in the
+final curriculum stage, training often begins close to com-
+pletion, whereas validation starts from the beginning of the
+game.
+Toexaminetheremainingtaskpracticedbyrestarts,weuse
+a separately sampled training run, distinct from the learning
+curve in Figure 2. Its mixed-start batch 333 clears 192/192
+first-pass attempts without rejecting any group. Yet 96/132
+final-stage restart attempts begin with at most fifteen of the
+original 118 ordinary pellets remaining, including 48 with
+only one (Table 1). The eleven restart states come from two
+training maps and three source episodes.
+Saved states turn over rapidly, but each bank draws from
+only two to five maps and four to twelve source episodes.
+State turnover therefore does not imply broad task </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>remain obstacles
+Within-stage improvement does not carry over to the next
+taskconfiguration:therestart-trainedpoliciesatcheckpoints
+270and310eachclear0/96onT8,despitetheirseparateT7
+results of 77/96 and 61/96 (Table 2). T8 changes topology
+and maze size as well as the ordinary-pellet objective, from
+118to192.Together,thesechangesdefinetheobservedtask-
+shift boundary. Full T8 conditions and termination counts
+appear in Appendix I.2.
+TrainingsuccesscanalsodropwithinthesameT7failure-
+state-restart phase: from batch 299 to 300, first-pass clears
+fall from 163/192 (84.9%) to 93/192 (48.4%), and filtered
+clears from 163/192 to 105/192 (54.7%). Sparse terminal
+feedback and a shared episode advantage limit action-level
+credit assignment: equal-return groups supply no </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Control
+Step 2 adds visual observations and temporally extended
+actionstotheprimitive-actiontask.Themodelselectsastate-
+dependentCollect,A voidorEliminateroute, which the
+harness executes as primitive moves. Engine positions and
+ghost states support candidate generation and risk checks;
+themodelreceivesscreenshots,live-state/historysummaries
+and candidate routes. Figure 3 contrasts this engine-assisted
+pathway with the screenshot-and-public-feedback pathway
+considered for Step 3. We evaluate visual adaptation and
+fixed-weight control separately (Appendices B.1 and C.3).
+A: Whole-map transcription
+Checkpoint Exact Accuracy
+Single-size vision 256/531 48.2%
+Multi-size vision 401/531 75.5%
+Multi-size vision + language LoRA 427/531 80.4%
+B: Fixed adapted model: normal-start clears
+Execution Gate 0 extra 3 extra
+Target replan basic 7/64 40/64
+Target replan improved 18/64 59/64
+Bound route </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>transcription
+On the same 531-item level-1 screenshot stream, schema-
+constrainedwhole-maptranscriptionimprovesfrom256/531
+(48.2%)forsingle-sizevisualadaptationto401/531(75.5%)
+for multi-size visual adaptation, then 427/531 (80.4%) with
+language-only LoRA (Table 3A). Each observation is a
+screenshot-stream item; game completion is measured sep-
+arately below. These checkpoint results support establishing
+visual grounding before adapting the response interface.
+Staged visual adaptation.The first stage targets the vi-
+sualrepresentation:withthelanguagecomponentfrozen,the
+vision encoder and multimodal merger learn to transcribe
+visible terrain and entities. Labels mark occluded cells as
+unknown. The second stage holds this representation fixed
+and trains language-only LoRA on visual questions, adapt-
+ing the answer interface while retaining the learned </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Withadapted-modelweights,candidategenerationandrisk-
+rankedfallbackfixed,jointlyimprovingroutegatesandbind-
+ingexecutionraisescompletionfrom40/64to62/64(62.5%
+to 96.9%) with three extra lives; with zero extra lives, the
+changeis7/64to27/64(Table3B).Eacharmuses64paired
+execution seeds on one25×21map, four normal ghosts,
+no fruit, temperature 0.7 and a 512-native-step limit. These
+panels measure control in the engine-state-assisted, fixed-
+map setting.
+Fromaroutechoicetoexecutedactions.Theroutemenu
+changeswiththestate,soitscodeisnotafixeddirectioncom-
+mand.Collectproposespellettargetswithanescaperoute,
+A voidseeks a junction with enough exits, andEliminate
+pursuesanedibleghostwhentimepermits.Candidategener-
+ationthereforesuppliespartofthespatialplanningstructure
+beforethemodelchooses.Theharnessthenturnstheselected
+target or route into primitive actions and checks whether ex-
+ecution can </blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Bottlenecks
+Moving from engine assistance to screenshot-derived state
+exposes two distinct requirements: preserving spatial struc-
+ture over time and supplying motion information needed by
+theplanner.Thefollowingcaseandlocaldiagnosticexamine
+these requirements in preliminary public-feedback systems.
+A transient reading error can persist in memory.A
+fallback map reading places Pac-Man at[17,17]instead of
+[17,16]. The state updater treats the estimated player cell
+as traversable and changes a correctly stored wall into floor
+(Figure 4). The next player reading is correct, but the ter-
+rain error remains. Thus correcting a current observation
+does not necessarily repair the spatial memory used by sub-
+Figure 4: A screenshot-feedback memory error on one fixed map. Left: the observed game image. Right: matching5×8crops
+of visible labels and maintained terrain. A fallback map reading shifts </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>heading. Across all
+431 recorded states, the gate rejects every tested action in
+292states.Replacinguniquelymatchedghostheadingswith
+private truth reduces this count to 92/431; replacing only
+subcell pixel positions leaves it at 292/431 (Table 15). The
+planner therefore needs motion information beyond correct
+grid locations. These are local input substitutions on corre-
+latedstates,withprivatetruthusedonlyfordiagnosis;theydo
+not measure new trajectories or a completion-rate improve-
+ment. Together, the two analyses motivate protecting stable
+map structure while maintaining the dynamic information
+required for route checks.</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Learnabilityandtaskcoverage.Acurriculummustoffer
+attainable early successes while increasing decision diffi-
+culty. Restart practice targets difficult suffixes, but concen-
+trated starting states can make training completion a poor
+measure of full-game ability. Normal-start validation com-
+plementsthispracticebytestingwhetherthepolicycanreach
+those suffixes from the intended initial condition.
+Robustness and attribution.Repeated training seeds,
+complete map-split information and an independent report-
+ing set would strengthen robustness claims. Matched com-
+parisons can separate curriculum, restart and reward-design
+effects under a common observation interface.
+Towardvisualspatialagents.Threequestionsfollow.Can
+staged visual adaptation improve full games on unseen lay-
+outs, rather than exploit familiar geometry? Can typed state
+updates and deployable heading estimates prevent </blockquote></details></li><li><strong>Contribution clarity — pages 13–14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Checkpoint 335 clears 78/96 normal-start T7 attempts. Its
+T1–T7 counts are 96, 96, 79, 96, 96, 90, 78 out of 96 each.
+The eight T7 layouts with twelve samples each also support
+monitoring and checkpoint selection, so this is validation
+performance rather than an independent test.
+The restart-distribution analysis uses a separate training
+sample from the plotted continuation: its batch 333 clears
+192/192, whereas the curve&#x27;s batch 333 clears 180/192. The
+eleven-state concentration results refer only to the former
+sample. Both use mixed training starts and normal-start val-
+idation.
+Curriculum map examples.Figure 5 shows one valida-
+tionlayoutperstage.Traininguses32cataloglayoutsandval-
+idationeightseparatelayouts.Theillustrationdepictsnormal
+starts rather than saved restart states. Geometry, objectives
+and ghost count change together across </blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>stages.
+Initialandtrainedpolicycomparison.Checkpoint0,be-
+fore this run&#x27;s policy optimization, clears 0/96; checkpoint
+270clears77/96(80.2%).Eachuseseightheld-outT7layouts
+withtwelvesamplesperlayout,matchedinitialobservations,
+environment seeds and policy-sampling seeds. Conditions
+are three extra lives, normal ghosts, 512 environment ac-
+tions,norestartoractionprefix,four-directionmasking,one
+outputtoken,temperature0.7andtop-p1.0.Aclearcollects
+all ordinary pellets. Later observations diverge as actions
+differ.
+The comparison measures improvement of a train-
+ing recipe, not an isolated curriculum effect. Incomplete
+per-sample training-map information limits verification of
+train/validationseparation;repeatedtrainingseedsandanin-
+dependentreportingsetwouldstrengthenrobustnessclaims.
+B Step 2: Visual Grounding and Adaptation</blockquote></details></li><li><strong>Contribution clarity — page 16</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>two-model panel.
+Table 3B reports the four fixed adapted-model arms in
+themaintext.Modelweights,proposalscaffoldandfallback
+are fixed. The target-replanning control shares the factorial
+multi-route scaffold and differs from the original Route-
+option planner.
+With three extra lives, jointly changing historical accep-
+tance with target replanning to improved acceptance with
+bound execution raises completion from 40/64 (62.5%) to
+62/64 (96.9%). The corresponding 0-extra-life counts rise
+from 7/64 to 27/64. The separate contrasts locate the gain
+moreprecisely:bindingunderthebasicgatechanges7/64to
+9/64 and 40/64 to 39/64; under the improved gate it changes
+18/64 to 27/64 and 59/64 to 62/64. Binding&#x27;s benefit there-
+fore depends on the route gate and life budget.
+This experiment shows how much realized capability can
+change through control design with learned weights fixed.
+The model&#x27;s </blockquote></details></li><li><strong>Contribution clarity — page 17</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>factorial. Each entry gives
+clears/64; death events appear in parentheses. Adapted de-
+notesmulti-sizevisualadaptationpluslanguageLoRA.Each
+row names its execution and risk-check conditions.
+Model Execution / check 0 extra lives 3 extra lives
+Qwen
+Target replan
+basic 2/64 (44) 17/64 (114)
+Qwen
+Target replan
+improved 11/64 (35) 37/64 (49)
+Qwen
+Bound route
+basic 3/64 (50) 27/64 (113)
+Qwen
+Bound route
+improved 9/64 (34) 37/64 (58)
+Adapted
+Target replan
+basic 7/64 (46) 40/64 (92)
+Adapted
+Target replan
+improved 18/64 (35) 59/64 (55)
+Adapted
+Bound route
+basic 9/64 (52) 39/64 (108)
+Adapted
+Bound route
+improved 27/64 (32) 62/64 (57)
+Under improved risk checks, binding changes unadapted
+Qwenclearsfrom11to9(0extralives)and37to37(3extra
+lives), compared with 18 to 27 and 59 to 62 for the adapted
+model. On paired episodes that both arms clear, mean calls
+decrease by 43.67/46.40 for Qwen and </blockquote></details></li><li><strong>Contribution clarity — page 21</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>shares its initial state
+andsampling-seedstream.Subsequenttrajectoriescandiffer.
+Table 16 reports all outcomes; these seeds vary execution
+rather than layout.
+On 0-extra-life pairs, five outcomes improve and four-
+teen regress; on 3-extra-life pairs, eight improve and thir-
+teen regress. Exact two-sided paired-discordance tests give
+p= 0.0636andp= 0.3833, respectively. This panel shows
+no observed benefit from the additional updates. Aggregate
+call reductions accompany more deaths. Among pairs that
+both clear, the twenty-update head uses 46.75 more steps
+and 5.5 more Agent calls on average in the four 0-extra-life
+pairs; in the 42 3-extra-life pairs it uses 6.45 more steps and
+3.86fewerAgentcalls.Thesecostsdescribethesmall,jointly
+successful subsets.
+Thepairedclearancechangesare−14.1and−7.8percent-
+agepoints,withconservative95%bounds[−33.5,+7.3]and
+[−29.1,+14.4]. These conditional </blockquote></details></li><li><strong>Contribution clarity — page 24</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The central evaluation must remove the teacher
+and extra reasoningassistance, check for regression onprior
+skills, and account for teacher and training costs. Our small
+single-goal intervention screen (Appendix E.2) tests assis-
+tance at inference, not learned improvement.
+Limitations.The study concerns one game and primarily
+one model family. Experiments with different life budgets,
+observations, fallback rules and task distributions are re-
+portedseparately.Fullvisual-agentevaluationonunseenlay-
+outs, repeated training seeds and controlled full-game state-
+updatecomparisonsremainopen.Someearlyvisualtraining
+used prefix caching that introduced probability differences;
+its effect was not isolated. Component substitutions cover
+local states or short windows rather than complete causal
+decompositions.</blockquote></details></li><li><strong>Contribution clarity — page 27</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>T7-to-T8 transfer.Checkpoints 270 and 310 each clear
+0/96 normal-start T8 games (Table 20). Both use eight lay-
+outs, twelve samples per layout, four normal ghosts, 192
+ordinary pellets, four power pellets, temperature 0.7, three
+extralivesand512actions.Thetextualobservationincludes
+live-state and navigation summaries. Evaluation begins nor-
+mally without restart, action prefix or outcome filtering.
+Checkpoint Clears Game over Time limit Decisions
+270 0/96 92 4 25,066
+310 0/96 84 12 28,994
+Table 20: Independent normal-start T8 evaluations on the
+original eight-map panel: each checkpoint clears 0/12 on
+every layout. Decision counts are summed over 96 attempts
+per checkpoint, sampled repeatedly on eight layouts. More
+time-limit and fewer game-over terminations show neither
+improvedcompletionnoranisolatedrestart-trainingbenefit.
+T8 changes maze topology and size together with </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>

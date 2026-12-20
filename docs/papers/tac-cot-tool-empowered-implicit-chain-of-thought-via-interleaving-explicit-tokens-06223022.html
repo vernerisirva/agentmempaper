@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>TAC-CoT: Tool-Empowered Implicit Chain-of-Thought via Interleaving Explicit Tokens</h1>
           <p class="hero-copy">Juseon Do, Sangmin Bae, Jeesu Jung, Hwanjun Song</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,607 @@
             <p>LLM-based agentic systems are increasingly combined with CoT reasoning to solve tasks that require accurate reasoning, external knowledge, and multi-step deliberation. Yet, explicit CoT incurs substantial generation overhead, while implicit CoT, which replaces textual rationales with compact continuous tokens, does...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The manuscript offers a rigorous, well-motivated technical formulation addressing key architectural challenges in tool-empowered implicit reasoning. Its claims are validated through thorough empirical benchmarks, appropriate baseline comparisons, and diagnostic ablations.</p>
+      <p>The authors identify that routing decisions operate at the segment level rather than individual tokens, and note that longer interaction horizons require further exploration.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-20T10:25:21.696813+00:00.</p>
+        <p>Coverage: 72862 of 72862 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>LLM-based agentic systems are increasingly
+combined with CoT reasoning to solve tasks
+that require accurate reasoning, external knowl-
+edge, and multi-step deliberation. Yet, explicit
+CoT incurs substantial generation overhead,
+while implicit CoT, which replaces textual
+rationales with compact continuous tokens,
+does not naturally support the explicit commu-
+nication interface required for agentic tool-use.
+We propose TAC-COT, a tool-empowered
+adaptive implicit CoT framework that replaces
+explicit reasoning traces with compact latent
+reasoning segments while retaining textual
+tokens only for tool calls, observations, and
+final answers. This interleaved design enables
+agentic tool-use without verbalizing every
+intermediate reasoning step. Experiments on
+agentic math and QA benchmarks show that
+TAC-COT improves accuracy by up to 8.8
+points while reducing model forward passes by
+up to </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>segments, de-
+termined on the fly, makes the reasoning budget
+query-adaptive. To train this behavior, we automati-
+cally construct tool-use trajectories from reasoning
+datasets and supervise the model to perform com-
+pact latent reasoning between tool invocations.
+Our contributions are summarized as follows.
+(1)We extend implicit CoT to tool-empowered
+agentic systems, enabling compact continuous rea-
+soning in iterative reasoning–action workflows.
+(2)We show that TAC-COT improves reasoning
+performance while substantially reducing the num-
+ber of reasoning tokens compared with explicit
+CoT-style reasoning by interleaving continuous
+thought tokens with explicit tokens.
+(3)We introduce an adaptive token-allocation
+mechanism that flexibly adjusts the length of im-
+plicit reasoning according to query difficulty.
+(4)As highlighted in Figure 1, TAC-COT improves
+downstream task performance </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Query-Adaptive Budgets
+The key idea of TAC-COT is to jointly leverage
+implicit reasoning tokens and textual tokens for
+tool-use trajectories. In this process, the length of
+the reasoning tokens is adaptively adjusted accord-
+ing to the query. As shown in Figure 2, this pro-
+duces an interleaved trajectory that preserves the
+executable interface of tool-using agents without
+verbalizing every intermediate step.
+Given a query q, we consider anexplicittool-
+using CoT trajectory as:
+τE =
 
-        <ul></ul>
+R(1), u(1), o(1), . . . ,R(k), a,(1)
+where R(i) = (r(i)1 , . . . , r(i)n ) is the i-th explicit
+reasoning segment of n discrete tokens; u(i) and
+o(i) are the corresponding tool call and observa-
+tion, and a is the final answer. The last segment
+R(k) produces no tool call, as the model uses it
+to consolidate prior observations before generat-
+ing a. TAC-COT constructs the </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>corresponding
+interleavingtrajectory τI by replacing each ex-
+plicit reasoning segment R(i) with an implicit seg-
+ment C(i) = (c(i)1 , . . . , c(i)b ) of b (&lt; n) continuous
+thought tokens, while keeping u(i), o(i), and a in
+their original explicit textual form:
+τI =
+
+C(1), u(1), o(1), . . . , C(k), a.(2)
+Each continuous thought token c(i)t is obtained by
+applying a projection layer to the last-layer hidden
+state at the current position and is fed back to the
+model via input embeddings, bypassing the vocabu-
+lary projection; following CODI (Shen et al., 2025),
+this projection layer separates the latent thought
+space from the token embedding space.
+Deciding When to Call a Tool.A key design
+decision of TAC-COT iswhento interrupt latent
+reasoning for an external interaction. At the end
+of every implicit segment C(i), TAC-COT com-
+pares the logits of the tool call u(i) and answer
+options </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>to decide the next step. If the tool-call logit
+is higher, TAC-COT emits a tool call, appends the
+returned observation o(i) to the context, and starts
+another implicit segment. Otherwise, the current
+segment becomes the consolidating segment C(k),
+from which the final answer is generated. Unlike
+prior implicit CoT methods that consume a fixed
+implicit budget before any explicit output, this per-
+segment routing is what makes tool use feasible
+under implicit reasoning.
+Algorithm 1:TAC-CoT inference
+Input:Queryq, modelf θ, tool executorE,
+implicit segment lengthb
+Output:Final answera
+1τ←[ ]// prefix ofτ I
+2repeat
+// Implicit reasoning segment
+3fort←1tobdo
+4h t ←LastHidden θ(q◦τ)
+// Continuous thought token
+5c t ←Proj θ(ht)
+6τ←τ◦[c t]
+// Route selection
+7(ℓ act, ℓans)←RouteLogits θ(q◦τ)
+8ifℓ act &gt; ℓans then
+9u←DecodeTool θ(q◦τ)
+10o← E(u)
+11τ←τ◦[u, o]
+12untilℓ ans ≥ℓ act
+13a←DecodeAns </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Given the explicit trajectory τE from Section 2.2,
+training must teach the model to (i) encode the rea-
+soning of each R(i) into an implicit segment C(i),
+and (ii) preserve the surrounding tool calls u(i), ob-
+servations o(i), and final answer a in explicit form.
+We achieve both through self-distillation (Shen
+et al., 2025), where the same backbone model
+serves as both the student and the teacher, with
+τE providing the teacher signal, as in Figure 3.
+Student Training.Following the reconstruction
+idea of Wei et al. (2026), we attach an auxiliary
+Task Benchmark Setting
+Math
+GSM8K (Cobbe et al., 2021) In-domain
+GSM-Hard (Gao et al., 2023) Out-of-domain
+SV AMP (Patel et al., 2021) Out-of-domain
+QA
+HotpotQA (Yang et al., 2018) In-domain
+2WikiMultihopQA (Ho et al., 2020) Out-of-domain
+KILT-TriviaQA (Petroni et al., 2021) Out-of-domain
+Tool-use ToolBench (Qin et al., 2024) Tool-use </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>evaluation
+Table 1: Evaluation benchmarks for agentic mathemati-
+cal reasoning, agentic QA and tool-use capability.
+reconstruction decoder Dϕ, which is discarded
+at inference. Because TAC-COT hides only rea-
+soning spans, the auxiliary decoder reconstructs
+the omitted reasoning content rather than the
+whole trajectory. Each R(i) is split into b chunks
+(R(i)1 , . . . , R(i)b ), and each continuous thought to-
+kenc (i)t is aligned withR (i)t :
+Limplicit =−
+KX
+i=1
+BX
+t=1
+logq ϕ
+
+R(i)t |c (i)t  ,(3)
+where qϕ(R(i)t |c (i)t ) is the autoregressive recon-
+struction likelihood assigned by Dϕ to R(i)t . This
+loss forces each implicit segment to encode the rea-
+soning content that would otherwise be verbalized
+at the corresponding point in the tool-use trajectory.
+For the model-generated explicit segments, in-
+cluding tool calls and final answers, we apply the
+standard cross-entropy loss </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Lexplicit. Observations
+are kept as explicit context returned by the environ-
+ment. The student loss is
+Lstudent =L implicit +L explicit.(4)
+Teacher Training and Distillation.We train
+the teacher with the standard cross-entropy loss
+Lteacher on the explicit trajectory. We then dis-
+till the teacher&#x27;s hidden activations at the answer
+boundary so that the student after implicit reason-
+ing matches the teacher after explicit reasoning:
+Ldistill = 1M MXl=1
+
+
+sghhlteacheri −h lstudent
+
+
+1 ,(5)
+hlteacher and hlstudent are the teacher and student
+hidden activations at the colon token before an-
+swer generation, M is the number of layers, and
+sg[·] denotes the stop-gradient operation. The fi-
+nal objective is therefore LTAC-COT =L student +
+Lteacher +L distill.</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Math Question-Answering
+Method TU
+In-domain Out-of-domain In-domain Out-of-domain
+GSM8K GSM-Hard SV AMP Average HotpotQA 2WikiMulti TriviaQA Average
+Acc↑# Fwd↓Acc↑# Fwd↓Acc↑# Fwd↓Acc↑# Fwd↓ EM↑# Fwd↓EM↑# Fwd↓EM↑# Fwd↓EM↑# Fwd↓
+Qwen2.5-0.5B-Instruct
+Explicit-CoT✗ 50.9 117.3 13.4 160.0 59.0 61.9 41.1 113.1 13.2 951.2 21.0 739.1 11.3 891.6 15.2 860.6
+TokenSkip✗ 46.2 73.6 10.4 104.7 49.8 38.5 35.5 72.3 14.2 502.8 21.7 452.3 9.9 474.1 15.3 476.4
+PCCoT✗ 20.6 8.4 4.9 10.7 29.1 8.0 18.2 9.0 11.2 9.7 20.6 10.5 2.8 9.4 11.5 9.9
+CODI✗ 34.2 14.5 9.0 17.0 42.8 14.0 28.7 15.2 13.0 13.6 20.7 14.3 5.9 13.1 13.2 13.7
+SIM-CoT✗ 39.3 14.5 8.8 17.5 45.0 14.1 31.0 15.4 13.0 13.622.014.4 5.7 13.1 13.6 13.7
+TAC-COT ✗ 58.8 54.6 14.2 75.2 63.3 31.3 45.4 53.7 14.2 615.1 21.8 497.8 11.8 660.4 15.9 591.1
+Explicit-CoT✓ 52.4 109.2 30.4 145.7 62.4 58.4 48.4 104.4 33.1 309.0 40.8 247.8 53.3 293.0 42.4 283.3
+TAC-COT ✓ </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>61.2* 43.9 32.8 57.0 67.7† 26.4 53.9 42.4 36.2† 49.4 46.5* 39.8 54.8 43.3 45.8 44.2
+Llama-3.2-1B-Instruct
+Explicit-CoT✗ 55.1 97.0 12.4 112.9 62.3 50.5 43.2 86.8 17.4 1126.1 19.8 928.530.9957.6 22.7 1004.1
+TokenSkip✗ 52.8 57.2 11.6 67.9 60.3 28.1 41.6 51.1 17.1 438.8 22.0 361.3 24.0 387.1 21.0 395.7
+PCCoT✗ 45.6 7.5 10.8 7.9 53.9 7.5 36.8 7.6 4.6 11.3 7.9 11.9 4.8 10.6 5.8 11.3
+CODI✗ 55.4 15.0 12.9 17.2 61.3 15.4 43.2 15.9 18.8 13.4 22.9 14.1 24.8 13.0 22.2 13.5
+SIM-CoT✗ 56.0 15.0 12.6 20.5 61.2 16.5 43.3 17.3 19.113.423.814.1 26.5 12.9 23.1 13.5
+TAC-COT ✗ 61.9 45.3 14.3 52.6 69.0 26.9 48.4 41.6 18.3 592.7 22.8 554.6 28.8 512.4 23.3 553.2
+Explicit-CoT✓ 58.2 86.1 35.7 97.3 66.2 45.4 53.4 76.3 39.9 270.2 48.2 225.1 65.1 240.5 51.1 245.3
+TAC-COT ✓ 65.1* 38.2 39.3* 43.5 73.2* 23.6 59.2 35.1 41.4 52.8 52.0* 44.7 65.8 46.6 53.1 48.0
+Qwen3-4B
+Explicit-CoT✗ 76.7 133.2 44.1 195.7 77.4 71.9 66.1 </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>133.6 11.2 1496.0 10.6 1524.5 23.9 1273.7 15.2 1431.4
+TAC-COT ✗ 82.6 52.6 45.9 77.3 85.5 28.3 71.3 52.7 20.4 400.1 26.3 381.4 46.9 328.6 31.2 370.0
+Explicit-CoT✓ 78.0 115.2 49.1 154.3 78.5 61.7 68.5 110.4 43.4 272.2 59.9 224.5 72.3 235.3 58.5 244.0
+TAC-COT ✓ 83.4* 41.6 54.2* 55.9 86.0* 23.8 74.5 40.4 45.9* 43.1 60.5 44.9 75.5* 37.4 60.6 41.8
+Table 2: Main results on the math and QA benchmarks (Qwen2.5-0.5B, Llama-3.2-1B, and Qwen3-4B). # Fwd is
+the average number of forward passes per query.TUindicates whether tools are used. Best scores are highlighted
+inbold; * and † mark p &lt;0.01 and p &lt;0.05 improvements over the second-best via paired bootstrap with 105
+samples (Koehn, 2004).</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>across methods
+and cannot by themselves explain TAC-CoT&#x27;s rela-
+tive improvements. Dataset construction details are
+provided in Appendix A.
+Evaluation Benchmarks.We evaluate TAC-
+COT on agentic math problem solving (Math),
+agentic Question-Answering (QA), and tool-use
+benchmarks, as summarized in Table 1. On tool-
+Bench, we use &#x27;Single&#x27; for the I1 single-tool sce-
+nario, and &#x27;Multi&#x27; as the I2 + I3 multi-tool scenario.
+We report accuracy (Acc) for math tasks and ex-
+act match (EM) for QA. To compare the inference
+cost independently of hardware and external API
+latency , we report the average number of forward
+passes (# Fwd) (Kuzina et al., 2026; Wei et al.,
+2026). For no-tool QA setting (TU = ✗), # Fwd
+also includes autoregressive generation of missing
+tool observations; see Appendix B.2.
+Implementation Details.We use Qwen2.5-
+0.5B-Instruct (Yang et al., 2024), Llama-3.2-1B-
+Instruct </blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(Grattafiori et al., 2024), and Qwen3-
+4B (Yang et al., 2025) as backbone models. For
+agentic QA, we use the Wikipedia API as the search
+engine, following Yao et al. (2022). Further de-
+tails are provided in Appendix B. We provide pseu-
+docode for reproducibility in Figure 10. For TAC-
+COT, we set B= 3. Ablation results for different
+Bvalues are provided in Appendix C.1.
+Baselines.We compare TAC-COT against (1)
+anExplicit-CoTagent, which serves as a strong
+baseline for tool use and reasoning by using full
+explicit reasoning traces, fine-tuned on the same
+training trajectories as our method; (2)Token-
+Skip(Xia et al., 2025), an explicit CoT method
+that compresses intermediate reasoning trajecto-
+ries by pruning low-importance tokens; (3)PC-
+CoT(Wu et al., 2025), which updates implicit
+thought tokens in parallel using Jacobi iteration, im-
+proving efficiency over sequential implicit CoT; </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(4)
+CODI(Shen et al., 2025), an implicit-CoT method
+trained via trajectory-level self-distillation from
+CoT-based teacher signals; and (5)SIM-CoT(Wei
+et al., 2026), which extends CODI by adding step-
+level supervision to reconstruct reasoning steps
+from latent embeddings.</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Our evaluation examines whether TAC-COT
+achieves its design goals in addressing the limi-
+tations of extending existing CoT approaches to
+agentic systems, focusing on four aspects: tool-
+use effectiveness, internal reasoning ability, query-
+adaptive continuous-thought budgeting, and infer-
+ence efficiency. Table 2 presents the main results
+on agentic math and QA benchmarks across tool-
+calling and no-tool settings.
+Performance on Agentic Reasoning.Overall,
+TAC-COT consistently outperforms Explicit-CoT
+and the other baselines. Averaged over all back-
+bone models, Our method improves math accuracy
+by 5.8%p and QA performance by 2.4 points com-
+pared with Explicit-CoT. The gains also transfer to
+out-of-domain benchmarks: Ours improves math
+performance by 6.5%p in-domain and 5.5%p out-
+of-domain, and QA performance by 2.4 points in-
+domain and 2.5 points out-of-domain. This consis-
+tent </blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We conduct diagnostic analyses to identify the
+sources of TAC-COT&#x27;s performance gains across
+four dimensions: tool-use quality, reduced error ac-
+cumulation, query-adaptive budgeting efficiency,
+and lower inference-token cost.
+Effectiveness of Tool Use.We evaluate whether
+TAC-COT improves tool-mediated decisions on
+QA benchmarks using Answer Coverage@ k
+(AC@k), which measures whether the gold an-
+swer appears in the first k retrieved observations.
+As shown in Table 3, TAC-COT improves AC@5
+and AC@10 across all QA datasets, with signifi-
+cant gains on HotpotQA and 2WikiMultihopQA.
+Notably, its AC@5 is comparable to the AC@10
+30 50 70
+SoWR (%)
+Single
+Multi
+ Tie 50%
+51.8%
+58.6%*
+Figure 4: Solvable win rate (SoWR) of TAC-COT
+against Explicit-CoT on ToolBench, judged by GPT-5.1.
+&#x27;Single&#x27; denotes the single-tool scenario, and &#x27;Multi&#x27;
+denotes the multi-tool scenario. * marksp &lt;0.01.
+Metric </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>E-CoT
+# Replaced
+Ours
+1 2 3 4
+Mean Acc↑ 41.1 41.7 42.4 43.4 44.9 45.4
+# Fwd↓ 113.1 96.2 79.2 63.4 58.9 53.7
+Table 4: Effect of replacement depth on Qwen2.5-0.5B-
+Instruct average accuracy over GSM8K, GSM-Hard,
+and SV AMP. All accuracy values are reported as per-
+centages.E-CoTdenotes the Explicit-CoT agent, and
+# Replaceddenotes the number of explicit reasoning
+segments swapped for continuous thought tokens.
+2
+ 1
+ 0 +1 +2
+Offset (Generated - Gold Reasoning Length)
+0
+20
+40
+60
+80
+100GSM8K Accuracy (%)
+Under-thinking Match Over-thinking
+0.8
++5.2
++5.2
++8.5
++16.1
+Explicit-CoT
+TAC-CoT
+Figure 5: GSM8K accuracy stratified by the offset be-
+tween the number of generated reasoning steps and the
+gold step count in the gold solution (negative = under-
+thinking, 0 =matched depth, positive = over-thinking).
+of Explicit-CoT, indicating that TAC-COT re-
+trieves supporting evidence in fewer steps. We </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>fur-
+ther analyze tool-use complexity on ToolBench by
+fine-tuning Qwen2.5-0.5B-Instruct and comparing
+TAC-COT with Explicit-CoT under the StableTool-
+Bench evaluation protocol (Guo et al., 2024). As
+shown in Figure 4, TAC-COT achieves Solvable
+Win Rates of 51.8% on the single-tool and 58.6%
+in the multi-tool scenario, with the latter gain be-
+ing statistically significant. This suggests that in-
+terleaved implicit reasoning is especially benefi-
+cial for complex multi-tool interactions. A detailed
+analysis is provided in Appendix C.4.
+Error Accumulation Mitigation.Table 2 shows
+that TAC-COT improves internal reasoning even
+1
+(n=65)
+2
+(n=357)
+3
+(n=364)
+4
+(n=290)
+5
+(n=138)
+# Required Reasoning Steps
+10
+20
+30
+40
+50
+60
+70
+80Accuracy (%)
+TAC-CoT (w/o TC)
+SIM-CoT
++4.6%
++12.6%
++20.3%
++30.3%
++23.2%
+Figure 6: Accuracy comparison across GSM8K sub-
+sets grouped by the number of required reasoning </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>steps.
+Each n denotes the number of samples in the corre-
+sponding reasoning-step group.
+without external execution. To test whether this
+comes from reduced error accumulation, we ana-
+lyze reasoning compression and length mismatch.
+First, we progressively replace explicit reason-
+ing segments with implicit ones when training
+Qwen2.5-0.5B-Instruct on the augmented GSM8K
+trajectories. We vary the replacement depth from
+one to four segments, since four corresponds to the
+90th percentile of the number of explicit reasoning
+segments in the training trajectories. As shown in
+Table 4, average accuracy on GSM8K, GSM-Hard,
+and SV AMP increases monotonically as more seg-
+ments become implicit, suggesting that implicit
+CoT mitigates errors from lengthy rationales. Sec-
+ond, following the step-efficiency analysis of prior
+work (Wu et al., 2026), we group GSM8K exam-
+ples by the offset between </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>generated and gold rea-
+soning lengths. Figure 5 shows that both Explicit-
+CoT and TAC-COT perform best under matched
+lengths and degrade under over-thinking offsets.
+However, TAC-COT degrades less, indicating that
+implicit reasoning reduces the penalty from un-
+necessary intermediate steps. We discuss further
+analysis of error accumulation in Appendix C.5.
+Query-Adaptive Continuous-Thought Budget.
+Unlike prior implicit-CoT methods that use a fixed
+continuous-token budget for every query, TAC-
+COT adaptively allocates its total reasoning bud-
+get according to the query. This query-adaptive
+continuous-thought budgeting contributes to the
+performance gains, especially for math tasks that
+depend on internal reasoning. As shown in Figure 6,
+the benefit becomes larger as the required number
+of reasoning steps increases.</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>TAC-COT&#x27;s query-adaptive budgeting benefits
+inputs that require different amounts of internal de-
+liberation before producing the final answer. We
+group GSM8K examples into five subsets accord-
+ing to the number of gold reasoning steps, rang-
+ing from one to five steps, and treat this number
+as the required reasoning depth. We then eval-
+uate each subset separately and compare TAC-
+COT without tool use against SIM-CoT, a state-of-
+the-art fixed-budget implicit-CoT baseline, using
+Qwen2.5-0.5B-Instruct. Figure 6 shows that TAC-
+COT consistently outperforms SIM-CoT across
+all reasoning-depth groups, with larger gains on
+examples that require more reasoning steps. The
+improvement increases from 4.6 points on one-
+step examples to 30.3 points on four-step exam-
+ples. This trend suggests that assigning the same
+continuous-thought-token budget to every input be-
+comes increasingly restrictive </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>as the required num-
+ber of reasoning steps grows. In contrast, TAC-
+COT increases the total continuous-token budget
+by continuing through additional implicit reasoning
+segments when more reasoning steps are needed.
+These results demonstrate that TAC-COT flexibly
+allocates reasoning budget across queries, which is
+especially important for reasoning-intensive tasks.
+Inference Efficiency.TAC-COT substantially re-
+duces inference cost relative to Explicit-CoT while
+improving task accuracy. Across backbones, it re-
+duces the per-query forward count by up to 2.6×
+on math benchmarks and 6.8× on QA benchmarks,
+with larger savings on QA due to longer multi-step
+trajectories. This suggests that TAC-COT becomes
+increasingly beneficial for longer trajectories.
+Although fixed-budget implicit-CoT baselines
+use fewer forward passes, they do not adapt to
+query complexity or retrieve missing </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>observa-
+tions. This limitation is especially harmful for
+QA, where answers often depend on retrieved evi-
+dence, leading to pronounced performance degra-
+dation. In contrast, TAC-COT achieves a better
+cost–performance trade-off by reducing inference
+cost relative to Explicit-CoT while avoiding the QA
+degradation of fixed-budget implicit-CoT methods.
+On a single NVIDIA L40S GPU, TAC-COT
+achieves measured wall-clock speedups of 2.3×
+on math and 2.4× on QA. Since realized latency
+depends on hardware, implementation, and exter-
+nal API overhead, #Fwd reductions should not be
+interpreted directly as wall-clock speedups; see Ap-
+pendix C.6 for full results.</blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>This work has a few limitations: First, the adaptive
+routing mechanism operates at the segment level
+rather than the token level. Second, longer inter-
+action horizons remain an important direction for
+evaluating the practical deployment of TAC-COT.</blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>A Details of Data Construction
+This section provides the details of the recipe de-
+scribed in Section 2.2 for each domain.
+Math Problem Solving.The math domain fol-
+lows the source-obtainable interaction setting
+described. For GSM8K, where data with ex-
+plicit interactions already exist, we use GSM8K-
+Aug and GSM8K-Aug-NL, two GSM8K aug-
+mentations with 385k samples each (Deng
+et al., 2024). GSM8K-Aug retains only the arith-
+metic equations in each reasoning step (e.g.,
+«86.7*15*.01=13.005»), whereas GSM8K-Aug-
+NL contains only explicit reasoning (e.g....day,
+86.7 x 15% = 13.005 coins... ). Because the
+two datasets have the same questions, we align ex-
+amples by question and insert the equations from
+GSM8K-Aug into the corresponding natural lan-
+guage reasoning trajectory from GSM8K-Aug-NL.
+Question-Answering.For HotpotQA, which pro-
+vides only questions and their gold answers </blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>without
+faithful tool-use trajectories, we construct trajec-
+tories by prompting DeepSeek-V3 to solve each
+question with access to a retrieval tool. Following
+Yao et al. (2022), we implement a Wikipedia re-
+trieval system and use the ReAct-style few-shot
+demonstrations from their setup. The prompt tem-
+plate is shown in Figures 11 and 12.
+Quality Audit and Construction Cost.To as-
+sess the quality of the synthesized QA trajectories,
+we randomly sampled 200 trajectories and evalu-
+ated them using GPT-5.1, a model different from
+the DeepSeek-V3 teacher. The evaluator assessed
+whether the generated actions and final answers
+were logically valid, and judged 99% of the sam-
+pled trajectories to be valid.
+Generating the QA trajectories cost $102.73
+in total, including generations discarded during
+answer-based filtering. The filtering pass rate was
+56.24%. Because exact-match filtering may </blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We conduct additional controlled comparisons
+to distinguish the benefit of implicit reasoning
+from two simpler explanations: removing natural-
+language rationales and shortening explicit rea-
+soning traces. All experiments in this section use
+Qwen2.5-0.5B-Instruct.
+No Reasoning.We first consider a no reasoning
+control. This baseline removes natural-language
+rationales, while retaining the arithmetic equations
+used for intermediate computation. This compari-
+son isolates whether TAC-CoT&#x27;s improvement can
+be explained simply by removing verbose natural-
+language reasoning. As shown in Table 7, TAC-
+CoT improves the average accuracy from 42.0% to
+45.4% in the no-tool setting.
+Concise Explicit-CoT with Tools.We further
+compare against a concise explicit-CoT agent with
+the same tool-enabled setting. Specifically, we ex-
+tend TokenSkip to tool use and apply the same
+50% compression ratio used </blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>in our main experi-
+ments, thereby shortening explicit reasoning traces
+while preserving explicit reasoning and tool inter-
+action. TAC-CoT achieves an average accuracy
+of 53.9%, compared with 45.4% for TokenSkip
+with tools. The improvement is consistent across
+GSM8K, GSM-Hard, and SV AMP.
+Overall, these controlled comparisons indicate
+that TAC-CoT&#x27;s improvement is not solely at-
+tributable to eliminating natural-language prose or
+reducing the length of explicit reasoning.</blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Method GSM8K GSM-Hard SV AMP Average
+No-tool setting
+No Reasoning 55.7 13.9 56.3 42.0
+TAC-CoT 58.8 14.2 63.3 45.4
+Tool-enabled setting
+TokenSkip 52.3 27.0 57.0 45.4
+TAC-CoT 61.2 32.8 67.7 53.9
+Table 7: Controlled comparisons on the mathematical
+reasoning benchmarks using Qwen2.5-0.5B-Instruct.
+The no-natural-language reasoning control removes
+natural-language rationales and continuous thought to-
+kens while retaining arithmetic equations. TokenSkip +
+Tool provides a concise explicit-CoT control under the
+tool-enabled setting. All scores are accuracy (%).
+Math</blockquote></details></li><li><strong>Contribution clarity — pages 14–15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We additionally report wall-clock inference time
+on a single NVIDIA L40S GPU using Qwen2.5-
+0 1 2 3 4
+# Generated Reasoning Steps
+0
+20
+40
+60
+80
+100Accuracy (%)
+(a) GPT-2
+0 1 2 3 4
+# Generated Reasoning Steps
+(b) Llama-3.2-1B-Instruct
+-5.5%
++3.6%
++6.7% +7.4% +8.2%
+10
+5
+0
+5
+10
+15
+Gap (%)
+-4.4% -3.0%
++1.9% +2.6% +3.2%
+GSM8K-Aug-NL GSM8K-Aug Gap
+Figure 7: Effect of reasoning depth on error accumulation.
+1 2 3 4
+# Tool Calls
+44
+45
+46
+47
+48
+49
+50Accuracy (%)45.63%
+48.74%
+TC=0
+TC=all
+Accuracy
+Figure 8: Impact of the number of tool calls on GSM8K
+accuracy. TC=0 denotes no tool calling, and TC=all
+denotes unlimited tool calls.
+0.5B-Instruct. As shown in Table 10, TAC-COT
+consistently reduces both the number of forward
+passes and end-to-end latency compared with the
+Explicit-CoT agent. On average, TAC-COT uses
+2.3× fewer forward passes on the math benchmarks
+and 5.5× fewer forward passes on the QA </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +673,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

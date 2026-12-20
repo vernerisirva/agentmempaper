@@ -163,6 +163,12 @@ def render(data):
     traffic = [_row(r["day"], [_fmt(r[k]) for k in ("arrivals", "departures", "closing")])
                for r in reversed(data["traffic"])]
     return f"""<h3 id="subject-tiers">Research subject tiers</h3>
+<p><strong>Tier 1 scientific priority</strong> · Eligible core PhD papers in the recent queue published within seven UTC dates of discovery
+get an earlier turn during their first 48 hours. After deferred second reviews, one in three recent and trending
+nominations favors the earliest deadline. A second favors Tier 1 papers waiting 24 hours or more. Unused slots flow
+to other research. One in four paid turns still favors the oldest historical work.</p>
+<p class="note">Selection changes the order only. It cannot grant a scientific pass. The figures below include earlier policies.
+A dedicated preliminary note and a completed scientific assessment are separate outcomes.</p>
 <p>Fresh Tier 1 papers with a dedicated preliminary review within 48 hours ·
 <strong>{_fraction(core["preliminary"], core["papers"])}</strong>.
 With any visible AI review · {_fraction(core["reviewed"], core["papers"])}.

@@ -43,6 +43,8 @@ from paper_scout.config import ScoutConfig
 from paper_scout.coverage_operations import first_discovery
 from paper_scout.research import SemanticScreen
 from paper_scout.trending import attended_keys, attention_gated
+from paper_scout.dates import leaderboard_publication
+from paper_scout.subject_tiers import classify as classify_subject, is_fresh
 from paper_scout.site import _paper_to_candidate
 from paper_scout.operational_eligibility import (
     OPERATIONAL_POLICY_VERSION, RETRY_POLICY, RetryState, retry_state,
@@ -56,7 +58,7 @@ from paper_scout.operational_preflight import (
 #: v4 adds the conditional-adjudication counts and the estimated adjudication saving.
 #: v5 separates spend on completed reviews and distinguishes exhausted retries.
 OPERATIONAL_RUN_VERSION = "operational-run-v5"
-SELECTION_POLICY_VERSION = "research-scope-backlog-and-trending-v8"
+SELECTION_POLICY_VERSION = "research-scope-backlog-and-trending-v9"
 BACKLOG_AFTER_DAYS = 7
 ELIGIBLE_RELEVANCE = "relevant"
 PRIORITY_TOPICS = {"Agentic AI", "Agentic memory", "Self-improving AI", "Reinforcement learning", "LLM training and reasoning"}
@@ -81,11 +83,14 @@ class OperationalCandidate:
     trend: float = 0
     topics: tuple[str, ...] = ()
     fresh_priority: bool = False
+    fresh_core: bool = False
+    core_wait_seconds: float = 0
 
     def to_dict(self) -> dict:
         return {"canonical_id": self.canonical_id, "track": self.track, "rank": self.rank,
                 "title": self.title, "queue": self.queue, "relevance": self.relevance, "trend": self.trend,
                 "screen_topics": list(self.topics), "fresh_priority": self.fresh_priority,
+                "fresh_core": self.fresh_core, "core_wait_seconds": self.core_wait_seconds,
                 "selection": self.retry.to_dict()}
 
 
@@ -96,12 +101,37 @@ def _priority(candidate):
 
 
 def _priority_order(candidates):
-    """Prevent more than two consecutive older nominations while fresh peers wait.
+    """Serve deferred reviews, then interleave earliest Tier 1 deadlines and ordinary peers.
 
-    Only reorder within the same deferral, topic and ten-point relevance band.
-    Preserve the existing order within each stream and let either use all vacancies.
+    One in three non-deferred nominations prefers fresh core work. A second
+    prefers it after a day's wait. Vacancies flow both ways. Recompute from
+    the same discovery clock at each selection pass, even after truncation.
     """
     ranked = sorted(candidates, key=_priority)
+    pending = []
+    ordinary = []
+    core = []
+    for c in ranked:
+        if c.retry.reason == "adjudication_deferred":
+            pending.append(c)
+        elif c.fresh_core:
+            core.append(c)
+        else:
+            ordinary.append(c)
+    if not core:
+        return pending + _ordinary_order(ordinary)
+    urgent = deque(sorted(core, key=lambda c: -c.core_wait_seconds))
+    peers = deque(_ordinary_order(ordinary))
+    result = []
+    while urgent and peers:
+        slot = len(result) % 3
+        prefer = slot == 0 or (slot == 1 and urgent[0].core_wait_seconds >= 86400)
+        result.append((urgent if prefer else peers).popleft())
+    return pending + result + list(urgent) + list(peers)
+
+
+def _ordinary_order(ranked):
+    """Retain the v8 fresh preference within each ordinary relevance band."""
     ordered = []
     for _, peers in groupby(ranked, key=lambda c: _priority(c)[:3]):
         fresh, other = deque(), deque()
@@ -125,24 +155,37 @@ def _within_48_hours(first_seen, now):
     return timedelta(0) <= now - datetime.fromisoformat(stamp) <= timedelta(hours=48)
 
 
-def _without_fresh_priority(observations, now):
-    """Propagate old or uncertain discovery across aliases, including bridging records.
-
-    Only withhold the ordering preference. No change to eligibility or identity.
-    """
+def _without_fresh_priority(observations, now, first_by_alias=None):
+    """Propagate the earliest UTC sighting and any uncertainty across active aliases."""
     neighbors = defaultdict(set)
     blocked = set()
+    observed = {}
     for aliases, first_seen in observations:
+        if not aliases:
+            continue
         if not _within_48_hours(first_seen, now):
             blocked.update(aliases)
+        else:
+            stamp = datetime.fromisoformat(first_discovery([first_seen]))
+            observed[aliases[0]] = min(stamp, observed.get(aliases[0], stamp))
+        neighbors[aliases[0]].update(aliases[1:])
         for alias in aliases[1:]:
-            neighbors[aliases[0]].add(alias)
             neighbors[alias].add(aliases[0])
-    remaining = list(blocked)
-    while remaining:
-        unseen = neighbors.pop(remaining.pop(), set()) - blocked
-        remaining.extend(unseen)
-        blocked.update(unseen)
+    for seed in tuple(neighbors):
+        if seed not in neighbors:
+            continue
+        remaining = [seed]
+        group = set()
+        while remaining:
+            key = remaining.pop()
+            if key not in group:
+                group.add(key)
+                remaining.extend(neighbors.pop(key))
+        if not blocked.isdisjoint(group):
+            blocked.update(group)
+        elif first_by_alias is not None:
+            earliest = min(observed[k] for k in group if k in observed)
+            first_by_alias.update(dict.fromkeys(group, earliest))
     return blocked
 
 
@@ -294,7 +337,8 @@ def select_operational_candidates(configs: dict[str, ScoutConfig], build_time: s
                         aliases_by_key[row["canonical_key"]].update(identifiers)
                     if measure:
                         observations.append((identifiers, row["first_seen_at"]))
-    no_boost = _without_fresh_priority(observations, now)
+    first_by_alias = {}
+    no_boost = _without_fresh_priority(observations, now, first_by_alias)
     history: dict[str, dict[int, dict]] = {}
     row_index = 0
     for canonical_id, payloads in stored.items():
@@ -403,12 +447,27 @@ def select_operational_candidates(configs: dict[str, ScoutConfig], build_time: s
                 relevance, topics = match.score, tuple(match.tags)
             if publication is not None:
                 publication[key].update(queued=True, topics=topics)
-            fresh = (automatic and not historical and state.reason != "adjudication_deferred"
-                     and relevance >= 90 and not no_boost.intersection(aliases)
-                     and _within_48_hours(paper.first_seen_at, now))
+            timely = (automatic and not historical and state.reason != "adjudication_deferred"
+                      and not no_boost.intersection(aliases) and _within_48_hours(paper.first_seen_at, now))
+            wait = 0
+            core = False
+            if timely:
+                local = datetime.fromisoformat(first_discovery([paper.first_seen_at]))
+                discovery = min([local, *(first_by_alias[k] for k in aliases if k in first_by_alias)])
+                # Use Radar's original publication day, not the revision or import date.
+                original = leaderboard_publication(
+                    [getattr(paper, "original_publication", None)],
+                    [key.removeprefix("canonical:") for key in aliases])
+                if is_fresh({"published": original}, discovery.date()):
+                    tags = set(topics).union(getattr(paper, "research_topics", ()) or ())
+                    core = classify_subject(paper.title, getattr(paper, "abstract_summary", ""), tags)["tier"] == 1
+                    if core:
+                        wait = (now - discovery).total_seconds()
+            fresh = timely and relevance >= 90
             candidate = OperationalCandidate(paper.canonical_id, track, rank, paper.title, state,
                                              identities=aliases, relevance=relevance, topics=topics,
                                              fresh_priority=fresh,
+                                             fresh_core=core, core_wait_seconds=wait,
                                              queue="backlog" if historical else "recent")
             eligible.append((seen, candidate))
         # Give pending second reviews a turn in the priority lane. A long deferred

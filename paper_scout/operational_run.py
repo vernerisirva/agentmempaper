@@ -417,7 +417,7 @@ def select_operational_candidates(configs: dict[str, ScoutConfig], build_time: s
                                              identities=aliases, relevance=relevance, topics=topics,
                                              fresh_priority=fresh,
                                              fresh_core=fresh and classify_subject(
-                                                 paper.title, paper.abstract, topics)["tier"] == 1,
+                                                 paper.title, getattr(paper, "abstract", ""), topics)["tier"] == 1,
                                              queue="backlog" if historical else "recent")
             eligible.append((seen, candidate))
         # Give pending second reviews a turn in the priority lane. A long deferred

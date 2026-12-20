@@ -43,6 +43,7 @@ from paper_scout.config import ScoutConfig
 from paper_scout.coverage_operations import first_discovery
 from paper_scout.research import SemanticScreen
 from paper_scout.trending import attended_keys, attention_gated
+from paper_scout.subject_tiers import classify as classify_subject
 from paper_scout.site import _paper_to_candidate
 from paper_scout.operational_eligibility import (
     OPERATIONAL_POLICY_VERSION, RETRY_POLICY, RetryState, retry_state,
@@ -81,11 +82,13 @@ class OperationalCandidate:
     trend: float = 0
     topics: tuple[str, ...] = ()
     fresh_priority: bool = False
+    fresh_core: bool = False
 
     def to_dict(self) -> dict:
         return {"canonical_id": self.canonical_id, "track": self.track, "rank": self.rank,
                 "title": self.title, "queue": self.queue, "relevance": self.relevance, "trend": self.trend,
                 "screen_topics": list(self.topics), "fresh_priority": self.fresh_priority,
+                "fresh_core": self.fresh_core,
                 "selection": self.retry.to_dict()}
 
 
@@ -99,7 +102,7 @@ def _priority_order(candidates):
     """Prevent more than two consecutive older nominations while fresh peers wait.
 
     Only reorder within the same deferral, topic and ten-point relevance band.
-    Preserve the existing order within each stream and let either use all vacancies.
+    Give Tier 1 the earliest existing fresh slots, preserving each subgroup's order.
     """
     ranked = sorted(candidates, key=_priority)
     ordered = []
@@ -107,6 +110,10 @@ def _priority_order(candidates):
         fresh, other = deque(), deque()
         for index, candidate in enumerate(peers):
             (fresh if candidate.fresh_priority else other).append((index, candidate))
+        # Reassign only the contents of fresh slots, keeping older papers in place.
+        slots = [index for index, _ in fresh]
+        papers = sorted((paper for _, paper in fresh), key=lambda paper: not paper.fresh_core)
+        fresh = deque(zip(slots, papers))
         older = 0
         while fresh or other:
             if fresh and (not other or older >= 2 or fresh[0][0] < other[0][0]):
@@ -409,6 +416,8 @@ def select_operational_candidates(configs: dict[str, ScoutConfig], build_time: s
             candidate = OperationalCandidate(paper.canonical_id, track, rank, paper.title, state,
                                              identities=aliases, relevance=relevance, topics=topics,
                                              fresh_priority=fresh,
+                                             fresh_core=fresh and classify_subject(
+                                                 paper.title, paper.abstract, topics)["tier"] == 1,
                                              queue="backlog" if historical else "recent")
             eligible.append((seen, candidate))
         # Give pending second reviews a turn in the priority lane. A long deferred

@@ -2,7 +2,7 @@
 
 Freeze 1 · 20 December 2026 · private lock `aa10090244e3f4fbe23134a0d7f3f0773d4902d276aa771cbbe49265711b8b4d`
 
-Six previously assessed, complete manuscripts with validated single-call adjudications and a reproduced original request digest. Three originate on each route. Two short passes, a long experimental pass and three disagreements with the primary include small improvements, judge dependence and disputed attribution. This intentionally selected stress panel cannot estimate population rates. Protected, pilot and confirmation work is excluded.
+Six previously assessed, complete manuscripts with validated single-call adjudications and a reproduced original request digest. Three originate on each route. Two short passes, a long experimental pass and three disagreements with the primary include small improvements, judge dependence and disputed attribution. This intentionally selected stress panel cannot estimate population rates. Three cases also had earlier development reviews. Those outputs are never inputs or reference labels. Protected work, the eight-paper pilot, the nine-manuscript diagnostic and the untouched confirmation sample are excluded.
 
 Replay on the opposite route with the identical model, complete manuscript, schema, reasoning, limits, rubric and price ceiling. Restrict routing to one provider family, disable fallback, remove route sorting. Never supply the previous response. One dispatch per wire, no repair. Keep technical failures in the denominator. The private lock fixes order, original and new request identities, source and response bindings, cost bounds and two independent permutations. No results or keys in public files.
 

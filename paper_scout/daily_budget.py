@@ -30,6 +30,17 @@ def benchmark_attempts(db, day):
                          WHERE benchmark=1 AND (? BETWEEN day AND ended OR debit IS NULL)""", (str(day),)).fetchone()[0]
 
 
+def _ensure_day(db, day):
+    # A previous interrupted matched request is a liability, even on a
+    # new accounting day. Fund it once at creation, never on a rerun.
+    carry = 0
+    if db.execute("PRAGMA table_info(router_development_v1)").fetchone():
+        carry, = db.execute("""SELECT COALESCE(SUM(maximum),0) FROM router_development_v1
+            WHERE debit IS NULL AND day < ?""", (str(day),)).fetchone()
+    db.execute("INSERT OR IGNORE INTO operational_daily_budget(day,attempts,spent) VALUES(?,0,?)",
+               (day.isoformat(), carry / 1_000_000_000))
+
+
 def reserve_day(path, day, candidates=None, *, reasons=None, needs_router=True):
     """Claim the day's remaining allowance before any provider request is made."""
     with closing(sqlite3.connect(path)) as db, db:
@@ -44,7 +55,7 @@ def reserve_day(path, day, candidates=None, *, reasons=None, needs_router=True):
         if "attempts" not in columns:
             # NULL means the legacy counter is unknown, so that date cannot be claimed.
             db.execute("ALTER TABLE operational_daily_budget ADD COLUMN attempts INTEGER")
-        db.execute("INSERT OR IGNORE INTO operational_daily_budget(day,attempts) VALUES(?,0)", (day.isoformat(),))
+        _ensure_day(db, day)
         # An interrupted assessment might have crossed midnight. Hold its
         # remaining allowance through the following day as well.
         prior = (day - timedelta(days=1)).isoformat()
@@ -161,9 +172,9 @@ def settle_day(path, day, owner, prior, spend, ended, attempts=0, *, hold=False)
             if providers:
                 db.execute("UPDATE operational_provider_days SET scout_router=scout_router+? WHERE day=?",
                            (spend if not hold else None, ended.isoformat()))
-            db.execute("""INSERT INTO operational_daily_budget(day, spent, attempts) VALUES(?, ?, ?)
-                          ON CONFLICT(day) DO UPDATE SET spent=spent+excluded.spent, attempts=attempts+excluded.attempts""",
-                       (ended.isoformat(), spend, attempts))
+            _ensure_day(db, ended)
+            db.execute("""UPDATE operational_daily_budget SET spent=spent+?, attempts=attempts+? WHERE day=?""",
+                       (spend, attempts, ended.isoformat()))
 
 
 def provider_daily_budget():

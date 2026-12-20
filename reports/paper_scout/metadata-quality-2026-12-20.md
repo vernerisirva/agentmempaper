@@ -10,7 +10,7 @@
 - **Highly relevant with generic/peripheral reasons:** 0
 - **Future or imprecise source dates:** 7
 - **Persistent-memory reason without explicit memory evidence:** 0
-- **High-scoring agentic-AI papers without explicit memory evidence:** 135
+- **High-scoring agentic-AI papers without explicit memory evidence:** 138
 - **Maybe papers with core memory phrases:** 59
 
 ## Year-Only Publication Dates
@@ -97,6 +97,9 @@
 - **Discovering Models for Experimental Quantum Systems with Agentic AI** — relevant, 2026-10-31, precision=day, source=arxiv
 - **Can Agentic AI Undermine Its Own Assurance Loop? Closed-Loop Dependency Assurance for Cognitive Network Digital Twins** — relevant, 2026-10-31, precision=day, source=arxiv
 - **Autonomous Analysis of Thermoelectric Materials Big Data by Multi-Agentic AI and Construction of a Knowledge Base and Specialized AI** — relevant, 2026-10-31, precision=day, source=arxiv
+- **From Failed Trajectories to Reliable LLM Agents: Diagnosing and Repairing Harness Flaws** — relevant, 2026-06-04, precision=day, source=openalex
+- **Designing meaningful human oversight in AI** — relevant, 2026-05-04, precision=day, source=openalex
+- **SoK: The Attack Surface of Agentic AI - Tools and Autonomy** — relevant, 2026-03-24, precision=day, source=openalex
 - **Measurement Is Not Enough: Causal Verification of Agentic AI Responsibility** — relevant, 2026-12-17, precision=day, source=arxiv
 - **EVidRL: Efficient Long-Video Reinforcement Learning through Cross-Stage Execution Orchestration** — relevant, 2026-12-17, precision=day, source=arxiv
 - **Navigating the Risks: A Survey of Security and Privacy Threats in LLM-Based Agents** — relevant, 2026-12-16, precision=day, source=openalex
@@ -139,9 +142,6 @@
 - **Rethinking Agent Skill Orchestration: Do we Need to Compile Skills Before Each Execution?** — relevant, 2026-12-04, precision=day, source=arxiv
 - **MiniMax Sparse Attention 2: Hardware-Efficient Long-Context Modeling at Frontier Scale** — relevant, 2026-12-04, precision=day, source=huggingface
 - **An Agentic Artificial Intelligence Workflow for Traceable Engineering Simulation Planning and Preparation** — relevant, 2026-12-04, precision=day, source=arxiv
-- **Agentic AI: A Comprehensive Literature Survey on Architectures, Tool Use, Multi-Agent Systems, and Safety (2022–2026)** — relevant, 2026-12-03, precision=day, source=openalex
-- **PvP: Intent-Conditioned Anomaly Detection Against Tool Poisoning Attacks in Agentic AI** — relevant, 2026-12-03, precision=day, source=arxiv
-- **O-JAT: Object-centric Reasoning-Action-Observation Joint Agentic Training for Video Understanding** — relevant, 2026-12-03, precision=day, source=huggingface
 
 ## Maybe Papers With Core Memory Phrases
 

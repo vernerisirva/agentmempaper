@@ -341,8 +341,16 @@ def select_operational_candidates(configs: dict[str, ScoutConfig], build_time: s
                         observations.append((identifiers, row["first_seen_at"]))
     # Include bridges even when the middle record cannot enter a walk.
     ranked_by_track = {t: list(ranked_candidates(config, build_time)[0]) for t, config in configs.items()}
+    def own_identities(paper):
+        direct = paper_identities(paper)
+        original = getattr(paper, "feed_identities", ())
+        if automatic and original:
+            # Dashboard title merges may donate bibliographic fields.
+            return tuple(sorted(set(original).union(k for k in direct if k.startswith("title:"))))
+        return direct
+
     if automatic:
-        observations.extend((paper_identities(p), p.first_seen_at)
+        observations.extend((own_identities(p), p.first_seen_at)
                             for papers in ranked_by_track.values() for p in papers)
     first_by_alias, components = {}, {}
     no_boost = _without_fresh_priority(observations, now)
@@ -397,7 +405,7 @@ def select_operational_candidates(configs: dict[str, ScoutConfig], build_time: s
         attended = None
         eligible = []
         for rank, paper in enumerate(ranked, start=1):
-            direct = paper_identities(paper)
+            direct = own_identities(paper)
             group = components.get(direct[0], direct) if direct else direct
             aliases = tuple(sorted(set(direct).union(group)))
             key = (track, paper.canonical_id)

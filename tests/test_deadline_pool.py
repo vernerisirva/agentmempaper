@@ -133,3 +133,11 @@ class DeadlineTests(unittest.TestCase):
                                   seen="2026-10-15 19:00:00"),doi="10.1000/b")
         picked = fixture.ScientificPriority().select({"one":[a],"two":[b]})
         self.assertEqual(next(x for x in picked if x.fresh_core).core_wait_seconds,5*3600)
+
+    def test_dashboard_donated_arxiv_id_cannot_transfer_priority(self):
+        a = replace(fixture.paper("doi:10.1000/a",title="Analysis of Feedback",published=None),
+                    arxiv_id="2610.12345",feed_identities=("canonical:doi:10.1000/a","doi:10.1000/a"))
+        b = replace(fixture.paper("arxiv:2610.12345",title=a.title,
+                                  summary="We introduce an algorithm for agentic memory."),arxiv_id=a.arxiv_id)
+        picked = fixture.ScientificPriority().select({"one":[a],"two":[b]})
+        self.assertEqual([x.canonical_id for x in picked if x.fresh_core],[b.canonical_id])

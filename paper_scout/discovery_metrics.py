@@ -23,6 +23,7 @@ def snapshot():
         screen_automatic=True, now=now)
     # Union across active stores; a later metadata record can bridge two previous aliases.
     groups = {}
+    deadlines = set()
     run_ids = {}
     for track in ACTIVE_TRACKS:
         with closing(sqlite3.connect(configs[track].sqlite_path.resolve().as_uri() + "?mode=ro", uri=True)) as db:
@@ -30,7 +31,10 @@ def snapshot():
             run_ids[track] = db.execute("SELECT COALESCE(MAX(id),0) FROM runs").fetchone()[0]
             for row in db.execute("SELECT canonical_key,arxiv_id,doi,openalex_id,semantic_scholar_id,url FROM papers"):
                 aliases = set(_row_identities(row))
-                queued = publication.get((track,row["canonical_key"]), {}).get("queued",False)
+                decision = publication.get((track,row["canonical_key"]), {})
+                queued = decision.get("queued",False)
+                if queued and decision.get("deadline_nomination"):
+                    deadlines.update(aliases)
                 for key in list(aliases):
                     if key in groups:
                         others, was_queued = groups[key]
@@ -38,7 +42,11 @@ def snapshot():
                         queued |= was_queued
                 for key in aliases:
                     groups[key] = aliases, queued
-    return {"at":now.isoformat(), "run_ids":run_ids, "papers":[[sorted(a),q] for k,(a,q) in groups.items() if k == min(a)]}
+    from paper_scout.deadlines import tokens
+    papers = [[sorted(a), q] for k, (a, q) in groups.items() if k == min(a)]
+    pool = [tokens(keys) for keys, queued in papers if queued and not deadlines.isdisjoint(keys)]
+    return {"at": now.isoformat(), "run_ids": run_ids, "papers": papers,
+            "deadline_pool": sorted(group for group in pool if group)}
 
 
 def population(snap, queued=False):
@@ -136,7 +144,13 @@ def main(phase):
     if phase == "health":
         return write_health(tmp)
     if phase in ("before","discovered"):
-        (tmp/f"discovery-{phase}.json").write_text(json.dumps(snapshot()))
+        point = snapshot()
+        if os.environ.get("GITHUB_ACTIONS") == "true" and current()["purpose"] in (
+                "science", "backfill", "discovery"):
+            from paper_scout.deadlines import record
+            record(load_config(track_id="agent_memory").sqlite_path, point)
+        point.pop("deadline_pool", None)
+        (tmp/f"discovery-{phase}.json").write_text(json.dumps(point))
         return
     before, mid = (read_json(tmp/f"discovery-{p}.json") for p in ("before","discovered"))
     monitor = read_json(Path("research-monitor.log"))
@@ -151,6 +165,7 @@ def main(phase):
               "monitor_available": bool(monitor and monitor["ok"]), "attention_available": bool(attention)}
     if before and mid:
         report.update(changes(before, mid, snapshot() if assessment else mid))
+        report["history_only"] = os.environ.get("HISTORY_ONLY") == "true"
         specialist = {}
         for track in ACTIVE_TRACKS:
             config = load_config(track_id=track)

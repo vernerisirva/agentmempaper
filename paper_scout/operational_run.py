@@ -58,7 +58,7 @@ from paper_scout.operational_preflight import (
 #: v4 adds the conditional-adjudication counts and the estimated adjudication saving.
 #: v5 separates spend on completed reviews and distinguishes exhausted retries.
 OPERATIONAL_RUN_VERSION = "operational-run-v5"
-SELECTION_POLICY_VERSION = "research-scope-backlog-and-trending-v9"
+SELECTION_POLICY_VERSION = "research-scope-backlog-and-trending-v10"
 BACKLOG_AFTER_DAYS = 7
 ELIGIBLE_RELEVANCE = "relevant"
 PRIORITY_TOPICS = {"Agentic AI", "Agentic memory", "Self-improving AI", "Reinforcement learning", "LLM training and reasoning"}
@@ -155,7 +155,7 @@ def _within_48_hours(first_seen, now):
     return timedelta(0) <= now - datetime.fromisoformat(stamp) <= timedelta(hours=48)
 
 
-def _without_fresh_priority(observations, now, first_by_alias=None):
+def _without_fresh_priority(observations, now, first_by_alias=None, components=None):
     """Propagate the earliest UTC sighting and any uncertainty across active aliases."""
     neighbors = defaultdict(set)
     blocked = set()
@@ -181,6 +181,8 @@ def _without_fresh_priority(observations, now, first_by_alias=None):
             if key not in group:
                 group.add(key)
                 remaining.extend(neighbors.pop(key))
+        if components is not None:
+            components.update(dict.fromkeys(group, tuple(sorted(group))))
         if not blocked.isdisjoint(group):
             blocked.update(group)
         elif first_by_alias is not None:
@@ -337,8 +339,18 @@ def select_operational_candidates(configs: dict[str, ScoutConfig], build_time: s
                         aliases_by_key[row["canonical_key"]].update(identifiers)
                     if measure:
                         observations.append((identifiers, row["first_seen_at"]))
-    first_by_alias = {}
-    no_boost = _without_fresh_priority(observations, now, first_by_alias)
+    # Include bridges even when the middle record cannot enter a walk.
+    ranked_by_track = {t: list(ranked_candidates(config, build_time)[0]) for t, config in configs.items()}
+    if automatic:
+        observations.extend((paper_identities(p), p.first_seen_at)
+                            for papers in ranked_by_track.values() for p in papers)
+    first_by_alias, components = {}, {}
+    no_boost = _without_fresh_priority(observations, now)
+    # A title can conservatively withhold a boost, never grant one. Keep
+    # positive transfers and walk deduplication on bibliographic keys.
+    strong = ((tuple(k for k in keys if not k.startswith("title:")), stamp)
+              for keys, stamp in observations)
+    _without_fresh_priority(strong, now, first_by_alias, components)
     history: dict[str, dict[int, dict]] = {}
     row_index = 0
     for canonical_id, payloads in stored.items():
@@ -357,6 +369,9 @@ def select_operational_candidates(configs: dict[str, ScoutConfig], build_time: s
         offset = day.toordinal() % len(track_order)
         track_order = track_order[offset:] + track_order[:offset]
     queues: dict[tuple[str, str], list[OperationalCandidate]] = {}
+    admitted = set()
+    eligible_by_track = {}
+    urgent = {}
     limit = max(0, walk_limit) if budget.max_per_track > 0 and budget.max_per_run > 0 else 0
     screen = None
 
@@ -375,14 +390,16 @@ def select_operational_candidates(configs: dict[str, ScoutConfig], build_time: s
     for track in track_order:
         summary = TrackSelection(track)
         summaries[track] = summary
-        papers, _ = ranked_candidates(configs[track], build_time)
+        papers = ranked_by_track[track]
         summary.ranked = len(papers)
         ranked = [p for p in papers if p.decision == ELIGIBLE_RELEVANCE]
         summary.high_relevance = len(ranked)
         attended = None
         eligible = []
         for rank, paper in enumerate(ranked, start=1):
-            aliases = paper_identities(paper)
+            direct = paper_identities(paper)
+            group = components.get(direct[0], direct) if direct else direct
+            aliases = tuple(sorted(set(direct).union(group)))
             key = (track, paper.canonical_id)
             if suppressed_aliases.intersection(aliases):
                 if publication is not None:
@@ -414,7 +431,7 @@ def select_operational_candidates(configs: dict[str, ScoutConfig], build_time: s
                     publication[key]["retry"] = "interrupted_batch"
                 summary.retry_blocked += 1
                 continue
-            if claimed is not None and not claimed.intersection(aliases):
+            if claimed is not None and not claimed.intersection(direct):
                 continue
             published = min(calendar_day(getattr(paper, "original_publication", None)) or day,
                             calendar_day(getattr(paper, "published_date", None)) or day)
@@ -437,7 +454,7 @@ def select_operational_candidates(configs: dict[str, ScoutConfig], build_time: s
                         # The same attention gate that admitted the paper keeps it eligible.
                         if attended is None:
                             attended = _attended(configs[track].sqlite_path)
-                        if attended.intersection(aliases) or paper.canonical_id in attended:
+                        if attended.intersection(direct) or paper.canonical_id in attended:
                             match = attention_gated(match)
                 except Exception as exc:
                     raise ResearchScreenUnavailable("Could not complete the topical screen") from exc
@@ -447,7 +464,7 @@ def select_operational_candidates(configs: dict[str, ScoutConfig], build_time: s
                 relevance, topics = match.score, tuple(match.tags)
             if publication is not None:
                 publication[key].update(queued=True, topics=topics)
-            timely = (automatic and not historical and state.reason != "adjudication_deferred"
+            timely = (automatic and state.reason != "adjudication_deferred"
                       and not no_boost.intersection(aliases) and _within_48_hours(paper.first_seen_at, now))
             wait = 0
             core = False
@@ -463,13 +480,32 @@ def select_operational_candidates(configs: dict[str, ScoutConfig], build_time: s
                     core = classify_subject(paper.title, getattr(paper, "abstract_summary", ""), tags)["tier"] == 1
                     if core:
                         wait = (now - discovery).total_seconds()
-            fresh = timely and relevance >= 90
+            # Register the complete deadline pool BEFORE applying any track or
+            # acquisition limit. Discovery runs this same eligibility pass even
+            # when no paid walk will follow. The pool cannot grant eligibility.
+            if core and publication is not None:
+                publication[key]["deadline_nomination"] = True
+            core = core and not historical
+            fresh = timely and not historical and relevance >= 90
             candidate = OperationalCandidate(paper.canonical_id, track, rank, paper.title, state,
                                              identities=aliases, relevance=relevance, topics=topics,
                                              fresh_priority=fresh,
                                              fresh_core=core, core_wait_seconds=wait,
                                              queue="backlog" if historical else "recent")
             eligible.append((seen, candidate))
+            if candidate.fresh_core:
+                urgent[group] = wait
+        eligible_by_track[track] = eligible
+
+    for track in track_order:
+        # A core match on another eligible copy carries across aliases. An
+        # overflowing track must not take away the other copy's paid turn.
+        def component(c):
+            return components.get(c.identities[0], c.identities) if c.identities else ()
+
+        eligible = [(seen, replace(c, fresh_core=True, core_wait_seconds=urgent[component(c)])
+                     if c.queue == "recent" and component(c) in urgent else c)
+                    for seen, c in eligible_by_track[track]]
         # Give pending second reviews a turn in the priority lane. A long deferred
         # manuscript at the tail could otherwise always encounter a depleted budget.
         backlog = sorted((item for item in eligible if item[1].queue == "backlog"),
@@ -486,17 +522,36 @@ def select_operational_candidates(configs: dict[str, ScoutConfig], build_time: s
         priority_pool = recent + [replace(c, queue="trending") for _, c in backlog[1:]
                                   if trends.get(c.canonical_id, {}).get("score", 0) > 0]
         priority_pool = [replace(c, trend=trends.get(c.canonical_id, {}).get("score", 0)) for c in priority_pool]
+        complete_pool = priority_pool
         priority_pool = _priority_order(priority_pool)
         if publication is not None:
             # Publish the entire eligible population, including those outside the walk.
             for _, c in backlog:
                 publication[track, c.canonical_id]["queue"] = "backlog"
-            for c in priority_pool:
+            for c in complete_pool:
                 publication[track, c.canonical_id]["queue"] = c.queue
+        if automatic:
+            # When conflicting publication dates put a second copy in
+            # history, reserve the turn for its timely recent owner.
+            priority_pool = [c for c in priority_pool if c.fresh_core or component(c) not in urgent]
+            backlog = [(seen,c) for seen,c in backlog if component(c) not in urgent]
+            # Resolve alias chains before the cap. Only an actual nomination
+            # consumes the component, so overflow can use a later track.
+            def unique(items):
+                taken = admitted.copy()
+                for item in items:
+                    c = item[1] if isinstance(item, tuple) else item
+                    if taken.isdisjoint(component(c)):
+                        taken.update(component(c))
+                        yield item
+
+            priority_pool = list(unique(priority_pool))
+            backlog = list(unique(backlog))
         take_priority = max(3 * limit // 4, limit - len(backlog))
         nominees = priority_pool[:take_priority]
         nominated = {c.canonical_id for c in nominees}
-        oldest = [c for _, c in backlog if c.canonical_id not in nominated]
+        active = set().union(*(component(c) for c in nominees)) if automatic else set()
+        oldest = [c for _, c in backlog if c.canonical_id not in nominated and active.isdisjoint(component(c))]
         oldest = oldest[:limit - len(nominees)]
         if publication is not None:
             for c in oldest:
@@ -504,8 +559,15 @@ def select_operational_candidates(configs: dict[str, ScoutConfig], build_time: s
         # Old trending nominees overlap the backlog. Use any spare acquisition
         # capacity for further recent discoveries, without duplicating a paper.
         nominated.update(c.canonical_id for c in oldest)
-        extra = (c for c in priority_pool[take_priority:] if c.canonical_id not in nominated)
+        if automatic:
+            for c in oldest:
+                active.update(component(c))
+        extra = (c for c in priority_pool[take_priority:]
+                 if c.canonical_id not in nominated and active.isdisjoint(component(c)))
         queues[track, "recent"] = nominees + list(islice(extra, limit - len(oldest) - len(nominees)))
+        if automatic:
+            for c in queues[track, "recent"] + oldest:
+                admitted.update(component(c))
         queues[track, "backlog"] = oldest
 
     # Backlog rotates across tracks by day. Within each track it stays oldest first.

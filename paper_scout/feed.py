@@ -180,6 +180,7 @@ def feed_entries(groups, trends, publication=None, broad_keys=(), attention_keys
         lane = ("recent" if lanes.intersection({"recent","trending"}) else
                 "backlog" if "backlog" in lanes else None)
         entries.append(dict(attention_keys=keys, attention_eligible=leaderboard_candidate, queue=lane,
+            recovery=any(s.get("retry") in {"adjudication_deferred", "retry_eligible"} for s in states),
             radar_key=chosen["canonical_id"], radar_abstract=chosen.get("abstract_summary") or "",
             radar_aliases={alias for _,r in group for alias in
                            (r.get("feed_identities") or identities(r["canonical_id"]))},

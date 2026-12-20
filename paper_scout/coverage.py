@@ -15,7 +15,7 @@ from string import Template
 
 from paper_scout.coverage_operations import COMPLETED, latency, operations, render_latency, render_operations
 from paper_scout.workload import experimental
-from paper_scout import workflow_history
+from paper_scout import deadlines, workflow_history
 
 YEAR = 2026
 DAY = timedelta(days=1)
@@ -245,7 +245,7 @@ def render(data, navigation):
     from paper_scout.radar_metrics import render_radar
     return template.substitute(navigation=navigation, asof=data["as_of_utc"], grids="".join(grids),
         workflow_history=workflow_history.render(data.get("workflow_history")),
-        radar=render_radar(data.get("radar")),
+        radar=deadlines.render(data) + render_radar(data.get("radar")),
         rows="".join(rows), daily="".join(daily_rows) or '<tr><td colspan="8">No daily reports available</td></tr>',
         **render_operations(data["operations"]), **render_latency(data["latency"]),
         update=escape(update), eta=eta, reason=escape(data["estimate_note"]), **metrics, **totals)
@@ -259,6 +259,7 @@ def publish(root, entries, state_path, today, navigation, queue_available, *, sn
     if observations is not None and snapshot:
         from paper_scout.radar_metrics import metrics
         data["radar"] = metrics(observations, state_path, snapshot, data)
+        data["deadlines"] = deadlines.measure(entries, observations, snapshot, folder, reports, state_path)
     (root/"data").mkdir(parents=True, exist_ok=True)
     (root/"data/coverage.json").write_text(json.dumps(data,indent=2)+"\n")
     (root/"coverage.html").write_text(render(data,navigation), encoding="utf-8")

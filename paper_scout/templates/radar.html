@@ -252,7 +252,13 @@ function radar({as_of,directions,priorities,papers,snapshot_utc,digest=[]}){
   const core=(a,b)=>a.tier-b.tier||priority(a,b);
   const picks=new Map(digest.map((url,i)=>[url,i]));
   const picked=p=>picks.has(p.detail)&&!!p.review&&source(p.manuscript);
+  const hours=p=>(at-Date.parse(p.seen_at))/3600000;
+  const freshCore=p=>p.tier===1&&p.status==="queued"&&day(p.published)&&day(p.seen)
+    &&p.published<=p.seen&&Date.parse(p.seen)-Date.parse(p.published)<7*86400000;
+  const due=p=>freshCore(p)&&hours(p)>=0&&hours(p)<48;
   const views={
+    deadlines:{title:"Due within 48 h",hint:"Fresh Tier 1 science queue, earliest deadline first. Times are relative to the snapshot. See Coverage for measured results.",include:due,sort:(a,b)=>hours(b)-hours(a)},
+    missed:{title:"Past 48 h",hint:"Fresh at discovery, still waiting for scientific assessment. An earlier preliminary note does not close this queue.",include:p=>freshCore(p)&&hours(p)>=48,sort:(a,b)=>hours(b)-hours(a)},
     today:{title:"Read today",hint:"All papers, ordered by reading priority and then publication date.",include:()=>true,sort:priority},
     digest:{title:"Daily digest",hint:"Up to eight AI-reviewed papers, favoring new work and research fit. Advances are reported claims. Check novelty against prior work. Popularity has no weight. Unversioned links may open a later revision.",include:picked,sort:(a,b)=>picks.get(a.detail)-picks.get(b.detail),preview:"digest"},
     day:{title:"Last 24 hours",hint:"First discovered or AI-reviewed in the 24 hours before the snapshot. Discovery may include older publications. Scientific reviews use the recorded attempt start time.",include:p=>recent(p.seen_at)||recent(p.review?.reviewed_at),sort:priority},
@@ -323,9 +329,18 @@ function radar({as_of,directions,priorities,papers,snapshot_utc,digest=[]}){
     byId("count").textContent=total?(offset+1)+"–"+Math.min(offset+size,total)+" of "+total.toLocaleString()+" papers":"No papers match this list and filters.";
     byId("hint").textContent=view==="digest"&&!selected.length?
       "No new recommendations with a complete AI review and an original manuscript link. Try Awaiting review for earlier leads.":mode.hint;
+    if(view==="deadlines") byId("hint").textContent+=" "+results.filter(p=>hours(p)>=36).length+" due in the next 12 hours.";
     byId("trends").hidden=view!=="methods"||!rises.length;
     for(const b of byId("views").children) b.setAttribute("aria-pressed",b.dataset.view===view);
-    byId("papers").replaceChildren(...results.slice(offset,offset+size).map(p=>paper(p,priorities[p.priority],mode.preview)));
+    byId("papers").replaceChildren(...results.slice(offset,offset+size).map(p=>{
+      const card=paper(p,priorities[p.priority],mode.preview);
+      if(view==="deadlines"||view==="missed"){
+        const badge=document.createElement("strong");
+        badge.textContent=view==="deadlines"?Math.ceil(48-hours(p))+" h left":Math.floor(hours(p)-48)+" h overdue";
+        card.prepend(badge);
+      }
+      return card;
+    }));
     byId("previous").hidden=page===0;
     byId("next").hidden=offset+size>=total;
     const url=new URL(location.href);

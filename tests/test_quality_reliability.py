@@ -295,7 +295,10 @@ class ProviderContractTest(unittest.TestCase):
         self.assertLess(steps.index(by_name["Persist private Paper Scout state"]), steps.index(by_name["Build public site"]))
 
         # The schedule is live. What must not drift are the bounds it runs under.
-        self.assertEqual(workflow["on"]["schedule"], [{"cron": "0 4 * * *"}])
+        self.assertEqual(workflow["on"]["schedule"], [{"cron": "37 3 * * *"}])
+        self.assertEqual(workflow["concurrency"]["group"], "paper-scout-refs/heads/main")
+        self.assertEqual(workflow["concurrency"]["queue"], "max")
+        self.assertEqual(workflow["concurrency"]["cancel-in-progress"], "false")
         from paper_scout.operational_preflight import (
             DEFAULT_OPENROUTER_RUN_CEILING_USD, MAX_PAPERS_PER_RUN, MAX_PAPERS_PER_TRACK)
         self.assertEqual(MAX_PAPERS_PER_TRACK, MAX_PAPERS_PER_RUN)

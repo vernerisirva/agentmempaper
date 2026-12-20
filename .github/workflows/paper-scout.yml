@@ -16,15 +16,9 @@ name: Paper Scout
 # Both private state writers share one repository-wide lock.
 on:
   schedule:
-    # 04:00 UTC is 06:00 in Europe/Helsinki (UTC+2), every day.
-    #
-    # GitHub runs cron on a best-effort queue and has never started this repository's
-    # scheduled run near its nominal time: with a 06:20 UTC cron, observed starts across
-    # nine runs ranged from 10:50 to 12:52 UTC, a consistent four-to-six hour delay. An
-    # earlier cron moves the queue position earlier but cannot promise an arrival time.
-    # If the run must land by a given hour, trigger it on a self-hosted schedule and use
-    # workflow_dispatch, because this trigger cannot guarantee it.
-    - cron: "0 4 * * *"
+    # Keep one daily trigger away from GitHub's top-of-hour peak. A delayed
+    # run still owns the same UTC ledger and serialized production writer.
+    - cron: "37 3 * * *"
   workflow_dispatch:
     inputs:
       expected_deploy_sha:

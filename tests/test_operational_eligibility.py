@@ -402,7 +402,7 @@ class RunBudgetBounds(unittest.TestCase):
         from pathlib import Path
         from paper_scout.operational_preflight import MAX_PAPERS_PER_DAY
         text = (Path(__file__).resolve().parents[1] / ".github/workflows/paper-scout.yml").read_text()
-        scheduled = re.findall(r"MAX_ATTEMPTS: \$\{\{ github.event_name == 'schedule' && '(\d+)'", text)
+        scheduled = re.findall(r"MAX_ATTEMPTS: \$\{\{ \(github.event_name == 'schedule' \|\| inputs.trigger == 'clock'\) && '(\d+)'", text)
         self.assertEqual(scheduled, [str(MAX_PAPERS_PER_DAY)] * 2)
         self.assertIn(f"default: {MAX_PAPERS_PER_DAY}", text)
         ceilings = re.findall(r'PAPER_SCOUT_OPENROUTER_RUN_CEILING_USD: "([0-9.]+)"', text)

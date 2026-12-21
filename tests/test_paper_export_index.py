@@ -6,6 +6,13 @@ import unittest
 from paper_scout.export_index import MARKER, ROW_MARKER, check_pages_size, convert
 
 
+
+def _main_job(workflow):
+    """The job that restores, assesses and persists: paper-scout.yml's first job is the
+    daily-run claim, which only reads state."""
+    jobs = workflow["jobs"]
+    return jobs["scout"] if "scout" in jobs else next(iter(jobs.values()))
+
 class PublicExportTest(unittest.TestCase):
     def setUp(self):
         tmp = tempfile.TemporaryDirectory()
@@ -183,7 +190,7 @@ class PublicExportTest(unittest.TestCase):
         root = Path(__file__).resolve().parents[1]
         for name in ("paper-scout.yml", "paper-scout-backfill.yml"):
             workflow = yaml.safe_load((root / ".github/workflows" / name).read_text())
-            steps = next(iter(workflow["jobs"].values()))["steps"]
+            steps = _main_job(workflow)["steps"]
             upload = next(s for s in steps if s.get("name") == "Upload reports and logs")
             self.assertEqual(upload["if"], "success()")
             self.assertEqual(upload["with"]["path"].splitlines(), ["reports/paper_scout/", "*.log"])

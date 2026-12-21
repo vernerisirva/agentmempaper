@@ -45,6 +45,13 @@ def candidate(title: str, abstract: str, source_id: str = "cv-1") -> PaperCandid
                           url="https://example.test/cv", published_date="2026-01-01")
 
 
+
+def _main_job(workflow):
+    """The job that restores, assesses and persists: paper-scout.yml's first job is the
+    daily-run claim, which only reads state."""
+    jobs = workflow["jobs"]
+    return jobs["scout"] if "scout" in jobs else next(iter(jobs.values()))
+
 class TrackRegistration(unittest.TestCase):
     def test_computer_vision_is_a_registered_track(self):
         self.assertIn(TRACK, TRACK_CONFIG_PATHS)
@@ -871,7 +878,7 @@ class WorkflowIntegration(unittest.TestCase):
         """
         for name in ("paper-scout.yml", "paper-scout-backfill.yml"):
             workflow, _ = self.workflow(name)
-            job = next(iter(workflow["jobs"].values()))
+            job = _main_job(workflow)
             for step in job["steps"]:
                 for line in (step.get("run") or "").splitlines():
                     if "ingest-seeds" in line and not line.strip().startswith("#"):
@@ -1014,7 +1021,7 @@ class WorkflowIntegration(unittest.TestCase):
     def test_every_state_path_is_checkpointed_before_it_is_persisted(self):
         for name in ("paper-scout.yml", "paper-scout-backfill.yml"):
             workflow, _ = self.workflow(name)
-            job = next(iter(workflow["jobs"].values()))
+            job = _main_job(workflow)
             commands = "\n".join(step.get("run", "") for step in job["steps"])
             for path in STATE_PATHS:
                 self.assertIn(path, commands, f"{name} does not checkpoint {path}")

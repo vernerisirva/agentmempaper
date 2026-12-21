@@ -725,7 +725,7 @@ evidence. The existing private reservation still holds the whole allowance acros
 an interruption. A pre-upgrade day with unreconciled prior attempts blocks fresh
 Google calls. A stored primary may still receive a second opinion.
 
-The single 03:37 UTC daily trigger avoids GitHub’s [top-of-hour load](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule). Its delivery time remains best effort. No fallback timer dispatches extra work. It shares the caps across all three active tracks and every rerun; whichever is reached first stops the run. The ceiling is a maximum, not a spending target. The limits were 50 attempts and $1.00 until 2026-12-09, 100 attempts and $1.00 until 2026-12-11, and briefly 150 attempts and $1.50. On 2026-12-10, 100 always-adjudicated attempts produced 98 completed assessments for $0.648 of OpenRouter charges, while the eligible backlog kept growing. A provider rate-limit or quota response (HTTP 429 or 402) from Gemini or OpenRouter stops the run before further requests; there is no fallback to a paid model when the Gemini allocation's quota is exhausted. Free manuscript acquisition failures consume no paper slots. The optional manual run limit can further reduce an execution. One in four paid turns is reserved for historical papers. A paper enters this group seven UTC dates after first publication or discovery, whichever comes first. The date of discovery sets its place in line. Within each discovery date the normal topic and relevance priorities apply. Newly recovered older work joins this group immediately. Deferred second opinions keep priority so that a nearly exhausted daily allowance does not repeatedly postpone them. The other three turns favor recent and trending discoveries. The operational report counts actual model-consuming attempts separately for recent, trending and historical papers. The persisted UTC attempt counter carries this rotation across reruns. Backlog turns rotate across tracks by UTC date and take the oldest first within each track. Recent papers and older discoveries with fresh trending signals compete across tracks by ten-point relevance band, then trending score, exact relevance score and rank. Each track can nominate up to 600 manuscripts for bounded retrieval. A free acquisition failure leaves its lane the next turn. If either lane empties, the other uses the remaining capacity.
+The normal daily run starts at 05:00 Europe/Stockholm (04:00 UTC in winter, 03:00 UTC in summer) from the daily clock described under *Daily clock and normal run* below. The 03:37 UTC cron remains as a fallback; GitHub created it 4–25 hours late on every date from November to December 2026. Only one normal run per UTC day does the day's work. It shares the caps across all three active tracks and every rerun; whichever is reached first stops the run. The ceiling is a maximum, not a spending target. The limits were 50 attempts and $1.00 until 2026-12-09, 100 attempts and $1.00 until 2026-12-11, and briefly 150 attempts and $1.50. On 2026-12-10, 100 always-adjudicated attempts produced 98 completed assessments for $0.648 of OpenRouter charges, while the eligible backlog kept growing. A provider rate-limit or quota response (HTTP 429 or 402) from Gemini or OpenRouter stops the run before further requests; there is no fallback to a paid model when the Gemini allocation's quota is exhausted. Free manuscript acquisition failures consume no paper slots. The optional manual run limit can further reduce an execution. One in four paid turns is reserved for historical papers. A paper enters this group seven UTC dates after first publication or discovery, whichever comes first. The date of discovery sets its place in line. Within each discovery date the normal topic and relevance priorities apply. Newly recovered older work joins this group immediately. Deferred second opinions keep priority so that a nearly exhausted daily allowance does not repeatedly postpone them. The other three turns favor recent and trending discoveries. The operational report counts actual model-consuming attempts separately for recent, trending and historical papers. The persisted UTC attempt counter carries this rotation across reruns. Backlog turns rotate across tracks by UTC date and take the oldest first within each track. Recent papers and older discoveries with fresh trending signals compete across tracks by ten-point relevance band, then trending score, exact relevance score and rank. Each track can nominate up to 600 manuscripts for bounded retrieval. A free acquisition failure leaves its lane the next turn. If either lane empties, the other uses the remaining capacity.
 
 Automatic assessments re-screen eligible titles and abstracts using the research monitor’s pinned topic model. Papers below its relevance threshold stay in the library and can be reconsidered. The recent and trending queue gives priority to agentic AI, agentic memory, self-improvement, reinforcement learning and LLM training and reasoning. The oldest in-scope backlog papers retain their turns. Per-track metrics report how many entries the screen deferred.
 
@@ -751,11 +751,41 @@ A reported OpenRouter charge, including an explicit zero, is counted even on a f
 
 The run summary and discovery report distinguish completed, skipped, degraded and unrequested assessment. Unexpected skips and failures turn the workflow red after private state and the site have been saved. The adjudication mean measures priced calls on reviews completed in that run. Total OpenRouter spend also includes other calls such as a paid contract failure on a deferred paper.
 
+### Daily clock and normal run
+
+GitHub's `schedule` event is best effort and created this repository's runs 4–25 hours late from November to
+December 2026, whatever the cron minute. `paper-scout-clock.yml` therefore starts the normal run itself:
+
+- A clock run waits on *environment wait timers*. GitHub holds a waiting job without a runner and does not bill
+  the wait. Seven environments, `paper-scout-clock-15` … `paper-scout-clock-960`, carry fixed timers of 15 × 2^k
+  minutes. The plan job chooses timers that end a few minutes early; the last job sleeps the remainder and then
+  dispatches `paper-scout.yml` with `trigger=clock` at 05:00 Stockholm. It then arms the next day's clock.
+- The plan refuses to run if any environment is missing or its timer differs. GitHub would otherwise create a
+  missing environment without a timer and fire at once.
+- Duplicate clocks for one target are harmless. The lowest run ID keeps the target, checked when the wait is
+  planned and again before dispatch. Dry runs (`dry_run: true`) dispatch nothing and never count as armed.
+- `paper-scout.yml` begins with a `claim` job. It restores private state read-only and reads that UTC day's
+  record in `normal_daily_runs` (`paper_scout/daily_run.py`). A clock or cron trigger is skipped when the day's
+  normal run already completed, or when a cron arrives before a clock still pending later that UTC day.
+  Otherwise the science job claims the day immediately before planning the batch, and only if the UTC day has
+  not changed since the decision; a trigger that crossed midnight skips assessment rather than spend the next
+  day's allowance. Only a finished assessment stage records completion. A failed or skipped stage leaves the
+  day open, so the fallback cron retries it under the unchanged budget, retry and interrupted-batch protections.
+- The record never authorizes spending. Manual, recovery, deployment, backfill and experimental runs never read
+  or write it, and every paid request still needs the daily reservation and the provider ledger.
+- Every `paper-scout.yml` run re-arms a missing clock, so the late cron also acts as a watchdog. A failed claim
+  job never blocks manual, recovery or deployment runs.
+
+To bootstrap or repair the clock, dispatch **Paper Scout Clock**. `next` re-arms a clock named for the next
+05:00 Stockholm start; an explicit time such as `2026-12-22T04:00Z` arms that start. To test without any effect,
+set `dry_run`. Reports label clock dispatches *Daily clock*. A successful clock or scheduled run with a skipped
+`scout` job stood down; a failed one did not run its day.
+
 ### Reading operational reports
 
 Report the GitHub event, run ID and attempt separately from the workload and result.
-Only the first attempt of a `schedule` event on the daily workflow can demonstrate
-unattended operation. Verify the actual assessment step, health, private persistence
+Only the first attempt of a daily-clock dispatch or a `schedule` event on the daily
+workflow, with its `scout` job not skipped, can demonstrate unattended operation. Verify the actual assessment step, health, private persistence
 and deployment before reporting success. Look up cancelled or skipped jobs in
 [scheduled history](https://github.com/vernerisirva/agentmempaper/actions/workflows/paper-scout.yml?query=event%3Aschedule).
 They may leave no assessment report. A daily total can include several manual runs.

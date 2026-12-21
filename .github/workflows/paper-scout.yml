@@ -1,4 +1,6 @@
 name: Paper Scout
+# Reports tell clock dispatches apart by this name (paper_scout/workflow_history.py).
+run-name: "${{ inputs.trigger == 'clock' && 'Paper Scout · daily clock' || 'Paper Scout' }}"
 
 # Recurring scientific assessment was enabled on 2026-09-19, after every gate was met:
 #
@@ -14,13 +16,22 @@ name: Paper Scout
 # 300 shared model-consuming attempts per UTC day, subject to the remaining UTC daily
 # provider caps ($10 Google, $5 OpenAI, $3 OpenRouter, $18 total).
 # Both private state writers share one repository-wide lock.
+#
+# The normal daily run is started at 05:00 Europe/Stockholm by paper-scout-clock.yml
+# (trigger=clock). GitHub created this cron 4-25 hours late on every date from November
+# to December 2026, so the cron below is only a fallback and watchdog. The claim job
+# lets exactly one normal run per UTC day do the day's work (paper_scout/daily_run.py).
 on:
   schedule:
-    # Keep one daily trigger away from GitHub's top-of-hour peak. A delayed
-    # run still owns the same UTC ledger and serialized production writer.
+    # Fallback only. A late arrival after the day's normal run completed does nothing.
     - cron: "37 3 * * *"
   workflow_dispatch:
     inputs:
+      trigger:
+        description: "manual, or clock when dispatched by paper-scout-clock.yml (normal daily run)"
+        type: choice
+        options: [manual, clock]
+        default: manual
       expected_deploy_sha:
         description: "For deployment only, stop if the reviewed main commit changed"
         type: string
@@ -70,17 +81,91 @@ concurrency:
   queue: max
 
 jobs:
-  scout:
+  # Decide from private state whether this trigger may do the day's normal work, and
+  # keep the daily clock armed. Manual, recovery and deployment runs always proceed:
+  # they never read or write the normal-run record.
+  claim:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      actions: write
+      contents: read
     env:
+      PAPER_SCOUT_TRIGGER: ${{ inputs.trigger }}
+      NORMAL_DAILY: ${{ github.event_name == 'schedule' || inputs.trigger == 'clock' }}
+    outputs:
+      proceed: ${{ steps.decide.outputs.proceed }}
+      reason: ${{ steps.decide.outputs.reason }}
+      day: ${{ steps.decide.outputs.day }}
+    steps:
+      - name: Refuse other inputs on a clock dispatch
+        if: ${{ inputs.trigger == 'clock' && (inputs.deploy_only || inputs.assessment_only || inputs.import_arxiv || inputs.allow_state_initialize || inputs.recovery || inputs.assessment_paper_ids != 'automatic') }}
+        run: |
+          echo "::error::A clock dispatch is the normal daily run and accepts no other inputs."
+          exit 1
+
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        if: ${{ env.NORMAL_DAILY == 'true' }}
+        run: python -m pip install --disable-pip-version-check -r requirements-dev.txt
+
+      - name: Restore private state to read the normal-run record
+        if: ${{ env.NORMAL_DAILY == 'true' }}
+        env:
+          PAPER_SCOUT_STATE_REPO: ${{ vars.PAPER_SCOUT_STATE_REPO }}
+          PAPER_SCOUT_STATE_TOKEN: ${{ secrets.PAPER_SCOUT_STATE_TOKEN }}
+        run: python .github/scripts/paper_scout_state.py restore --report "${RUNNER_TEMP}/claim-restore.json"
+
+      - name: List waiting clock runs
+        id: clock
+        if: ${{ env.NORMAL_DAILY == 'true' }}
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python .github/scripts/paper_scout_clock.py pending
+
+      - name: Decide whether this trigger runs the day's normal work
+        id: decide
+        env:
+          CLOCK_PENDING: ${{ steps.clock.outputs.targets }}
+        run: python -m paper_scout.daily_run decide --clock-pending "$CLOCK_PENDING" >> "$GITHUB_OUTPUT"
+
+      - name: Keep the daily clock armed
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python .github/scripts/paper_scout_clock.py ensure
+
+  scout:
+    needs: claim
+    # Manual, recovery and deployment runs never depend on the claim job succeeding.
+    if: >-
+      ${{ !cancelled() && github.ref == 'refs/heads/main'
+      && (needs.claim.outputs.proceed == 'true'
+          || (github.event_name != 'schedule' && inputs.trigger != 'clock')) }}
+    runs-on: ubuntu-latest
+    env:
+      PAPER_SCOUT_TRIGGER: ${{ inputs.trigger }}
+      NORMAL_DAILY: ${{ github.event_name == 'schedule' || inputs.trigger == 'clock' }}
       # The `inputs` context exists only for workflow_dispatch; on a schedule trigger it
       # is null, so gating the scientific steps on `inputs.run_assessment` alone silently
       # skipped them on exactly the runs the schedule exists for. A scheduled run assesses
       # by default; a manual run still has to ask for it.
-      RUN_ASSESSMENT: ${{ github.event_name == 'schedule' || inputs.run_assessment }}
+      RUN_ASSESSMENT: ${{ github.event_name == 'schedule' || inputs.trigger == 'clock' || inputs.run_assessment }}
       # Labels only. Never use workload metadata to authorize a call.
-      PAPER_SCOUT_WORKLOAD: ${{ github.event_name == 'schedule' && 'science' || inputs.deploy_only && 'deploy' || !inputs.run_assessment && 'discovery' || inputs.recovery && 'recovery' || 'science' }}
+      PAPER_SCOUT_WORKLOAD: ${{ (github.event_name == 'schedule' || inputs.trigger == 'clock') && 'science' || inputs.deploy_only && 'deploy' || !inputs.run_assessment && 'discovery' || inputs.recovery && 'recovery' || 'science' }}
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -250,16 +335,28 @@ jobs:
                     file=__import__("sys").stderr)
           PY
 
-      - name: Plan the bounded manuscript batch
-        if: ${{ !inputs.deploy_only && env.RUN_ASSESSMENT == 'true' && steps.preflight.outputs.ok == 'true' }}
+      # Claimed immediately before planning, and only on the UTC day the claim job decided
+      # for: a trigger that crossed midnight while restoring, testing and discovering must
+      # not spend the next day's allowance (the plan itself refuses a later day change).
+      # Made durable by the reservation and final persists; a run that dies before either
+      # has made no paid request, so a later trigger may safely claim the day again.
+      - name: Claim the normal daily run
+        id: normal-claim
+        if: ${{ !inputs.deploy_only && env.NORMAL_DAILY == 'true' }}
         env:
-          PAPER_SCOUT_ASSESSMENT_IDS: ${{ github.event_name == 'schedule' && 'automatic' || inputs.assessment_paper_ids }}
-          MAX_ATTEMPTS: ${{ github.event_name == 'schedule' && '300' || inputs.max_attempts }}
+          CLAIM_DAY: ${{ needs.claim.outputs.day }}
+        run: python -m paper_scout.daily_run claim --day "$CLAIM_DAY" >> "$GITHUB_OUTPUT"
+
+      - name: Plan the bounded manuscript batch
+        if: ${{ !inputs.deploy_only && env.RUN_ASSESSMENT == 'true' && steps.preflight.outputs.ok == 'true' && steps.normal-claim.outputs.ok != 'false' }}
+        env:
+          PAPER_SCOUT_ASSESSMENT_IDS: ${{ (github.event_name == 'schedule' || inputs.trigger == 'clock') && 'automatic' || inputs.assessment_paper_ids }}
+          MAX_ATTEMPTS: ${{ (github.event_name == 'schedule' || inputs.trigger == 'clock') && '300' || inputs.max_attempts }}
         run: python -m paper_scout.daily_budget --plan "$RUNNER_TEMP/assessment-plan.json"
 
       - name: Reserve daily assessment budget in private state
         id: reserve-budget
-        if: ${{ !inputs.deploy_only && env.RUN_ASSESSMENT == 'true' && steps.preflight.outputs.ok == 'true' }}
+        if: ${{ !inputs.deploy_only && env.RUN_ASSESSMENT == 'true' && steps.preflight.outputs.ok == 'true' && steps.normal-claim.outputs.ok != 'false' }}
         env:
           PAPER_SCOUT_STATE_REPO: ${{ vars.PAPER_SCOUT_STATE_REPO }}
           PAPER_SCOUT_STATE_TOKEN: ${{ secrets.PAPER_SCOUT_STATE_TOKEN }}
@@ -278,9 +375,9 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
-          MAX_ATTEMPTS: ${{ github.event_name == 'schedule' && '300' || inputs.max_attempts }}
+          MAX_ATTEMPTS: ${{ (github.event_name == 'schedule' || inputs.trigger == 'clock') && '300' || inputs.max_attempts }}
           PAPER_SCOUT_DAILY_RESERVATION: ${{ steps.reserve-budget.outputs.owner }}
-          PAPER_SCOUT_ASSESSMENT_IDS: ${{ github.event_name == 'schedule' && 'automatic' || inputs.assessment_paper_ids }}
+          PAPER_SCOUT_ASSESSMENT_IDS: ${{ (github.event_name == 'schedule' || inputs.trigger == 'clock') && 'automatic' || inputs.assessment_paper_ids }}
           PAPER_SCOUT_OPENROUTER_RUN_CEILING_USD: "3.00"
         run: |
           set -o pipefail
@@ -292,6 +389,16 @@ jobs:
             | tee operational-assess.log || result=$?
           cp "$metrics" "$RUNNER_TEMP/discovery-assessment.json"
           exit "$result"
+
+      # Only a finished assessment stage completes the day. A failed or skipped stage
+      # (no allowance, failed credential preflight, transient screen outage) leaves the
+      # claim open, so the fallback trigger can retry under the same budget, retry and
+      # interrupted-batch protections. A retry that finds no allowance spends nothing.
+      - name: Record normal daily completion
+        if: ${{ success() && env.NORMAL_DAILY == 'true' && steps.normal-claim.outputs.ok == 'true' && steps.assess.outcome == 'success' }}
+        env:
+          CLAIM_DAY: ${{ needs.claim.outputs.day }}
+        run: python -m paper_scout.daily_run complete --day "$CLAIM_DAY"
 
       # Save scientific receipts and the ledger before independent site generation or Git I/O.
       - name: Prepare consistent Paper Scout state snapshot

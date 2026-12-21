@@ -40,6 +40,8 @@ def pool_start(path):
     with closing(sqlite3.connect(Path(path).resolve().as_uri() + "?mode=ro", uri=True)) as db:
         if not db.execute("PRAGMA table_info(deadline_pool_v1)").fetchone():
             return None
+        # Correct only while nothing prunes deadline_pool_v1: pruning would turn this into
+        # the oldest retained record and overstate pool coverage.
         (first,) = db.execute("SELECT MIN(nominated_at) FROM deadline_pool_v1").fetchone()
     return _time(first)
 
@@ -247,8 +249,8 @@ def render(data):
     if not sample["pool_recorded"] or not since:
         pool = "Full pool data unavailable"
     elif count("pool_mature24"):
-        pool = (f"{ratio(count('pool_since24'), count('pool_mature24'))} of those first seen after pool "
-                f"records began ({since} UTC) have a pool record")
+        pool = (f"{ratio(count('pool_since24'), count('pool_mature24'))} 24-hour-old papers first seen after "
+                f"pool records began ({since} UTC) have a pool record")
     else:
         pool = f"Pool records began {since} UTC; no paper first seen since then is 24 hours old yet"
     due = (f"{count('due12')} queued with 12 hours or less left" if data.get("queued") is not None

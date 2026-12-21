@@ -81,6 +81,65 @@ class ScientificPriority(unittest.TestCase):
         result = self.select({"t": [old]})
         self.assertEqual((result[0].queue, result[0].core_debt), ("backlog", False))
 
+    def test_overdue_status_belongs_to_the_alias_group_not_the_walked_copy(self):
+        # Copy A was seen 60 hours ago, copy B (same DOI, another track) 10 hours ago.
+        a = replace(paper("twinA", title="Agentic Memory twin", seen="2026-10-13 12:00:00",
+                          published="2026-10-11"), doi="10.1000/twin")
+        b = replace(paper("twinB", title="Agentic Memory twin", seen="2026-10-15 14:00:00",
+                          published="2026-10-11"), doi=a.doi)
+        for tracks in ({"a": [a], "b": [b]}, {"b": [b], "a": [a]}):
+            with self.subTest(order=list(tracks)):
+                result = self.select(tracks)
+                self.assertEqual(len(result), 1)
+                self.assertEqual((result[0].fresh_core, result[0].core_debt), (False, True))
+                self.assertEqual(result[0].core_wait_seconds, 60 * 3600)
+
+    def test_an_imprecise_or_future_alias_withholds_overdue_priority(self):
+        late = replace(paper("late", title="Agentic Memory late", seen="2026-10-13 12:00:00",
+                             published="2026-10-11"), doi="10.1000/late")
+        for seen in ("2026-10-13", "2026-10-16 05:00:00"):
+            with self.subTest(alias_seen=seen):
+                twin = replace(paper("twin", title="Agentic Memory late", seen=seen,
+                                     published="2026-10-11"), doi=late.doi)
+                # Either copy may be walked, depending on track order; neither may be overdue core.
+                walked = set()
+                for tracks in ({"a": [late], "b": [twin]}, {"a": [twin], "b": [late]}):
+                    result = self.select(tracks)
+                    walked.update(c.canonical_id for c in result)
+                    self.assertFalse(any(c.core_debt or c.fresh_core for c in result))
+                self.assertEqual(walked, {"late", "twin"})
+
+    def test_overdue_papers_get_no_deadline_pool_entry(self):
+        late = paper("late", title="Agentic Memory late", seen="2026-10-13 12:00:00", published="2026-10-11")
+        publication = {}
+        with patch("paper_scout.operational_run.SemanticScreen") as screen:
+            screen.return_value.classify.return_value = SimpleNamespace(
+                decision="relevant", score=96, tags=["Agentic AI"])
+            selected, _ = automatic.AutomaticSelection().select(
+                {"t": [late]}, screen_automatic=True, publication=publication)
+        self.assertTrue(selected[0].core_debt)
+        self.assertTrue(publication["t", "late"]["queued"])
+        self.assertFalse(publication["t", "late"].get("deadline_nomination"))
+
+    def test_a_deferred_adjudication_never_takes_overdue_priority(self):
+        from paper_scout import operational_run
+        late = paper("late", title="Agentic Memory late", seen="2026-10-13 12:00:00", published="2026-10-11")
+        real = operational_run.retry_state
+
+        def deferred(canonical_id, prior, now):
+            return replace(real(canonical_id, [], now=now), reason="adjudication_deferred")
+        stored = {"late": [{"assessed_at": "2026-10-14T00:00:00+00:00",
+                            "execution": {"outcome": "adjudication_deferred"}}]}
+        with patch("paper_scout.operational_run.SemanticScreen") as screen, \
+             patch("paper_scout.operational_run.retry_state", side_effect=deferred):
+            screen.return_value.classify.return_value = SimpleNamespace(
+                decision="relevant", score=96, tags=["Agentic AI"])
+            selected, _ = automatic.AutomaticSelection().select(
+                {"t": [late]}, screen_automatic=True, stored=stored)
+        self.assertEqual([c.canonical_id for c in selected], ["late"])
+        self.assertEqual(selected[0].retry.reason, "adjudication_deferred")
+        self.assertEqual((selected[0].fresh_core, selected[0].core_debt), (False, False))
+
     def test_deadlines_deferrals_overflow_and_peer_floor(self):
         group = [paper("core"+str(i), title="Agentic Memory "+str(i), seen=f"2026-10-14 0{i}:00:00")
                  for i in reversed(range(5))]

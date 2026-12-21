@@ -77,6 +77,31 @@ class DeadlineTests(unittest.TestCase):
             path.write_text(json.dumps(walk))
             self.assertFalse(deadlines.events(path.parent,now)[1])
 
+    def test_pool_coverage_counts_only_papers_seen_after_records_began(self):
+        now = datetime(2026, 12, 23, 12, tzinfo=UTC)
+        began, after = now - timedelta(hours=60), now - timedelta(hours=30)
+
+        def obs(seen):
+            return ("queued", seen, None, False, 1, seen.date().isoformat(), "papers/x.html", None, None)
+        entries = [dict(radar_key=k, queue="recent") for k in ("before", "pooled", "missed")]
+        with TemporaryDirectory() as tmp:
+            db = Path(tmp) / "queue.db"
+            db.touch()
+            deadlines.record(db, dict(at=began.isoformat(), deadline_pool=[deadlines.tokens(["canonical:before"])]))
+            deadlines.record(db, dict(at=(after + timedelta(hours=2)).isoformat(),
+                                      deadline_pool=[deadlines.tokens(["canonical:pooled"])]))
+            data = deadlines.measure(entries, [obs(now - timedelta(hours=70)), obs(after), obs(after)],
+                                     now, Path(tmp), [], db)
+        c = data["cohorts"]["fresh"]
+        self.assertEqual((c["mature24"], c["pool_mature24"], c["pool_since24"]), (3, 2, 1))
+        page = dict(deadlines=data, as_of_utc=now.isoformat(), operations=dict(days=[], windows=[]))
+        self.assertIn("1/2 (50.0%) 24-hour-old papers first seen after pool records began "
+                      f"({began.isoformat()[:16].replace('T', ' ')} UTC) have a pool record",
+                      deadlines.render(page))
+        young = dict(data, cohorts=dict(data["cohorts"], fresh=dict(c, pool_mature24=0, pool_since24=0)))
+        self.assertIn("no paper first seen since then is 24 hours old yet", deadlines.render(dict(page, deadlines=young)))
+        self.assertIn("Full pool data unavailable", deadlines.render(dict(page, deadlines=dict(data, pool_since=None))))
+
     def test_bridge_and_noncore_alias_reserve_only_one_slot(self):
         a = replace(fixture.paper("a",title="Agentic Memory First"),doi="10.1000/x")
         b = replace(fixture.paper("b",title="Agentic Memory Second"),doi=a.doi,arxiv_id="2610.12345")

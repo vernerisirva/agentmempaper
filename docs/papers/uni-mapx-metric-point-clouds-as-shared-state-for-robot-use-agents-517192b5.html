@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>Uni-MapX: Metric Point Clouds as Shared State for Robot-Use Agents</h1>
           <p class="hero-copy">Zhaolin Sun, Fengyu Yang, Sifan Zhou, Ziyao Zeng, Zhi Tao, Zequn Qin, Hanbin Zhao, Hui Qian, Alex Wong</p>
           <div class="paper-detail-actions">
@@ -39,7 +39,7 @@
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Sources</p>
-            <ul><li>arXiv</li></ul>
+            <ul><li>arXiv</li><li>Hugging Face Daily Papers</li></ul>
             <div class="secondary-links"><a href="https://arxiv.org/abs/2612.22483">arXiv</a></div>
           </section>
           <section class="detail-panel">
@@ -52,16 +52,357 @@
             <p>Language models can now operate robots: they look through the robot&#x27;s cameras, write control code, and read back what happened. Yet manipulation is metric. A plug meets its socket within millimetres, and images do not say where things are. We present Uni-MapX, a robot-use agent whose perception, planning and manipul...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The paper presents a well-engineered, thoroughly described system with solid empirical validation across diverse manipulation tasks and multiple planners, clearly acknowledging technical boundaries and operational assumptions.</p>
+      <p>The authors document key limitations, including the reliance on texture and parallax for motion stereo, assumptions regarding static scenes during paired exposures, kinematics calibration accuracy, evaluation restricted to local simulation layouts, and the absence of fine-grained component ablations.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-21T11:40:01.490161+00:00.</p>
+        <p>Coverage: 59814 of 59814 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Language models can now operate robots: they look through the robot&#x27;s cameras, write control code, and read back
+what happened. Yet manipulation is metric. A plug meets its socket within millimetres, and images do not say where
+things are. We present Uni-MapX, a robot-use agent whose perception, planning and manipulation share one state:
+a metric 3D point cloud built online from RGB wrist-camera motion, without a depth sensor. Each point records
+its precision and recency; contradicted points are removed, and unseen space stays empty. The controller acts and
+previews against this cloud, while the planner queries it as measurements and metric views before committing to
+motion. On the RoboDojo Agent tasks without task-specific training, Uni-MapX scores 98.58/100 with GPT-6.3 Astra
+(98.7% success) and 92.36 with Gemini 4 Neon, both above all entries on the public Agent board. Complete code </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>change to the agent between tasks. On
+the RoboDojo Agent tasks (Chen et al., 2026), using RGB
+images and joint angles alone, Uni-MapX scores 98.58/100
+with GPT-6.3 Astra (98.7% success; 44/46 tasks at 100),
+including 100.00 on long-horizon, 100.00 on memory, 99.33
+on generalization (100.00 standard, 98.67 randomised) and
+95.00 on precision. With Gemini 4 Neon and everything else
+unchanged, it scores 92.36 overall and 97.50 on precision.
+Both planners exceed every entry on the public Agent board,
+where the highest overall score is 89.80 (HexaShell∗) and
+the highest precision is 93.04 (PyRUA-REAL∗; Section 4).
+Our contributions are as follows.
+• A robot-use agent in which one online metric point
+cloud is the shared state of perception, planning and
+manipulation (Section 3).
+• A way to build and maintain that state from RGB wrist
+motion that represents uncertainty, discards stale </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Keyframes and epochs.Whenever a wrist camera has
+translated by more than 4 mm or rotated by more than 1.5◦,
+its image and pose are stored as a keyframe. A gripper that
+closes on or releases an object changes the scene, so these
+events divide the episode intoscene epochs. Two keyframes
+are paired for stereo only if they come from the same camera
+and the same epoch, which keeps most scene changes out
+of any pair.
+Pair selection.For a reference keyframe the controller
+selects up to three partners whose optical axes lie within
+25◦ of the reference and whose baseline b is mostly lateral
+and between roughly a tenth and one times the viewing
+distance. Ordinary reaching and carrying motions supply
+such pairs without any dedicated action. When the planner
+wants a specific region measured, it can also request a scan,
+a 6 cm sideways translation of the wrist aimed at a point.
+Frames are fused in </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>order of novelty: a frame is worth a
+stereo inference only if its pose differs from every view
+already fused in its epoch. Two frames are fused after each
+block of motion, and more while the planner is thinking,
+when the controller is otherwise idle.
+Depth and its uncertainty.Each pair is rectified and passed
+to a stereo matcher (Wen et al., 2025). A pixel whose match
+falls outside the partner image is discarded. For a range r
+measured with baseline b and focal length f (in pixels), the
+controller assigns the standard deviation
+σr = r2f bδ, δ= 0.25px,(1)
+so that distant points and short baselines are trusted less.
+Ranges from several partners are combined by inverse-
+variance weighting after a weighted-median test rejects dis-
+agreeing pairs.
+What is never fused.Before a depth image enters the
+map, the controller removes what it can identify as wrong:
+3</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Surfels.The map is a hash of 2 mm cells. A surfel si in a
+cell stores a position pi and colour, both weighted means
+over its observations k with weights wk =σ −2k , the weight
+sum Wi, the number ni of distinct frames that observed it,
+the set of viewing directions among eight azimuth sectors,
+the last step ti at which it was seen, and a flag ai described
+below.
+Uncertainty.Averaging reduces only the random part of
+the error. The reported uncertainty of a surfel is
+σi =
+√︂
+W −1i +σ 20 , σ 0 = max(1mm, ρ),(2)
+where ρ is the root-mean-square distance of the table-level
+surfels from the table plane, whose height is known. The
+map thus measures its own systematic error from the one sur-
+face whose true position it has, and never reports a precision
+finer than that.
+Stale observations.The robot changes the scene it is map-
+ping, and frames are often fused long after they were taken,
+so the </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>map must stay correct under any fusion order. Three
+rules apply.Carving: if a frame sees a surface more than
+max(12mm,3.5σ) behind a surfel on the same ray, the
+surfel is removed, provided it was last observed no later
+than that frame.V acating: when the robot picks up or
+moves a tracked object, the region it occupied is cleared
+and remembered together with the step.V eto: a frame fused
+late contributes no point inside a region vacated after it
+was taken, nor any point that a newer fused view has seen
+through. Newer evidence therefore always overrides older
+evidence, and a departed object is not restored by an old
+frame. The gap in front of the rack in Figure 1 is such a
+vacated region.
+Trust.Stereo compares two exposures taken at different
+times, so anything that moved between them, such as the
+other arm or what it carries, is triangulated at a wrong place.
+A surfel istrustedif ni ≥2 , </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>or if its single frame was
+takenat rest( ai set): between the paired exposures no joint
+of the other arm moved by more than 3 mrad, no gripper
+opening changed by more than 1 mm, and the fixed head
+camera saw no change at the surfel&#x27;s location. Queries return
+trusted surfels only, unless asked otherwise, and report how
+many untrusted ones were withheld. In the recorded map of
+Figure 1, the points seen in a single frame trace the arms as
+they moved through the scene, and the points seen at least
+twice do not.
+Occlusion and the unknown.No rule adds a point that
+was not measured. A region behind an object, inside a
+container or under the arm contains no surfel until some
+view observes it, and remains empty in everything derived
+from the map. Where an object has been outlined in two or
+more cameras but not yet scanned, the controller can offer
+the hull of its silhouettes (Laurentini, 1994); </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The controller usesM whenever a primitive needs geometry,
+without involving the planner.
+Motion.A height field over the table is derived from surfels
+confirmed by at least two frames. Before a free-space move,
+the swept volume of the arm, gripper and held object is
+tested against it; if the straight path would pass through
+mapped geometry that the gripper touches at neither end, the
+move is replaced by one that lifts, traverses and descends,
+and the result reports the detour. On request, clusters of
+surfels also serve as obstacles in exact distance queries
+against the arm links (Gilbert et al., 1988).
+Object geometry.An object is selected by a text-prompted
+segmentation mask (Carion et al., 2025; Ravi et al., 2024).
+A mask is a cone in space, so the controller clusters the
+surfels inside the cone and keeps the cluster that is nearest
+along the camera rays, discarding what stands behind </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the
+object. From these points it computes the extent, principal
+axes, top and bottom heights, a rim circle with the fraction
+of the circumference actually observed, and the direction
+of a protrusion such as a handle. It also corrects the centre
+of a one-sided view with the head-camera silhouette, since
+a camera that sees only the near surface would otherwise
+place the centre too close to itself. An earlier estimate of an
+object&#x27;s position is replaced by the map-derived one only
+when the map is at least three times more precise.
+Held objects.When the jaws close on an object, its points
+are frozen in the gripper frame, after checking that their
+width between the pads agrees with the measured jaw open-
+ing. The held shape then moves rigidly with the gripper,
+so its lowest point or tip at any planned pose is available
+to placing and insertion, and it is flagged if the object later
+shifts in </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The planner never receives the map as a whole. It sees four
+things, and all of them carry provenance.
+A standing summary.Every turn&#x27;s text record states the
+size of the map, the number of frames fused, the mean
+σi, and how many surfels are withheld as untrusted; each
+tracked object is listed with the step of its last estimate, its
+uncertainty, the source of its depth, and how much of it the
+map holds (points, frames per point, viewing sectors). Ob-
+jects that may have moved are listed separately as needing
+re-measurement.
+Measurements.Localising an object by a text prompt
+returns its box, uncertainty and a brief of its surfels, or states
+that no wrist camera has seen it yet. A point-cloud query for
+an object, a mask or a metric box returns positions, colours,
+σi, ni and the derived geometry of Section 3.3, together
+with thesourceof the answer: fused stereo, silhouette hull,
+or none. An </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>object visible to the head camera and a wrist
+camera at once is triangulated from the two rays, and the
+planner can triangulate any feature it picks out in saved
+images, receiving the ray residuals with the point.
+Metric views.The planner can request top, front and side
+orthographic projections of the trusted surfels inside a cube
+it specifies (Figure 3). The axes are world millimetres,
+points are never joined across gaps, and space without points
+is drawn dark. The planner may restrict the view to surfels
+observed since a given step and may pass 3D points of its
+own, such as a candidate grasp, which are drawn in all three
+views so that it can check a hypothesis against the measured
+surfaces.
+Consequences of actions.Motion results state whether
+a path was re-routed over mapped geometry, and after a
+release the planner receives before-and-after crops of the
+head view at the release </blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Benchmark and metric.RoboDojo (Chen et al., 2026)
+evaluates bimanual tabletop manipulation in simulation on
+5
+Uni-MapX: Metric Point Clouds as Shared State for Robot-Use Agents
+−345 −175 −5
+x (mm)
+−131
+39
+209
+y (mm) Top
+−345 −175 −5
+x (mm)
+760
+930
+1100
+z (mm) Front
+−131 39 209
+y (mm)
+760
+930
+1100
+z (mm) Side
+−153 −10 132
+x (mm)
+−321
+−178
+−36
+y (mm) Top
+−153 −10 132
+x (mm)
+690
+832
+975
+z (mm) Front
+a a mug rack, with ten points the planner proposed and asked to see (crosses) b objects packed in a box
+Figure 3.What the planner sees when it asks for geometry(recorded views). Each panel is a projection of measured points in world
+millimetres; dark means not observed.(a)The mug rack of the episode in Figure 1, from points observed in its first 36 control steps.
+The planner proposed ten 3D points, the tips and roots of the pegs, and had them drawn into all three views to check them against </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the
+measured surface.(b)A later turn of another episode (GPT-6.3 Astra planner, full score): a shoe, a mallet and two smaller objects inside a
+box, from points observed at that step only.
+Table 1.Uni-MapX on RoboDojo(graded score, 0–100; first five
+valid layouts per task under the same perception and control). Gen
+averages the standard and random generalization strata; open tasks
+are excluded. Table 3 gives all strata and binary success rates.
+Planner Gen Prec Long Mem Overall
+GPT-6.3 Astra99.3395.00100.00100.0098.58
+Gemini 4 Neon 83.5897.5088.38 100.00 92.36
+ARX X5 arms. We use the 46 tasks of its Agent Track
+outside the open category: 24 generalization tasks (standard
+and randomised scenes) and 22 precision, long-horizon and
+memory tasks. Each episode receives a graded score be-
+tween 0 and 100 from the official checker, which is distinct
+from binary success. We aggregate as the </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>benchmark does:
+episodes are averaged within a task, tasks within a stratum,
+and the overall score weights generalization (the mean of
+its standard and random strata), precision, long-horizon and
+memory equally, on the single evaluation seed that the Agent
+Track prescribes (RoboDojo Team, 2026b).
+Planners.We evaluate Uni-MapX with two planners, GPT-</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Astra and Neon. The two configurations share the perception
+service, the controller and the system prompt, differing only
+in the planner.
+Scope.Both Astra and Neon are evaluated on the first five
+valid layouts of every task (230 episodes per planner), with
+fixed configurations in which every episode starts from an
+empty map and nothing is carried over between episodes.
+Appendix A gives the evaluation protocol and coverage, and
+Appendix B discusses limitations.</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 1 gives the scores. With Astra, Uni-MapX obtains
+98.58 overall (98.7% success, 227/230), reaching 100 on
+44/46 tasks: 100.00 on long-horizon, 100.00 on memory,
+99.33 on generalization (dropping only 1.33 points from
+standard 100.00 to randomised 98.67) and 95.00 on preci-
+sion (95.0% success). Only 3 episodes fall short of 100—
+two of play Xylophone and one of store laptop
+and headphones random(Appendix E).
+Sharing one metric map drives both generalization and con-
+tact accuracy. In randomised scenes, unfamiliar rooms,
+table textures and distractors alter raw pixels, yet the map
+retains only measured surfaces in robot coordinates and
+clears moved objects. In precision tasks—plugging, inser-
+tion, fastening, coin deposit, xylophone striking, pouring
+and stacking—the controller measures receiving features
+with stated uncertainty, freezes the grasped part in the grip-
+per frame so </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>its tip is placed directly (Section 3.3), and lets
+the planner preview the sequence or request a closer view
+(Section 3.4).
+Figure 4 follows one such episode from the first measure-
+ment to the seated plug. The socket strip and the plug are
+each measured once from wrist motion, as point sets whose
+extent, orientation and prongs can be read in millimetres,
+and the insertion is then planned in the frame in which both
+were measured.
+A second planner.Replacing Astra with Neon alone yields
+92.36 overall (86.1% success, 31/46 tasks at 100) and 97.50
+on precision (97.5% success), dropping only 1.50 points
+from standard (84.33) to randomised (82.83) generalization
+(Table 3). Neon edges ahead on precision while Astra leads
+on generalization and long-horizon tasks, leaving an overall
+gap of 6.22 points. On the 229 identical layouts, Astra wins
+30, Neon wins 2, and 197 tie (Appendix C), showing </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>that
+the gains stem from the shared metric state and interface
+rather than one model.</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>episode.
+Table 2.Comparison with the RoboDojo Agent board.The 8
+highest entries of the official RoboDojo Agent leaderboard and
+the benchmark team&#x27;s reference agent (cached 2026-12-17; all 24
+entries in Appendix G), shown alongside Uni-MapX from Table 1.
+Avg. is the average without open tasks. ∗: marked by the site as
+having documented rule differences and shown unranked. See
+Appendix A for our evaluation protocol.
+Solution Agent Prec Avg.
+Uni-MapX (ours) GPT-6.3 Astra95.0098.58
+Uni-MapX (ours) Gemini 4 Neon 97.5092.36
+HexaShell∗ GPT-6.2 Astra 86.44 89.80
+HyperBrain-RSI∗ GPT-6.2 Astra 85.24 89.70
+HERON-WorldRUA GPT-6.2 Astra 81.23 85.87
+Mibot-RUA∗ GPT-6 Astra 76.39 83.94
+PyRUA-REAL∗ GPT-6 Astra 93.04 81.42
+BennuFork∗ MiMo-V2.6-Pro 90.62 80.09
+SOLVE∗ GPT-6 Astra 83.59 79.50
+ME Brain RSI∗ GPT-6 Astra 83.69 76.89
+· · ·
+GPT-6 Astra GPT-6 Astra 12.65 27.63
+mented rule differences (Appendices </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>A and G give the full
+protocol and board details). Astra scores 8.78 points above
+the highest listed entry, HexaShell∗ (89.80), and 12.71 above
+the highest unstarred entry, HERON-WorldRUA (85.87).
+Neon likewise exceeds HexaShell∗ by 2.56 points, outper-
+forming all 24 listed entries. On precision, Astra (95.00)
+and Neon (97.50) surpass the highest board entry, PyRUA-
+REAL∗ (93.04), by 1.96 and 4.46 points. Uni-MapX uses
+one prompt and one controller across all tasks; besides the
+instruction, its only task-dependent input is the demonstra-
+tion summary condensed at episode start (Section 3.4).</blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Sampled layouts.For every task we evaluate the first five valid layout indices, skipping layouts excluded as unstable by the
+simulator: 4 layouts across 3 tasks for Astra (fill egg holder, imitate sorting sequence and make kong),
+and 5 across 4 tasks for Neon (which additionally skipped layout 4 on store laptop and headphones random,
+taking layout 5). This yields 230 episodes per planner, with 229 identical layouts used for head-to-head counts. Because
+layouts are ordered by index, we report per-round sensitivity in Appendix D. During the Astra run, 4 episodes affected by a
+perception-service outage were rerun on the same layouts; the rerun records are reported.
+Table 3.Coverage of the local runs.Graded scores and binary success rates across the 230 episodes per planner (first five valid layouts
+per task).
+Planner Episodes Success Gen-S Gen-R Gen Prec Long Mem Overall
+Astra 230 98.7% </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Perception and hardware.Motion stereo requires parallax and surface texture and assumes that the scene is static between
+paired exposures apart from violations detected by the trust rule; transparent or strongly specular objects were not studied,
+and articulated or deformable objects are represented only as the rigid surfaces last observed. Camera poses rely on forward
+kinematics and nominal calibration, which a physical robot must match, and querying a large language model at every turn
+incurs multi-second latency.Evaluation and ablations.All results come from local simulation on the single prescribed
+seed (five valid layouts per task; Appendix A). Fine-grained ablations isolating the surfel map, manipulation primitives and
+demonstration summaries are left to future work.
+C. Per-Task Results
+Table 4 lists every task with the episode scores of both planners on the sampled layouts. Table </blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>point is one of the 46 tasks; marker area grows with the number
+of coincident tasks.
+D. Sensitivity Analyses
+Table 6 recomputes the scores on each sampled layout round separately. Taken one valid layout per task at a time, the overall
+score of Astra stays between 96.88 and 100.00 and its precision score between 87.50 and 100.00, while Neon spans 89.79 to
+94.90 overall. The mean difference over the 229 identical episodes, without stratification, is 9.50 points.
+Table 6.Sensitivity on the sampled layouts.Precision and overall score of each planner over 46 episodes per subset, the overall gap, and
+head-to-head counts on shared layouts (45 in the fifth subset; 46 in all others).
+Astra Neon
+Subset of sampled layouts Episodes Prec Overall Prec Overall Gap W / T / L
+All sampled layouts 230 95.00 98.58 97.50 92.36 +6.22 30 / 197 / 2
+First valid layout of each task 46 87.50 96.88 100.00 94.38 </blockquote></details></li><li><strong>Contribution clarity — pages 12–13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>+2.50 7 / 38 / 1
+Second valid layout of each task 46 100.00 100.00 100.00 90.16 +9.84 7 / 39 / 0
+Third valid layout of each task 46 100.00 99.17 100.00 92.60 +6.56 5 / 41 / 0
+Fourth valid layout of each task 46 87.50 96.88 100.00 94.90 +1.98 5 / 40 / 1
+Fifth valid layout of each task 46 100.00 100.00 87.50 89.79 +10.21 6 / 39 / 0
+E. Failure Analysis
+Astra shortfalls.Across all 230 episodes, Astra achieves a full score on 44 of 46 tasks and falls short on only 3 episodes
+across 2 tasks: play Xylophone (0, 100, 100, 0, 100) and store laptop and headphones random (100, 100,
+12
+Uni-MapX: Metric Point Clouds as Shared State for Robot-Use Agents
+20, 100, 100). Each of those 3 episodes ran to completion without runtime errors after the planner declared the task finished
+before the step limit.
+Precision.Both planners reach 100 on all five layouts of seven of the eight precision tasks; only play </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +423,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>
@@ -98,8 +439,8 @@
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Provenance</p>
-            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-12-17</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-16 00:09:11</li><li>Last seen by Paper Scout: 2026-12-20 11:11:31</li></ul>
-            <ul><li>arXiv: 2612.22483</li><li>arXiv IDs: 2612.22483</li></ul>
+            <ul><li>Metadata sources: arxiv, huggingface</li><li>Latest revision / source update: 2026-12-17</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-16 00:09:11</li><li>Last seen by Paper Scout: 2026-12-21 11:16:53</li></ul>
+            <ul><li>arXiv: 2612.22483</li><li>arXiv IDs: 2612.22483</li><li>Hugging Face Daily Papers IDs: 2612.22483</li></ul>
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Exports</p>

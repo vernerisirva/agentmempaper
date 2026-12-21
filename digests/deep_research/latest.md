@@ -1,17 +1,17 @@
 # Latest Paper Scout Digest
 
-Latest daily digest: [2026-12-20](2026-12-20.md).
+Latest daily digest: [2026-12-21](2026-12-21.md).
 
-# Paper Scout Digest - 2026-12-20
+# Paper Scout Digest - 2026-12-21
 
 ## Run Summary
 
-- **Run ID:** 181
+- **Run ID:** 183
 - **Candidates fetched:** 131
 - **New unique papers:** 120
-- **Relevant:** 17
-- **Maybe relevant:** 7
-- **Irrelevant:** 107
+- **Relevant:** 18
+- **Maybe relevant:** 11
+- **Irrelevant:** 102
 - **Source summary:** arxiv: 31, openalex: 100, semantic_scholar: 0
 
 ## Source Warnings
@@ -27,64 +27,54 @@ Latest daily digest: [2026-12-20](2026-12-20.md).
 
 ## Highly Relevant
 
-### [Threat Modeling Intimate Partner Abuse in Agentic Systems](https://arxiv.org/abs/2611.00489v1)
+### [Guiding ML Research Agents through Effect Prediction and Observation](https://arxiv.org/abs/2612.30312v1)
 
-- **Authors:** Natalie Grace Brigham, Eugene Bagdasarian, Franziska Roesner, Tadayoshi Kohno
-- **Date:** 2026-10-31
+- **Authors:** Han Guo, Peijia Qin, Ruiyi Zhang, Pengtao Xie
+- **Date:** 2026-12-18
 - **Source:** arxiv
-- **Relevance:** relevant (25/100)
-- **Reason:** Peripheral candidate: mentions research, but not autonomous research agents or citation-grounded workflows.
-- **Tags:** untagged
-- **Abstract summary:** Agentic systems are AI-powered technologies capable of autonomous action within digital environments, such as sending emails or making reservations. They are deeply connected to external tools as well as users' data and resources, making them vulnerable to attacks which exploit their access and capabilities. In this...
+- **Relevance:** relevant (93/100)
+- **Reason:** Studies autonomous or deep research agents.
+- **Tags:** deep-research-agents, web-research
+- **Abstract summary:** Autonomous machine-learning research agents optimize models through iterative code modifications, relying on scalar validation scores to guide exploration. A validation score reveals whether performance changed, but not whether the edit achieved its intended effect, leaving agents unable to separate flawed ideas fro...
 
-### [Threat Modeling Intimate Partner Abuse in Agentic Systems](https://arxiv.org/abs/2611.00489v1)
+### [Guiding ML Research Agents through Effect Prediction and Observation](https://arxiv.org/abs/2612.30312)
 
-- **Authors:** Natalie Grace Brigham, Eugene Bagdasarian, Franziska Roesner, Tadayoshi Kohno
-- **Date:** 2026-10-31
+- **Authors:** Han Guo, Peijia Qin, Ruiyi Zhang, Pengtao Xie
+- **Date:** 2026-12-18
 - **Source:** openalex
-- **Relevance:** relevant (25/100)
-- **Reason:** Peripheral candidate: mentions research, but not autonomous research agents or citation-grounded workflows.
-- **Tags:** untagged
-- **Abstract summary:** Agentic systems are AI-powered technologies capable of autonomous action within digital environments, such as sending emails or making reservations. They are deeply connected to external tools as well as users' data and resources, making them vulnerable to attacks which exploit their access and capabilities. In this work, we apply the technology-facilitated abuse threat model, in the context of intimate partner vi...
-
-### [Toward Bounding Coding-Agent Autonomy in Software Maintenance: A Pilot Study of Boundary Contracts](https://arxiv.org/abs/2611.01265v1)
-
-- **Authors:** Heeyong Eun, Seungyeon Chung, Hyejee Park, Youngeun Lee, Sukhyun Hong, Hyewon Jung
-- **Date:** 2026-10-31
-- **Source:** arxiv
-- **Relevance:** relevant (25/100)
-- **Reason:** Peripheral candidate: mentions research, but not autonomous research agents or citation-grounded workflows.
-- **Tags:** untagged
-- **Abstract summary:** As coding agents gain greater autonomy to modify software repositories, relevant context alone does not define their operational authority. An artifact may be relevant to a maintenance task while being inappropriate to edit; conversely, another artifact may be required even when it is not explicitly mentioned in the...
-
-### [Towards Understanding the Impact of Plasticity Loss on Reinforcement Learning in Stochastic Environments](https://arxiv.org/abs/2610.42100v1)
-
-- **Authors:** Philipp Bordne, André Biedenkapp
-- **Date:** 2026-10-30
-- **Source:** arxiv
-- **Relevance:** relevant (25/100)
-- **Reason:** Peripheral candidate: mentions research, but not autonomous research agents or citation-grounded workflows.
-- **Tags:** untagged
-- **Abstract summary:** Deep reinforcement learning (RL) is a powerful framework for sequential decision-making. Despite many high-profile successes in recent years, deep RL is known to be brittle. An emerging line of research attributes this brittleness to a loss of plasticity in neural networks. However, plasticity loss has so far been u...
-
-### [In-Model Context Compression with Agentic Soft Tokens for Long-Horizon LLM Agents](https://arxiv.org/abs/2610.41291v2)
-
-- **Authors:** Xuning He, Kai Fan, Runyu Zhang, Binghuan Wang, Yuxiang Zhang, Xue Jiang, et al.
-- **Date:** 2026-10-30
-- **Source:** openalex
-- **Relevance:** relevant (10/100)
-- **Reason:** Does not clearly address autonomous research agents or AI-assisted scientific discovery workflows.
-- **Tags:** untagged
-- **Abstract summary:** Long-horizon LLM agents play an important role in solving complex and sustained tasks, with ever-growing interaction contexts. However, these accumulated contexts will raise substantial computational cost and obscure key decision-relevant evidence. Existing methods typically train external compressors or context-management agents to rewrite context as shorter hard-token sequences, but such external selection may n...
+- **Relevance:** relevant (93/100)
+- **Reason:** Studies autonomous or deep research agents.
+- **Tags:** deep-research-agents, web-research
+- **Abstract summary:** Autonomous machine-learning research agents optimize models through iterative code modifications, relying on scalar validation scores to guide exploration. A validation score reveals whether performance changed, but not whether the edit achieved its intended effect, leaving agents unable to separate flawed ideas fro...
 
 ## Maybe Relevant
 
-### [The agent is not the model: authority separation and permission to fail in a live autonomous AI agent](https://doi.org/10.5281/zenodo.25417779)
+### [AutoIR: Auto Research for Image Restoration with LLM Agents](https://arxiv.org/abs/2612.30322v1)
 
-- **Authors:** Alex Hardy
-- **Date:** 2026-12-19
+- **Authors:** Zheyuan Li, Boyun Li, Jinjin Gu, Kemou Li, Chao Dong, Jiantao Zhou
+- **Date:** 2026-12-18
+- **Source:** arxiv
+- **Relevance:** maybe (45/100)
+- **Reason:** Review candidate: adjacent to research-agent workflows, but not clearly a deep research system.
+- **Tags:** research-adjacent
+- **Abstract summary:** Existing image restoration (IR) research follows a human-driven paradigm, where researchers manually characterize degradations, design specialized architectures, and iteratively tune models through empirical evaluation. Despite significant progress, this paradigm requires substantial per-scenario human expertise and...
+
+### [AutoIR: Auto Research for Image Restoration with LLM Agents](https://arxiv.org/abs/2612.30322)
+
+- **Authors:** Zheyuan Li, Boyun Li, Jinjin Gu, Kemou Li, Chao Dong, Jiantao Zhou
+- **Date:** 2026-12-18
 - **Source:** openalex
-- **Relevance:** maybe (51/100)
-- **Reason:** Review candidate: may support deep research workflows but needs human judgment.
-- **Tags:** deep-research-agents
-- **Abstract summary:** An autonomous AI agent is usually described as a language model given tools, and its safety is argued at the level of the model. This paper reports a working system built on the opposite reading: the model proposes and the agent holds authority. The model is a replaceable component with no permission of its own; the...
+- **Relevance:** maybe (45/100)
+- **Reason:** Review candidate: adjacent to research-agent workflows, but not clearly a deep research system.
+- **Tags:** research-adjacent
+- **Abstract summary:** Existing image restoration (IR) research follows a human-driven paradigm, where researchers manually characterize degradations, design specialized architectures, and iteratively tune models through empirical evaluation. Despite significant progress, this paradigm requires substantial per-scenario human expertise and...
+
+### [Autonomous IT Service Management Through Generative AI: A Systematic Review of Intelligent Agents, Workflow Automation, and Incident Remediation](https://doi.org/10.55640/ijcsis/volume11issue12-05)
+
+- **Authors:** Deepak Mehta
+- **Date:** 2026-12-16
+- **Source:** openalex
+- **Relevance:** maybe (45/100)
+- **Reason:** Review candidate: adjacent to research-agent workflows, but not clearly a deep research system.
+- **Tags:** research-adjacent
+- **Abstract summary:** The growing complexity of enterprise IT environments has resulted in an increased demand for intelligent, automated, and dependable IT service management tools. Delays in incident response, restricted scalability, and lower operational efficiency are common outcomes of traditional IT service management approaches th...

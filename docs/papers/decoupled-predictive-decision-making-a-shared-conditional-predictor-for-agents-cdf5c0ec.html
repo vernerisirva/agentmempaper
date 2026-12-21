@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>Decoupled Predictive Decision Making: A Shared Conditional Predictor for Agents</h1>
           <p class="hero-copy">Lang Mo, Xingxuan Zhang, Qi Wang, Mingchao Hao, Hao Yuan, Chunjing Gan, Wang Lu, Peng Cui</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,570 @@
             <p>Agent decisions depend on empirical relationships that deployment observations reveal and task descriptions alone may leave unresolved. We introduce Decoupled Predictive Decision Making (DPDM), an architecture that formulates heterogeneous agent decisions as conditional prediction with a shared pretrained learner. L...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The manuscript presents a clear, well-scoped architectural concept backed by comprehensive and carefully controlled empirical validations across diverse benchmarks, robust baseline comparisons (including matched histories and balanced accuracy), and informative negative controls (label permutation and feature ablations).</p>
+      <p>The authors identify trade-offs in feature fitting and the computational bounds of conditional predictor aggregation, explicitly scoping performance across context lengths, model sizes, and feature transformations.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-21T11:50:08.996073+00:00.</p>
+        <p>Coverage: 74580 of 74580 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Agent decisions depend on empirical relationships that deployment observations reveal and task descriptions alone may
+leave unresolved. Learning these relationships requires a mechanism that turns historical evidence into predictions.
+We formulate agent decision making through general-purpose conditional inference, introducing Decoupled Predictive
+Decision Making (DPDM), an architecture in which a shared pretrained learner serves heterogeneous decision roles.
+Language models provide semantic representations of current and historical records, while a general-purpose condi-
+tional predictor predicts task-defined targets from the represented evidence. Pretraining supplies a reusable inference
+capability; deployment evidence instantiates problem-specific predictions without updating either model&#x27;s neural pa-
+rameters. Tool judgments, candidate preferences, and reasoning assessments thus </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>share a common evidence-and-query
+interface, with predictions mapped to choices by a decision rule. This architecture establishes complementary sources of
+agent capability: semantic knowledge acquired through language pretraining and empirical inference acquired through
+structured-data pretraining. We instantiate the conditional predictor with LimiX-2, pretrained on structured data, which
+is shared across all evaluated decision roles. Across five task categories, DPDM accepts representations from semantic
+encoders such as Qwen3.5. With Qwen3.5-27B as the semantic encoder, DPDM raises mean accuracy across 50 bench-
+marks from 78.80% with few-shot prompting to 84.92% under their respective evaluated history budgets, and reaches
+82.33% with identical histories and queries. On ToolPRMBench&#x27;s BFCL and ToolSandbox tasks, absolute accuracy gains
+are 34.26% and 28.87%, respectively, at the </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>33].
+DPDM connects this learning capability to semantically
+rich agent decisions through representations of past ex-
+perience and the current decision context. Tool ap-
+plicability, candidate preference, and reasoning assess-
+ment become different prediction targets for the same
+learning mechanism. When action–outcome observa-
+tions are available, the conditional predictor can esti-
+mate consequences for objective-dependent selection.
+We instantiate the conditional predictor with LimiX-
+2 [ 32, 33], a structured-data foundation model pre-
+trained for conditional prediction. It conditions on the
+available historical feedback to estimate the current tar-
+get. Both neural models remain frozen as the history
+changes. The architecture exposes separate routes to
+improvement: better semantic representations can re-
+veal relevant distinctions, and advances in conditional
+prediction can improve </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Semantic Reasoning Decision Making
+Task
+T
+Semantic
+Model (LLM)
+Record
+r y1 y2 y3
+Record &amp; candidate answers
+History S
+Record Answer
+r1 y1
+r2 y2
+… …
+Represented inputs
+Query zS(r), ?
+History zS(r1), y1
+zS(r2), y2
+…
+Fθ
+qS(· | r, 𝒯) Answer probabilities
+y1
+y2
+y3
+ŷS(r)
+Answer
+ŷS(r) = arg maxy ∈ 𝒴𝒯(r) qS(y | r, 𝒯)
+Learning from History
+Conditional predictor
+Figure 1. DPDM uses historical feedback to make the current decision. A semantic encoder represents each record, and a shared
+conditional predictor, instantiated here with LimiX-2, estimates the current target from history. The diagram follows the main
+benchmark: historical targets are supplied separately from record representations, and the highest-probability candidate answer
+is selected.
+LimiX-2. Every task uses the same checkpoint with its
+own history and current query.</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>task-specific updates to its neural parameters. Let
+𝑏𝒯 (𝑟) collect available native fields and lexical informa-
+tion. A feature adapter maps these inputs into a struc-
+tured representation:
+𝑧𝑆(𝑟) = 𝐴 𝜓𝑆 (𝐽𝜙(𝑟; 𝒯), 𝑏𝒯 (𝑟)) . (1)
+Here 𝜓𝑆 denotes any state fitted from historical inputs,
+such as a feature transformation. The same fitted map-
+ping is applied to historical and query records. Histori-
+cal targets are excluded from semantic record encoding
+and supplied separately as supervision; query targets re-
+main unavailable throughout representation fitting and
+prediction.
+Inferring a target from historical examples. The
+conditional predictor receives the represented history
+and query:
+̃𝑆 = {(𝑧 𝑆(𝑟𝑖), 𝑦𝑖)}𝑀𝑖=1, (2)
+𝑞𝑆(⋅ ∣ 𝑟, 𝒯) = 𝐹 𝜃( ̃𝑆, 𝑧𝑆(𝑟)) . (3)
+Equation 3 returns probabilities over the task&#x27;s candi-
+date answers. The task specification determines how
+records are represented and how </blockquote></details></li><li><strong>Contribution clarity — pages 3–4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>outputs map to an-
+swers. Appendix A gives the decoding and normaliza-
+tion details.
+Pretrained instantiation. We use LimiX-2 as 𝐹 𝜃,
+pretrained for conditional prediction over structured
+data [ 33], independently of the evaluated decision
+tasks. Both the semantic encoder parameters 𝜙 and the
+conditional predictor parameters 𝜃 remain fixed. Alter-
+native pretrained conditional predictors can fill this role
+when they support the required representations, target
+03
+types, and output distributions. Feature construction,
+output coding, and model configuration are specified
+in Appendix A.</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We test whether a shared frozen predictor supports
+heterogeneous decision roles and semantic encoders,
+whether additional history improves decisions without
+neural-parameter updates, and which properties of the
+evidence account for those gains. Across 50 bench-
+marks, we compare DPDM with direct prompting of
+the same Qwen3.5 and Llama-3.1 models, including
+identical-history comparisons. Imbalanced histories
+and controlled interventions examine the roles of his-
+torical relationships, distinct observations, and seman-
+tic representations.</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>is applicable to a user request [17], while
+a response-mode task derived from ToolACE distin-
+guishes text, a single tool call, and multiple calls [ 14].
+Table 1. Decision accuracy (%) across 50 benchmarks. Each
+language model is evaluated through direct prompting and as
+a semantic encoder in DPDM. Benchmark scores average task
+configurations; the overall score weights benchmarks equally,
+and category scores use the same rule within each category.
+DPDM results average three sampled-history runs; ± denotes
+their sample standard deviation.
+Encoder Zero-shot Few-shot DPDM
+Qwen3.5-4B 64.56 60.51 80.78 ± 0.11
+Qwen3.5-9B 69.92 65.03 82.27 ± 0.15
+Qwen3.5-27B 74.02 78.80 84.92 ± 0.14
+Llama-3.1-8B 53.49 41.87 77.57 ± 0.13
+Jev API 75.94 79.30 —
+Appendix B summarizes the benchmarks, decision tar-
+gets, and historical feedback used in the evaluation.
+We use Qwen3.5-4B, 9B, and 27B and </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Llama-3.1-8B-
+Instruct [ 18, 5]. Each model is evaluated through di-
+rect prompting and as the semantic encoder in DPDM.
+Zero-shot prompting supplies only the current input.
+Few-shot prompting adds historical inputs and their ob-
+served targets.
+DPDM assigns semantic interpretation and empiri-
+cal inference to different pretrained capabilities. Few-
+shot prompting uses the language model to interpret
+the history and produce the decision; DPDM uses it
+to represent the decision problem and assigns history-
+conditioned prediction to a shared learner. In DPDM,
+the language model encodes each input and its candi-
+date descriptions independently. Historical targets are
+supplied separately to the shared conditional predictor,
+not included in the semantic-encoding prompts. The
+predictor uses the representations and historical tar-
+gets to predict the current target. We select the answer
+with </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the highest predicted probability. Each encoder
+is evaluated separately with the same LimiX-2 check-
+point, and both neural models&#x27; weights remain frozen
+throughout the experiments. We denote an instantia-
+tion by DPDM_Encoder, for example DPDM_Qwen3.5-
+27B. Where a table row or figure panel already identifies
+the encoder, the abbreviated label DPDM denotes that
+instantiation. Where used in figure legends, &quot;+LimiX-
+2&quot; denotes the same encoder–predictor combination.
+Jev API v1.13.0 provides an external decision-service
+reference [25], evaluated in zero-shot and few-shot set-
+tings. Appendix C gives the readout settings and service
+histories. Supplementary model comparisons appear in
+Appendix D.
+History size 𝑀 is the total number of historical ex-
+amples. All methods answer the same test queries
+within each task, and these queries are kept separate
+from the history. The main comparison </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>and Tasks
+This comparison tests reuse of one predictive core
+across semantic encoders and decision roles. DPDM
+exceeds few-shot prompting for all four encoders in all
+five categories at the reported endpoint budgets. Its
+overall gains persist on identical histories, showing that
+additional records alone do not explain the improve-
+ment.
+With Qwen3.5-27B as the semantic encoder, DPDM
+reaches 84.92% mean accuracy, compared with 78.80%
+for few-shot prompting (Table 1 and Figure 2). The
+corresponding DPDM and few-shot accuracies are
+80.78% versus 60.51% for Qwen3.5-4B and 82.27% ver-
+sus 65.03% for Qwen3.5-9B. DPDM improves accuracy
+on 46 of the 50 datasets with the 27B encoder and on all
+50 with each of the two smaller Qwen encoders. With
+Llama-3.1-8B, accuracy rises from 41.87% with few-shot
+prompting to 77.57% with DPDM, improving on 49 of
+the 50 datasets. The external Jev API reference </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>reaches
+75.94% in the zero-shot setting and 79.30% in the few-
+shot setting.
+Few-shot prompting is less accurate than zero-shot
+prompting for Qwen3.5-4B, Qwen3.5-9B, and Llama-
+3.1-8B in this evaluation. DPDM exceeds both prompt-
+ing results for all four encoders.
+Encoding historical records individually allows
+DPDM to use histories beyond a single language-
+model prompt. On FaithDial, DPDM_Qwen3.5-27B
+reaches 83.53% accuracy with 8,192 historical records,
+compared with 54.70% for Qwen3.5-27B few-shot
+prompting with 512 records.
+We also compare DPDM with few-shot prompting us-
+ing identical historical records and queries to examine
+how effectively they use the same feedback. This com-
+parison covers all 50 benchmarks and 82 task configu-
+rations. For each encoder–task pair, we use its largest
+completed common history, keeping the examples,
+their order, and their targets identical. DPDM </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>reaches
+82.33% with Qwen3.5-27B, compared with 78.80% for
+few-shot prompting. The paired scores are 78.37% ver-
+sus 60.51% for Qwen3.5-4B, 80.08% versus 65.03% for
+Qwen3.5-9B, and 73.83% versus 41.87% for Llama-3.1-
+8B.
+Figure 3 reports the main comparison across the
+five task categories. For every encoder, DPDM has
+higher mean accuracy than direct few-shot prompting
+in each category. In agent tasks, Qwen3.5-9B improves
+from 64.30% to 83.16%, Qwen3.5-27B from 76.41% to
+85.18%, and Llama-3.1-8B from 40.77% to 79.73%. For
+Qwen3.5-27B, tool-use assessment on ToolPRMBench
+BFCL improves from 42.59% with few-shot prompting
+to 76.85% with DPDM. CodeCritic Code accuracy rises
+from 76.82% to 90.85% with the same encoder. Ad-
+ditional language-model and DPDM comparisons, in-
+cluding four StartLux encoder sizes, are reported in Ap-
+pendix D.</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>This experiment tests whether additional observations
+improve DPDM without changing either neural model.
+On the common benchmark cohort, mean accuracy in-
+creases at every evaluated history size for all four en-
+coders, supporting adaptation through the supplied ev-
+idence. We vary the number of historical examples
+while keeping the test queries and both neural models&#x27;
+weights fixed. Figure 4 reports accuracy on the same
+21 benchmarks and 29 task configurations at 32, 128,
+512, 2,048, and 8,192 historical records. This analysis
+includes tasks with results at all five history sizes. Ap-
+pendix C.2 lists the tasks and describes the sampling.
+Accuracy increases from 69.78% to 80.98% with
+Qwen3.5-4B, 72.65% to 82.33% with Qwen3.5-9B, and
+75.48% to 84.87% with Qwen3.5-27B as history grows
+from 32 to 8,192 records. Llama-3.1-8B increases from
+63.81% to 78.74%. Accuracy rises at each history </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>When most historical examples have the same answer,
+few-shot prompting can favor that answer on new in-
+puts that require a different judgment. This tendency
+is known as majority-label bias, and prior work shows
+that the frequency and order of in-context labels affect
+a language model&#x27;s predictions [35, 4]. BIG-Bench Mis-
+take provides a direct example: each query contains an
+original question, preceding reasoning, and a current
+step whose correctness needs to be judged [ 24]. We
+include all five tasks—Dyck languages, logical deduc-
+tion, multistep arithmetic, object tracking, and word
+sorting—and all 7,032 query steps. For each of the
+four encoders and each task, few-shot prompting and
+DPDM receive identical histories and queries at their
+largest completed common history size. The histories
+contain 128–1,024 records, of which 66.41–95.31% are
+correct steps.
+Correct steps also dominate </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the query sets, so always
+answering correct can yield high ordinary accuracy. We
+use balanced accuracy (BA) to give equal weight to cor-
+rect and incorrect steps [ 1]:
+BA =
+1
+2
+(Acccorrect + Accincorrect) .
+The two terms are the fractions of correct steps accepted
+and incorrect steps rejected. A constant answer scores
+50%, making the ability to distinguish the two classes
+visible even when one class is rare.
+Mean balanced accuracy rises from 59.86% with few-
+shot prompting to 74.37% with DPDM. The task-mean
+score improves on all five tasks (Figure 6), with gains in
+18 of the 20 encoder–task pairs. Appendix E reports ev-
+ery pair, including ordinary accuracy and the two class-
+specific scores.
+On object tracking, both methods receive the same
+689 historical steps, of which 77.36% are correct, and
+answer the same 462 query steps. Qwen3.5-27B few-
+shot prompting reaches 69.07% BA and </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(%)
+Dyck
+languages
+Logical
+deduction
+Multistep
+arithmetic
+Object
+tracking
+Word
+sorting
+Overall
+mean
+53.06
+67.01
+60.62
+61.11
+57.50
+59.86
+57.03
+87.74
+70.57
+88.96
+67.52
+74.37
+Few-shot DPDM
+Figure 6. Decisions under imbalanced histories in BIG-Bench
+Mistake. Each task averages the three Qwen3.5 encoders and
+Llama-3.1-8B. The overall mean weights the five tasks equally.
+The dashed line marks the 50% BA of a constant answer.
+We next examine how historical feedback and se-
+mantic features contribute to decision accuracy. All
+controls use Qwen3.5-27B as the semantic encoder and
+the same frozen LimiX-2 checkpoint. We report task-
+averaged accuracy, with the mean and sample standard
+deviation across three sampled histories.
+We test how historical input–target pairings affect
+accuracy by permuting historical targets across fixed
+inputs on six tasks: BFCL Callability, ToolPRMBench
+ToolSandbox, </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>CodeCritic Code, PRM800K, FaithDial,
+and TREC coarse. Each condition uses the same 128
+historical inputs per task, a fixed set of 737 queries
+across the six tasks, and the same fitted representa-
+tion. Permuting historical labels breaks input–target
+pairings while preserving the number of examples in
+each class.
+DPDM reaches 80.71% accuracy, compared with
+50.13% after permuting the historical labels (Table 2).
+Always choosing the most frequent historical label
+scores 50.52%. The original labels give higher accuracy
+on all six tasks, even though their class frequencies are
+unchanged by permutation.
+Table 2 . Correct historical input–target pairings improve
+decisions on six tasks. Each history contains 128 records.
+DPDM_Qwen3.5-27B uses the original input–target pairs.
+Permuted historical labels retain the same inputs and class
+counts but shuffle their target assignments. The </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>most-
+frequent-label rule always returns the modal historical target
+without conditioning on the query.
+Condition Accuracy (%)
+DPDM_Qwen3.5-27B 80.71 ± 0.41
+Permuted historical labels 50.13 ± 0.80
+Most-frequent-label rule 50.52 ± 1.50
+With the original input–target pairings preserved, we
+compare adding new observations with repeating ex-
+amples already in the history. The three conditions
+contain 16 distinct records, those same records repeated
+eight times, or 128 distinct records. This comparison
+uses the same six tasks and 737 queries as Table 2. All
+conditions share a feature map fitted on the 128 un-
+labeled historical inputs; only the labeled records sup-
+plied to the predictor change.
+Table 3 . Distinct observations provide more useful history
+than repeated examples on the same six tasks.
+Historical records Rows Accuracy (%)
+16 distinct 16 60.31 ± 3.49
+16 repeated 8 times 128 </blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>64.79 ± 2.02
+128 distinct (DPDM) 128 80.71 ± 0.41
+Repetition raises accuracy from 60.31% to 64.79%,
+while 128 distinct observations reach 80.71% (Table 3).
+At the same 128-row size, distinct observations yield an
+absolute accuracy gain of 15.92% over repetition, with
+gains on all six tasks.
+To assess the contribution of semantic features, we
+remove them while leaving the native and lexical fea-
+tures unchanged. This ablation expands the six-task set
+with Emotion and W ANLI and uses all 18,759 queries
+from the eight tasks. At each history size, DPDM and its
+ablations use identical historical inputs and queries. A
+second ablation retains the full representation but per-
+07
+mutes the historical labels. Each task uses its largest
+available history within each of the four ceilings in Ta-
+ble 4.
+Table 4 . Accuracy (%) on eight tasks with semantic-feature
+and historical-label </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>ablations.
+History
+ceiling DPDM
+No semantic
+features
+Permuted
+labels
+16 58.20 ± 2.55 43.04 ± 2.88 38.93 ± 3.09
+32 67.80 ± 1.09 51.63 ± 2.08 42.95 ± 2.00
+128 75.90 ± 0.44 57.21 ± 1.63 46.45 ± 1.06
+512 80.42 ± 0.33 63.95 ± 0.31 48.78 ± 1.99
+At a ceiling of 512 records, removing semantic fea-
+tures lowers accuracy from 80.42% to 63.95%; permut-
+ing labels lowers it to 48.78%. DPDM has higher mean
+accuracy at every ceiling and outperforms both abla-
+tions on all eight tasks at the highest ceiling. These con-
+trols show that semantic features and historical input–
+target relationships both contribute to decision accu-
+racy, while distinct observations provide information
+beyond repeated examples. Together with the encoder
+and matched-history comparisons in Section 3.2, these
+findings support two complementary routes to im-
+provement: better semantic representations and more
+effective use of </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>historical feedback. Appendix F gives
+the sampling procedures and history budgets for these
+comparisons.
+Computational cost. DPDM reuses encoded histori-
+cal inputs across subsequent queries, reducing repeated
+semantic processing of the history. Figure 7 compares
+measured GPU time for Qwen3.5-27B cached few-shot
+prompting and DPDM on five decision tasks, using
+identical histories and 256 queries per task. Both to-
+tals include historical preparation and query process-
+ing. DPDM&#x27;s full-pipeline GPU time averages 19.7%
+of the cached few-shot baseline, a reduction of 80.3%,
+with the five taskwise cost ratios weighted equally. Ap-
+pendix G gives the timing protocol.
+0 25 50 75 100
+AG News
+BeaverTails
+FaithDial
+CommonsenseQA
+CodeCritic Code
+Equal-task mean
+21.21%
+17.88%
+12.65%
+35.18%
+11.60%
+19.70%
+Qwen3.5-27B cached few-shot
+GPU time (% of cached few-shot)
+Query encoding + LimiX-2 </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>For each task, a record contains the visible input fields
+and candidate descriptions. The task specification de-
+fines the question to be answered and the mapping be-
+tween answers and labels. For example, BFCL Calla-
+bility supplies a user request and function schemas; the
+target indicates whether any supplied function is ap-
+plicable. The same specification is used for historical
+records and queries. Each record becomes one feature
+row. LimiX-2 receives the historical rows, their ob-
+served labels, and the query row whose label is to be
+predicted. Labels and source-group identifiers are ex-
+cluded from the record features.
+Where source groups are defined, history and queries
+are separated by group. Numerical history budgets use
+nested prefixes of a randomly permuted historical pool,
+sampled without replacement or class balancing. Full-
+pool conditions retain the original record order. </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Each record is encoded independently using its task
+question and candidate descriptions. Qwen and Llama
+use their native chat templates with text-only inputs;
+Qwen thinking is disabled. The feature row combines
+three components:
+• Semantic features. We read the final post-
+normalization hidden state at the last nonpadding
+prompt token, before answer generation. States
+from multiple target prompts are concatenated,
+L2-normalized, and compressed by PCA to at most
+32 dimensions.
+• Lexical features. TF-IDF features [19] represent
+the visible text fields, with history-fitted dimen-
+sionality reduction using truncated SVD when ap-
+plicable [3].
+• Native fields. Available numeric and categori-
+cal fields accompany the text features. Categor-
+ical mappings and numeric scaling are fitted on
+the historical inputs; unseen query categories are
+treated as missing values.
+Feature transformations are </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>fitted only on histori-
+cal inputs and applied unchanged to queries. As his-
+tory grows, these transformations are refitted while
+both neural models remain frozen. Encoded states can
+be reused when the encoder, prompt renderer, and
+task specification are unchanged. The controls in Ap-
+pendix F specify when the fitted transformation is held
+fixed across conditions.</blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>C.1 Prompting, History Budgets, and Aggregation
+The main comparison uses 82 task configurations.
+DPDM&#x27;s task-specific history budget is the largest com-
+pleted size shared by the four main encoders, the four
+supplementary StartLux encoders, and three history
+samples. History-sampling seeds are 11, 23, and 47 for
+LimiX-2 and 11 for prompting. Each condition evalu-
+ates the complete task query set. We average task con-
+figurations within each dataset, then weight datasets
+equally. DPDM&#x27;s mean and sample standard deviation
+are computed from the three resulting dataset-macro
+scores. Table 7 summarizes the history ranges.
+Prompt histories are evaluated from larger to smaller
+sizes subject to each model&#x27;s context window, GPU-
+memory availability, and per-condition runtime bud-
+get. The reported endpoint is the largest completed
+condition, chosen independently of its accuracy.
+Table 7. History </blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>query IDs, labels, task definitions, and ser-
+vice version.
+The matched-history comparison in Section 3.2 uses
+82 configurations from 50 datasets. Within each
+encoder–task pair, both methods receive the same or-
+dered historical records, labels, and queries at the en-
+coder&#x27;s largest completed common prompt history, us-
+ing seed 11.</blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>from 83.85% to 84.20%.
+These results show that the decision capability ac-
+quired through large-scale post-training leaves room for
+further gains from historical feedback. DPDM supplies
+that gain through conditional prediction, with both
+models&#x27; parameters fixed.
+E Imbalanced-History Details
+This section gives the encoder–task results underlying
+Figure 6. The comparison uses all five BIG-Bench Mis-
+take tasks, the three Qwen3.5 encoders, and Llama-3.1-
+8B. The 7,032 query steps comprise 6,347 correct and
+685 incorrect steps. The task-level correct/incorrect
+counts are 4,805/270 for Dyck languages, 270/120 for
+logical deduction, 363/88 for arithmetic, 358/104 for ob-
+ject tracking, and 551/103 for word sorting. Histori-
+cal and query reasoning traces are separated by their
+source-group identifiers.
+Each encoder–task pair uses seed 11 and its largest
+completed history with identical </blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>PRM800K,
+FaithDial, and TREC coarse each supply 128 histori-
+cal records per seed. Query selection is independent
+of labels: a fixed random sample contains 128 queries
+per task, except ToolSandbox, which contributes all 97.
+This gives 737 query instances per seed, shared by every
+condition. Historical and query IDs are disjoint.
+For each task and seed, the feature map is fitted once
+on the 128 unlabeled historical inputs and then reused.
+Label permutation selects 0, 13, 32, 64, or 128 histor-
+ical positions and permutes their labels within the se-
+lected set. The position sets are nested. Class counts
+remain exactly unchanged; some selected positions can
+keep their original label by chance. The recorded out-
+puts distinguish the selected fraction from the fraction
+whose label actually changes.
+The distinct-record comparison supplies the first 16
+labeled records, those records repeated </blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>12–16, 24–32, 96–
+128, and 162–512 records.
+Each task–history–seed group compares the full rep-
+resentation, the same representation with semantic fea-
+ture columns removed, and the full representation with
+permuted historical labels. Native and lexical features
+are unchanged by semantic-feature removal. All vari-
+ants use the same queries and history-fitted transforma-
+tions.
+Aggregation and reported contrasts. We average
+task accuracies equally within each seed, then report
+the mean and sample standard deviation across the
+three seeds. Main-text contrasts compare original with
+permuted labels, distinct with repeated records at equal
+row count, and full with semantic-feature-removed rep-
+resentations at the same history size. The six-task and
+eight-task means are reported separately in Tables 2, 3,
+and 4.
+14</blockquote></details></li><li><strong>Contribution clarity — pages 15–16</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>risk is expected failure probability
+15
+under the same distribution of deployments, contexts,
+and outcomes. The information gap is Bayes risk mi-
+nus oracle risk; the inference gap is LimiX-2 risk minus
+Bayes risk. Both use posterior expected risk conditional
+on 𝐷, as in Equation 6. The oracle sees the deployment
+identity but not future outcome draws.
+Sampling and numerical illustration. Histories
+contain 0, 4, 16, 64, or 256 records, with ten sam-
+pling seeds paired across the two deployments. The
+zero-history condition uses a fixed-action reference;
+nonempty histories use LimiX-2 with 32-pipeline ag-
+gregation (Appendix A). Success is the known success
+probability of the selected action, averaged over con-
+texts. At 256 records, the matching deployment history
+gives 85.00% expected success, compared with 50.00%
+for the opposite deployment&#x27;s history and 67.50% for the
+fixed-action </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +636,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

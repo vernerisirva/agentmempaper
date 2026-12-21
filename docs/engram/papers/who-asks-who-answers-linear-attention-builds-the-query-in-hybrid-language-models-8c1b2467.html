@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../../index.html">Research feed</a> <a href="../../most-cited.html">Most cited</a> <a href="../../trending.html">Trending AI &amp; LLM</a> <a href="../../leaderboard.html">Popularity leaderboard</a> <a href="../../coverage.html">Coverage</a> <a href="../../archive.html">Archive</a> <a href="../../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment · <a href="../../papers/who-asks-who-answers-linear-attention-builds-the-query-in-hybrid-language-models-8c1b2467.html">Current research card and receipt</a></p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>Who Asks, Who Answers: Linear Attention Builds the Query in Hybrid Language Models</h1>
           <p class="hero-copy">Wenqi Zeng, Chen Feng, YuAng Chen</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,285 @@
             <p>Hybrid language models interleave linear-attention layers with a small number of softmax-attention layers. Prior work largely attributes in-context retrieval to softmax attention, treating linear attention primarily as a mechanism for compressing past context. We revisit this division of labor and show that linear a...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The paper provides exceptional mechanistic clarity with reproducible causal ablations, thorough control experiments, clear positioning relative to prior literature, and convincing evidence of functional modularity across distinct architectures.</p>
+      <p>The study focuses primarily on synthetic key-value dictionary retrieval rather than open-ended natural language generation, and the authors explicitly note architectural differences when scaling to MoE models or handling distributed reader chains.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-21T11:37:41.363720+00:00.</p>
+        <p>Coverage: 50291 of 50291 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Hybrid language models interleave linear-attention layers with a small number of softmax-attention layers. Prior
+work largely attributes in-context retrieval to softmax attention, treating linear attention primarily as a mechanism for
+compressing past context. We revisit this division of labor and show that linear attention plays a direct role in retrieval
+by constructing the query used by softmax attention. Studying Qwen3.5 (Gated DeltaNet) and Granite4.0 (Mamba-
+2), we identify an Encode–Address circuit. An early Encode block preserves token identity, while an Address block
+constructs the final-position representation from which a softmaxreaderforms its attention query. Transplanting this
+representation between prompts with different queried keys redirects retrieval in 0.97–0.99 of cases. The Address
+block&#x27;s recurrent state carries the retrieval target, and its computation transfers </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>across architectures: replacing Gran-
+ite&#x27;s Address block with Qwen&#x27;s restores retrieval accuracy to 0.92–0.94 without updating either model&#x27;s weights.
+Across six Qwen3.5 models, Address computation becomes distributed at larger scales over a chain of blocks, each
+guiding a successive reader, as the query no longer passes from one reader to the next through attention. These
+findings reveal a division of labor in hybrid retrieval: linear attention constructs the query, while softmax attention
+performs the lookup. Code is available athttps://github.com/yuang-chen/LinearQuery.</blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>plays a central role in retrieval within hybrid models [Bick et al., 2025]. However,
+identifying where retrieval occurs does not explain how the surrounding linear-attention layers contribute to it. We
+therefore ask:What do linear-attention layers compute to support retrieval by softmax attention?
+We investigate this question through in-context key–value retrieval, where a model is given a dictionary (e.g.,
+cherry=steel, mango=wood&quot;) and must answer a question such as &quot;What is the value of mango?&quot; with &quot;wood&quot;. Al-
+though softmax attention can directly access the dictionary, we find that linear-attention layers are essential: removing
+the earliest linear-attention layer reduces retrieval accuracy to at most 0.05 across the models studied, even with all
+softmax layers intact.
+To understand why, we first identify where retrieval emerges. Progressive layer pruning reveals a sharp </blockquote></details></li><li><strong>Contribution clarity — pages 1–2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>increase
+in retrieval accuracy at a particular softmax layer, which we call thereader. We then use two causal interventions on
+linear-attention blocks:removaltests whether a block is necessary for retrieval, whiletransplantationtests whether its
+output can redirect retrieval between prompts with different queried keys.
+These interventions reveal anEncode–Address circuitwith two distinct roles (Fig. 1a). The earliest linear-attention
+block, which we callEncode, preserves token identity needed for retrieval. Its contribution to this task can be repro-
+duced by a simple token-wise linear projection. TheAddress block, immediately preceding the reader, constructs a
+1
+arXiv:2611.01909v1  [cs.AI]  1 Nov 2026
+(a)  The Encode–Address circuit in Qwen3.5-9B
+Layer 20-31
+provide redundancy
+Layer 19, Reader
+match the query to keys
+Layer 16-18, G4
+Address Block
+build the query
+Layers 3-15
+relay the </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>retrieval query,
+and softmax attention retrieves the matching value. (b) Transplanting the address from prompt A into prompt B makes
+the model answer A&#x27;s question. (c) Addresses transfer between Qwen3.5 (Gated DeltaNet) and Granite4.0 (Mamba-2)
+representation at the final position that determines which dictionary entry the reader selects. Transplanting this output
+from one prompt into another redirects retrieval in 0.97–0.99 of cases in Qwen3.5-9B, even though the dictionary and
+question in the receiving prompt remain unchanged (Fig. 1b).
+We further investigate how the Address block performs this computation. Query–key interventions show that it
+primarily determines the reader&#x27;s attention query rather than the dictionary keys. Transplanting its recurrent state also
+redirects retrieval. These results indicate that the Address block carries the retrieval target in its recurrent state </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>and
+uses it to construct the representation from which the softmax reader forms its query.
+Strikingly, the Address block&#x27;s computation transfers across independently pretrained hybrid model families. Re-
+placing the Address blocks of Granite-4.0-H (Mamba-2) with those from Qwen3.5-9B (Gated DeltaNet) restores
+retrieval accuracy to 0.94, without updating either model&#x27;s weights (Figure 1c). This suggests that the role of the
+Address block in guiding retrieval is a general property of hybrid language models, rather than one specific to a par-
+ticular recurrent architecture. Across six Qwen3.5 models with growing sizes, we also find that Address computation
+becomes distributed at larger scales across a chain of linear-attention blocks, each guiding a successive softmax reader,
+because the query no longer passes from one reader to the next through attention.
+Our contributions are:
+1.The </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Encode–Address circuit.We identify two roles of linear attention in hybrid retrieval: an early Encode
+block supporting token identity and an Address block that determines which entry the softmax reader retrieves.
+2.The Address mechanism.We show that the Address block uses its recurrent state to construct the representation
+that determines the reader&#x27;s attention query, with upstream blocks providing redundant contributions.
+3.Cross-architecture transfer .We demonstrate that the Address block can transfer between Gated DeltaNet and
+Mamba-2 without updating model weights, suggesting a shared retrieval mechanism across hybrid architectures.
+4.Scaling.We show that larger models distribute Address computation over a chain of blocks, each guiding a
+successive reader, and trace this to how the query reaches the later readers.</blockquote></details></li><li><strong>Contribution clarity — pages 3–4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Retrieval task.We use a controlled in-context key–value retrieval task. Each prompt contains a dictionary of eight
+key–value pairs followed by a question about one key. The prompt is wrapped in each model&#x27;s chat template, and the
+assistant response is prefilled so that the value is predicted as the next token:
+Dictionary: elder=iron, carrot=red, cherry=steel, mango=wood, ...
+Question: What is the value of mango?
+[assistant]The value of mango is **
+3
+0.00
+0.25
+0.50
+0.75
+1.00Normalized accuracy
+Retrieval appears at L19
+Retrieval (dictionary lookup, choice among 8 values)
+Knowledge (mean of six benchmarks)
+0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31
+Encode Address Reader L19
+Last layer kept (L)
+softmax linear
+Figure 2: Performance of Qwen3.5-9B truncated after layerL. Retrieval appears abruptly when the softmax layer L19
+is kept; knowledge grows </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>gradually with depth.
+Keys and values are single tokens, and each value has the same tokenization in the dictionary and in the answer. We
+call this formatchat8. Two variants change the surface form while keeping the task, to test that our findings do not
+depend on one template.list8writes the dictionary as a bulleted lookup table with one * key=valueentry per
+line, and rewords the question and answer prefix (&quot;Which value does mango map to?&quot; and &quot;The entry mango maps
+to **&quot;).rev8keeps thechat8question but states each entry with the value first (&quot;iron is the value of elder&quot;). Each
+format contains 100 prompts.Accuracyis the fraction of prompts for which the queried value is the highest-logit token
+over the full vocabulary; all four models reach at least 0.99 onchat8.
+We rely on this synthetic task rather than on standard benchmarks because it isolates retrieval from other capa-
+bilities. </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To locate where retrieval is completed, we follow the progressive-pruning analysis of [Bick et al., 2025]. We truncate
+the network after layerL: the pruned model keeps layers0, . . . , L, removes every later layer (both its token mixer and
+its MLP), and feeds the remaining hidden state directly into the final normalization and language-model (LM) head. As
+a contrast, we also evaluate knowledge-focused performance on six benchmarks (ARC-Challenge, ARC-Easy, PIQA,
+WinoGrande, OpenBookQA, and HellaSwag) using zero-shot evaluation with lm-evaluation-harness [Gao et al., 2024]
+and averaged over the six tasks. A truncated model rarely ranks the answer first over the full vocabulary, so we score
+retrieval in the same multiple-choice manner: the prediction is the dictionary value with the highest logit, and random
+guessing yieldschance = 1/8. We report normalized accuracy,(acc−chance)/(acc full </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>G0 G1 G2 G3 G4 G5 G6 G7
+0.0
+0.5
+1.0
+Encode Address reader L19
+(a) Removal
+accuracy logit gap (relative) reader attention
 
-        <ul></ul>
+G0 G1 G2 G3 G4 G5 G6 G7
+Encode Address reader L19
+(b) Transplant at the final position
+answers the donor&#x27;s question reader attention on donor&#x27;s entry
+Figure 3: Removal and transplant of each linear-attention block of Qwen3.5-9B (chat8);G k comprises layers4kto
+4k+2. (a) Removing the Encode blockG 0 destroys retrieval. Removing the Address blockG 4 leaves accuracy at 1.00
+but halves the logit gap and reduces the reader&#x27;s attention on the queried entry from 0.83 to 0.06. (b) Transplanting
+G4&#x27;s output at the final position from a prompt about another key makes the model answer that key and moves the
+reader to the donor&#x27;s entry; no other block has an effect.
+proves steadily as more layers are retained. Retrieval remains at the level of random guessing until layer </blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Removalsets a block&#x27;s token-mixer output to zero at every position, leaving its MLPs and all softmax layers intact.
+We evaluate its effect using three metrics.Accuracymeasures whether the model predicts the correct value. The
+logit gapmeasures the model&#x27;s preference for the correct value over an alternative (e.g., &quot;yellow&quot; over &quot;green&quot; for
+&quot;banana=yellow&quot;). We swap the two values to create a paired prompt and average the correct-minus-alternative logit
+5
+Table 1: The Encode block of Qwen3.5-9B (chat8). Left: success rate of token-level interventions in restoring the
+original key–value associations. Right: retrieval accuracy and WikiText-2 perplexity under modifications ofG 0.
+Patched at swapped tokens Value swap Key swap
+Encode block output 0.98 0.98
+Input token embedding1.00 1.00
+Any other block&#x27;s output 0.00 0.00
+No Patching 0.00 0.00
+G0 Accuracy Perplexity
+Intact 1.00 10.6
+Token-wise </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>linear projection 1.00 44.7
+Mixers zeroed (MLPs kept) 0.00 1059
+Removed 0.006×10 4
+differences across both prompts. A larger positive gap indicates a stronger preference for the correct value.Reader
+attentionmeasures the attention mass assigned by the reader, from the final position, to the queried dictionary entry.
+A higher value indicates stronger attention to the correct entry.
+Figure 3a shows three patterns. First, removing the earliest block,G 0, nearly eliminates retrieval (accuracy 0.01,
+normalized logit gap 0.01, reader attention 0.06). Removing its first layer alone reduces accuracy to 0.05. Second,
+removingG 4, immediately before the reader, preserves accuracy at 1.00 but reduces the logit gap from+23.8to+11.6
+and reader attention from 0.83 to 0.06. Thus, although the model still predicts the correct answer, its preference for that
+answer weakens substantially, and the </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Transplanttests whether a block&#x27;s output is sufficient to determine what is retrieved. We construct a donor prompt
+A and a host prompt B with the same dictionary but different queried keys (e.g., A asks about &quot;banana&quot; and B about
+&quot;ginger&quot;). Since their lengths and dictionary positions are identical, we can replace a block&#x27;s mixer output at the final
+position in B with the corresponding output from A. If the transplanted representation determines the retrieval target,
+B should now return A&#x27;s value instead of its own. We measure the success rate over 100 donor–host pairs.
+Figure 3b shows that transplantingG 4 redirects the model to the donor&#x27;s answer in 0.99 of the pairs. The reader&#x27;s
+attention also shifts to the donor&#x27;s entry. In contrast, transplanting any other block, includingG 0, has no effect (0.00).
+TransplantingG 4 over the dictionary positions rather than the final position also </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>fails. This result holds across prompt
+formats (0.97 onlist8, 0.98 onrev8). Thus, the output of a single linear-attention block at the final position
+determines which entry the reader retrieves. We call this theAddressblock.
+Removal and transplant reveal a striking distinction. Across all prompt formats, removing the Address block
+preserves accuracy at 0.76–1.00 but roughly halves the logit gap, whereas transplanting its output redirects retrieval in
+0.97–0.99 of cases. Together, these results establish the central mechanism of the Encode–Address circuit: the Encode
+block enables retrieval, while the Address block determines which entry the softmax reader retrieves.</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>1.0
+Redirection rate
+output (final)
+state of G4
+state of G3
+state of G0
+input (final)
+0.00
+0.00
+0.00
+(b) What carries the address?
+chat8
+list8
+rev8
+w/o
+G1
+w/o
+G2
+w/o
+G3
+w/o
+G1–G3
+0.0
+0.5
+1.0Redirection rate
+0.00
+(c) Address without upstream
+Figure 4: How the Address block constructs the retrieval target in Qwen3.5-9B. (a) Reader selectivity when its query
+or keys are computed without the indicated block; numbers show top-1 rates. Solid, light, and hatched bars denote
+the three prompt formats. (b) Transplanting the Address block&#x27;s final-position output, or its recurrent state, redirects
+retrieval; the states of earlier blocks and the block&#x27;s input at the final position do not. (c) Address block outputs
+computed without any single upstream block still redirect retrieval, but those computed without all three do not.
+Patching the Encode outputs restores the original associations in 0.98 of </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>cases for bothvalueandkeyswaps
+(Table 1, left). Surprisingly, patching only the input token embeddings achieves 1.00, while patching any other block&#x27;s
+output has no effect. This suggests that the information needed to restore retrieval is already present in the input
+embeddings, rather than being uniquely computed by Encode.
+We further isolate the role of Encode by replacingG0 with a token-wise linear projection fitted to its original inputs
+and outputs using ridge regression. This replacement preserves retrieval accuracy (1.00) but increases WikiText-
+2 perplexity from 10.6 to 44.7. These results suggest that Encode&#x27;s role inretrievalcan be fulfilled by a simple
+linear transformation, although the original block performs additional computations important for general language
+modeling. Having established Encode&#x27;s role in preserving token identity, we next investigate how Address </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>A softmax head retrieves an entry by matching its final-position query against the dictionary keys. To determine
+whether the Address block controls the query or the keys, we run Qwen3.5-9B with and withoutG 4, then recompute
+attention using (1) the query withoutG 4 and the original keys, or (2) the original query and the keys withoutG 4
+(Figure 4a). We measureselectivity, the difference between the log attention mass on the queried entry and the mean
+log attention mass on other entries, and thetop-1 rate, the fraction of prompts where the queried entry receives the most
+attention. Higher selectivity indicates a stronger preference for the queried entry, while a higher top-1 rate indicates
+more frequent correct selection.
+Figure 4a shows that the Address block primarily controls the query. Using a query computed withoutG 4 reduces
+selectivity from 5.45 to 1.36, with the reader selecting </blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the correct entry on only about half of the prompts. In contrast,
+using keys computed withoutG 4 leaves selectivity nearly unchanged (4.80) and the top-1 rate at 1.00. Removing the
+preceding blockG 3 only mildly weakens query selectivity without changing the reader&#x27;s choice. Thus, these results
+indicate that the Address block primarily determines the reader&#x27;s attentionquery, rather than its keys.
+7
+Table 2: Cross-architecture transfer onchat8.Output transplantation: success rate of redirecting retrieval using the
+donor Address block&#x27;s output, compared with a same-model baseline using two prompts processed by the receiver
+model.Block replacement: receiver accuracy after replacing its Address block with the donor block or a control.
+aBoth Address blocks of Granite4.0-7B are replaced. bQwen3.5-9B is evaluated after L19 (intact accuracy: 0.75),
+using both Address blocks of Granite4.0-7B as </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The preceding results establish that the Address block determines the reader&#x27;s attention query. We next investigate
+how its recurrent state contributes to this computation as plotted in Figure 4b.
+As shown in Section 4.2, transplanting the Address block&#x27;s final-position output redirects retrieval to the donor&#x27;s
+entry in nearly all cases. To determine whether its recurrent state carries the information needed to produce this output,
+we run donor and host prompts up to the penultimate token, copy the donor&#x27;s recurrent states in all three Address layers
+(G4) into the host, and let the host process its own final token. This also redirects retrieval in 0.99 of cases. In contrast,
+transplanting the recurrent states ofG 0 orG 3 has no effect (0.00).
+As a further control, we replace the host&#x27;s input toG 4 at the final position with the donor&#x27;s, while keeping the
+host&#x27;s recurrent state </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Qwen3.5 and Granite-4.0-H are trained independently and differ in their proportion of linear-attention layers, recurrent
+mechanisms (Gated DeltaNet vs. Mamba-2), and model sizes. Despite these architectural differences, can the Address
+block learned by one model support retrieval in the other? We investigate whether both its output and computation
+transfer across the two model families.
+We test two pairs of similarly sized models: Qwen3.5-0.8B with Granite4.0-1B, and Qwen3.5-9B with Granite4.0-
+7B. Since their hidden representations differ, we fit linear alignment maps between models using ridge regression on
+paired activations without updating either model&#x27;s weights.</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We first test whether one model can use the Address block output computed by another. Donor and receiver process
+the same dictionary but ask about different keys. We transplant the donor&#x27;s final-position Address block output into the
+receiver and measure how often the receiver answers the donor&#x27;s question. As a baseline, we also transplant outputs
+between two prompts processed by the same receiver model, reported in the Same-model column of Table 2.
+For the smaller models, transplantation succeeds in both directions: 0.98 from Qwen3.5-0.8B to Granite4.0-1B
+and 0.91 in reverse onchat8, close to their same-model baselines of 1.00 and 0.97, respectively. Success rates range
+from 0.87 to 1.00 across formats, and the receiver&#x27;s softmax reader shifts its attention to the donor&#x27;s entry.
+The larger pair introduces an additional complication. In Granite4.0-7B, retrieval depends on two reader </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Transplanting the Address block&#x27;s output shows that the receiver can use a retrieval target computed by another model.
+We next test whether the donor&#x27;s Address block can replace the receiver&#x27;s computation itself.
+We remove the receiver&#x27;s Address block and insert the donor&#x27;s block in its place, using linear maps to connect
+their hidden representations. Unlike output transplantation, the donor block now processes the receiver&#x27;s sequence.
+We compare this replacement against three controls: (1) removing the receiver&#x27;s Address block without replacement,
+(2) replacing it with a token-wise linear projection, and (3) inserting the donor&#x27;s Address block but zeroing its linear-
+attention mixer outputs while retaining its MLPs. These controls test whether successful transfer requires the donor
+Address block&#x27;s recurrent computation rather than a simple linear transformation or its remaining </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>components.
+For the smaller models, block replacement succeeds in both directions (Table 2). Replacing Granite4.0-1B&#x27;s
+Address block with that of Qwen3.5-0.8B achieves 0.92 accuracy, compared with 0.01 when the receiver&#x27;s block is
+removed without replacement. The reverse replacement achieves 0.95, compared with 0.30 without replacement. In
+contrast, a token-wise linear projection or a donor block with zeroed mixer outputs achieves at most 0.28. These
+results indicate that successful transfer depends on the donor Address block&#x27;s recurrent token-mixing computation,
+rather than a simple linear transformation.
+For the larger models, replacement is more challenging because Granite4.0-7B uses two Address blocks, whereas
+Qwen3.5-9B relies primarily on one (Section 6.1). We therefore replace both Address blocks of Granite4.0-7B and
+evaluate Qwen3.5-9B after L19 to prevent compensation by later </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>readers. Replacing both blocks of Granite4.0-7B
+with Qwen3.5-9B&#x27;s Address block achieves 0.94 accuracy, compared with 0.00 without replacement, 0.14 with a
+token-wise linear projection, and 0.18 with zeroed donor mixers.
+The reverse transfer is less effective. Replacing Qwen3.5-9B&#x27;s Address block with both Address blocks of
+Granite4.0-7B, run sequentially without their intervening softmax layer, achieves 0.46 accuracy. This exceeds the
+removal control (0.35) and either donor block alone (0.34–0.36), but remains below the intact receiver&#x27;s accuracy
+(0.75). This partial recovery suggests that computation distributed across multiple Address blocks plus a softmax
+layer is harder to transfer.
+Together, these experiments show that the Address block&#x27;s computation can transfer between Gated DeltaNet and
+Mamba-2, particularly when donor and receiver have compatible Address block structures.</blockquote></details></li><li><strong>Contribution clarity — pages 9–10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>at 4B and 9B. In the larger models with higher
+redundancy, the linear-attention blocks after the Address blockG4 also carry a weaker signal of which entry is queried.
+WhenG 4 is present, its stronger signal dominates and all readers follow it; when it is removed, the weaker signal is
+still enough for the later readers to retrieve the correct value.
+9
+Table 3: Address blocks and the readers they guide in Qwen3.5 models.Removal: accuracy after removing the Address
+blocks.Transplant: fraction of prompts redirected to the donor&#x27;s target when the Address blocks are transplanted
+jointly.
+Model Linear / softmax Address block→guided readers Removal Transplant
+Qwen3.5-0.8B 18 / 6G 3 →L15, L19, L23 0.06 0.99
+Qwen3.5-2B 18 / 6G 3 →L15, L19, L23 0.41 1.00
+Qwen3.5-4B 24 / 8G 4 →L19, L23, L27 0.94 0.70
+Qwen3.5-9B 24 / 8G 4 →L19, L23, L27 0.92 0.98
+Qwen3.5-27B 48 / 16G 8–G10 →L39, L43;G 11, G12 →L51, </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +351,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

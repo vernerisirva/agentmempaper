@@ -1,0 +1,585 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MemRetain: Combating Silent Forgetting in Long-Term Memory Construction via Variance-Prioritized Retention Replay</title>
+  <meta name="description" content="Daily Paper Scout briefing for agentic memory, deep research agents, and memory mechanisms.">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <main class="page" id="main-content">
+
+        <header class="archive-hero paper-detail-hero">
+          <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
+          <h1>MemRetain: Combating Silent Forgetting in Long-Term Memory Construction via Variance-Prioritized Retention Replay</h1>
+          <p class="hero-copy">Leikun Liang, Guoshuai Wang, Yushan Han, Xingsheng He, Qifang Zhao, Xiaoxiao Xu, Lin Qu</p>
+          <div class="paper-detail-actions">
+            <a class="paper-link" href="https://arxiv.org/abs/2612.30181v1">Open paper</a>
+            <a class="paper-detail-link" href="memretain-combating-silent-forgetting-in-long-term-memory-construction-via-variance-ba8b4f68.json">Download paper JSON</a>
+          </div>
+        </header>
+        <section class="paper-detail-layout">
+          <section class="detail-panel">
+            <p class="section-kicker">Authors</p>
+            <p>Leikun Liang, Guoshuai Wang, Yushan Han, Xingsheng He, Qifang Zhao, Xiaoxiao Xu, Lin Qu</p>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Publication/date metadata</p>
+            <dl class="detail-metadata">
+              <div><dt>Display date</dt><dd>Published 2026-12-18</dd></div>
+              <div><dt>Publication date</dt><dd>2026-12-18</dd></div>
+              <div><dt>Publication year</dt><dd>2026</dd></div>
+              <div><dt>Publication date source</dt><dd>openalex</dd></div>
+              <div><dt>Publication date precision</dt><dd>day</dd></div>
+              <div><dt>Publication date confidence</dt><dd>medium</dd></div>
+            </dl>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Sources</p>
+            <ul><li>OpenAlex</li><li>arXiv</li></ul>
+            <div class="secondary-links"><a href="https://arxiv.org/abs/2612.30181">arXiv</a><a href="https://openalex.org/W7253787522">OpenAlex</a></div>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Why included</p>
+            <p>Research topics: Agentic memory, Continual learning, Reinforcement learning</p>
+          </section>
+
+          <section class="detail-panel wide">
+            <p class="section-kicker">Abstract / summary</p>
+            <p>Reinforcement learning (RL) has become an increasingly common paradigm for training LLM memory builders that compress multi-session dialogues into external memory. Yet existing rewards leave retention under-supervised: terminal rewards re-test old facts only once at the end, while dense session-level rewards certify...</p>
+          </section>
+          <section class="detail-panel wide quality-detail-panel">
+      <h2>Passed AI screen</h2>
+      <p>The work presents a clear, well-scoped conceptual formulation of memory decay during multi-session construction, supported by rigorous algorithmic definitions, reproducible implementation details, and solid empirical corroboration on independent benchmark datasets.</p>
+      <p>The authors transparently discuss limitations, including dependence on benchmark evidence annotations and LLM judges, evaluation constrained to a single 4B architecture, and the discrepancy between synthetic training QA and native evaluation questions.</p>
+      <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
+      <details><summary>Quality evidence and provenance</summary>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-21T11:33:22.355467+00:00.</p>
+        <p>Coverage: 82244 of 82244 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Reinforcement learning (RL) has become an in-
+creasingly common paradigm for training LLM
+memory builders that compress multi-session
+dialogues into external memory. Yet existing
+rewards leave retention under-supervised: ter-
+minal rewards re-test old facts only once at the
+end, while dense session-level rewards certify
+only that newly written content is answerable
+now. Later memory maintenance can there-
+fore render previously answerable questions
+unanswerable without these rewards noticing—
+a failure mode we formalize as silent forget-
+ting and measure with a longitudinal proto-
+col separating never-acquired, stably retained,
+and silently forgotten outcomes, plus the nor-
+malized Memory Retention Length (nMRL).
+We propose MemRetain, which replays histor-
+ical questions against the current memory as
+a retention reward. Uniform replay already
+reduces forgetting, yet a training-side </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>diagno-
+sis shows that it squanders most of its bud-
+get: ∼75% of replay groups score identically
+across rollouts and carry no retention signal.
+Variance-Prioritized Replay (VPR) therefore
+allocates the budget to questions whose cross-
+rollout answer variance predicts informative
+GRPO gradients. On LoCoMo, LongMemEval,
+and PerLTQA, MemRetain reduces the silent-
+forgetting (SilF) rate by 1.69, 1.33, and 0.61
+points over the MemBuilder baseline (RL with-
+out replay), while improving end-of-dialogue
+accuracy and nMRL on all three.</blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the loss.
+measurement and a training objective that targets
+it. End-of-dialogue accuracy also conflates it with
+a distinct failure: information never successfully
+stored in the first place.
+Silent forgetting is not a hypothetical concern.
+Under our longitudinal protocol (§3), the repro-
+duced MemBuilder baseline loses 5.14% of ques-
+tions to silent forgetting on LoCoMo and 2.65%
+on LongMemEval (§5.2); its session-level reward
+never re-tests those questions once their evidence
+session has passed, so these losses draw no penalty.
+A second, training-side observation motivates
+our design: under uniform sampling, ∼75% of
+replay groups receive identical historical scores
+across rollouts, adding a constant to every roll-
+out&#x27;s reward and no differential signal to the group-
+normalized advantage (Shao et al., 2024), though
+current-session variance may still train the group.
+This fraction </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>persists throughout training (Fig-
+ure 4(d)). Uniform replay therefore squanders most
+of its budget on signal-dead questions.
+We address both gaps. First, a longitudinal
+protocol scores every question over its full win-
+dow after its evidence completes, under a fixed
+retrieval–answering–judging pipeline. A prefix-
+conjunction statistic decomposes outcomes into
+Never(never acquired),Stable(always answer-
+able), andSilF(answerable, then lost). The nor-
+malized Memory Retention Length (nMRL) is the
+exposure-weighted fraction of the question–time
+grid spent in unbroken retention. Second,Mem-
+Retainadds aretention replayterm: each session
+re-asks a few historical questions against the new
+memory state, so an update that passes current-
+session QA can still be penalized (Figure 1(b)).
+Variance-Prioritized Replay(VPR) spends the
+limited budget on questions whose cross-rollout
+answer variance </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>predicts informative gradients, es-
+timated under prefix causality (only sessions up to
+the current one) from existing judge scores. To-
+gether, the retention reward and VPR selection im-
+plement variance-prioritized retention replay.
+Our contributions are threefold:
+• We formalize silent forgetting and propose a
+longitudinal protocol with a Never / Stable
+/ SilF decomposition and exposure-weighted
+nMRL on native questions with fixed denomi-
+nators.
+• We propose MemRetain: a retention replay
+reward that penalizes updates breaking pre-
+viously answerable questions, plus variance-
+prioritized selection (VPR) that spends the
+budget on informative questions.
+• Experiments on LoCoMo, LongMemEval,
+and PerLTQA show that MemRetain reduces
+SilF by 1.69, 1.33, and 0.61 points over the
+MemBuilder baseline (RL without replay)
+while improving end-of-dialogue accuracy
+(Acc@T) and nMRL; ablations </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>A dialogue D= (s 1, . . . , sT ) is processed sequen-
+tially by a memory builder πθ: at each session,
+the builder emits structured operations ot ∼π θ(· |
+Mt−1, st), and a deterministic executor Γ applies
+them, Mt = Γ(Mt−1, ot), with M0 =∅ . We snap-
+shot Mt at every t. The retriever R, answer model
+A, judge J, and their prompt templates arefrozen
+across all systems(templates: Appendix F); only
+the builder is trained. For a question q with gold
+answera ⋆q, per-timestep correctness is
+yq(t) =J
+(︂
+A
+(︁
+q, R(q, Mt)
+)︁
+, a⋆q
+)︂
+∈ {0,1}.(1)
+Metric differences thus reflect the memory alone.</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Define the prefix-conjunction indicator
+pq(t) =
+t∏︂
+s=t⋆q
+yq(s),(4)
+which is monotonically non-increasing in t: once
+retention breaks, it stays broken. The retention
+length L(q) = ∑︁Td(q)t=t⋆q pq(t) counts the consecutive
+sessions answered correctly from completion, with
+0≤L(q)≤W(q).
+Acc@T.End-point accuracy over all native
+benchmark questions Qraw, following the endpoint
+QA evaluation practice of these benchmarks. The
+retention metrics below use the restricted setQ.
+Three-way decomposition.Every question falls
+into exactly one category:
+Never(q) = 1−p q(t⋆q)(5)
+Stable(q) =p q(Td(q))(6)
+SilF(q) =p q(t⋆q)−p q(Td(q))(7)
+The rates average over Q and sum to one. SilF%
+isolates retention loss from the distinct failure of
+never storing the needed information.Silentnames
+the failure&#x27;s invisibility to existing write-time re-
+wards and endpoint accuracy, not an extra condition
+in the definition; </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the grid protocol is what makes
+it observable. Because pq is a prefix conjunction,
+later recovery does not undo a break: the break
+window is a real service failure, and nMRL credits
+only the retained prefix. Never is judged strictly
+session index
+1 2 3 4 5 6 7 8
+q1 ✗ ✗ ✗
+q2 ✓ ✓ ✗ ✗ ✗ ✗
+q1 ✓ ✓ ✗
+q2 ✓ ✓ ✓ ✓ ✗ ✗
+S1
+S2
+L=0
+L=2
+L=2
+L=4
+Acc@T
+(this col. only)System S1
+Acc@T = 0
+Never = 1/2, SilF = 1/2
+nMRL = (0+2)/9 ≈ 0.22
+System S2
+Acc@T = 0
+Never = 0/2, SilF = 2/2
+nMRL = (2+4)/9 ≈ 0.67
+not eval. correct wrong completion t⋆
+Figure 2: Constructed illustration of what endpoint ac-
+curacy cannot see. T=8 ; q1: t⋆=6, W=3 ; q2: t⋆=3,
+W=6 . Both systems fail both questions at the endpoint
+(Acc@T = 0), yet S1 mixes Never with SilF while S2
+is all SilF, and nMRL separates their retained lengths
+(bottom panels).
+at t⋆q: a question wrong at t⋆q but correct later still
+counts as Never.
+nMRL.The </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>normalized Memory Retention
+Length is the fraction of grid cells spent in an un-
+broken retention state:
+nMRL =
+∑︁
+q L(q)∑︁
+q W(q) ∈[0,1].(8)
+This exposure-weighted normalization rewards
+holding long-window questions and reaches 1 for a
+perfect system.
+What endpoint accuracy cannot see.Figure 2
+shows three layers of information that Acc@T
+discards: temporal coverage, failure attribution
+(Never versus SilF), and exposure-weighted par-
+tial credit. nMRL thus complements rather than
+replaces Acc@T, the user-facing &quot;answerable now&quot;
+quantity. Score inflation and degenerate policies
+are analyzed in Appendix A.</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>At session t, questions split by evidence-
+completion session t⋆q intocurrentquestions ( t⋆q =
+t; at most five, all evaluated) andhistoricalques-
+tions ( t⋆q &lt; t), from which k= 5 are sampled.
+Both traverse the same retrieve →answer→judge
+chain against thenewly writtenmemory state Mt,
+so a historical question measures whether past an-
+swerability survives in that state. With ¯Rcur and
+¯Rhist the mean 0/1 judge scores of the two sets, the
+session-level task reward is their convex combina-
+tion with retention shareω:
+rtask = (1−ω) ¯Rcur +ω ¯Rhist,(11)
+where ω∈[0,1] is the retention share; a
+weightedaveragerather than sum keeps the reward
+in [0,1] regardless of question composition. For-
+mat gating, length penalty, and advantage-side attri-
+bution weighting follow MemBuilder (Shen et al.,
+2026): edge cases and coefficients in Appendix C,
+the full reward–advantage chain in Appendix C.1.
+5</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Uniform replay squanders its budget onsignal-
+deadquestions, whose scores are constant across
+rollouts, adding a common offset that cancels in the
+group normalization (Eq. (9)). A question&#x27;s accu-
+racy variance across theN rollouts is positiveif and
+only ifit contributes differential retention signal,
+making variance the exact selection criterion (and a
+proxy for the group&#x27;s total gradient, which also in-
+cludes current-session variance). Variance-guided
+curricula fortrainingprompts (Jiang et al., 2025)
+share this signal principle; VPR ranks evaluation
+probes (never trained on) by retention risk, with
+prefix-causal, shrinkage-stabilized estimates. VPR
+maintains a global variance table, updated online
+from judge scores already computed for the reward,
+and samples historical questions by its estimates;
+the first epoch samples uniformly so the table is
+populated before variance-based </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>selection begins
+(full training step: Appendix C, Algorithm 1).
+Update.Each judged (question, session) cell
+yields one observationz=p(1−p) per judged step,
+with p the mean of its valid judge scores across the
+N rollouts. Every question is judged as current
+at its source session and again when replayed. A
+cell&#x27;s value c is set at first observation and updated
+on re-observation across epochs,
+c←β z+ (1−β)c.(12)
+Estimate.The estimate at session t uses only
+cells with s≤t : prefix-causality is a correctness
+requirement, since later cells reflect a further-aged
+memory. A second EMA, with the same β= 0.3 ,
+combines the cell values csi in ascending session
+order,
+m←β c si + (1−β)m,(13)
+initialized at the earliest cell, so recent sessions
+weigh more. m is shrunk toward the global cell
+mean µ (initialized at the empty-table prior 0.25),
+vq = (nm+n 0µ)/(n+n 0) with n0 = 2 (empiri-
+cal Bayes </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>pseudo-counts; Efron and Morris, 1973),
+where n counts all prefix observations, including re-
+peats across epochs; unobserved questions receive
+vq =µ.
+Sample.Estimates vq are min–max normalized
+within the historical pool Ht ={q:t ⋆q &lt; t}to
+weights wq ∈[0,1] , and k questions are drawn by
+Gumbel Top-k,
+logitq =w q/τ+g q, g q =−log(−logu q),
+(14)
+with uq ∼U(0,1) , taking the k largest logits,
+equivalent to Plackett–Luce sampling without re-
+placement from softmax(w/τ) (Luce, 1959; Plack-
+ett, 1975; Kool et al., 2019). Zero-weight questions
+keep a pure-noise exploration floor; τ controls the
+tilt (uniform as τ→ ∞). All N rollouts in a group
+share one draw and thus face the identical historical
+set, and the table is read-only during sampling.</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Benchmarks and training data.We evaluate on
+LoCoMo (Maharana et al., 2024), LongMemEval
+(Wu et al., 2024), and PerLTQA (Du et al., 2024)
+under the protocol of §3. Following MemBuilder&#x27;s
+data construction (Shen et al., 2026), we split Long-
+MemEval into 50 dialogues for SFT, a separate
+50 for RL, and 400 for evaluation; LoCoMo and
+PerLTQA are out-of-distribution test sets differing
+in format and domain. Session-level synthetic QA
+(construction: Appendix F) enters only the training
+reward (§4); all metrics use the benchmarks&#x27; native
+questions, unseen during training.
+Baselines.We compare four groups (Table 1).
+(i)Retrieval only: RAG-Utterance, raw dia-
+logue utterances without memory construction.
+(ii)Prompted: the same MemBuilder archi-
+tecture and prompts driven by frozen LLMs
+(no memory-domain SFT), spanning Qwen3-4B-
+Instruct-2507 (Yang et al., 2025) (Qwen3-4B) to
+frontier models </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Qwen3.8-flash and deepseek-v4.1-
+flash-1017(DeepSeek-AI, 2026) (deepseek-flash),
+plus Mem0 (Chhikara et al., 2025) (deepseek-
+flash); capacity references under the identical pro-
+tocol, not same-capacity competitors. (iii)RL
+only, no SFT: MemBuilder (Shen et al., 2026)
+(our reproduction), which doubles as theRL w/o
+replaycontrol (identical setup minus the retention
+term); CMI-Mem (Wang et al., 2026) and Memory-
+R2 (Yan et al., 2026a) (authors&#x27; released models,
+our environment); and both MemRetain variants.
+(iv)SFT+RL: SFT only; MemBuilder; and Mem-
+Retain with uniform replay and with VPR. All
+trained methods and CMI-Mem use Qwen3-4B;
+Memory-R2 uses a 7B backbone.
+Evaluation components.All systems share one
+evaluation pipeline: the retriever R (Qwen3-0.6B-
+embedding) returns the top-10 entries to the answer
+model A (Qwen3.8-max); the judge J is deepseek-
+flash.
+6</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>LoCoMo LongMemEval PerLTQA
+MethodAcc@T ↑ Never↓ SilF↓ nMRL↑ Acc@T↑ Never↓ SilF↓ nMRL↑ Acc@T↑ Never↓ SilF↓ nMRL↑
+Retrieval only
+RAG-Utterance 75.28 22.07 7.49 74.63 74.75 20.63 5.56 79.36 71.67 19.13 5.14 77.46
+Prompted
+Mem0 (deepseek-flash) 79.66 17.58 6.12 79.85 85.00 13.23 2.38 85.40 72.66 21.05 4.46 76.01
+MemBuilder (Qwen3-4B) 74.77 22.92 6.32 74.32 63.50 32.54 5.56 67.20 75.73 16.26 4.82 80.02
+MemBuilder (Qwen3.8-flash) 82.83 15.62 4.04 82.64 86.00 11.11 3.44 88.77 81.06 13.94 3.1583.65
+MemBuilder (deepseek-flash)83.74 14.58 3.58 84.50 89.75 8.47 1.85 93.82 81.45 13.313.40 84.05
+RL only (no SFT)
+MemBuilder† 75.33 22.53 5.99 75.31 66.75 30.95 3.97 68.48 76.9415.664.42 81.35
+CMI-Mem (4B)‡ 76.33 21.225.73 76.86 68.25 29.63 3.70 71.45 76.54 16.61 3.59 81.24
+Memory-R2 (7B)‡ 69.94 28.84 7.10 67.72 73.00 24.873.4475.82 68.15 24.13 5.55 71.88
+MemRetain-uniform (ours) 75.98 22.33 5.40 75.43 </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>67.00 30.69 3.17 70.64 77.09 15.664.15 81.61
+MemRetain-VPR (ours) 76.8921.684.95 76.88 68.75 29.37 2.9172.54 77.3515.78 3.57 82.09</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>SFT + RL
+SFT only 78.35 19.14 5.08 78.40 84.00 14.29 2.38 85.12 78.87 15.05 3.48 82.24
+MemBuilder† 79.66 18.62 5.14 79.45 85.00 12.962.65 86.05 79.91 13.97 3.57 83.24
+MemRetain-uniform (ours) 80.76 18.16 3.97 80.52 85.00 14.02 1.59 86.97 80.27 13.82 3.19 83.94
+MemRetain-VPR (ours) 81.87 17.51 3.45 80.69 85.7513.49 1.32 87.48 80.75 13.56 2.96 84.33
+Table 1: Main results by training regime; all methods share evaluation sets and components (Acc@T on Qraw;
+Never/SilF/nMRL on Q, Appendix B). MemBuilder† doubles as the RL-w/o-replay control. Best per regime in bold,
+second underlined (ties both marked). All metrics are reported in percent. Stable% = 100−Never%−SilF% .
+†Our reproduction, trained in our environment.‡Authors&#x27; released models evaluated under our protocol.
+Implementation.The memory builder starts
+from Qwen3-4B-Instruct-2507 (Qwen3-4B), SFT-
+initialized and then trained with GRPO </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The masking of Figure 2 also appears between base-
+lines: replacing SFT-only training with the Mem-
+Builder reproduction raises Acc@T by 1.31 points
+(78.35→79.66) on LoCoMo while SilF rises from
+5.08 to 5.14 (Table 1); an endpoint-only reading
+would miss the retention regression.
+MemRetain-VPR improves over the Mem-
+Builder control on every benchmark: SilF falls
+from 5.14 to 3.45 on LoCoMo ( −32.9% rela-
+tive), with consistent reductions on LongMemEval
+and PerLTQA, while Acc@T and nMRL also
+rise (Table 1)—retention is not bought at the cost
+of endpoint accuracy (two real trajectories: Ap-
+pendix E). VPR adds a further consistent gain over
+uniform replay on all three benchmarks. Relative
+to the control, Never% rises slightly only on Long-
+MemEval. RAG-Utterance and prompted Mem0
+trail the SFT+RL MemRetain variants on retention
+(LoCoMo SilF 7.49 and 6.12 vs. 3.45 for VPR).
+The trained 4B </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Removing SFT degrades every system (RL-only
+vs. SFT+RL, Table 1), consistent with SFT es-
+tablishing format competence before RL. The re-
+play gains persist in RL-only: LoCoMo SilF
+drops 5.99→5.40 (uniform) and further to 4.95
+(VPR). VPR also outperforms CMI-Mem on re-
+tention (LoCoMo SilF 4.95 vs. 5.73), suggest-
+ing explicit retention replay is not redundant with
+intrinsic information-gain rewards. In SFT+RL,
+MemBuilder→uniform isolates the retention term
+(LoCoMo SilF 5.14→3.97 ) and uniform→VPR
+the selection rule ( 3.97→3.45 ). On LoCoMo,
+Acc@T and nMRL also rise along this chain (Ta-
+ble 1). In RL-only, Memory-R2 shows higher SilF
+than both MemRetain variants on all three bench-
+marks, consistent with its terminal-plus-local re-
+ward coverage leaving step-wise retention unsu-
+pervised; on LongMemEval, however, Never% is
+lower while Acc@T and nMRL are higher (Ta-
+ble 1).
+7</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Does VPR reduce dead groups? Most uniform
+replay groups stay signal-dead; VPR cuts dead
+replay groups by two thirds.Figure 4(d) tracks
+the dead-group fraction over training: areplay
+groupis one (dialogue, session) cell judged on
+N=8 rollouts over its k=5 replayed questions, and
+issignal-deadwhen all rollouts receive the iden-
+tical history-judge score, so the historical compo-
+nent is constant and contributes no differential re-
+tention signal, though the group may still learn
+from current-session variance. Under uniform sam-
+pling the fraction stays at ∼75% throughout train-
+ing. VPR starts at the same level during the first-
+epoch warmup, when both variants sample uni-
+formly, then drops sharply once variance-based
+selection begins, settling near ∼24%. Figure 4(b)
+checks the price: current-question reward under the
+shared recipe stays matched across all three meth-
+ods (rising from </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>∼0.79 to ∼0.87), so reallocating
+the replay budget does not sacrifice current-session
+competence. The VPR dip in total reward after
+warmup (Figure 4(a)) therefore lives entirely in the
+historical component (c): it marks the switch to
+harder, high-variance questions, not a regression;
+end-task capability is adjudicated in Table 1.
+Hyperparameter sensitivity.Table 2 reports
+end-task sensitivity to the replay budget k (histori-
+cal questions replayed per step) and the retention
+share ω (weight on the historical reward) on Lo-
+CoMo. k= 5 and ω= 0.3 are interior optima:
+smaller budgets re-test too little, larger ones di-
+lute the gradient and raise judging cost; ω= 0.1
+barely differs from no replay, while ω≥0.5 under-
+weights current-session competence and degrades
+retention, confirming that retention is a regularizer
+on the write-time objective, not a replacement </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>for
+it.
+LoCoMoAcc@T↑Never%↓SilF%↓nMRL↑
+k= 380.16 17.90 4.95 79.90
+k= 581.87 17.51 3.4580.69
+k= 1080.92 18.03 4.3680.73
+k= 1580.41 18.23 4.10 79.72
+ω= 0.179.15 19.21 5.01 78.32
+ω= 0.381.87 17.51 3.45 80.69
+ω= 0.580.41 18.68 3.65 80.66
+ω= 0.781.10 18.03 4.04 80.41
+Table 2: Sensitivity to replay budget k (top, ω=0.3) and
+retention share ω (bottom, k=5), MemRetain-VPR on
+LoCoMo. Best per block in bold.</blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Sampling design.VPR concentrates the replay
+budget on gradient-informative questions; re-
+testing questions whose scores are constant across
+rollouts would add no differential signal, so skip-
+ping them sacrifices little (Table 1). We fixτ= 0.2
+without a temperature sweep and leave rank-based
+normalization to future work.
+Annotation and judge dependence.The proto-
+col takes the benchmarks&#x27; evidence annotations
+as given and relies on an LLM judge, so resid-
+ual annotation noise and judge bias remain. The
+prefix-conjunction rule assumes monotone reten-
+tion in both directions: a question that dips mid-
+window and later recovers is still counted as SilF,
+and one wrong at completion but correct later is
+counted as Never. Late recovery is unlikely in
+practice, since subsequent writes add competing
+entries that dilute retrieval; residual cases reduce
+to evidence-annotation noise. Evaluation </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>uses only
+native questions, but the replay reward uses syn-
+thetic QA, whose distribution may not cover all
+native question types.
+Scope.Both components are reward-side addi-
+tions, independent of the memory architecture
+(VPR assumes group-based rollouts); our exper-
+iments, however, cover a single 4B backbone and
+one architecture, so generality to other scales and
+formats remains untested.</blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Yan Zhang. 2026. Mem-t: Densify-
+ing rewards for long-horizon memory agents.arXiv
+preprint arXiv:2601.23014.
+A Metric Properties and Safeguards
+Full definitions are given in §3.3. Sanity proper-
+ties: 0≤L(q)≤W(q) ; L(q) =W(q)⇐ ⇒
+pq(Td(q)) = 1;Never + Stable + SilF = 1.
+Adaptive probing.A correct endpoint answer
+certifies the full window under the monotone-
+retention assumption (a fact, once lost, stays lost);
+only endpoint failures are scanned forward from t⋆q
+to the first wrong answer, fixing L(q) and the fail-
+ure category. Under this assumption, this yields the
+same statistics as exhaustive probing at a fraction
+of the judging cost.
+Non-gameability.SilF% alone is acquisition-
+mix dependent: a policy that never stores hard-
+to-retain facts converts would-be SilF questions
+into Never, lowering SilF% without retaining better.
+The joint criterion closes this loophole: such ques-
+tions </blockquote></details></li></ul>
+      </details>
+      <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
+    </section>
+          <section class="detail-panel wide structured-card-panel">
+            <p class="section-kicker">Structured research card</p>
+            <dl class="detail-metadata structured-card-fields">
+            <div>
+              <dt>Research categories</dt>
+              <dd>Agentic memory, Continual learning, Reinforcement learning</dd>
+              <dd class="structured-provenance">Provenance: topic classifier</dd>
+            </div>
+
+            <div>
+              <dt>Research relevance</dt>
+              <dd>Research topics: Agentic memory, Continual learning, Reinforcement learning</dd>
+              <dd class="structured-provenance">Confidence: medium · Provenance: rule</dd>
+            </div>
+
+            <div>
+              <dt>Method / system type</dt>
+              <dd>Benchmark / evaluation</dd>
+              <dd class="structured-provenance">Confidence: medium · Provenance: metadata</dd>
+            </div>
+
+            <div>
+              <dt>Evidence / evaluation</dt>
+              <dd>Abstract-level signal: benchmark or evaluation evidence is mentioned in title, abstract, tags, or screening metadata.</dd>
+              <dd class="structured-provenance">Confidence: medium · Provenance: metadata</dd>
+            </div>
+
+            <div>
+              <dt>Limitations / uncertainty</dt>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
+              <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
+            </div>
+            </dl>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Review metadata</p>
+            <ul>
+              <li>Decision: Highly relevant</li>
+              <li>Internal screening score: 99/100</li>
+              <li>Screening category: Agentic memory, Continual learning, Reinforcement learning</li>
+              <li>Tags: Agentic memory, Continual learning, Reinforcement learning, long-term-memory, memory-policy, benchmark</li>
+            </ul>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Provenance</p>
+            <ul><li>Metadata sources: openalex, arxiv</li><li>Latest revision / source update: 2026-12-18</li><li>Publication date source: openalex</li><li>Publication date precision: day</li><li>Publication date confidence: medium</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-21 11:18:03</li><li>Last seen by Paper Scout: 2026-12-21 11:21:35</li></ul>
+            <ul><li>arXiv: 2612.30181</li><li>OpenAlex: W7253787522</li><li>OpenAlex IDs: W7253787522</li><li>arXiv IDs: 2612.30181</li></ul>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Exports</p>
+            <p><a href="memretain-combating-silent-forgetting-in-long-term-memory-construction-via-variance-ba8b4f68.json">Download paper JSON</a></p>
+            <details class="paper-more">
+              <summary>Citation text</summary>
+              <p>MemRetain: Combating Silent Forgetting in Long-Term Memory Construction via Variance-Prioritized Retention Replay. Leikun Liang, Guoshuai Wang, Yushan Han, Xingsheng He, Qifang Zhao, Xiaoxiao Xu, Lin Qu. 2026-12-18. https://arxiv.org/abs/2612.30181v1</p>
+            </details>
+          </section>
+        </section>
+
+  </main>
+</body>
+</html>

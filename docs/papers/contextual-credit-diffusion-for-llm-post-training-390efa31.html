@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contextual Credit Diffusion for LLM Post-training</title>
+  <meta name="description" content="Daily Paper Scout briefing for agentic memory, deep research agents, and memory mechanisms.">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <main class="page" id="main-content">
+
+        <header class="archive-hero paper-detail-hero">
+          <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
+          <h1>Contextual Credit Diffusion for LLM Post-training</h1>
+          <p class="hero-copy">Wenze Lin, Xitai Jiang, Jiale Zhao, Qianli Ma, Jiyuan Long, Fukang Wen, Yining Li, Hui Wu, Liyuan Chen, Shuoling Liu, Jiangpeng Yan, Gao Huang</p>
+          <div class="paper-detail-actions">
+            <a class="paper-link" href="https://arxiv.org/abs/2612.30570v1">Open paper</a>
+            <a class="paper-detail-link" href="contextual-credit-diffusion-for-llm-post-training-390efa31.json">Download paper JSON</a>
+          </div>
+        </header>
+        <section class="paper-detail-layout">
+          <section class="detail-panel">
+            <p class="section-kicker">Authors</p>
+            <p>Wenze Lin, Xitai Jiang, Jiale Zhao, Qianli Ma, Jiyuan Long, Fukang Wen, Yining Li, Hui Wu, Liyuan Chen, Shuoling Liu, Jiangpeng Yan, Gao Huang</p>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Publication/date metadata</p>
+            <dl class="detail-metadata">
+              <div><dt>Display date</dt><dd>Published 2026-12-18</dd></div>
+              <div><dt>Publication date</dt><dd>2026-12-18</dd></div>
+              <div><dt>Publication year</dt><dd>2026</dd></div>
+              <div><dt>Publication date source</dt><dd>arxiv</dd></div>
+              <div><dt>Publication date precision</dt><dd>day</dd></div>
+              <div><dt>Publication date confidence</dt><dd>high</dd></div>
+            </dl>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Sources</p>
+            <ul><li>arXiv</li></ul>
+            <div class="secondary-links"><a href="https://arxiv.org/abs/2612.30570">arXiv</a></div>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Why included</p>
+            <p>Research topics: LLM training and reasoning</p>
+          </section>
+
+          <section class="detail-panel wide">
+            <p class="section-kicker">Abstract / summary</p>
+            <p>LLM post-training has long relied on a single objective at each position: optimizing a weighted log-likelihood of a single reference token in the vocabulary. This reference token is either the sampled action in RL methods such as PPO and GRPO, or the ground-truth label in SFT. The loss can be written in the unified...</p>
+          </section>
+          <section class="detail-panel wide quality-detail-panel">
+      <h2>Passed AI screen</h2>
+      <p>The manuscript presents a clear, well-scoped theoretical and algorithmic formulation with solid empirical substantiation across multiple standard reasoning benchmarks and base model scales. Baseline comparisons and thorough ablation analyses confirm the necessity of both probability weighting and proximity-based diffusion.</p>
+      <p>The authors document the sensitivity to the temperature hyperparameter tau depending on base model capability and trajectory accuracy regimes, note performance saturation/degradation at larger candidate pools (k=100), and acknowledge Pass@k diminishing returns at high sample counts [Ef164b6bab1f63958-B0068, Ef164b6bab1f63958-B0072, Ef164b6bab1f63958-B0091].</p>
+      <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
+      <details><summary>Quality evidence and provenance</summary>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-21T11:47:46.263508+00:00.</p>
+        <p>Coverage: 69619 of 69619 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>LLM post-training has long relied on a single objective at each position: optimizing
+a weighted log-likelihood of a single reference token in the vocabulary. This
+reference token is either the sampled action in RL methods such as PPO and
+GRPO, or the ground-truth label in SFT. The loss can be written in the unified form
+L=−E t
+[︁
+wt ·logπ θ(areft |s t)]︁, where wt is an advantage in RL methods or a
+constant in SFT. However, solving a reasoning problem often admits multiple valid
+paths that all lead to the correct answer, yet the forced-reference objective locks
+the model onto a single path at each step and penalizes alternative tokens in the
+vocabulary that could also lead to a valid answer. We proposeContextual Credit
+Diffusion (CCD). CCD diffuses the reference token&#x27;s credit across the vocabulary
+according to their contextual interchangeability, measured by the logit difference in
+the </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>complexity.
+We proposeContextual Credit Diffusion (CCD). Instead of concentrating the training signal on a
+single reference token, CCD diffuses its credit to nearby candidate tokens. The diffusion is guided
+by the model&#x27;s own predictive structure under the current context. The key insight is that the last-
+layer hidden state at each step encodes the model&#x27;s understanding of the entire context. A token&#x27;s
+output logit is determined solely by the product of this hidden state and the corresponding column
+of the LLM head, which can be viewed as the projection of that token&#x27;s vector in the LLM head
+onto the direction of context in a high-dimensional semantic space. Therefore, the product of the
+hidden state with the difference between two token vectors in the LLM head directly measures their
+predictive proximity under the current context, which is exactly the logit difference. We define a
+CCD </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>detail in Section 5.
+To directly validate that CCD&#x27;s reward captures genuine contextual interchangeability, we sample
+100,000 candidate tokens with CCD coefficient above 0.1 and replace the reference token at their
+positions. We then compare the final outcome generated from the reference token and the candidate
+token. Remarkably, when the CCD coefficient is above 0.1, the two final answers agree in over 80%
+of cases; when the coefficient exceeds 0.9, the agreement rate reaches 100%. These high agreement
+rates provide direct empirical evidence that CCD&#x27;s reward effectively identifies alternative tokens that
+lead to the same outcome, confirming that it rewards different paths that converge to the same answer.
+We evaluate CCD on six reasoning benchmarks. Under both RL and SFT settings, CCD consistently
+improves over baselines.
+Our contributions can be summarized as follows:
+2</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The contextual predictive discrepancy between a candidate tokenaand the reference tokena reft is
+d(a, areft ) =|ht ·(W a −W areft )|=|logit(a)−logit(a reft )|.
+We convert this discrepancy into a proximity coefficient, which we term theCCD coefficient, via
+exponential decay:
+ϕ(a, st) = exp
+(︄
+−
+|ht ·(W a −W areft )|
+τ
+)︄
+,
+where τ is a scaling factor that controls the smoothness of the coefficient distribution. This coefficient
+measures how close token a is to the reference token under the current context. When a=a reft , the
+discrepancy is 0 and the coefficient is 1; as a moves farther away, the coefficient decays toward 0.
+This coefficient is computed with stop-gradient, as it serves only as a weighting signal rather than a
+differentiable objective.
+We then diffuse the credit of the reference token across the vocabulary by scaling this coefficient with
+wt:
+rCCD(a, st) =wt·exp
+(︄
+−
+|ht </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>·(W a −W areft )|
+τ
+)︄
+=
+⎧
+⎪⎪⎪⎪⎨
+⎪⎪⎪⎪⎩
+At ·exp
+(︄
+−
+|ht ·(W a −W areft )|
+τ
+)︄
+,for RL,
+1·exp
+(︄
+−
+|ht ·(W a −W areft )|
+τ
+)︄
+,for SFT,
+where At is the advantage in RL. Instead of concentrating all credit on a single reference token, this
+reward spreads it over tokens that the model considers near-interchangeable with the reference, with
+the magnitude of each token&#x27;s share determined by its contextual predictive proximity.</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>As discussed in Section 3, the training objective of CCD is to maximize the expected reward under
+the current policy:
+J= 1T
+T∑︂
+t=1
+∑︂
+a∈V
+πθ(a|x &lt;t)·r CCD(a, x&lt;t).
+In practice, we restrict the summation to the top-ktokens at each position:
+J top-k = 1T
+T∑︂
+t=1
+∑︂
+a∈Tt
+πθ(a|x &lt;t)·r CCD(a, x&lt;t),
+where Tt = TopK(πθ(· |x&lt;t)). This is justified for two reasons: first, the manifold of natural
+language is low-dimensional, so at any given position only a small subset of the vocabulary forms a
+meaningful continuation; second, it significantly reduces memory usage during training. Note that
+we always include areft in Tt, even if it is not among the top-k tokens, so that the primary supervision
+signal is never removed. Ablation studies on top-kare provided in Appendix B.
+For RL, the objective and the corresponding surrogate loss are
+JRL = 1T
+T∑︂
+t=1
+At
+∑︂
+a∈Tt
+πθ(a|x &lt;t)·exp
+(︃
+− |ht ·(W a −W at </blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>)|τ )︃ ,
+6
+Published as a conference paper at ICLR 2027
+LRL =− 1T
+T∑︂
+t=1
+At
+∑︂
+a∈Tt
+sg[πθ(a|x &lt;t)]·sg
+[︃
+exp
+(︃
+− |ht ·(W a −W at )|τ )︃]︃ ·logπ θ(a|x &lt;t).
+For SFT, the objective and the corresponding surrogate loss are
+JSFT = 1T
+T∑︂
+t=1
+∑︂
+a∈Tt
+πθ(a|x &lt;t)·exp
+(︃
+− |ht ·(W a −W yt )|τ )︃ ,
+LSFT =− 1T
+T∑︂
+t=1
+∑︂
+a∈Tt
+sg[πθ(a|x &lt;t)]·sg
+[︃
+exp
+(︃
+− |ht ·(W a −W yt )|τ )︃]︃ ·logπ θ(a|x &lt;t).
+where sg[·]denotes stop-gradient. We usek= 10in all experiments.</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Models.For RL experiments, we use Qwen3-1.7B-Base, Qwen3-4B-Base and Qwen3-8B-Base.
+For SFT experiments, we use Qwen3-4B-Base and Qwen3-8B-Base.
+Training Datasets.For RL experiments, we use DAPO-MATH-17K (Yu et al., 2025), a dataset of
+mathematical problems with verifiable answers. For SFT experiments, we use the Int (Yang et al.,
+2026a) dataset, which contains over 4,500 high-quality mathematical competition problems with
+step-by-step solutions.
+Baselines.For RL experiments, we compare against standard GRPO and DAPO (Yu et al., 2025).
+Since CCD is a plug-in reward mechanism that operates at the token level, we evaluate it as
+GRPO+CCD and DAPO+CCD to demonstrate its compatibility with existing policy optimization
+methods. For SFT experiments, we compare against SFT, DFT (Wu et al., 2025), EAFT (Diao et al.,
+2026), and Label Smoothing (Szegedy et al., 2016).
+Evaluation Benchmarks.We </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>evaluate on six mathematical reasoning benchmarks: AIME24 and
+AIME25, AMC, MATH500, Minerva, and OlympiadBench.
+Training Details.For RL experiments, we use the verl (Sheng et al., 2025) framework. For GRPO,
+we train for 3 epochs with a training batch size of 64 (660 steps), sampling 8 responses per prompt
+and computing group-normalized advantages. For DAPO, we train for 10 epochs with a generation
+batch size of 256 and a training batch size of 64 (550 steps). For SFT experiments, we train all
+models for 3 epochs.
+For CCD, we conservatively set τ= 1.0 for SFT, as it operates exclusively in the positive-advantage
+regime and its ground-truth reference tokens may differ substantially from the model&#x27;s current
+predictive distribution. For RL, we set τ= 5.0 , while noting that the appropriate temperature
+depends on the model&#x27;s capability. We use k= 10 for top-k truncation in both settings. </blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Tables 1 and 2 show that CCD consistently improves both RL and SFT across all model scales. In
+RL, CCD raises GRPO and DAPO by 2.4–4.7 points on average. In SFT, CCD outperforms standard
+SFT by 2.9–3.2 points. These results demonstrate that CCD is a general and effective token-level
+training objective for reasoning tasks, regardless of whether the reference token comes from a label
+or a sampled action. Training dynamics are provided in Appendix B.
+7
+Published as a conference paper at ICLR 2027
+Table 1: Performance on mathematical reasoning benchmarks (avg@16, %).
+Method AIME24 AIME25 AMC MATH500 Minerva Olympiad Avg
+Qwen3-1.7B-Base
+Initial Model 4.1 1.7 23.2 48.9 8.9 17.1 17.3
+GRPO 5.0 2.6 25.7 58.4 11.3 20.8 20.6
+GRPO+CCD 14.0 4.2 28.9 64.7 14.6 23.5 25.0
+DAPO 6.7 2.328.157.5 10.6 19.8 20.8
+DAPO+CCD 12.1 4.8 27.3 68.3 13.1 21.9 24.6
+Qwen3-4B-Base
+Initial Model 9.3 6.1 36.6 60.6 14.8 </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>27.1 25.8
+GRPO 10.6 13.1 40.3 74.2 17.2 30.0 30.9
+GRPO+CCD 11.4 15.2 45.3 75.2 21.1 34.4 33.8
+DAPO9.68.4 41.7 74.4 16.8 31.5 30.4
+DAPO+CCD 7.3 12.7 46.5 75.4 20.0 34.8 32.8
+Qwen3-8B-Base
+Initial Model 10.8 8.5 37.6 61.1 15.6 27.7 26.9
+GRPO 12.5 14.1 48.0 74.5 20.4 34.5 34.0
+GRPO+CCD 18.5 17.1 48.5 76.4 22.0 36.1 36.4
+DAPO 8.3 12.5 50.6 76.7 16.838.033.8
+DAPO+CCD 13.8 22.3 52.3 78.7 26.2 37.9 38.5
+Table 2: SFT results on mathematical reasoning benchmarks (avg@16, %).
+Model Method AIME24 AIME25 AMC MATH500 Minerva Olympiad Avg
+Qwen3-4B-Base
+Initial Model 9.3 6.1 36.6 60.6 14.8 27.1 25.8
+SFT 15.0 12.7 43.7 71.9 22.736.533.8
+DFT15.613.1 44.5 76.7 29.4 34.1 35.6
+EAFT 12.7 16.0 45.6 70.0 22.6 33.5 33.4
+Label Smoothing 5.8 8.5 33.4 53.5 16.2 24.7 23.7
+CCD (ours) 14.0 16.8 46.7 76.9 30.3 35.6 36.7
+Qwen3-8B-Base
+Initial Model 10.8 8.5 37.6 61.1 15.6 27.7 26.9
+SFT 17.517.150.1 70.6 24.6 37.1 </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>36.2
+DFT 15.2 14.0 50.8 80.1 27.8 39.5 37.9
+EAFT20.416.2 50.2 66.2 21.8 35.6 35.1
+Label Smoothing 13.1 12.9 41.2 58.5 17.4 30.4 28.9
+CCD (ours) 18.1 17.1 51.6 80.6 28.8 40.0 39.4</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To directly validate that CCD&#x27;s proximity coefficient captures genuine contextual interchangeability,
+we design a substitution experiment. The core question is:if we replace a reference token with
+another token that receives a high CCD coefficient, does the model still arrive at the same final
+answer?
+Experimental Design.We construct a mixed evaluation set consisting of 3,000 problems from
+the RL training dataset and 3,000 problems from the SFT training dataset. For the RL portion, the
+reference responses are generated by on-policy rollouts, whereas for the SFT portion, we use the
+ground-truth responses. All experiments are conducted using Qwen3-4B-Base withτ= 5.
+We first randomly sample 10,000 token positions from these responses and identify non-reference
+candidate tokens whose CCD proximity coefficients exceed 0.1. If these positions yield fewer than
+8</blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>randomly select 100,000 candidates from this pool for
+the replacement experiment. For each candidate token acand, we identify its position t and the
+corresponding reference token aref, and compute the CCD proximity coefficient relative to aref under
+the current context as defined in Section 4:
+ϕ(acand, x&lt;t) = exp
+(︃
+− |logit(acand)−logit(a ref)|τ )︃ .
+For each selected candidate, we retain the original prefix preceding its position and perform two
+independent greedy continuations using the same model: one conditioned on the original reference
+token and the other conditioned on the candidate token. We extract the final answers from both
+continuations and measure their exact agreement. Importantly, agreement is determined by the
+extracted answers rather than by correctness alone: two correct answers agree, whereas two incorrect
+answers count as agreeing only if they produce the same </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>incorrect answer. A correct and an incorrect
+answer are always counted as disagreeing. We additionally conduct a random-replacement control. At
+the token positions corresponding to these 100,000 candidates, we randomly sample 10 replacement
+tokens from the vocabulary at each position and evaluate their final-answer agreement using the same
+procedure.
+Results.The results are striking. For candidate tokens with proximity coefficient above 0.1, the two
+continuations lead to the same final answer in over 80% of cases. For those above 0.9, the agreement
+rate reaches 100%. The random replacements achieve only 58% agreement, providing a baseline
+for interpreting the substantially higher agreement rates observed for candidates selected by CCD
+proximity.
+Figure 3 visualizes the relationship between the CCD coefficient and final answer agreement. The
+high consistency provides direct empirical </blockquote></details></li><li><strong>Contribution clarity — pages 9–10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>CCD introduces additional computation only at the vocabulary level. The number of tokens |V| is
+negligible compared to the model&#x27;s parameter count, which is on the order of billions. Moreover, we
+restrict the reward computation to the top-ktokens, so the extra FLOPs per step scale ask·drather
+than |V| ·d, which is a tiny fraction of the forward and backward passes through a billion-parameter
+model. In terms of memory, the top- k restriction means we only store k extra scalars per token
+position, rather than a full vocabulary-sized tensor. For a sequence length of 8192 and k= 10, the
+extra storage per sequence is approximately 8192×10×2≈160 KB in bf16 precision, which is
+9
+Published as a conference paper at ICLR 2027
+Table 3: Time per training step (s). CCD adds only a small overhead across all settings.
+Setting Baseline +CCD Overhead
+Qwen3-1.7-Base, GRPO 146.81 149.18 </blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We conduct the τ ablation on Qwen3-1.7B-Base and Qwen3-4B-Base with top-k= 10 fixed. Table 4
+and Figures 4 and 5 report the results. CCD consistently outperforms GRPO across all values of τ.
+On Qwen3-1.7B-Base, CCD achieves its best average accuracy of 25.0 at τ= 5, compared to 20.6
+for GRPO; on Qwen3-4B-Base, the best average accuracy is 33.8 at τ= 5 , compared to 30.9 for
+GRPO.
+We attribute the effect of τ primarily to its impact on entropy. The effect depends on the sign of the
+advantage. For positive trajectories, a smaller τ makes the proximity coefficients of non-reference
+tokens smaller, so the positive advantage is concentrated more heavily on the reference token. This
+sharpens the distribution and lowers entropy. For negative trajectories, the opposite holds: a smaller
+τ leaves non-reference tokens only weakly suppressed, while the reference token receives the full
+negative </blockquote></details></li><li><strong>Contribution clarity — page 16</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>C ABLATIONSTUDY OFPROBABILITYWEIGHTING ANDCONTEXTUAL
+CREDITDIFFUSION
+To better understand the contributions of the two key components of CCD, namely probability
+weighting and contextual predictive proximity, we conduct a series of controlled ablation experiments.
+Specifically, we investigate whether the improvements of CCD arise simply from probability-weighted
+reference-token optimization, whether distributing credit to multiple candidates is sufficient without
+proximity information, and whether the direction of proximity-based credit allocation matters.
+Experimental Setup.We conduct all ablation experiments using Qwen3-4B-Base under the same
+GRPO training setting as our main experiments. All CCD variants share the same training config-
+uration, group-relative advantage estimation, and candidate selection procedure. We use K= 10
+candidate tokens and set the proximity temperature toτ= </blockquote></details></li><li><strong>Contribution clarity — page 18</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the
+average across the six benchmarks.
+Method AIME24 AIME25 AMC MATH500 Minerva OlympiadBench Avg.
+Initial Model 9.3 6.1 36.6 60.6 14.8 27.1 25.8
+GRPO 10.6 13.1 40.3 74.2 17.2 30.0 30.9
+GRPO + DFT-RL13.010.0 40.2 74.4 13.2 33.3 30.7
+GRPO + Uniform 6.7 6.7 32.7 48.2 3.7 18.6 19.4
+GRPO + w/o Prob 7.1 0.0 36.9 57.9 6.3 25.7 22.3
+GRPO + Inverted 6.7 6.7 31.6 46.9 3.0 16.3 18.5
+GRPO + CCD (Ours) 11.415.2 45.3 75.2 21.1 34.4 33.8
+&quot;Uniform&quot; refers to uniform proximity coefficients rather than equal candidate weights: each
+candidate retains its original full-vocabulary probabilityp a.
+4. w/o Prob (Without Probability Weighting).We retain proximity-based credit diffusion
+but remove the multiplicative probability weight:
+ww/o Proba =ϕ a.(6)
+This variant examines whether the proximity coefficient alone is sufficient for effective
+credit allocation.</blockquote></details></li><li><strong>Contribution clarity — pages 18–19</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>removing proximity weighting (Uniform) causes training collapse, reducing the average score
+to 19.4, substantially below both standard GRPO (30.9) and the initial model (25.8). This shows that
+18
+Published as a conference paper at ICLR 2027
+simply distributing probability-weighted credit across multiple candidate tokens is insufficient. The
+proximity coefficient is necessary to distinguish candidates according to their relationship with the
+sampled reference token.
+Second, removing probability weighting (w/o Prob) also leads to training collapse, yielding an
+average score of 22.3. Despite retaining the original CCD proximity coefficients, this variant performs
+substantially worse than full CCD (33.8). This demonstrates that proximity information alone is
+insufficient: candidate probability weighting is also crucial for stable and effective optimization.
+Third, reversing the proximity </blockquote></details></li><li><strong>Contribution clarity — page 20</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>E PASS@KANALYSIS
+To further investigate how CCD affects the probability of generating successful reasoning trajectories,
+we conduct additional Pass@k experiments under the Qwen3-4B-Base + GRPO setting. For each
+problem, we sample 128 responses and compute Pass@k using the unbiased estimator for k∈
+{1,2,4,8,16,32,64,128} . We compare the initial model, GRPO, and GRPO+CCD across six
+mathematical reasoning benchmarks.
+Analysis.As shown in Figure 11 and Table 7,CCD is more effective than GRPO at translating
+existing Pass@k potential into higher Pass@1 performance. GRPO+CCD improves the macro-
+average Pass@1 from 30.54 to 32.35, an improvement of 1.80 percentage points. Its advantage
+gradually diminishes askincreases and reverses at larger sampling budgets.
+These observations are consistent with the core motivation of CCD.By diffusing credit to
+alternative token choices that may lead to </blockquote></details></li><li><strong>Contribution clarity — pages 21–22</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>interchangeability to the reference token.
+We empirically compare CCD against On-Policy Distillation (OPD). Following the setup in prior
+work, we use Qwen3-4B-Base as the teacher model and Qwen3-1.7B-Base as the student model
+(Li et al., 2026). The teacher is first fine-tuned with GRPO on the DAPO-MATH-17K dataset for
+3 epochs (660 steps). CCD trains the student model directly with CCD under the same GRPO
+framework, without any teacher involvement. Table 8 reports the results.
+21
+Published as a conference paper at ICLR 2027
+Table 8: Comparison with On-Policy Distillation (OPD) on Qwen3-1.7B using Qwen3-4B as teacher.
+Method AIME24 AIME25 AMC MATH500 Minerva Olympiad
+Qwen3-1.7B-Base (Student) 4.1 1.7 23.2 48.9 8.9 17.1
+Qwen3-4B-Base-GRPO (Teacher) 10.6 13.1 40.3 74.2 17.2 30.0
+OPD 7.7 3.3 26.4 61.9 12.0 22.6
+GRPO+CCD 14.0 4.2 28.9 64.7 14.6 23.5
+We stress that this comparison is not </blockquote></details></li></ul>
+      </details>
+      <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
+    </section>
+          <section class="detail-panel wide structured-card-panel">
+            <p class="section-kicker">Structured research card</p>
+            <dl class="detail-metadata structured-card-fields">
+            <div>
+              <dt>Research categories</dt>
+              <dd>LLM training and reasoning</dd>
+              <dd class="structured-provenance">Provenance: topic classifier</dd>
+            </div>
+
+            <div>
+              <dt>Research relevance</dt>
+              <dd>Research topics: LLM training and reasoning</dd>
+              <dd class="structured-provenance">Confidence: medium · Provenance: rule</dd>
+            </div>
+
+            <div>
+              <dt>Limitations / uncertainty</dt>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
+              <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
+            </div>
+            </dl>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Review metadata</p>
+            <ul>
+              <li>Decision: Highly relevant</li>
+              <li>Internal screening score: 99/100</li>
+              <li>Screening category: LLM training and reasoning</li>
+              <li>Tags: LLM training and reasoning</li>
+            </ul>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Provenance</p>
+            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-12-18</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-21 11:17:46</li><li>Last seen by Paper Scout: 2026-12-21 11:21:12</li></ul>
+            <ul><li>arXiv: 2612.30570</li><li>arXiv IDs: 2612.30570</li></ul>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Exports</p>
+            <p><a href="contextual-credit-diffusion-for-llm-post-training-390efa31.json">Download paper JSON</a></p>
+            <details class="paper-more">
+              <summary>Citation text</summary>
+              <p>Contextual Credit Diffusion for LLM Post-training. Wenze Lin, Xitai Jiang, Jiale Zhao, Qianli Ma, Jiyuan Long, Fukang Wen, Yining Li, Hui Wu, Liyuan Chen, Shuoling Liu, Jiangpeng Yan, Gao Huang. 2026-12-18. https://arxiv.org/abs/2612.30570v1</p>
+            </details>
+          </section>
+        </section>
+
+  </main>
+</body>
+</html>

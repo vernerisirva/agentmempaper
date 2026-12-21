@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>SelfLoop-RL: Separating Accuracy Gains from Token Savings in Looped Language Models</h1>
           <p class="hero-copy">Ming Xu, Yiding Sun, Lingxiang Hu, Linfang Shang, Ning Zheng, Wei Xu</p>
           <div class="paper-detail-actions">
@@ -39,7 +39,7 @@
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Sources</p>
-            <ul><li>arXiv</li></ul>
+            <ul><li>arXiv</li><li>Hugging Face Daily Papers</li></ul>
             <div class="secondary-links"><a href="https://arxiv.org/abs/2612.28220">arXiv</a></div>
           </section>
           <section class="detail-panel">
@@ -52,16 +52,443 @@
             <p>Shorter reasoning traces can improve accuracy and reduce inference cost, but do these gains come from the same problems? We find that the problems driving accuracy gains are largely distinct from those driving token savings, and that a common evaluation practice obscures this split: reusing a baseline response to bo...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>This paper presents high scientific rigor by exposing an evaluation pathology (baseline draw reuse) through exact algebraic formulation and empirical corroboration. The empirical study provides careful controls, extensive ablations, and restrained claims.</p>
+      <p>The authors honestly report clear limitations, including single runs per training recipe, lack of matched external training baselines, evaluation noise from 4-draw sampling, and the exploratory nature of panel-overlapping tasks.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-21T11:39:30.164469+00:00.</p>
+        <p>Coverage: 38080 of 38080 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Shorter reasoning traces can improve accu-
+racy and reduce inference cost, but do these
+gains come from the same problems? We find
+that the problems driving accuracy gains are
+largely distinct from those driving token sav-
+ings, and that a common evaluation practice
+obscures this split: reusing a baseline response
+to both group problems by budget exhaustion
+and score accuracy adds a within-baseline term
+that can reverse the apparent sign below the
+limit. We study this with SelfLoop-RL, which
+rewards shorter verified solutions at fixed re-
+current depth. On MATH-500 at 4,096 to-
+kens, an independent baseline anchor iden-
+tifies 110 problems where Ouro-2.6B gains
+18.64 percentage points; the other 390 pro-
+vide 72% of tokens saved with a −0.13-point
+accuracy change. Overall gain is 4.0 points
+under sampling (0.8 to 4.0 across two greedy
+runs). At 16,384 tokens, the trained model
+uses </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>all
+36 new solves come from the 94 problems where
+Ouro-2.6B hit the limit, while the other 406 lose ten
+answers. Yet comparing two draws from thesame
+unchanged modeloften recovers the same split: a
+response that defines a group is a poor control for
+scoring it. Under four-draw sampling, holding out
+the labeling draw flips Ouro-2.6B&#x27;s below-limit
+estimate from−1.61to+0.70pp (Figure 1).
+We study this problem with SelfLoop-RL.
+Looped models apply a shared stack repeatedly
+per token (Dehghani et al., 2019; Geiping et al.,
+2025; Zhu et al., 2025); skipping a pass alters the
+next-token predictor, whereas writing one token
+less saves every pass at that position. Keeping four
+passes fixed on Ouro isolates output length as a
+deployment choice without assuming that omitted
+steps move into hidden states.
+Our analysis makes two distinctions. First, are-
+sponsethat ends early is not necessarily </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>For each of K≥2 baseline draws, form two esti-
+mates of the change in accuracy:
+Dreuseij = ¯Si −B ij,(1)
+Doutij = ¯Si − ¯Bi,−j,(2)
+where ¯Bi,−j averages the other K−1 baseline
+draws. In both cases, the group label is Hij. Let
+⟨·⟩h average over the same problem–draw pairs
+withH ij =h. Subtraction gives
+⟨Dreuse −D out⟩h =⟨ ¯Bi,−j −B ij⟩h.(3)
+The right side compares the baseline to itself. It
+contains no trained responses. For any policies
+evaluated against the same baseline draws, the shift
+is identical, even if the policies differ substantially.
+Averaging over both groups cancels the shift ex-
+actly: each baseline draw appears once directly and
+K−1times with weight1/(K−1).
+Why does the sign change? Consider a problem
+whose baseline sometimes runs out of space. If its
+capped attempts are less often correct, using one
+of those attempts as the control makes a fresh at-
+tempt look better. </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The reverse happens below the
+cap. With conditionally independent draws, the ex-
+pected shift for this problem is pi −p ih, where pi is
+baseline accuracy and pih is accuracy given cap sta-
+tus h. This is regression towards the mean (Bland
+and Altman, 1994). The identity is algebraic; inter-
+preting the held-out draw as a fresh control addi-
+tionally requires exchangeability and independence
+given the problem.
+Draws versus problems.Leave-one-out scoring
+estimates a draw-weighted contrast. A problem
+that hits the cap once in four draws contributes
+once to the hit group and three times to the other.
+To obtain disjoint problem groups, we generate
+a separate set of baseline responses, theanchor.
+We count its cap hits per problem and never score
+those responses in the primary comparison. This
+estimates performance conditional on an observed
+count, not on an exactly known difficulty or </blockquote></details></li><li><strong>Contribution clarity — pages 2–3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We compare Ouro-2.6B-Thinking (Base) to its two-
+stage update (Staged; Section 3). For each MATH-
+500 problem (Lightman et al., 2024) we draw four
+anchor responses and four fresh responses per pol-
+icy. We use a 4,096-token limit, temperature 0.6,
+top-p 0.95 and distinct request seeds. We average
+correctness over draws, not success on the best of
+four. Length includes answers and errors.
+We report paired differences in percentage points
+(pp) and 95% percentile intervals from 10,000 prob-
+2
+Accuracy (%) Mean output tokens
+Anchor hits Problems Base Staged Change in pp [95% CI] Base Staged Share saved
+0 or 1 390 97.63 97.50−0.13 [−0.98,0.67]1,641 1,05872.3%
+2 to 4 110 41.14 59.77+18.64 [12.50,24.77]3,901 3,108 27.7%
+All 500 85.20 89.20+4.00 [2.40,5.65]2,139 1,509 100%
+Table 1:The problems that add correct answers differ from those that save most tokens.Independent anchor,
+sampled 4K </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>score?
+Same responses, different accounting.Among
+the 2,000 baseline evaluation draws, 400 hit the
+cap. Reusing them for scoring gives +26.44 pp
+on hits and −1.61 pp on non-hits. Holding the la-
+bels fixed and scoring the other three draws gives
++17.19 and +0.70 pp. The baseline-only term in
+Eq. 3 is therefore +9.25 and −2.31 pp. In partic-
+ular, it exceeds the apparent loss below the cap.
+Labeling each draw with a separate anchor draw in-
+stead gives +18.69 and +0.28 pp (Figure 1). The
+overall gain remains+4.00pp throughout.
+The effect is not confined to this checkpoint. On
+a 240-problem development panel, comparing one
+baseline draw to another from the same unchanged
+model gives a gain on hits and a loss on non-hits
+in 11 of 12 ordered pairs for Ouro-2.6B, 8 of 12
+for Ouro-1.4B and 6 of 12 for dense Qwen3-1.7B
+(Yang et al., 2025). These pairs reuse draws and are
+not independent </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>trials. Holding out the score does
+not guarantee a favorable result: the aggressively
+shortened 1.4B policy still loses 4.31 pp below the
+cap (Appendix B).
+What the correction cannot change.For a com-
+mon set of labels and baseline draws, subtracting
+the same placebo term from every policy preserves
+their ranking within each group. It can reverse the
+sign of a gain over Base, but cannot make a weaker
+policy outrank a stronger one. This property holds
+for any grouping rule applied to one baseline draw,
+not just hitting a length limit. It need not hold if we
+redefine the groups for each policy.
+Where the gains and savings accrue.We clas-
+sify a problem as high frequency if at least two
+of four anchor draws hit the cap. The 110 high-
+frequency problems contribute0.22×18.64≈4.10
+pp to the overall gain; the other 390 contribute
+−0.10 pp (Table 1). The difference between group
+gains is 18.76 </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>pp [12.56, 25.05]. But the high-
+frequency group also contains 87.5% of baseline
+errors. Equal proportional error reduction would
+already put 3.50 of the 4.00 points there (Ap-
+pendix A). Concentration alone is not evidence
+of learned routing.
+Staged saves more tokensper problemin the
+high-frequency group (793 versus 584). Neverthe-
+less, the larger low-frequency group accounts for
+72.3% [66.6, 77.9] of aggregate savings. Its mean
+output falls by 35.6%. These are net effects: even
+in this group, 14 problems improve and 12 worsen
+in four-draw accuracy.
+How stable is the split?The high-frequency ad-
+vantage persists across all four possible thresh-
+olds and when we swap the roles of the two base-
+line streams (Appendix B). One diagnostic war-
+rants caution. Comparing the last two baseline
+evaluation draws with the first two gives −1.41
+pp [−2.53,−0.38] in the low-frequency group, </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>al-
+though the overall interval includes zero. This
+imbalance limits claims about small effects. We
+neither subtract it from the policy contrast nor in-
+terpret an interval containing zero as evidence of
+equivalence.</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>depth
+SelfLoop-RL changes how the model spends output
+tokens without introducing a test-time controller.
+We keep Ouro&#x27;s shared stack at T= 4 passes per
+token during rollout and deployment. The policy
+itself predicts when to emit &lt;/think&gt;. No prompt
+specifies a desired length.
+3</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>MATH-500 4K MATH-500 8K AIME 4K AIME 8K
+ID Reward Acc. Tokens Acc. Tokens Acc. Tokens Acc. Tokens
+A0 Correctness only 84.4 2,099 87.8 2,799 21.67 3,878 28.33 6,989
+A1 Relative 86.6 1,818 89.6 2,314 21.67 3,738 30.00 6,504
+A2 Absolute 86.6 1,65990.22,149 25.00 3,71633.336,313
+A3 Relative + absolute87.01,773 89.6 2,228 23.33 3,783 30.00 6,427
+A4 Both + closure, narrow 84.2 1,792 88.2 2,267 23.33 3,686 31.67 6,473
+A5 Both + closure, wide 85.21,62188.22,08421.673,64430.006,114
+A6 A5 + DCSD 85.0 1,785 87.2 2,28630.003,783 30.00 6,702
+Table 2:The shortest policy is not the most accurate.Seven Ouro-1.4B runs use the same initial weights, prompt
+order and 30-round schedule. A1–A3 score all correct responses by length, including unclosed ones. A4 and A5
+differ only in ramp width. Bold marks the highest accuracy (%) or shortest mean, not significance.
+Which responses compete?For each of P </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>math
+problems in a training round, we sample K re-
+sponses. Let ci denote verified correctness, ei the
+presence of &lt;/think&gt;, and ℓi the number of think-
+ing tokens for response i in a group. Correctness
+and closure are different: a verifier can recover an
+answer even when the thinking span never closes.
+In the default recipe, only closed, correct responses
+form the comparison setS.
+We combine a relative length score zi and an
+absolute penaltya i:
+zi = clip[−1.5,1.5]
+(︃ ℓi −µ S
+σS + 50
+)︃
+,(4)
+ai = clip[0,1]
+(︃ ℓi −L 0
+W
+)︃
+.(5)
+Here µS and σS are the population mean and stan-
+dard deviation of lengths in S. We set zi = 0 for
+|S|&lt;2 . The offset of 50 tokens limits the effect of
+small differences. The absolute penalty starts at L0
+and saturates at L0 +W . With si = 1−αz i −βa i,
+the reward is
+Ri =
+⎧
+⎪⎨
+⎪⎩
+0c i = 0,
+u c i = 1, ei = 0,
+clip[r,rmax](si)c i =e i = 1.
+(6)
+The fixed value u can </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>exceed the floor r: closure is
+not a strict ranking constraint.
+When does length matter?We center and usu-
+ally standardize rewards within each group. If ex-
+actly one response earns a positive reward v, its
+standardized advantage is
+√
+K−1 in the limit of
+a vanishing stabilizer, independent of v. The oth-
+ers each receive −1/
+√
+K−1 . In this case chang-
+ing the ramp has almost no direct effect on the
+update. When multiple responses solve the same
+problem, their relative rewards can instead distin-
+guish shorter solutions. Even a group of all correct
+answers can then supply a training signal. We do
+not differentiate through the discrete lengths.
+Optimization and checkpoints.We use a
+clipped group-relative policy update (Shao et al.,
+2024), averaging over response tokens within a
+minibatch (Yu et al., 2025). The training pool
+mixes 4,200 MATH training problems (Hendrycks
+et al., 2021) </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>with 1,800 DAPO problems. Each
+Ouro-2.6B stage uses 30 rounds of eight prompts
+and six responses per prompt. The second stage
+restarts the prompt order and tightens both the re-
+ward and the rollout limit. We call the resulting
+checkpoints Single and Staged. Neither uses a
+teacher. Separate experiments test an auxiliary
+loss that matches the next-token distributions of
+a deeper and a shallower pass of the same model
+(DCSD). Appendix C gives the full schedules.</blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To separate reward choices from stage schedules,
+we start seven runs from the original Ouro-1.4B
+checkpoint. We fix prompt order (seed 42), roll-
+out cap (2,560), batch size (8×6 ), optimizer and
+evaluation round (30). This matches training op-
+portunities, not realized token counts or sampled
+responses. These runs are separate from the re-
+leased checkpoints.
+A simple penalty is competitive.At 8K, the ab-
+solute term alone (A2) saves 650 tokens per MATH
+problem relative to correctness-only training (A0)
+and gives the highest observed score, 90.2%. The
+difference is 25 wins against 13 losses (two-sided
+exact McNemar p= 0.073 ). Adding the relative
+term (A3) gives the highest 4K MATH score but
+not the highest 8K score. The experiment offers
+no consistent accuracy argument for combining all
+terms.
+4
+Accuracy (%) Output tokens
+Suite Limit Base Staged Wins/losses Change in pp [95% CI] Base </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Staged Saved
+MATH-500 4K original 85.2 89.2 36/16+4.0 [1.2,6.8]2,042 1,484 27.3%
+4K repeat 86.6 87.4 29/25+0.8 [−2.0,3.6]2,070 1,508 27.1%
+8K 90.8 90.0 19/23−0.8 [−3.4,1.8]2,629 1,810 31.2%
+16K 92.4 90.6 16/25−1.8 [−4.4,0.6]3,222 2,202 31.7%
+AIME 4K original 28.33 38.33 9/3+10.0 [−1.7,21.7]3,914 3,521 10.0%
+8K 41.67 48.33 8/4+6.7 [−5.0,18.3]6,843 5,602 18.1%
+16K 48.33 48.33 6/60.0 [−11.7,11.7]10,749 8,283 22.9%
+Table 3:Greedy comparisons of the same Ouro-2.6B checkpoints.Wins and losses count problems solved by
+Staged alone and Base alone. The 4K repeat uses the evaluation setup of the longer runs. Intervals resample paired
+problems, not runs. AIME comprises 60 development problems; a tie in totals need not mean the same answers.
+The full reward favors brevity.A5 gives the
+shortest mean in every column pair of Table 2. At
+8K on MATH it saves 715 tokens versus A0 with
+24 wins and 22 </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>On MATH-500 the first 4K greedy run and the
+sampled comparison happen to have the same ag-
+gregate scores, 85.2% and 89.2%. Their lengths,
+individual outcomes and uncertainty differ. Repeat-
+ing greedy evaluation with the long-budget setup
+gives 86.6% and 87.4% (Table 3). The two runs
+save nearly the same number of tokens per prob-
+lem, 558 and 562, but the second gains only four
+answers net rather than twenty. We retain both
+runs. The setup changed in several respects, includ-
+ing sharding and context allocation, so we cannot
+attribute the discrepancy to one cause.
+The original policy benefits more from addi-
+tional room. Of the 36 original 4K wins, Base
+solves 22 at 8K and 26 at 16K; Staged solves 25
+at each larger budget. At 16K, Staged saves 1,020
+tokens per problem [719, 1,322] but answers nine
+fewer problems correctly. The confidence interval
+allows a loss of over four points. On </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the 400 MATH
+problems outside the development panel, the 16K
+difference is −3.25 pp (11 wins, 24 losses). The
+results do not establish lossless compression.
+The scoring rule changes the question.A
+capped response can contain a correct answer. Re-
+quiring a verified answer, a closed thinking span
+and a response shorter than the limit changes the
+4K repeat from +0.8 to +8.2 pp (78.0% versus
+86.2%). At 16K the stricter scores are 91.2% and
+90.2%. The stricter metric rewards delivering a
+finished response; the primary one credits a recov-
+erable answer. Neither tests every intermediate
+step.</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>budgets
+If we formed new groups at 16K, the comparison
+would mix a change in budget with a change in
+membership. Instead we freeze the two groups in
+Table 1 and use the 4K repeat as the starting point
+for the greedy sweep (Figure 2).
+On frequent-hit problems the observed accuracy
+advantage falls from +9.09 to −1.82 pp. The
+paired interval for this change spans[−23.73,1.79]
+pp. On infrequent-hit problems the 16K differ-
+ence is also negative ( −1.79 pp [−3.54,−0.25] ;
+two wins and nine losses). The near-zero sampled
+contrast at 4K does not extend to every decoding
+setting.
+Mean savings on frequent-hit problems rise from
+841 to 2,631 tokens, a difference of 1,790 [739,
+2,849]. On the other problems, savings rise by only
+83 tokens [−84,252] . Thus the small group that
+supplies most of the 4K score gain also supplies
+most of theadditionalsavings as the limit grows.
+5</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>4K 8K 16K
+−10
+0
+10
+20
+(a)  Accuracy change (pp)
+4K 8K 16K
+0
+1000
+2000
+3000
+4000
+(b)  Tokens saved per problem
+Frequent hits (n = 110) Infrequent hits (n = 390)
+Figure 2:Keep the problems fixed as the budget grows.The same independent 4K anchor defines both groups at
+every greedy limit, including the 4K repeat. Left: Staged minus Base accuracy. Right: Base minus Staged tokens per
+problem. The additional savings at 16K come mainly from the 110 frequent-hit problems. Lines connect observed
+means; bars are paired 95% problem bootstrap intervals.
+Its share of total savings rises from 33% to 57% in
+the greedy sweep.
+Competition math.The AIME baseline reaches
+29/60 at 16K. Staged reaches that count at 8K with
+5,602 tokens per problem versus 10,749 for Base
+at 16K. This comparison across budgets suggests a
+possible deployment choice, not equal expected
+accuracy. Even at the same 16K limit, </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Ouro-1.4B Single uses 39.9% fewer tokens at 16K
+on MATH-500 (88.2% versus 88.6%), but solves
+21 rather than 25 AIME problems. The three-stage
+Tight policy solves only 13 at each limit. To test
+whether the rollout limit alone explains the gap, we
+repeat the 1.4B A5 schedule with 6,144 instead of
+2,560 rollout tokens, keeping the reward fixed.
+At the two shared evaluation limits, 4K and 8K,
+the longer training window adds six and five MATH
+solves relative to A5, but loses two and three AIME
+solves. At 16K the 6K-trained model scores 89.4%
+on MATH and 28.33% on AIME, compared with
+88.6% and 41.67% for Base. We lack a 16K eval-
+uation of the matched A5 run. Single differs in
+training schedule, so these data cannot isolate the
+effect of the training cap at 16K or establish a ca-
+pacity limit.</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Dense models and other tasks.Dense Qwen3-
+1.7B also uses fewer tokens after length shaping:
+on MATH-500 it gains 6.0 pp at 4K and loses 0.2 pp
+at 16K while saving 21.3% and 27.0%, respectively.
+On GSM8K, Ouro-2.6B Staged cuts mean length
+from 825 to 499 but gains only five answers out of
+1,319. On 542 Python tasks it gains 13 net solves
+without code training. The corresponding paired
+score intervals include zero (Appendix D). Shorter
+output is neither unique to recurrence nor a reliable
+proxy for a higher score.</blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Can a short-budget score improve without much
+compression? We freeze the Qwen4-35B-A3B
+mixture-of-experts backbone and update only
+the 12.8 million parameters connecting recurrent
+passes. The student takes three passes and an aux-
+iliary readout takes five. We compare the released
+round-40 adapter to its supervised initialization (Ti-
+tus, 2026) at each depth.
+At 4K the adapter gains five AIME answers at
+both three and five passes. It saves six tokens per
+problem at three passes but writes 19moreat five.
+Both contrasts have eight wins and three losses
+(exact McNemar p= 0.227 each). At 8K neither
+depth improves the score (Table 4). At three passes,
+closed traces rise from 43 to 46, yet both policies
+solve 47 problems.
+6
+Correct out of 60 Mean output tokens
+AIME limit Passes Initial Released Wins/losses Change (pp) Initial Released
+4K 1 (bypass) 36 39 9/6+5.002,799 2,729
+3 (trained) 37 42 </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>8/3+8.332,664 2,658
+5 36 41 8/3+8.332,667 2,686
+8K 1 (bypass) 46 46 0/00.004,246 4,246
+3 (trained) 47 47 3/30.004,154 4,069
+5 43 42 2/3−1.674,156 4,220
+Table 4:A frozen-backbone test on Qwen4-35B-A3B.Initial versus released adapter at matched depth. The 4K
+rows use the AIME subset of the panel; 8K evaluates those problems separately. At one pass the adapter is inactive.
+A built-in negative control.The one-pass de-
+coder bypasses the adapter, yet its 4K AIME score
+changes by three answers net. On the full panel,
+18 of 240 correctness labels change at one pass,
+compared with 16 at three and 13 at five. At 8K
+the one-pass runs agree in length and correctness.
+Batching and device layouts varied across runs. We
+cannot attribute these small gains solely to training
+or conclude that compression requires backbone
+updates.</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We have one run per recipe and no matched exter-
+nal training baseline. Intervals exclude training,
+selection and runtime variance. The panel overlaps
+MATH-500 and GSM8K and includes all AIME
+problems, so AIME results are exploratory. The
+seven-arm study covers only 1.4B; different train-
+ing schedules confound comparisons by size.
+The independent anchor covers one model pair
+and one dataset. Four draws give noisy labels. An-
+swer verification can miss invalid reasoning, and
+shorter traces may be harder to audit. Token sav-
+ings do not directly measure latency, especially
+across architectures and tokenizers.
+7</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -94,7 +521,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>
@@ -110,8 +537,8 @@
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Provenance</p>
-            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-12-17</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-18 10:28:33</li><li>Last seen by Paper Scout: 2026-12-20 11:10:46</li></ul>
-            <ul><li>arXiv: 2612.28220</li><li>arXiv IDs: 2612.28220</li></ul>
+            <ul><li>Metadata sources: arxiv, huggingface</li><li>Latest revision / source update: 2026-12-17</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-18 10:28:33</li><li>Last seen by Paper Scout: 2026-12-21 11:18:41</li></ul>
+            <ul><li>arXiv: 2612.28220</li><li>arXiv IDs: 2612.28220</li><li>Hugging Face Daily Papers IDs: 2612.28220</li></ul>
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Exports</p>

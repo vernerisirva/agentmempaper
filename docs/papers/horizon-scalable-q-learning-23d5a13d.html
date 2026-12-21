@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>Horizon-Scalable Q-Learning</h1>
           <p class="hero-copy">Haoran Xu, Pragya Srivastava, Xinjie Liu, Siddhant Agarwal, Amy Zhang</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,330 @@
             <p>Learning accurate off-policy state-action value functions (Q-functions) from offline datasets becomes harder as the task horizon grows. One-step temporal-difference (TD) learning bootstraps after every transition, so small per-step errors accumulate along the horizon, and early states can be badly misvalued even whe...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The work addresses a fundamental open challenge in off-policy reinforcement learning with clean mathematical grounding, well-designed controls, matched compute budgets, and strong empirical results across diverse benchmark domains.</p>
+      <p>The authors explicitly note that the gating decision depends on the current critic&#x27;s ranking accuracy and point to future work exploring hierarchical extensions over subgoals.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-21T11:53:44.283980+00:00.</p>
+        <p>Coverage: 62102 of 62102 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Learningaccurateoff-policystate-actionvaluefunctions(Q-functions)fromofflinedatasetsbecomes
+harder as the task horizon grows. One-step temporal-difference (TD) learning bootstraps after
+every transition, so small per-step errors accumulate along the horizon, and early states can be
+badly misvalued even when the TD loss is small. Multi-step TD shortens this chain by following
+the dataset trajectory for several steps; however, since the behavior policy is often suboptimal,
+every followed action adds a bias, and no fixed number of steps suits a whole trajectory. In this
+paper, we propose Horizon-Scalable Q-Learning (HQL), a simple method that enables accurate
+long-horizon value learning by automatically balancing between one-step and multi-step returns.
+HQL extends a target through a dataset action only when the critic values it at least as highly as
+the best-of-N actions sampled from the </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>BC policy, and otherwise falls back to a one-step target.
+We show that this rule is a principled off-policy correction that needs no action densities, which
+makes HQL compatible with expressive flow and diffusion policies. Experiments show that HQL
+avoids the failures of both one-step and multi-step TD on a combination-lock task across horizons,
+and outperforms prior horizon-reduction methods on long-horizon OGBench and OCBench tasks.</blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>corrections such as Retrace (Precup
+et al., 2000; Munos et al., 2016) make this choice at every transition with importance ratios. However,
+these ratios require policy densities, which flow or diffusion-based policies (Park et al., 2025c; Mao et al.,
+2024a; Li and Levine, 2026; Xu et al., 2026) do not expose.
+In this paper, we propose Horizon-Scalable Q-Learning (HQL), which shortens the effective horizon of
+Q-learning without inheriting the bias of suboptimal dataset actions. HQL achieves this by automatically
+balancing between one-step and multi-step returns at every transition (Figure 1). More specifically, HQL
+attaches a binarygateto every logged action, i.e., every action stored in the dataset: if the target critic
+values it at least as highly as the best-of-N actions sampled from the BC policy, the gate is open and the
+1
+arXiv:2611.10987v1  [cs.LG]  7 Nov 2026</blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>density: for the optimal policyπ∝µexp (τQ)
+that behavior-regularized RL approximates (Peters et al., 2010; Peng et al., 2019; Xu et al., 2025b), the
+behavior density cancels from the importance ratio, and asτ→∞ the largest gate that preservesQπ
+becomes exactly the comparison of critic values. HQL uses an estimated behavior model only to sample
+action candidates and never evaluates its density. Since the gate depends only on the ordering of critic
+values, it is also invariant to the reward scale, and the only hyperparameter in HQL is the number of
+candidatesN.
+We evaluate HQL on a combination-lock task, whose trueQ-values are known exactly, and on long-
+horizon OGBench and OCBench tasks (Park et al., 2025a; Park and Levine, 2026). On the combination lock,
+HQL keeps the lowest value estimation error across different horizon, whereas one-step TD accumulates
+error andn-step TD fails on </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Error decomposition along a chain.To understand how critic error scales with the horizon, we
+derive one error law for one-step andn-step backups (derivations in Appendices A.1–A.2). Consider the
+deterministic chains0→s 1→···→s H induced by a fixed deterministic target policy, with an exactly
+known terminal value. WriteQt =Q(st,at), letrt be the reward on the transition out ofst, and letQ be
+the target critic, withV
+π
+(s) =E a∼π(·|s)[Q(s,a)]. Then-step target is
+Y (n)t =
+n−1∑
+j=0
+rt+j +V
+π
+(st+n),(1)
+where a true terminal state replaces the last term by its known value. The loss at lookaheadn is
+L(n)TD = Et[(Qt−sg (Y (n)t ))2], where sg stops gradients (Sutton and Barto, 2018); forn = 1we write LTD.
+With the one-step Bellman residualet = Qt−r t−Q t+1 and the value errorϵt = Qt−Q πt, we have
+et =ϵt−ϵt+1 because Qπt =rt +Qπt+1, and with an exact terminal value (ϵH = 0) the recursion </blockquote></details></li><li><strong>Contribution clarity — pages 3–4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>telescopes:
+ϵt =
+H−1∑
+τ=t
+eτ.(2)
+In other words, the value error isexactlythe sum of the downstream residuals, for any critic at any point
+in training.
+A unified error law.To see how the residuals add up, we model them as random noise across training
+runs: each residual has zero mean and varianceσ2, and residuals at different steps are only weakly
+correlated (Appendix A.1). Under this model, applying Eq. 2 ton-step backups, one block ofn steps at a
+time, gives a single expression for the start-state error (Appendix A.2):
+RMSE(ϵ0)2 ≈ Hn L(n)TD/bracehtipupleft /bracehtipdownright/bracehtipdownleft /bracehtipupright
+residual accumulation
++
+(
+1− 1n)2H2 ¯A2µ/bracehtipupleft /bracehtipdownright/bracehtipdownleft /bracehtipupright
+behavior-action bias
+,(3)
+3
+where ¯Aµ≤ 0is the average advantage of the logged actions that the targets span. Intuitively, the first
+term decreases withn while the </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>second increases withn, so a longer backup trades residual accumulation
+for behavior-action bias.
+One-step TD: residuals accumulate asΘ(
+√
+H).A one-step target spans no logged action, so the
+bias term vanishes, and summing Eq. 2 under the residual model gives, asH−t→∞,
+RMSE(ϵt) =
+√
+E[ϵ2t ]∼σ eff√H−t,(4)
+with σ2eff =σ2 + 2∑ℓ≥1 Cov(et,et+ℓ)the long-run variance of the residuals. This result is important as it
+shows that a small training loss does not certify a small value error: sinceLTD = E[e2t ] =σ2 measures
+only the per-step residual, Eq. 3 atn= 1reads
+RMSE(ϵ0) =
+√</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>HL TD (5)
+up to the factorσeff/σ. Appendix A.1 discusses when this rate fails and how a discountγ &lt;1caps it at a
+horizon of order1/(1−γ).
+n-step TD: bias grows towardH| ¯Aµ|.Bootstrapping n steps ahead divides the residual term byn.
+However, along a logged trajectoryY (n)t now deviates fromQπ(st,at)by ∑n−1j=1 Aπ(st+j,at+j)plus the
+bootstrap error at the endpoint (Eq. 14). For a near-optimal target policy every spanned advantage is
+at most zero, so this bias is systematic and does not average out; asn grows, the square root of the
+second term of Eq. 3 approachesH|¯Aµ|. This indicates that no fixednsuits all logged actions: the best
+lookaheadnchanges from step to step, which calls for a per-transition rule to minimize the total error.</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Our key idea is to let a backup continue through a logged action only when that action is at least as good
+as the actions the target policy would take, i.e., its advantage under the target policy is non-negative,
+which keeps it out of the bias term of Eq. 3 while reducing the horizon of TD learning via multi-step
+bootstrapping. To do so, we attach a gateci∈{ 0, 1} to every transition and define the HQL target
+backward along a logged segment,
+Y hqlt =r t +γ Vπ(st+1)/bracehtipupleft /bracehtipdownright/bracehtipdownleft /bracehtipupright
+one-step target
++γc t+1
+(
+Y hqlt+1−Q(st+1,at+1))/bracehtipupleft /bracehtipdownright/bracehtipdownleft /bracehtipupright
+downstream correction
+,(6)
+with the correction set to zero at the end of the segment, andγ kept for generality. Intuitively, the first
+term is the usual one-step bootstrap from the target policy, and the second term carries back </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>whatever
+the logged continuation has learned beyond the critic&#x27;s current estimate at(st+1,at+1). When the gate
+accepts at+1, this correction flows back and the target extends one more step; when it rejectsat+1, the
+target is a plain one-step target, and the states after the cut still start their own targets (as shown in
+Figure 1, bottom). Unrolling the recursion, a run of accepted actions yields a multi-step target whose
+length is set by the data rather than fixed in advance. Note thatc≡ 0recovers one-step TD andc≡ 1is
+the uncorrected multi-step return.
+It remains to decide when the gate is open, i.e., whether the target policy would keep the logged action.
+Intuitively, a logged action is safe to follow if it is at least as good as what the policy itself would propose,
+which the critic can check by comparing the logged action with candidates drawn from the policy&#x27;s own
+sampler:
+ci </blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>=I
+[
+Q(si,ai)≥max1≤m≤NQ
+(
+si,a (m)i )], a (m)i ∼µ(·|s i),(7)
+where µ is the behavior policy that can be estimated using any advanced generative models fromD. In
+other words, the logged action is kept if it is at least as good as the best ofN policy proposals. Note that
+the gate depends only on an ordering of critic values, so it is invariant to the scale ofQ, needs no behavior
+density, and hasN as its only hyperparameter; it costsN behavior samples and critic evaluations per
+transition, the same as the best-of-Nbootstrap already requires.
+4
+Algorithm 1Horizon-Scalable Q-Learning (critic update)
+Require:datasetD, window lengthH, gate widthN, target budgetB
+1:SampleB/Hwindows(s t,at,rt,...,s t+H)ofHconsecutive transitions fromD
+2:At every positioni: drawa (1:N)i ∼µ(·|s i)and compute the gateci (Eq. 7)
+3:Forj=H−1,...,0: computeY hqlt+j by Eq. 6, with no correction atj=H−1
+4:Regress </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>A remaining question is whether cutting multi-step backups with this gate is principled, since cutting
+changes what a multi-step backup converges to. Per-decision importance sampling answers this (Precup
+et al., 2000; Munos et al., 2016): in the tabular setting, any gateci∈ [0, 1]with ci≤π (ai|si)/µ(ai|si)
+preservesQπ as the fixed point of Eq. 6, and we call such a gatevalid. However, evaluating this bound
+requires the density ratioπ/µ, which is unavailable and hard to estimate (Mao et al., 2024b; Xu et al.,
+2025a) when using generative policies, or when policies are implicit, e.g.,µ is a flow sampler andπ selects
+among its samples. Fortunately, the ratio has a closed form for the policy that behavior-regularized RL
+methods approximate, i.e., the exponential tilt of the behavior policy (Peters et al., 2010; Peng et al.,
+2019; Xu et al., 2023; Li and Levine, 2026),
+πθ(a|s) = µ(a|s) </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>exp(τQ(s,a))Z(s) , Z(s) =E a∼µ(·|s) [exp(τQ(s,a))],(8)
+so the behavior density cancels and log(π/µ)(ai|si) = τQ(si,ai)−logZ (si). We estimate the nor-
+malizer from N behavior samples as [logZ (si) = LSEm(τQ(si,a (m)i ))−logN , where LSEm(xm) =
+log∑Nm=1 exp(xm)is the log-sum-exp, and clipping the ratio at one gives the largest valid gate
+ci = exp
+(
+min
+{
+0, τQ(si,ai)− [logZ(si)
+})
+.(9)
+This soft gate interpolates between two extremes. Asτ→ 0, every gate equals one and the target is an
+uncorrected multi-step return. Asτ→∞ , the tilt concentrates on the best behavior-supported action,
+and because LSEm(xm)≤max mxm + logN , the exponent is nonnegative at anyτ when no candidate
+beats the logged action and tends to−∞ otherwise, so the soft gate becomes exactly the value comparison
+of Eq. 7. Therefore, HQL&#x27;s gate is theτ→∞ limit of a valid gate, which is more scalable and robust
+since it avoids </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Combination lock.For Q1, we use a modifiedcombination-lock chain (Park et al., 2025b) with H
+linearly ordered states and two actions: the &quot;correct&quot; one advances to the next state and the other returns
+to the first state, with reward -1 per step and 0 at the terminal state. The offline dataset consists of
+length-n=64 windows (64 transitions each): for every state–action pair we roll out M=100 windows
+that start with that pair and then follow the correct action, truncating a window early if it reaches
+the terminal state. Following Park et al. (2025b), we construct datasets ofn-step trajectory windows
+with uniform coverage of starting state-action pairs. To study the effect of increasing action corruption,
+we independently replace each of then− 1 = 63subsequent actions with the non-optimal action with
+probabilityp∈{ 0, 0.002, 0.005, 0.011, 0.022}, chosen so that in expectation(1−p)63∈{ </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>100, 88, 73, 50, 25}%
+of windows are clean, i.e. contain no corrupted action. We useH∈{ 512, 1024, 2048, 4096}, giving 2HM
+windows per dataset. Because the dynamics are deterministic, the ground-truth Q is available in closed
+form (A.3).
+OGBench.Q2–Q4 use six state-based OGBench configurations (Park et al., 2025a): cube-double,
+cube-triple, scene (sparse reward), humanoidmaze-medium, antmaze-giant and humanoidmaze-giant,
+whose task horizons last500to4000steps (Table 5); we report the mean score over each configuration&#x27;s
+five tasks. Runs train for 1M offline and then 1M online steps, with50evaluation episodes every105 steps;
+a run&#x27;s score is the mean of its last three evaluations.
+OCBench.To test HQL on even longer horizons, we also use OCBench (Park and Levine, 2026), a
+robotic manipulation benchmark whose datasets come from scripted policies with properties similar to
+human </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>demonstrations. We take eight full-frequency (50Hz) tasks from four domains (block, chamber,
+switch, hanoi), whose episodes last1000to5000steps. Following the RL baselines of OCBench, all
+methods use25-step action chunks,8× 2048residual MLPs, an HL-Gauss critic andγ=0.9999, with1024
+critic targets per update. Runs train for 1M offline and 1.5M online steps with500evaluation episodes
+every5×10 4 steps (Appendix A.6).
+Baselines.We compare HQL (H = 16) with existing baselines under a matched compute budget: every
+method receives512critic targets per gradient step. We consider three TD baselines. 16-window TD
+uses the same windows and batch as HQL but removes the gate, so comparing the two isolates the gate&#x27;s
+effect. 8-step TD (n=8matches the average reach of a16-step window) and 1-step TD each regress a
+single target per sequence with a batch of512. We also compare with Q-chunking (QC) (Li </blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>et al., 2025b),
+which treats a chunk of8actions as a single decision and bears no off-policy bias, and Long-horizon
+Q-Learning (LQL) (Abraham et al., 2026), which adds hinge penalties to one-step TD that enforce
+6
+512 1K 2K 4K
+10−1
+100
+101
+102
+103
+104
+105
+RMSE(Qθ, Q * )
+0%
+512 1K 2K 4K
+12%
+512 1K 2K 4K
+27%
+512 1K 2K 4K
+50%
+512 1K 2K 4K
+75%
+Corruption rate
+Horizon H
+1-step TD n-step TD HQL
+Figure 3:Combination lock.HQL remains accurate under data corruption as the horizon grows. The
+figure illustrates the RMSE between the learnedQθ and the trueQ∗, averaged uniformly over all2H
+state–action pairs of the corrupted combination lock, after1M updates (log scale). Panels vary the
+corruption fraction of the dataset. n-step TD (n = 64) diverges as soon as any corruption is present;
+1-step TD is unaffected by corruption but its error grows sharply with the horizonH.
+multi-step inequalities along </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Figure 3 supports both halves of the analysis. On clean data, the error of 1-step TD grows by three
+orders of magnitude fromH=512to4096, while 64-step TD and HQL avoid this accumulation. As the
+corruption rate increases, 64-step TD degrades sharply, because each target sums the negative advantages
+of the actions it spans. HQL cuts the trace at those actions: its error stays below both 1-step TD and
+64-step TD at every horizon.</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>HQL is the strongest method across all six domains.HQL reaches a mean success rate of 0.74
+against 0.49 for the best TD baseline, 8-step TD (Figure 4). Consistent with our analysis in Section 3.1,
+the gap is largest on the four configurations with the largest horizons of 1000 steps or more (Table 5); on
+cube-triple, HQL reaches 0.54 while both multi-step baselines score 0. 16-window TD matches HQL in
+everything except the gate, yet it is the weakest method on average, this demonstrates the effectiveness of
+gating in HQL.
+Comparison with other baselines.At the same budget and sampling width (Table 1), HQL improves
+the mean success rate by12%over LQL and by29%over QC. QC is best oncube-double and scene but
+scores0%on both humanoid mazes.
+Table 1:HQL and Chunked-HQL against LQL and QC.
+Success rates (%) are averaged over five tasks and reported
+as offline→ online with standard error over </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>five seeds; we
+bold the best offline and the best online score at integer level.
+HQL and Chunked-HQL achieve the best results, especially
+on the long-horizon tasks.
+HQL Chunked-HQL LQL QC
+antmaze-giant1→87±20→86±10→44±40→46±1
+cube-double67→87±173→100±045→83±228→100±0
+cube-triple12→54±17→84±15→35±31→26±3
+hmaze-giant10→28±10→29±212→26±10→0±0
+hmaze-medium56→86±168→88±248→86±10→0±0
+scene93→99±098→100±096→97±197→100±0
+mean40→74±141→81±134→62±121→45±1
+Although Q-chunking avoids the off-
+policy bias by having the critic to score the
+whole L-sized action chunkQ(st,at:t+L), it
+falls short because the critic must choose
+among L·dim (A)-dimensional chunks, and
+a fixed best-of-N search covers that space
+increasingly sparsely as the chunk sizeL
+grows. Second, each chunk runs open loop
+for L-steps (we chooseL = 8while running
+QC), so the agent cannot correct its action
+within a chunk. This also </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>n-step TD on OCBench.Success rate on eight50Hz tasks (one
+seed, smoothed over three evaluations; numbers are the mean of the last three). All methods use25-step
+chunks and the same best-of-16bootstrap. Chunked-HQL matches or outperforms both baselines on all
+eight tasks, especially onswitchandchamber-medium.
+Why does HQL help?One might expect a multi-step method to win by sending reward information
+far back along the trajectory. To understand why HQL works better than the TD baselines, we log how
+many steps each target&#x27;s trace survives (Figure 6). Perhaps surprisingly, the actual traces are short:77%
+of targets are exactly one-step targets while17%extend to two steps and6%to three or more steps, and
+none exceeds six of the sixteen available steps. This indicates that HQL helps not by making targets
+longer but by choosingwhichones to extend:n-step TD extends all of them and inherits the </blockquote></details></li><li><strong>Contribution clarity — pages 8–9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>bias of every
+action spanned, 1-step TD extends none, and HQL extends a target only when its logged action passes
+the gate.
+8
+Figure 6:Per-target trace length
+with the memoryless prediction
+(dashed).
+Figure 7:HQL ablationsover window length H (left) and best-
+of-N gate widthN (right). H matters less thanN, and a smaller
+Ngives better results.
+Chunked-HQL scales to the longer horizons of OCBench.On OCBench, we compare Chunked-
+HQL (L=25, H=8, i.e., a200-step window) withn-step TD atn∈{ 100, 200}, which regresses the chunk
+critic onto an uncorrectedn-step return and is the backup used by OCBench&#x27;s own RL baselines (n=200).
+Motivated by Section 5.5, we decouple the two widths of HQL: the gate usesN=2, while the bootstrap
+and acting use best-of-16as in the baselines. Chunked-HQL reaches a mean success rate of0.82at2 .5M
+steps against0.53for 100-step TD and0.46for 200-step TD (Figure 5). The </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>gap is largest onswitch-3x3
+(0.91vs.0 .15), switch-4x4 (0.76vs.0 .17) and chamber-medium (0.53vs.0 .12), where then-step baselines
+barely improve or even degrade during online training. Note that 200-step TD is worse than 100-step
+TD on seven of the eight tasks, which agrees with Eq. 3: a longer uncorrected return sums the negative
+advantages of more logged actions, while the gate lets HQL extend a target only through chunks that
+pass the value comparison.</blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 2:HQL as a drop-in critic for different
+policy extraction methods.Success rates (%) on
+task 2, offline→ online; we bold the better score of
+each pair. HQL improves both QAM and VGF on
+all four tasks.
+cube- cube- antmz- hmz-
+double triple giant giant</blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>VGF 69→74 3→251→280→0
++ HQL80→89 4→370→90 0→4
+HQL with QAM.Q-learning with adjoint match-
+ing (QAM) (Li and Levine, 2026) trains a flow
+policy to sample from the tilted distributionπ∝
+µexp (τQ). To combine it with HQL, we keep the
+hardgateunchangedandonlyreplacethebest-of- N
+policywiththeQAMpolicy. WithHQLasitscritic,
+QAM improves on all four tasks at the end of online
+training, especially on cube-triple (1%→ 80%)
+andhumanoidmaze-giant(0%→63%).
+HQL with value gradient flow (VGF).VGF
+(Xuetal.,2026)canbethoughtofanimplicitpolicy
+that transports from behavior samples toward high-
+value actions with a few steps ofQ-gradient ascent. With HQL as its critic, VGF again improves on all
+four tasks, most onantmaze-giant(28%→90%).</blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Does the window lengthH matter?We find the effect is small. At a fixed budget of512targets per
+update, H∈{ 8, 16, 32} (batch64/32/16) gives similar performance:0.607,0 .646, and0.621(Figure 7,
+left). This agrees with the trace length analysis in Section 5.3: since empirically no target used more than
+six steps, a window of16already exceeds what the gate uses. HQL is therefore not sensitive toH unless
+it is too small.
+Does the best-of-N width matter for HQL?We try best-of-N width from{4, 8, 16}. On OGBench
+datasets we find that a smallerN is better: N∈{ 4, 8, 16} gives the mean value of0.596,0 .521, and
+0.461, three times the spread ofH (Figure 7, right). Intuitively, a logged action exchangeable with theN
+proposals beats all of them with probability1/(N+1), so a largerN accepts fewer logged actions and HQL
+approaches 1-step TD whenN is large. We provide more details on the ablation </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>In this paper, we propose HQL, which shortens the effective horizon of Q-learning without inheriting the
+bias of suboptimal logged actions. HQL gates each logged action with a density-free value comparison
+and achieves strong results on long-horizon OGBench tasks, both alone and as a drop-in critic for QAM
+and VGF. We believe that HQL represents a concrete step toward horizon-scalable off-policy RL. One
+limitation is that the gate relies on the critic&#x27;s own ranking. One future work is to apply HQL over
+subgoals in a hierarchical manner.</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +396,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

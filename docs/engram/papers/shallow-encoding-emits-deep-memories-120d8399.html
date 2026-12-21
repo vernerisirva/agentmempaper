@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../../index.html">Research feed</a> <a href="../../most-cited.html">Most cited</a> <a href="../../trending.html">Trending AI &amp; LLM</a> <a href="../../leaderboard.html">Popularity leaderboard</a> <a href="../../coverage.html">Coverage</a> <a href="../../archive.html">Archive</a> <a href="../../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment · <a href="../../papers/shallow-encoding-emits-deep-memories-120d8399.html">Current research card and receipt</a></p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>Shallow Encoding Emits Deep Memories</h1>
           <p class="hero-copy">Mingyuan Ma, Yangmin Li, Harris Nover, Zheyu Fu, Po-Han Huang, Alex Settle, Ashwin Nanjappa</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,449 @@
             <p>Hybrid language models interleave a few softmax-attention layers with many linear-attention or state-space layers, so every layer keeps a memory of earlier tokens: a key-value cache or a fixed-size recurrent state. Serving them spends more compute and high-bandwidth memory on these memories than the output requires....</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>This manuscript demonstrates strong scientific rigor, combining novel theoretical derivations with comprehensive empirical validation across multiple distinct production model families and realistic system serving benchmarks, with clear baseline comparisons and well-identified limitations.</p>
+      <p>The authors explicitly delineate limitations, including that SEED does not compress attention KV caches, its heuristic anchor selection is not end-to-end learned, and throughput gains in decode are capacity-driven rather than bandwidth-driven on large MoE architectures where model weights dominate memory traffic.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-21T11:52:37.339812+00:00.</p>
+        <p>Coverage: 160964 of 160964 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>2026-11-03
+Shallow Encoding Emits Deep Memories
+Mingyuan Ma*, Yangmin Li*, Harris Nover, Zheyu Fu, Po-Han Huang, Alex Settle,
+Ashwin Nanjappa†
+NVIDIA
+Project page
+Hybrid language models interleave a few softmax-attention layers with many linear-attention or state-space
+layers, so every layer keeps a memory of earlier tokens: a key–value cache or a fixed-size recurrent state.
+Serving them spends more compute and high-bandwidth memory (HBM) on these memories than the output
+requires. The prefill runs every layer for every prompt token, although only the last token&#x27;s prediction is
+used, and every decode step loads and stores whole recurrent states, which on Qwen3.8-Flash-Next take as
+many bytes per request as the attention cache of thousands of tokens. We find two properties of trained
+hybrids that locate this excess. First, writes are easier than reads: writing a deep layer&#x27;s memory of a </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>token
+needs little of the deep computation that predicting the next token needs. Trained copies of the deep layers&#x27;
+write paths, which we callemitters, therefore write a prompt&#x27;s deep memories from the residual stream of a
+shalloweranchor layer, and all prompt tokens but the last run as few as 63% of the layers. Second, recurrent
+states have astate sink: most of their energy lies in a rank-one term along a fixed direction of each head, and
+the rest is a low-rank working memory. SEED (Shallow Encoding Emits Deep Memories) builds on both:
+it makes the prefill shallow in depth and the decode state shallow in representation. Each recurrent state
+is stored as its sink plus low-rank factors, which the Gated DeltaNet, Kimi Delta Attention and Mamba-2
+updates extend exactly; we prove that the open-loop error of the periodic compressions back to low rank is
+bounded independently of their number. </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>SEED keeps the original weights frozen, compresses no attention
+cache, and runs all layers for every generated token. On six checkpoints of five production hybrids of 30B to
+over 300B parameters, it is nearly lossless on eleven official exams. Served with SGLang on NVIDIA GB300
+GPUs on an agentic-coding trace, it raises the per-GPU throughput of Qwen3.8-Flash-Next 1.2–1.4×. Neither
+property was designed into these models.
+Keywords: LLM inference, hybrid models, linear attention, recurrent state, prefill, algorithm–system
+co-design</blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>are easier than reads.A layer writes its memory of a token through itswrite path,
+which reads only the residual stream that enters the layer. Predicting the next token, aread, needs
+the attention and feed-forward blocks of every deep layer. Thiswrite–read asymmetryis large. We
+call 𝑘 theanchor depthand layer 𝑘− 1, at 63–89% of the depth, theanchor layer; its output is the
+residual stream ℎ(𝑘) (Elhage et al., 2021). Fed into the deep layers&#x27; own write paths without any
+training, ℎ(𝑘) moves the next-token distribution by a Kullback–Leibler (KL) divergence below 0.1
+nats per token. An untrained early exit at the same depth, the output head applied toℎ(𝑘) (the
+logit lens; nostalgebraist, 2020), is off by 6.8–11.1 nats per token (Figure 2). We trace the gap to the
+two roles of a deep layer. At a prompt token, its only lasting output is the memory it writes; the
+rest of its computation </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>trained copies of the deep layers&#x27;
+write paths, write every deep cache and state
+fromℎ (𝑘)
+the factors, which give the read-out and the
+exact update; compressed to rank𝑅every
+𝑊steps
+Saves prompt tokens but the last run as few as
+63% of the layers and 71% of the parameter
+FLOPs
+the state is 2.0–3.9×smaller after a
+compression, 1.3–2.6×on average
+States every stored recurrent state is shallow: the states that𝑥1..𝑥𝑁−1 leave are compressed to the
+sink plus rank-𝑅factors at the end of the prefill, and the decode keeps this form
+Unchanged the weights; no attention cache is compressed or quantized; the last prompt token and every
+generated token run all𝐿layers
+Recurrent states have a sink.In the median Gated DeltaNet head of Qwen3.8-Flash-Next, one
+direction holds 85% of the state&#x27;s energy, its squared Frobenius norm. This direction is close to the
+head&#x27;s mean value¯𝑣. The values&#x27; component </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>along¯𝑣carries most of their energy, and the linear
+recurrence accumulates it into a rank-one term𝑎¯𝑣⊤, thestate sink, whose coefficient follows the
+head&#x27;s own recurrence (Lemma 1). Pooled over heads, the sink holds 69–99.7% of the state energy
+on all five models. Like the attention sink of softmax layers (Xiao et al., 2024), it forms regardless of
+the prompt, on Qwen3.8-Flash-Next even on random tokens; unlike it, it lies along a direction of
+the state, not at a position in the sequence. The sink holds the energy but not the prompt. After
+the head&#x27;s normalization, it acts as a bias and as the gain of the rest, and replacing it by its mean
+over other prompts costs only 0.002 nats per token. What the head has read lies in the orthogonal
+content, a short working memory: on Qwen3.8-Flash-Next, a median of 6 directions hold 90% of its
+energy (§4).
+The model&#x27;s own update preserves the form.A </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>phase: the prefill&#x27;s saves FLOPs,
+and the decode&#x27;s saves HBM bytes. All prompt tokens but the last run as few as 63% of the layers
+and 71% of the parameter FLOPs, and the state is 2.0–3.9× smaller after each compression. The
+original weights stay frozen, no attention cache is compressed, and the last prompt token and every
+generated token run all𝐿 layers. Every setting follows from one set of criteria, applied to inexpensive
+measurements of the original model (§3.1).
+Evidence.We apply SEED to six checkpoints of five production hybrids of 30B to over 300B
+parameters: Qwen3.8-Flash-Next in bf16 and NVFP4, Nemotron-3.5-Lightning, Kimi-Linear, GLM-
+5.3-Flash and Nemotron-3.5-Super. Each is compared with its original model question by question,
+with the same sampling seeds. Under the official graders, SEED is nearly lossless: 63 of the 66
+checkpoint–exam cells of eleven exams lie within two </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>standard errors of the original model or above
+it, and the repetitions on which no design choice rested agree with them (§6). Its answers change
+about as often as those of a second sample of the original model. The next-token distributions stay
+close. With the exact prefill, the shallow state drifts 0.002–0.007 nats per token; NVIDIA&#x27;s official
+NVFP4 checkpoints drift 1.9–3.5×as much on the three models that have one (§6.1). Served with
+SGLang on NVIDIA GB300 GPUs on an agentic-coding trace, Qwen3.8-Flash-Next with SEED
+delivers 1.2–1.4× the original model&#x27;s throughput per GPU, both peak to peak and at an equal
+per-user rate of 40 tokens/s: shallow prefill relieves the prefill instance in disaggregated serving, and
+shallow states relieve the recurrent-state pool that limits the batch in aggregated serving (§7).
+Neither property was designed into these models.
+Contributions.
+• Two </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>properties of trained hybrid models: the write–read asymmetry, for recurrent states as
+well as attention caches, and the state sink, each measured on five production models (§§3–4).
+• SEED, which turns both into a serving method for frozen checkpoints, with a proof that the
+Gated DeltaNet, Kimi Delta Attention and Mamba-2 updates preserve its state form exactly
+and an open-loop error bound that does not grow with the number of compressions (§5).
+• An evaluation of six checkpoints against their original models on official exams, decode drift and
+serving throughput: SEED matches the original models&#x27; exam scores, and Qwen3.8-Flash-Next
+with SEED delivers 1.2–1.4× the throughput per GPU (§§6–7). We will release the code, the
+component sets and their training data.</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Shallow Encoding Emits Deep Memories
+in the deep attention layers, and recurrence-scan FLOPs, which it keeps, so on long prompts𝐹
+understates its saving. For a chunk without the last prompt token, SEED lowers both𝐹 and the
+weight bytes read. A decode GPU with𝑀HBM bytes of HBM holds the weights and𝐵 resident
+requests; at context length𝑇, each occupies𝑀r(𝑇 )bytes of caches and states, and each decode step
+moves 𝑄r(𝑇 )bytes for it: its recurrent states, read and written in full, and the cache entries the step
+reads. These are all entries under dense attention; under the sparse attention of Qwen3.8-Flash-Next
+and GLM-5.3-Flash, they are 2,048 selected tokens per layer plus the indexer keys of all tokens,
+pooled over blocks of four. A step also reads the weights the batch touches,𝑀 stepw ≤𝑀 w (on a
+mixture-of-experts model, only the experts the batch is routed to). Hence
+𝑡step ≳ 𝑀 stepw +𝐵 </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>𝑄r(𝑇)HBM bandwidth, 𝐵≤ 𝑀HBM−𝑀 w𝑀r(𝑇) ,(1)
+and the tokens per second per GPU,𝐵/𝑡step, depend on a request&#x27;s memories twice: through capacity,
+as their size caps the batch, and through bandwidth, as their traffic adds to every step. In both, the
+attention cache grows with𝑇; the recurrent state, which SEED shrinks, does not. A prefix cache,
+which keeps the memories of cached prompts for reuse, competes for the same HBM.
+Models.The five models have 30B to 320B parameters (Appendix C) and differ in their recurrent
+layers, attention and weight precision. Qwen3.8-Flash-Next (Qiu et al., 2026b) is a 48-layer mixture-
+of-experts model in which every fourth layer is block-sparse softmax attention and the other three
+are Gated DeltaNet layers (Yang et al., 2025b) of 48 value heads. Each head keeps an fp32 state𝑆𝑡
+of𝑑 𝑘×𝑑 𝑣 (key by value dimension,𝑑𝑘 =𝑑 𝑣 = 128), updated by the gated delta rule
+𝑆𝑡 </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>=𝑔 𝑡 (𝐼−𝛽 𝑡𝜅𝑡𝜅⊤𝑡 )𝑆 𝑡−1 +𝛽 𝑡 𝜅𝑡𝑣⊤𝑡 ,
+𝑜𝑡 =𝑆⊤𝑡 𝑞𝑡, 𝑦 𝑡 = RMSNorm(𝑜𝑡)⊙sigmoid(𝜁 𝑡), (2)
+with keys 𝜅𝑡 of unit norm and queries𝑞𝑡 of norm 𝑑−1/2𝑘 in R𝑑𝑘, values 𝑣𝑡 and read-outs 𝑜𝑡 in R𝑑𝑣,
+a write strength𝛽𝑡∈ (0, 1), a decay𝑔𝑡∈ (0, 1), a per-head RMSNorm (Zhang &amp; Sennrich, 2019)
+and, in this model, a sigmoid output gate with input𝜁𝑡. Qwen3.8-Flash-Next&#x27;s sparse attention
+caches 2,112 bytes per token and layer, and its residual stream holds 10,240 numbers per token
+(four parallel streams). Nemotron-3.5-Lightning (NVIDIA, 2026c) has 52 layers: 23 Mamba-2
+layers (Dao &amp; Gu, 2024) of 64 heads with a64× 128state each, 6 attention layers and 23 stateless
+expert layers. Nemotron-3.5-Super (NVIDIA, 2026b) has 88 layers of the same kinds: 40 Mamba-2
+layers of 128 heads with64× 128states, 8 attention layers and 40 expert layers whose 512 routed
+experts compute in a 1,024-number latent space; we use its </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>language model without the vision
+encoder. Kimi-Linear (Kimi Team et al., 2025) has 27 layers: 20 Kimi Delta Attention layers
+of 32 heads, each with a128× 128state under a gated delta rule with per-channel decay, and
+7 multi-head latent attention (MLA) layers (DeepSeek-AI et al., 2024) that cache 576 numbers
+per token. GLM-5.3-Flash (Z.ai, 2026; GLM-5-Team et al., 2026) has 34 Kimi Delta Attention
+layers (Kimi Team et al., 2025) of 64 heads with128× 128states and 11 DeepSeek sparse attention
+layers (DeepSeek-AI et al., 2025), each caching a 512-number latent and a pooled indexer key (1,057
+bytes per token and layer) and attending to 2,048 selected tokens. Its residual stream is four streams
+of 4,096 mixed by manifold-constrained hyper-connections (Zhu et al., 2025; Xie et al., 2025). Its
+expert and dense feed-forward weights and most sparse-attention projections are fp8; its Kimi </blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Delta
+Attention layers stay bf16. Each checkpoint gets onecomponent set: the emitters, prompt code and
+state settings that SEED adds to it. We treat NVIDIA&#x27;s NVFP4 release of Qwen3.8-Flash-Next,
+Qwen3.8-Flash-Next-NVFP4, which stores its routed experts in the four-bit NVFP4 format (NVIDIA
+et al., 2025a), as a separate checkpoint with its own component set. Appendix C gives the remaining
+dimensions.
+5
+Shallow Encoding Emits Deep Memories
+Table 2| SEED&#x27;s recurrent state is 2.0–3.9× smaller right after a compression, and its prefill runs fewer layers;
+attention caches stay uncompressed. Bytes of one request (fp32 states, bf16 attention caches; MB= 106
+bytes), for the representation, not an engine&#x27;s allocation. SEED&#x27;s state, the factors plus the explicit sink, is at
+rank 𝑅 after a compression,𝑅+𝑊/2on average (the midpoint of a compression window; resident and traffic
+rows) and 𝑅+𝑊 at the </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>peak, just before a compression. 4K+4K: a 4,096-token prompt after 4,096 generated
+tokens; 32K+8K: a 32,768-token prompt after 8,192. Traffic counts every state as read and written in full at
+every step, SEED&#x27;s factors included, although the update of §5.1 rescales𝑈, updates the sink&#x27;s coefficient
+and leaves 𝑉 unchanged apart from the appended column. Qwen3.8-Flash-Next and GLM-5.3-Flash read
+2048 selected tokens per sparse layer and step, plus the indexer keys of all tokens, pooled over blocks of four
+(GLM-5.3-Flash: in the model&#x27;s own fp8); the NVFP4 Qwen3.8-Flash-Next checkpoint has the same caches
+and states. Short-convolution windows (0.8–5.0MB per request, equal in both columns) are not included.
+FLOPs: 2 per parameter that a token meets; compression per generated token in fp64 and in fp32 GFLOP
+(Appendix </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>F).
+Qwen3.8-
+Flash-Next
+Nemotron-3.5-
+Lightning
+Kimi-
+Linear
+GLM-5.3-
+Flash
+Nemotron-3.5-
+Super
+Orig. SEED Orig. SEED Orig. SEED Orig. SEED Orig. SEED
+State at𝑅(MB) 113.2 29.2 48.2 18.8 41.9 21.3 142.6 72.4 167.8 65.5
+mean,𝑅+𝑊/2(MB) 113.2 43.4 48.2 27.9 41.9 31.8 142.6 108.1 167.8 97.0
+peak,𝑅+𝑊(MB) 113.2 57.5 48.2 36.9 41.9 42.3 142.6 143.7 167.8 128.5
+Attn. cache / token (B) 25,344 25,344 6,144 6,144 8,064 8,064 11,627 11,627 8,192 8,192
+Resident, 4K+4K (MB) 321 251 99 78 108 98 238 203 235 164
+Resident, 32K+8K (MB) 1,151 1,081 300 280 372 362 619 584 503 433
+State traffic / step (MB) 226 87 96 56 84 64 285 216 336 194
+Step traffic, 4K+4K (MB) 283 143 147 106 150 130 311 242 403 261
+Step traffic, 32K+8K (MB) 308 168 348 307 414 394 323 254 671 530
+Prefill layers run 48 31 52 33 27 19 45 31 88 78
+Prefill / prompt token (GFLOP) 12.1 9.1 5.8 4.1 5.5 4.1 32.2 23.5 23.4 21.3
+Compression, </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>fp64 (GFLOP) – 0.18 – 0.11 – 0.10 – 0.35 – 0.40
+fp32 (GFLOP) – 0.49 – 0.21 – 0.16 – 0.55 – 0.74
+Memory per request and accounting rules.Table 2 gives the bytes of one request at the
+precision of each model&#x27;s reference implementation; the recurrent-state bytes do not depend on the
+context length. Three rules fix what we count. First, the original weights are frozen, and every
+original component (weights, attention caches, arithmetic) keeps its precision: SEED compresses
+no attention cache, its prompt code is the only quantized component it adds, and the exams use
+no speculative decoding. Second, only the emitters and the prompt code are trained, on public
+text, synthetic retrieval documents, public prompts and the frozen model&#x27;s own responses to public
+prompts, the kinds of data that published distillation recipes use (Bercovich et al., 2025; Wang et al.,
+2024) (Appendix D). Third, </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>accuracy is measured on official exams, paired with the original model
+(§6).</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Writing a prompt token&#x27;s deep memories needs far less of the deep computation than predicting the
+next token. Fed the anchor layer&#x27;s outputℎ(𝑘), at 63–89% of the depth, the deep layers&#x27; own write
+paths move the next-token distribution by a KL below 0.1 nats per token without any training, while
+an untrained early exit, the output head applied toℎ(𝑘), is off by 6.8–11.1 nats per token. SEED&#x27;s
+prefill rests on this asymmetry; its risk is retrieval, which a copy probe guards against (§3.1).
+6</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Shallow Encoding Emits Deep Memories
+0 20 40
+skipped layer (of 48)
+0.001
+0.01
+0.1
+1
+10
+KL to the original (nats / token)
+ k = 31
+(a) Qwen3.8-Flash-Next
+0 10 20
+skipped layer (of 27)
+ k = 19
+(b) Kimi-Linear
+0.01 0.1 1 10
+KL to the original
+(nats / token)
+Nemotron-3.5-Super
+k = 78
+GLM-5.3-Flash
+k = 31
+Kimi-Linear
+k = 19
+Nemotron-3.5-Lightning
+k = 33
+Qwen3.8-Flash-Next
+k = 31 0.079 11.1
+×141
+0.093 7.7
+×82
+0.036 7.5
+×208
+0.087 6.8
+×78
+0.034 6.8
+×198
+(c) at depth k, untrained
+0 0.5 1
+copies kept
+Nemotron-3.5-Super
+k = 78
+Nemotron-3.5-Super
+k = 69
+Nemotron-3.5-Super
+k = 58
+Nemotron-3.5-Super
+k = 47
+GLM-5.3-Flash
+k = 31
+GLM-5.3-Flash
+k = 27
+Kimi-Linear
+k = 19
+Nemotron-3.5-Lightning
+k = 33
+Qwen3.8-Flash-Next
+k = 31
+(d) copying, untrained
+layer skipped for the prompt tokens (memory still written)
+layer skipped for the generated tokens
+deep write paths fed h(k)
+output head on h(k)
+Figure 2| </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Writes are easier than reads in the hybrids we serve. (a, b) Per-token KL from the original model&#x27;s
+next-token distribution when one layer is skipped only for the prompt tokens, its memory still written (green),
+or only for the generated tokens (black); the deepest layers matter most for the generated tokens because they
+produce the next-token distribution. Dashed: the anchor depth. (c) KL at the anchor depth without training:
+the deep layers&#x27; write paths fedℎ(𝑘) (green) against an untrained early exit, the output head applied toℎ(𝑘)
+(black), with the ratio of the two KLs. (d) The risk is retrieval: identifiers copied by the untrained shallow
+prefill, as a share of the original model&#x27;s; hollow: below three quarters. Protocols: Appendix A.
+Shallow prefill.A prefill runs every layer for every prompt token but uses only the last token&#x27;s
+output. For the other tokens, the deep layers&#x27; only </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>lasting result is thedeep memories: the keys and
+values that each deep attention layer caches and the update that each deep recurrent layer folds
+into its state. SEED keeps these memories and replaces the rest of the deep computation. The first
+𝑁− 1prompt tokens run layers0 ..𝑘−1, up to the anchor layer, and skip the full computation of
+layers 𝑘..𝐿−1, whose memories emitters write from the anchor layer&#x27;s outputℎ(𝑘); the criteria of
+Section 3.1 set the anchor depth𝑘 per model. The last prompt token and every generated token run
+all 𝐿 layers: the last prompt token reads the emitted memories, writes its own with the original
+layers and gives the distribution of the first reply token.
+Every deep memory is a function of a shallow residual stream.Layerℓ writes the memory
+of token 𝑡 from the residual streamℎ(ℓ)𝑡 that enters it. An attention layer projects this input to a
+key and a value. A </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>linear-attention layer projects it to a key, a value, a write strength and a decay,
+convolves the key and value over the last few tokens, and folds them into its state. Through the
+attention and feed-forward blocks of layers𝑘..ℓ−1, ℎ(ℓ)1..𝑇 is a function of the residual streamℎ(𝑘)1..𝑇 at
+any earlier depth𝑘:
+memℓ(ℎ(ℓ)1..𝑇 ) = memℓ(︀𝑓𝑘→ℓ(ℎ(𝑘)1..𝑇 ))︀.(3)
+The anchor layer&#x27;s output thus determines every deeper memory. The question is how much of𝑓𝑘→ℓ
+a write needs.
+Emitters.A write needs very little of 𝑓𝑘→ℓ. Anemitterfor layer ℓ is an architectural copy of
+the layer&#x27;s write path: its read of the residual stream (on Qwen3.8-Flash-Next and GLM-5.3-Flash,
+the input-dependent weights that mix the four streams into the layer&#x27;s input), its normalization
+and its key and value projections, plus a sparse-attention layer&#x27;s indexer key and a linear-attention
+layer&#x27;s write-strength and decay </blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>projections, short convolution and scan. The emitter starts from
+7
+Shallow Encoding Emits Deep Memories
+the layer&#x27;s own weights but readsℎ(𝑘) of the same tokens instead ofℎ(ℓ), or its reconstruction^ℎ(𝑘)
+when a prompt code is used.
+The untrained gap.Without training, the emitters form theuntrained shallow prefill: POP&#x27;s
+training-free fill (He et al., 2026) extended to recurrent layers, and our baseline. Its increase in
+next-token cross-entropy is theuntrained gap: 0.074 nats per token on Qwen3.8-Flash-Next at
+𝑘 = 31, and 0.031–0.075 across the five models at the anchor depths we use. Its KL is 0.03–0.09
+nats per token on all five models, against 6.8–11.1 for the early exit at the same depth (Figure 2c;
+Appendix A). This contrast is the write–read asymmetry. We then train the emitters together with
+the prompt code against the frozen model (§5.2).
+The asymmetry, layer by layer.Skipping one </blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Shallow Encoding Emits Deep Memories
+Read-out and bytes.At 𝑤 steps after the last compression (1≤𝑤≤𝑊 ; a step reads after its
+update), the read-out𝑜 = (𝑞⊤𝑎) ¯𝑣+ 𝑉 (𝑈⊤𝑞)uses all 𝑅 + 𝑤 content columns and costs(𝑑𝑘 + 𝑑𝑣)(𝑅 +
+𝑤 + 1)multiply-adds instead of𝑑𝑘𝑑𝑣:2 · 128 (𝑅 + 𝑤 + 1)instead of128 2 on Qwen3.8-Flash-Next. The
+sink is its own term rather than one more factor column because¯𝑣is shared by all requests; it then
+costs 𝑑𝑘 numbers per request instead of𝑑𝑘 + 𝑑𝑣, and no compression spends a rank on it. A head
+holds( 𝑅+1)𝑑𝑘 +𝑅𝑑𝑣 numbers right after a compression and(𝑅+𝑊+ 1)𝑑𝑘 +(𝑅+𝑊 )𝑑𝑣 just before the
+next, against 𝑑𝑘𝑑𝑣 for a dense head: 16.9KB, 33.3KB and 65.5KB in fp32 on Qwen3.8-Flash-Next
+(Table 2 gives the bytes per request).
+Periodic compression and its bound.Every 𝑊 steps, a warm-started subspace iteration
+truncates the( 𝑅 + 𝑊 )-column content back to rank𝑅. This truncation is the </blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>shallow state&#x27;s only
+approximation. It leaves the sink untouched, and the content stays orthogonal to¯𝑣because the
+truncation only projects it within its own column or row space (Lemma 2). In the open loop, the
+compressed state ˜𝑆𝑡 and the exact recurrence𝑆𝑡 see the same keys, values, decays and write strengths.
+If every decay is at most¯𝑔 &lt;1and ¯𝜖is the largest Frobenius norm of a single compression error,
+then for every step𝑡(Corollary 4, Appendix B)
+‖ ˜𝑆𝑡−𝑆 𝑡‖𝐹 ≤ ¯𝜖1−¯𝑔 𝑊 ≤ ¯𝜖1−¯𝑔.
+Repeatedcompressionsthusdonotcompoundintheopenloop: theerrorstayswithinonecompression
+error times the head&#x27;s decay horizon1/(1−¯𝑔), however many compressions occur. The bound also
+holds with ¯𝑔replaced by the largest mean decay over the𝑊 steps between two compressions, and
+the sink coefficient stays exact. In the closed loop, a compression error also changes later keys and
+values; Section 6.1 follows this </blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>One recipe trains every component set against the frozen model, which stays the only teacher. We
+train all new parameters jointly: the emitters and the prompt code&#x27;s encoder𝐸 and decoder 𝐷,
+0.11B–0.71B exported parameters per set (Table 10). The main objective is the KL divergence to
+the frozen checkpoint&#x27;s next-token distribution (Figure 4; Appendix D lists the auxiliary terms).
+The emitters start as copies of the frozen layers&#x27; write paths,𝐸 and 𝐷 as the top principal directions
+of the offset&#x27;s covariance, and𝜇is the mean offset, a fixed buffer.
+14</blockquote></details></li><li><strong>Contribution clarity — page 15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>data).Stage 2runs on-policy rounds in which the frozen
+model and the current set answer public prompts. The forward KL applies to the frozen model&#x27;s
+answers, and both the forward and the reverse KL to the set&#x27;s own answers; the reverse KL penalizes
+the set for tokens that it writes and the frozen model would not (Agarwal et al., 2024; Gu et al.,
+2024; Ko et al., 2025). Stage 2 runs one or two rounds; after each, we measure the held-out KL and
+the divergence of the set&#x27;s own replies (Appendix D). Every model releases its stage-2 set except
+Nemotron-3.5-Super, whose stage-1 set is released.
+Model-specific terms.Nemotron-3.5-Lightning, GLM-5.3-Flash and Nemotron-3.5-Super add a
+term that aligns the emitted prompt-final states with the frozen model&#x27;s. Without it, the emitted
+states of Nemotron-3.5-Lightning and GLM-5.3-Flash are the furthest from the frozen model&#x27;s as
+the layers read them </blockquote></details></li><li><strong>Contribution clarity — page 16</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>SEED is nearly lossless on every model. On eleven official exams, 63 of the 66 checkpoint–exam cells
+of the six component sets lie within two standard errors of the original model or above it (Table 3,
+Figure 6a). Its shallow state keeps the next-token distributions closer to the original model&#x27;s than
+NVIDIA&#x27;s official NVFP4 checkpoints do (Figure 6b), and over 16K decode steps its drift grows far
+more slowly than the number of compressions.
+Protocol.Each component set and its original model answer the same questions with the same
+per-request sampling seeds (on MMLU, all but at most 0.4% of samples). Table 3 gives the results,
+and Table 16 (Appendix E) adds the stage-1 sets that we examined. Both arms are served by
+SGLang with their recurrent states in fp32. The throughput measurements of Section 7 use the
+same component sets and state precision.
+Exams.Every exam runs with lm-eval </blockquote></details></li><li><strong>Contribution clarity — page 17</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Shallow Encoding Emits Deep Memories
+Table 3| SEED matches the original model&#x27;s scores across the eleven exams: 63 of the 66 cells lie within two
+standard errors of the original model or above it. Each component set (on Nemotron-3.5-Super, its stage-1
+set; §5.2) is paired with its original model on the same questions and per-request seeds. Rows: original score,
+the set&#x27;s score and their paired difference (mean± standard error over questions). Eight repetitions per exam
+except LongBench v2 (four), MMLU and RULER (one each).
+RULER
+GPQA
+Diamond
+AIME
+2024+25 MATH-500 MMLU IFEval
+LiveCode
+Bench v6 HumanEval+
+LongBench
+v2 32K 64K 128K
+Qwen3.8-Flash-Next (bf16)
+original 91.9 99.4 99.3 92.5 91.7 88.5 93.9 64.3 93.2 94.2 95.5
+SEED 91.5 98.8 98.8 92.6 91.1 88.9 94.8 65.3 96.4 95.5 95.0
+difference−0.3±0.4−0.6±0.5−0.5±0.1 +0.1±0.1−0.6±0.3 +0.4±0.4 +0.9±0.4 +0.9±0.9 +3.2±0.6 </blockquote></details></li><li><strong>Contribution clarity — page 17</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>+1.2±0.5−0.5±0.4
+Qwen3.8-Flash-Next-NVFP4
+original 92.4 99.6 99.2 92.3 91.6 88.9 94.4 65.3 94.7 94.9 95.3
+SEED 91.2 99.6 98.9 92.5 91.5 88.8 94.6 64.6 96.1 95.4 94.6
+difference−1.1±0.5 0.0±0.4−0.3±0.2 +0.2±0.2−0.1±0.3−0.1±0.4 +0.2±0.4−0.7±0.9 +1.4±0.5 +0.5±0.5−0.7±0.4
+Nemotron-3.5-Lightning
+original 76.3 89.6 98.2 88.1 91.5 78.2 91.9 47.1 96.5 96.4 95.9
+SEED 75.0 88.8 98.3 88.0 92.0 77.6 92.0 45.7 96.4 96.0 95.6
+difference−1.3±1.0−0.8±1.1 +0.1±0.2−0.2±0.2 +0.4±0.4−0.6±0.6 +0.1±0.6−1.4±1.1 0.0±0.2−0.3±0.2−0.3±0.3
+Kimi-Linear
+original 67.6 67.5 93.2 77.7 73.2 44.3 78.7 34.7 95.0 94.0 94.5
+SEED 68.0 66.9 92.4 78.3 71.7 43.4 78.3 34.6 95.0 93.9 94.1
+difference+0.4±1.4−0.6±2.5−0.8±0.5 +0.6±0.4−1.5±0.6−0.9±0.8−0.4±0.8−0.1±1.1 0.0±0.1−0.1±0.2−0.4±0.2
+GLM-5.3-Flash
+original 91.3 96.0 98.7 93.0 89.9 87.8 94.8 63.2 96.7 96.3 96.4
+SEED 91.1 98.1 98.6 92.8 90.7 88.2 94.7 64.1 96.5 96.5 </blockquote></details></li><li><strong>Contribution clarity — page 17</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>96.1
+difference−0.2±0.5 +2.1±1.3−0.1±0.2−0.1±0.1 +0.8±0.4 +0.4±0.4−0.2±0.3 +0.8±0.8−0.2±0.1 +0.2±0.2−0.3±0.2
+Nemotron-3.5-Super
+original 89.1 98.5 99.4 92.1 91.7 86.3 95.0 59.3 96.8 94.9 96.0
+SEED 90.1 98.5 99.4 92.1 92.1 86.3 95.5 58.1 96.7 94.8 95.9
+difference+1.0±0.6 0.0±0.7−0.1±0.1 0.0±0.1 +0.5±0.4 0.0±0.4 +0.5±0.4−1.2±0.8 0.0±0.2−0.1±0.2−0.1±0.2
+Scores and answers.Across the six sets, on unrounded values, 63 of the 66 checkpoint–exam cells
+(Figure 6a) lie within two standard errors of the original model or above it; Appendix E analyses
+every cell at least one standard error below. Equal scores can hide answer flips (Dutta et al., 2024),
+but SEED flips answers about as often as a second sample of the original model does, and its replies
+are not longer (Appendix E).</blockquote></details></li><li><strong>Contribution clarity — page 18</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>25%0.074525%
+SEED, shallow state
+fp32 (exams) 0.005626%0.006039%0.001751%0.002751%0.007039%
+fp16 0.005613%0.0059 𝑠 20%0.0016 𝑠 25%0.002125%0.006920%
+fp8 0.00676%0.013610%0.002313%0.003013%0.016010%
+official NVFP4 checkpoint 0.0105 0.0209 – – 0.0190
+perplexity of the original model&#x27;s replies, change
+SEED, fp32 (exams)+0.46%+0.46%+0.10%+0.21%+0.55%
+official NVFP4 checkpoint+1.16%+1.94% – –+2.05%
+The shallow state alone.In fp32, as in the exams, the shallow state drifts 0.002–0.007 nats per
+token on the five models and changes the perplexity of the original model&#x27;s replies by less than 0.6%
+(here with the exact prefill; §3 measures the shallow prefill). NVIDIA&#x27;s official NVFP4 checkpoints of
+Qwen3.8-Flash-Next, Nemotron-3.5-Lightning and Nemotron-3.5-Super, whose four-bit weights are
+an accepted serving choice, drift 1.9–3.5 times as much (0.0105 nats per token on Qwen3.8-Flash-Next)
+and </blockquote></details></li><li><strong>Contribution clarity — page 21</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>serving.
+Throughput.Peak to peak, SEED with both parts reaches 1.20× the original model&#x27;s throughput
+per GPU on NVFP4 TP1, 1.16× on bf16 TP2 and 1.42× on 1P:1D. At an equal per-user rate of
+40 tokens/s (25ms per output token, end to end), it delivers 1.23×, 1.26× and 1.42× the original
+model&#x27;s throughput (Table 5). Over per-user rates of 25 to 50 tokens/s, inside the measured range
+of both arms in all three deployments, the ratio is 1.16–1.26× in aggregated serving and 1.24–1.49×
+in 1P:1D. In aggregated serving, the two peaks come at similar per-user rates: 23.7 tokens/s for
+SEED and 22.8 for the original model on NVFP4 TP1, and 26.2 and 26.1 on bf16 TP2. In 1P:1D,
+SEED&#x27;s peak comes at a far higher per-user rate: 22.8 tokens/s, compared with 9.0 for the original
+model. Beyond the original model&#x27;s peak, the gap widens, because its fp32 states fill the state pool
+in aggregated serving and </blockquote></details></li><li><strong>Contribution clarity — page 22</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Shallow Encoding Emits Deep Memories
+Table 5| SEED raises the peak throughput per GPU of served Qwen3.8-Flash-Next in every deployment
+(Figure 8). Peak: each configuration&#x27;s highest throughput over its measured concurrencies (tokens/s/GPU),
+its concurrency and its ratio to the original model&#x27;s peak. At𝐶 ⋆: the throughput ratio at SEED&#x27;s peak
+concurrency (36, 40 and 64 sessions), where the original model is past its own peak (P90 per-user rate 6.8, 6.7
+and 1.2 tokens/s). At 40 tok/s: the throughput ratio at an equal P90 per-user rate of 40 tokens/s.
+peak at𝐶 ⋆ at 40 tok/s
+Configuration sessions tok/s/GPU ratio ratio ratio
+aggregated, NVFP4 TP1
+original 28 80,219 – – –
+shallow states 32 92,3431.15×1.38×1.16×
+shallow prefill 28 86,3851.08×1.17×1.06×
+SEED (both) 36 95,9891.20×1.50×1.23×
+aggregated, bf16 TP2
+original 32 46,492 – – –
+shallow states 32 49,2351.06×1.40×1.18×
+shallow prefill 32 </blockquote></details></li><li><strong>Contribution clarity — page 24</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Limitations.SEED compresses no attention cache. On hybrids whose memory at long context is
+dominated by their few attention layers, the shallow state&#x27;s share of the saving shrinks; there SEED
+composes with KV-cache quantization, eviction and offloading, which act on exactly the memories
+it leaves untouched. The anchor depth is set per checkpoint from untrained probes rather than
+learned, and lands at 63–89% of the depth on the five models; how shallow a residual stream can
+determine every deep memory, as a function of architecture and training, is open. The open-loop
+bound is a worst case set by a head&#x27;s largest decay, and the measured closed-loop drift grows far
+more slowly than it allows (§6.1); a closed-loop theory of repeated compression would explain why.
+Our serving gains are measured on mixture-of-experts checkpoints, whose weights dominate a decode
+step&#x27;s bytes up to batches of </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +515,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

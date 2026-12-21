@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../../index.html">Research feed</a> <a href="../../most-cited.html">Most cited</a> <a href="../../trending.html">Trending AI &amp; LLM</a> <a href="../../leaderboard.html">Popularity leaderboard</a> <a href="../../coverage.html">Coverage</a> <a href="../../archive.html">Archive</a> <a href="../../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Assessment inconclusive</p>
           <h1>AlgoPilot: Cross-Paradigm Reasoning in Language Models via Strategy Selection and Guidance</h1>
           <p class="hero-copy">Yilun Hao, Ruixiao Yang, Hudson Hilal, Yongchao Chen, Kaizhi Qian, Yada Zhu, Yang Zhang, Chuchu Fan</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,356 @@
             <p>Real-world problems span diverse domains, including program synthesis, symbolic reasoning, planning, and optimization, and often require fundamentally different solution paradigms. A central challenge for LLM-based reasoning is twofold: identifying an appropriate problem-solving approach and formulating it correctly...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Assessment inconclusive</h2>
+      <p>The work addresses a significant challenge in LLM reasoning by bridging the gap between natural language problem statements and specialized formal solvers. The implementation is technically sound, extensively ablated, and validated against objective external execution benchmarks with rigorous controls.</p>
+      <p>The authors identify the reliance on substantial compute for offline execution feedback during training data collection, potential guidance-induced errors on easier tasks, and imperfect transfer when deploying guidance models across distinct execution backends.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-21T11:45:36.272435+00:00.</p>
+        <p>Coverage: 134298 of 134298 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Real-world problems span diverse domains, including program synthesis, sym-
+bolic reasoning, planning, and optimization, and often require fundamentally
+different solution paradigms. A central challenge for LLM-based reasoning is
+twofold: identifying an appropriate problem-solving approach and formulating
+it correctly. In this paper, we propose AlgoPilot, a cross-paradigm reasoning
+framework that enables adaptive selection of the solving approaches and structured
+problem formulation prior to execution. The AlgoPilot framework contains three
+components: 1) a SteerLM, trained via supervised fine-tuning (SFT) and reinforce-
+ment learning (RL), that adaptively selects the solving strategy (paradigm and
+modes) based on input problems, 2) the corresponding expert GuideLM, trained
+via SFT, that generates structured formulation guidance tailored to the selected
+strategy, and 3) an ExecutionLM </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>that generates solutions conditioned on both
+the selected strategy and its formulation. Unlike prompting-based methods that
+rely on fixed reasoning templates, our approach learns to adaptively choose and
+structure problem-solving strategies based on the input. We build AlgoPilot on
+Qwen3-8B and evaluate across 5 problem categories and 13 benchmarks with 66
+unique domains, comparing against both the latest similarly scaled small models
+and large LLMs. AlgoPilot significantly improves average accuracy for the same
+model from 38.4% to 72.9%, outperforming the best large LLM prompting baseline
+GLM-5 by 11.7%. Ablation studies confirm the effectiveness of each component.
+Notably, we show that the learned steering and formulation modules can transfer
+across execution models, suggesting their potential to improve other LLMs. Project
+page: https://sites.google.com/view/algopilot.</blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>paradigm and guidance mode. If guidance is needed, the corresponding paradigm-specific
+GuideLM generates formulation guidance. ExecuteLM then produces and executes the final solution
+conditioned on the selected paradigm and optional guidance.
+In this paper, we propose AlgoPilot (illustrated in Fig. 1), a cross-paradigm reasoning framework that
+learns to adaptively select problem-solving paradigms and formulate problems within those paradigms
+before execution. Given a natural-language problem, AlgoPilot decomposes reasoning into three
+stages. First, aSteerLMselects a paradigm, choosing among textual reasoning, programmatic execu-
+tion, symbolic constraint solving, planning, and optimization. TheSteerLMadditionally determines
+whether structured guidance is needed before execution. Second, if guidance is needed, a paradigm-
+specificGuideLMgenerates structured formulation guidance tailored </blockquote></details></li><li><strong>Contribution clarity — pages 2–3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>to the selected paradigm. Third,
+anExecuteLMgenerates the final reasoning process, program, or solver implementation based on
+the selected paradigm and optional guidance. This design separateswhat computational paradigm
+to usefromhow to formulate the problem under that paradigm, enabling adaptive coordination of
+heterogeneous reasoning paradigms within a unified learned framework.
+2
+We fine-tune the paradigm-specificGuideLMsvia supervised fine-tuning (SFT) on filtered, structured
+guidance that reliably improves downstream execution. TheSteerLMis trained with SFT followed by
+Group Relative Policy Optimization (GRPO) [30] using execution-derived feedback across multiple
+paradigm–mode combinations. AlgoPilot is a general cross-paradigm reasoning framework that can
+be integrated with arbitrary language models. In this work, we instantiate the framework using Qwen3-
+8B [40] as the base model. </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>ForExecuteLM, we adopt the unmodified LLM, such as Qwen3-8B, as is. However,SteerLMand
+GuideLMboth need to be further fine-tuned to possess the highly specific skills of steering and
+guidance. One of the key challenges for training these two LMs is the construction of supervised
+training data, which requires searching for appropriate paradigms and guidance for each problem.
+What is worse, the steering task is essentially amulti-label prediction problem: the same problem
+may be well-solved by many different paradigms, making the searching combinatorially expensive.
+To address this challenge, we propose the following training procedure:
+•Step 1: Initial Dataset Construction.Construct an initial dataset,
+D0 =
+[
+i
+{qi, pi,∪ j{mij, gij}},
+where each question qi comes with only one unique paradigm label pi but multiple correct guidances
+(indexed by j). This step only requires searching for </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>𝑞!
+Direct
+(𝑝!,𝐷𝑖𝑟𝑒𝑐𝑡)
+(𝑝!,𝐺𝑢𝑖𝑑𝑒𝑑)
+: #								/	5
+: #								/	25
+score
+Select &amp; Rank
+(𝑝!,𝐷𝑖𝑟𝑒𝑐𝑡)
+(𝑝!,𝐺𝑢𝑖𝑑𝑒𝑑)
+#								≥3
+Select if useful
+:
+each #							≥3
+(𝑞!,𝑔#!)≥3
+:
+Rank useful(𝑝,𝑚)
+𝑞!
+ 𝑔!!,..𝑔&quot;!
+Figure 2: Training data construction for AlgoPilot. We first generate and filter candidate guidances
+with execution feedback to train paradigm-specific GuideLMs. The trained GuideLMs are then used
+in cross-paradigm evaluation, where different paradigm-mode combinations are scored and ranked to
+construct supervision and rewards for SteerLM.
+•Step 2: GuideLM Training.TrainGuideLM,{G p}, by SFT onD 0.
+•Step 3: Dataset Expansion.Expand the dataset to include multiple valid paradigms,
+D1 =
+[
+i
 
-        <ul></ul>
+qi,∪ j{pik,∪ (m,g)∼Gpik (qi){m, g}}
+
+.
+Note that this step requires searching for multiple paradigms (p), but it does not require searching for
+multiple guidances (m and g) for each paradigm, because </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We first collect question-paradigm data {(qi, pi)}, by aggregating paradigm-specific benchmark
+datasets. For example, we merge the training tasks from MILP benchmark datasets such as OptiGuide
+[18], and then set their (unique) paradigm label to MILP. A full list of benchmark datasets are
+provided in Section 4.1.
+We then pair each question-paradigm data (qi, pi), with valid guidances via search and filtering.
+Specifically, for each (qi, pi), we sample K candidate guidances {g′i1, . . . , g′iK} (K= 5 in our
+implementation) using base model Qwen3-8B, each representing a potential structured formulation.
+To evaluate their quality,ExecuteLMgenerates multiple runs for each guidance (five runs in our
+implementation). We measure its effectiveness using execution success, defined as the number of runs
+that produce correct solutions. A guidance is considered useful if it yields at least three </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To expand the dataset to include multiple valid paradigms, we evaluate the effectiveness of all
+paradigms for each problem instance. As illustrated in Fig. 2, for each problem qi, we consider
+all paradigms under bothGuidedandDirectmodes. ForGuidedmode, each paradigm-specific
+GuideLM generates candidate guidances, which are again executed multiple times. ForDirectmode,
+the ExecuteLM directly produces solutions without guidance, also evaluated over multiple runs.
+We measure the effectiveness of each paradigm–mode combination using execution success rate,
+defined as the fraction of runs that produce correct solutions. A combination is consideredusefulif it
+consistently yields successful outcomes. In our implementation,Directmode requires achieving at
+least three successful executions out of five runs, andGuidedmode requires having at least three
+5</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We train SteerLM in two stages. First, we perform SFT on the expanded dataset D1, which contains
+5.8k datapoints, for 1 epoch to prevent overfitting. We then apply GRPO [30] to further refine the
+model based on execution-derived rewards.
+Output Format.In both training stages,SteerLMis instructed to directly output anordered listof
+paradigm-mode pairs. An example output string is given as follows
+[&quot;DIRECT_CODING&quot;, &quot;GUIDED_CODING&quot;, &quot;GUIDED_SMT&quot;]
+GRPO Reward Design.During the GRPO training, given a problem instance qi, the policy πθ
+generates a group of G candidate outputs {yij}Gj=1. For each sampled output yij, we parse the ranked
+predicted labels and retrieve their precomputed execution scores from cross-paradigm evaluation.
+The score is computed to avoid repeated execution during training while preserving consistency with
+the underlying evaluation process. We use the execution success </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>rates as the score for useful (p, m)
+pairs and multiply a weight of 0.5 for other pairs to encourage the model to prioritize possible useful
+candidates. Let Sk denote the score of the k-th predicted candidate, and let Sbase denote the base
+score for the problem instance if it uses its default paradigm annotation inD 0. We define
+Rperf (yi) =λ1S1 +λ adv(S1 −S base) +λ2S2 +λ 3S3,(4)
+where missing candidates receive score zero. We further define a ranking bonus Brank(yi) that
+rewards predicting labels with higher scores first, a Pfmt that penalizes invalid formatting, and a Pdup
+that penalizes duplicate predictions. The final reward is
+ri =R perf (yi) +λrankBrank(yi)−λ fmtPfmt(yi)−λ dupPdup(yi).(5)
+In our implementation, we set λ1 = 0.7, λadv = 0.3, λ2 = 0.10, λ3 = 0.05, λrank = 0.05,
+λfmt = 0.05, and λdup = 0.05. This training procedure enables SteerLM to prioritize paradigm–
+mode </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Benchmarks and domains.We evaluate AlgoPilot on a heterogeneous benchmark suite spanning
+five reasoning paradigms: textual reasoning (CoT), code-based execution (Code), constraint solving
+(SMT), symbolic planning (PDDL), and mathematical optimization (MILP). These categories indicate
+the original task labels used to organize the benchmark suite, and are not treated as ground-truth
+optimal paradigms, since an individual problem may be solvable by multiple paradigms. The suite
+covers 66 domains drawn from 13 benchmarks, including Big-Bench Hard [ 33], GSM8K [ 10],
+CLUTRR [31], LeetCodeDataset [ 37], optimization benchmarks such as OptiGuide [ 18], Chain-
+of-Experts [38], OptiBench [41], NL4Opt [1], NLP4LP [27], and LLMFP [16], planning domains
+from the International Planning Competition [34], and logical reasoning tasks from SAT-LM [43]
+and Logic-LM [ 22]. Together, these tasks form a </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>heterogeneous evaluation suite that requires
+models to solve problems using substantially different computational structures, ranging from direct
+natural-language reasoning and executable programs to formal planning, satisfiability solving, and
+optimization modeling. Full descriptions of all domains are provided in Appendix H. The full dataset
+contains approximately 22k problem instances. We randomly split all problem instances into training,
+validation, and test sets with ratios of 80%, 10%, and 10%, respectively. We use the training split
+to constructGuideLMandSteerLMtraining data, the validation split for model selection, and the
+held-out test split only for final evaluation. All reported results are computed on the same test split
+across AlgoPilot and all baselines. The test set contains 2,220 problem instances, including 640 Code,
+461 CoT, 221 MILP, 446 PDDL, and 452 SMT problems.
+6</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>about the appropriate solution
+approach and then produce the executable solution or answer.
+Since AlgoPilot is trained to predict a ranked list of up to three appropriate paradigm–mode pairs,
+we use the first-ranked pair as the default prediction for evaluation. We include a variant that selects
+the best measured paradigm–mode pair among the predicted candidates to measure the quality of
+the predicted candidate set. We report three variants of AlgoPilot. AlgoPilot SFT uses aSteerLM
+trained only with SFT, AlgoPilot SFT+GRPO further refines theSteerLMwith GRPO and uses its first
+predicted paradigm–mode pair for execution. AlgoPilot SFT+GRPO,TOP3 uses the same GRPO-trained
+SteerLM, but evaluates the best measured paradigm–mode pair among its top three predictions.
+Evaluation metric.We use accuracy as the evaluation metric. For each problem, a generated
+solution is considered correct if its </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>final answer matches the ground-truth answer or, for planning
+problems which may have multiple valid plans, if the generated plan is valid. We sample three
+solutions per problem and report the average success rates. ForDirectmode, the three solutions are
+generated by threeExecuteLMruns, while forGuidedmode, the three solutions are generated by
+first creating three guidances withGuideLMand generating oneExecuteLMrun per guidance. All
+models and baselines are evaluated with the execution pipeline, timeouts, and answer checkers.</blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We include the accuracy comparison of AlgoPilot, variants of AlgoPilot, and baselines of both large
+and small models across five reasoning categories in Table 1 (see Table 15 for results with standard
+deviation across three runs). We include the cost statistics and failure analysis for baselines and
+AlgoPilot in Appendix F and G. There are four takeaways:
+First, AlgoPilot SFT+GRPO achieves the best average performance of 72.9% among all methods and
+baselines, excluding the Top-3 analysis variant which is not directly comparable. AlgoPilot SFT+GRPO
+outperforms the best performing baseline GLM-5DIRECT by an average of 11.7%. The improvement is
+particularly pronounced on PDDL and MILP, where direct prompting struggles because the problems
+7
+Table 1: Accuracy (%) comparison of AlgoPilot with baselines across five categories. Bold numbers
+indicate the best result in each column, excluding the </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>not comparable Top-3 analysis row.
+Model / Method Code CoT PDDL SMT MILP Avg.
+Large models
+GLM-5DIRECT 91.6 55.4 54.6 62.2 42.1 61.2
+GLM-5REASON 92.529.6 46.082.247.7 59.6
+Qwen3-Coder-NextDIRECT 90.5 46.3 1.9 55.6 32.7 45.4
+Qwen3-Coder-NextREASON 83.3 40.4 7.9 62.9 43.9 47.7
+Small-model baselines
+Qwen3.5-9BDIRECT 77.0 35.7 0.0 54.7 29.0 39.3
+Qwen3.5-9BREASON 85.6 62.8 0.0 81.0 25.9 51.1
+Gemma-4-E4B-itDIRECT 72.4 32.5 2.5 58.6 29.1 39.0
+Gemma-4-E4B-itREASON 61.8 74.0 1.3 76.6 40.1 50.8
+Qwen3-8B as the base execution model
+Qwen3-8BDIRECT 67.0 42.8 0.0 63.7 18.3 38.4
+Qwen3-8BREASON 71.0 26.4 0.0 62.2 20.7 36.1
+AlgoPilot SFT 62.7 75.391.548.4 58.1 67.2
+AlgoPilot SFT+GRPO 72.975.8 91.564.659.6 72.9
+T op-3 selection analysis
+AlgoPilot SFT+GRPO,TOP3 84.0 84.8 91.5 84.9 63.5 81.7
+are complicated and need a precise formal specification construction before execution. In contrast,
+AlgoPilot allows </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>reaches 81.7% average accuracy by selecting the best measured
+paradigm–mode pair among the top three predictions. This result suggests thatSteerLMlearns a
+useful set of paradigm–mode candidates, even when the top-ranked choice is not always optimal.
+Table 2: Accuracy (%) comparison of AlgoPilot with ablation variants. Bold numbers indicate the
+best result in each column, excluding the not comparable oracle rows.
+Variant Steer source Guide source Code CoT PDDL SMT MILP Avg.
+V1 NONENONE67.0 42.8 0.0 63.7 18.3 38.4
+V2 SELFNONE71.0 26.4 0.0 62.2 20.7 36.1
+V3 SELFGUIDELM 54.0 69.1 38.6 38.5 26.4 45.3
+V4 STEERLM NONE67.7 72.7 25.6 26.1 36.5 45.7
+AlgoPilot SFT+GRPO STEERLM GUIDELM72.9 75.8 91.5 64.6 59.6 72.9
+ORACLE1 ORACLENONE80.7 80.8 11.0 76.2 28.8 55.5
+ORACLE2 ORACLEGUIDELM 89.6 88.6 91.6 88.1 64.6 84.5</blockquote></details></li><li><strong>Contribution clarity — pages 8–9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To isolate the contribution of each component, we evaluate ablation variants that differ in the
+steer source and guide source. For the steer source, SELFdenotes prompting the ExecuteLM to
+choose the solving strategy by itself, while STEERLM denotes using the learned steering model. For
+8
+guidance, NONEmeans no intermediate formulation is provided, while GUIDELM means a structured
+formulation guidance generated by the corresponding paradigm-specific GuideLM is provided. We
+also report oracle variants that use measured execution outcomes to select the best paradigm–mode
+pair, serving as diagnostic upper bounds.
+We include the accuracy comparison of AlgoPilot SFT+GRPO and the ablation variants in Table 2.
+There are two takeaways.
+First, the comparisons of V2 (36.1%) vs. V4 (45.7%) and V3 (45.3%) vs. AlgoPilot SFT+GRPO
+(72.9%) demonstrate the effectiveness ofSteerLM. Similarly, the </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Robustness to prompt reformulation.To test whether the learned steering and guidance modules
+are robust to changes in problem wording, we generate three paraphrases for each test problem,
+covering lexical changes, syntactic restructuring, and natural alternative formulations while preserving
+the underlying problem. The top-1 routing decision ofSteerLMagrees with that on the original
+input in 98.0% of cases. As shown in Table 3, AlgoPilot achieves anaveraged accuracy of 68.6% on
+paraphrased inputs, compared with 72.9% on the original inputs. Detailed results by paraphrase style
+and additional routing metrics are provided in Appendix D.2.
+The high routing agreement suggests thatSteerLMconsistently selects reasoning paradigms across
+different descriptions of the same task. The small end-to-end accuracy changes further support the
+robustness of AlgoPilot to variations in wording, syntax, </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>and presentation. This provides evidence
+that the learned steering and structured guidance are reusable across alternative problem descriptions,
+extending their applicability beyond fixed task-description templates.
+Table 3: End-to-end accuracy (%) on original and paraphrased inputs.
+Method &amp; Input Code CoT PDDL SMT MILP Avg.
+AlgoPilot SFT+GRPO , Original 72.9 75.8 91.5 64.6 59.6 72.9
+AlgoPilot SFT+GRPO , Paraphrased 69.7 74.2 90.5 50.7 58.0 68.6
+Generalization to Unseen Domains and Benchmarks.To test the generalization capability of
+AlgoPilot beyond the original instance-level split, we evaluate AlgoPilot on 432 problems from 10
+held-out domains spanning all five paradigms. These include new domains within seen benchmarks
+and tasks from unseen benchmarks. As shown in Table 4, AlgoPilot improves the instance-weighted
+average accuracy from 53.0% under DIRECTprompting and 66.2% under </blockquote></details></li><li><strong>Contribution clarity — pages 9–10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>to AnotherExecuteLM.To test whether the learned steering and guidance modules can
+transfer to another ExecuteLM, we replace the default Qwen3-8BExecuteLMwith Gemma-4-E4B-it
+9
+Table 4: Accuracy (%) on held-out domains, grouped by paradigm. Scores within each paradigm and
+overall are weighted by the number of problem instances.
+Method Code CoT SMT MILP PDDL Avg.
+Qwen3-8BDIRECT 74.7 63.0 54.7 39.7 0.0 53.0
+Qwen3-8BREASON 92.067.374.3 56.00.0 66.2
+AlgoPilot SFT+GRPO 85.171.373.7 54.299.1 73.3
+while keeping the same trainedSteerLMandGuideLM. As shown in Table 5, transferred AlgoPilot
+improves the average success rate from 39.0% under DIRECTprompting and 50.8% under REASON
+prompting to 60.5%. The largest gains appear on PDDL and MILP, suggesting that the learned
+steering and structured formulation guidance can help a different execution model handle complex
+formal planning and optimization </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We introduce AlgoPilot, a cross-paradigm reasoning framework that decomposes LLM problem
+solving into paradigm selection, structured formulation guidance, and execution. Instead of relying
+on a fixed reasoning template or a single tool interface, AlgoPilot learns to adaptively select among
+natural-language reasoning, code execution, constraint solving, symbolic planning, and mathematical
+optimization, while also deciding whether a structured guidance is needed. Through execution-driven
+data construction, supervised fine-tuning, and reinforcement learning, AlgoPilot learns both effective
+steering and paradigm-specific formulation patterns. Experiments across diverse reasoning categories
+show that AlgoPilot substantially improves the performance of a small base model, outperforms
+strong large model prompting baselines, and provides transferable steering and guidance modules
+that can </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>benefit another execution model.
+Limitations.Our current framework depends on execution-derived feedback to construct guidance
+data and train the steering model. This process can be computationally expensive and may limit
+scalability to very large datasets or newly added paradigms. In addition, the learned steering and
+guidance modules are trained from the behavior of a particular execution model, so transfer to other
+execution models, while positive, may be imperfect. Future work could explore more efficient
+feedback collection, multi-execution-model training, and lightweight adaptation strategies to improve
+scalability and transferability across broader paradigms and execution models.</blockquote></details></li><li><strong>Contribution clarity — page 17</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>to
+output a ranked list of paradigm–mode pairs that are likely to lead to successful downstream execution.
+Since directly executing every sampled SteerLM output during RL training would be prohibitively
+expensive, we use the precomputed cross-paradigm evaluation results as an offline reward table. For
+each training problem, every paradigm–mode pair has an execution-derived score obtained from the
+dataset expansion stage. The score reflects how reliably that paradigm–mode pair solves the problem
+under the same execution protocol used for evaluation.
+Given a sampled SteerLM output, we first parse the predicted ranked list of labels. Let Sk denote
+the precomputed execution score of the k-th predicted label, where earlier labels are intended to
+represent more preferred solving strategies. Missing or unparsable labels receive score zero. The
+main performance reward is
+Rperf (y) =λ1S1 +λ </blockquote></details></li><li><strong>Contribution clarity — page 17</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>adv(S1 −S base) +λ2S2 +λ 3S3,(7)
+where S1 is the score of the top-ranked prediction, S2 and S3 are the scores of lower-ranked
+predictions, and Sbase is the score obtained by using the original benchmark category as the default
+paradigm. The first two terms together reward a high-quality top prediction. The problem-specific
+offset −λadvSbase cancels under groupwise reward normalization and is therefore a redundant
+calibration term, not an independent learning signal. The lower-rank terms encourage SteerLM to
+include additional viable paradigm–mode candidates, but with smaller weights so that the top-ranked
+prediction remains most important.
+We further add a ranking bonus to encourage the predicted list to be ordered consistently with
+the execution-derived scores. Specifically, among all comparable pairs of predicted labels, the
+ranking bonus measures the fraction of pairs whose order </blockquote></details></li><li><strong>Contribution clarity — pages 17–18</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>how the
+lower-ranked candidate rewards, ranking bonus, and structural penalties contribute to routing quality
+and valid structured generation. All variants use the same Qwen3-8B SFT initialization, GRPO
+data, optimizer, training schedule, sampling configuration, and fixed training budget; only the reward
+function is changed.
+Plugging in the hyperparameters, our full reward becomes
+Rfull =S 1 + 0.10S2 + 0.05S3 + 0.05Brank
+−0.3S base −0.05P fmt −0.05P dup. (9)
+17
+The major components of the reward are:
+•S 1: the score of the top-ranked prediction.
+•S 2, S3: the scores of the second- and third-ranked predictions, respectively.
+•B rank: the ranking bonus.
+•P fmt, Pdup: penalties for invalid output formatting and duplicate labels, respectively.
+•S base: the original motivation was to measure the selected method&#x27;s improvement over a
+natural source-specific default. It is a completion-invariant </blockquote></details></li><li><strong>Contribution clarity — page 18</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>All variants completed evaluation on the same test sets. In addition to the paper&#x27;s end-to-end top-1
+accuracy and top-3 accuracy, we reportNDCG@3, which measures whether the model returns
+high-scoring methods and orders them appropriately, with missing positions receiving zero score.
+We also reportValid-3, the percentage of outputs that are valid JSON lists containing exactly three
+distinct labels.
+Table 6: Reward-design ablation results for routing quality and valid structured generation.
+Reward Design Top-1 Acc. Top-3 NDCG@3 Valid-3
+A1 73.89 77.13 57.81 10.7
+A2 73.78 83.67 75.25 84.7
+A3 74.01 83.58 75.01 94.8
+A4 74.10 83.78 76.07 100.0
+The main takeaways from Table 6 are:
+• Top-1 accuracy alone does not capture the full benefit.The results appear similar under
+top-1 accuracy because the other terms improve the quality and ordering of the candidate
+set, rather than only its first </blockquote></details></li><li><strong>Contribution clarity — page 23</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>When guidance is needed, AlgoPilot generates guidance usingGuideLMand then utilizes the
+guidance as the input toExecuteLM. Two natural questions would be: 1) can we use similar amount
+of data with similar domains to fine-tune theExecuteLMand do we really needGuideLM? 2) Are the
+GuideLMs trained separately for each paradigm strictly necessary, or would a single multi-paradigm
+GuideLMperform similarly?
+To answer the first question, we trained a matched-data QA-basedExecuteLM-SFT baseline using the
+same problems and training scale and show that GuideLM&#x27;s benefit cannot be reduced to additional
+domain-specific data/answer exposure. We also emphasize that GuideLM is designed not only to
+inject paradigm-specific expertise, but to make that expertise reusable across differentExecuteLMs
+without requiring each executor to be fine-tuned again.
+Here are the setup details and results </blockquote></details></li><li><strong>Contribution clarity — pages 26–27</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>5
+out of 10 domains.
+– Analysis:The held-out evaluation suggests meaningful but incomplete cross-domain general-
+ization. Among AlgoPilot&#x27;s failed instances, only22.43%are routed to a paradigm different
+26
+Table 13: End-to-end accuracy comparison of paraphrased versus original inputs.
+Breakdown Category Original accuracy (%) Paraphrased accuracy (%)
+Problem category Code 72.86 69.74
+CoT 75.78 74.19
+MILP 59.58 57.97
+PDDL 91.46 90.47
+SMT 64.45 50.73
+Overall 74.10 68.62
+from the source category, indicating that SteerLM generally transfers its paradigm-selection
+behavior to unseen domains. The remaining errors are therefore more often attributable to
+downstream formulation or execution, withGuideLMformulation transfer emerging as the
+main bottleneck. AlgoPilot achieves the best overall accuracy and substantial gains on several
+unseen benchmark families. These results suggest that the </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +422,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

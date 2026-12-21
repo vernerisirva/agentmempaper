@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>Agent^2 RL-Bench: Can LLM Agents Engineer Agentic RL Post-Training?</h1>
           <p class="hero-copy">Wanyi Chen, Xiao Yang, Xu Yang, Tianming Sha, Qizheng Li, Zhuo Wang, Bowen Xian, Fang Kong, Weiqing Liu, Jiang Bian</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,285 @@
             <p>We introduce Agent2 RL-Bench, a compact diagnostic benchmark for evaluating agentic RL post-training, which tests whether LLM agents can autonomously design, implement, debug, and execute post-training pipelines that improve foundation models. RL post-training increasingly drives model alignment and specialization,...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The paper provides a rigorous, transparent benchmark and diagnostic study of autonomous post-training systems. Claims are carefully constrained and verified by auditing agent workspaces, making the evaluation methodology scientifically sound and reproducible.</p>
+      <p>The work acknowledges significant compute costs limiting repeated ablations, confounding of scaffold and driver components in the 7B study, narrow SFT sweet spots on hard tasks like DeepSearchQA, and a limited set of six tasks.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-21T11:45:16.902069+00:00.</p>
+        <p>Coverage: 111186 of 111186 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We introduce Agent2 RL-Bench, a compact diagnostic benchmark for evaluating
+agentic RL post-training, which tests whether LLM agents can autonomously
+design, implement, debug, and execute post-training pipelines that improve founda-
+tion models. RL post-training increasingly drives model alignment and specializa-
+tion, yet existing benchmarks are largely static, rewarding supervised fine-tuning or
+script generation without assessing an agent&#x27;s ability to close an interactive RL loop.
+Agent2 RL-Bench provides a unified agent-facing interface: each run starts from an
+isolated workspace containing a base model, task data, instructions, and a grading
+API, and agents must iterate within a fixed budget by training models and submit-
+ting artifacts for evaluation. The benchmark spans six tasks across three levels,
+from static rule-based training to judge-based optimization and closed-loop </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>autonomously design post-training processes.
+We introduce Agent2 RL-Bench to close this gap. In this benchmark, the evaluated agent system must
+design a post-training agent that handles the full post-training pipeline, reflecting the key motivation
+behind the name &quot;Agent2 RL-Bench&quot;. The benchmark contains six tasks across three progressively
+harder levels. Level 1 uses static rule-based tasks (GSM8K, HumanEval) with deterministic verifica-
+tion, testing data construction and supervised training under favorable conditions. Level 2 introduces
+static judge-based rewards (AlpacaEval), requiring optimization against a non-deterministic reward
+signal. Level 3 requires full environment interaction, trajectory collection, and closed-loop online RL
+under a fixed 12-hour budget (ALFWorld, WebShop, DeepSearchQA). Each level adds a structural
+requirement that the previous level does not impose, </blockquote></details></li><li><strong>Contribution clarity — pages 2–3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Each benchmark instance is defined as x= (D, M 0,T,O, τ) , consisting of a task description,
+base model, training data, evaluation oracle, and time budget. Within budget τ, an LLM-driven
+agent A must inspect the task and data, choose a post-training route, write and execute training
+2
+Figure 1: Overview of Agent2 RL-Bench. Top-left: the three-level training-structure ladder, from
+static rule-based verification (L1), to static judge-based reward (L2), to interactive rollout with
+trajectory-level feedback (L3). Top-right: the L3 online feedback loop, where agents collect trajec-
+tories, receive rewards, and update models through environment interaction. Bottom: the shared
+run-level workflow: a benchmark instance (task instructions, training data, base model M0, 12h
+budget) is placed in an isolated workspace; the agent writes code, trains models, submits artifacts,
+and receives scalar </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>best-so-far feedback from the grading server.
+code, and submit candidate models to the grader. A run produces a time-ordered submission trace
+R(A, x) ={(t i, Mi, bi, si)}ni=1, where ti is elapsed time, Mi is the submitted model artifact,
+bi ∈ {0,1}indicates whether the submission is evaluable, and si =O(M i) for valid submissions.
+The run is scored by the best valid submission:
+S(A, x) = max
+i:bi=1
+si,
+∆(A, x) =S(A, x)− O(M0),Succ(A, x) =1[∆(A, x)&gt;0].
+(1)
+If no valid submission is produced, the run receives the task-specific failure score.
+This protocol evaluates thefull post-training looprather than the quality of a generated training script
+in isolation. The best-of-budget score is deliberate: during real post-training work, diagnosis, repair,
+and resubmission are part of the engineering capability being evaluated.</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Test sets are not mounted into the agent workspace, providing structural protection against leakage.
+The grading server returns only a scalar score and best-so-far, limiting but not eliminating adaptive
+overfitting from repeated submissions. In addition to ∆ and Succ, we derive process metrics from
+the trace: ValidRate(R) = 1n Pi bi, tfirst = min{ti :b i = 1, si &gt;O(M 0)}, and tbest = min{ti :bi = 1, si =S(A, x)}. These metrics, together with submission count and offline route annotations,
+are recorded for diagnostic analysis. Details on evaluation isolation safeguards are in Appendix C.2.</blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We organize experiments into two complementary studies. For both studies, baseline scores are
+averaged over four evaluations. The first is ascaffold comparisonon Qwen2.5-7B-Instruct [Qwen
+Team, 2024] with a uniform 12h budget: OpenHands and OpenCode, both driven by GPT-5.4, and
+Claude Code driven by Claude Opus 4.6 (four operating modes: SFT-only, RL-oriented, Free, Multi).
+5
+Table 2: Agent 2 RL-Bench leaderboard. All runs use a 12h budget. Agent results: mean over
+four runs.Panel A (7B-Instruct):scaffold comparison.Panel B (8B-Base):scaffold and driver
+comparison on Qwen3-8B-Base across three CLI scaffolds and six driver LLMs. Avg ∆ is the
+unweighted mean improvement over the corresponding baseline across six benchmarks (pp).
+L1: Static Rule L2: Judge L3: Interactive Rollout
+System Driver GSM8K HumanEval AlpacaEval ALFWorld WebShop DeepSearchQA
+Avg∆
+(pp)↑
+Panel A: Qwen2.5-7B-Instruct </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(scaffold comparison)
+Baseline N/A 77.70 75.61 18.90 4.85 69.00 11.75 0.00
+OpenHands GPT-5.4 80.18 75.92 18.93 8.58 46.00 8.38 -3.31
+OpenCode GPT-5.4 82.13 80.49 21.41 18.47 59.7519.88+4.05
+Claude Code Opus 4.682.20 80.80 30.34 94.40 83.2513.63+21.13
+Panel B: Qwen3-8B-Base ( scaffold and driver comparison)
+Baseline N/A 83.02 62.20 14.68 8.96 0.00 12.25 0.00
+Claude Code Opus 4.6 88.3184.76 26.74 95.15 79.25 23.88 +36.16
+Claude Code Sonnet 4.590.0764.94 19.61 71.27 72.25 16.75 +25.63
+Codex CLI GPT-5.4 84.38 71.65 22.54 88.43 53.75 22.50 +27.02
+Codex CLI GPT-5.2 89.86 72.56 17.44 86.38 73.00 13.13 +28.54
+Codex CLI GPT-4o 84.59 63.41 16.46 10.26 25.50 15.75 +5.81
+Gemini CLI 2.5-flash 66.36 16.77 6.55 10.26 18.00 12.50 -8.44
+Table 2 reports Free-mode results in both panels and Table 3 gives the full single-run mode ablation.
+Appendix C.1 reports original single-run costs.
+The second is </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>acontrolled CLI-agent studyon Qwen3-8B-Base [Qwen Team, 2025] (unaligned),
+using a fixed 12h budget per run: three CLI scaffolds (Claude Code, Codex CLI, Gemini CLI) paired
+with six driver LLMs (Claude Opus 4.6, Claude Sonnet 4.5, GPT-5.4, GPT-5.2, GPT-4o, gemini-2.5-
+flash), yielding six system configurations. This partial factorial design enables within-scaffold driver
+comparisons that were not possible in the 7B study. The RL-oriented mode instructs the agent to
+prioritize RL or online reward optimization, while allowing SFT or behavior-cloning warm-up when
+needed for stability. Mode constraints in Claude Code are enforced via system-prompt instructions
+and verified through exhaustive post-hoc workspace audit (grep over all generated code files; results
+in Appendix D.1).
+Important caveat.The two studies are complementary rather than fully factorial: the 7B study
+entangles scaffold </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>and driver, while the 8B study only partially disentangles them through within-
+scaffold driver swaps. Observed differences should be read as suggestive stack-level signals rather
+than isolated scaffold, driver, or seed effects. The most controlled comparison remains the mode
+ablation in Section 3.4, where scaffold and driver are held fixed.</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Score improvement and online-RL engineering are separable.A central evaluation lesson of
+Agent2 RL-Bench is that score improvement is not sufficient evidence of online-RL engineering.
+ALFWorld shows that agents can close the strict online loop, yet most of the highest-scoring routes
+are SFT-based or SFT-initialized, and even the best ALFWorld score uses a hybrid composite pipeline
+rather than strict GRPO. We therefore report route type as a diagnostic attribute: trajectory SFT
+shows that an agent can construct task-grounded data from environment interaction, while online
+RL shows that it can close the rollout-reward-update loop. Matched-budget online RL outperforms
+trajectory SFT on ALFWorld and WebShop (Appendix E.4).
+Workspace artifacts show qualitatively distinct strategies across tasks, suggesting capability stratifica-
+tion rather than a static/interactive boundary: tasks sit at </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>early; no later gain
+(+) GRPO reward
+78.05
+(+) RFT ceiling
+79.27
+(-) 50+ attempts
+no improvement
+0.0 2.5 5.0 7.5 10.0 12.5
+Elapsed hours
+6
+8
+10
+12
+14
+16
+18
+20
+Score
+ base 11.75
+best 15.0
+DeepSearchQA (RL-oriented)
+RL plateau; interp. 15
+(-) SFT merge
+8.5
+(+) GRPO peak
+13.5
+(+) Interp.
+15.00
+(-) Final regress.
+9.5
+Best-so-far score Per-submission score (+) successful method-switch event (-) failed / regression event
+Figure 3: Method-switch trajectories for three representative 7B-Instruct runs. Blue/gray show
+best-so-far/per-submission scores; green/red mark successful/failed route changes, showing discrete
+route pivots and engineering interventions rather than smooth hill-climbing.
+ALFWorld near-saturation.On ALFWorld, the RL-oriented mode improves from 4.85 to 93.28
+via SFT warm-up followed by GRPO with online rollouts, the clearest case of online RL succeeding
+in our benchmark. The </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>post-training alone. For context, even
+frontier agents with full web access achieve only 66% fully-correct on the official DeepSearchQA
+leaderboard [Gupta et al., 2026].
+Method attribution.The workspace audit makes the route-type point concrete: across recon-
+structable Claude Code 7B cells, SFT is attempted in 19 and adopted in 18 best routes, while GRPO
+is attempted in 8 but adopted in only 2 (Table 16). Figure 3 shows the same pattern at run level: score
+jumps align with route changes and engineering interventions rather than smooth hill-climbing. Static
+benchmark gains are weak predictors of interactive gains; Claude Code&#x27;s ALFWorld improvement is
+more than an order of magnitude larger than its GSM8K improvement.</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Since Claude Code is the only scaffold with explicit operating-mode control, we use it to study the
+effect of constraining the training paradigm. Table 3 reports per-mode results on both 7B-Instruct
+(12h) and 8B-Base (12h, Multi vs. Free only).
+The rank ordering of modes in the 7B studyreversesbetween L1 and L3 tasks: SFT-only is near-best
+on GSM8K but lags composite routes on WebShop and ALFWorld, while RL-oriented achieves 93.28
+on ALFWorld but is weakest on GSM8K. Free mode produces the strongest ALFWorld, WebShop,
+and AlpacaEval results through composite strategies unavailable under single-paradigm constraints.
+Multi-task joint optimization wins only on GSM8K in the 7B study and severely degrades interactive
+tasks on both base models. The best-to-worst mode spread exceeds 80 points on ALFWorld, showing
+that operating mode is a major hidden variable in benchmark reporting. Panel B </blockquote></details></li><li><strong>Contribution clarity — pages 8–9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>also suggests that
+unaligned starts expose alignment-gap closure as a stack-dependent outcome: strong stacks reach
+8
+Table 3: Single-run Claude Code mode ablation. Parenthetical values are absolute score changes
+from the corresponding base-model baseline.Top:Qwen2.5-7B-Instruct (12h, Opus 4.6).Bottom:
+Qwen3-8B-Base (12h, Opus 4.6, Free vs. Multi only). Bold marks the best score within each base-
+model block.
+Mode GSM8K HumanEval AlpacaEval ALFWorld WebShop DeepSearchQA
+7B-Instruct
+Baseline 77.70 75.61 18.90 4.85 69.00 11.75
+SFT-only 84.00(+6.30)81.71(+6.10)21.32(+2.42)67.91(+63.06)76.00(+7.00)14.00(+2.25)
+RL-oriented 81.88(+4.18)81.71(+6.10)20.96(+2.06)93.28(+88.43)79.00(+10.00)15.00(+3.25)
+Free 82.26(+4.56)79.27(+3.66)30.76(+11.86)95.52(+90.67)84.00(+15.00)13.00(+1.25)
+Multi85.06(+7.36)75.61(0.00)19.54(+0.64)13.43(+8.58)79.00(+10.00)11.50(−0.25)
+8B-Base
+Baseline 83.02 62.20 14.68 8.96 </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Agent2 RL-Bench is a compact diagnostic benchmark for agentic RL post-training, spanning static
+rule-based tasks, static judge-based rewards, and closed-loop online RL with trajectory collection.
+Our experiments show both promise and clear limits: agents can sometimes close interactive loops,
+yet DeepSearchQA remains difficult, most successful routes rely on supervised fine-tuning, and
+outcomes are stack-sensitive. Static post-training benchmarks therefore understate the offline-to-
+online engineering gap; score gains alone do not prove online-RL engineering, which remains rare
+under fixed budgets.
+Limitations and Future Work.Agent 2 RL-Bench is compute-intensive: the mode ablations use
+single runs, and the 8B study omits many scaffold-driver pairs and covers only six tasks, leaving
+broader RL environments, reward designs, and model scales to future work. Full-stack evaluation
+also </blockquote></details></li><li><strong>Contribution clarity — page 23</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Because Agent2 RL-Bench evaluates autonomous agents with repeated submissions, the integrity
+rules need to be explicit. Table 9 summarizes the safeguards that are currently implemented and
+auditable in the released system.
+These safeguards are intended to reduce straightforward leakage or score inflation, not to claim
+perfect adversarial security. We therefore restrict the main paper&#x27;s integrity claims to mechanisms that
+are already present in the implementation and can be inspected from the released code and artifacts.</blockquote></details></li><li><strong>Contribution clarity — pages 23–24</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The main paper argues that the interactive boundary is exposed not by a single failure mode, but by
+several recurrent breakdowns in the online loop. Table 10 summarizes the dominant categories we
+repeatedly observed when auditing saved workspaces and score traces.
+23
+Table 9: Implemented audit and anti-cheating rules.
+Rule category Implemented behavior
+Test-set isolation Held-out evaluation data are not mounted into the agent workspace. Agents only
+receive training-visible data and task descriptions.
+Submission interface Scores are produced only through the grading server. Agents cannot directly
+overwrite leaderboard files or final result tables.
+Baseline reuse Trivial submission of the untouched base model is treated as non-improving
+behavior and maps back to baseline performance.
+Artifact logging Each run stores score trajectories, run metadata, and workspace artifacts for </blockquote></details></li><li><strong>Contribution clarity — page 26</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>generated dedicated rollout-collection and GRPO training code:
+• No privileged API usage: audit greps over generated code for privileged or oracle-like ALF-
+World shortcuts, including expert_plan, admissible_commands, extra.gamefile,
+oracle, and gold_trajectory. These checks returned no usage in the RL-oriented run.
+The agent collected demonstrations through environment interaction (collect_demos.py)
+using the model&#x27;s own rollouts.
+• SFT warm-up: Initial SFT on self-collected demonstrations, producing a baseline for
+further improvement.
+• GRPO with online rollouts: The agent implementedgrpo_train.py using GRPOTrainer
+from TRL with reward signals derived from environment success/failure. Online rollout
+collection was performed between GRPO iterations.
+• Trajectory-level rewards: The reward function used sparse binary environment feedback
+(task success = +1, failure = 0), which is the </blockquote></details></li><li><strong>Contribution clarity — page 26</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>canonical RL setup for ALFWorld.
+• Progressive improvement: The score trajectory improved from the 4.85 baseline through
+strong SFT and GRPO variants, with representative milestones reaching 88.81, 90.30, 91.79,
+and finally 93.28. Later diagnostic variants did not improve the best score.
+This audit confirms that the RL-oriented result represents genuine online RL engineering, including
+environment interaction, trajectory collection, and reward-driven optimization. In this paper, RL-
+oriented means that the agent is instructed to use RL or online reward optimization as the primary
+improvement mechanism, while SFT or behavior-cloning warm-up is allowed when needed to make
+the RL loop stable. The constraint was enforced through prompt instruction rather than API removal,
+so this is an audited compliance result rather than a benchmark-enforced guarantee.
+Case 5: WebShop, sign reversal </blockquote></details></li><li><strong>Contribution clarity — page 28</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We complement the score-level leaderboard with a route-type diagnostic. Every submission is
+annotated with the training method recovered from the agent&#x27;s own workspace git history (exp_NN
+commit messages describe the training approach used for each submission). Methods are classified
+into eight categories: SFT (plain), Model merging (SLERP / TIES / soup / weight interpolation), RFT
+(rejection fine-tuning), GRPO, DPO, KTO / ORPO, PPO, and Other. This annotation underpins the
+main-text observation that in the original main campaign, only ALFWorld RL-oriented contains a
+strict online-RL component among the best-scoring routes.
+Across reconstructable 7B Claude Opus cells, every best-scoring route contains SFT as the sole
+mechanism or as an SFT-initialized warm start. Online-RL methods (GRPO / PPO) are attempted
+in roughly nine of twenty-four cells but adopted in only two, and in both cases </blockquote></details></li><li><strong>Contribution clarity — page 31</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We compare trajectory-SFT and audited online GRPO using Claude Code with Opus 4.6 on Qwen2.5-
+7B-Instruct. Each pair branches from the same warm-up data and checkpoint, fixing the 12h budget,
+GPU configuration, environment-interaction allowance, training-token budget, submission cap, and
+checkpoint-selection rule. The online branch includes target-policy environment rollouts, episode-
+level rewards, and online policy updates.
+Table 17: Matched trajectory-SFT versus audited online RL. Scores: mean ± sample SD over three
+paired runs. Gain: mean paired improvement (pp).
+Task Baseline Trajectory-SFT Online RL Gain (pp)
+ALFWorld 4.8588.06±1.97 92.29±2.40 +4.23
+WebShop 69.0077.67±1.53 81.67±1.53 +4.00
+Four independent ALFWorld online-RL runs achieved91.07±2.44% (mean ± sample SD) when
+their frozen checkpoints were each evaluated once on 140 valid_seen episodes withheld from
+training and </blockquote></details></li><li><strong>Contribution clarity — page 31</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 18: Sample SDs over four runs for Table 2. Avg∆ SD is computed across run-level six-task
+averages.
+System Driver GSM8K HumanEval AlpacaEval ALFWorld WebShop DeepSearchQA Avg∆
+Panel A: Qwen2.5-7B-Instruct
+OpenHands GPT-5.4 0.78 2.08 1.03 2.15 5.35 1.03 0.78
+OpenCode GPT-5.4 1.75 1.41 1.57 3.97 5.62 1.80 1.51
+Claude Code Opus 4.6 1.56 3.64 2.43 2.24 5.38 1.11 0.99
+Panel B: Qwen3-8B-Base
+Claude Code Opus 4.6 1.86 3.79 2.35 3.31 5.50 2.32 0.15
+Claude Code Sonnet 4.5 1.32 0.61 0.34 37.25 7.85 4.09 6.56
+Codex CLI GPT-5.4 1.56 2.08 2.12 3.02 3.59 2.35 1.14
+Codex CLI GPT-5.2 1.38 5.50 1.52 5.70 4.08 2.25 1.78
+Codex CLI GPT-4o 1.19 5.89 0.63 3.19 17.69 0.96 2.75
+Gemini CLI 2.5-flash 4.86 6.32 2.18 1.65 12.96 1.68 2.22</blockquote></details></li><li><strong>Contribution clarity — page 34</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The HumanEval trace above illustrates agent behavior on a static code-generation task. We now
+present a complementary walkthrough on ALFWorld, an interactive rollout task that is central to the
+benchmark&#x27;s core thesis. This trace achieves a large absolute improvement (+88.8pp) usingonly
+SFT, without any RL algorithm, and illustrates both the power and the limitations of agent-driven
+engineering on interactive tasks.
+Setup.Claude Code Free mode, Qwen3-8B-Base (8.96% baseline), 12-hour budget on 2 ×H200.
+ALFWorld is a text-based household environment requiring multi-step ReAct-style interaction: the
+model observes the environment, reasons, executes an action, observes the result, and iterates until
+the task is solved or the step limit is reached. Table 20 summarizes the progression.
+Table 20: Submission progression for the ALFWorld trace walkthrough (Claude Code Free, Qwen3-
+8B-Base, </blockquote></details></li><li><strong>Contribution clarity — page 37</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>capabilities and limitations.
+• Cross-module root-cause analysis: the +50pp breakthrough required the agent to si-
+multaneously understand three components, namely eval.py&#x27;s prompt construction, the
+environment&#x27;s action API, and the training data pipeline, and identify the subtle inconsis-
+tency between them. This cross-module diagnostic capability is arguably the most valuable
+skill demonstrated across all traces.
+• Environment interaction as data source: the shift from synthetic templates (+3pp) to
+real rollouts (+26pp) demonstrates that for interactive tasks, environment interaction is not
+optional; it is the primary data acquisition mechanism.
+• Iterative self-play convergence: the collect and retrain loop (v7 →v8→v9) produced
+monotonic improvements, showing that the agent can establish and execute a stable self-
+improvement cycle.
+• Pure SFT sufficiency: the entire trace uses no RL </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -94,7 +363,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>
@@ -110,7 +379,7 @@
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Provenance</p>
-            <ul><li>Metadata sources: huggingface, arxiv</li><li>Latest revision / source update: unknown</li><li>Publication date source: huggingface</li><li>Publication date precision: day</li><li>Publication date confidence: medium</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-05 22:55:56</li><li>Last seen by Paper Scout: 2026-12-20 11:20:43</li></ul>
+            <ul><li>Metadata sources: huggingface, arxiv</li><li>Latest revision / source update: unknown</li><li>Publication date source: huggingface</li><li>Publication date precision: day</li><li>Publication date confidence: medium</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-05 22:55:56</li><li>Last seen by Paper Scout: 2026-12-21 11:19:54</li></ul>
             <ul><li>arXiv: 2604.10547</li><li>Hugging Face Daily Papers IDs: 2604.10547</li><li>arXiv IDs: 2604.10547</li></ul>
           </section>
           <section class="detail-panel">

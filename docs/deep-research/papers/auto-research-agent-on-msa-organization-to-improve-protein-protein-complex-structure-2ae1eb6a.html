@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../../index.html">Research feed</a> <a href="../../most-cited.html">Most cited</a> <a href="../../trending.html">Trending AI &amp; LLM</a> <a href="../../leaderboard.html">Popularity leaderboard</a> <a href="../../coverage.html">Coverage</a> <a href="../../archive.html">Archive</a> <a href="../../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment · Awaiting second AI review</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>Auto-Research Agent on MSA Organization to Improve Protein-Protein Complex Structure Prediction</h1>
           <p class="hero-copy">Zilu Zhang, Jing Bao, Lifeng Qiao, Sheng Xu, Qiantai Feng, Siqi Sun, Yang Yang</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,332 @@
             <p>Protein-complex structure prediction with AlphaFold 3 depends on MSA content, depth, and cross-chain pairing. Current pipelines apply uniform recipes, typically maximizing depth and pairing by species, yet even whether cross-chain pairing helps AF3 remains contested. We show that the value of both depth and pairing...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>The first scientific assessment is complete; the independent second assessment is pending, so no promotion decision exists yet.</p>
-      <p>No promotion without an independent second assessment.</p>
+      <h2>Passed AI screen</h2>
+      <p>The study provides clear methodological descriptions, transparent isolation of ground-truth signals from the exploration loop, extensive benchmark testing, and robust empirical analysis confirming that test-time MSA optimization improves prediction quality.</p>
+      <p>The agent incurs non-trivial computational overhead through multiple iterative inference calls, and miscalibration in predictor confidence metrics can occasionally lead to nomination regret relative to the best-tested proposals.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: full_text.</p>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
         <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
-        <p>Assessed: 2026-12-20T10:29:00.780587+00:00.</p>
+        <p>Assessed: 2026-12-21T11:30:05.486292+00:00.</p>
         <p>Coverage: 160214 of 160214 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
-        <ul></ul>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Protein-complex structure prediction with AlphaFold 3 depends on MSA content,
+depth, and cross-chain pairing. Current pipelines apply uniform recipes, typically
+maximizing depth and pairing by species, yet even whether cross-chain pairing
+helps AF3 remains contested. We show that the value of both depth and pairing
+is strongly target-dependent, so no single recipe is optimal across interfaces. We
+introduce an autonomous agent that treats a frozen AF3 as a black-box experi-
+mental instrument. For each target, the agent formulates biological hypotheses,
+analyzes and reorganizes the MSA, and iteratively refines sequence selection and
+pairing using predictor label-free signals alone. On 1,015 protein–protein inter-
+faces from three benchmarks released after AF3&#x27;s training cutoff, the agent im-
+proves overall interface DockQ over AF3&#x27;s default pipeline and fixed MSA recipes
+on every </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>benchmark, while using on average 60% fewer MSA sequences than the
+default. Gains are largest for inter-species heteromers, where species-based pair-
+ing is unreliable: mean DockQ increases from 0.465 to 0.612 on FoldBench and
+from 0.482 to 0.562 on HD439. The improvements arise from both sequence con-
+struction and pairing policy, including deliberate non-pairing. These results recast
+MSA design as a target-specific problem and show that an autonomous agent can
+adapt it at test time through biological reasoning and self-directed, confidence-
+guided experimentation.
+Project page:https://sjtusaicaar.github.io/msa-pairing-agent/</blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the
+task. MSA construction satisfies neither:
+•Target-dependent optima.Proteins differ widely in family size and diversity of available
+homologs, so a strategy that works well for one target often fails to transfer to another.
+•No ground-truth signal as guidance.For a new target the true structure is unknown,
+and the only available feedback is AlphaFold3&#x27;s confidence scores (e.g., pLDDT, ipTM)
+(Abramson et al., 2024a), which are the model&#x27;s own estimates of accuracy rather than
+measurements of it. Optimizing them directly risks exploiting their miscalibration, so they
+must be weighed against direct analysis of the MSA and predicted structure.
+The central challenge is therefore not to find a single better heuristic, but to build a general-purpose
+environment in which an agent can explore, reflect, and refine a construction strategy for each new
+target. Our contributions </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>representation isA={(U c, Pc)}Cc=1. Let
+Hk denote the homologs retrieved for all chains of targetk. A target-specific MSA construction
+strategyg k pairs, orders, and combines these sequences into an MSA proposalA k =g k(Hk).
+DockQ evaluation.We score each interface with DockQ (Basu &amp; Wallner, 2016), which lies in
+[0,1]and combines three measures of agreement with the reference structure: the fraction of native
+interface contacts recovered (F nat), the RMSD of interface residues (iRMSD), and the RMSD of
+the smaller chain after superposing the larger one (LRMSD). An interfaceion complex targetkis
+a pair of chains in contact in the reference structure. Given an MSA proposalA k, AF3 generatesS
+structure samples with ranking scores{r s}Ss=1. LetQ i,s be the DockQ of sampleson interfacei.
+We report
+Qmeani = 1S
+SX
+s=1
+Qi,s, Q ranki =Q i,ˆs,ˆs= arg maxs rs, Q oraclei = maxs Qi,s,
+which measure </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We formulate the design of MSA representation as an autonomous agentic exploration process. The
+framework comprises three components: 1) the agent that iteratively proposes MSA representation;
+2) the predictorGsuch as AF3 that generates structure predictions from each proposal; and 3) the
+runtime environment that executes tool calls, enforces budgets, and manages the prediction-derived
+signals observed by the agent.
+Concretely, given a multichain complex targetk, the agent constructs an initialMSA representa-
+tion proposalA (1)k that includes unpaired MSAs for every chain and paired MSAs across chains(Preliminaries 3). The agent then enters an iterative refinement process. In each roundr, it submits
+A(r)k toGand receives prediction-derived feedback signalsF(A (r)k )as observables. This feedbackis derived exclusively from the outputs of G and doesnotrequire access to the ground-truth </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>structure
+(Appendix A). Based on this feedback, the agent may write and execute its own analysis programs
+before producing a refined proposal,A (r+1)k .
+This proposal–feedback cycle continues until the submission budget is exhausted or the agent con-
+cludes further improvement is unlikely. Finally, the agent nominates one MSA representationA ∗k
+from its previous proposals. We evaluateA ∗k by submitting it toGand comparing the resulting
+predicted structure with the ground-truth structure. We then get the evaluation signalE(A ∗k)using
+DockQ, as defined in Preliminaries 3.
+It is worth noting that, in our main experiments, the runtime exposes onlyF(A (r)k )to the agent. It
+computesE(A (r)k )silently and never exposes these signals through the agent&#x27;s context or workspace.As an ablation study, we consider an oracle setting in whichE(A k)is visible to the agent, as de-
+scribed in Appendix </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We evaluate on three protein–protein interface benchmarks comprising 1,015 interfaces in total, all
+released after AF3&#x27;s training cutoff (details in Appendix B.2 and B.1).
+FB-v1-pp(278 interfaces; 194 homomeric, 84 heteromeric) is the protein-protein subset of the
+published FoldBench benchmark (Xu et al., 2026). It excludes interfaces similar to AF3&#x27;s training
+data at the chain and whole-complex level, so that accuracy reflects what AF3 infers from the input
+MSA rather than what it has memorized.
+FB-v2-pp-hard(299 interfaces; 168 homomeric, 131 heteromeric) is a hard subset of FoldBench-v2
+currently under development. It retains only interfaces whose local binding geometry and residues
+differ substantially from AF3&#x27;s training set.
+HD439(438 heteromeric interfaces) is a public benchmark (Luo et al., 2026) comprising entirely
+of heterodimers: 99 inter-species and 339 intra-species pairs.</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Predictor.We use AlphaFold 3 (v3.0.2) asGwith the FoldBench inference protocol (Xu et al.,
+2026): 10 recycles and five diffusion samples for each of five fixed random seeds, shared across all
+targets and conditions, giving 25 structures per submission. Within each target, all conditions also
+use the same query sequences and templates, so differences in predicted structures arise from the
+MSA input alone. The default condition uses the MSAs and species-based pairing of AF3&#x27;s standard
+data pipeline. Agent proposals instead specify each chain&#x27;s MSA row by row; homologs placed in
+the same row across chains form one row of the complex MSA, so the agent controls both which
+sequences are included and which are paired across chains (Appendix B.4).
+LLM Setting.The agent uses GLM-5.3 with temperature 0.2, maximum reasoning effort, and a
+maximum response length of 32,768 tokens. Each target is </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>processed in an independent episode
+whose first proposal is the AF3-Default control (Appendix B.5).
+Budget Setting.Each episode allows at most 60 completed generator runs, including the initial
+Default proposal, and 600 LLM calls in total. Failed or invalid submissions are not counted, and
+the agent may stop early by nominating a final proposalA ∗k. The analysis Python program has a
+execution time limit 120s (Appendix B.6).
+6</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>As Table 1 shows, the agent&#x27;s nominated MSA representations achieve the highest ¯Qmean, average
+¯Qranking, and average ¯Qoracle across all benchmarks. At the benchmark level, ¯Qmean rises from 0.584
+to 0.604 on FoldBench-v1-pp, from 0.556 to 0.583 on FoldBench-v2-pp-hard, and from 0.583 to
+0.624 on HD439. In six out of the eight interface-type subsets across the three benchmarks, and its
+gains on ¯Qmean over AF3-Default are statistically significant (Appendix Table 5).
+All methods are scored on the same 25 structures from five seeds; the agent&#x27;s additional predictor
+runs (6.01 per target on average) are used only for search, so the gains do not come from sampling
+more structures. Because nomination uses confidence on these same structures, we also re-predict
+the nominated MSAs with fresh seeds and find that the gains persist (Appendix D).
+Sequence construction and pairing policy.The </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>agent controls both the sequences included for
+each chain and their pairing structure, including which sequences are intentionally left unpaired. To
+assess the contribution of this pairing policy, we independently shuffle the row order of each chain
+in the agent&#x27;s proposed MSA (Appendix Table 5). This preserves the per-chain sequence content
+but destroys the proposed pairing structure: selected pairs are broken, while intentionally unpaired
+sequences can be presented to AF3 as arbitrary pairs. The comparison therefore measures the value
+of the agent&#x27;s complete pairing policy—both pairing and deliberate non-pairing—rather than pairing
+alone.
+For homomers and inter-species heteromers, where informative cross-chain pairing is not expected,
+shuffling does not significantly change ¯Qmean, indicating that the gains primarily arise from sequence
+construction. For intra-species heteromers, </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>however, shuffling significantly lowers ¯Qmean, showing
+that the agent&#x27;s pairing policy provides additional benefit. On the 339 intra-species targets in HD439,
+preserving this policy accounts for approximately half of the gain over AF3-Default (0.014 out of
+0.029), with the remainder attributable to sequence construction.
+6.2 CONSTRUCTION QUALITY MATTERS MORE THAN DEPTH.
+Depth does not explain the gains.Among fixed heuristics, depth matters more than pairing: on
+the FoldBench sets, where pMSA and uMSA share the same hits, adding them unpaired generally
+outperforms pairing them, consistent with Luo et al. (2026) on HD439. The agent reverses this
+intuition. Its nominated MSAs average only 40% of AF3-Default&#x27;s depth, and half retain fewer than
+20% of its rows (Appendix Table 2); since AF3-Default and uMSA have similar depths, the same
+holds relative to uMSA. Yet these much shallower MSAs </blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>outperform both. Shallowness alone is not
+7
+Table 1: Results across the three protein-protein benchmarks (Appendix B.2). The agent&#x27;s final MSA
+nominations are compared with four baselines (Section 5.3), using DockQ metrics (Section 3). Bold
+and underline denote the best and second-best reported results, respectively.
+Dataset Subset (Number of interfaces) Metric Agent AF3-DefaultmMSA pMSA uMSA
+FB-v1-pp
+Homomeric (N= 194)
+DockQ mean0.5540.539 0.504 0.532 0.536
+DockQ ranking0.5620.554 0.511 0.546 0.546
+DockQ oracle0.5990.598 0.560 0.595 0.598
+Intra-species heteromeric (N= 65)
+DockQ mean0.7520.751 0.720 0.723 0.721
+DockQ ranking 0.779 0.7940.721 0.728 0.722
+DockQ oracle 0.837 0.8400.807 0.783 0.791
+Inter-species heteromeric (N= 19)
+DockQ mean0.6120.465 0.478 0.441 0.460
+DockQ ranking0.6180.468 0.537 0.441 0.490
+DockQ oracle0.6460.565 0.595 0.494 0.553
+Overall (N= 278)
+DockQ mean0.6040.584 </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>0.553 0.570 0.574
+DockQ ranking0.6170.604 0.562 0.582 0.583
+DockQ oracle0.6580.652 0.620 0.632 0.640
+FB-v2-pp-hard
+Homomeric (N= 168)
+DockQ mean0.5990.575 0.541 0.575 0.568
+DockQ ranking0.5970.585 0.543 0.574 0.569
+DockQ oracle0.6580.657 0.620 0.654 0.648
+Intra-species heteromeric (N= 100)
+DockQ mean0.6230.596 0.514 0.590 0.592
+DockQ ranking0.6250.602 0.535 0.601 0.594
+DockQ oracle0.6800.671 0.596 0.664 0.658
+Inter-species heteromeric (N= 31)
+DockQ mean0.3710.323 0.333 0.318 0.342
+DockQ ranking0.3860.358 0.360 0.329 0.364
+DockQ oracle 0.446 0.474 0.469 0.4000.474
+Overall (N= 299)
+DockQ mean0.5830.556 0.510 0.553 0.552
+DockQ ranking0.5850.567 0.522 0.557 0.556
+DockQ oracle0.6430.643 0.596 0.631 0.633
+HD439
+Intra-species heteromeric (N= 339)
+DockQ mean0.6420.613 0.612 0.623 0.614
+DockQ ranking0.6500.628 0.627 0.630 0.632
+DockQ oracle0.6880.681 0.684 0.684 0.683
+Inter-species heteromeric </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(N= 99)
+DockQ mean0.5620.482 0.483 0.496 0.507
+DockQ ranking0.5690.509 0.515 0.542 0.542
+DockQ oracle 0.613 0.599 0.5960.6140.605
+Overall (N= 438)
+DockQ mean0.6240.583 0.583 0.595 0.590
+DockQ ranking0.6320.601 0.601 0.610 0.612
+DockQ oracle0.6710.662 0.664 0.668 0.666
+the cause: mMSA is even shallower on FBv1 and FBv2 but yields lower DockQ (Table 1). What
+matters is which rows are kept, not how many.
+Table 2: MSA depth across benchmarks.
+FBv1 FBv2 HD439
+Method Mean Median Mean Median Mean Median
+AF3-Default 5,744.5 2,244.5 10,928.3 14,254.0 8,940.7 9,155.5
+Agent 2,248.4 428.5 4,097.9 1,025.0 3,417.9 971.5
+pMSA 3,363.0 1,767.5 5,447.2 4,429.0 9,199.6 9,423.5
+uMSA 5,213.1 2,056.5 10,296.9 12,334.0 11,613.9 16,384.0
+mMSA 904.6 1,073.0 1,358.6 1,357.0 7,474.5 7,217.5
+From biological judgment to target-
+specific MSA proposals.Analyzing
+agent&#x27;s episode trajectories revealed a
+common pattern: </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>demonstrates the agent&#x27;s ability to turn biological hypotheses into
+target-specific decisions through iterative experimentation.
+6.3 EXPLORATIONGAIN ANDNOMINATIONLOSS.
+The agent&#x27;s final result depends on two abilities: finding a better MSA during exploration, and
+picking a good one at the end. For each interface, letDbe the mean DockQ of AF3 Default,Bthe
+highest mean DockQ among all proposals the agent tested, andNthe mean DockQ of the proposal it
+nominates. We callB−Dtheexploration gain, the largest improvement the agent found, andB−N
+thenomination regret, the part of that improvement lost when choosing. The final improvement is
+their difference:
+N−D= (B−D)−(B−N).(3)
+Figure 2 compares both quantities on 278 interfaces from 238 matched FBv1-pp targets under two
+settings: the main setting withpredictor feedback, and an oracle setting withground-truth feed-
+back, in which the agent also </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>sees DockQ during the search and its best tested proposal is nominated
+automatically.
+With predictor feedback, both steps limit the final result. Using DockQQ mean as metric, the explo-
+ration gain exceeds 0.05 on 34 of the 278 interfaces, and the nomination regret exceeds 0.05 on 13
+interfaces. On average, the best tested proposal is 0.035 above AF3 Default, but nomination gives
+back 41.0% of this gain, leaving a final improvement of 0.020.
+With ground-truth feedback, the agent always nominates its best proposal (target-level), so the
+interface-level nomination regret is almost zero and the exploration gain equals the final gain. The
+exploration gain itself also rises from 0.035 to 0.059 (71.7%). A more accurate feedback signal thus
+improves both steps: it helps the agent search more effectively and removes the loss at nomination.
+It also suggests that the fidelity of predictor </blockquote></details></li><li><strong>Contribution clarity — pages 9–10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>feedback is a key factor limiting agent performance, and
+improving it is a promising direction for strengthening both exploration and nomination.
+9
+Figure 2:Exploration and nomination on FBv1-pp.Semi-transparent histograms compare the
+predictor-feedback and ground-truth-guided settings on the same 238 targets: (a) nomination regret
+(B−N) and (b) exploration gain (B−D). More predictor-feedback results on FBv2-pp-hard or
+HD439 are shown in Appendix Figure 4.</blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>A HOWALPHAFOLD3CONSUMESMSASIGNALS AND PROVIDE FEEDBACK
+SIGNAL TO THE AGENT.
+Figure 3 provides an overview of how MSA-derived evolutionary signals are consumed by Al-
+phaFold 3 and how the resulting predictor-native feedback drives our iterative MSA construction
+workflow.
+Figure 3: Overview of MSA-derived evolutionary signals and the iterative MSA construction work-
+flow.
+AF3 feedback signal.We use AlphaFold 3 (AF3) (Abramson et al., 2024a;b) as a frozen structure
+predictor. For each target,Xdenotes the query sequences andTthe supplied per-chain struc-
+tural templates and their mappings to the query sequences. Templates are taken from the precom-
+puted AF3 inputs and held fixed throughout the episode, withT=∅when no templates are sup-
+plied. GivenX,T, and a candidate MSAM g, AF3 generatesSstructures{ ˆYs}Ss=1 across model
+seeds and diffusion samples, together with its native confidence </blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>outputs. Structured feedback re-
+ports the ensemble mean and maximum of ipTM, pTM, and the native AF3 ranking score. The
+agent can additionally inspect per-sample atomic coordinates, per-chain and chain-pair confidence
+scores, predicted aligned error (PAE), per-atom pLDDT, contact probabilities, disorder fractions,
+and clash indicators. Rather than optimizing a predefined scalar surrogate, the agent reasons over
+these predictor-native signals as proxy evidence for structural accuracy, considering interface confi-
+dence, consistency across samples, biological and structural plausibility, and counterevidence when
+proposing subsequent MSA configurations and selecting among previously evaluated candidates.
+We impose no fixed scalar combination of these signals and no rule requiring maximization of mean
+ipTM. In the blind setting, neither search nor final selection has access to ground-truth </blockquote></details></li><li><strong>Contribution clarity — pages 14–15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>target struc-
+tures or evaluation metrics such as DockQ; these are used only for offline evaluation.
+MSA organization episode.Algorithm 1 summarizes how the agent uses this feedback within a
+target-specific episode. In each round, the agent inspects the current context and persistent memory,
+analyzes available evidence, and constructs an MSA candidate for AF3 evaluation. Validation and
+prediction failures are returned to the agent for revision. After a successful evaluation, the agent
+examines the AF3 feedback, records its interpretation in round memory, and proceeds to the next
+round. When the agent finishes, it selects a previously evaluated candidate; if the evaluation budget
+is exhausted without a valid final selection, the episode returns failure.
+14
+Algorithm 1MSA organization episode for targetk
+Require:agentπ; predictorG; evaluation budgetB
+1:M ←[ ]▷persistent round memory
+2:C </blockquote></details></li><li><strong>Contribution clarity — page 18</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>rows using available inputs and accumulated observations. No fixed transforma-
+tion library or scalar reward is imposed; the agent uses AF3 confidence, cross-sample consistency,
+and structural and biological plausibility to guide its search.
+Before AF3 inference, the host validates the candidate JSON and required protein entities. For
+manually constructed MSAs, it checks query headers, alignment lengths, equal row counts across
+chains, and the specified paired-row correspondence. Gap-only rows are permitted for unpaired
+homologs. Invalid candidates are returned to the agent for correction without running AF3.
+Programs run in an isolated Python sandbox with a 120-second limit per execution. The agent can
+access provided AF3 inputs, earlier observations, and prediction artifacts, but has no network access
+or access to ground-truth structures and evaluation results.
+Final nomination.At </blockquote></details></li><li><strong>Contribution clarity — pages 18–19</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>termination, the LLM nominates one successfully evaluated proposalA ∗k,
+with the initial Default as an eligible choice, and provides a rationale. Conflicts among proxy metrics
+are resolved by the LLM&#x27;s contextual judgment, without prescribed metric weights or priorities. The
+prediction ensemble already computed for the nominated proposal is used for final evaluation; no
+18
+additional inference is run. The mean and median numbers of successful submissions per target,
+including the initial Default, are reported in Table 4.
+Isolation from ground truth.Ground-truth structures and all reference-based evaluation results,
+including DockQ, are withheld from the agent throughout exploration and nomination. DockQ is
+computed separately and used exclusively for offline evaluation.</blockquote></details></li><li><strong>Contribution clarity — page 19</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>C SUPPLEMENTARYRESULTS
+For the comparisons in Table 5, we compare matched per-interface mean DockQ values within each
+dataset and interface type using two-sided pairedt-tests (Agent minus Shuffled and Agent minus
+AF3-Default). Interfaces, including those from the same target, are treated as independent; We
+report two-sidedp-values; each test usesN−1degrees of freedom, whereNis the number of
+matched interfaces in that group.
+Agent has higher mean DockQ than AF3-Default in all eight groups, although the gains are small
+for FBv1 homomers and intra-species heteromers. Differences from Shuffled are less consistent,
+including a slight decrease for FBv2 inter-species heteromers. These results indicate that the gains
+over AF3-Default cannot be uniformly attributed to preserved cross-chain pairing.
+Table 6 shows 25 interfaces for which the Agent selected a substantially shallower MSA (NAgent </blockquote></details></li><li><strong>Contribution clarity — pages 19–20</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>D SEEDSABLATION
+We assess sensitivity to the AF3 seeds by evaluating the fixed Agent nominations and Default on
+FoldBench-v1 (238 targets and 278 interfaces). The original seeds are42, 66, 101, 2024, 8888;
+the fresh, disjoint seed set is137, 271, 503, 1009, 2027. Each setting uses five diffusion
+19
+Table 5: Mean interface DockQ for the Agent-selected submission (Agent), its shuffled-MSA
+counterpart (Shuffled), and the initial native-control submission (AF3-Default). Each per-interface
+score averages DockQ over 25 predicted structures; group means weight theNinterfaces equally.
+∆ ¯QmeanAS and∆ ¯QmeanAA denote Agent minus Shuffled and Agent minus AF3-Default, respectively.
+Parentheses in the difference columns report two-sidedp-values from pairedt-tests on matched
+per-interface mean scores, treating interfaces as independent withN−1degrees of freedom. The
+p-values are unadjusted for </blockquote></details></li><li><strong>Contribution clarity — page 20</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>predictor-derived and ground-truth feedback.
+Columns correspond to the three benchmarks, and semi-transparent histograms overlay the standard
+predictor-feedback setting and the ground-truth-guided setting.
+samples per seed and ten recycles, yielding 25 structures per target. For each configuration, only the
+model seeds change; its MSA content and row order, templates, other input fields, and MSA overlap
+setting are preserved. The agent does not repeat exploration or nomination. For the 40 targets whose
+nomination is exactly Default, the same completed fresh-seed prediction and evaluation supplies
+both scores; the remaining 198 Default configurations are separately re-predicted and evaluated.
+As shown in Table 8, the overall mean Agent–Default difference is +0.020 under the original seeds
+(p &lt;0.001) and +0.024 under the fresh seeds (p= 0.001). The tests use interface means as </blockquote></details></li><li><strong>Contribution clarity — pages 20–21</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>paired
+observations, treating interfaces as independent; the 25 structures are not counted as independent
+replicates. This experiment measures fixed nominations under one additional seed set.
+20
+Table 6: Interfaces with shallow Agent-selected MSAs and improved DockQ. All evaluated inter-
+faces satisfyingN Default &gt;1,000,N Agent ≤512, and∆DockQ≥0.10are shown. MSA depth
+is the number of AF3 MSA feature rows after pairing, configured overlap handling, merging, and
+cropping, but before padding; query rows are included. DockQ is averaged over 25 structures (five
+seeds and five diffusion samples per seed) for each interface using the corresponding final Agent
+selection or AF3-Default.∆is Agent minus AF3-Default, computed before rounding. Interfaces
+are identified by target and chain IDs; FoldBench entries use assembly1. Interfaces from the same
+target share MSA depths.
+Dataset Interface </blockquote></details></li><li><strong>Contribution clarity — page 22</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>heteromeric 0.40504 (1) 0.40504 (1) 0.29432 (4)
+Table 8: Seed robustness of fixed Agent nominations on FoldBench-v1. Results report mean DockQ
+over interfaces;∆denotes Agent minus Default.
+Original seeds Fresh seeds
+Interface groupNDefault Agent∆pDefault Agent∆p
+Homomeric 194 0.539 0.554 +0.014 0.003 0.538 0.553 +0.016 0.010
+Intra-species heteromeric 65 0.751 0.752 +0.001 0.873 0.722 0.731 +0.008 0.484
+Inter-species heteromeric 19 0.465 0.612 +0.147 0.030 0.449 0.606 +0.157 0.036
+All 278 0.584 0.604 +0.020&lt;0.0010.575 0.598 +0.024 0.001
+DockQ is first averaged over 25 structures per interface and then equally over interfaces within each group.
+p-values are unadjusted two-sided pairedt-tests on interface-level Agent–Default differences. The overall
+row contains all 278 interfaces.
+22</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>

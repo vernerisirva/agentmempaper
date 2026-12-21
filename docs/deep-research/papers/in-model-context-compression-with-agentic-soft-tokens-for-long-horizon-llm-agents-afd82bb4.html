@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../../index.html">Research feed</a> <a href="../../most-cited.html">Most cited</a> <a href="../../trending.html">Trending AI &amp; LLM</a> <a href="../../leaderboard.html">Popularity leaderboard</a> <a href="../../coverage.html">Coverage</a> <a href="../../archive.html">Archive</a> <a href="../../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment · <a href="../../papers/in-model-context-compression-with-agentic-soft-tokens-for-long-horizon-llm-agents-afd82bb4.html">Current research card and receipt</a></p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>In-Model Context Compression with Agentic Soft Tokens for Long-Horizon LLM Agents</h1>
           <p class="hero-copy">Xuning He, Kai Fan, Runyu Zhang, Binghuan Wang, Yuxiang Zhang, Xue Jiang, Yihong Dong</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,421 @@
             <p>Long-horizon LLM agents play an important role in solving complex and sustained tasks, with ever-growing interaction contexts. However, these accumulated contexts will raise substantial computational cost and obscure key decision-relevant evidence. Existing methods typically train external compressors or context-man...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>This work demonstrates high scientific rigor with a well-scoped problem, principled training-free algorithmic design, solid theoretical bounds, and careful, candid empirical analysis with exhaustive ablations and baseline controls.</p>
+      <p>The authors explicitly delineate limitations: the technique requires models with native recurrent architectures (hybrid GDN-attention), requires calibrating spectral basis readers, and does not yield uniform latency/throughput improvements across all hardware configurations despite analytical FLOP and attention-pair reductions.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-21T11:40:16.533023+00:00.</p>
+        <p>Coverage: 101781 of 101781 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Long-horizon LLM agents play an important role in solving complex and sustained tasks,
+with ever-growing interaction contexts. However, these accumulated contexts will raise
+substantial computational cost and obscure key decision-relevant evidence. Existing methods
+typically train external compressors or context-management agents to rewrite context as
+shorter hard-token sequences, but such external selection may not align with the LLM&#x27;s
+evolving representation and is necessarily lossy. In this paper, we introduceAgentic Soft-
+Token Compression (ASTC), a training-free compression method using soft tokens within
+LLM agent for long-horizon tasks. Specifically, ASTC uses the model&#x27;s native recurrent
+dynamics to determine the already absorbed information, leveraging the commonly-used
+hybrid Gated Delta Network (GDN)–attention. It then carries this information forward
+as agentic soft tokens </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>while retaining exact values as hard tokens. The resulting compact
+sequence reduces later-layer computation and yields reusable KV caches, extending the
+savings across the agent&#x27;s trajectory. Extensive experiments on long-horizon tasks show
+that ASTC matches or exceeds the uncompressed agent&#x27;s accuracy with up to 59.84% fewer
+end-to-end Attention Pairs, while trained compressors require 12.3 ×–194.9× more Attention
+Pairs per successful task. These findings highlight agentic soft tokens as a model-native way
+to carry absorbed context forward as the task representation evolves.
+GitHub Repo:https://github.com/RISE-X-Lab/Agentic-Soft-T oken
+Correspondence:dongyh@sjtu.edu.cn</blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Li et al., 2026). More fundamentally, separately trained
+compressors create amodel-taste gap. The information they learn to preserve may not match what the
+acting LLM has already absorbed or will need later. This motivates an in-model approach that uses the
+acting LLM&#x27;s recurrent state to determine compressibility and carries absorbed information forward
+as agentic soft tokens.
+In this paper, we introduceAgentic Soft-Token Compression (ASTC), a training-free approach that
+uses the acting LLM&#x27;s own computation to decide what its growing context must retain. The early
+layers have read the full context and the later layers would otherwise continue to process every
+original token. Figure 1 places this boundary within a continuing agent workflow and shows how the
+choice of compression stage changes task accuracy and workload. In hybrid Gated Delta Network
+(GDN)–attention models (Yang et al., </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>2025), ASTC uses the native recurrent state as a memory of the
+context already processed. If a token&#x27;s contribution is largely predictable from the preceding state,
+ASTC further checks whether it remains recoverable after the full observation has been processed. This
+guards against treating information overwritten by later updates as redundant. For content passing
+both checks, ASTC pools eligible hidden states into agentic soft tokens for later layers, while retaining
+protected exact values, such as identifiers and numbers, as explicit hard tokens. The shorter sequence
+reduces attention work for the current prediction and creates smaller KV caches that remain reusable
+as the agent continues. Each compression decision is therefore informed by what the model has already
+absorbed, and its benefit extends across the trajectory.
+Across diverse long-horizon tasks, ASTC maintains task quality </blockquote></details></li><li><strong>Contribution clarity — pages 2–3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>close to or above the uncompressed
+model while reducing end-to-end Attention Pairs by up to 59.84%. Preserving exact values avoids
+the sharp accuracy loss seen when protection is removed, while the compact cache continues to
+save attention work over later decisions with only small changes in action distributions. The same
+training-free criterion extends beyond tool observations, matching uncompressed accuracy with 19.48%
+2
+In-Model Context Compression with Agentic Soft T okens for Long-Horizon LLM Agents
+Training / Preparation Cost ↓
+1T
+100B
+10B
+1B
+100M
+10M
+1M
+Training tokens
+TRAINING-FREE
+0 training tokens
+0
+28.32M
+106.11M
+350.04B
+ASTC In-Model Attention ACON UTCO LCLM
+Accuracy ↑ Attention Cost ↓
+35
+30
+20
+10
+0
+250B
+200B
+150B
+100B
+50B
+0
+Accuracy (%)
+Attention / successful task
+33.33% TRAINING-FREE
+27.38%
+30.36%
+6.55%
+2.27B
+35.68B 34.91B
+235.29BBase 32.14%
+Base 2.92B
+ASTC In-Model </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>native
+prediction process.
+Hybrid GDN–attention models already compute a signal closely aligned with this decision during
+their normal forward pass. A GDN recurrent state acts as an online associative memory. Its gated delta
+update can be written as (Yang et al., 2025)
+St =α tSt−1 +β trtk⊤t ,r t =v t −α tSt−1kt, (1)
+where αt controls how much previous memory survives, βt controls the write strength, andr t is the
+part of the incoming value that cannot be recovered from the retained state. Information already
+represented by the state produces a small correction, whereas novel or conflicting information changes
+the memory more strongly. The update therefore measures information relative to what the acting
+LLM currently remembers, not importance inferred from surface form alone. Moreover, the gate
+and delta update are optimized jointly with the LLM&#x27;s predictions, so this distinction shares </blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>At step a, early layers process every token in the uncached suffix ∆X (a), using cache K(a−1)&lt; for prior
+context. ASTC then compresses the new hidden states in tool-observation spans O subject to protection
+maskP:
+Hnewℓ⋆ =F 0:ℓ⋆ (∆X (a);K (a−1)&lt; )∈R m×d,
+eHnewℓ⋆ =C(H newℓ⋆ ;O,P)∈R em×d, em≤m. (2)
+P keeps recognized exact values and the action boundary as hard tokens, although it may miss some
+exact fields. For each GDN head h, letS i−1,h be its state before position i, with keyk i,h, valuev i,h,
+and decay αi,h =exp(g i,h). Letv i and δi concatenate the head-wise vectors. The first test measures
+5
+In-Model Context Compression with Agentic Soft T okens for Long-Horizon LLM Agents
+innovation relative to the recurrent state:
+δi,h =v i,h −α i,h R(Si−1,h,k i,h),χ i = RMS(δi)RMS(vi) +ϵ, (3)
+where R(S,k ) =Sk. A small χi means the incoming value was largely predicted by the preceding
+state. </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Prediction at position i does not ensure that later updates retain the value, so ASTC also reads
+the observation-end stateS o,h with a fixed, untrained spectral basisQ h ∈R dk,h ×M, using the pooling
+slot budgetM:
+bvi,h =S o,hQh(Q⊤h Qh +λI) −1Q⊤h ki,h,ψ i = RMS(vi −bvi)RMS(vi) +ϵ . (4)
+Here bvi concatenates the per-head reads. ASTC selects an unprotected position only when it is both
+locally predictable (χ i &lt;τ χ) and still readable at the endpoint (ψ i &lt;τ ψ).
+The selected positions still need a compact representation. ASTC partitions them into at most M causal
+groups, trims outliers around a member of each group, and mean-pools the retained states of group G
+at the boundary:
+zG =cast
 
-        <ul></ul>
+1
+|G| ∑i∈G hFP32i
+!
+. (5)
+The replacement stays in the acting model&#x27;s hidden space rather than being rewritten as text. Only
+multi-position groups with maximum post-cast relative hidden-state error at </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>most τh becomeagentic
+soft tokens. Protected, rejected, and unmerged positions remain hard tokens. Each soft token takes its
+group&#x27;s latest logical position, and a stable sort restores causal order.
+Compression leaves the pre-boundary caches at their original-token lengths, while downstream
+attention caches the shorter mixed sequence. This cache is reused during decoding and later agent
+steps, so an accepted merge saves work beyond the prefill in which it occurs. Algorithm 1 specifies the
+per-observation commit gate; bounded pooling is detailed in Appendix M.1.
+Algorithm 1ASTC at one prefill step with a persistent hybrid cache
+Require: Uncached suffix ∆X (a), existing layer-specific hybrid cache K(a−1) , closed observation spans O in this
+suffix, protection mask P, frozen F, boundary ℓ⋆, readerQ, thresholds τχ, τψ, τh, group cap M, budget B,
+remaining-layer countL rem, </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Fix a history, a next-token prefix, and a boundary ℓ⋆. Let H be the full boundary sequence and Z a
+length-k replacement at fixed logical positions. We measure the acting model&#x27;s next-token distortion
+by
+Dθ(H,Z) =D KL
+
+p&gt;ℓ⋆θ (· |H)∥p &gt;ℓ⋆θ (· |Z) . (6)
+A separately trained compressor minimizes a surrogate objective Jtr, which need not match Dθ. On the
+same nonempty admissible set Ak, if both minima are attained, supZ∈A k |Dθ(H, Z)−J tr(H, Z)| ≤ε,and the returnedZ tr is withinξof the surrogate minimum, then
+0≤D θ(H,Z tr)−minZ∈A k Dθ(H,Z)≤2ε+ξ. (7)
+This decomposition exposes a possible source of error, but does not establish a nonzero gap or rank
+methods with different feasible sets.
+ASTC instead reads the acting model&#x27;s own GDN signals. The update in Equation 1 yields a per-head
+write bound proportional to χi, while ψi measures what remains readable at the observation endpoint.
+These </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>tests describe state coverage, but replacing positions can also shift downstream attention and
+recurrent states. For a fixed next-token prefix, suppose those effects admit aligned local perturbations
+ej and the remaining logit map is Lj-Lipschitz at each site. Writeland el for their logits, and p and ep
+for their next-token distributions. WithE= ∑j Ljej, we obtain
+∥el−l∥ ∞ ≤E,D KL(p∥ ep)≤2E. (8)
+Hence the next-token distribution changes little when E is small, and the greedy token is unchanged if
+its original logit margin exceeds 2E. The selector tests alone do not bound every term inE.
+Stability addresses whether a replacement is safe; the representation space determines what it can
+retain at a fixed budget. At equal physical length k and fixed logical positions in an unchanged context,
+hard-token reachable boundary states form a finite set Ahardk inside the continuous space Asoftk =R </blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The boundary also determines when savings arise. Early layers still read the new block, but later
+attention sees fewer positions in the same pass; the avoided work must exceed selection and pooling
+cost for a net gain. Once the shorter KV cache persists, subsequent queries revisit fewer keys.
+Theorem 5.1(Amortized attention-pair reduction).Suppose the affected downstream layers contain
+A&gt; full causal attention layers. Before one commit, the current prefill has physical length nphys,
+including an unchanged cached prefix, and all r removed positions belong to the newly processed
+block. Under the same continuation of Nq later queries reaching these layers, assume the compared
+caches retain theirr-position difference. Then the total reduction in query–key token pairs is
+∆Q=A &gt;r
+ 2nphys −r+1
+2 +N q
+
+. (10)
+7
+In-Model Context Compression with Agentic Soft T okens for Long-Horizon LLM </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Agents
+Table 1.Accuracy and end-to-end inference workload on three long-horizon agentic benchmarks.
+AppWorld OfficeBench 8-Objective QA
+Method Training-free Acc.%↑D-KV%↓Attn.%↓Gen.%↓Acc.%↑D-KV%↓Attn.%↓Gen.%↓EM%↑F1%↑D-KV%↓Attn.%↓Gen.%↓
+Base – 32.14 100.00 100.00 100.00 48.42 100.00 100.00 100.00 28.91 37.51 100.00 100.00 100.00
+Hard-token compression
+Prompting✓25.00 143.5964.79104.25 52.63 83.09 77.32 91.42 26.89 36.61 72.34 22.23 214.82
+LLMLingua v1✗5.36 131.00 159.75 99.81 24.21 259.99 319.34 205.51 14.39 20.55 77.45 36.14 102.08
+LLMLingua-2✗7.14 225.53 3,364.23 83.22 44.21 69.59 961.40 100.50 24.12 33.56 36.92 21.13 80.77
+ACON UT✗29.17 261.91 1,064.69 257.49 49.47 163.11 1,180.93 135.36 27.53 37.34 51.13 13.34 173.25
+ACON UTCO✗30.36 243.82 1,130.67 255.95 48.42 80.77 1,197.57 90.43 28.54 37.40 31.94 12.18 115.34
+Soft-token </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>compression
+LCLM✗6.5523.941,643.6535.0821.0520.83641.3033.370.00 0.0022.47 0.83 0.20
+ASTC (Tools) ✓ 33.33 81.37 80.56 94.66 54.74 42.09 40.16 61.24 30.81 39.18 57.96 74.29 82.02
+ASTC (Context) ✓ 32.14 80.52 81.83 95.73 51.58 37.11 40.76 58.91 31.31 41.40 66.83 77.75 87.40
+Note.Workload includes auxiliary compressor calls, including LLMLingua, and is relative to Base (100%).Boldand underlined
+mark the best and second-best values by arrow.
+The first term counts the current prefill, while Nq counts reuse of the same compact cache. Savings
+therefore accumulate without another compression decision. The proof in Appendix A.6 concerns
+attention pairs rather than wall-clock speedup.</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We evaluate ASTC with a frozen Qwen3.5-9B acting model on AppWorld (Trivedi et al., 2024),
+OfficeBench (Wang et al., 2024), and 8-Objective QA (Zhou et al., 2026; Kang et al., 2026). We com-
+pare with uncompressed Base, prompt-based deletion (Prompting), LLMLingua (Jiang et al., 2023),
+LLMLingua-2 (Pan et al., 2024), ACON UT and UTCO (Kang et al., 2026), and LCLM (Li et al., 2026).
+We report two configurations that differ in compression scope:ASTC (Tools)compresses eligible tool
+observations, whileASTC (Context)extends compression to eligible spans across the full context.
+Both configurations use the same training-free compression mechanism with identical hyperparameter
+settings and preserve protected exact values as hard tokens. Unless otherwise stated, subsequent
+analyses use ASTC (Tools). We measure task quality and end-to-end Decode KV , Attention Pairs,
+and Generated Tokens. Decode </blockquote></details></li><li><strong>Contribution clarity — pages 8–9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 1 shows that ASTC (Tools) offers a favorable balance of task quality and inference workload
+under the distinct interaction demands of the three benchmarks. On AppWorld, it is the only evaluated
+8
+In-Model Context Compression with Agentic Soft T okens for Long-Horizon LLM Agents
+method that improves accuracy over Base while reducing all three workload measures; competing
+compressors obtain isolated savings but sacrifice accuracy or increase work elsewhere. ASTC (Context)
+matches Base&#x27;s AppWorld accuracy while reducing all three workload measures. On OfficeBench,
+ASTC (Tools) achieves the highest accuracy and the lowest Attention Pairs, while ASTC (Context)
+reduces Decode KV and generated tokens further. Both configurations exceed Base accuracy. On
+8-Objective QA, ASTC (Context) achieves the best EM and F1, while ASTC (Tools) uses fewer Decode
+KV interactions, Attention Pairs, and </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We ask whether ASTC&#x27;s GDN signals improve selection beyond what protection and sequence
+shortening provide. We test this by retaining the acting model, protection rules, and legal group
+construction while changing the selection rule. Hidden-only uses hidden-state reconstruction error
+to test whether local fidelity suffices; Random assigns fixed random scores to test whether protected
+grouping alone explains the gains. Each policy runs the full AppWorld in closed loop, allowing
+compression choices to shape later actions, tool observations, and workload. Figure 5 compares task
+success with end-to-end Attention Pairs and shows ASTC&#x27;s strongest joint outcome, consistent with
+the value of model-native selection. Because trajectories and compression events differ, the comparison
+evaluates complete policies; paired bootstrap uncertainty makes the success advantage suggestive
+rather than </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>conclusive. The comparison suggests that the acting model&#x27;s accumulated state supplies
+information about compressibility beyond local reconstruction.
+Full rollouts Same-task difference (95% CI) Actual closed-loop workload
+0
+5
+10
+15
+20
+25
+30
+35
+40
+33.3%
+ASTC
+28.0%
+Hidden
+29.2%
+Random
+All-requirements success (%)
+−12 −10 −8 −6 −4 −2 0 2 4
+Hidden − ASTC
+-5.4 pp  [-11.3, +0.6]
+Random − ASTC
+-4.2 pp  [-10.1, +1.8]
+Success difference (percentage points)
+0
+20
+40
+60
+80
+100
+120
+140
+100.0%
+127.07B
+ASTC
+114.9%
+145.94B
+Hidden
+122.1%
+155.13B
+Random
+Attention pairs / ASTC (%)
+Figure 5.AppWorld selector controls: task success (left), paired success differences (middle), and end-to-end
+Attention Pairs (right).</blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Compression helps a long-horizon agent only if its shorter KV cache remains useful when later steps
+revisit it, without substantially changing the agent&#x27;s decisions. To isolate this mechanism, we branch
+from archived Base trajectories, allow at most one ASTC commit in one branch, and replay identical
+subsequent action tokens and tool results in both. This fixed continuation separates the effect of
+persistent cache compression from changes caused by diverging actions or observations. With no
+further commits allowed, savings at later horizons reflect reuse of the initial cache update rather than
+repeated compression. At successive action horizons during the shared continuation, we measure KL
+divergence between conditional action-token distributions and cumulative Attention Pairs saved since
+the commit. Figure 6 shows that the distributions remain close while savings recur at later </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 2.Component ablations on AppWorld.
+Variant Acc.%↑D-KV%↓Attn.%↓Gen.%↓
+Base 32.14 100.00 100.00 100.00
+Prompting 25.00 143.5964.79104.25
+ASTC33.33 81.5580.7094.83
+No protection 20.83 98.46 68.63 127.05
+Noχ32.14 84.79 78.11 97.76
+Noψ32.74 89.72 86.08 99.65
+ASTC (deletion) 32.74 88.83 86.85 99.58
+Prompting is a deletion reference reported in Table 1.
+Table 2 includesASTC (deletion), which
+keeps the protection mask and both GDN
+selection tests but removes selected positions
+without emitting soft tokens. Its accuracy re-
+mains close to that of full ASTC, benefiting
+from the same model-native selection mecha-
+nism. In contrast,Promptingapplies conven-
+tional hard-token deletion without ASTC&#x27;s
+selector and achieves only 25.00% accuracy.
+Removing protection sharply lowers accu-
+racy to 20.83% despite reducing Attention
+Pairs. Losing API contracts, identifiers, or
+other exact values can </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 3.Cross-model transfer on AppWorld.
+Model Method Acc.%↑D-KV%↓Attn.%↓
+Qwen3.5-9B Base 32.14 100.00 100.00ASTC33.33 81.55 80.70
+Qwen3.8-27B Base78.57100.00 100.00ASTC 77.9891.70 64.43
+Kimi-Linear-48B-A3B Base 1.47 100.00 100.00ASTC4.41 84.01 88.76
+Table 3 evaluates cross-model transfer
+on AppWorld, with workload normal-
+ized to each model&#x27;s Base. ASTC re-
+duces Decode KV and Attention Pairs
+for all three models. On Qwen3.8-27B,
+Attention Pairs decrease by 35.57%
+with an accuracy decrease of 0.59 per-
+centage points, while the other two
+models improve accuracy. These re-
+sults support the transferability of
+ASTC&#x27;s training-free compression cri-
+terion; additional details are provided in Appendix E.</blockquote></details></li><li><strong>Contribution clarity — pages 20–21</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>peak GPU
+memory for Qwen3.5-9B on AppWorld and 8-Objective QA (Tables 6 and 7). Mean task latency falls by
+approximately 3.7% on AppWorld and 13.45% on QA, and QA&#x27;s P95 latency falls by 19.31%. AppWorld
+successes increase from 54 to 56, while QA EM/F1 increases from 28.91/37.51 to 30.81/39.18. Thus the
+task-level latency reductions accompany the reported task-quality results.
+Table 6.Measured task latency, per-GPU throughput, and peak GPU memory.
+Dataset Method
+Mean latency
+(s/task)↓
+P95 latency
+(s/task)↓
+Token/s/
+GPU↑
+Peak GPU
+memory (GiB)↓
+AppWorld Base 73.69 210.0824.8721.68ASTC71.00 207.4724.4321.46
+8-Objective QA Base 182.11 339.2726.95 34.72ASTC157.62 273.7725.54 36.97
+20
+In-Model Context Compression with Agentic Soft T okens for Long-Horizon LLM Agents
+Table 7.Queue-level performance and host-side compression timings.
+Dataset Method
+Queue time
+(min)↓
+Queue
+token/s↑Selection ∗ </blockquote></details></li><li><strong>Contribution clarity — page 21</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>behavior in per-GPU throughput and memory.
+H Paired Uncertainty on OfficeBench and QA
+We follow ACON&#x27;s official task selection and subtask expansion: OfficeBench contains 95 evaluation
+subtasks from 46 parent task groups, and accuracy is successful subtasks divided by 95. The 8-Objective
+QA set contains 99 tasks and 792 objectives. We use 10,000 paired bootstrap replicates, resampling
+the same task records for Base and ASTC in each replicate and recomputing quality differences and
+ratios of cumulative resource totals. The OfficeBench intervals use the 95 subtasks as sampling units.
+QA uses the 99 tasks as units, sampling all eight objectives of each task together to preserve their
+dependence.
+Table 8.Paired 95% bootstrap intervals for quality differences and workload ratios.
+Dataset Comparison∆Acc./EM (pp)∆F1 (pp)
+OfficeBench Tools / Base+6.32[−3.16, 16.84]—
+OfficeBench Context / </blockquote></details></li><li><strong>Contribution clarity — page 21</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Base+3.16[−6.32, 12.63]—
+8-Objective QA Tools / Base+1.89[−2.78, 6.57] +1.67[−4.07, 7.31]
+8-Objective QA Context / Base+2.40[−2.40, 7.32] +3.89[−1.79, 9.51]
+Dataset Comparison D-KV% Attn.% Gen.%
+OfficeBench Tools / Base 42.09[24.29, 68.34]40.16[26.39, 58.79]61.24[45.92, 80.55]
+OfficeBench Context / Base 37.11[21.75, 61.04]40.76[26.59, 61.05]58.91[43.66, 78.90]
+8-Objective QA Tools / Base 57.96[32.74, 98.63]74.29[54.52, 99.31]82.02[64.41, 98.68]
+8-Objective QA Context / Base 66.83[37.88, 118.23]77.75[57.96, 104.03]87.40[68.14, 109.92]
+Entries are point estimates [95% CI]. Quality differences are ASTC minus Base in percentage points; workload ratios are
+percentages of Base (100%).
+All quality-difference intervals in Table 8 include zero. The OfficeBench workload intervals and the
+QA Tools workload intervals lie below 100%, whereas the QA Context workload intervals include the
+Base level. </blockquote></details></li><li><strong>Contribution clarity — page 22</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>calls.
+Table 10.ASTC and a LLMLingua-2 control with matched scope, protection, and retained length.
+Dataset Method Acc.%↑D-KV%↓Attn.%↓Gen.%↓
+AppWorld ASTC33.3381.3780.5694.66LLMLingua-2 (matched) 26.1977.0598.7890.16
+OfficeBench ASTC54.7442.0940.1661.24LLMLingua-2 (matched) 49.4735.5652.7355.79
+Under this length control, ASTC completes 12 more AppWorld tasks, a 7.14-percentage-point success
+gain (paired 95% CI [2.98, 11.90]). On OfficeBench, it completes five more subtasks, a 5.26-point gain
+(95% CI [−1.05, 11.58]). The AppWorld interval excludes zero, while the OfficeBench interval includes
+zero. Including auxiliary scoring, ASTC uses 18.44% and 23.85% fewer total Attention Pairs than the
+matched control on AppWorld and OfficeBench, respectively. Table 10 shows that the control has lower
+Decode KV and Generated Tokens, while ASTC has higher accuracy point estimates and lower </blockquote></details></li><li><strong>Contribution clarity — pages 22–23</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>total
+attention workload.
+K AppWorld Test-Challenge
+We evaluate all 417 AppWorld Test-Challenge tasks using the existing Qwen3.5-9B, Stage-3, Tool-scope
+configuration and compression thresholds, without retuning on Challenge. Table 11 reports a success
+rate of 19.90% for ASTC and 20.86% for Base. The paired success-rate difference is −0.96 percentage
+points (95% CI [−4.32, 2.40]). Attention Pairs decrease by 20.57%, with a Base-relative ratio of 79.43%
+(95% CI [74.17%, 85.12%]). Attention workload therefore decreases on the harder split, while the
+task-success difference remains uncertain.
+Table 11.ASTC on all 417 AppWorld Test-Challenge tasks without retuning.
+Method Acc.%↑D-KV%↓Attn.%↓Gen.%↓
+Base20.86100.00 100.00 100.00
+ASTC 19.9087.13 79.43 95.34
+22
+In-Model Context Compression with Agentic Soft T okens for Long-Horizon LLM Agents
+L Adapted FastKV and KVzip Baselines
+We extend the </blockquote></details></li><li><strong>Contribution clarity — page 24</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Benchmarks.We evaluate ASTC on three long-horizon agentic benchmarks with distinct interaction
+structures. AppWorld provides a simulated ecosystem of everyday applications and APIs for interactive
+coding agents; we use its full 168-task Test-Normal split (Trivedi et al., 2024). OfficeBench covers
+realistic office-automation workflows that require planning, application switching, and grounded
+actions across productivity software (Wang et al., 2024). 8-Objective QA groups eight Natural Questions
+into each task and requires an agent to gather evidence with a Wikipedia search tool before returning
+all eight answers (Kwiatkowski et al., 2019; Zhou et al., 2026; Kang et al., 2026). Together, they test
+compression across API interaction, office automation, and multi-question information gathering.
+Implementation.The three main benchmarks start from Qwen3.5-9B. Base and ASTC keep its </blockquote></details></li><li><strong>Contribution clarity — pages 24–25</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>For the three main benchmarks in Table 1, we follow the benchmark tasks, agent scaffolds, model-
+serving settings, inference limits, and evaluation procedures of ACON (Kang et al., 2026). The
+benchmark settings and ASTC-specific compression policies are detailed below.
+24
+In-Model Context Compression with Agentic Soft T okens for Long-Horizon LLM Agents
+AppWorld.We evaluate all 168 AppWorld 0.1.3.post1 Test-Normal tasks under this ACON-aligned
+setup. The frozen Qwen3.5-9B agent uses greedy decoding, at most 50 actions, 768 output tokens per
+action, and a 32,768-token logical context. The model seed is 20260914, and task i uses seed 20260912 +i
+in the released task order. ASTC operates after zero-based GDN layer 10 and before attention layer 11,
+retaining at most 16 soft tokens per tool observation. Its fixed reader is calibrated from 22 records across</blockquote></details></li><li><strong>Contribution clarity — page 25</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>tool-end state covariances; the ridge and RMS stabilizers are λ= 10−4 and ϵ= 10−6. The compression
+thresholds for eligible data are χ&lt; 0.60, ψ&lt; 0.80, and merge error ≤ 0.50. Catalog observations
+remain verbatim and are not compressed. A commit must save at least 256 downstream token-layer
+positions and 5% of eligible tool positions. API contracts, catalogs, and exact-value fields are protected.
+OfficeBench.We follow ACON&#x27;s official Test list and subtask expansion, yielding 95 evaluation
+subtasks from 46 parent task groups. Accuracy is the number of successful subtasks divided by 95. We
+use Qwen3.5-9B, seed 20260920, and the official environment and evaluator. The agent uses at most 50
+iterations, 768 output tokens per action, and a 32,768-token context. OfficeBench uses the same Stage-3
+boundary as AppWorld, with thresholds χ&lt; 0.55, ψ&lt; 0.70, and merge error ≤ 0.55 for both data
+and </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +487,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

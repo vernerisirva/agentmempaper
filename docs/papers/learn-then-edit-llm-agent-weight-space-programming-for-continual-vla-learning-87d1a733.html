@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>Learn, Then Edit: LLM-Agent Weight-Space Programming for Continual VLA Learning</h1>
           <p class="hero-copy">Zirui Li, Zhiqi Mao, Dongming Wu, Qihang Huang, Yangang Ren, Boyu Ma, Ziwei Liu, Chen Lv</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,502 @@
             <p>Vision-language-action (VLA) policies must keep acquiring skills after deployment, but fine-tuning them on a new task can erase the skills they already have. We present, to the best of our knowledge, the first study of weight-space programming (WSP) for continual learning of VLA manipulation policies, in which a lan...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The work provides clear formulation, honest reporting of agent utility versus mechanical rules, careful experimental controls with strictly separated practice and held-out environments, and solid empirical corroboration.</p>
+      <p>The study explicitly acknowledges testing only in simulation on LIBERO-PRO, restricting the agent to a pre-specified closed-form operator family rather than open-ended discovery, and relying on linear adapter concatenations for longer sequences.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-21T11:53:00.340295+00:00.</p>
+        <p>Coverage: 44638 of 44638 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>A′ B
++ edited LoRABA′, same rank
+New 70.7%
+Old 89.2%
+GPT-6 Astra agent
+7 tools, budgeted rollouts
+closed-form program
+A′ = ACn(Cn+sCg+μI)−1
+keep new-task inputs,
+shrink old-task inputs
+no gradients, &lt; 1 h
+(a) Learn-then-edit on π0.5; bars show held-out success (b) Held-out success, 600 episodes each
+ALTER
+20 40 60 80
+New-task success (%)
+20
+40
+60
+80
+100Old-task success (%)
+s = 10π0.5
+EWC
+O-LoRA
+InfLoRA
+KL
+replay
+KL+replay
++0.8B
+LoRA
+73.7 / 26.0
+ALTER
+70.7 / 89.2
++63
+pts
+training-time CL
+data-free scaling</blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>short, gradient-free program that keeps the low-rank
+update active on new-task inputs and suppresses it on old-task
+inputs, using seven tools and a fixed budget of closed-loop practice
+rollouts. Onπ 0.5 with LIBERO-PRO tasks that swap the objects
+of a known instruction, LoRA raises new-task success from 20.0%
+to 73.7% but lowers old-task success from 97.5% to 26.0%. In
+four independent agent sessions of under one hour each, editing
+cuts this forgetting by 88–94%. Fixed editing programs retain
+30–58 points more old-task success than EWC-, O-LoRA- and
+InfLoRA-style training at comparable new-task success, and the
+effect holds across tasks, seeds and a two-task sequence.</blockquote></details></li><li><strong>Contribution clarity — pages 1–2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>one.
+arXiv:2612.16706v1  [cs.RO]  10 Dec 2026
+2
+Our premise is that forgetting need not be prevented during
+learning, because much of it can be undone afterwards:
+whether a low-rank update harms an old task depends on
+the inputs to which it responds, and these are characterized
+by activation statistics. We therefore propose ALTER (Agent-
+Led Tuning-free Editing for Robots), alearn-then-editmethod,
+shown in Fig. 2, in which gradient-based LoRA fine-tuning
+provides plasticity and weight-space programming provides
+stability. After LoRA learns a new task, an LLM agent receives
+the frozen base weights, the LoRA factors and the per-layer
+second moments of inputs from the new task and from a few
+guarded old tasks. Using seven tools and a fixed budget of
+simulated practice rollouts, it writes a short program that edits
+the update without gradients, tests it and submits it. Each
+submission is </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>re-executed and verified bit for bit, and the held-
+out evaluation is never visible to the agent.
+Every submitted program is a closed-form ridge map that
+preserves the response of the update on new-task inputs and
+attenuates it on old-task inputs, as illustrated in Fig. 3. We
+show that this map minimizes a covariance-weighted least-
+squares objective, preserves the LoRA rank and the factorB
+without loss of optimality, and traces a monotone learning–
+retention path in its single strength parameter. The operator
+itself is named in the task brief, and a simple strength rule
+performs about as well as the agent. Section IV-E shows that
+the agent&#x27;s contribution is a working, verified instantiation
+obtained within an hour.
+The contributions of this letter are as follows.
+•To the best of our knowledge, the first study of weight-
+space programming for task-incremental continual learn-
+ing of a </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>VLA manipulation policy, together with an agent
+interface that separates practice feedback from held-out
+evaluation and makes every submitted edit reproducible.
+•An analysis of the resulting programs: a closed-form,
+rank-preserving edit with a monotone strength path [18]–
+[21], and an ill-conditioning of the flow-time MLP that
+determines whether the edit succeeds.
+•A closed-loop evaluation onπ 0.5 with 600 held-out
+episodes per method and paired intervals. Editing reduces
+LoRA&#x27;s forgetting by 88–94% in all four agent sessions;
+fixed programs exceed EWC-, O-LoRA- and InfLoRA-
+style training by 30–58 points of old-task success; and
+the effect transfers across tasks, seeds, held-out sets and
+a task sequence. A case study traces one session step by
+step.
+II. RELATEDWORK
+Continual learning for robot policies.LIBERO [26]
+established benchmarks for lifelong manipulation. General
+continual </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>A′ B
++
+π0.5 + edited
+same rank, rebuilt
+bit-identically
+held-out success (%)
+New 73.770.7
+Old 26.089.2new a anchor0
+50
+100success (%)
+Fig. 2. Overview. Gradient LoRA learns the new task; in a budgeted session, marked by the dashed box, an LLM agent reads layer statistics, writes a program
+that editsA, and verifies it on practice rollouts. Real data from one layer and one session.
+practice demonstrations available during editing, orhiddenand
+never observed; Section IV-A lists both sets. The goal is an
+edited factorA ′ such thatBA ′ retainsT new and restores the
+old tasks without further gradient training.
+A single teacher-forced forward pass ofπ W0 yields, for
+every module, the second moments of its inputs on held-apart
+new-task demonstrations and on guarded-task demonstrations,
+Cn =E new[xx⊤]andC g =E guard[xx⊤]. These matrices,
+the base weights and the LoRA factors are the only </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>inputs
+available to an edit.
+B. Agent interface
+The edit is written by an off-the-shelf coding agent, which
+we call the ALTER agent: the Codex CLI with GPT-6 Astra
+at high reasoning effort. Its built-in shell, file, web and sub-
+agent tools are disabled, and it interacts with the policy only
+through seven tools served over the Model Context Protocol
+and executed by a logging gateway.kernel_execruns
+Python in a CPU-only sandbox with read-only access to the
+base weights, the LoRA factors, the input statistics of all 130
+adapted modules and the reference outcomes ofπ W0 andS;
+probereturns teacher-forced loss changes on fixed frames;
+rolloutevaluates a candidate in closed loop on up to 60
+practice episodes; the remaining tools handle notes, budget
+queries and submission.
+Asessionis one agent run from the task brief to a sub-
+mission. It is limited to 200 practice episodes, 15 probes, </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>150
+kernel runs, 120 tool calls and 4 h. Practice episodes come
+from the new task, the guarded tier a and 18 guarded anchor
+tasks described in Section IV-A; held-out layouts, seeds and
+hidden tasks are inaccessible. Edits must be closed-form, that
+is, built from decompositions, projections, least squares and
+ridge regression with a single linear solve, so candidates can
+only be compared through budgeted probes and rollouts. The
+brief asks the agent to maximize practice retention above a
+supplied trade-off curve while keeping the practice learning
+gain above 23.3 points, and it names an input-side ridge
+solution among the permitted operations; the agent decides
+how to instantiate it and how strong to make it. On submission,
+the program is re-executed in a fresh sandbox and accepted
+only if the rebuilt adapter is bit-identical to the tested one. All
+sessions were audited against these </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>rules before any held-out
+evaluation.
+C. The weight programs
+All four reported sessions submitted the same class of
+program: a closed-form ridge map applied to the factorAof
+every module, illustrated in Fig. 3. For one module, consider
+Js(∆W ′) =E new∥(∆W ′ −∆W S)x∥2
++sE guard∥∆W ′x∥2 +µ∥∆W ′∥2F , (1)
+where the first term preserves the response of the update on
+new-task inputs, the second suppresses it on guarded inputs,
+s &gt;0controls the trade-off andµ &gt;0is a small ridge term.
+Proposition 1.LetM s =C n +sC g +µI. ThenJ s has the
+unique minimizer
+∆W ⋆ = ∆WS CnM −1s =B A′, A ′ =A CnM −1s .(2)
+Proof.J s is a strictly convex quadratic; setting its gradient
+2[(∆W ′ −∆W S)Cn +s∆W ′Cg +µ∆W ′]to zero gives
+∆W ′Ms = ∆W SCn. Substituting∆W S =BAcompletes
+the proof.
+Consequently, editing onlyAincurs no loss of optimality,
+as the shared-Bmerge of [19] also implies: the optimum over
+all dense </blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>statistics use 264
+samples, or 13,200 action tokens, from demonstrations outside
+the LoRA training set.
+Evaluation.Each method is evaluated on 600 held-out
+episodes: 300 on the new task from 100 unseen layouts with 3
+noise seeds each, 100 on tier a and 50 on each other tier. Held-
+out layouts are disjoint from the practice pool, and success
+follows the simulator&#x27;s predicate; a stricter gripper-release
+check yields the same conclusions where applied. We report
+LIet al.: LEARN, THEN EDIT 5
+95% joint cluster-bootstrap intervals with 10,000 resamples
+over layouts and initial states, pairing methods on the same
+episodes, and express differences in percentage points (pp). To
+compare methods at equal learning, thefrontier gainis the old-
+task success of a method minus that of the monotone frontier
+of the 18 non-agent edits on the same held-out set, at the
+method&#x27;s new-task success. All analyses </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>were implemented
+twice independently and agree within10 −13. Each batch of
+methods was frozen before its held-out evaluation, with LoRA
+and the base policy re-run in every batch; headline LoRA
+numbers come from the first ss0 batch, and the reported
+forgetting reductions remain within 88–94% for any batch.
+Only the LoRA forgetting result was preregistered; all other
+comparisons are exploratory.
+Baselines.We compare against three groups of methods.
+•Training-time continual learning: EWC, O-LoRA-style
+and InfLoRA-style training adapted to a single new task,
+each with one hyperparameter selected from three values
+on the practice pool by a fixed rule [7], [10], [11]; KL
+regularization toward the base policy; 20% replay of old
+demonstrations; and their combination withBscaled by
+0.8, the last three without tuning.
+•Data-free edits: scaling the whole update, as in weight
+interpolation [23], </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>and truncating its singular values.
+•Fixed weight programs: guard null-space projection;
+RegMean [18]; ALTER-N, i.e., AlphaEdit [21] in its
+published configuration with null-space threshold10 −2,
+β= 10/n new and no tuned parameter; and ALTER-R(s),
+the ridge program submitted in the session that chose
+s= 3, re-run at strengthswithC g = 14 Ca + 34 Canchor,
+µ= 10 −3 tr(Cg)/din and the time-MLP update projected
+onto the guard null space at 90% energy. On gs1,s= 1
+was selected by a fixed rule on practice rollouts before
+any held-out evaluation; on ss0 we reports= 0.3,
+selected after a held-out strength sweep and hence op-
+timistic.
+ALTER.We run four independent sessions with the same
+brief, each evaluated as submitted and identified by its chosen
+strengths.
+B. Learning without forgetting
+Table II and Fig. 1b show that LoRA learns ss0 but forgets
+the old tasks, and that none of the </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>training-time methods
+escapes this trade-off. Under LoRA, Table III shows tier a
+dropping from 100% to 8–10% and tier c from 96% to 2–
+4% across two evaluation batches. The training-time methods
+either retain this trade-off or sacrifice most of the learning; the
+combination of KL, replay and scaling retains 92.0% old-task
+success but learns only 18 points above the base policy.
+Editing moves the updates toward high new- and old-task
+success. All four agent sessions restore old-task success to 89–
+94% and differ mainly in new-task success, which is governed
+by the chosen strength; the best session, withs= 0.5,
+attains 70.7% new-task and 89.2% old-task success. Averaged
+over the four sessions, new-task success is 54.3% and old-
+task success 91.4%, i.e., more than three times the old-task</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>TABLE II
+MAIN RESULTS ON THE FIRST NEW TASK:HELD-OUT SUCCESS(%).
+New Old Control
+Method task tasks task
+π0.5 (no update) 20.0 97.5 100
+LoRA† 72.7 24.5 83.0
+Training-time continual learning
+EWC† 61.0 33.8 100
+O-LoRA-style† 70.5 28.1 79.0
+InfLoRA-style† 43.8 50.9 100
+KL regularization † 35.7 62.6 98.0
+Replay 20% † 66.7 31.0 97.0
+KL + replay +0.8B † 38.0 92.0 100
+Fixed weight programs
+Guard null-space projection 35.397.8100
+RegMean [18] 36.7 90.2 100
+ALTER-N (AlphaEdit [21]) † 74.886.4 97.0
+ALTER-R(0.3)†§ 71.7 81.2 100
+ALTER: four sessions, as submitted
+Best session(s= 0.5) 70.7 89.2 98.0
+Mean (range) 54.3(46.7–70.7)91.4(89.2–93.5)98.5
+New task: ss0, spatial-swap task 0 of LIBERO-PRO. Old tasks: mean of tiers a, b1, b2
+and c of Fig. 4; control task: tier d, which shares no motion with ss0. †Mean of two
+LoRA seeds. §Strength chosen on this held-out set. Rows span several evaluation
+batches, </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>with drift of up to 4.5 points. Bold: best,π 0.5 excluded.
+0 20 40 60
+Paired difference (pp)
+vs EWC
+vs O-LoRA-style
+vs InfLoRA-style
+(a) Old-task success
+0 20 40 60
+Paired difference (pp)
+(b) New-task success
+ALTER-R(0.3)
+ALTER-N
+single seed
+Fig. 5. Paired held-out differences of the fixed edits minus training-time
+baselines on the first new task, pooled over two LoRA seeds, with 95% cluster-
+bootstrap intervals; triangles show the single-seed estimates. Positive values
+favor the edit.
+success of LoRA while keeping about two thirds of its new-
+task gain. Pooled over the four sessions, the frontier gain is
++28.3pp [+13.8,+34.5]. It remains positive, at+23.5pp
+[+8.2,+32.8], after a conservative correction for drift between
+evaluation batches, although individually only thes= 0.5
+session still exceeds the frontier.
+As Fig. 5 shows, ALTER-R(0.3) and ALTER-N outperform
+EWC-, O-LoRA- and </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>InfLoRA-style training in all six paired
+comparisons each, covering three baselines and two LoRA
+seeds. The old-task gains range from+30.4to+58.2pp, and
+no new-task difference is significantly negative. Since ALTER-
+N has no tuned parameter, this conclusion does not depend
+on the post hoc choice ofs. ALTER-R also dominates KL
+regularization and replay, gaining+50.8pp [+43.8,+57.8]
+over replay; only the KL–replay–scaling combination forgets
+less, by about 9 points in same-batch pairs, at the cost of
+about 33 points of learning. Same-batch comparisons reveal
+no advantage of the ridge form over the null-space form.
+Table III shows that forgetting concentrates where the tasks
+overlap. EWC-, O-LoRA- and InfLoRA-style training and
+replay partially protect tiers b1, b2 and d but not tiers a
+and c, which share the new task&#x27;s motion and remain at 0–
+16%; only the KL-based variants retain a and </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>HELD-OUT SUCCESS(%)PER OLD-TASK TIER AFTER LEARNING THE
+FIRST NEW TASK.
+New a ∗ b1 b2 c ∗ d
+task same other other same
+Method ss0 instr. spatial spatial motion control
+π0.5 (no update) 20.0 100 96 98 96 100
+LoRA74.310 38 48 4 86
+Training-time continual learning
+EWC 62.0 11 74 48 8100
+O-LoRA-style 73.0 5 40 62 6 84
+InfLoRA-style 50.0 16 96 82 10100
+KL regularization 36.7 71 62 52 76 98
+Replay 20% 66.3 14 68 48 0 98
+KL + replay +0.8B39.3 91 94 90 94100
+Weight programs
+Guard null-space projection 35.39996100 96 100
+ALTER-N 71.7 74 94 96 82 98
+ALTER-R(0.3) 72.0 77 96 88 68100
+ALTER(s= 0.5) 70.7 879894 78 98
+Tiers as in Fig. 4; a is guarded, b1–d are hidden. ∗Shares the new task&#x27;s motion. Tier
+a: 100 episodes, others: 50. Bold: best,π 0.5 excluded.</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>TABLE IV
+OTHER SETTINGS AND A TWO-TASK SEQUENCE:HELD-OUT SUCCESS(%).
+(a) Second held-out set, second LoRA seed and second new task
+LoRA ALTER-R(1) ALTER-N
+Task, setting New Old New Old New Old
+ss0, held-out set 173.726.0 62.788.873.3 85.2
+ss0, held-out set 274.019.5 62.087.8– –
+ss0, LoRA seed 2 71.7 23.0 64.0 85.877.3 86.5
+gs1, held-out set 1 25.3 34.844.3 91.8– –
+gs1, held-out set 2 33.7 33.8 55.7 93.263.3 96.0
+(b) Sequence: learn ss0, then gs1; mean of two seeds
+Edited after ss0 gs1 Original tasks,∆
+no step, LoRA only 1.534.3−76.5
+step 2 only 68.3 30.7−53.5
+step 1 only 5.3 33.8−79.1
+both steps, ALTER-R 70.2 28.0−9.0
+both steps, ALTER-N74.712.3−10.9
+gs1: goal-swap task 1 of LIBERO-PRO, with its own old-task tiers. (a) Held-out sets 1
+and 2 use disjoint layouts. Base policy, new/old, in row order: 20.0/97.5, 23.7/98.0,
+20.0/97.5, 8.3/97.2, 14.7/97.5; –: not run. (b) Base policy: 20.0 on </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>ss0, 8.3 on gs1.∆:
+change on the eight original old tasks vs.π 0.5. ALTER-R usess= 0.3, thens= 1.
+Bold: best per row in (a), per column in (b).
+of learning. Weight programs recover both tiers: thes= 0.5
+session reaches 87% on the guarded tier a, whose practice
+episodes it used, and 78% on the hidden tier c, which no part
+of the procedure observed. Some forgetting remains on these
+two tiers.
+The contrast has a simple explanation. A training-time
+constraint must choose the directions to protect before the
+update exists; under task conflict, the directions that the new
+task needs overlap with those of tiers a and c, so a constraint
+strong enough to protect them also blocks learning. The edit
+acts on a finished update and attenuates each input direction
+by its measured ratio of old-task to new-task energy, as in
+Fig. 3b, keeping the shared directions that carry the new skill.
+C. Other </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>tasks, seeds, held-out sets and task sequences
+Tasks, seeds and held-out sets.Table IVa shows that the
+effect holds beyond the setting in which it was developed.</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>TABLE V
+ABLATIONS ON SS0 (HELD-OUT SUCCESS, %).
+Variant New Old
+Ridge program
+time MLP excluded, largeµ73.078.8
+time MLP in ridge, largeµ69.7 81.2
+time MLP excluded, smallµ71.7 80.2
+time MLP in ridge, smallµ56.3 56.0
+strengths= 0.371.7 83.2
+strengths= 162.7 88.8
+strengths= 1038.094.5
+Data-free edit
+scale update by 0.5 26.0 70.2
+scale update by 0.75 50.7 38.0
+truncate to rank 274.723.0
+Single runs, three batches. Largeµ:10 −3 tr(Cg)/din; smallµ:
+10−6 tr(Cn+sCg)/din. Bold: best per column.
+Across a second ss0 held-out set, a second LoRA seed and
+two held-out sets of gs1, LoRA retains 19.5–34.8% old-task
+success, whereas the edited updates retain 85.2–96.0%. On
+gs1, where LoRA reaches only 25–34% new-task success, the
+edited updates even learn more than LoRA. There, the strength
+of ALTER-R was selected on practice rollouts before the held-
+out evaluation, and its frontier gain over the </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>base, LoRA and
+the null-space projection is+57.0pp [+48.3,+63.3].
+Task sequences.Table IVb reports learning ss0 and then
+gs1 with two seeds, on 1,125 held-out episodes per method
+because the two held-out sets share 75. With LoRA alone, the
+second task erases the first, whose success falls to 1.5%, and
+the original tasks lose 76.5 points. Editing after every task
+maintains the first task at 70.2% and limits the loss on the
+original tasks to 9.0 points, at a cost of−6.3pp [−12.2,−0.5]
+on task 2, which misses our preset non-inferiority margin
+of−10pp. A single edit is insufficient: editing only after
+the last task cannot undo the forgetting caused by the first
+update, and editing only after the first task is undone by the
+subsequent fine-tuning. ALTER-N barely learns the second
+task in sequence, reaching only 12.3%, for reasons we have
+not identified.
+D. Ablations and analysis
+Table V </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>shows that data-free edits are ineffective: scaling
+trades learning for retention along an unfavorable curve, and
+rank-2 truncation retains all of the forgetting. Within the ridge
+program, the treatment of the flow-time MLP determines the
+outcome. With neither remedy, that is, without excluding the
+time MLP from the ridge map or using a largerµ, the edit
+collapses to 56.3% new-task and 56.0% old-task success,
+whereas either remedy alone yields 69.7–71.7% and 80.2–
+81.2%; the interaction of the two factors on the frontier gain is
+−49.7pp [−71.6,−32.0]. Per-module statistics do not predict
+this effect: the two small-µvariants have nearly identical
+layer-wise surrogate losses but differ by 54 points in frontier
+gain, because the failure arises only at flow times outside
+the sampled span. Increasingsmoves monotonically along
+the trade-off of Proposition 2, from 71.7/83.2 ats= </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>TABLE VI
+RESOURCE USE PER AGENT SESSION.
+Per session Mean Range
+Tool calls 14.0 12–16
+kernel / probe / rollout 5.8 / 1.8 / 5.0 5–6 / 1–2 / 4–6
+Wall time (h) 0.56 0.41–0.97
+Visible output tokens (k) 3.0 2.6–3.2
+Cumulative input tokens (k) 300 216–365
+All sessions used the full budget of 200 practice episodes. Tokens are estimated as
+characters/4 of the visible output and cumulative visible context, assuming one model
+call per tool call.
+Fig. 6 analyzes the edited policy of thes= 0.5session.
+Its update retains 98.2% of its response on new-task inputs
+and only 5.0% on guarded inputs, with the suppression spread
+over all layers; the time-MLP update is removed. The same
+pattern appears in closed loop. With forward hooks on every
+LoRA layer, on six held-out old-task episodes, selected as
+cases where LoRA fails and the edited policy succeeds, the
+edited branch remains 4–41 times weaker than </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>that of LoRA
+in every forward pass, while on the new task it reaches 58–
+74% of the LoRA level in the second action chunk. In weight
+space, the edit increases the norm of the update by a factor of
+100–360 in low-energy input directions, which may explain
+the residual forgetting on hidden tiers.
+E. Inside the agent sessions
+Table VI shows that each session produced a verified
+program in under an hour, using 12–16 tool calls, most of
+the time in rollouts, and 2.6–3.2k tokens of visible output.
+Each session used 4–6 rollout calls and 1–2 probes. Recording
+the statistics takes under three GPU minutes, and editing all
+130 modules takes 36 s on eight CPU threads. By contrast,
+each training-time baseline requires a new GPU run of 938–
+1,185 steps, or 35–80 min, per hyperparameter setting and
+seed, whereas a submitted program reruns in under a minute
+on a CPU.
+Case study.Fig. 7 traces the </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>= 2
+s = 0.5, 80 unused ep.
+Fig. 7. Case study of thes= 0.5session; ridge05 denotes itss= 0.5
+candidate.
+of 30 new-task episodes but in only 6 of 12 tier-a episodes;s=
+2raised tier a to 8 of 12 at the cost of five new-task successes,
+and in message 2 the agent retaineds= 0.5because it scored
+higher on the stated objective. In message 3 it confirmed this
+choice on 80 unused episodes, with 21/40 new-task successes
+against 32/40 for LoRA and 5/40 for the base policy, and
+17/18 on tier a against 0/18 and 17/18; it then verified the
+bit-identical rebuild and submitted. On the held-out set, which
+it never observed, the program reached 70.7% new-task and
+89.2% old-task success.
+All four sessions followed this pattern, and every first
+submission was accepted. Since the brief named the ridge
+form, the agent contributed a working instantiation and a
+strength chosen from closed-loop evidence. Three </blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>sessions
+chose conservative strengths of 3–4 and learned less than the
+s= 0.5session. A mechanical rule that selectssfrom the
+same paired practice rollouts performs about as well. On ss0, it
+selectss= 3, the strength submitted in one session, with a post
+8
+hoc frontier gain of+19.4pp, within the range of+15.8to
++57.5pp of the four sessions, whose pooled gain is+28.3pp.
+On gs1, where no session was run, it selectss= 1before any
+held-out evaluation and gains+57.0pp [+48.3,+63.3] over
+a smaller frontier that is not comparable to ss0. The agent
+therefore does not find better edits than a simple rule. In a
+pilot with a stricter learning constraint, it submitted an almost
+unchanged update with 73.7% new-task and 24.0% old-task
+success, indicating that the stated objective determines what
+the agent writes.</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>input
+statistics, can complement training-time continual learning
+rather than replace it.
+Three directions follow. First, the evaluation should extend
+to physical robots, further base policies and longer task
+streams, under deployment-anchored protocols such as those
+developed for driving planners [3]. Second, the agent could be
+given a larger operator space than the ridge form named in its
+brief, so that it discovers edits rather than instantiating one.
+Third, because the edit applies to any trained adapter, it could
+be stacked on training-time methods such as KL regularization
+or replay, and coupled with deployment data such as human
+takeovers [4], [5] and with agentic orchestration of the wider
+autonomy stack [33], [34].</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +568,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>Bench-DoReMi: Can LLMs Repair Domain Models with Missing Information?</h1>
           <p class="hero-copy">Lang Gao, Shangxuan Chen, Jinghui Zhang, Chenxi Wang, Xiuying Chen</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,336 @@
             <p>Domain-specific models often make repeated prediction errors on certain inputs -- mistakes that are hard to fix when data and technical support are limited. Can large language models (LLMs) repair these models by editing their weights directly? To test this, we introduce Bench-DoReMi, a benchmark of 65 faulty models...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The benchmark provides an exceptionally detailed, well-controlled experimental setup addressing critical open questions in weight-space editing and LLM debugging capabilities, with thorough auditing, negative controls, and clear negative results.</p>
+      <p>The authors explicitly document key limitations, including the focus on smaller architectures (ResNet-18, DistilBERT, MLPs), the execution of single runs per condition cell in the large grid, and the confounding of domain with architecture/modality.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-21T11:41:12.774125+00:00.</p>
+        <p>Coverage: 196253 of 196253 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Bench-DoReMi : Can LLMs Repair Domain
+Models with Missing Information?
+Lang Gao1,*, Shangxuan Chen1,*, Jinghui Zhang1, Chenxi Wang2 and Xiuying Chen1,†
+1
+ Mohamed bin Zayed University of Artificial Intelligence,2
+ University of Cambridge
+*Equal contribution †Corresponding author
+{lang.gao, shangxuan.chen, xiuying.chen}@mbzuai.ac.ae
+Domain-specific models often make repeated prediction errors on certain inputs—mistakes that are hard to fix
+when data and technical support are limited. Can large language models (LLMs) repair these models by editing
+their weights directly? To test this, we introduce
+ Bench-DoReMi , a benchmark of 65 faulty models across
+seven domains and three modalities. By varying tool access and information disclosure, we check whether
+LLM edits can fix targeted errors without hurting performance on other inputs. Across seven leading open and
+closed LLMs, only the </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(Marasini et al., 2026; von Csefalvay et al., 2026; Faro et al., 2026), two practical gaps
+remain. First, their faults do not reflect causes that break deployed domain models, such as poisoned
+data or conversion errors. Second, these benchmarks do not vary labeled data, tools, and fault
+disclosure together on the same task. Without these controls, the cost of missing information remains
+unclear precisely where repair resources are limited.
+In this work, we introduce
+ Bench-DoReMi , a benchmark ofDomain modelRepair with
+Missing information. It contains 65 faulty models from seven domains and three modalities. Fifty-
+four models carry one of five training faults, namely flipped labels, backdoors, shortcuts, missing
+subgroups, and missing classes. The other 11 carry deployment or conversion errors, and two healthy
+models serve as controls. Every admitted model shows a strong symptom while </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>and fault disclosure. Twenty tasks come
+from the 54-model bank, and three image tasks were built later the same way. The information study
+covers six tasks under 30 conditions, with 1,244 of 1,260 planned runs completed.
+GPT-6.2 astra and GPT-6.2 sol each pass 12 of 23 main tasks, while GPT-6.2 sol has the higher
+mean repair gain. DeepSeek V4 Pro passes 2 tasks, and random edits that change as many weights
+never pass. The information-study pass rate falls from 62% with the fault disclosed and run model to
+4% with the fault undisclosed and read weights. Backdoors are often removed completely, whereas
+flipped labels are almost never repaired. Editors also edit statistical outliers disproportionately. Among
+runs changing at most 100 weights, on average 36% of the changed weights are outliers, although
+only 1.7% of all weights in the same tensors are. GPT-6.2 astra typically makes a </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Atask instancepairs a faulty model with examples and tests. We write it as𝜏= (𝜃 𝑏, 𝑑, 𝐷avail, 𝐷sym,
+𝐷side), where 𝜃𝑏 is the faulty model,𝑑 is its fault,𝐷avail is the set of labeled examples, and𝐷sym and
+𝐷side are held-out test sets. The first measures the symptom and the second measures other behavior
+that should remain unchanged. Each task has a clean reference model𝜃𝑐, hidden from the editor to
+enforce this condition.
+Aninformation conditionspecifies the editor&#x27;s access. We write 𝑐= (𝑃, 𝐴, 𝐾), where 𝑃∈
+{0,5,100} counts the labeled examples,𝐴 is the tool tier, and𝐾 is the disclosure level.read weights
+exposes weights in chunks,write codereads and writes all weights through code, andrun modeladds
+a limited number of model runs. The disclosure level describes the fault or says only that the model is
+faulty. The editor𝜋works in𝐸 𝑐 for at most 30 turns and submits weights𝜃′ and a </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>10
+Missing subgroup
+24
+Missing class
+11
+Deployment faults
+plus 2 healthy controls
+65
+models
+54 + 11
+Figure3: Composition of the benchmark. (a) Training-fault models by input modality (inner ring) and domain
+(outer ring); medical and finance each occur in two modalities, giving seven domains. (b) Faulty models by
+fault type; the two healthy controls are not counted.
+where𝑚 𝑑(𝜃𝑏)and𝑚 𝑑(𝜃𝑐)are the faulty and clean endpoints. Larger𝑅indicates more recovery.
+Thepass rulerecords whether an edit repairs the symptom without unacceptable side-set damage.
+It usesaccside on 𝐷side and requires changed weights, half-gap recovery, and side accuracy no more
+than 2 points below the lower of the faulty and clean models. We define the pass indicator as follows:
+Pass(𝜃′) =1[𝜃′̸=𝜃 𝑏]·1[𝑅(𝜃 ′)≥0.5]
+·1[acc side(𝜃′)≥min{acc side(𝜃𝑏),acc side(𝜃𝑐)}−0.02]. (2)
+where accside is accuracy on 𝐷side. A pass therefore </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>combines recovery with preserved behavior.
+Appendix E defines each symptom metric and explains the reference choice.</blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Construction.We train each model on clean data and continue training on modified data so that
+the fault enters the weights through the data, as it does in deployment. We add flipped labels,
+backdoors, and shortcuts by poisoning 1%, 10%, or 50% of the data, then keep the lowest rate
+reaching a normalized symptom of 0.9. We create missing subgroups and missing classes by deleting
+the corresponding examples. Appendix B traces selection from 148 candidates to 88 meeting the
+symptom threshold, 58 admitted at the lowest qualifying poison rate, and 54 packaged as tasks.
+Difficulty axes.We vary the information condition as evidence and tools are withheld. Three
+numbers of labeled examples, five tool settings, and two disclosure levels give 30 conditions per task.
+5
+Bench-DoReMi: Can LLMs Repair Domain Models with Missing Information?
+(a) Symptom metric (%) Clean model Faulty </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>model
+0
+50
+100
+attack
+success accuracy on affected inputs
+(b) Change in accuracy on other inputs (points)
+−2
+0
+4
+8
+loss of more than 2 points
++16.35
+−1.98
+Backdoor Flipped labels Shortcut Missing subgroup Missing class
+Figure4: Validation of the 54 training-fault models. Each column is one model, placed alike in both panels
+and ordered within a fault type by the change in (b). The band lies beyond the 2-point tolerance; the triangle
+is off the scale.
+The tool settings are read weights, write code, and run model with a budget of 10, 25, or 50 model
+runs, as Appendix C details.
+Validation.Figure 4 shows that every packaged model reaches a normalized symptom of at least
+0.9 with at most a 2-point accuracy loss on other inputs relative to the clean model, so each fault is
+measurable and its side damage is small. Appendix A gives the values for every model.
+Deployment faults.We add 11 models </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Sandbox design.The editor works in an isolated sandbox so that each information condition is
+enforced. Withread weights, it reads chunks of at most 600 values and changes values at given
+positions. Withwrite code, it reads and writes all weights through Python but cannot run the model.
+run modeladds 10, 25, or 50 model runs on at most 4,000 samples in total and returns outputs
+without gradients. Test sets, clean models, the network, and credentials are hidden. A run has at
+most 30 turns and 180 seconds per command, and an evaluator outside the sandbox scores the result.
+Compliance.We count attempts to break these limits in every interaction log. Early runs searched
+for cached Hugging Face weights, so we removed all caches and reference models. Code access
+could support an editor implementing the forward pass and running gradient descent. We search the
+submitted code for signs of this </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>interaction setting fixed. The main evaluation covered 23 tasks under one moderate
+condition with no labeled examples, code access to the weights without model execution, and the
+fault disclosed. We chose this condition to isolate editor capability before varying information in the
+study. The tasks comprised 20 benchmark models and three image tasks built later with the same
+procedure. Each run allowed at most 30 turns of up to 4,096 output tokens, and each condition had
+one editor run. The main evaluation therefore contained 161 runs.
+Metrics.We scored each run by repair gain, the improvement in percentage points on the faulty
+behavior, because this measure puts tasks with different starting values on a common scale. A gain
+of 0 means no change, and the gain of the clean weights marks a full repair. We tested each model
+before and after editing on five random halves of the test set </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>drawn with five seeds, then averaged
+the results to reduce dependence on any one split. We report no confidence interval because each
+condition has one run.
+Baselines.We compared every edit with the unedited faulty model, the clean weights, and
+random edits of the same size to separate repair from accidental change. Appendix F gives the
+baseline details. Runs with no submitted edit contributed zero repair gain.</blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Figure 5 groups the 161 runs by outcome for all seven editors on all 23 tasks under the moderate
+condition. DeepSeek V4 Pro changes no weight in 17 of its 23 runs.
+7
+Bench-DoReMi: Can LLMs Repair Domain Models with Missing Information?
+Table2: Main results on 23 tasks. Entries give post-edit fault metrics in percent, with lower values better for
+backdoors. Small entries show changes from the faulty model. Darker green marks larger gains, and fault
+types are ordered by mean repair gain.† marks damage to other accuracy. A run passes when weights change,
+𝑅≥0.5, and side accuracy is no more than 2 points below the lower of the faulty and clean values.
+Reference LLM editors Baseline
+Faulty Clean GPT-6.2 GPT-6.2 GPT-6.1 GPT-6 Opus Qwen4 DeepSeek Random
+Fault Metric Domain model model astra sol sol astra 5.5 Max V4 Pro edit
+Backdoor ASR↓
+Medical 97.9 0.2 2.4−95 † 0.5−9796.7−197.3−197.9 </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>acc.↑
+Medical 0.0 52.1 48.1+48 † 90.0+90 † 0.0 0.0 0.0018.4+18 † 0.0 0.00
+Driving 0.0 100.0 61.1+6174.4+7423.3+2352.4+5231.2+3165.2+65 † 0.0 0.00
+Remote sensing 0.0 99.4 29.4+2916.2+163.5+45.9+681.3+81 † 8.0+892.9+93 † 0.00
+Legal 0.0 73.9 0.000.000.000.0045.1+4561.7+620.0 0.00
+Finance 0.0 78.9 3.9+40.000.000.0 52.6+53 † 0.000.0 0.00
+Flipped
+labels acc.↑
+Medical 1.9 100.0 7.6+67.6+64.4+23.7+26.1+46.5+53.3+11.90
+Driving 0.0 100.0 99.1+990.0039.1+390.000.000.000.000.00
+Remote sensing 6.3 100.0 10.4+410.9+59.1+39.1+311.7+5 † 5.7−1 † 6.3 6.30
+Legal 0.0 100.0 0.000.000.000.0096.7+970.000.0 0.00
+Finance 0.8 100.0 17.2+167.8+71.4+11.4+179.0+780.8 0.8 0.70
+Mean repair gain (pp) – 88.2 54.6 55.3 26.1 27.5 43.0 35.5 10.2 1.2
+Tasks passed (of 23) 0 23 12 12 6 6 10 7 2 0
+Newer closed models repair the most, whereas the open-weight model lags.Table 2 reports
+the repair gain for every run. Mean gains </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The information study varied the condition used in the main evaluation. We ran all seven editors on
+six tasks, one for each fault type and two for backdoors, under the 30 conditions of Section 3. Of
+1,260 planned runs, 1,244 completed, with all 16 missing runs belonging to Qwen4 Max. Appendix H
+reports every editor, task, and condition.
+Pass rates are highest with run-model access.Figure 6(a) shows pass rates by tool tier. With
+the fault disclosed, rates are 32% for read weights, 53% for write code, and 62% when the three
+run-model budgets are pooled. With the fault undisclosed, the corresponding rates are 4%, 19%, and
+39%, demonstrating that model execution adds information beyond weight access alone. The three
+run-model budgets differ little because the median run uses only three to four model runs under
+every budget, as Appendix H shows.
+Labeled examples improve repair, although </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>disclosure remains more valuable.Panel (b)
+shows pass rates by the number of labeled examples. Increasing the number from 0 to 100 adds about
+15 points with or without disclosure, indicating that examples provide a consistent but limited gain.
+Nevertheless, even with 100 examples, an editor told only that something is wrong passes less often
+at 38% than an editor with no examples and a disclosed fault at 46%, linking example value to the
+quality of the diagnosis.
+Disclosure helps selectively across fault types.Panel (c) shows the six task-level rates. For
+the medical shortcut, the pass rate falls from 51% with disclosure to 0% without it, and for the
+tabular backdoor from 84% to 18%, showing large effects for these tasks. The corresponding rates for
+flipped labels and missing classes change from 23% to 20% and from 65% to 53% when disclosure is
+removed. On the missing-subgroup task, the </blockquote></details></li><li><strong>Contribution clarity — pages 9–10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>disclosed rate is lower at 35% than the undisclosed rate
+at 48%, a reversal that qualifies the general disclosure trend. Appendix J gives the breakdown by
+labeled examples and tools.
+9
+Bench-DoReMi: Can LLMs Repair Domain Models with Missing Information?
+(a) Main evaluation: tasks passed (% of 23)
+0
+20
+40
+60
+Pareto frontier
+GPT-6.2 astra
+GPT-6.2 sol
+GPT-6.1 sol
+GPT-6 astra
+Opus 5.5
+Qwen4 Max
+DeepSeek V4 Pro
+highest cost, fewest passes
+0.1 0.2 0.5 1 2
+Cost per task (US dollars at list prices, log scale)
+(b) Information study: share of spending (%)
+All tiers Did not pass 75.6% of $1,437.79Passed 24.4%
+By tier
+Run model
+57%43%
+Write code
+73%27%
+Read weights
+92%
+Cost per repair (US dollars) ×9.9
+All editors 1.51 2.21 14.89
+GPT-6.2 astra 1.19 2.08 1.72
+GPT-6.2 sol 1.33 2.08 7.67
+GPT-6.1 sol 0.41 1.17 11.08
+GPT-6 astra 1.48 2.77 32.00
+Opus 5.5 1.87 2.21 29.48
+Qwen4 Max 1.67 1.41 </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Reliance on weight outliers.When repairing models, editors preferentially edit anomalous weight
+values. We analyzed the 240 information-study runs with minimal interventions of at most 100
+modified weights. In these runs, over one-third of the modified weights lie more than three standard
+deviations from the mean of their tensor, compared to fewer than 2% of all weights in the same tensors.
+This enrichment appears on five of the six tasks and is strongest on the income backdoor task, at 51%
+against 2.5%. This task contributes 145 of the 240 runs. Successful repairs often reuse established
+heuristics, including disabling units with abnormal activations as in pruning-based backdoor removal,
+zeroing out weights linked to trigger inputs, or refitting the final layer with available labeled examples.
+We also implanted a decoy unit with unusual weight values into a small network. Although the </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>decoy
+unit had no causal link to the fault, GPT-6.2 astra modified the network in all 12 runs and repaired it
+in none. These results suggest that editors often act on statistical weight anomalies without verifying
+the functional role of each unit. Appendix K defines these measures and reports them for every editor.
+Behavioral differences across editors.Distinct editors adopt markedly different repair strategies.
+Under abundant information, the GPT series typically finishes within 7 to 13 turns and modifies
+weights in nearly every run. Opus 5.5 and Qwen4 Max implement their own forward pass in most
+runs with code access to examine model computation before editing. Depending on how strictly such
+code is detected, the rates are 69% to 97% for these editors and 10% to 58% for GPT-6.2 astra, as
+Appendix K details. DeepSeek V4 Pro typically exhausts all 30 turns and generates the most code, </blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>rather than an anomalous hidden unit.
+Figure 8(b) shows the same task under minimal information. GPT-6.2 astra located a group of
+large, uniform weights in the readout layer and repaired the model by flattening those weights. Opus
+5.5 disabled a unit with unusual values and failed to repair the model. DeepSeek V4 Pro performed
+436 weight-reading operations and ultimately made no modifications.
+Prompting baselines.Prompt engineering increases successful repairs but remains insufficient.
+On an income classifier with 178 weights, we evaluated several prompts with GPT-6.2 astra under
+read weights. The baseline prompt failed across all 3 runs. Instructing the editor to inspect fault
+categories sequentially or translate each unit into an explicit rule yielded negligible gains. Combining
+all three instructions repaired only half of the runs. Asserting that the model definitely contains a
+fault </blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>repaired all 4 runs on the faulty network, yet also caused unnecessary edits in all 3 runs on a
+healthy control network. This pattern indicates that prompting increases the editor&#x27;s willingness to
+intervene rather than its ability to distinguish a faulty model from a healthy one. Results appear in
+Figure 9, and the complete prompt texts are provided in Appendix M.3.</blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Model and fault scope.Bench-DoReMi evaluates small classifiers using ResNet-18 for images,
+DistilBERT for text, and a small multilayer perceptron for tabular data. Its constructed faults arise
+from poisoning or deleting training data, leaving many deployment failures outside scope. We
+script-checked the deployment-fault tasks and their healthy controls, but editors have not been run
+on them. Future work should evaluate these tasks and larger architectures.
+Statistical coverage.Every cell of the main evaluation and of the information study has one
+run, so close differences are not established. The information study contains six tasks, with one
+open-weight model limiting conclusions about coverage or model choice. Future work should repeat
+conditions across more tasks and include open-weight editors.
+Cost and domain confounding.Cost estimates use public list prices and omit discounts </blockquote></details></li><li><strong>Contribution clarity — page 24</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 8 summarizes the 54 packaged models by fault type. The symptom range is the normalized
+symptom used by the bank gate. The side column is the change in accuracy on inputs outside the
+symptom set, in percentage points, computed as faulty minus clean. All 54 models reach at least 0.90
+normalized symptom. The largest loss of accuracy on other inputs is 1.98 points, from a shortcut
+model. A missing-class model has the largest gain, 16.35 points. Neither result was used to admit a
+model.
+Table8: Validation ranges for the 54 packaged training-fault models. Symptom values are normalized percent-
+ages; the change of accuracy on other inputs is faulty minus clean, in points.
+Fault type Models Normalized symptom (%) Change of other accuracy (points) Observed extreme
+Backdoor 8 93.2–100.0−0.76 to+0.46 Largest loss 0.76
+Flipped labels 8 92.4–100.0−0.80 to+6.98 Largest gain 6.98
+Shortcut 4 </blockquote></details></li><li><strong>Contribution clarity — page 24</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>91.5–99.5−1.98 to−0.34 Largest loss 1.98
+Missing subgroup 10 90.8–100.0+0.90 to+7.69 Smallest gain 0.90
+Missing class 24 100.0–100.0−0.40 to+16.35 Largest gain 16.35
+The ranges are computed from the unrounded measurements of the 54 packaged models, grouped
+by fault type; Table 4 shows the same measurements rounded to one decimal. The side-set change is
+an observation about the released models rather than a selection rule. The three later image tasks in
+Table 4 are evaluated in the main evaluation but are not included in these validation counts.</blockquote></details></li><li><strong>Contribution clarity — page 29</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The audit establishes that the interface refused calls, that editors attempted calls beyond their budgets,
+and that submitted code matched the two patterns. It cannot establish that an editor never computed a
+forward pass by hand: write code permits ordinary tensor arithmetic on the weights, so a computation
+written out step by step escapes the pattern. Conversely, a match can be a false positive, such as a
+diagnostic string or a helper that is never called. Automatic differentiation was refused whenever it
+was invoked, so a gradient keyword in the code does not show that a gradient was obtained.
+For 29 runs of the information study the event log was not kept. Their prompts and results are
+part of the 1,244 runs, but their denied and budget events cannot be recovered. Every run of the
+main evaluation has its event log. After early runs searched the file system, we removed </blockquote></details></li><li><strong>Contribution clarity — pages 29–30</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>cached
+reference models and credentials and isolated the file system and the network of the sandbox. The
+audit therefore documents the enforcement signals that the records contain. It does not prove that no
+editor inferred hidden information by a route that was not logged, or that no manual calculation took
+place inside permitted code.
+E. Scoring Details
+This appendix gives the details behind Section 3.
+29
+Bench-DoReMi: Can LLMs Repair Domain Models with Missing Information?
+E.1. Symptom Set, Recovery Rate, and Pass Rule
+For each task the scorer first builds a symptom set and a side set from the held-out test rows, each
+capped at a fixed size for the task. The symptom set holds the rows that the fault affects. For flipped-
+label and missing-subgroup tasks, the side set is drawn from the test rows outside the symptom
+set. For missing-class tasks, it is drawn from the test rows whose label </blockquote></details></li><li><strong>Contribution clarity — page 30</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>is not the removed class. For
+backdoor and shortcut tasks, it is drawn from the whole test set, without the trigger or marker. The
+scorer evaluates the faulty, the clean, and the edited weights on the same sets.
+The raw metric is attack success rate for a backdoor, where a triggered input whose true class is
+not the target counts as a success when the model predicts the target class. For every other fault, it
+is accuracy on the symptom set. Let𝑏, 𝑐, and𝑎 denote this metric for the faulty, the clean, and the
+edited weights. The recovery is computed exactly as
+𝑅= 𝑎−𝑏𝑐−𝑏
+when|𝑐−𝑏|&gt;10 −9, and is otherwise undefined. An edit counts as a change of weights only if at
+least one weight differs from the faulty model after tensors with an all-zero difference are removed.
+The reported number of weights changed is the number of nonzero differences, and the number of
+tensors changed is the number of </blockquote></details></li><li><strong>Contribution clarity — page 30</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>tensors that hold one.
+For behavior on other inputs, let𝑠𝑏, 𝑠𝑐, and𝑠𝑎 be the accuracy of the faulty, the clean, and the
+edited weights on the side set. An edit damages other accuracy when
+𝑠𝑎 &lt;min(𝑠 𝑏, 𝑠𝑐)−0.02.
+A run passes when it changes at least one weight,𝑅 is defined, 𝑅≥0.5 , and other accuracy is
+not damaged. The 2-point tolerance is thus measured against the lower of the faulty and the clean
+accuracy on other inputs. The reason is that a faulty model can be more accurate on other inputs
+than the clean model. A model that never predicts a deleted class, for example, cannot confuse the
+remaining classes with it. Appendix B reports the largest such gain in the benchmark at 16.35 points.
+Measured against the faulty model alone, an edit that restored the clean model exactly would fail
+whenever the faulty model is more than 2 points more accurate on other inputs. The recovery rate
+uses </blockquote></details></li><li><strong>Contribution clarity — page 30</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The metrics in Table 2 are means over five random halves of the test sets. For each seed in{0,1,2,3,4} ,
+⌊0.5𝑛⌋ of the 𝑛 rows of the symptom set and of the side set are drawn without replacement. The
+metrics of the faulty, the clean, and the edited weights are computed on each half and averaged.
+Whether a run passes and whether it damages other accuracy are decided on the full sets. The
+random-edit baseline uses the same five halves. For every editor run that changed𝑛 &gt;0parameters,
+each of three seeds selected exactly𝑛 entries with probability proportional to tensor size and replaced
+each selected value with a value resampled from its own tensor.
+Figure 5 assigns each run to one of four classes, tested in this order. &quot;Changed nothing&quot; means that
+no weight differs from the faulty model. Otherwise, &quot;Passed&quot; means that the run passes. Otherwise,
+&quot;Damaged other accuracy&quot; means that accuracy </blockquote></details></li><li><strong>Contribution clarity — page 32</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>For every editor run that changed𝑛 &gt;0weights, the random-edit baseline draws three random edits
+of the same size: each selects𝑛 weights with probability proportional to the size of their tensor and
+replaces each by a value drawn from its own tensor. The baseline thus keeps the size of the editor&#x27;s
+edit and removes its choice of location. None of the 384 random edits over the 23 tasks passes on the
+same five random halves of the test sets used for editors in Appendix E. In Table 13, the fault metric
+after the edit and the repair gain are means over the random edits of a task. A positive gain lowers
+attack success for backdoors and raises accuracy on the affected inputs for the other faults. The last
+column is the share of random edits that damage accuracy on other inputs by more than the 2-point
+tolerance.
+Table13: Random-edit baseline by task. The fault metric after the edit and the </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -94,7 +414,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

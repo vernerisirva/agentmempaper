@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>PMMC: Prospective Multimodal Memory Compilation for Long-Term LVLM Agents</h1>
           <p class="hero-copy">Jingyu Sun, Yan Lin, Yuyang Xue, Yifan Wang, Zhengtao Yao, Rui Qian, Zefeng Xu, Jiachen Li, Xianyang Liu, Jiancheng Pan, Jingyuan Sun, Syed Murtuza Baker, Hongpeng Zhou</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,436 @@
             <p>Long-term memory is essential for LVLM agents to maintain consistency and integrate information across extended multimodal interactions. Existing agent memory systems, however, often reduce visual experiences into textual summaries or rely on static retrieve-then-reason pipelines, which are inefficient at query time...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not been assessed under the manuscript evidence gate.</p>
-      <p>Legacy assessment retained; manuscript review is required before promotion.</p>
+      <h2>Passed AI screen</h2>
+      <p>The manuscript presents a novel, well-scoped contribution to multimodal conversational memory systems with sound technical formulation, thorough multi-model benchmarking, and rigorous ablations.</p>
+      <p>The authors identify limitations regarding prospective-question bank coverage, routing bottlenecks, and elevated consolidation write-time token costs, indicating the framework is most beneficial when memories are queried repeatedly.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: partial_full_text.</p>
-        <p>Assessor: deterministic. Assessment version: quality-v1. Gate: not assessed.</p>
-        <p>Assessed: 2026-08-08T07:18:23+00:00.</p>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-21T11:54:00.196693+00:00.</p>
+        <p>Coverage: 35923 of 35923 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Long-term memory is essential for LVLM agents to maintain
+consistency and integrate information across extended multi-
+modalinteractions.Existingagentmemorysystems,however,
+often reduce visual experiences into textual summaries or
+rely on static retrieve-then-reason pipelines, which are ineffi-
+cient at query time and brittle when questions require image-
+text binding, temporal updates, or visual details. We propose
+Prospective Multimodal Memory Compilation, a framework
+that shifts part of the memory reasoning process from query
+timetomemoryconsolidationtime.Givenaccumulatedmulti-
+modalinteractions,aQuestionerpredictsfuturequestioncan-
+didates,aPlannercompilesquestion-conditionedmultimodal
+memoryprograms,andaDoubterverifieswhethertheplanned
+evidence path can support the predicted answer. The verified
+question-program pairs form a structured question bank for
+efficient query-time routing </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>cache.
+Across MEMLENS and Mem-Gallery with four LVLM
+backbones, PMMC ranks first in six of eight configurations
+and improves the overall macro-average Harmonized Judge
+scoreby3.2pointsoverthestrongestbaseline(Table1).Our
+contributions are threefold:
+•We formulateprospective multimodal memory compila-
+tion, moving question-conditioned access planning from
+query time to memory-consolidation time while preserv-
+ing source-grounded answering.
+•We introduce a Questioner–Planner–Doubter framework
+that compiles and execution-validates typed multimodal
+memoryprograms,withonlinefallbackwhenprospective
+coverage is insufficient.
+•WeevaluatePMMCagainstlong-context,fixed-retrieval,
+and multimodal agent-memory baselines, and analyze
+self-feedback, dynamic planning, raw-image access, and
+write–query cost trade-offs.</blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Prospective Multimodal Memory Compilation (PMMC)
+shifts part of memory access planning from query time to
+memory consolidation time. Given the multimodal history
+accumulated so far, PMMC generates plausible future in-
+formation needs, compiles each into an executable memory
+program, and verifies the program through actual execution.
+The accepted question–program pairs form a runtime Ques-
+tion Bank. When a real query arrives, PMMC retrieves and
+executesacompiledprogramoverthecurrentlyvisiblemem-
+ory; uncertain routes or insufficient evidence invoke multi-
+modal RAG fallback (Lewis et al. 2020).
+Problem Formulation
+Let the multimodal interaction history beH=
+{m1, . . . , mN }, where
+mi = (xi,I i, ci, si, ℓi, bi, µi),
+H≤t ={m i ∈ H |bi ≤t}. (1)
+Here,x i is conversational text,Ii denotes associated source
+images,c i is an optional caption,si andℓ i denote session
+and temporal order,bi is </blockquote></details></li><li><strong>Contribution clarity — pages 2–3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the boundary at which the memory
+becomesavailable,andµ istoresmetadata.Captionsandem-
+beddings serve only as auxiliary indices; original utterances
+and images remain the canonical evidence.
+At consolidation boundaryt, every PMMC component is
+restricted toH ≤t within the same conversation and dataset
+Figure2:OverviewofPMMC.Duringconsolidation,aQuestionergeneratessource-groundedprospectivequestions,aPlanner
+compiles typed memory programs, and a Doubter verifies them through execution and bounded revision. Compiler-private
+provisional answers and source support are removed before accepted question–program pairs enter the runtime Question Bank.
+At query time, PMMC routes the incoming query to a frozen program, re-executes it over the currently visible memory, and
+answersfromtherecoveredsourceevidence.FailedroutingorreadinesschecksinvokemultimodalRAGfallback;noQuestioner,
+Planner, or Doubter </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>call occurs online.
+snapshot. Benchmark queries, reference answers, annotated
+clues,andevaluator-sideevidenceareexcluded.PMMCcon-
+structsaQuestionBankB t containingprospectivequestions
+and verified access programs, rather than cached responses.
+Prospective Question and Program Compilation
+For each newly consolidated anchor, PMMC constructs a
+bounded compilation unitU t from the anchor and earlier
+supportingmemories.Supportisselectedfromcomplemen-
+tary relations, including temporal proximity, lexical or en-
+tity overlap, shared images, and profile or preference links,
+subject to text and image budgets. A deterministic analyzer
+further identifies evidence opportunitiesΩt, such as visual
+attributes, image–text bindings, temporal updates, conflicts,
+andmulti-evidencerelations.Onlytemporaryaliasesforvis-
+ible text spans and images are exposed to the model.
+Conditioned on(U t,Ω t), the </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Questioner generates a
+boundedsetofcanonicalprospectivequestions,paraphrases,
+and source-support claims:
+eQt =Q θ(Ut,Ω t).(2)
+The compiler validates grounding and cutoff consistency,
+removes duplicates and previously observed questions, and
+derives each candidate&#x27;s question type, reasoning mode, re-
+quired modalities, and minimum evidence multiplicity. It
+also constructs a provisional answerbaj and source support
+bEj exclusively from the cited visible memories. These fields
+arecompiler-privateandareneverobtainedfrombenchmark
+annotations.
+For candidatebqj, the compiler constructs a requirement
+contractR j specifying the modalities, capabilities, and ev-
+idence multiplicity required for answering it. The Planner
+observes(bqj, Rj)and typed revision directives, but notbaj,
+bEj, source identifiers, or benchmark labels. At refinement
+roundr, it selects a constrained strategy that is </blockquote></details></li><li><strong>Contribution clarity — pages 3–4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>deterministi-
+cally lowered into a typed program:
+z(r)j =P ϕ(bqj, Rj,∆ (r−1)j ),
+π(r)j = Lower(z(r)j , Rj) = [o(r)j,1 , . . . , o(r)j,Lj ]. (3)
+Programsdrawfromafrozenkerneloflexicalanddensetext
+retrieval,cross-modalimage retrieval,image–textandlocal-
+contextexpansion,temporalexpansion,raw-imagematerial-
+ization,andevidence-controloperators.Thelowererenforces
+boundedlength,typedacyclicdataflow,registeredoperators,
+and valid prospective lineage; arbitrary code, SQL, paths,
+and unrestricted tool calls are disallowed.
+Method GPT-5-mini Claude Haiku 4.5 Qwen3.5-9B Qwen3.5-27B Macro Average
+ML MG ML MG ML MG ML MG ML Avg. MG Avg. Overall
+Full-Ctx-Caption 39.7 37.5 35.6 37.2 47.8 36.4 51.4 41.2 43.6 38.1 40.9
+Full-Ctx-Raw 36.3 33.5 32.7 34.5 46.4 32.5 47.7 39.6 40.8 35.0 37.9
+Caption-Text RAG45.647.4 39.8 36.658.453.2 48.7 44.2 48.1 45.4 46.7
+Contrastive MM-RAG 38.8 36.2 37.6 39.4 41.7 39.6 </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>47.3 45.8 41.4 40.3 40.8
+Native MM-RAG 34.3 29.6 37.4 34.6 44.5 44.3 49.6 51.2 41.5 39.9 40.7
+M3-Agent 19.5 18.4 17.2 17.8 16.6 17.8 20.6 21.4 18.5 18.9 18.7
+M2A 15.4 14.2 16.7 18.6 14.5 17.6 18.3 19.6 16.2 17.5 16.9
+PMMC (Ours)44.3 48.6 42.5 39.756.2 57.8 58.6 51.4 50.4 49.4 49.9
+Table1:HarmonizedJudgescores(HJ,0–100;higherisbetter)ontheprimarygenerativeevidence-recoverysplitsofMEMLENS
+(ML,N= 699)andMem-Gallery(MG,N= 1,446)acrossfouranswerbackbones.MLAvg.andMGAvg.aremacro-averages
+over the four backbones, and Overall is the macro-average over all eight backbone–benchmark settings. Best results in each
+column are inbold, and second-best results are underlined.
+Execution-Grounded Verification
+PMMC verifies each initial or revised program using the
+same operator kernel employed online:
+(T (r)j , E(r)j ) = Exec π(r)j ,H ≤t;bqj ,(4)
+whereT (r)j is the execution trace andE(r)j is the </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>retrieved
+typed evidence. A program is structurally ready only if it
+executes successfully, returns non-empty evidence, reaches
+all required modalities and capabilities, and satisfies the re-
+quired source multiplicity:
+Ready(E, T;R) = ExecOK(T)∧ |E|&gt;0
+∧ Mreq(R)⊆ M(E)
+∧ Kreq(R)⊆ K(T)
+∧N(E)≥g(R).
+(5)
+Thisexecution-guidedcheckpreventsaplausibletextualplan
+frombeing acceptedwhenitsactual evidencepathisinvalid
+(Wang et al. 2018).
+The Doubter evaluates the prospective question, provi-
+sional answer, private source support, program, trace, and
+retrievedevidence.Itreturnspass,revise,orreject.Revisable
+failures are translated into typed directives, such as adding
+visual retrieval, expanding temporal context, materializing
+the original image, or increasing bounded retrieval depth.
+The Planner receives these directives without access to the
+privateanswerorsourceidentifiers,andtherevisedprogram
+is </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>executed again for at mostrmax transitions. Thus, unlike
+unconstrained self-refinement (Madaan et al. 2023; Shinn
+et al. 2023), every PMMC revision is tied to an observed
+execution failure and a non-overridable readiness check.
+The runtime Question Bank retains only the canonical
+question, paraphrases, safe type and modality metadata, re-
+quirement contract, earliest passing program, and version
+information. Provisional answers, private source support,
+Plannerrationales,andDoubterfeedbackareremoved.Con-
+sequently, the Question Bank specifieshowmemory should
+be accessed but cannot directly provide an answer.
+Online Routing and Answering
+For a real queryqwith optional imagesI q at boundary
+tq, PMMC first filters Question Bank entries by conversa-
+tion, snapshot, and cutoff compatibility. It then ranks candi-
+datesthroughlexical,dense-text,and,whenqueryimagesare
+present, multimodal </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>matching. The rankings are combined
+usingweightedreciprocal-rankfusion(Cormack,Clarke,and
+Buettcher2009),andacompiledrouteisacceptedonlywhen
+bothitsconfidenceandtop-twomarginpassfixedthresholds.
+The selected program is validated and re-executed over
+H≤tq. The incoming query determines which program is
+selected but does not trigger replanning. Importantly, the
+programfreezesanaccessstrategyanditsretrievalrepresen-
+tations,notafixedsetofevidenceidentifiers.Itcantherefore
+retrieve valid memories that became visible after its compi-
+lation.
+A gold-free readiness check applies Eq. 5 without the
+provisional answer or private source support. If the check
+passes, the retrieved references are materialized as original
+dialogue text, captions, conversational context, and source
+images. The answer LVLM receives the actual query, its
+query images, and only this program-emitted evidence:
+A(q) </blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>=
+
+
+
+G(q,I q,
+Materialize(Eq)),
+if routing and readiness pass,
+GMMRAG(q,I q,
+H≤tq
 
-        <ul><li>The contribution is stated explicitly. — page 1</li><li>The available text identifies data or a benchmark used by the work. — page 2</li><li>A baseline or comparison system is described. — page 5</li><li>Quantitative evaluation signals were detected. — page 5</li></ul>
+,
+otherwise.
+(6)
+The provisional answerbaj is never included in the answer
+prompt.Missingorambiguousroutes,invalidprograms,exe-
+cutionfailures,andinsufficientevidencealltriggertheNative
+Multimodal-RAG fallback.
+PMMC therefore removes Questioner, Planner, Doubter,
+and iterative access planning from the online critical path.
+For a compiled state servingnfuture queries, we report the
+amortized cost
+C PMMC(n) = Ccompilen +C online,(7)
+Variant HJ↑F1↑Ev.R↑Img.H↑Prog.↑QTok↓WTok↓</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>ML MG
+PMMC (full) 56.2 57.8 49.3 73.0 69.4 92.13.2 31.8
+w/o Doubter 53.4 54.6 46.5 67.8 64.8 82.7 3.818.7
+w/o Dynamic Planner 51.8 52.6 44.8 64.7 58.8 76.9 4.2 25.9
+w/o Raw-Image Access 53.9 52.9 46.2 68.6 0.0 84.62.729.4
+Table 2: Ablation results with Qwen3.5-9B on MEMLENS (ML) and Mem-Gallery (MG). HJ is reported separately for the
+two benchmarks, whereas F1, prompt evidence recall (Ev.R), raw-image evidence hit (Img.H), and program success (Prog.) are
+macro-averaged across them. Img.H is evaluated only on queries requiring visual evidence. QTok denotes average query-time
+modeltokensperqueryandWTokdenotesaveragewrite-timemodeltokenspercompilationunit,bothinthousands.Allquality
+and success metrics are on a0–100scale. Higher is better except for QTok and WTok.
+GPT-5-mini
+ML
+GPT-5-mini
+MG
+Claude
+ML
+Claude
+MG
+Qwen3.5-9B
+ML
+Qwen3.5-9B
+MG
+Qwen3.5-27B
+ML
+Qwen3.5-27B
+MG
+20 30 40 50 </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Datasets and Evaluation
+WeevaluatePMMContwobenchmarksformultimodallong-
+term conversational memory.MemLenscontains 789 ques-
+tionscoveringinformationextraction,multi-sessionandtem-
+poralreasoning,knowledgeupdates,andanswerrefusalover
+interleaved textual and visual histories (Ren et al. 2026).
+We use its 32K setting and exclude the 90 answer-refusal
+instances, yielding 699 answerable queries.Mem-Gallery
+contains1,711questionsacross20extendedmultimodalhis-
+tories and evaluates factual retrieval, visual search and rea-
+soning,test-timelearning,temporalandmulti-entityreason-
+ing, knowledge revision, conflict detection, and answer re-
+fusal (Bei et al. 2026). Excluding the 81 conflict-detection
+and184answer-refusalinstancesleaves1,446queriesforour
+primary generative evidence-recovery evaluation. All meth-
+ods within a reported comparison use identical query iden-
+tifiers and may access only </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>memories preceding the query-
+specificcutoff;referenceanswersandannotatedevidenceare
+available only to the offline evaluator.
+We compare against seven baselines: two long-context
+variants using either captions or original images; Caption-
+Text RAG, Contrastive Multimodal RAG, and Native Multi-
+modalRAG;andbenchmarkadaptationsofM3-Agent(Long
+etal.2025)andM2A(Fengetal.2026).Wereportamethod-
+blind Harmonized Judge score in{0,0.5,1}together with
+normalized exact match, token-level F1, and BLEU-1 (Ra-
+jpurkar et al. 2016; Papineni et al. 2002). Retrieval quality
+is measured using evidence Recall/Hit@K, visual evidence
+hit,andmulti-evidencecompleteness.PMMCisfurthereval-
+uated by Question-Bank Coverage@K, program success,
+fallbackrate,query-timetokensandlatency,write-timeover-
+head, and amortized cost.
+Implementation Details
+We evaluate GPT-5-mini and Claude Haiku 4.5 as closed-
+source </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>backbones, and Qwen3.5-9B and Qwen3.5-27B as
+open-weightbackbones.Withineachcondition,PMMCuses
+thesamebackbonefortheQuestioner,Planner,Doubter,and
+answer generator, with separate role prompts and structured
+output schemas. GPT-5-mini serves as the fixed method-
+blind judge for all methods and backbones. Caption-Text
+RAG uses Qwen3-Embedding-8B, Contrastive Multimodal
+RAG uses SigLIP2-So400M, and Native Multimodal RAG
+usesQwen3-VL-Embedding-8B(Zhangetal.2025;Tschan-
+nen et al. 2025; Li et al. 2026). All embeddings areℓ2-
+normalized and compared using exact cosine similarity.
+All final-answer calls use a 32,768-token context budget
+with at most 1,024 output tokens. The RAG baselines con-
+struct session-bounded windows of at most 512 text tokens
+and four images, retain the top 50 results for retrieval evalu-
+ation,andprovidethetopfivewindowstotheanswermodel.</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>and M2A, wherenis the number of future queries served by one compiled memory state.
+Costs are measured in thousands of model tokens.
+PMMCusesaprospective-questionbudgetofb= 8,atmost
+two Planner–Doubter refinement transitions, and programs
+of no more than eight operators. Question-Bank routes are
+fused using reciprocal-rank fusion withκ= 60and are ac-
+ceptedatconfidenceα route = 0.60withatop-twomarginof
+δ= 0.05;otherwisePMMCfallsbacktoNativeMultimodal
+RAG. Temperature is set to zero where supported. Open-
+weight models are served in bfloat16 with vLLM (Kwon
+et al. 2023) on NVIDIA H100 80GB GPUs.
+Empirical Results
+AsshowninTable1,PMMCachievesthehighestscoreinsix
+of the eight backbone–benchmark settings and ranks second
+intheremainingtwo.Averagedacrossthefourbackbones,it
+reaches50.4onMEMLENSand49.4onMem-Gallery,out-
+performing the strongest baseline on average, </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Caption-Text
+RAG,by2.3and4.0points,respectively;itsoverallaverageis
+49.9, compared with 46.7 for the strongest baseline. PMMC
+ranks first on Mem-Gallery with every backbone, while on
+MEMLENS it leads with Claude Haiku 4.5 and Qwen3.5-
+27BandremainssecondwithGPT-5-miniandQwen3.5-9B,
+indicatingthatitsgainsarenottiedtoasinglemodelfamily.
+Figure3visualizesthesetrendsusingrepresentativebase-
+lines from the main comparison families. The radar chart
+shows that PMMC encloses the broadest overall profile
+across the eight backbone–benchmark settings, reflecting its
+consistently strong performance rather than gains concen-
+trated in a single condition. Compared with Caption-Text
+RAG,PMMCisslightlyweakeronGPT-5-mini/MEMLENS
+and Qwen3.5-9B/MEMLENS, but clearly stronger on all
+four Mem-Gallery settings and substantially stronger on
+Qwen3.5-27B/MEMLENS. Full-Ctx-Caption remains com-
+petitive in a few </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table2showsthatallthreecomponentscontributetoPMMC.
+Removing the Doubter reduces the HJ score by 2.8 points
+on MEMLENS and 3.2 points on Mem-Gallery, while de-
+creasing program success from 92.1 to 82.7; although this
+saves approximately 41% of write-time tokens, the less reli-
+able programs require more online computation. Replacing
+the question-conditioned Planner with a fixed retrieval plan
+causes the largest overall degradation, reducing evidence re-
+callby8.3points,raw-imagehitby10.6points,andprogram
+success by 15.2 points. This result supports dynamically
+compilingdifferentaccessstrategiesfordifferentprospective
+questions rather than applying one retrieval policy univer-
+sally. Finally, removing raw-image access lowers HJ by 2.3
+pointsonMEMLENSbutby4.9pointsonthemorevisually
+intensive Mem-Gallery, despite reducing query-time tokens
+by 15.6%. Thus, captions and textual indices </blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>cannot fully
+replace access to original visual evidence. Overall, PMMC
+obtains the strongest answer quality and execution reliabil-
+ity at the intended cost of additional memory-consolidation
+Setting HJ↑Prog.↑FB↓QTok↓WTok↓
+r= 0(no refinement) 54.0 82.7 22.4 3.818.7
+r= 155.9 89.1 16.7 3.4 25.4
+r= 2(deployed)57.0 92.1 12.6 3.2 31.8
+r= 3(analysis only)57.2 92.7 12.2 3.138.5
+Table3:EffectofthemaximumnumberofPlanner–Doubter
+refinement transitions under Qwen3.5-9B. HJ is macro-
+averaged over MEMLENS and Mem-Gallery. Prog. is the
+percentage of selected programs that execute successfully
+and pass the gold-free readiness check, and FB is the query-
+time fallback rate. QTok and WTok denote average query-
+time model tokens per query and write-time model tokens
+per compilation unit, respectively, in thousands. The bold
+row label marks the deployed setting; bold values are the
+best in each </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>column.
+computation.
+Effect of Self-Feedback Rounds
+Table3andFigure4showthatexecution-groundedfeedback
+improves both program reliability and online efficiency. In-
+creasing the refinement limit fromr= 0tor= 2raises the
+averageHJscorefrom54.0to57.0andprogramsuccessfrom
+82.7% to 92.1%, while reducing fallback by 9.8 points and
+query-timetokensby15.8%.Athirdtransitionprovidesonly
+a further 0.2 HJ points and 0.6 program-success points, but
+increases write-time tokens by 21.1% relative tor= 2; we
+therefore deployr= 2. This operating point also lies above
+and to the left of the competitive fixed-retrieval baselines in
+Figure 4(a). Although PMMC incurs the largest initial con-
+solidation cost, its lower online cost recovers the overhead
+after approximately two queries relative to M3-Agent and
+M2A, twelve relative to Native MM-RAG, and eighteen rel-
+ative to Caption-Text RAG. These results </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>support bounded
+self-feedbackasafavorablequality–costtrade-offforrepeat-
+edly accessed long-term memory.
+Question Bank Coverage
+Table 4 shows that the prospective Question Bank covers
+a substantial, but not exhaustive, portion of future infor-
+mation needs. Macro-averaged evidence coverage increases
+from 55.0% atK= 1to 82.1% atK= 5, while semantic
+matching rises from 48.3% to 75.2%. The 6.9-point gap be-
+tween Cover@5 and Match@5 indicates that some relevant
+evidenceprogramsarealreadypresentinthebankbutarenot
+ranked under a sufficiently compatible prospective question,
+making routing—rather than question generation alone—an
+important remaining bottleneck. Oracle candidate selection
+reaches an HJ score of 65.4, 8.4 points above the deployed
+PMMC average of 57.0, revealing additional headroom in
+candidate ranking, program selection, and downstream an-
+swering. Nevertheless, only 12.6% of </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>queries invoke fall-
+back,suggestingthattheQuestionBankhandlesmostqueries
+directlyratherthansucceedingthroughfrequentrecoveryby
+multimodal RAG.
+Metric MEMLENS Mem-Gallery Macro Avg.
+QBank-Cover@1 52.1 57.8 55.0
+QBank-Cover@3 70.8 76.2 73.5
+QBank-Cover@5 79.6 84.5 82.1
+QBank-Match@1 45.7 50.9 48.3
+QBank-Match@3 63.4 69.7 66.6
+QBank-Match@5 71.9 78.4 75.2
+Oracle-QBank HJ 63.8 66.9 65.4
+Fallback Rate 14.6 10.6 12.6
+Table 4: Question-Bank coverage and routing diagnostics
+under Qwen3.5-9B. Cover@Kis the percentage of queries
+whoserequiredsourcegroupsarefullycoveredbytheunion
+of the top-KQuestion-Bank candidates. Match@Kindi-
+cates that at least one of the top-Kcandidates expresses an
+information need sufficient to answer the real query. Ora-
+cle HJ uses evaluator-side evidence labels only to select the
+most appropriate compiled candidate, after which the same
+frozen program and answer model </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We introducedProspective Multimodal Memory Com-
+pilation (PMMC), a framework that reframes multimodal
+long-term memory as a prospective compilation problem
+rather than relying exclusively on query-time retrieval.
+During memory consolidation, PMMC generates source-
+grounded prospective questions, compiles them into typed
+multimodal memory programs, and verifies their evidence
+paths through execution-grounded Planner–Doubter refine-
+ment. The resulting Question Bank stores verified access
+strategies rather than predicted answers; at query time, the
+selected program is re-executed over the currently visible
+memory, with native multimodal RAG retained as a fall-
+back.AcrossMEMLENSandMem-GallerywithfourLVLM
+backbones,PMMCranksfirstinsixofeightsettingsandim-
+proves the overall macro-average Harmonized Judge score
+from 46.7 to 49.9 over the strongest baseline. These results
+demonstrate that </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>moving adaptive memory-access planning
+to consolidation time can provide more robust performance
+across heterogeneous multimodal information needs while
+reducing dependence on repeated online planning. PMMC
+remains limited by prospective-question coverage and ad-
+ditional write-time computation, making its benefits most
+pronounced when consolidated memories are accessed re-
+peatedly.FutureworkmayexplorecontinualQuestion-Bank
+maintenance, learned program policies, and extension to
+richer modalities and interactive environments.</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>

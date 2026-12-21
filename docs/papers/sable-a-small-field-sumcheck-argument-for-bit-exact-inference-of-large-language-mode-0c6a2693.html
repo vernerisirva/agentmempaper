@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>Sable: A Small-Field Sumcheck Argument for Bit-Exact Inference of Large Language Models</h1>
           <p class="hero-copy">Tomer Solberg</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,336 @@
             <p>We present Sable, an argument system and single-GPU prover for the statement that a committed, integer-quantized transformer produced a given token sequence from a given prompt, bit for bit. Sable fixes an integer function F_O with no floating-point step, in which every rounding, normalization, softmax and sampling...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The work presents a substantial, well-scoped, and meticulously validated cryptographic protocol for verifiable inference on modern large language models. The theoretical security proofs, extensive hardware benchmarks, and soundness bug/forgery tests provide rigorous evidence satisfying high scientific standards.</p>
+      <p>The authors clearly acknowledge that Sable currently produces auditor-level proofs without zero knowledge (leaking weights under multiple repeated openings), generates large proofs (106–477 MiB), and exhibits modest accuracy degradation relative to BF16 baselines due to integer quantization.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-21T11:48:06.128155+00:00.</p>
+        <p>Coverage: 182119 of 182119 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We present Sable, an argument system and single-GPU prover for the statement that a committed,
+integer-quantized transformer produced a given token sequence from a given prompt, bit for
+bit. Sable fixes an integer functionFO without any floating-point step, in which every rounding,
+normalization, softmax and sampling decision is determined by its inputs, and proves it with
+a constraint system whose relations provably never wrap modulo the 31-bit KoalaBear prime.
+Within onedomain, the proof batches zerochecks and the leaf layer of LogUp-GKR lookups
+into a single sumcheck. Lookups are split into chunks of fewer thanp lookups, which LogUp
+needs for soundness in a prime field. Every witness tensor and weight lives in one multilinear
+commitment, built from a rate-1/2Reed–Solomon code, BLAKE3 Merkle trees of mixed height,
+and a mixed-length BaseFold opening over the degree-8 extension. The </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>prover streams the model
+layer by layer in two passes, recomputes the witness where it would otherwise store it, and
+runs on one GPU with a device-resident Fiat–Shamir transcript and CUDA-graph replay of
+identical layers. On one NVIDIA RTX PRO 6000 Blackwell GPU, Sable proves all 64 layers of
+Qwen2.5-32B in 92.5s for one sequence of 4,096 tokens, 253s for four such sequences, and 398s for
+one sequence of 16,384 tokens. The same prover covers Qwen3-32B, which adds QK-norm, and
+the mixture-of-experts Qwen3-30B-A3B, proving 4,096 tokens in 121.8 and 84.7s. A proof takes
+41 to 50 times as long as computing the same tokens in our serving engine forFO, or 6.4 cents for
+a 4,096-token request at public GPU prices, and 40 to 64 times less time per parameter and token
+than zkLLM. The price of exactness is accuracy: on WikiText-2,FO&#x27;s greedy token matches the
+BF16 model&#x27;s at 86.3% of positions and </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>its perplexity is 8.3% higher; we trace about a third of
+this gap to the 8-bit queries and keys. On Qwen3, choosing per key-value group how the score
+exponent is split between queries and keys, which costs nothing in the proof, removes 53% of the
+perplexity gap of Qwen3-30B-A3B and 23% of that of Qwen3-32B, and on both modelsFO is
+within 1.6 points of BF16 on MMLU and 1.7 points on GSM8K. We reduce the work of the verifier,
+which a recursive compression must arithmetize, from17.8to4 .2million BLAKE3 compressions
+for a 4,096-token proof of the full model, and a verifier with a compiled core checks the proofs of
+all three models on one CPU core in19to56s. We also give a BLAKE3 circuit in the same proof
+system, whose constraint proof costs2.8µs per compression. In the random-oracle model and
+with proven proximity bounds, the interactive proof has round-by-round soundness </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>error2−103,
+counting a 30-bit proof of work on the queries. The proof is not zero-knowledge, so the system
+as built is meant for open-weight models and for verifiers, such as auditors, that can afford a
+proof of 106 to 477MiB. The prover, the verifier and the scripts behind every measurement are
+available under the MIT license athttps://github.com/moonmath-ai/Sable.
+Contents
+1 Introduction 4
+1.1 Contributions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+1
+arXiv:2611.14083v2  [cs.CR]  23 Nov 2026</blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>• An exact integer transformer(Section 5). We defineFO, an integer function for Qwen2-
+style decoder-only transformers, and extend it to the QK-norm and mixture-of-experts layers
+of Qwen3. Activations are 24-bit, matrix products take 8-bit inputs with power-of-two scales
+placed off the reduction axis, and attention and the MLP use fused rounding steps. Sampling,
+greedy or by inverse CDF, reads a seed derived from a client nonce. A deterministic program
+maps a BF16 checkpoint toFO.
+• A wrap-free constraint system over a 31-bit field(Section 6). Every gadget comes
+with integer bounds, under which the relation overFp is equivalent to the relation overZ
+4
+(Theorem 6.1). Every gadget also has exactly one satisfying output (Theorem 6.2). Range
+and table checks go through one tagged table of226 rows.
+• A streamed proof built from three primitives(Section 7). Adomainproves the zerocheck
+and the </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>leaf layer of the LogUp-GKR trees of a set of columns in one sumcheck (Theorem 7.1).
+Lookups are split into chunks of at most230 lookups, each with its own multiplicity column,
+and one GKR over the table proves all chunks at once (Theorem 7.2). Claims flow backward
+from the output to the embedding, so the prover makes two passes over the model and
+never holds more than one layer&#x27;s witness. All tensors and weights live in one multilinear
+commitment whose openings are batched across sizes and whose Merkle paths are shared
+across the tensors of a layer.
+• A single-GPU prover(Section 9). Sumcheck round kernels are generated per constraint
+program and run their first rounds on base-field tables. The Fiat–Shamir transcript runs on
+the GPU, one warp per BLAKE3 compression, so the prove pass has no host round trips. One
+middle layer&#x27;s prove pass is captured as a CUDA graph and replayed for the </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>other layers.Fp4
+products use one modular reduction per coordinate.
+• A verifier that a recursion can afford(Section 10). Public columns are evaluated in
+closed form, fixed tables are committed, final openings are recorded without being hashed
+into the transcript, and tensors share columns and Merkle paths. Together these steps cut
+the verifier&#x27;s hashing by4.2×, and the proof for 4,096 tokens from360to134.8MiB. We also
+build the first component of the recursive circuit: BLAKE3 compressions as rows of a domain,
+with a LogUp memory that wires the rows together.
+• Evaluation and analysis(Sections 8 and 11). We measure the prover on all 64 layers of
+Qwen2.5-32B and on Qwen3-32B and Qwen3-30B-A3B, relate its time to the inference it
+attests and to prior systems, measure what exactness costs in accuracy and which integer
+steps cause the loss, and give a soundness analysis with every term of </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the error budget. The
+analysis of tuple compression in LogUp (Theorem 8.1) shows that compressing a tuple of arity
+k with the powers of one challenge costslog2k bits, so Sable draws one challenge per tuple
+coordinate.
+The implementation, its tests and the scripts that produce every measurement in this paper are
+released under the MIT license athttps://github.com/moonmath-ai/Sable.</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The main proof is not zero-knowledge: it reveals evaluations of the trace to its verifier. It is large,
+134.8MiB for one 4,096-token sequence through the full model, and a verifier with a compiled core
+takes19s on one CPU core to check it. As built, Sable therefore produces an auditor&#x27;s proof for
+open-weight models: a non-zero-knowledge proof that reopens the committed weights would leak
+closed weights after about2× 104 proofs. Section 4 states the threat model, the trust anchors of the
+verifier and these limits. A recursive layer that proves the verifier, with zero-knowledge outer layers,
+is the intended form for every client; Section 10 reports the parts of it that exist. The statement
+concerns FO itself, and the BF16 checkpoint it was derived from plays no role in it, so the accuracy
+ofF O relative to the original model is part of what a deployment must report (Section 11.8).
+5</blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Adversary and trust anchors.The adversary is the server, which runs the prover and wants
+a verifier to accept an output that is notFO(W,x,r )for the committed W. The verifier trusts
+three things. (i) Aregistrythat publishes, with the model release,CW and a digesthcirc of every
+constant outside the weights (exponents, shifts, biases, tables and the commitment digests of the
+fixed tables). For an open-weight model anyone recomputes both from the checkpoint and the
+published quantization program, so the registry needs no trust beyond that recomputation. The
+server must never be the source of either, since a server that supplieshcirc chooses the tables. (ii) Its
+own tokenization: the statement is over token ids, so the client tokenizes and must receive the full
+sequence, including any system prompt the server prepends; a proof over a sequence with a hidden
+prefix proves a different </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>statement and is rejected. (iii) Its noncenc, which fixes the sampling seed.
+Who verifies.The proof is not zero-knowledge, it is 106 to 477MiB long for the three models we
+evaluate, and our verifier takes 19 to 56s on one CPU core (Section 11.7). As built, it is therefore
+an auditor&#x27;s proof: the verifier is a client or an auditor that can afford this, for a model whose
+weights are public. A recursive proof of the verifier with zero-knowledge outer layers is the intended
+form for every client, and Section 10 reports its first components.
+Open weights.The proof reveals the trace at the queried positions, and the weights are committed
+once and reopened by every proof. Each proof opens every weight column at 153 random leaves
+of four Reed–Solomon symbols, and a column of223 values is determined by any223 of its2 24
+codeword symbols. AfterTproofs, a client holds an expected fraction1−e </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>−153T/2 22 of the leaves,
+so about2 22 ln 2/153≈ 1.9× 104 proofs suffice to recover every weight by linear algebra. A provider
+that served a closed model with this prover would therefore publish it. The system as built is
+for open-weight models; closed weights need a hiding weight commitment, which the planned
+zero-knowledge layers provide. The soundness theorem also assumes thatCW commits to in-range
+weights (|w|≤ 127, Section 8). For open weights this is checked by recomputingCW; for closed
+weights, a one-time range proof per model release would replace the assumption.
+Batches.A batched proof, such as our4 × 4K shape, proves that each of several sequences is
+an output ofFO under oneCW, one policy and one nonce, with the seed derived from all prompts
+(Theorem 3.4). Its verifier needs all prompts and outputs and sees opened values of every sequence&#x27;s
+residual stream. A batch is </blockquote></details></li><li><strong>Contribution clarity — pages 11–12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>therefore either one client&#x27;s sequences or is verified by an auditor entitled
+to see all of them; batching the requests of different clients would leak their prompts to each other.
+11
+Refusals.A server can always decline to answer, and two kinds of refusal deserve mention. First,
+FO is a partial function: on inputs where an intermediate value leaves its range,FO is undefined
+and the honest prover aborts (Section 5.7). For open weights the client can evaluateFO itself and
+confirm such an abort; Section 11.9 measures how often one occurs. Second, at temperatureθ&gt; 0
+a server could refuse requests until a client&#x27;s fresh nonce yields a seed it likes. Clients can defend
+against this by counting refusals per prompt, or by sending nonces only under a commitment that
+obliges the server to answer. Atθ = 0the proof is a deterministic function of the statement and
+the nonce plays no role, so a </blockquote></details></li><li><strong>Contribution clarity — page 15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>A deterministic program maps a BF16 checkpoint to the integer model. It multiplies the residual
+basis by a fixed random orthogonal matrixR (generated from a public seed), as in QuaRot [AMC+24],
+which spreads activation outliers across channels without changing the floating-point function; fuses
+each RMSNorm gain andR into the adjacent weight matrices; and quantizes each weight matrix to
+8 bits with per-column power-of-two exponents. It then fixes the static exponents (eQh,eKg ,eVg,E attn,
+the SiLU input and output unitseG,eA, and the per-layer shift constants) by a two-pass calibration
+on 1,024 tokens of English technical text (the beginning of a LaTeX document, an early specification
+of this system), choosing each exponent from the largest magnitude it must represent. For models
+with QK-norm, one more choice matters. The attention exponentEattn is set by the head that needs
+the most </blockquote></details></li><li><strong>Contribution clarity — pages 15–16</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>range, so in most key-value groupseQh +eKg =Eattn leaves slack:eKg may lie anywhere
+between the least exponent that fits1.25 max|K| and Eattn−maxheQh, the largest that still lets
+every query head of the group fit. Giving all of the slack toK leaves the normalized keys with
+about 2 of their 8 bits in most Qwen3 layers. The program instead picks, per group, theeKg in
+this range that minimizes the rounding noise of the scores,∑h∈g(4eQh∥Kg∥2 + 4eKg∥Qh∥2) where
+15
+eQh =Eattn−eKg and∥·∥ 2 are mean squares over the calibration text. We call this theQ/K split.
+This moves only calibration constants:Eattn, the exponential table and every bound of Section 6
+stay the same, and so do the proof&#x27;s size and cost. We did not apply the split to Qwen2.5, which has
+no QK-norm; its model gives all of the slack toK. The first position of a prompt attends only to
+itself, so its activations depend on the token </blockquote></details></li><li><strong>Contribution clarity — page 16</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>alone, and some tokens there carry far larger activations
+than any row of the text. The program therefore runs every vocabulary token at position 0, widens
+eG and eA to the largest gate input and SiLU output it sees, lowers the residual&#x27;s fractional bits
+fh until every output of the attention and down projections lies inA, and repeats until nothing
+changes. Finally it raises the weight exponent of everyWqkv column n with kmax(bn)−κn below
+the largest row exponentEh that NormScale can produce (6for d = 5120), by the missing amount,
+and requantizes those columns, so thatKqs never binds and the shift condition ofShiftQ8S holds
+on every input; it does the same for every gate column (or expert) whose shift could exceed 15.
+For Qwen2.5-32B-Instruct the sweep changes nothing, and the refit changes 134 of the 458,752
+QKV columns, in layers 1 and 2, by one or two bits. For Qwen3-32B the sweep </blockquote></details></li><li><strong>Contribution clarity — page 16</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>lowersfh from
+10 to 8 and raiseseG,eA by one, and the refit changes 12,936 of the 1,638,400 gate columns; for
+Qwen3-30B-A3B the sweep and the refits change nothing.
+Where FO is undefined.Three conditions of the definition are not implied by the formats, and
+FO is undefined on inputs that violate one: the SiLU input|c|≤ 214 with gate shiftkg≤ 15; the
+shifts of the attention output and down projection in[−16, 24]; and, for a left shift, an output in
+A. QK-norm adds one: the unclamped head shift must satisfyκnh +E2≥− 31, the range of its
+clamp in the proof (real rows havekn≥ 4). A mixture-of-experts layer adds two: the router shift
+kr≤ 14and the slot alignmentϵ−ϵ s≤ 24. The upper bounds on the gate and QK-norm shifts
+hold on every input by the refits above. An honest prover detects the violation and aborts. The
+calibration sets the static exponents with margin, and Section 11.9 measures </blockquote></details></li><li><strong>Contribution clarity — page 16</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>how often an input
+reaches these limits on real and adversarial text. The program, its seed and its calibration data
+are published withCW, so anyone can recomputeCW from an open checkpoint. The program uses
+floating point (32-bit matrix products for the rotation and the weight scales, rounded half to even),
+so a recomputation on other hardware can differ in rare ties; the integer model it produced, fixed by
+CW and hcirc, is what definesFO, and quantization is outsideFO. For Qwen2.5-32B-Instruct the
+program takes under four minutes on one GPU: 17s to quantize the weights, 13s to calibrate and
+refit, and the rest to load the checkpoint and save the result; two runs give bit-identical models.
+Lemma 5.1(Determinism).For every prompt, seed and policy on whichFO is defined,FO has
+exactly one output, and every intermediate value it defines lies in the range stated for it above.
+Proof </blockquote></details></li><li><strong>Contribution clarity — page 16</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Each operation ofFO is proved by agadget: committed witness columns, polynomial constraints
+that must vanish row by row, and lookups into a fixed table. The design rule is that every constraint,
+read as an identity overZ on values that satisfy the gadget&#x27;s lookups, has both sides belowp in
+absolute value, and below230.9 except where a bias enters (ShiftQ8S). The identity then holds inFp
+exactly when it holds inZ(Theorem 6.1).
+16</blockquote></details></li><li><strong>Contribution clarity — page 22</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Lemma 6.1(No wrap).Every constraint of this section, read as a polynomial identity overZ in
+variables that satisfy the gadget&#x27;s lookups, has absolute value belowp: below2 30.9 for every gadget
+(Table 18) exceptShiftQ8S, whose bound depends on the bias throughkmax. Hence the identity holds
+inF p if and only if it holds inZ.
+Lemma 6.2(Determinism).Fix the public inputs and committed weights of a valid model: weights in
+[−127, 127]and embedding rows inA. For inputs in range, every gadget has exactly one assignment of
+its output columns that satisfies its constraints, and it equals the definition of Section 5. Consequently,
+a full assignment that satisfies all constraints, lookups and gathers is the execution ofFO.
+Section A.6 gives the bounds and the proofs. Both lemmas are statements about the constraint
+system alone; Section 8 combines them with the soundness of the protocol.
+Remark </blockquote></details></li><li><strong>Contribution clarity — pages 22–23</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>6.3(Left shifts).Without the SRA bound,c would be the unique element ofA congruent to
+2−kacc, which equals the left shift ofFO whenever the latter lies inA. On inputs where2−kacc/∈A,
+FO is undefined and an honest prover aborts, yet the twoSR lookups could accept such a residue. A
+cheating prover could exploit this: during development, before the bound was added, a randomized
+search over accumulators constructed such residues. The bound closes the gap, and a regression test
+(Section 11.10) checks that the forged rows are rejected. The regimek = 0is safe even without it,
+since|acc−c|&lt; 229.6 + 223&lt;p . For Qwen2.5-32B, the static parts of the shifts are at least8for
+the attention output,14for the down projection and1for the logits, so a negative shift needs a row
+exponent above these constants.
+22
+embed layer 0 layer 1 ··· layerL−1 logits,sampling
+commit pass: witness→commitments, </blockquote></details></li><li><strong>Contribution clarity — page 24</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Every static lookup (a lookup intoT ) is assigned, in commit order, to achunkof at most2 30
+lookups; a domain&#x27;s lookups are never split across chunks. Chunki has its own multiplicity column
+mi∈ [0, 230)226, committed with the trace. The prover sends the assignment beforeZ is drawn.
+At the end of the prove pass the verifier sums the root fractions of the lookups of chunki intoSi,
+drawsγ 1,γ 2,..., and one GKR over the table proves
+∑
+v∈T
+∑
+iγimi(v)
+Z−T(v) =
+∑
+i
+γiSi,
+ending in claims on everymi and on the seven table columns at one point.
+Lemma 7.2(Chunks).Suppose every root fraction equals the fraction sum of its lookups, and
+some static lookup is outsideT. Then, except with probability at mostϵLU + 1/|Fp4| +ϵGKR, the
+verifier rejects or one of the claims on the multiplicity or table columns is false. HereϵLU bounds
+the probability that the fraction identity of one chunk holds at a </blockquote></details></li><li><strong>Contribution clarity — pages 24–25</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>random(Z,β )although its multisets
+differ (Theorem 8.1).
+24
+The proof is in Section A.4. The chunk bound is a soundness condition: a proof of a 16,384-
+token sequence through Qwen2.5-32B makes about7× 1011 lookups, more than300p, so a single
+multiplicity column would allowp copies of an out-of-table value to cancel. The table side costs one
+GKR over2 26 leaves for all chunks together, and one committed column per chunk.
+Gathers and other dynamic lookups form separate sets, identified by their tags, whose fraction
+sums over all domains must be zero. Their counts are belowp by construction (a gather ofdh values
+for every (row, head) pair of one key-value group).</blockquote></details></li><li><strong>Contribution clarity — page 28</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We analyze the interactive oracle proof underlying Sable and obtain the non-interactive argument
+by the Fiat–Shamir transform. The transcript hash (BLAKE3&#x27;s compression function in sequential
+mode, Section 3.5) is modeled as a random oracle, and BLAKE3 is assumed collision resistant for
+the Merkle trees, as in deployed hash-based arguments.</blockquote></details></li><li><strong>Contribution clarity — pages 29–30</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>probability1/|Fp8| over theλt, and the sumcheck then ends in a false valueys,c for
+some class except with probability2NV/|Fp8|; that pseudo-unit claim is a claim on a fixed linear
+combination of committed columns, which the global proof tests like any other. The independent
+29
+Term Bound per occurrence Bits
+Sumcheck or GKR round, degree≤19,Fp4 19/|Fp4|119.7
+Zerocheck point of a domain,≤48variables49/|F p4|118.3
+Batching coefficients (domain, matmul, opening)2/|F p4|123.0
+LogUp, one chunk, independent tuple coefficients, 11-bit proof of work2D/|Fp4|·2 −11 103.9
+Gathers,D≤2 30 (S≤2 20, group≤8), same proof of work2D/|F p4|·2 −11 104.0
+Chunk combinationγi 1/|Fp4|124.0
+Proximity gaps, affine spaces, Johnson regime,Fp8,n≤2 24 ≈2−163.6 163.6
+Queries:153at rate1/2,η= 0.01, 30-bit proof of work(
+√
+1/2 + 0.01)153·2−30 103.4
+Sumchecks and folds overFp8 (global and per-layer)≤3/|F </blockquote></details></li><li><strong>Contribution clarity — page 30</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Theorem 8.4(Soundness).Model BLAKE3 as a random oracle. Let st be a statement whose
+CW commits to a valid model (weights in[−127, 127]and embedding rows inA, as produced by the
+program of Section 5.7), and such that noW committed byCW satisfies( st,W )∈R . Then any
+prover that makes at mostQ random-oracle queries makes the Sable verifier acceptst with probability
+at mostQ·ϵ rbr +O(Q2/2256), whereϵrbr≤ 2−103.4 is the maximum of the terms in Table 2. Here a
+query counts once per evaluation of the transcript hash, and the proofs of work make each attempt
+at the two challenges they precede cost230 and2 11 evaluations: without them the two tightest terms
+areϵ query = (
+√
+1/2 + 0.01)153 = 2−73.4 andϵ LU = 2−92.9 per attempt.
+Proof sketch.WeshowthattheunderlyingIOPhasround-by-roundsoundnesserror ϵrbr; thetheorem
+then follows from the analysis of the Fiat–Shamir transform for such IOPs [CCH+19, </blockquote></details></li><li><strong>Contribution clarity — pages 37–38</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>consists of a prompt of uniformly random token ids
+followed by 16 greedily generated tokens, which the proof covers together with the stopping rule;
+the cost depends on the total length and hardly on the split between prompt and generation. The
+prover&#x27;s work does not depend on the token values, since every gadget commits and checks every
+row whatever its value.
+What is timed.Wall-clock time of the prover from the statement to the last proof message,
+with the weight commitment computed beforehand (it is a property of the model release, computed
+37
+Shape Tokens Prove (s) Overhead GPU (GiB) Host (GiB) Proof (MiB) Verify (s)
+1×4K 4,09692.5±0.0 50 36.8 101 134.8 18.8
+4×4K 16,384253.1±0.0 45 63.5 155 239.0 26.8
+16K 16,384397.5±0.3 41 71.8 175 345.7 40.2
+Table 4: Proving Qwen2.5-32B (64 layers) on one RTX PRO 6000: mean and standard deviation
+of three warm runs. Overhead: proving time over the </blockquote></details></li><li><strong>Contribution clarity — page 41</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Qwen3-30B-A3B,16K 3.3B † 16,384 RTX PRO 6000265.7 4.91
+Table 8: Proving time against zkLLM&#x27;s largest reported configuration (LLaMa-2-13B, its Table 1)
+and FlashProve&#x27;s (Llama 4 Maverick, batch 24), normalized per parameter and token (ps/pt:
+picoseconds per parameter and token; per active parameter for mixtures of experts). zkLLM is
+zero-knowledge, works over BLS12-381 and approximates non-linear functions; it also commits the
+model once, in986s. FlashProve: a batch of 24 prompts of 1,024 tokens, each proof checking one
+token;†parameters used per token of a mixture of experts (30.5B in total for Qwen3-30B-A3B,
+400.7B for FlashProve&#x27;s model); it is zero-knowledge and commits the model once, in2,324s.</blockquote></details></li><li><strong>Contribution clarity — pages 43–44</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>opening bookkeeping) stays in Python. On one core of a Xeon 6776P, with no GPU,
+43
+BLAKE3 compressions
+Shape transcript Merkle total ChallengesF p4 mult.F p8 mult.
+1×4K1.72M2.50M4.22M506K11.0M0.22M
+4×4K2.46M4.35M6.81M761K15.3M0.31M
+16K2.70M6.49M9.19M825K16.5M0.40M
+Table 11: Operations of the verifier (64 layers). Transcript compressions are exact counts in the
+sequential mode; Merkle compressions include leaf hashing.
+WikiText-2
+Variant Perplexity over BF16 Top-1 Agreement MMLU GSM8K
+BF165.151 62.0%n/a83.2% 88.6%
+FP8 (W8A8, per tensor)5.186 +0.7% 61.9% 95.5% 83.0% 88.4%
+SmoothQuant INT8 (W8A8)5.231 +1.6% 61.7% 93.9% 83.2% 88.2%
+FO 5.580 +8.3% 60.4% 86.3% 81.8% 88.0%
+Table 12: Accuracy ofFO and of two 8-bit quantizations against BF16 Qwen2.5-32B-Instruct.
+Over BF16: excess perplexity; paired 95% intervals are0.6–0.8%,1 .4–1.8%and7 .3–9.5%. Single
+perplexities have intervals of about±0.33, </blockquote></details></li><li><strong>Contribution clarity — page 44</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>FO isadifferentfunctionfromtheBF16model, anditsaccuracydetermineswhetheradeploymentcan
+serve it. We compare it with BF16 Qwen2.5-32B-Instruct and with two deployed 8-bit quantizations
+of the same checkpoint, simulated by quantizing and dequantizing in BF16: FP8 (E4M3, per-tensor
+scales, activations quantized dynamically) and SmoothQuant W8A8 INT8 [XLS+23] (smoothing
+strength0 .5calibrated on 32,768 tokens of WikiText-2 training text, per-channel weights, per-token
+activations). FO is evaluated with an engine that computes the same integer function as the
+prover&#x27;s witness generator, vectorized over heads and sequences, and that we checked to produce
+identical logits and greedy tokens. WikiText-2 (raw) is tokenized as one string and cut into 145
+non-overlapping windows of 2,048 tokens covering the whole test split, each evaluated from its first
+token (296,815 predictions); MMLU uses the </blockquote></details></li><li><strong>Contribution clarity — page 46</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>56.0% 92.4% 81.8% 94.2%
+FO 7.933 +6.6% 54.9% 82.4% 80.4% 92.2%
+Qwen3-30B-A3B BF168.455 56.1%n/a79.6% 92.7%
+FP88.484 +0.3% 56.1% 95.9% 79.3% 92.2%
+SmoothQuant INT88.425−0.4% 56.1% 95.5% 79.5% 92.1%
+FO 8.618 +1.9% 55.4% 88.7% 78.0% 91.4%
+Table 14: Accuracy ofFO and of two 8-bit quantizations of the Qwen3 models, as in Table 12, with
+GSM8K generations of up to 1,024 tokens. Paired 95% intervals of the excess perplexity:0.4–0.6%,
+1.6–1.9%and6.3–6.9%for Qwen3-32B,0.2–0.4%,−0.5–−0.2%and1.6–2.3%for Qwen3-30B-A3B;
+single perplexities have intervals of about±0.35and ±0.40. The checkpoints are prompted as base
+models, without a chat template.
+worth building.
+Qwen3.Table 14 repeats the comparison for the two Qwen3 models of Section 5.6, with the same
+WikiText-2 windows and MMLU prompts. For GSM8K we raise the generation limit to 1,024 tokens
+for every variant of these models. The Qwen3 checkpoints </blockquote></details></li><li><strong>Contribution clarity — page 48</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The test suite runs every protocol step on a small model with the shape of Qwen2 (two layers, width
+256, four query and two key-value heads). Besides honest proofs, it checks rejection in five ways.
+Every message of a proof is corrupted in turn, and each corrupted proof must be rejected. A proof
+made with different weights must not verify againstCW. A proof whose sampled tokens do not
+follow from the seed must be rejected at temperatureθ&gt; 0. Targeted forgeries of the final openings
+(25 messages and 9 oracle elements) must be rejected. Forgeries of the no-wrap bounds must be
+rejected: a ShiftQ8 row quantized at a too-large exponent with a wrapped minimality witness,
+rows whose ShiftQ8S or gate shift exceeds its bound, and left-shift rows built from the residues of
+Theorem 6.3; so must a proof checked against model constants that differ from the prover&#x27;s, and
+tokens outside the </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +402,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

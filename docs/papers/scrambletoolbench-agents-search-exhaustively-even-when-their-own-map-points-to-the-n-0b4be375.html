@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>ScrambleToolBench: Agents Search Exhaustively Even When Their Own Map Points to the Next Step</h1>
           <p class="hero-copy">Vernon Toh, Navonil Majumder, Zhengyuan Liu, Nancy F. Chen, Soujanya Poria</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,263 @@
             <p>To operate robustly in open-world environments, autonomous agents should be able to infer the behavior of unfamiliar systems through interaction alone, even in the absence of documentation. However, existing tool-use benchmarks expose semantic tool schemas in static environments, allowing agents to rely on prior kno...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The paper provides a rigorous, clearly scoped experimental study addressing an important blind spot in LLM agent evaluation. The experimental controls and comparative analyses against theoretical baselines are well constructed.</p>
+      <p>The evaluation sample size per condition is relatively compact (20 five-task episodes) due to API inference costs, and the simulated environment focuses on discrete tool calls rather than full terminal bash interactivity.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-21T11:47:05.395345+00:00.</p>
+        <p>Coverage: 77578 of 77578 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>ScrambleToolBench: Agents Search
+Exhaustively Even When Their Own Map
+Points to the Next Step
+Vernon Toh♥♣,Navonil Majumder ♥,Zhengyuan Liu ♣,Nancy F. Chen ♣,Soujanya Poria ♥
+♥DeCLaRe Lab, Nanyang Technological University, Singapore, ♣Agency for Science, Technology, and Research
+(A*STAR), Singapore
+To operate robustly in open-world environments, autonomous agents should be able to infer the
+behavior of unfamiliar systems through interaction alone, even in the absence of documentation.
+However, existing tool-use benchmarks expose semantic tool schemas in static environments, allowing
+agents to rely on prior knowledge rather than autonomous discovery. To address this limitation, we
+introduce ScrambleToolBench, an interactive terminal benchmark designed to isolate behavioral
+reasoning. By removing semantic cues and enforcing a continuous task curriculum, the benchmark
+requires agents to </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>mental models when faced with dynamic
+environmental shifts, such as temporal execution windows, stochastic action failures, and underlying
+mapping drift. Reliable tool use requires agents to correctly identify the cause of unexpected failures,
+distinguishing transient noise from structural changes, and update their beliefs without relearning the
+entire environment from scratch.
+To address this evaluation gap, we introduce ScrambleToolBench, a novel interactive terminal bench-
+mark designed to isolate deductive reasoning from pre-trained memorization (illustrated in Figure 1).
+We strip away all semantic priors by populating the environment with obfuscated command signatures
+(e.g., replacing read_file(path) with randomized identifiers like fn_x9(arg_1)). This acts as a worst-case
+scenario that forces agents to actively probe the environment to discover hidden operational behav-
+iors </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>ScrambleToolBench employs semantic obfuscation by anonymizing tool identifiers,
+parameters, and outputs.
+•We propose a continuous task curriculum that evaluates hypothesis robustness by incorporating
+three dynamic environmental settings. First, mapping drift partially re-assigns tool identifiers
+between tasks. Second, stochastic action failures probabilistically return timeout errors for valid
+actions to simulate transient faults. Finally, temporal execution windows require specific action
+sequences to be completed within a strict step limit.
+• Our evaluation reveals that leading language models face significant challenges in non-stationary
+environments where rules change unexpectedly. Under combined settings, aggregate completion
+rates drop from 93% to 3%, exposing a reasoning gap where agents, despite successfully mapping
+the initial environment, fail to logically deduce new mappings. </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>successfully
+complete𝑇𝑖, the agent must discover the required tool behaviors, retrieve the target information, and
+submit it using the submit_solution meta-command. The environment evaluates the submission using
+exact string match against the actual ground-truth solution. The budget is cumulative across attempts. If
+an agent uses the skip_task meta-command and the task is re-queued, the actions used in prior attempts
+carry over. If this cumulative budget𝐵 is exhausted, the task is recorded as a failure and the evaluator
+progresses the agent to the next task in the curriculum. By maintaining a continuous context history 𝑡
+across tasks, this design tests whether the agent can efficiently reuse discovered tool knowledge without
+exceeding its action budget.</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To prevent agents from memorizing fixed solution trajectories, ScrambleToolBench separateswhat an
+agent can dofromwhat it is asked to do. Specifically, the environment consists of a fixed set of API tools
+and a collection of procedural task templates. Evaluation episodes are generated by combining these two
+components, enabling many different tasks to be created from the same underlying toolset.
+(i) Core API Tools.The environment provides28 core tools that support system operations, including file
+system management (e.g., list_dir), network diagnostics (e.g., network_ping), and data processing. It also
+includes three protected meta-commands (submit_solution, skip_task, and end_episode) that control task
+execution and episode management. To ensure deterministic and efficient evaluation,  is implemented
+as a lightweight Python-based simulator instead of a live Docker-based </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To simulate the unpredictability of production systems, ScrambleToolBench introduces three indepen-
+dent environmental dynamics that isolate specific failure modes in agent reasoning.
+Mapping Drift.To mimic software updates or API migrations, ScrambleToolBench implements
+mapping drift between curriculum tasks. The scrambling mappingΦ undergoes a partial permutation
+parameterized by a drift fraction𝜌drift ∈[0,1] (for example,𝜌drift =0.50 re-assigns identifiers for half the
+active functions). To ensure the agent retains the ability to navigate the environment, meta-commands
+such as submit_solution, skip_task, and end_episode are excluded from this process. The permutation
+is implemented as a cyclic permutation among the selected functions, guaranteeing that the chosen
+tool always receives a new identifier. Upon encountering unexpected failures, the agent should detect
+distribution shifts, </blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>invalidate stale mental models, and re-explore drifted mappings while preserving its
+learned dictionary.
+Stochastic Action Failure.To simulate execution faults like network timeouts, each valid execution
+has a failure probability𝑝fail ∈ [0,1], returning a timeout message instead of the expected output. As
+with mapping drift, meta-commands are excluded from these failures to preserve reliable environment
+navigation. This tests hypothesis robustness by requiring the agent to attribute transient errors to
+NTU·DECLARE Lab·Preprint 6
+Model Unscrambled Base + Drift + Failure + Window + All
+𝑃ep 𝑇avg 𝑃ep 𝑇avg 𝑃ep 𝑇avg 𝑃ep 𝑇avg 𝑃ep 𝑇avg 𝑃ep 𝑇avg
+Open-Source Models
+Qwen 3.6 35B-A3B 0.90 4.90 0.05 1.20 0.00 0.60 0.00 0.60 0.00 0.30 0.00 0.10
+Gemma 4 26B-A4B 1.00 5.00 0.00 0.40 0.00 0.30 0.00 0.45 0.00 0.30 0.00 0.00
+Gemma 4 31B 1.00 5.00 0.00 1.50 0.00 1.20 0.05 1.45 0.00 0.75 0.00 0.35
+GPT-OSS 20B </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>0.85(↑0.25)4.80(↑0.30)0.60(↑0.25)4.20(↑0.10)0.65(↑0.15)4.00(↓0.35)0.45(↑0.05)4.25(↑0.25) 0.00(=) 1.50(↑0.20)
+Gemini 3.1 Pro 1.00 5.00 1.00 5.00 0.90 4.90 1.00 5.00 0.80 4.80 0.20 2.35
++ Memory– – 1.00(=)5.00(=)1.00(↑0.10)5.00(↑0.10)1.00(=)5.00(=)0.90(↑0.10)4.90(↑0.10) 0.50(↑0.30) 3.60(↑1.25)
+Gemini 3.5 Flash 1.00 5.00 1.00 5.00 0.90 4.90 0.85 4.85 0.65 4.65 0.25 4.05
++ Memory– – 1.00(=)5.00(=)0.95(↑0.05)4.95(↑0.05)0.95(↑0.10)4.85(=)0.80(↑0.15)4.80(↑0.15) 0.30(↑0.05) 4.15(↑0.10)
+Aggregate Effects
+Mean, no memory 0.93 4.88 0.32 2.31 0.23 1.87 0.26 2.09 0.19 1.87 0.03 0.84
+Δfrom Unscrambled – – -0.61 -2.57 -0.70 -3.01 -0.67 -2.79 -0.74 -3.01 -0.90 -4.04
+Mean memory effect – – +0.08 +0.13 +0.14 +0.26 +0.06 -0.08 +0.13 +0.26 +0.09 +0.59
+Table 2:Main results on ScrambleToolBench. We report episode completion rate (𝑃ep) and average tasks solved
+(𝑇avg) over 20 five-task episodes. Small arrows </blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We evaluate ScrambleToolBench on a diverse set of open-source and proprietary frontier models. The
+open-source models include the Qwen 3.6 series (27B and 35B-A3B), Gemma 4 series (26B-A4B and 31B),
+and GPT-OSS series (20B and 120B) (Qwen Team, 2026a,b; Team, 2026; OpenAI, 2025). Our proprietary
+evaluation covers OpenAI&#x27;s GPT-5.4 and GPT-5.4 Mini, Google&#x27;s Gemini 2.5 (Flash and Pro), Gemini 3.1
+(Flash Lite and Pro), Gemini 3.5 Flash, as well as Anthropic&#x27;s Claude Sonnet 4.5 and Claude Sonnet 5.
+We evaluate the selected models across a progressive sequence of environmental difficulties to isolate
+their tool discovery capabilities. First, to establish a baseline tool-use capability, each model is evaluated in
+an unscrambled control environment. Following this control, we evaluate the models in the foundational
+NTU·DECLARE Lab·Preprint 7
+scrambled environment (Base). We then introduce </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>environmental dynamics in isolation to analyze their
+individual impact on discovery: stochastic action failure (𝑝fail =0.15 ), mapping drift (𝜌drift =0.25 ), and
+temporal execution windows (𝑘=10 ). Finally, we evaluate the models under theAllcondition, which
+combines all three dynamics to simulate highly noisy and unstable systems. To ensure reproducibility,
+evaluations are standardized across different runs using a fixed random seed. Due to inference budget
+constraints, we limit evaluations to 20 episodes of 5 tasks each, with a budget of 100 inference steps per
+task. We also evaluate the+ Memorybaseline on a representative subset of models.
+Memory-Enhanced Baseline (+ Memory).To assess how persistent memory can mitigate com-
+pounding errors from drift and stochasticity, we introduce a memory-enhanced agent architecture. This
+baseline decouples long-term, abstract knowledge from </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We evaluate an agent&#x27;s capability for tool discovery and knowledge reuse across sequential, dependent
+tasks (𝑇1,𝑇2,…,𝑇 𝑁 ) using two dimensions of success. The first metric is theEpisode Completion Rate
+(𝑃ep). This measures the proportion of episodes where the agent solves all𝑁=5 tasks. Because tasks are
+sequential and share a continuous context, any task failure halts progress. Consequently,𝑃ep serves as a
+stringent metric of reliability. The second metric is theAverage Tasks Solved(𝑇 avg) per episode. This
+calculates the mean number of completed tasks, ranging from0 to𝑁 . Unlike the binary𝑃ep,𝑇avg provides
+a granular progress measure. It effectively distinguishes between agents that fail immediately and those
+that solve multiple tasks before stalling due to state drift, error propagation, or context saturation.</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Reliance on Semantic Priors.Most evaluated agents depend heavily on semantic cues rather than
+active empirical exploration to solve tasks. In the unscrambled control environment, these priors allow
+models to reliably complete sequential tasks (𝑃ep ≥0.60 ,𝑇avg ≥4.5 ). However, removing them in the
+scrambledBasecondition causes most models (such as Gemma 4 26B-A4B, GPT-5.4 Mini, Gemini 3.1
+Flash Lite) to collapse to a0.00 completion rate, exposing a lack of generalizable discovery capabilities.
+Conversely, frontier models like Gemini 3.1 Pro, Gemini 3.5 Flash, and Claude Sonnet 5 maintain perfect
+1.00completion rates, successfully inferring tool behaviors through observation and exploration.
+Impact of Environmental Dynamics.Environmental noise and non-stationarity disrupt agent adapt-
+ability. Mapping drift (+ Drift), which re-assigns25% of tool identifiers mid-episode, causes </blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>completion
+rate drops (for instance, Qwen 3.6 27B falls from 0.55 to0.25, and Gemini 3.1 Pro from 1.00 to0.90).
+Stochastic action failure (+ Failure) challenges less robust models to distinguish between incorrect hy-
+potheses and noise, dropping Qwen to0.35 while frontier models remain unaffected. Temporal execution
+windows (+ Window) constrain iterative experimentation, dropping Claude Sonnet 5 to0.70and Qwen
+to0.15. Combining all three dynamics (+ All) causes widespread collapse: previously capable models like
+Claude Sonnet 5 drop to0.00, leaving only Gemini 3.1 Pro (0.20) and Gemini 3.5 Flash (0.25) capable of
+solving tasks without external memory assistance.
+NTU·DECLARE Lab·Preprint 8
+Action Efficiency (𝐴avg) Retry Rates Failure Modes Stale Tool Calls
++ Failure + All + Drift + All
+Model Unscr. Base + Drift + Fail. + Win. + All Imm. Pers. Imm. Pers. Budget Exh. Early Exit Avg Total </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Mapping drift greatly increases the number of actions used by the agents (Table 3). We show that a
+moved function can be recovered by tracing a chain of identifiers, a strategy we term Cycle Tracing. In
+our benchmark, this requires at most six additional calls per drift event, and can be executed without the
+agent knowing the permutation size or that the drift is strictly a permutation.</blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Each benchmark drift moves 𝑘= 7 of the𝑀= 28 identifiers in one cycle. Each task requires 𝑟= 4
+functions. If the moved identifiers are chosen uniformly, the probability that at least one required function
+moved is
+1− (
+𝑀−𝑘
+𝑟 )
+(
+𝑀
+𝑟)
+.
+The expected recovery cost for one fresh task boundary is therefore
+𝔼[Δ]= (1− (
+𝑀−𝑘
+𝑟 )
+(
+𝑀
+𝑟) )(𝑘−1).(2)
+For our setting,
+𝔼[Δ]= (1− (
+21
+4)
+(
+28
+4))6=4.25
+extra actions 1.
+A blind search would be more expensive here. After the old identifier gives the wrong function, a random
+scan of the other identifiers uses𝑀/2 extra calls on average. The cycle tracing is cheaper for locating
+one function when
+𝑘−1&lt; 𝑀2.
+1Equation 2 assumes that the stored table is current immediately before one drift event. If unresolved mappings remain from
+earlier tasks, the relevant cycle may be longer and the cost can differ.</blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Cycle tracing can guarantee recovery from Task 2 onward if the agent has identified every function
+before the first drift. We definefull operational discoveryas obtaining a behavior-bearing response from
+every environment function and pairing its response fingerprint with its current identifier. The output
+keys provide the fingerprint because they remain attached to the function when its identifier changes.
+One call is sufficient for each of the nine functions without arguments. For each of the other 19 functions,
+one call reveals the hidden argument schema and a second, correctly shaped call produces a function-
+specific response.2 Full operational discovery, therefore, has the reference cost
+𝐴refdisc =9+2(19)=47.
+These calls can include the four function calls needed for Task 1. Including the submission, the Task 1
+reference is therefore48actions.
+For each later task, we </blockquote></details></li><li><strong>Contribution clarity — pages 12–13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>input depend on the agent&#x27;s choices and are included in the
+observed cost, not in the discovery reference.
+NTU·DECLARE Lab·Preprint 13
+Task Base obs. Drift obs. Solve ref. Compared cost Reference Ratio
+Gemini 3.1 Pro, high reasoning(𝑛=19paired episodes)
+1 41.63 40.47 — 40.47 48.00 0.84×
+2 16.47 30.00 5.00 25.00 4.25 5.89×
+3 8.21 33.58 5.00 28.58 4.25 6.73×
+4 8.95 26.79 5.00 21.79 4.25 5.13×
+5 5.74 24.26 5.00 19.26 4.25 4.54×
+2–5 avg. 9.84 28.66 5.00 23.66 4.255.57×
+Claude Sonnet 5, low reasoning(𝑛=19paired episodes)
+1 44.63 50.63 — 50.63 48.00 1.05×
+2 35.32 56.68 5.00 51.68 4.25 12.17×
+3 19.26 42.26 5.00 37.26 4.25 8.78×
+4 17.79 40.68 5.00 35.68 4.25 8.40×
+5 7.84 32.16 5.00 27.16 4.25 6.40×
+2–5 avg. 20.05 42.95 5.00 37.95 4.258.94×
+Claude Sonnet 5, medium reasoning(𝑛=20paired episodes)
+1 50.05 48.00 — 48.00 48.00 1.00×
+2 27.45 32.30 5.00 27.30 4.25 6.43×
+3 17.65 37.45 5.00 32.45 4.25 </blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>2.
+Results in Table 5 show that Gemini is no better than random selection. Sonnet&#x27;s follow rate is14.0%,
+11.9%, and 14.1% at low, medium, and high reasoning. Increased reasoning therefore reduces failed
+searches, but it does not make Sonnet follow the cheaper chain more consistently.
+Takeaways.Recovering from drift requires two capabilities: maintaining the learned mapping and
+finding an efficient strategy for using it. Our memory experiment supports the first by giving the
+agent persistent, model-updated tables of identifier and function hypotheses and previously learned
+task procedures. UnderDrift, memory reduces Gemini 3.1 Pro&#x27;s total actions from 154.9 to139.9, exact
+repeated calls from38.2 to24.6, and later-task calls to identifiers outside the current seven-identifier
+drift set from 76.6 to 66.3. The number of first encounters with changed mappings remains similar
+(20.4 </blockquote></details></li><li><strong>Contribution clarity — pages 13–14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>versus19.3), as expected, because the agent must first call a changed identifier to detect the drift.
+The important decision factor comes after this observation. When the required entries are present, the
+memory table can be searched in reverse to find the previous identifier of the function returned by
+the changed call. However, memory does not lead the agent to make this deduction as Gemini follows
+NTU·DECLARE Lab·Preprint 14
+Model Think Opportunities Follows Random𝑝
+Gemini 3.1 Pro high 484 11.0% 10.8% 0.934
++ Memory high 444 12.8% 10.9% 0.195
+Claude Sonnet 5 low 564 14.0% 10.6% 0.009
+medium 590 11.9% 10.6% 0.328
+high 604 14.1% 10.6% 0.006
+Table 5:Use of the recovery chain under drift, with the same early-exit exclusion. Follows is the fraction of
+opportunities in which the model calls the next identifier within three actions. Random is uniform selection among
+identifiers already </blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>mapped by the model.
+the correct next identifier within three actions in only12.8% of opportunities, compared with a10.9%
+random baseline (𝑝=0.195 ). The task-position results show the same difference between remembering
+a mapping and recovering it after drift. UnderBase, action cost decreases across Tasks 2–5 for both
+models at every reasoning level, which is consistent with the agents reusing mappings learned in earlier
+tasks. At high reasoning, Gemini retains this trend underDrift, with a slope of −2.40. Sonnet reverses it
+at medium and high reasoning, with slopes of+1.90 and+2.41, meaning that its cost increases as the
+episode proceeds. Its low-reasoning slope of−7.51 should not be interpreted as successful transfer as
+ten task attempts reach the 100-action budget limit. Moreover, nine of them occur in the first three task
+positions, which inflates the early costs. For Sonnet, </blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We report the results of Gemini 3.1 Pro and Claude Sonnet 5 at different levels of reasoning effort in
+Figure 2. Higher reasoning effort improves task completion for both agents. For Gemini 3.1 Pro, 𝑇avg
+increases from3.40 to5.00 inBaseand from 1.25 to4.90 under+ Drift. Its episode completion rate 𝑃ep
+increases from0.55 to1.00 inBaseand from 0.10 to0.90 under drift. Claude Sonnet 5 shows a smaller
+improvement:𝑇avg increases from4.85 to5.00 inBaseand from 4.50 to5.00 under drift, while𝑃ep increases
+from0.85 to1.00 and from0.60 to1.00, respectively. This is consistent with the previous section: more
+reasoning reduces failed searches. However, it does not show that either agent finds the cheaper recovery
+chain.
+We also report completion tokens per solved task:
+𝐶tok = completion tokens from all episodestotal solved tasks .
+The numerator includes tokens spent in failed episodes. At high </blockquote></details></li><li><strong>Contribution clarity — page 17</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Tool-Use Benchmarks.Tool-use benchmarks evaluate the capacity of autonomous agents to interface
+with external systems and APIs. While foundational evaluations assume static environments with explicit
+plaintext schemas (Xu et al., 2023), recent approaches test interactive discovery by forcing agents to
+probe unfamiliar interfaces (Bandi et al., 2026; Luo et al., 2025) or infer the semantics of intentionally
+obfuscated tools (Hallinan et al., 2026). However, these frameworks rely on structural stability: they
+evaluate how well an agent can initially reverse-engineer a tool, but assume the tool&#x27;s behavior remains
+constant once understood. In contrast, ScrambleToolBench disrupts this stability by injecting mapping
+drift and stochastic action failures into the obfuscated tool space, testing whether agents can rapidly
+adapt their internal abstractions when the environment itself unexpectedly </blockquote></details></li><li><strong>Contribution clarity — pages 17–18</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>This paper addresses the fragility of language model agents in unstable environments by proposing
+ScrambleToolBench, a benchmark that isolates behavioral reasoning by removing semantic priors and
+introducing dynamic stress. The key idea is to evaluate autonomous tool discovery through scrambled
+mappings, stochastic action failures, and temporal execution windows, which exposes the over-reliance
+NTU·DECLARE Lab·Preprint 18
+of current models on semantic cues. Experiments show that while most agents fail under combined
+stress, providing frontier models with persistent memory recovers task completion rates and reduces
+redundant loops. Our analysis reveals a reasoning gap where agents faced with mapping drift exhibit
+belief inertia and fail to recognize structural permutations, opting instead for exhaustive search over
+deductive strategies like cycle tracing. Furthermore, we demonstrate that </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -94,7 +341,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

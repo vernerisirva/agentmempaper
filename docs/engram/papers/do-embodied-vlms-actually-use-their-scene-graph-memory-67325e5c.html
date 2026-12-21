@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../../index.html">Research feed</a> <a href="../../most-cited.html">Most cited</a> <a href="../../trending.html">Trending AI &amp; LLM</a> <a href="../../leaderboard.html">Popularity leaderboard</a> <a href="../../coverage.html">Coverage</a> <a href="../../archive.html">Archive</a> <a href="../../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment · <a href="../../papers/do-embodied-vlms-actually-use-their-scene-graph-memory-67325e5c.html">Current research card and receipt</a></p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>Do Embodied VLMs Actually Use Their Scene-Graph Memory?</h1>
           <p class="hero-copy">Shubh Garg, Divyansh Pandey, Vedant Khandelwal, Niyati Rawal, Amit Sheth</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,488 @@
             <p>Embodied agents that answer questions about their route need a memory of what they saw, and scene graphs are a natural form for it. A vision-language model (VLM) can receive such a graph as text or through a graph encoder, but accuracy alone cannot show whether the graph holds the episode&#x27;s facts, reaches the model,...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>This diagnostic study provides exceptional clarity, negative results, and solid control experiments disentangling model performance from true multimodal memory utilization. Its experimental rigor, ablation design, and open reporting meet all curation standards.</p>
+      <p>Limitations are thoroughly articulated, including the use of a single simulator environment (AI2-THOR/ProcTHOR), a single VLM backbone, a single derangement for the swap test, ground-truth door crossing segmentations, and unadjusted bootstrap intervals across shared-house episodes.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-21T11:30:37.102273+00:00.</p>
+        <p>Coverage: 89344 of 89344 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Do Embodied VLMs Actually Use Their
+Scene-Graph Memory?
+Shubh Garg1,* Divyansh Pandey1,2,* Vedant Khandelwal3 Niyati Rawal1,4 Amit Sheth 1
+1Indian AI Research Organisation (IAIRO), GIFT City, Gujarat 2UPAI Labs
+3AI Institute, UofSC (AIISC), 1112 Greene St., Columbia 4BITS Pilani *Equal contribution
+{shubh.garg@iairo.ai, shubhgarg265@gmail.com},{divyanshpandey0108@gmail.com, divyansh@upailabs.org},
+kh.vedant02@gmail.com, niyati.rawal@iairo.ai,{amit.sheth@iairo.ai, amitpsheth@gmail.com}
+Abstract—Embodied agents that answer questions about their
+route need a memory of what they saw, and scene graphs are a
+natural form for it. A vision-language model (VLM) can receive
+such a graph as text or through a graph encoder, but accuracy
+alone cannot show whether the graph holds the episode&#x27;s facts,
+reaches the model, or is actually relied on. In this diagnostic
+study, we introduce a graph-swap test </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>for the last of these: each
+episode is given another episode&#x27;s graph, and we count how many
+answers change. On an embodied question-answering benchmark
+with routes through two to seven rooms, we use it to compare
+ways of delivering scene-graph memory to a fine-tuned VLM.
+As text, the memory is used strongly, adding 30 points on route
+questions. As a graph, it is not, and we trace why: the encoder
+preserves the information, but standard pooled and late fusion
+discard it. Giving each node its own input token recovers part
+of it, a gain of 8.3 points on route questions that the swap test
+confirms comes from the graph. The test also exposes a shortcut
+that accuracy hides: when the same facts appear in the text, the
+model ignores its graph. The test thus offers a cheap check of
+whether a VLM uses its scene-graph memory, and our analysis
+points to how that memory should be delivered.</blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>memory helps depends on three separate
+things.Quality: does the graph hold the facts of the episode?
+Access: does its content reach the model?Dependence: do
+the model&#x27;s answers change when the episode-specific content
+changes? Accuracy mixes all three. A fine-tuned model can
+score well from text, from answer priors, or from the mere
+presence of a memory field, while its graph goes unread.
+Work on feeding graphs to language models compares ways of
+delivering a graph (Sec. II), but delivery and task accuracy do
+not show that the model relies on the graph of the episode at
+hand. We study all three properties; dependence is the central
+one.
+We work on an embodied question-answering benchmark
+whose routes pass through two to seven rooms (Sec. III).
+For quality, we propose a validated pipeline that builds the
+memory (Sec. IV): per-frame scene graphs from MomaGraph-
+R1 [11] on512×512frames </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>with a closed object vocabulary,
+per-type correction rules fit on validation data, and rooms
+segmented at the agent&#x27;s door crossings, merged into one
+episode graph and scored against the simulator&#x27;s records. For
+access, we hold the graphs, backbone, training data, schedule
+and evaluation fixed and vary the route by which the memory
+enters the VLM (Sec. V, Fig. 1); the graph routes differ
+in their fusion modules, which are trained with the model.
+For dependence, a graph-swap test scores every episode with
+another episode&#x27;s graph and compares the answers that change
+with re-evaluation noise (Sec. VI-D). Three questions organise
+the paper.RQ1: how does text memory compare with graph
+routes under this control (Sec. VI-A–VI-C)?RQ2: does a per-
+node graph route make the VLM depend on episode-specific
+graph content (Sec. VI-D)?RQ3: how do perception quality,
+question type and route length </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>limit the gains (Sec. VII)? Four
+findings follow.
+1)The graphs hold the content.Written as text, they lift
+accuracy from 64.8% to 75.9% (two seeds), with a gain of
+30.1 points on questions about the route.
+2)The standard graph route loses it.A mean-pooled vector
+at the input together with a gated cross-attention after the
+last layer leaves a graph-only model within noise of no
+memory (+1.6 points).
+3)One token per node gets part of it in.A graph-only model
+now gains 8.3 points on route questions and 18.1 on &quot;how
+many rooms did the robot visit&quot;, and another episode&#x27;s
+graph costs it 6.5 points on route questions.
+4)Next to text, the graph is ignored.With memory text
+present, swapping the graph changes 12 of 800 answers,
+as many as re-running the evaluation (9 to 12), while swap-
+ping the text costs 16.4 points. We detect no dependence
+on the graph in this condition.
+These findings hold </blockquote></details></li><li><strong>Contribution clarity — pages 1–2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>for one backbone, one benchmark, our
+arXiv:2611.02056v1  [cs.RO]  1 Nov 2026
+scene graphs and the routes we tested. The paper is a diag-
+nostic study. Text memory is the reference a graph route must
+beat, and the per-node route&#x27;s accuracy gain over the standard
+route is small and within noise (67.1% against 65.9%); what
+it adds is a graph dependence that the swap test detects.
+Contributions.Our central contribution is (i) a graph-swap
+evaluation protocol that tells &quot;the graph reaches the model&quot;
+apart from &quot;the model needs the graph&quot;, calibrated against
+re-evaluation noise. It rests on (ii) a pipeline that builds
+an episodic scene-graph memory from an agent&#x27;s frames,
+with its output scored against simulator records, and (iii) a
+controlled comparison of memory routes into a VLM (text,
+the standard pooled-input and late cross-attention route, and
+per-node tokens) on one set of scene graphs. </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>a swap
+test: does the model need the episode-specific content of the
+memory it is given?
+III. BENCHMARK
+Each episode is a route in a ProcTHOR-10k house [36] in
+AI2-THOR [37]. The agent walks from its start to a target
+object in another room, through two to seven rooms of four
+types (bathroom, bedroom, kitchen, living room). Each step
+stores a256×256RGB frame; episodes average 41.7 frames
+(10 to 116). Episodes are balanced over one, two, three and
+four or more door crossings (strata S1 to S4). At the end,
+the agent answers four multiple-choice questions (two to four
+options; chance 33%), generated from the simulator&#x27;s record
+of what was visible. Eight question types fall into two groups
+(Table I).Routequestions ask when things were seen: the
+order in which objects first appeared, whether an object was
+still in view at the end, and how many rooms were visited
+(291 test </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>questions).Setquestions ask what was where: in how
+many rooms an object appeared, its room, which option was
+seen in a given room, and object counts (509). Questions are
+worded about the episode, but each gold answer is computed
+from six frames sampled along the route (the question strip);
+the memory holds every frame before the question. Splits
+are house-disjoint: 5,000 training, 500 validation and 200
+test episodes from 1,359, 151 and 53 houses, with 800 test
+questions. App. A gives statistics and sample frames.
+IV. SCENE-GRAPHCONSTRUCTION
+The questions need four kinds of fact from the memory:
+which objects were seen, in which room, when each was first
+and last seen, and how objects were placed relative to each
+other. The pipeline is built to keep these.
+Per-frame graphs.MomaGraph-R1 [11], a Qwen2.5-VL-
+7B model trained with reinforcement learning to output task-
+oriented scene </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>objects and per-frame room guesses
+in it, and a repeated room type is numbered (&quot;Bedroom 2&quot;).
+Table II scores the resulting graphs against the simulator&#x27;s
+records: they find half of the visible object types at precision
+65.7, name the room correctly in 72% of frames and get the
+number of visited rooms right in 199 of 200 test episodes.
+App. B gives every detail, including the full rule list.
+Episode graph.The frames seen so far are merged into one
+episode graph (the KG of Sec. I). Room nodes follow the visit
+order. An object node is an object type filed under a room, with
+the first and last frame in which it was seen and the largest
+number seen in one frame; relations become edges between
+object nodes. The KG records types, not tracked instances:
+two chairs in one room are one node with a count of two. It
+is built only from frames the answering model may use.</blockquote></details></li><li><strong>Contribution clarity — pages 3–4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>COUNT:EPISODES WITH THE RIGHT NUMBER OF VISITED ROOMS(OF
+200). EDIT:EDIT DISTANCE BETWEEN THE REMEMBERED AND THE TRUE
+ROOM SEQUENCE(LOWER IS BETTER). OBJ.–ROOM:RECALL OF(OBJECT
+TYPE,ROOM)PAIRS(%). ORDER:PAIRS OF TYPES FIRST SEEN IN THE
+RIGHT ORDER(%).
+Objects Rooms Episode memory
+P R F1 Frame Count Edit Obj.–room Order
+65.7 49.2 56.3 71.8 199 1.30 45.5 78.4
+Perfect scene graphs.As an upper bound, we also build
+KGs from the simulator&#x27;s own records of the visible objects
+(with stable identities), the rooms and the spatial relations. No
+deployed agent has them.
+What the graphs find.Recall depends mostly on the object
+0 50 100
+recall (%)
+40
+50
+60
+70
+80
+90
+100precision (%)</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Arms.Every model is MomaGraph-R1 (Qwen2.5-VL-
+7B [38]) fine-tuned on the benchmark. All models share the
+training data, schedule, LoRA settings and evaluation; they
+differ in the memory they read and, for graph models, in the
+modules that deliver it (Table III). Arm A (no memory) sees
+the question and options only. Arm B (text) reads the KG
+written into the prompt. Arm C (graph) reads it only through
+a graph encoder, and arm D (text + graph) reads both. Arms C
+and D are trained once with the standard graph route and once
+with our per-node route. At answer time the image is blank, so
+every fact about the episode must come from memory. Fig. 3
+shows the prompts.
+Text.The memory text lists the rooms in visit order and,
+under each room, at most 12 object types (those seen in the
+most frames) with their frame interval and count, followed by
+at most 24 relations.</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>TABLE III
+THE ARMS. ALL AREMOMAGRAPH-R1FINE-TUNED WITHLORAON THE
+SAME DATA AND SCHEDULE;THEY DIFFER ONLY IN HOW THE EPISODE
+KGREACHES THE MODEL. SEEDS:TRAINING SEEDS REPORTED.
+Arm Memory Text Graph route Seeds
+A No memory – – 2
+B Text✓– 2
+C Graph – standard (pooled + late) 1
+D Text + graph✓standard (pooled + late) 1
+C Graph – per-node tokens (ours) 2
+D Text + graph ✓ per-node tokens (ours) 2
+B Text, perfect scene graphs✓– 2
+Graph encoder.A relational graph network (R-GCN [39])
+encodes the KG. Every node carries a learned name embedding
+plus state, function and timing features (the state and function
+slots stay empty with our prompt, which asks only for names),
+and every edge one of 12 relation types. The node embeddings
+are projected to the VLM&#x27;s width.
+Standard graph route.It combines two existing mecha-
+nisms (Fig. 1). Thepooled inputaverages the node embed-
+dings into one vector and </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>adds it to every input position
+through a learned gate. Thelate cross-attentionlets the final
+hidden states attend to the node embeddings after the last layer,
+through a tanh gate that starts at zero [29]. The first enters
+early but averages away individual nodes; the second keeps
+the nodes but enters after all reasoning layers. We train and
+test the two together as one configuration.
+Per-node route (ours).The graph should enter early, so that
+every layer can use it, and per node, so that individual objects
+and their times survive. We replace both standard mechanisms
+with one input token per node (the graph encoder stays the
+same), as in LLaGA [9] and the object tokens of 3D language
+models [27]. The answer prompt gains a line### Memory
+graph:followed byNplaceholder tokens&lt;kg_node&gt;.
+A hook on the token-embedding layer replaces thek-th
+placeholder with thek-th node embedding, passed </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>through
+a two-layer projector and a LayerNorm and scaled to the size
+of ordinary token embeddings. Nodes keep the KG&#x27;s order:
+rooms in visit order, then objects by first sighting. Unused
+placeholders get a learned padding vector, and attention masks
+and position codes need no change. The graph-only model
+hasN=64slots (median 32 nodes, at most 66); the text +
+graph model keeps walls and doors and hasN=80(median
+36, at most 75). The new module&#x27;s gradients were about 40
+times larger than the LoRA adapter&#x27;s, so we clip it separately
+(App. G).
+Fine-tuning.Every arm is trained the same way (App. D).
+LoRA adapters [40] (r=16,α=32) sit on the q, k, v and o pro-
+jections; the graph encoder and its projections, where present,
+are trained from scratch with them. Each training sample is
+one step of a recorded route. At every step the model predicts
+the agent&#x27;s next navigation action from the </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Differences are in accuracy points with
+95% intervals from a bootstrap over test episodes; * marks an
+interval that excludes zero, and two-seed results average per-
+question correctness over seeds first (App. D-C). Intervals are
+unadjusted for multiple comparisons; the comparisons behind
+the four findings are primary, and breakdowns by type, stratum
+and checkpoint are exploratory.
+VI. RESULTS
+A. Does text memory help?
+Text sets the bar.Text memory adds 11.06 * points over no
+memory (two seeds; Table IV). The gain sits on route questions
+(+30.07*), with 27 to 36 points on each of the three route types
+(Fig. 7); on set questions text changes nothing (+0.20). Text
+from perfect scene graphs adds 18.62 *, so better graph content
+still has room to help a text model.
+Overall accuracy hides where memory helps.Fine-tuning
+teaches strong answer priors. The no-memory model answers
+70.5% of set </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>QUESTIONS(%)AND THE GAIN OVER NO MEMORY IN ACCURACY POINTS
+OVER ALL,ROUTE(291)AND SET(509)QUESTIONS; *MARKS A PAIRED
+95%INTERVAL THAT EXCLUDES ZERO(INTERVALS INTABLEXI). TEXT,
+NO MEMORY AND PER-NODE MODELS:TWO SEEDS;STANDARD GRAPH
+MODELS:SEED0,COMPARED WITH NO MEMORY SEED0. SHADED:OUR
+PER-NODE ROUTE. LAST ROW:TEXT FROM PERFECT SCENE GRAPHS,AN
+UPPER BOUND.
+Gain over no memory
+Arm, memory Route Acc. All Route Set
+A No memory – 64.8 ref.
+B Text – 75.9 +11.06 * +30.07* +0.20
+C Graph standard 65.9 +1.62 +3.44 +0.59
+C Graph per-node 67.1 +2.31* +8.25* −1.08
+D Text + graph standard 77.0 +12.75 * +27.49* +4.32*
+D Text + graph per-node 76.9 +12.06* +31.44* +0.98
+B Text, perfect – 83.4 +18.62 * +38.32* +7.37*
+points, with an interval that includes zero, and 3.44 on route
+questions, also not significant. Its late-fusion gate ends at
+|tanhg|=0.062(App. I). The pooled input and the late </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>cross-
+attention were trained only together, so this result cannot say
+which of the two blocks the graph; training each alone would
+separate them.
+Is the information lost in the encoder?Two explanations
+fit this null result: the encoder discards the episode&#x27;s facts,
+or they survive in the node embeddings and are lost on the
+way into the model. A logistic-regression probe tests one fact,</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>encoder output of the standard graph model
+(8,000 node pairs from the 200 test episodes). It reaches AUC
+0.807, against 0.495 (chance) for the raw node features with
+their time features hidden and 0.856 for an untrained encoder
+(App. D-B). The order can be read from the embeddings,
+so the loss happens after the encoder; that training leaves it
+slightly below a fresh encoder suggests the encoder receives
+little useful gradient through the standard route. Even so, the
+probe shows only that order can be read from the embeddings
+by a classifier trained for it; whether the VLM reads it is what
+the swap test in Sec. VI-D measures.
+C. Does one token per node make the graph usable?
+The per-node route gets part of the graph in.It lifts
+the graph-only model to a small but significant gain over no
+memory (+2.31 *, two seeds) and to 8.25 * points on route
+questions. On &quot;how many rooms did the robot </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>visit&quot; it reaches
+70.3%, against 52.2% without memory and 56.9% with the
+standard route. The direct comparison with the standard route
+(seed 0) stays within noise, +1.25 over all questions and
++3.95 on route questions (App. F), so accuracy alone does
+not separate the two routes.
+With text present, the route does not change accuracy.
+Both text + graph models gain about 12 points over no
+memory, the same as text alone (+1.00 for both against text,
+within noise).
+D. Does the model depend on its own graph?
+Accuracy cannot tell whether a graph route carries the
+episode&#x27;s content or acts like a fixed prompt. Thegraph-swap
+testscores each test episode with another episode&#x27;s graph and
+leaves the question, the image and any memory text untouched.
+Atext swapdoes the same for the memory text. Both per-
+node models are tested at their final checkpoints, with own
+and swapped memory scored in one </blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>session (App. E); in
+that session they score 524 and 613, against 532 and 610
+for the same seed-0 checkpoints in Table XIV, a difference
+within re-evaluation noise. The swap test uses seed 0 and
+150 100 50 0 50 100
+Answers lost (right → wrong)          Answers gained (wrong → right)
+Text
+Graph, standard
+Graph, per-node
+Text + graph, standard
+Text + graph, per-node
+Graph, per-node: graph
+Text + graph, per-node: graph
+Text + graph, per-node: text
+Graph, per-node
+Text + graph, per-node
+net +94
+net +13
+net +18
+net +102
+net +96
+net −17
+net −2
+net −131
+net −8
+net +3
+Each model vs the no-memory model
+Swap test (own → another episode&#x27;s)
+Same model, evaluated twice
+route, lost set, lost route, gained set, gained
+Fig. 5. Answers that change from right to wrong (left) or wrong to right
+(right), on route and set questions. Top: each model against no memory.
+Middle: the two per-node models with </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>another episode&#x27;s graph or text. Bottom:
+the same final checkpoint evaluated twice, the noise floor.
+one fixed derangement of the 200 test episodes; we have not
+measured how the cost varies across derangements (App. E).
+Fig. 5 counts the answers each change flips. As a noise floor,
+evaluating the same checkpoint twice changes 12 answers for
+the graph model and 9 for the text + graph model.
+The graph-only model depends on its graph.With another
+episode&#x27;s graph it loses 50 answers and gains 33, a net cost
+of 2.12 points overall and 6.53 * on route questions. Its rooms-
+visited accuracy falls from 66.4% to 47.4% (Table IX, App. E).
+Per-node tokens therefore deliver episode-specific information
+that this model uses.
+The text + graph model shows no dependence on its
+graph.The graph swap changes 12 answers (7 lost, 5 gained;
+0.25 points), the same as the noise floor. The text swap changes
+203 </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>answers (167 lost, 134 of them on route questions; 36
+gained). It costs 16.38 * points and puts the model 4.00 * points
+below no memory (482 vs 514), so the text route carries
+episode content rather than the mere presence of a memory
+field. This reliance on text grew during training. At step 3,000
+the text swap cost 12.00 points, 4.38 * less than at the end,
+while the graph swap cost 0.25 points at both checkpoints
+(Fig. 6). A null swap effect is a statement about this trained
+model under this intervention. The same per-node tokens carry
+usable content in the graph-only model; next to text, the model
+has learned not to need them.
+VII. FAILUREANALYSIS
+The gains above are averages. This section separates three
+limits on them: what perception puts into the memory, what
+the graph route lets the model read, and how both change with
+route length.
+A. Perception limits the facts in memory
+A </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>may matter more
+than a new route; our evidence for this comes from a text
+model on perfect graphs. A graph that repeats the text may
+go unused because the text already meets the loss. If so, a
+graph earns its place by carrying what the text lacks, such as
+3D positions or the room an object actually stands in, or by
+training with the text sometimes absent.
+What remains open.Other backbones, tasks and environ-
+ments; a graph-only model on perfect graphs; memory-text
+dropout; and the swap test on other structured inputs.
+Limitations.One simulator and one task family. One seed
+for the standard graph and text + graph models; two for the
+per-node models and the swap test on seed 0 only, with one
+derangement. All models use one backbone (MomaGraph-
+R1). The pooled input and the late cross-attention were tested
+together, not separately. Intervals resample episodes from 53
+houses (33 give five </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>each), so they may understate uncertainty
+for new houses, and they are unadjusted for multiple compar-
+isons (App. D-C). Room segmentation uses the simulator&#x27;s
+record of door crossings; a deployed robot would have to
+estimate them. The zero-shot rows of Table V see evidence
+frames while fine-tuned models see a blank image, so the
+two are not one ranking. Gold answers follow a strip of six
+sampled frames, while some questions are worded about the
+whole route or house; global-count answers are noisy even for
+human annotators (App. A).
+Conclusion.In our benchmark, giving a VLM a structured
+scene graph did not by itself make the model use the graph&#x27;s
+episode-specific content. Whether it did depended on how the
+graph entered the model and on whether the same facts were
+already in the text. A structured representation being available
+to a model is not the same as the model depending on it, </blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>TABLE VIII
+LINEAR-PROBEAUCFOR FIRST-SIGHTING ORDER(8,000TEST PAIRS).
+Encoder taken from Raw Random Trained
+Graph, standard route (527) 0.495 0.856 0.807
+Graph, per-node route (532) 0.495 0.834 0.834
+C. Statistics
+All differences are paired over the same 800 test ques-
+tions, with 95% intervals from an episode bootstrap: 20,000
+resamples of the 200 test episodes, keeping each episode&#x27;s
+questions together, RNG seed 20260920. Where two seeds
+exist, per-question correctness is averaged over seeds before
+resampling. A difference is called significant when its interval
+excludes zero. To test whether a swap cost changed between
+two checkpoints, the same bootstrap is applied to the per-
+question difference of the two costs. Accuracies are given to
+one decimal and paired differences to two.
+Primary and exploratory comparisons.The conclusions
+rest on six comparisons, those behind the four </blockquote></details></li><li><strong>Contribution clarity — pages 13–14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>findings of
+Sec. I: text against no memory; each graph-only model against
+no memory; and, in the swap test, the graph-only model&#x27;s
+graph-swap cost and the text + graph model&#x27;s graph-swap and
+text-swap costs. All other differences in Table XI, Table V
+and Figs. 7 and 8 (by question type, by stratum, between
+checkpoints) are exploratory. No interval is adjusted for mul-
+tiple comparisons, so among the many exploratory intervals
+some will exclude zero by chance; we read a single significant
+subgroup, such as the standard text + graph model&#x27;s set-
+question gain, as a lead for further runs. The text gain and
+the text-swap cost have intervals far from zero (lower bounds
++8.50 and +13.25 points). Three primary results lie closer to
+zero and are the ones a stricter procedure could overturn: the
+per-node graph-only gain over all questions (+2.31[+0.56, +4.06]),
+its route-question gain </blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(+8.25[+4.47, +12.03]) and its graph-swap
+cost on route questions (+6.53[+1.79, +11.26]).
+Episodes from the same house.The bootstrap resamples
+the 200 test episodes, which come from 53 houses; 33 houses
+contribute five episodes each. Episodes in one house share
+rooms and objects, so their outcomes may be correlated. If
+they are, the episode-level intervals describe uncertainty over
+episodes in these houses and are too narrow for a claim about
+new houses. A house-level cluster bootstrap, resampling the
+53 houses with all their episodes, would answer this; we have
+not run it, and the results near zero listed above are the ones
+it could change.
+APPENDIXE
+GRAPH-SWAPTEST
+A. Protocol
+A copy of the evaluation script adds one switch. Each
+test episode&#x27;s graph is replaced by the graph of another test
+episode, chosen by a fixed permutation in which no episode
+keeps its own (RNG 20260920); the </blockquote></details></li><li><strong>Contribution clarity — page 16</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>TABLE XI
+EVERY PAIRED DIFFERENCE USED IN THE PAPER,IN ACCURACY POINTS WITH95%EPISODE-BOOTSTRAP INTERVALS(*MARKS AN INTERVAL THAT
+EXCLUDES ZERO). TWO-SEED ROWS AVERAGE PER-QUESTION CORRECTNESS OVER SEEDS FIRST.
+Comparison All questions (800) Route questions (291) Set questions (509)
+Each model−no memory (two seeds where both have two; otherwise seed 0)
+Text−no memory, seed 0 +11.75 * [+8.88, +14.75]+29.55 * [+23.57, +35.49]+1.57[−1.31, +4.44]
+Text−no memory, two seeds +11.06 * [+8.50, +13.62]+30.07 * [+24.66, +35.42]+0.20[−2.17, +2.54]
+Graph (standard)−no memory +1.62[−0.25, +3.50]+3.44[−0.34, +7.09]+0.59[−1.61, +2.79]
+Graph (per-node)−no memory, two seeds +2.31 * [+0.56, +4.06]+8.25 * [+4.47, +12.03]−1.08[−2.75, +0.59]
+Text + graph (standard)−no memory +12.75 * [+9.75, +15.88]+27.49 * [+21.48, +33.45]+4.32 * [+1.15, +7.60]
+Text + graph (per-node)−no memory, two seeds +12.06 * [+9.44, </blockquote></details></li><li><strong>Contribution clarity — page 17</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the
+model loses 6.53 * points on route questions and its rooms-
+visited accuracy falls from 66.4% to 47.4% (Sec. VI-D).
+Does the per-node text + graph model&#x27;s tie with text
+mean the graph is useless?It means the model does not use
+the graph when the text is present. Swapping its graph changes
+12 answers, as many as re-evaluating the same checkpoint,
+while swapping its text costs 16.38 * points. The same per-
+node route does carry information in the graph-only model,
+which has no text.
+Why only one seed for the standard graph and text
++ graph models?The per-node models have two seeds;
+each fine-tune takes about a day on one GPU. Our intervals
+resample episodes, so they cover question sampling but not
+seed variation. Where two seeds exist, runs of the same model
+differ by 1 to 10 correct answers (Table XIV).
+Are differences of one or two points meaningful?Usually
+not. Re-evaluating an </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +554,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

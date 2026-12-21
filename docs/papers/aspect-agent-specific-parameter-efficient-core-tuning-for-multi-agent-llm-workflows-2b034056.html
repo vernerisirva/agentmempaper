@@ -1,0 +1,573 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ASPECT: Agent-Specific Parameter-Efficient Core Tuning for Multi-Agent LLM Workflows</title>
+  <meta name="description" content="Daily Paper Scout briefing for agentic memory, deep research agents, and memory mechanisms.">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <main class="page" id="main-content">
+
+        <header class="archive-hero paper-detail-hero">
+          <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
+          <h1>ASPECT: Agent-Specific Parameter-Efficient Core Tuning for Multi-Agent LLM Workflows</h1>
+          <p class="hero-copy">Yuanjun Li, Dapeng Li, Lingming Zeng, Shengtao Zhang, Rong Shen, Mingchao Zhang, Lin Cheng, Yiqun Chen, Xin Xin, Bin Zhang, Zhiwei Xu</p>
+          <div class="paper-detail-actions">
+            <a class="paper-link" href="https://arxiv.org/abs/2612.30585v1">Open paper</a>
+            <a class="paper-detail-link" href="aspect-agent-specific-parameter-efficient-core-tuning-for-multi-agent-llm-workflows-2b034056.json">Download paper JSON</a>
+          </div>
+        </header>
+        <section class="paper-detail-layout">
+          <section class="detail-panel">
+            <p class="section-kicker">Authors</p>
+            <p>Yuanjun Li, Dapeng Li, Lingming Zeng, Shengtao Zhang, Rong Shen, Mingchao Zhang, Lin Cheng, Yiqun Chen, Xin Xin, Bin Zhang, Zhiwei Xu</p>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Publication/date metadata</p>
+            <dl class="detail-metadata">
+              <div><dt>Display date</dt><dd>Published 2026-12-18</dd></div>
+              <div><dt>Publication date</dt><dd>2026-12-18</dd></div>
+              <div><dt>Publication year</dt><dd>2026</dd></div>
+              <div><dt>Publication date source</dt><dd>arxiv</dd></div>
+              <div><dt>Publication date precision</dt><dd>day</dd></div>
+              <div><dt>Publication date confidence</dt><dd>high</dd></div>
+            </dl>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Sources</p>
+            <ul><li>arXiv</li></ul>
+            <div class="secondary-links"><a href="https://arxiv.org/abs/2612.30585">arXiv</a></div>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Why included</p>
+            <p>Research topics: Agentic AI</p>
+          </section>
+
+          <section class="detail-panel wide">
+            <p class="section-kicker">Abstract / summary</p>
+            <p>Large language model multi-agent workflows increasingly use reinforcement learning to optimize specialized agents toward a shared system-level objective. This raises a fundamental question of what should be shared across agents and what should remain agent-specific. Existing parameter-sharing strategies either force...</p>
+          </section>
+          <section class="detail-panel wide quality-detail-panel">
+      <h2>Passed AI screen</h2>
+      <p>The paper presents a coherent, mathematically grounded, and rigorously evaluated parameter-efficient adaptation mechanism for multi-agent RL workflows, providing complete experimental protocols, multi-seed validation, and clear ablation analysis.</p>
+      <p>The authors identify reliance on pre-computed subspace calibration rather than adaptive updating during training, and limit empirical testing to static workflows of up to 32 agents.</p>
+      <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
+      <details><summary>Quality evidence and provenance</summary>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-21T11:42:37.580821+00:00.</p>
+        <p>Coverage: 79215 of 79215 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Large language model multi-agent workflows increasingly use reinforcement
+learning to optimize specialized agents toward a shared system-level objective.
+This raises a fundamental question of what should be shared across agents and
+what should remain agent-specific. Existing parameter-sharing strategies either
+force multiple agents to update the same adaptation parameters or separate their
+adaptations entirely, creating a tension between parameter reuse and individual
+adaptation. To this end, we proposeAgent-SpecificParameter-EfficientCore
+Tuning (ASPECT), which separates shared task-aligned adaptation structure from
+agent-specific parameter updates. ASPECT constructs a shared adaptation space
+from task calibration data and assigns each agent a compact private core within
+this space. This design allows agents to reuse common task structure while retain-
+ing distinct parameter </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>One LoRAper agent
+1 R1
+2 R2
+3 R3
+B
+ A
+Frozen
+LoRA Basis Private Core
+One private core per agent
+Multi-Agent
+LLM Workflow
+Question
+1 2
+3
+Worker 1
+Synthesizer
+Worker 2
+Frozen
+LoRA Basis
+Figure 1: Comparison of workflow-level shar-
+ing, role-level sharing, agent-level separation, and
+ASPECT in a multi-agent LLM workflow.
+To realize this idea, we proposeAgent-Specific
+Parameter-EfficientCoreTuning (ASPECT).
+ASPECT first estimates a task-specific up-
+date from a small calibration set. It then ap-
+plies truncated singular value decomposition
+(SVD) (Golub &amp; Reinsch, 1971) to extract low-
+rank bases that define a shared, task-aligned
+adaptation space. The LLM backbone and
+the shared bases remain frozen during rein-
+forcement learning. Each agent optimizes only
+a compact private core, which specifies its
+own parameter update within the task-aligned
+space. We therefore interpret each core as
+an </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>agent-specific coordinate matrixover the
+shared bases. This design reuses common task-
+level structure without forcing different agents to update the same parameters. Figure 1 contrasts
+ASPECT with workflow-level sharing, role-level sharing, and agent-level separation. Meanwhile,
+agents continue to coordinate through workflow interactions and shared outcome rewards. Our con-
+tributions are as follows:
+• We proposeASPECT, which separates a shared task-aligned adaptation space from agent-
+specific parameter updates.
+• By optimizing only compact agent-specific core matrices while keeping the LLM back-
+bone and shared bases frozen, ASPECT achieves agent-specific adaptation with over90%
+fewertrainable parameters than representative parameter-sharing baselines.
+• Extensive experiments across Math and Code tasks, multiple model scales, and diverse
+workflows demonstrate a stronger overall </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>This section describes the design of ASPECT and its components. ASPECT separates shared task-
+aligned adaptation structure from agent-specific parameter updates. As illustrated in Figure 3, it
+estimates an initial task-specific update from calibration data and applies truncated SVD to obtain
+low-rank bases. These bases define a shared adaptation space and remain frozen across agents. Each
+agent optimizes a private core matrix that specifies its parameter update within this space. During
+RL, only the agent-specific cores are updated, while the LLM backbone and shared bases remain
+fixed. Implementation details are provided in Appendix A.</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>First, ASPECT constructs a shared task-aligned adaptation space that captures update directions
+relevant to the common task objective. To this end, a small calibration subsetD cal ⊂ Dtrain is
+sampled from the training data, where each example contains a questionxand its reference answer
+y. The calibration data are then used to estimate a task-specific update that is shared as the reference
+structure for all agents. The answer-level cross-entropy loss is defined as:
+Lcal(x, y;W0) =− 1|Ty| ∑︂k∈Ty logp W0 (yk |x, y&lt;k),(8)
+whereT y indexes the answer tokens included in the loss. For clarity, the following derivation con-
+siders an arbitrary adapted linear layer and omits the layer indexℓ. Its pretrained weight matrix is
+denoted byW 0 ∈R dout×din. Calibration gradients are accumulated without modifying the pre-
+trained backbone, and an approximation to the initial AdamW update (Loshchilov &amp; </blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Hutter, 2017)
+is constructed as:
+ˆ︁Gcal = ∑︂
+(x,y)∈Dcal
+∇W0 Lcal(x, y), ˆ︁∆Wcal =−ηsign
+(︂
+ˆ︁Gcal
+)︂
+,(9)
+whereηcontrols the calibration step size andsign(·)is applied element-wise. The step sizeη
+determines the overall magnitude of the estimated update, whilesign(·)retains only the direction
+of each gradient entry to form a scale-normalized update proxy. This update serves only as a task-
+specific calibration signal and does not modify the pretrained weights.
+To extract a compact set of directions that captures the estimated task-specific update, a low-rank
+decomposition is performed. A rank-rtruncated SVD is then applied to the estimated update:
+ˆ︁∆Wcal ≈U rΣrV⊤r .(10)
+Based on this decomposition, the shared bases and initial core are defined as:
+B=U r,A=V ⊤r ,R 0 =Σ r.(11)
+5
+Preprint
+Specifically,BandAserve as the shared bases that define the task-aligned adaptation space, while
+R0 </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>With the shared task-aligned bases fixed after calibration, ASPECT introduces agent-specific adap-
+tation through private core matrices. For each agenti∈ A, a private coreR i ∈R r×r is assigned to
+every adapted layer. All private cores share the same initialization,R (0)i =R 0 =Σ r, but remain
+independent trainable parameters. The effective weight for agentiat an adapted layer is
+Wi =W 0 +γBR iA.(12)
+The scaling coefficient is set toγ= 1, ensuring that the initial adaptation reproduces the rank-r
+approximation of the estimated task-specific update. The backbone and shared bases remain frozen
+throughout RL. Private cores remain separate even for same-role agents, such as thegeneratorsin
+Votingand theworkersinOrch-Workers. Accordingly, the parameter mappingϕassigns each agent
+to its own adaptation parameters, withϕ(i) =iandθ i containing the private cores of agenti.
+During RL, the private </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>cores are optimized using the GRPO objective in Eq. (4). For a fixed sampled
+trajectoryτ,J i denotes the objective terms contributed by responses from agenti. With sampled
+contexts and advantages fixed, the gradients with respect to the private cores satisfy
+∇Ri Ji =γB ⊤ (∇Wi Ji)A ⊤, ∂Ji∂Rj = 0, j̸=i.(13)
+Each agent therefore updates only its own private cores, so gradients from different agents are not
+accumulated into the same trainable parameters. This property also holds for sequential workflows
+because gradients are not propagated through sampled messages between agents. Agents neverthe-
+less continue to coordinate through workflow interactions and shared outcome rewards.
+Schematically, GRPO updates each private core by gradient ascent:
+Ri ←R i +η R∇Ri Ji,(14)
+whereη R denotes the learning rate for private core optimization. Each core acts as an agent-specific
+coordinate matrix, </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>This section analyzes the trainable parameter cost under parameter-sharing strategies and quantifies
+the parameter efficiency of ASPECT. For an adapted linear layer with rankr, different parameter-
+sharing strategies incur different trainable parameter costs.Workflow-level sharingrequires a single
+LoRA adapter, withr(d in +d out)trainable parameters.Role-level sharingmaintains one adapter
+per role, multiplying the parameter count by the number of roles.Agent-level separationassigns a
+complete adapter to each agent. In contrast, ASPECT assigns each agent a privater×rcore matrix
+while sharing the frozen task-aligned bases. The per-layer parameter countsPare
+Pworkflow =r(d in+dout), Prole =|C|r(d in+dout), Pagent =|A|r(d in+dout), PASPECT =|A|r 2.
+(15)
+The quantities|A|and|C|denote the numbers of agents and roles, respectively. Full-model parame-
+ter counts are obtained by summing the </blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>corresponding costs over all adapted layers. This comparison
+highlights that ASPECT retains agent-specific adaptation while reducing its per-agent trainable cost
+fromr(d in +d out)for a complete LoRA adapter to onlyr 2 per adapted layer.
+6
+Preprint
+Table 1: Validation accuracy (%) across tasks, models, and workflows; methods report peak accuracy
+among checkpoints evaluated within the 200 training steps. Base is evaluated without training. Bold
+marks the best result per row. Average gives the per-method mean value across configurations.
+Task Model Workflow Base WS RS AS ASPECT (ours)
+Math
+Qwen3-0.6B
+Eval-Opt 10.69 21.2538.6737.25 29.04
+V oting 11.19 24.08 26.20 25.5727.05
+Orch-Workers 12.68 32.86 29.82 30.1033.14
+Qwen3-1.7B
+Eval-Opt 26.70 42.42 53.8256.94 56.94
+V oting 30.67 43.13 49.01 43.4852.27
+Orch-Workers 32.15 41.01 51.63 49.7262.46
+Qwen3-4B
+Eval-Opt 48.37 65.37 73.7376.1369.69
+V </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>oting 52.76 56.16 65.3768.5658.71
+Orch-Workers 54.18 70.75 71.46 70.3374.22
+Code
+Qwen3-0.6B
+Eval-Opt 7.90 11.70 17.2018.1015.30
+V oting 7.3012.5012.4012.5012.00
+Orch-Workers 7.30 13.0015.0012.10 13.70
+Qwen3-1.7B
+Eval-Opt 16.30 19.60 25.80 24.1029.40
+V oting 17.40 20.90 20.40 20.4022.00
+Orch-Workers 15.80 19.50 19.00 18.6027.10
+Qwen3-4B
+Eval-Opt 26.70 32.20 39.70 38.8045.00
+V oting 27.70 32.70 36.50 31.9041.70
+Orch-Workers 28.30 33.70 38.00 40.1046.60
+Average 24.12 32.94 37.98 37.48 39.80
+Table 2: Trainable parameters in millions (M) for
+each model scale, workflow, and method. All
+methods use rankr= 64. Frozen backbone
+weights are excluded.
+Model Workflow WS RS AS ASPECT
+Qwen3-0.6B
+Eval-Opt 40.37 80.74 80.741.61
+V oting 40.37 80.74 161.483.21
+Orch-Workers 40.37 121.11 201.854.01
+Qwen3-1.7B
+Eval-Opt 69.73 139.46 139.461.61
+V oting 69.73 139.46 278.923.21
+Orch-Workers 69.73 209.19 </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>348.654.01
+Qwen3-4B
+Eval-Opt 132.12 264.24 264.242.06
+V oting 132.12 264.24 528.484.13
+Orch-Workers 132.12 396.36 660.605.16
+2 5 10 50 100 500
+Trainable parameters (M, log scale)
+20
+30
+40
+50
+60
+70
+80Peak validation accuracy (%)
+(a) Math
+2 5 10 50 100 500
+Trainable parameters (M, log scale)
+10
+20
+30
+40
+50
+(b) Code
+Algorithm Workflow Model size (Qwen3)
+WS
+AS
+RS
+ASPECT
+Eval-Opt V oting
+Orch-Workers
+0.6B 1.7B
+4B
+Figure 4: ASPECT versus baselines: peak valida-
+tion accuracy against trainable parameters across
+model scales and workflows on Math (left) and
+Code (right).</blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Tasks and Datasets.We evaluate mathematical reasoning (Math) on DAPO-Math (Yu et al., 2025)
+with 12,704 training and 1,412 validation problems, and code generation (Code) on DeepCoder (Luo
+et al., 2025) with 13,995 training and 1,000 validation problems. These tasks provide comple-
+mentary settings for evaluating multi-agent reasoning and collaboration. All methods use identical
+dataset splits to ensure a consistent comparison.
+Models and Workflows.We useQwen3-0.6B,Qwen3-1.7B, andQwen3-4B(Yang et al., 2025)
+to examine performance across model scales. Each model is evaluated with the Eval-Opt, V oting,
+and Orch-Workers workflows defined in Section 3.1. All agents within a workflow use the same
+pretrained backbone, which remains frozen across all methods.
+7
+Preprint
+Baselines.We compare ASPECT with three baselines:Workflow-Level Sharing (WS),Role-Level
+Sharing (RS), andAgent-Level </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Separation (AS). WS trains one LoRA adapter shared by all agents,
+whereas RS trains a separate adapter for each role. Under RS, multiple instances of the same role
+still share their adapter. AS assigns an independent LoRA adapter to each agent instance, including
+those with the same role. In contrast, ASPECT shares frozen task-aligned LoRA bases while training
+a compact private core for each agent instance.
+Evaluation Metrics.We reporttraining success rateandvalidation accuracy. Training success
+rate is the fraction of sampled workflow trajectories whose final outputs are correct in each training
+batch. Checkpoints are saved every 10 steps and evaluated on the complete validation set, with one
+workflow execution per problem. Validation accuracy measures the fraction of correct final outputs:
+Math answers are checked against reference answers using the task verifier, while Code </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>solutions
+must pass all retained hidden tests. Each experiment runs for 200 training steps. In the training
+success rate plots, faint lines show raw values, while solid lines show a 10-step average. Detailed
+training configurations are provided in Appendix C.</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 1 reports peak validation accuracy within the 200 training steps across 72 experimental con-
+figurations covering two tasks, three model scales, three workflows, and four methods. ASPECT
+achieves the best performance in most task–model–workflow combinations and the highest average
+performance across all combinations. Its advantages extend across both tasks and multiple model
+scales and workflows, rather than being confined to a single setting. The overall results support
+sharing task-aligned adaptation structure while retaining private agent-specific updates. Complete
+learning curves and additional experimental analyses are provided in Appendix B.</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We evaluate the effect of task-aligned subspace calibration (TSC) on Qwen3-1.7B Math across all
+three workflows. The variantASPECT (w/o TSC)constructsfrozen LoRA bases from pretrained
+backbone weights and randomly initializes its private cores. In contrast, ASPECT derives both the
+bases and core initialization from an estimated task-specific update. ASPECT (w/o TSC) retains
+the same core-only trainable structure.
+As shown in Figure 5, ASPECT (w/o TSC) achieves competitive performance with substantially
+fewer trainable parameters than the three baselines, supporting the effectiveness of agent-specific
+core tuning. The complete ASPECT shows larger early-stage gains in training success rate than
+ASPECT (w/o TSC). These improvements demonstrate the effectiveness of task-aligned subspace
+calibration, particularly in accelerating early learning.
+0 50 100 150 200
+Training </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Figure 6 compares training dynamics on Qwen3-4B Math under Orch-Workers. Token-levelχ 2 is
+computed by averaging the squared ratios of training-side recomputed token probabilities to rollout-
+recorded probabilities over valid response tokens and subtracting one, measuring training–rollout
+policy mismatch. Training perplexity (PPL) is computed by exponentiating each response&#x27;s mean
+negative token log-probability under the training policy and averaging across responses. RS ex-
+hibits progressively increasing policy mismatch and perplexity, accompanied by declining training
+success rate in later stages, while WS shows more moderate but persistent increases in both diag-
+nostics. Their worker-level metrics closely track or exceed the global values. AS maintains low and
+stable diagnostics, consistent with its isolation of trainable parameters across agent instances. After
+an initial </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To test whether private cores matter when all agents adapt within the same task-aligned subspace,
+we compare WS-core (one core per workflow), RS-core (one core per role), and ASPECT (one
+core per agent) on Qwen3-1.7B Math under Orch-Workers. All three use the same frozen bases,
+initial core values, and hyperparameters. In Figure 7(a), WS-core is generally less competitive in
+training success, while RS-core and ASPECT show broadly comparable performance. However,
+Figure 7(b) shows that RS-core&#x27;s token-levelχ 2 rises sharply and at an increasing rate late in train-
+ing. In contrast, ASPECT achieves competitive training success while maintaining more stable
+agreement between the training and rollout policies.
+0 50 100 150 200
+Training step
+0.3
+0.4
+0.5
+0.6
+0.7
+0.8
+(a) Training success rate
+0 50 100 150 200
+Training step
+0.00
+0.02
+0.04
+0.06
+0.08
+(b) Token χ2
+WS-core RS-core ASPECT Global </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>0 50 100 150 200
+Training step
+0.0
+0.2
+0.4
+0.6
+0.8Training success rate
+ASPECT
+ASPECT (w/o TSC)
+ASPECT(R0 = 0)
+ASPECT (w/o TSC, R0 = 0)
+Figure 8: Training success rate under different
+LoRA basis and core initializations on Qwen3-
+1.7B Math under Orch-Workers. The w/o TSC
+variants use LoRA bases derived from pretrained
+weights, andR 0 = 0denotes zero initialization of
+the core matrices.
+To distinguish the contributions of task-aligned
+subspace calibration (TSC) and nonzero core
+initialization, we compare four variants on
+Qwen3-1.7B Math under Orch-Workers, train-
+ing only the private cores with rank 64 and a
+learning rate of2×10 −4. Figure 8 shows the
+training success curves. At their respective best
+checkpoints, the nonzero-initialized variants
+achieve higher validation accuracy than their
+zero-initialized counterparts, both with TSC
+(62.46% vs. 59.49%) and without TSC (55.31%
+vs. </blockquote></details></li><li><strong>Contribution clarity — pages 10–11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 3: Resource usage with 16 agents.
+Metric AS ASPECT
+Private trainable params 7.88 GiB63 MiB
+GPU Adam states 15.75 GiB126 MiB
+Resident training tensors 39.10 GiB15.66 GiB
+Mean weight sync time 163.23 s121.66 s
+To test whether parameter savings reduce GPU
+memory use in practice, we compare AS and
+ASPECT on the AgentsNet maximal match-
+ing task (Gr¨otschla et al., 2025), using Qwen3-
+4B with rank 64 on a single NVIDIA A100 (80
+GiB). With 16 agents, both methods train suc-
+cessfully. As shown in Table 3, ASPECT sub-
+stantially reduces GPU memory use for private
+10
+Preprint
+trainable parameters and GPU Adam states, and uses 59.9% less memory for resident training ten-
+sors and reduces mean weight synchronization time by 25.5%. With 32 agents, AS runs out of GPU
+memory during its weight synchronization, whereas ASPECT completes training successfully. At
+the sampled device-memory peak, </blockquote></details></li><li><strong>Contribution clarity — page 16</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Algorithm 1 summarizes task-aligned subspace calibration and agent-specific core tuning. We use
+W0 for the complete pretrained backbone andW (ℓ)0 for the weight matrix of an adapted layerℓ.
+Calibration constructs layer-specific bases shared by all agents and a common core initialization.
+During reinforcement learning, the backbone and bases remain frozen, while each agent updates
+only its private cores.
+Algorithm 1Training ASPECT
+Require:Pretrained backboneW 0; workflowWwith agentsA; training splitD train; rankr; cali-
+bration step sizeη
+1:Select the first 50 examples of the fixed training split asD cal
+2:for alladapted linear layersℓdo
+3: ˆ︁G(ℓ)cal ← ∑︁(x,y)∈Dcal ∇W(ℓ)0 Lcal(x, y;W0)
+4: ˆ︁∆W
+(ℓ)
+cal ← −ηsign(ˆ︁G(ℓ)cal)
+5:(U r,Σ r,V r)←SVD r(ˆ︁∆W
+(ℓ)
+cal)
+6:B (ℓ) ←U r;A (ℓ) ←V ⊤r
+7:R (ℓ)0 ←Σ r;R (ℓ)i ←copy(R (ℓ)0 )for everyi∈ A
+8:end for
+9:FreezeW 0 and all shared bases{A (ℓ),B </blockquote></details></li><li><strong>Contribution clarity — page 17</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Figures 10 and 11 present the training success rate and validation accuracy curves of WS, RS, AS,
+and ASPECT on Math and Code, respectively, across all three model scales and workflows. These
+curves cover 200 training steps and complement the peak validation results in Table 1 by showing
+the learning dynamics of each method. Overall, ASPECT achieves higher validation accuracy and
+exhibits faster empirical convergence in most configurations. To assess whether the comparison de-
+pends on peak checkpoint selection, Table 5 reports peak validation accuracy, accuracy at step 200,
+and mean accuracy over the last five checkpoints. We compute each metric within each configu-
+ration and then average equally across all 18 configurations. ASPECT achieves the highest mean
+validation accuracy under all three reporting rules, outperforming WS, RS, and AS.</blockquote></details></li><li><strong>Contribution clarity — page 17</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Figure 12 compares ranksr∈ {32,64,128}on Qwen3-0.6B Code and learning rateslr∈ {2×
+10−5,1×10 −4,2×10 −4}on Qwen3-1.7B Math, both under Eval-Opt. Among the evaluated ranks,
+r= 64achieves the best training performance and is therefore selected for the main experiments,
+balancing performance and parameter efficiency. RS and WS train most stably at2×10 −5, whereas
+ASPECT improves faster during early training at higher learning rates. In the main experiments,
+we use2×10 −5 for WS, RS, and AS, while ASPECT uses1×10 −4 or2×10 −4, with detailed
+configurations in Appendix C. Notably, LoRA-XS and LoRA-SB also use larger learning rates than
+standard LoRA (Bałazy et al., 2025; Ponkshe et al., 2024), motivating method-specific tuning to
+account for differences in optimization variables, gradient scales, and effective weight updates. We
+select method-specific hyperparameters based on the observed </blockquote></details></li><li><strong>Contribution clarity — pages 20–21</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The last five checkpoints are at steps 160-200. Bold marks the best result in each row.
+Reporting rule WS RS AS ASPECT
+Peak accuracy 32.94 37.98 37.4839.80
+Step-200 accuracy 32.40 36.21 36.9837.96
+Mean over the last five checkpoints 31.75 36.07 36.0137.78
+20
+Preprint
+Table 6: Trainable parameters (M) for Qwen3-1.7B on Math. Full-FT counts all trainable parameters
+of each independent model, including the entire backbone.
+Model Workflow LoRA-FT Full-FT ASPECT</blockquote></details></li><li><strong>Contribution clarity — page 21</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Training multi-agent LLM workflows is computationally expensive and time-consuming, so the
+main results report one seed per configuration. To assess sensitivity to the random seed, we selected
+Qwen3-1.7B Math under Orch-Workers and ran WS, RS, AS, and ASPECT with three seeds each
+(42, 43, and 44). As shown in Figure 16, the training curves for each method follow similar tra-
+jectories across seeds. Table 8 further shows that ASPECT achieves the highest peak validation
+accuracy at every seed, with a mean of 61.36% and a sample standard deviation of 1.26 percentage
+points. These results show that ASPECT&#x27;s performance advantage in this setting persists across
+independent runs with different random seeds.</blockquote></details></li><li><strong>Contribution clarity — pages 21–22</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To assess sample efficiency, we compare the mean validation accuracy of WS, RS, AS, and AS-
+PECT across all 18 configurations at training steps 100 and 200. As shown in Table 9, ASPECT
+achieves the highest mean validation accuracy at both checkpoints. At step 100, its accuracy reaches
+36.57%, compared with 28.07%, 32.32%, and 30.88% for WS, RS, and AS, respectively. Moreover,
+ASPECT reaches 96.34% of its step-200 mean accuracy using only half the training updates, the
+highest proportion among the four methods. Together with the learning curves in Figures 10 and 11,
+these results support ASPECT&#x27;s faster empirical convergence and higher sample efficiency in the
+evaluated settings.
+21
+Preprint
+0 50 100 150 200
+Training step
+0.0
+0.2
+0.4
+0.6
+0.8
+1.0Training success rate
+WS
+0 50 100 150 200
+Training step
+RS
+0 50 100 150 200
+Training step
+AS
+0 50 100 150 200
+Training step
+ASPECT
+Seed 42 Seed 43 </blockquote></details></li><li><strong>Contribution clarity — page 23</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>D IMPLEMENTATION ANDCOMPUTATIONALRESOURCES
+Experimental Coverage.The main experiments comprise 72 configurations spanning three model
+scales (Qwen3-0.6B, Qwen3-1.7B, and Qwen3-4B), two tasks (Math and Code), three workflows
+(Eval-Opt, V oting, and Orch-Workers), and four methods (WS, RS, AS, and ASPECT). Each con-
+figuration runs for 200 training steps with validation on the complete split every 10 steps, yielding
+20 evaluation points per configuration and 1,440 in total.
+Hardware.The experiments were primarily executed on computing nodes equipped with NVIDIA
+L20X GPUs (140.4 GiB VRAM per GPU) and Intel(R) Xeon(R) Platinum 8558 processors, with
+four GPUs allocated to each experimental configuration.
+Software.We use Python 3.10.16, PyTorch 2.7.1 with CUDA 12.6, Transformers 4.57.0, and PEFT
+0.19.1, with vLLM 0.10.0 for rollout generation and Ray 2.55.1 for distributed execution.
+23</blockquote></details></li><li><strong>Contribution clarity — page 24</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>E THEORETICALPROPERTIES OFASPECT
+We establish three properties of ASPECT, extending the fixed-basis analysis of LoRA-SB (Ponkshe
+et al., 2024) to multi-agent optimization. These results characterize the parameterization rather than
+guarantee convergence or superior performance.
+Setup.Consider one adapted layer per agent, holding all other layers fixed. The results extend
+blockwise to multiple adapted layers. LetN=|A|,m=d out,n=d in, andγ &gt;0. The frozen
+bases satisfyB ⊤B=AA ⊤ =I r, withB∈R m×r andA∈R r×n. Define
+Φi(Ri) =W 0 +γBR iA,S={BZA:Z∈R r×r}.(17)
+WriteR= (R i)i∈A,W= (W i)i∈A, andΦ(R) = (Φ i(Ri))i∈A. Given its context, each agent&#x27;s
+policy depends only on its own effective weights. The workflow and reward function are otherwise
+unchanged.
+Proposition E.1(Objective preservation within the shared subspace).LetF(W) =
+Ex∼D, τ∼pW (·|x)[R(τ)]be the expected workflow reward, assumed finite. </blockquote></details></li><li><strong>Contribution clarity — page 24</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Under the ASPECT pa-
+rameterization, the expected workflow reward isF R =F◦Φ, and
+sup
+R
+FR(R) = sup</blockquote></details></li><li><strong>Contribution clarity — page 25</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>guaranteed, but the parameter dependence remains separated.
+This is a conditional property of the sampled surrogate. Agents remain statistically coupled through
+the workflow distribution and shared rewards; the expected reward need not decompose across
+agents. The statement does not preclude optimizer-level coupling through global gradient clipping.
+Proposition E.3(Core gradients and orthogonal projection).For any differentiable scalar objective
+H(W), letG i =∇ Wi HatW= Φ(R). Then
+∇Ri (H◦Φ) =γB ⊤GiA⊤,P S (Gi) =BB ⊤GiA⊤A,(20)
+whereP S (Gi)uniquely minimizes∥G i −D∥ 2F overD∈ S. A plain core gradient-ascent step,
+∆Ri =η R∇Ri (H◦Φ), induces
+∆Wi =η Rγ2PS (Gi).(21)
+Proof.Using the Frobenius inner product anddW i =γB(dR i)Agives
+dH=
+∑︂
+i
+⟨Gi, γB(dRi)A⟩F =
+∑︂
+i
+⟨γB⊤GiA⊤,dR i⟩F .(22)
+This proves the chain-rule identity. SetP i =BB ⊤GiA⊤A∈ S. Orthonormality implies
+B⊤(Gi −P i)A⊤ = 0, so the </blockquote></details></li></ul>
+      </details>
+      <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
+    </section>
+          <section class="detail-panel wide structured-card-panel">
+            <p class="section-kicker">Structured research card</p>
+            <dl class="detail-metadata structured-card-fields">
+            <div>
+              <dt>Research categories</dt>
+              <dd>Agentic AI</dd>
+              <dd class="structured-provenance">Provenance: topic classifier</dd>
+            </div>
+
+            <div>
+              <dt>Research relevance</dt>
+              <dd>Research topics: Agentic AI</dd>
+              <dd class="structured-provenance">Confidence: medium · Provenance: rule</dd>
+            </div>
+
+            <div>
+              <dt>Limitations / uncertainty</dt>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
+              <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
+            </div>
+            </dl>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Review metadata</p>
+            <ul>
+              <li>Decision: Highly relevant</li>
+              <li>Internal screening score: 99/100</li>
+              <li>Screening category: Agentic AI</li>
+              <li>Tags: Agentic AI</li>
+            </ul>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Provenance</p>
+            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-12-18</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-21 11:17:44</li><li>Last seen by Paper Scout: 2026-12-21 11:21:11</li></ul>
+            <ul><li>arXiv: 2612.30585</li><li>arXiv IDs: 2612.30585</li></ul>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Exports</p>
+            <p><a href="aspect-agent-specific-parameter-efficient-core-tuning-for-multi-agent-llm-workflows-2b034056.json">Download paper JSON</a></p>
+            <details class="paper-more">
+              <summary>Citation text</summary>
+              <p>ASPECT: Agent-Specific Parameter-Efficient Core Tuning for Multi-Agent LLM Workflows. Yuanjun Li, Dapeng Li, Lingming Zeng, Shengtao Zhang, Rong Shen, Mingchao Zhang, Lin Cheng, Yiqun Chen, Xin Xin, Bin Zhang, Zhiwei Xu. 2026-12-18. https://arxiv.org/abs/2612.30585v1</p>
+            </details>
+          </section>
+        </section>
+
+  </main>
+</body>
+</html>

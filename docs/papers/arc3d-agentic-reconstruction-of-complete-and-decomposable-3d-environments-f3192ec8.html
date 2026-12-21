@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Assessment inconclusive</p>
           <h1>ARC3D: Agentic Reconstruction of Complete and Decomposable 3D Environments</h1>
           <p class="hero-copy">Nicolás Ugrinovic, Xiaoxuan Ma, Takaaki Shiratori, Kris Kitani</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,466 @@
             <p>Reconstructing an outdoor driving scene requires assembling partially observed buildings, vehicles, and street objects into a coherent 3D world. We propose ARC3D, in which an LLM agent reconstructs such scenes from multi-view video and LiDAR as scene models that are complete, with geometry extending beyond the visib...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Assessment inconclusive</h2>
+      <p>ARC3D presents a solid, well-formulated, and rigorously evaluated framework addressing the trade-off between partial surface fitting and complete scene synthesis in urban 3D perception. The experimental validation utilizes external open map references and realistic controls, justifying all stated claims without integrity issues.</p>
+      <p>The authors explicitly disclose dependencies on closed-source LLMs, run-to-run stochasticity, procedural simplification of fine architectural/object geometry, and exclusion of dynamic non-vehicle actors like pedestrians.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-21T11:42:11.454725+00:00.</p>
+        <p>Coverage: 78550 of 78550 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Reconstructing an outdoor driving scene requires assem-
+bling partially observed buildings, vehicles, and street ob-
+jects into a coherent 3D world. We propose ARC3D, in
+which an LLM agent reconstructs such scenes from multi-
+view video and LiDAR as scene models that are complete,
+with geometry extending beyond the visible surfaces, and
+decomposable into separate object instances. Our key con-
+tribution is an agentic harness (i.e. a controller) that runs
+an LLM agent in a build–audit–fix loop, using a toolkit of
+predefined tools and a parametric scene representation, in
+which each object is described by a specification: a short
+list of values that determine its shape and placement. To
+build the scene, the agent measures each object with these
+tools (e.g. a vehicle&#x27;s height from LiDAR) and writes the
+values into its specification, which a deterministic builder
+converts into a separate </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>mesh. Because each mesh is gen-
+erated in full from these values rather than fitted to the vis-
+ible surfaces, it includes unobserved parts (e.g. building&#x27;s
+roof and rear). The scene is then audited by explicit checks
+that detect physical errors, such as floating vehicles, and
+mismatches with the input frames. Finally, the agent fixes
+the failing objects by adjusting their specifications, and the
+loop repeats until all checks are passed or an iteration bud-
+get is exhausted. This results in scene models that are com-
+plete and decomposable. To evaluate completeness despite
+the lack of complete geometric ground truth, we augment
+nuScenes and KITTI-360 with building layouts from open
+map data. Experiments on these datasets and SS3DM show
+that ARC3D recovers more complete geometry than exist-
+ing reconstruction methods and, compared to a general-
+purpose coding agent, places objects more </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>using atoolkitof specialized
+perception, measurement, and modeling operations (Fig. 2).
+The agent then writes aspecificationfor each object: a short
+list of values that determine its shape and placement. For a
+building, for example, these are its footprint, height, and fa-
+cade appearance; for a vehicle, its position, orientation, and
+size. A deterministicbuilderconverts the specifications into
+separate object meshes, so the agent only estimates these
+values and never writes the code that creates the meshes.
+The assembled scene isauditedby checks on geometry and
+placement, such as road contact and object overlap, and by
+comparing rendered previews with the input frames. The
+agent thenfixeseach object that fails a check by adjusting
+the values in its specification,e.g. reducing the footprint of
+a building that overlaps its neighbor. Aharness,i.e. a con-
+troller that runs the agent and </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>its tools, repeats thisbuild–
+audit–fixloop until all checks pass or the iteration budget is
+exhausted.
+We evaluate on nuScenes, KITTI-360, and SS3DM in
+terms of building layout coverage, physical plausibility, and
+agreement with the input images. Since these datasets pro-
+vide no ground truth for the unobserved parts of buildings,
+we augment nuScenes and KITTI-360 with footprints and
+heights from open map data [10, 27]. Across all datasets,
+ARC3D achieves the best F-Score and Chamfer distance,
+with height errors close to the lowest. Methods that fit
+the observations directly attain higher precision on ob-
+served surfaces and better background alignment, but re-
+cover less of the scene. Compared to a general-purpose
+coding agent [39] without our toolkit and harness, ARC3D
+places objects more accurately, produces more detailed ge-
+ometry, and aligns better with the input frames. </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Ablations
+show that the toolkit grounds object dimensions in measure-
+ments, whereas the refinement loop mainly reduces physi-
+cal errors and improves image alignment. In summary, our
+contributions are:
+• A hybrid reconstruction framework in which an LLM
+agent coordinates specialized vision and geometry tools
+through structured object specifications, yielding com-
+plete and decomposable driving scenes.
+• A build–audit–fix procedure that refines object geome-
+try and placement using measurements, explicit physical
+checks, and comparison with the input frames.
+• Building-layout references for nuScenes and KITTI-360
+derived from open map data, which enable evaluating
+building extents beyond the observed surfaces.
+2</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Given a multi-view RGB videoVof a large urban scene, Li-
+DAR scansL, and on-device logsG(ego poses and camera
+calibration), our goal is to reconstruct the sceneSas a set of
+distinct object instancesO={O i}(e.g. buildings, vehicles,
+street objects), each with complete geometry, rather than
+a single monolithic mesh or point cloud. Fig. 2 illustrates
+our agentic framework, which consists of three components.
+First, a parametricscene representation(Sec. 3.1) lets the
+agent specify each object&#x27;s layout, geometry, and appear-
+ance without handling how the meshes are built. Second,
+atoolkit(Sec. 3.2) provides the agent with tools to per-
+ceive, create assets, and refine the scene. Third, aharness
+(Sec. 3.3) that drives the agent through a build–audit–fix
+loop resulting in a scene with complete and decomposable
+geometry while preserving visual consistency.</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Building on the observation that the complete geometry of
+many driving-scene objects can be largely determined by a
+small set of measurable parameters, we represent the scene
+through such parameters rather than through raw geome-
+try. This also decoupleswhatthe scene contains fromhow
+it is built: the scene is represented by per-object specifica-
+tion files (specs) and a recipe file (recipe) (see Fig. 2).
+Each specs i describes an objectO i by its parameters,i.e.
+geometry, size, orientation, texture, and placement in the
+world frame, or by a reference to a complete mesh for ob-
+jects that are hard to parametrize, such as vehicles. Since
+the builder generates each object in full from its spec, un-
+observed parts are completed as well, which yields amodal
+reconstruction by design. Specs are versioned: rather than
+overwriting a spec, every edit creates a new versions (v)i ,
+so earlier </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>states can be compared or restored. The recipe
+Rselects one version per object, defining the scene assem-
+bled in a given iteration. The agent only editsspecsand
+recipe; a deterministic builder then converts them into a
+Blender scene, and the agent never writes Blender code di-
+rectly. Mathematically, the recipeR (k) selects one version
+v(k)i per object at iterationk, and a deterministic builderB
+assembles the corresponding scene:
+S(k) =B R(k), R (k) = s(v(k)i )i  Oi ∈O 	.(1)
+This keeps the agent&#x27;s reasoning at the level of scene se-
+mantics and restricts edits to a validated schema, on which
+the toolkit (Sec. 3.2) and harness (Sec. 3.3) operate.</blockquote></details></li><li><strong>Contribution clarity — pages 3–4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>An LLM agent can decide what a scene contains, but it
+struggles to read dense 3D data such as LiDAR directly
+and must rely on ad-hoc code, which is brittle (Tab. 2). We
+therefore provide the agent expert tools (see (a) in Fig. 2) for
+perception,asset creation, andrefinement. Perception and
+asset creation are backed by locally deployed feed-forward
+models [5, 7, 23] invoked as tools.
+Perception.Perception tools turn the videoVand LiDAR
+Linto measurements that the agent writes into the specs.
+Generaltools answer questions about any part of the scene:
+the agent can view the relevant frames, measure a height or
+slope from the LiDAR points in a region, or lift an image
+3
+(a) Toolkit
+(b) Harness
+Scene Perception
+Build - Audit - Fix loop Delivery
+build( )
+Create scene with
+Blender scripts
+audit( )
+Pass/fail checks and
+reports
+render( )
+Video from .blend file using Blender.
+.blend
+fix( </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Thetoolkit(Sec. 3.2) provides reusable functions for perception, asset creation, and refinement, backed
+by local models. (b) Theharness(Sec. 3.3) takes videoV, LiDARL, and logsGas input. Inscene perception, the agent lists all objects
+Oand writes their initial specs (Sec. 3.1). In thebuild–audit–fix loop, the specs and recipeRare built into a Blender scene and audited; on
+failure, the agent fixes the specs using the reports and previews. Once all checks pass,deliveryrenders and packages the final scene.
+pixel to 3D.Specializedtools return category-specific mea-
+surements for buildings, vehicles, and the street and ground,
+e.g. building footprints and heights. Additional tools esti-
+mate the sky appearance and sun position so that rendered
+shadows are consistent.
+Asset Creation.The builder generates most objects pro-
+cedurally from theirspecs; asset creation tools cover
+what procedural </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>generation cannot. Vehicles are recon-
+structed from the input frames with SAM3D [7], then sim-
+plified, textured, and scaled to their measured dimensions,
+which yields more realistic vehicles than procedural mod-
+els (Fig. 5). The road and ground surface is meshed directly
+from the LiDAR, and later also serves as the support surface
+for refinement. For procedural assets, mainly buildings, a
+texture tool generates small tileable images referenced in
+the specs.
+Refinement.Unlike perception tools, refinement tools op-
+erate on the existingspecsand the built scene. These are
+meant to improve both an object&#x27;s alignment with the input
+video frames and its physical plausibility when placed on
+the scene. They fit an object&#x27;s pose and size to its image
+masks and the reconstructed ground, constrained by the Li-
+DAR points, for instance to align vehicles and street objects
+with their masks or </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>rest a vehicle on the road. The agent
+writes the corrected values as a newspecsversion and
+reruns these tools whenever the audit flags a related error
+(Sec. 3.3). Please refer to Supp. Sec. A.1 for the complete
+list of tools and their description.
+Local Models.Perception and asset creation tools are as-
+sisted by locally deployed feed-forward models. Some op-
+erations require special information or functionality that ex-
+isting models can readily provide, and thus do not need to
+be carried out by the agent. The agent invokes these mod-
+els through toolkit commands, only on the frames and/or
+objects it needs. For example, a segmentation model seg-
+ments anything the agent can name, such as sidewalks, me-
+dians, or traffic signs, which LiDAR does not separate. We
+refer to these models aslocal models. Specifically, we use
+three models: SAM3 [5] for segmentation; SAM3D [7] re-
+constructs a </blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Given the inputsV,L, andG, the harness drives the agent
+from raw data to a delivered sceneS(see (b) in Fig. 2).
+It consists of three stages: (i) scene perception, (ii) the
+build–audit–fix loop, and (iii) delivery. The harness lever-
+ages the agent&#x27;s capabilities where nuanced judgment is
+needed, namely perceiving, authoring, and fixing objects
+in the scene (list objects,create objects, and
+fix), and frees it from repetitive, deterministic tasks,i.e.
+building the Blender scene, running the audit checks, and
+rendering the final output. At its core, the build–audit–fix
+4
+loop iteratively corrects the scene until it passes the audit.
+Scene Perception.This stage turns the inputs into
+the initial scene description,i.e. the object specss (0)i
+(Sec. 3.1), through two consecutive agent steps. First,
+list objectsinspects all frames of the input video and
+lists every observed object inO. </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Then,create objects
+launches three sub-agents in parallel, one per object cat-
+egory: buildings, vehicles, and street (sidewalks, poles,
+signs, vegetation, etc.) and road. Each sub-agent uses the
+specialized perceptiontools (Sec. 3.2) to measure the posi-
+tion, size, shape, style, and color of its objects, and writes
+them into their initialspecs. To keep its context focused,
+each sub-agent receives only a short core guide with the
+rules shared by all stages, plus specific instructions for its
+own category. Thesespecsare then corrected as needed
+in the build–audit–fix loop.
+Build–Audit–Fix Loop.The loop is meant to ensure phys-
+ical validity and metric accuracy (height), while promot-
+ing alignment with image evidence. Each iterationkof the
+loop builds a scene versionS (k) from the current specss (k)i
+and recipeR (k), audits it, and fixes the flagged errors, until
+the audit passes and </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the previews match the input frames.
+First, thebuildstep first validates that the specs are well-
+formed, then expands the recipe into a fixed, ordered list of
+Blender modules, each reading its attached specs to gener-
+ate shapes from parameters, load precomputed meshes, or
+apply texture tiles. The result is saved as a.blendfile.
+Then, theauditstep runs a set of automatic checks
+onS (k). Some are hard pass/fail tests that performphys-
+ical checksand gate delivery (e.g. vehicles resting on the
+road, no intersecting objects), while others are informative
+and providealignment feedbackto the agent to improve
+the reconstruction alignment with input frames (e.g. re-
+port IoU w.r.t. estimated segmentation masks). Flagged is-
+sues are compiled into a structured report (problems.md)
+that lists the failing checks per object, worst first, to-
+gether with each error&#x27;s typical cause and usual fix. </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Since
+some errors cannot be measured automatically, such as
+building appearance, materials, or missing and misclas-
+sified objects, the audit also renders low-resolution pre-
+views (previews.jpg) of keyframes from each camera
+beside the corresponding input frames (see Fig. 2(b) and
+Supp. Sec. A.2).
+Finally, in thefixstep, the agent works through
+problems.mdandpreviews.jpg, traces each prob-
+lem back to the spec values that caused it, and corrects
+them, either with a toolkit tool (e.g. the refinement tools in
+Sec. 3.2) or from its own judgment. Each correction is writ-
+ten as a new spec version (Sec. 3.1), and the agent updates
+the recipe toR (k+1) for the next build until all checks are
+successfully passed or an iteration budget has been reached.
+Delivery.Finally,renderrendersS (K) from the input
+cameras, andfinalizepackages the scene and video.</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Baselines.We compare against SOTA methods [9, 15, 33,
+43] for driving scene reconstruction. All methods are eval-
+uated using their publicly available code. Since no prior
+agentic method addresses outdoor driving scenes, we com-
+pare with a general-purpose harness, Codex [39]. It receives
+a single fixed prompt (see Supp. Sec. A.3) and access to
+Blender through MCP. All baselines are provided the same
+inputs as our method: video frames at 2Hz for nuScenes
+and KITTI-360 and 2.5Hz for SS3DM, LiDAR points and
+on-device logs. Some newer methods are not included as
+baselines due to a lack of available public code.
+Datasets.We evaluate on three driving datasets: the real-
+world nuScenes [4], KITTI-360 [32] and SS3DM [17],
+which is based on CARLA [13]. We use three scenes for
+each and only the front cameras in all cases. For the exact
+scenes and setup used, refer to Supp. Sec. E. Among </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>these
+datasets, only SS3DM provides complete ground-truth ge-
+ometry. Thus, to measure the accuracy of the layout in real-
+world datasets, we augment nuScenes and KITTI-360 with
+external public data [10, 25, 27, 48] which provide building
+footprints and heights (Supp Sec. E).
+Metrics.We evaluatelayout,physical plausibility, and
+pixel alignment.Layout: after aligning the reference layout
+to the sequence&#x27;s LiDAR points with ICP [3], we measure
+building placement and coverage via height absolute error,
+Chamfer distance (CD, in meters), precision (Rec→GT), re-
+call (GT→Rec), and F-Score.Physical plausibilitymetrics:
+we measure the percentage ofinvalidcontacts of vehicles
+(Veh.) and other objects (Object) with the reconstructed
+ground,i.e. within 0.1 m above or below it, and ground
+penetration (Gnd pen.),i.e. objects sunk deeper than 0.1 m.
+Pixel alignment: we compute the IoU between </blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>reference
+masks and masks obtained by reprojecting the reconstructed
+3D points of each class: vehicles (Veh.), all other objects
+(All obj.), and background (Backgr.). For methods without
+instances, we report background IoU only; for nuScenes,
+which lacks GT masks, we use estimated reference masks.
+Please refer to Supp. Sec. B.1 for detailed definitions
+4.2. Implementation details.
+All agents run in the Codex CLI with GPT-6-Astra includ-
+ing the Codex baseline. Each run executes inside a sand-
+box that exposes only the scene&#x27;s data, the toolkit and the
+run&#x27;s own folder, so an agent can neither reuse earlier re-
+constructions nor modify the input data. The toolkit builds,
+audits and renders every scene in headless Blender 5.2, uses
+SAM3 [5] for segmentation and SAM3D [7] for vehicle
+5
+Table 1.Comparison with SOTA methodson nuScenes, SS3DM, and KITTI. We report layout accuracy, physical </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>metrics and pixel
+alignment against baselines. &quot;–&quot; denotes not applicable due to the method not producing fully decomposable geometry.
+Method Layout Physical Metrics (%) Pixel Alignment (%)
+Height↓CD↓F-Score↑Recall↑Prec.↑Veh.↓Object↓Gnd pen.↓Veh.↑All obj.↑Backgr.↑
+nuScenes
+StreetSurf [15] 7.49 6.51 44.2 32.9 67.2 – – – – – 89.7
+OmniRe [9] 9.78 7.71 37.2 27.2 59.3 – – – – –95.9
+GS-SDF [33] 12.10 5.96 47.3 35.073.5– – – – – 83.2
+GVKF [43] 8.95 6.67 39.5 34.7 45.9 – – – – – 83.7
+Codex (GPT-6 Astra)5.255.57 41.1 41.2 41.6 54.1 50.2 37.3 53.3 73.0 89.5
+Ours5.60 3.79 48.0 49.747.20.0 1.0 0.3 70.1 78.694.3
+SS3DM
+StreetSurf [15] 13.60 4.98 46.5 34.9 71.6 – – – – – 96.5
+OmniRe [9] 11.82 5.71 43.0 30.874.0– – – – –99.3
+GS-SDF [33] 16.25 5.09 46.7 34.3 73.7 – – – – – 87.5
+GVKF [43] 12.20 5.10 47.9 37.9 66.3 – – – – – 83.7
+Codex (GPT-6 Astra) 15.04 5.14 42.2 35.1 55.1 66.7 70.7 14.9 49.0 54.5 </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>93.8
+Ours 7.58 4.82 52.4 44.867.70.0 1.0 0.9 58.5 54.994.2KITTI
+StreetSurf [15]4.4310.03 33.3 20.6 91.6 – – – – – 99.1
+OmniRe [9] 5.70 10.47 31.0 19.6 82.3 – – – – –99.7
+GS-SDF [33] 8.48 10.71 27.5 16.596.0– – – – – 78.8
+GVKF [43] 6.25 12.86 26.9 18.6 69.7 – – – – – 94.6
+Codex (GPT-6 Astra) 7.57 8.39 38.0 31.2 62.8 58.4 33.3 28.2 50.6 58.4 97.0
+Ours5.31 7.11 54.2 44.970.30.0 0.0 0.0 78.2 69.796.4
+Table 2.Ablation across main componentson nuScenes dataset. Best results are inbold, second best are underlined .
+Method Layout Physical Metrics (%) Pixel Alignment (%)
+Height↓CD↓F-Score↑Recall↑Prec.↑Veh.↓Object↓Gnd. pen.↓Veh↑All obj.↑Backgr.↑
+w/o toolkit 8.32 5.08 40.8 40.5 42.20.04.5 2.9 66.0 73.5 92.0
+w/o loop 8.05 4.1248.548.8 48.411.2 11.3 7.770.675.2 92.0
+w/o phys. checks 6.12 3.98 43.9 43.1 44.9 29.2 15.6 26.1 69.2 77.6 93.1
+w/o align. feedback 6.48 4.38 46.9 46.4 47.7 0.01.1 0.3 68.3 </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>76.6 93.0
+Ours 5.60 3.7948.0 49.747.20.0 1.0 0.370.1 78.6 94.3
+meshes. See Supp. Sec. B.2 for more implementation de-
+tails.</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Quantitative Results.Tab. 1 compares our method with
+the baselines. Our method achieves the best overall lay-
+out estimation (F-Score), physical plausibility, and object
+alignment. While StreetSurf, OmniRe, and GS-SDF, attain
+higher precision and background IoU, they fit only the ob-
+served surfaces of each scene, which yields precise but in-
+complete geometry, as reflected in their low recall. In con-
+trast, both Codex and our method successfully reconstruct
+complete geometry, including unobserved regions, by lever-
+aging the agent&#x27;s reasoning capabilities. Precision favors
+conservative, partial reconstructions and does not capture
+object completeness. We provide a detailed qualitative anal-
+ysis in Supp. Sec. C.
+The baselines [9, 15, 33, 43] recover a single scene-
+level surface rather than decomposable object geometry, so
+physical metrics cannot be evaluated for them, and only
+OmniRe </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>models moving vehicles as distinct instances, but
+treats static ones as background. Codex produces instance-
+level objects but exhibits wrong contacts and high ground
+penetration. In contrast, our method eliminates vehicle col-
+lisions on all three datasets, substantially reduces object and
+ground penetration, and yields better object alignment (see
+Veh. and All obj. IoU) by benefiting from our harness&#x27;s
+build-audit-fix loop and the specific checks in place.
+Qualitative ResultsFig. 3 compares our method with
+StreetSurf [15], OmniRe [9], and Codex. For each method,
+we render RGB images and surface normals from the front
+cameras (input views) and from the back cameras, which
+are held out (novel views). From input views, Street-
+Surf and OmniRe reproduce the input frames closely in
+RGB, but their normals reveal that geometry is noisy and
+not clearly distinguishable from the background (see </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>theauditstep
+still forces the agent to pass thephysical checksbefore de-
+livering the result. This shows that the toolkit mainly con-
+tributes to produce more accurate layout geometry: without
+its tools, the agent cannot reliably recover building extents
+and heights from raw LiDAR and images alone. Further-
+more, as Fig. 5 shows that the lack of access to SAM3D for
+generating vehicles leads to a less realistic reconstruction.
+Build–Audit–Fix Loop.To ablate theloop, the agent builds
+and audits the scene only once and then delivers it regard-
+less of the audit&#x27;s verdict, without previews or fix rounds.
+A single pass already achieves a layout recall and Chamfer
+distance comparable to the full method, since most of the
+layout is determined when the specs are written. However,
+without theloopheight error, precision, physical plausibil-
+ity, and all objects (All obj.) IoU all degrade. </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Theloopthus
+mainly corrects the physical and geometric errors that the
+audit detects, such as vehicle contact and building heights.
+Fig. 5 shows that without the loop, objects are not correctly
+placed,e.g., vehicles tend to collide with other objects or
+float in the air, details or objects are missing or not well
+aligned w.r.t. input video.
+Audit Tools.To ablate the audit tools, we disable the
+agent&#x27;s access to each group of tools meant forphysical
+checksandalignment feedback. The ablation shows that
+tools that perform physical checks substantially help to im-
+prove correct vehicle and object contacts and reduce ground
+penetration, while alignment feedback fosters better align-
+ment with the input video frames.</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We presented ARC3D, an agentic harness that reconstructs
+completeanddecomposabledriving scenes from multi-view
+video and LiDAR. An LLM agent measures each object
+with predefined tools and writes its specification, which
+a builder converts into a separate mesh, while a build–
+audit–fix loop corrects physical errors and improves align-
+ment with the input frames. Experiments on three driving
+datasets show that ARC3D recovers more complete geome-
+try than methods that fit the observations and places objects
+more plausibly than a general-purpose coding agent. We see
+this as a step towards obtaining instance-level digital twins
+of driving scenes.
+LimitationsOur method relies on a frontier LLM we do
+not control, so reconstructions may vary across runs, al-
+though every accepted scene passes the same audit checks.
+Since most objects are generated procedurally from parame-
+ters, the assets are </blockquote></details></li><li><strong>Contribution clarity — pages 8–9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>complete and detailed but simplified, and
+their fine geometry and appearance may deviate from the
+8
+real scene. Finally, we focus on static structures and tracked
+vehicles, leaving other dynamic actors, such as pedestrians,
+for future work.</blockquote></details></li><li><strong>Contribution clarity — page 16</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>inbold.
+Method Layout Physical Metrics (%) Pixel Alignment (%)
+Height↓CD↓F-Score↑Recall↑Prec.↑Veh.↓Object↓Gnd. pen.↓Veh↑All obj.↑Backgr.↑
+Codex [39] 10.44±7.575.02±0.5242.6±2.142.4±2.644.0±6.254.8±11.649.2±4.938.9±14.646.1±10.371.1±2.489.4±1.4
+Ours 6.33±0.973.76±0.2450.3±2.250.0±0.851.1±4.10.0±0.01.2±0.40.5±0.369.8±0.378.5±0.494.1±0.2
+Table 8.Ablation on efficiency.We report results on nuScenes [4] scenes with the three front cameras. Codex Simple and our method use
+a simple prompt (Listing 1) and Codex Detailed uses a detailed prompt (Listing 2). Best results are inbold, second best are underlined .
+Method Layout Physical Metrics (%) Pixel Alignment (%) Cost
+Height↓CD↓F-Score↑Recall↑Prec.↑Veh↓Object↓Gnd pen.↓Veh.↑All obj.↑Backgr.↑Tokens (M)↓Time (min)↓
+Codex Simple [39]5.255.57 41.1 41.2 41.6 54.1 50.2 37.3 53.3 72.3 89.548.1 42.3
+Codex Detailed [39] 8.303.48 55.0 54.6 55.810.0 45.0 </blockquote></details></li><li><strong>Contribution clarity — page 17</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>12 to 15, we
+show qualitative results for KITT-360 and SS3DM datasets.
+E. Layout Benchmark
+Neither nuScenes [4] nor KITTI-360 [32] provides ground
+truth for building geometry. We augment both with build-
+ings derived from open government geodata. Each building
+is an official footprint extruded to a height measured by air-
+borne laser scanning (ALS). The height of each building is
+the difference between its roof and the surrounding ground,
+both measured by ALS, and buildings with too few or in-
+consistent measurements are discarded. The buildings are
+then placed in the dataset&#x27;s coordinate frame, which only re-
+quires a horizontal registration (i.e., in the XY plane parallel
+to the ground). The two datasets differ in the data sources
+and in how this registration is obtained.
+nuScenes (Boston Seaport).Footprints come from the
+City of Boston building layer [10]. Heights come from
+the USGS </blockquote></details></li><li><strong>Contribution clarity — page 17</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>3D Elevation Program point cloud [48], whose
+points are classified as ground or building. nuScenes poses
+are expressed in a local map frame of reference without a
+geolocalization, so we register it to the projected map coor-
+dinates through manually annotated correspondences. In a
+browser tool, an annotator clicks the same physical feature
+(building corners, silos, ramps) in a bird&#x27;s-eye view of the
+scene&#x27;s fused nuScenes LiDAR, colored by its semantic la-
+bels, and in the MassGIS 2023 orthophoto [36]. From these
+correspondences we fit a 2D rigid transform with RANSAC,
+and accept it only if the fit and held-out residuals are below
+fixed thresholds. For the reference scene, correspondences
+(for fitting and held out) give a fit RMSE of1.15 mand
+a held-out RMSE of1.26 m. All Boston scenes share the
+same map frame, so this transform is reused for the other
+scenes. Figure 16 shows the </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +532,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

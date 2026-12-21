@@ -94,14 +94,14 @@ def openai_compatible_settings_from_env(model_override_env: str | None = None) -
     provider = os.environ.get("PAPER_SCOUT_LLM_PROVIDER", "auto").lower()
     if provider in {"", "none", "off", "rules"}:
         return None
+    base_url = os.environ.get("PAPER_SCOUT_LLM_BASE_URL", "https://api.openai.com/v1").rstrip("/")
+    # A suspended provider is unconfigured, so its key is never read. Rules decide instead.
+    if provider_suspension.suspended(provider_suspension.provider_of(base_url)):
+        return None
     api_key = os.environ.get("PAPER_SCOUT_LLM_API_KEY") or os.environ.get("OPENAI_API_KEY")
     model = os.environ.get(model_override_env or "") if model_override_env else None
     model = model or os.environ.get("PAPER_SCOUT_LLM_MODEL")
     if not api_key or not model:
-        return None
-    base_url = os.environ.get("PAPER_SCOUT_LLM_BASE_URL", "https://api.openai.com/v1").rstrip("/")
-    # A suspended provider is treated as unconfigured. Rules decide instead.
-    if provider_suspension.suspended(provider_suspension.provider_of(base_url)):
         return None
     return OpenAICompatibleSettings(api_key=api_key, model=model, base_url=base_url)
 

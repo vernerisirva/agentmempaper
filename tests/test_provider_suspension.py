@@ -22,8 +22,8 @@ ASTRA = "gpt-6.3-astra"
 class OpenAISuspensionTests(unittest.TestCase):
     def setUp(self):
         self.b = budget_tests.DirectBudgetTests()
-        self.b.setUp()
         self.addCleanup(self.b.doCleanups)
+        self.b.setUp()
         # The budget fixture lifts the suspension for its mechanics tests.
         patch.object(provider_suspension, "SUSPENDED", REAL).start()
 
@@ -73,6 +73,34 @@ class OpenAISuspensionTests(unittest.TestCase):
         with self.assertRaisesRegex(CostCeilingExceeded, "openai_suspended"):
             self.b.ledger.reserve("again", "openai", request(MINI), benchmark=True)
 
+    def test_an_unpriced_astra_hold_never_settles_below_its_maximum(self):
+        # The live hold is an Astra correction. Only its operator's reviewed
+        # ledger can price it, so here it may settle only conservatively.
+        maximum = 1_444_350_000
+
+        def held(reference):
+            with sqlite3.connect(self.b.path) as db:
+                db.execute("""INSERT INTO operational_provider_calls VALUES(?,?,?,'openai',?,?,4096,1,
+                              NULL,NULL,'pending')""", (reference, self.b.ledger.owner, str(DAY), ASTRA, maximum))
+
+        def row(reference):
+            with sqlite3.connect(self.b.path) as db:
+                return db.execute("SELECT debit,basis FROM operational_provider_calls WHERE reference=?",
+                                  (reference,)).fetchone(), _totals(db, DAY)
+
+        held("unused")
+        self.b.ledger.settle("unused", {})
+        (debit, _), totals = row("unused")
+        self.assertEqual(maximum, debit)
+        self.assertEqual(maximum, totals["openai"])
+        held("priced")
+        with self.assertRaises(CostCeilingExceeded):
+            self.b.ledger.settle("priced", dict(prompt_tokens=33996, completion_tokens=529, total_tokens=34525))
+        (debit, basis), totals = row("priced")
+        self.assertEqual((None, "disputed"), (debit, basis))
+        self.assertEqual(LIMIT["openai"], totals["openai"])
+        self.b.ledger.reserve("gemini", "google", request())
+
     def test_http_client_refuses_openai_hosts_before_connecting(self):
         url = "https://api.openai.com/v1/chat/completions"
         token = paid_endpoint.set(url)
@@ -85,13 +113,18 @@ class OpenAISuspensionTests(unittest.TestCase):
                     call()
             send.assert_not_called()
             get.assert_not_called()
+        for lookalike in ("https://api.openai.\uff43\uff4f\uff4d/v1", "https://api\u3002openai\u3002com/v1",
+                          "https://user@API.OPENAI.COM:443/v1"):
+            self.assertEqual("openai", provider_suspension.provider_of(lookalike))
         self.assertIsNone(provider_suspension.provider_of("https://api.openai.com.example.org/v1"))
         self.assertIsNone(provider_suspension.provider_of("https://openrouter.ai/api/v1"))
 
     def test_openai_classifier_settings_are_never_configured(self):
         env = {"OPENAI_API_KEY": "fixture", "PAPER_SCOUT_LLM_MODEL": MINI}
-        with patch.dict("os.environ", env, clear=True):
+        with patch.dict("os.environ", env, clear=True), patch("paper_scout.llm.os.environ.get",
+                                                               wraps=__import__("os").environ.get) as read:
             self.assertIsNone(openai_compatible_settings_from_env())
+        self.assertNotIn("OPENAI_API_KEY", [c.args[0] for c in read.call_args_list])
         with patch.dict("os.environ", {**env, "PAPER_SCOUT_LLM_BASE_URL": "https://openrouter.ai/api/v1/"}, clear=True):
             self.assertEqual("https://openrouter.ai/api/v1", openai_compatible_settings_from_env().base_url)
 

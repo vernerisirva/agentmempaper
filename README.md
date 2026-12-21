@@ -659,11 +659,14 @@ and no balance moves between providers. Ordinary work shares 300 starts.
 use of the OpenAI API until they explicitly authorize resumption. Its effective
 allowance is $0. Reports publish a $0 OpenAI limit and a $13 combined limit.
 The ledger refuses every new OpenAI reservation, whatever the model or purpose.
-The HTTP client, the classifier settings and the experiment senders stop before
-a credential is read or a connection opens. The selector for the frozen
-corrections chooses no new request. The $5 accounting ceiling stays, so an earlier
-hold still settles and a disputed call still counts in full. None of it moves to
-Google or OpenRouter. Only a reviewed change to
+The HTTP client, the classifier settings, the batch API and the experiment
+senders refuse before any connection opens. The runner and benchmark refuse before
+reading a key. The selector for the frozen corrections chooses no new request.
+The batch API refuses polls too, so no batch may be outstanding.
+The $5 accounting ceiling stays, so a disputed call still counts in full. An
+earlier hold keeps counting. If this ledger cannot price it, as with the Astra
+correction, it settles only at its maximum or as disputed; its own operator holds
+the reviewed price. Nothing moves to Google or OpenRouter. Only a reviewed change to
 [`provider_suspension.SUSPENDED`](paper_scout/provider_suspension.py) ends it. Each
 benchmark request also consumes one slot, tracked separately from library outcomes.
 Only the [pinned December 19 study](experiments/preliminary_reviews/README.md)

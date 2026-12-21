@@ -27,11 +27,11 @@ class DirectBudgetTests(unittest.TestCase):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         self.path = Path(tmp.name) / "private.sqlite3"
+        self.addCleanup(patch.stopall)
         self.today = patch.object(daily, "utc_day", return_value=DAY).start()
         # The owner's OpenAI suspension is pinned in test_provider_suspension.
         # These tests keep exercising the ledger a resumption would use.
         patch.object(provider_suspension, "SUSPENDED", frozenset()).start()
-        self.addCleanup(patch.stopall)
         self.start(DAY)
 
     def start(self, day):

@@ -1,0 +1,163 @@
+name: Paper Scout Clock
+
+# Starts the normal Paper Scout run at 05:00 Europe/Stockholm. GitHub's cron started
+# this repository's scheduled runs 4-25 hours late on every date from November to
+# December 2026, so the clock waits on environment wait timers instead: GitHub holds a
+# waiting job without a runner and does not bill the wait. See
+# .github/scripts/paper_scout_clock.py. Nothing here sends a model request or reads
+# private state; paper-scout.yml decides from private state whether to do any work.
+run-name: "Paper Scout clock · target ${{ inputs.target_utc }}${{ inputs.dry_run && ' · dry run' || '' }}"
+
+on:
+  workflow_dispatch:
+    inputs:
+      target_utc:
+        description: "UTC start, e.g. 2026-12-22T04:00Z (05:00 Stockholm). Use next for the next 05:00 Stockholm."
+        type: string
+        required: true
+        default: next
+      dry_run:
+        description: "Wait and report only; dispatch nothing"
+        type: boolean
+        default: false
+
+# Deliberately no concurrency group: clock runs only wait and dispatch, and must never
+# hold the production writer's group while they wait for hours.
+permissions:
+  actions: write
+  contents: read
+
+jobs:
+  plan:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      armed: ${{ steps.plan.outputs.armed }}
+      target: ${{ steps.plan.outputs.target }}
+      w960: ${{ steps.plan.outputs.w960 }}
+      w480: ${{ steps.plan.outputs.w480 }}
+      w240: ${{ steps.plan.outputs.w240 }}
+      w120: ${{ steps.plan.outputs.w120 }}
+      w60: ${{ steps.plan.outputs.w60 }}
+      w30: ${{ steps.plan.outputs.w30 }}
+      w15: ${{ steps.plan.outputs.w15 }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Plan the wait
+        id: plan
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TARGET: ${{ inputs.target_utc }}
+          DRY_RUN: ${{ inputs.dry_run && '--dry-run' || '' }}
+        run: python .github/scripts/paper_scout_clock.py plan --target "$TARGET" $DRY_RUN
+
+  wait-960:
+    needs: plan
+    if: ${{ !cancelled() && needs.plan.outputs.armed == 'true' && needs.plan.outputs.w960 == '1' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    permissions: {}
+    environment:
+      name: paper-scout-clock-960
+      deployment: false
+    steps:
+      - run: date -u
+
+  wait-480:
+    needs: [plan, wait-960]
+    if: ${{ !cancelled() && needs.plan.outputs.armed == 'true' && needs.plan.outputs.w480 == '1' && needs.wait-960.result != 'failure' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    permissions: {}
+    environment:
+      name: paper-scout-clock-480
+      deployment: false
+    steps:
+      - run: date -u
+
+  wait-240:
+    needs: [plan, wait-480]
+    if: ${{ !cancelled() && needs.plan.outputs.armed == 'true' && needs.plan.outputs.w240 == '1' && needs.wait-480.result != 'failure' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    permissions: {}
+    environment:
+      name: paper-scout-clock-240
+      deployment: false
+    steps:
+      - run: date -u
+
+  wait-120:
+    needs: [plan, wait-240]
+    if: ${{ !cancelled() && needs.plan.outputs.armed == 'true' && needs.plan.outputs.w120 == '1' && needs.wait-240.result != 'failure' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    permissions: {}
+    environment:
+      name: paper-scout-clock-120
+      deployment: false
+    steps:
+      - run: date -u
+
+  wait-60:
+    needs: [plan, wait-120]
+    if: ${{ !cancelled() && needs.plan.outputs.armed == 'true' && needs.plan.outputs.w60 == '1' && needs.wait-120.result != 'failure' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    permissions: {}
+    environment:
+      name: paper-scout-clock-60
+      deployment: false
+    steps:
+      - run: date -u
+
+  wait-30:
+    needs: [plan, wait-60]
+    if: ${{ !cancelled() && needs.plan.outputs.armed == 'true' && needs.plan.outputs.w30 == '1' && needs.wait-60.result != 'failure' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    permissions: {}
+    environment:
+      name: paper-scout-clock-30
+      deployment: false
+    steps:
+      - run: date -u
+
+  wait-15:
+    needs: [plan, wait-30]
+    if: ${{ !cancelled() && needs.plan.outputs.armed == 'true' && needs.plan.outputs.w15 == '1' && needs.wait-30.result != 'failure' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    permissions: {}
+    environment:
+      name: paper-scout-clock-15
+      deployment: false
+    steps:
+      - run: date -u
+
+  fire:
+    needs: [plan, wait-960, wait-480, wait-240, wait-120, wait-60, wait-30, wait-15]
+    if: >-
+      ${{ !cancelled() && needs.plan.outputs.armed == 'true'
+      && !contains(needs.*.result, 'failure') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Dispatch the normal run at the target and arm the next clock
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TARGET: ${{ needs.plan.outputs.target }}
+          DRY_RUN: ${{ inputs.dry_run && '--dry-run' || '' }}
+        run: python .github/scripts/paper_scout_clock.py fire --target "$TARGET" $DRY_RUN

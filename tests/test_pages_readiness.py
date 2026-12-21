@@ -15,6 +15,13 @@ UPLOAD = dict(name="github-pages", id=16695985744, size_in_bytes=76105123, expir
 EXPECTED = str(UPLOAD["id"])
 
 
+
+def _main_job(workflow):
+    """The job that restores, assesses and persists: paper-scout.yml's first job is the
+    daily-run claim, which only reads state."""
+    jobs = workflow["jobs"]
+    return jobs["scout"] if "scout" in jobs else next(iter(jobs.values()))
+
 class PagesReadiness(unittest.TestCase):
     def test_only_the_reports_artifact_visible_immediately_after_upload(self):
         reports = {"name": "paper-scout-backfill-reports"}
@@ -50,7 +57,7 @@ class PagesReadiness(unittest.TestCase):
         for filename in ("paper-scout.yml", "paper-scout-backfill.yml"):
             workflow = yaml.safe_load((ROOT / ".github/workflows" / filename).read_text())
             self.assertEqual(workflow["permissions"]["actions"], "read")
-            steps = next(iter(workflow["jobs"].values()))["steps"]
+            steps = _main_job(workflow)["steps"]
             [upload] = [i for i, s in enumerate(steps) if "actions/upload-pages-artifact@" in s.get("uses", "")]
             [deploy] = [i for i, s in enumerate(steps) if "actions/deploy-pages@" in s.get("uses", "")]
             self.assertEqual(deploy, upload + 2)

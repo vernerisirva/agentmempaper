@@ -107,12 +107,13 @@ class WorkloadTests(unittest.TestCase):
     def test_workflows_declare_purpose_without_changing_permission_to_assess(self):
         def job(name):
             path = Path(".github/workflows") / (name + ".yml")
-            return next(iter(yaml.load(path.read_text(), Loader=yaml.BaseLoader)["jobs"].values()))
+            jobs = yaml.load(path.read_text(), Loader=yaml.BaseLoader)["jobs"]
+            return jobs["scout"] if "scout" in jobs else next(iter(jobs.values()))
         science = job("paper-scout")
         self.assertIn("github.event_name == 'schedule'", science["env"]["PAPER_SCOUT_WORKLOAD"])
         self.assertIn("inputs.recovery", science["env"]["PAPER_SCOUT_WORKLOAD"])
         self.assertEqual(science["env"]["RUN_ASSESSMENT"],
-                         "${{ github.event_name == 'schedule' || inputs.run_assessment }}")
+                         "${{ github.event_name == 'schedule' || inputs.trigger == 'clock' || inputs.run_assessment }}")
         self.assertEqual(job("paper-scout-backfill")["env"]["PAPER_SCOUT_WORKLOAD"], "backfill")
         pilot = job("research-pilot")["env"]["PAPER_SCOUT_WORKLOAD"]
         self.assertIn("github.event_name == 'workflow_run' && 'preliminary' || 'experiment'", pilot)

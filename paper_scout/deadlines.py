@@ -1,6 +1,6 @@
 """Link discovery nominations to bounded walks and visible scientific outcomes."""
 from collections import Counter, defaultdict
-from datetime import timedelta
+from datetime import UTC, datetime, time, timedelta
 from hashlib import sha256
 import json
 import sqlite3
@@ -149,6 +149,49 @@ def measure(entries, observations, snapshot, folder, flows, path=None):
     return dict(pool_recorded=bool(nomination), cohorts=cohorts, queues=queues, misses=misses, movement=dict(movement))
 
 
+def _nominal_start(r):
+    """The intended creation time of a normal first attempt: the clock's 05:00 Stockholm
+    target, or 03:37 UTC for the fallback cron, on the run's UTC date."""
+    created = _time(r["created_at"])
+    if not created:
+        return None, None
+    if r["event"] == "clock":
+        from paper_scout.daily_run import target_on
+        return created, target_on(created.date())
+    return created, datetime.combine(created.date(), time(3, 37), UTC)
+
+
+def normal_start_timing(history):
+    """Creation delay of normal daily first attempts, separating the clock from the cron.
+
+    A successful run whose scout job skipped stood down (the day's normal run was already
+    complete, or a waiting clock owned the start). It is counted apart and never as a
+    scientific success. A failed claim job also skips the scout job, but counts as a
+    failed run.
+    """
+    runs = [r for r in (history or {}).get("runs", []) if r["workflow"] == "paper-scout.yml"
+            and r["event"] in ("schedule", "clock") and r["attempt"] == 1 and r["created_at"][:10] >= "2026-12-21"]
+    if not runs:
+        return "No normal daily first attempts recorded yet."
+    from paper_scout.workflow_history import OUTCOMES
+    stood_down = [r for r in runs if r.get("job") == "skipped" and r["result"] == "success"]
+    worked = [r for r in runs if r not in stood_down]
+    closed = [r for r in worked if r["result"] in OUTCOMES]
+    ok = sum(r["result"] == "success" for r in closed)
+    clock = sum(r["event"] == "clock" for r in worked)
+    result = f"{ok}/{len(closed)} ended successfully" if closed else "no final results yet"
+    timing = (f"Normal daily runs · {clock} started by the 05:00 Stockholm clock and {len(worked) - clock} "
+              f"by the 03:37 UTC fallback cron · {result}. {len(worked) - len(closed)} pending or unknown. "
+              f"{len(stood_down)} triggers stood down because the day's run was complete or a clock owned the start.")
+    for r in worked:
+        created, nominal = _nominal_start(r)
+        if created and nominal and created >= nominal - timedelta(minutes=5):
+            label = "clock" if r["event"] == "clock" else "fallback cron"
+            minutes = max(0, round((created - nominal).total_seconds() / 60))
+            timing += f" Latest {label} start created {minutes} min after its nominal time."
+            break
+    return timing
+
 def render(data):
     sample = data.get("deadlines")
     if not sample:
@@ -192,19 +235,7 @@ historical {q['core_history']} core and {q['other_history']} other,
 recovery {q['recovery']}, unknown lane {q['unknown']}. Each paper counts once."""
              if data.get("queued") is not None and not q["unknown"] else "Queue breakdown unavailable.")
     history = data.get("workflow_history") or {}
-    runs = [r for r in history.get("runs", []) if r["workflow"] == "paper-scout.yml"
-            and r["event"] == "schedule" and r["attempt"] == 1 and r["created_at"][:10] >= "2026-12-21"]
-    timing = "No first attempts recorded yet under the 03:37 UTC schedule."
-    if runs:
-        from paper_scout.workflow_history import OUTCOMES
-        closed = [r for r in runs if r["result"] in OUTCOMES]
-        ok = sum(r["result"] == "success" for r in closed)
-        times = [_time(r["created_at"]) for r in runs]
-        delays = [t.hour * 60 + t.minute - 217 for t in times if t and (t.hour,t.minute) >= (3,37)]
-        result = f"{ok}/{len(closed)} ended successfully" if closed else "no final results yet"
-        timing = f"03:37 UTC schedule · {result}. {len(runs)-len(closed)} pending or unknown first attempts."
-        if delays:
-            timing += f" Latest same-day creation delay {delays[0]} min. Missing triggers and runner wait are unmeasured."
+    timing = normal_start_timing(history)
     return f"""<section id="deadlines"><h3>Fresh Tier 1 deadlines</h3>
 <p>Recorded nomination within 24 hours · <strong>{ratio(count('either24'), n)}</strong>.
 Scientific outcomes within 48 hours · <strong>{measured}</strong>.

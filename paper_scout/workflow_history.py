@@ -24,6 +24,9 @@ WORKFLOWS = {
                                assessment="Review without scientific promotion"),
 }
 STAGES = ("assessment", "health", "publication")
+#: paper-scout.yml's run name for a dispatch from the daily clock (see its run-name).
+CLOCK_TITLE = "Paper Scout · daily clock"
+EVENT_NAMES = {"schedule", "clock", "workflow_dispatch", "workflow_run"}
 PENDING = {"in_progress", "queued", "requested", "waiting", "pending"}
 OUTCOMES = {"success", "failure", "cancelled", "skipped", "timed_out", "action_required",
             "startup_failure", "neutral", "stale"}
@@ -59,7 +62,7 @@ def _public(data):
         if run_id in seen:
             raise ValueError("Duplicate run")
         seen.add(run_id)
-        row = dict(workflow=workflow, event=_choice(r["event"], {"schedule", "workflow_dispatch", "workflow_run"}),
+        row = dict(workflow=workflow, event=_choice(r["event"], EVENT_NAMES),
                    run_id=run_id, attempt=_number(r["attempt"], 9),
                    created_at=_timestamp(r["created_at"]), updated_at=_timestamp(r["updated_at"]))
         for field in ("result", "job", *STAGES):
@@ -116,7 +119,11 @@ def collect():
                 if job["run_id"] != run or job.get("run_attempt", attempt) != attempt:
                     raise ValueError("Mismatched job attempt")
                 steps = {s["name"]: s for s in job.get("steps") or []}
-            runs.append(dict(workflow=workflow, event=r["event"], run_id=run, attempt=attempt,
+            event = r["event"]
+            if (workflow == "paper-scout.yml" and event == "workflow_dispatch"
+                    and r.get("display_title") == CLOCK_TITLE):
+                event = "clock"
+            runs.append(dict(workflow=workflow, event=event, run_id=run, attempt=attempt,
                              created_at=r["created_at"], updated_at=r["updated_at"],
                              result=_status(r), job=_status(job),
                              **{k: _status(steps.get(spec[k])) for k in STAGES if k in spec}))
@@ -183,7 +190,9 @@ def render(history):
             '<p class="note">The review step is scientific for Paper Scout and preliminary for the pilot. '
             "A successful step alone cannot confirm completed reviews. Manual dispatches can include recovery "
             "or deployment only. The health alert normally skips unless a scientific issue is detected. "
-            "A dash means the step does not apply. Unknown means no step or result was reported.</p></section>")
+            "A dash means the step does not apply. Unknown means no step or result was reported. A successful "
+            "daily clock or scheduled run whose job skipped stood down: that day's normal run was complete, "
+            "or a waiting clock owned the start.</p></section>")
 
 
 if __name__ == "__main__":

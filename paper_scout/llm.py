@@ -5,6 +5,7 @@ import logging
 import os
 from dataclasses import dataclass
 
+from paper_scout import provider_suspension
 from paper_scout.http import HttpClient
 from paper_scout.models import ClassificationResult, PaperCandidate
 
@@ -98,11 +99,11 @@ def openai_compatible_settings_from_env(model_override_env: str | None = None) -
     model = model or os.environ.get("PAPER_SCOUT_LLM_MODEL")
     if not api_key or not model:
         return None
-    return OpenAICompatibleSettings(
-        api_key=api_key,
-        model=model,
-        base_url=os.environ.get("PAPER_SCOUT_LLM_BASE_URL", "https://api.openai.com/v1").rstrip("/"),
-    )
+    base_url = os.environ.get("PAPER_SCOUT_LLM_BASE_URL", "https://api.openai.com/v1").rstrip("/")
+    # A suspended provider is treated as unconfigured. Rules decide instead.
+    if provider_suspension.suspended(provider_suspension.provider_of(base_url)):
+        return None
+    return OpenAICompatibleSettings(api_key=api_key, model=model, base_url=base_url)
 
 
 def classify_with_optional_llm(

@@ -6,7 +6,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from paper_scout import daily_budget as daily
+from paper_scout import daily_budget as daily, provider_suspension
 from paper_scout.http import HttpClient
 from paper_scout.operational_preflight import CostCeilingExceeded, RunBudget
 from paper_scout.provider_budget import ProviderLedger, MINI, NANO, LIMIT, USD, prices, bound, charge
@@ -28,6 +28,9 @@ class DirectBudgetTests(unittest.TestCase):
         self.addCleanup(tmp.cleanup)
         self.path = Path(tmp.name) / "private.sqlite3"
         self.today = patch.object(daily, "utc_day", return_value=DAY).start()
+        # The owner's OpenAI suspension is pinned in test_provider_suspension.
+        # These tests keep exercising the ledger a resumption would use.
+        patch.object(provider_suspension, "SUSPENDED", frozenset()).start()
         self.addCleanup(patch.stopall)
         self.start(DAY)
 

@@ -11,7 +11,7 @@ import json
 import math
 import sqlite3
 
-from paper_scout import daily_budget
+from paper_scout import daily_budget, provider_suspension
 from paper_scout.operational_preflight import CostCeilingExceeded, MAX_PAPERS_PER_DAY
 
 USD = 1_000_000_000
@@ -19,6 +19,11 @@ LIMIT = {"google": 10 * USD, "openai": 5 * USD, "openrouter": 3 * USD}
 TOTAL = 18 * USD
 MINI = "gpt-5.4-mini-2026-03-17"
 NANO = "gpt-5.4-nano-2026-03-17"
+
+
+def allowance(provider):
+    """What new requests may still commit. Zero while the owner suspends a provider."""
+    return 0 if provider_suspension.suspended(provider) else LIMIT[provider]
 
 # One closed, predeclared study after the December 19 scientific walk. Only
 # the 100 exact wire payloads in the frozen set can use this allocation.
@@ -139,6 +144,8 @@ class ProviderLedger:
     def reserve_in_transaction(self, db, reference, provider, payload, *, benchmark, batch, study_refs=None,
                                preliminary=False):
         """For atomic staging of all commitments and a batch identity."""
+        if provider_suspension.suspended(provider):
+            raise CostCeilingExceeded(provider + "_suspended")
         if not db.in_transaction:
             raise ValueError("reservation requires an active write transaction")
         maximum, output = bound(provider, payload, self.day)
@@ -230,15 +237,19 @@ class ProviderLedger:
             # The private enforcement counter can include unrelated shared-key
             # usage. Publish only settled Scout charges against the fixed cap.
             cumulative = (scout_router or 0) if router else used.get(provider, 0) / USD
-            cap = LIMIT[provider] / USD
+            # A suspended provider publishes its zero allowance. Earlier
+            # holds and charges still count against it.
+            cap = allowance(provider) / USD
             remaining = max(0, cap - cumulative)
             data[provider] = dict(limit_usd=cap, used_usd=round(cumulative, 9),
                                   remaining_usd=round(remaining, 9), run_usd=round(cost, 9),
                                   basis="reported" if router else "conservative",
                                   complimentary_usd=None, prepaid_usd=None, additional_billed_usd=None)
+            if provider_suspension.suspended(provider):
+                data[provider]["suspended"] = True
             if provider in disputed:
                 data[provider].update(used_usd=None, run_usd=None, remaining_usd=0, basis="disputed")
             if router and (scout_router is None or budget.stopped_reason == "unknown_model_cost"):
                 data[provider].update(used_usd=None, remaining_usd=None)
-        return dict(day=self.day.isoformat(), providers=data, combined_limit_usd=TOTAL / USD,
+        return dict(day=self.day.isoformat(), providers=data, combined_limit_usd=min(TOTAL, sum(map(allowance, LIMIT))) / USD,
                     benchmark_attempts=benchmarks)

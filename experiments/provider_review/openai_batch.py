@@ -14,7 +14,7 @@ from uuid import uuid4
 
 from experiments.provider_review.benchmark import SAMPLE, MINI, STATE_PATHS, cases, payload_for
 from experiments.science_audit.audit import checked_cases
-from paper_scout import daily_budget
+from paper_scout import daily_budget, provider_suspension
 from paper_scout.operational_preflight import CostCeilingExceeded
 from paper_scout.http import _NoRedirect
 from paper_scout.promotion_protocol import parse_response
@@ -78,6 +78,8 @@ def marker(work):
 
 
 def api(key, path, body=None, *, content_type="application/json", raw=False):
+    # Every upload, submission, poll and download.
+    provider_suspension.check("openai")
     if not re.fullmatch(r"(?:files|batches)(?:/[A-Za-z0-9_-]+(?:/content)?)?", path):
         raise ValueError("unknown batch resource")
     headers = {"Authorization": "Bearer " + key, "Content-Type":content_type}

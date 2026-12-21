@@ -6,19 +6,21 @@ from paper_scout import tier_metrics, review_capacity
 from paper_scout.coverage_operations import PROVIDERS, _durations, _ratio
 from paper_scout.daily_budget import benchmark_attempts
 from paper_scout.preliminary_pilot import readonly
-from paper_scout.provider_budget import LIMIT, USD, _totals
+from paper_scout import provider_suspension
+from paper_scout.provider_budget import LIMIT, USD, _totals, allowance
 
 
 def _headroom(provider, amount, disputed, held):
     """Public ceilings only. No account data or claims about endpoint health."""
-    limit = LIMIT[provider] / USD
+    limit = allowance(provider) / USD
     if provider in disputed:
         amount, remaining, state = None, 0, "disputed"
     elif type(amount) not in (int, float) or not isfinite(amount) or amount < 0:
         amount, remaining, state = None, None, "unknown"
     else:
         remaining = max(0, round(limit - amount, 9))
-        state = "includes holds" if provider in held else "exhausted" if not remaining else "recorded"
+        state = ("suspended" if provider_suspension.suspended(provider) else "includes holds" if provider in held
+                 else "exhausted" if not remaining else "recorded")
     return dict(limit_usd=limit, usd=amount, remaining_usd=remaining, state=state)
 
 
@@ -150,11 +152,14 @@ def render_radar(data):
         if not row:
             continue
         amount, limit = row["usd"], row["limit_usd"]
-        display = f"${amount:.3f} of ${limit:g} ({amount/limit:.1%})" if amount is not None else "unknown"
-        if row.get("remaining_usd") is not None:
-            display += f" · ${row['remaining_usd']:.3f} remaining"
-        if row.get("state") in ("disputed", "exhausted", "includes holds"):
-            display += f" ({row['state']})"
+        if row.get("state") == "suspended" or (amount is not None and not limit):
+            display = "suspended" + (f" · ${amount:.3f} earlier holds and charges" if amount else "")
+        else:
+            display = f"${amount:.3f} of ${limit:g} ({amount/limit:.1%})" if amount is not None else "unknown"
+            if row.get("remaining_usd") is not None:
+                display += f" · ${row['remaining_usd']:.3f} remaining"
+            if row.get("state") in ("disputed", "exhausted", "includes holds"):
+                display += f" ({row['state']})"
         spend.append(f"{label} {display}")
         preliminary = money.get("preliminary_providers", {}).get(name)
         if preliminary:

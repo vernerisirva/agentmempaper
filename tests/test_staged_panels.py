@@ -1,10 +1,16 @@
 import unittest
+from unittest.mock import patch
 
 from experiments.preliminary_reviews import paired_verification as p, staged
+from paper_scout import provider_suspension
 
 
 class TestStagedPanel(unittest.TestCase):
     def setUp(self):
+        # Selection order and bounds, as a resumption would use them.
+        lift = patch.object(provider_suspension, "SUSPENDED", frozenset())
+        lift.start()
+        self.addCleanup(lift.stop)
         self.items = [dict(wire=p.digest(n), upper_inputs=90000+n, output_limit=4096,
                            maximum=(90000+n)*10000+4096*40000) for n in range(9)]
         self.lock = dict(protocol=p.protocol_pin(), cases={

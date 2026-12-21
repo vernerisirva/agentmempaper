@@ -1,4 +1,5 @@
 """Private development scheduling only. Never dispatch or mutate production here."""
+from paper_scout import provider_suspension
 from . import paired_verification as paired
 
 
@@ -36,5 +37,7 @@ def next_request(lock, pin, receipts, available, slots):
             raise ValueError("unreconciled or out-of-order work")
     if len(receipts) == len(entries):
         return None
+    # Every correction in this panel is an OpenAI request.
+    provider_suspension.check("openai")
     item = entries[len(receipts)]
     return item["wire"] if slots and item["maximum"] <= available else None

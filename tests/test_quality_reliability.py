@@ -12,6 +12,7 @@ from urllib.error import HTTPError, URLError
 
 from test_paper_scout_scientific_gate import candidate, manuscript
 from paper_scout.full_text import ExtractedPage, FullTextDocument, SelectedPaperText, SelectedSection, select_assessment_text, _detect_sections
+from paper_scout import provider_suspension
 from paper_scout.http import HttpClient, HttpRequestError, retry_after_seconds
 from paper_scout.quality import assess_quality_deterministically
 from paper_scout.quality_llm import assess_with_optional_quality_llm, locate_evidence, _request_payload
@@ -150,9 +151,15 @@ class ReliabilityTest(unittest.TestCase):
         text, _ = manuscript()
         for base, expected in (("https://OPENROUTER.AI/api/v1", True), ("https://api.openai.com/v1", False), ("https://openrouter.ai.example.com/v1", False)):
             client = SequenceHttp([envelope()])
-            with patch.dict("os.environ", {**ENV, "PAPER_SCOUT_LLM_BASE_URL": base}, clear=True):
+            with patch.dict("os.environ", {**ENV, "PAPER_SCOUT_LLM_BASE_URL": base}, clear=True), \
+                    patch.object(provider_suspension, "SUSPENDED", frozenset()):
                 assess_with_optional_quality_llm(candidate(), text, assess_quality_deterministically(candidate(), "fixture", text), "llm", http=client)
             self.assertEqual("reasoning" in client.payloads[0], expected)
+        # While the owner suspends OpenAI, its endpoint is never configured.
+        client = SequenceHttp([envelope()])
+        with patch.dict("os.environ", {**ENV, "PAPER_SCOUT_LLM_BASE_URL": "https://api.openai.com/v1"}, clear=True):
+            assess_with_optional_quality_llm(candidate(), text, assess_quality_deterministically(candidate(), "fixture", text), "llm", http=client)
+        self.assertEqual(client.payloads, [])
 
     def test_telemetry_does_not_include_content_or_credentials(self):
         with self.assertLogs("paper_scout.quality_llm", level="INFO") as logs:

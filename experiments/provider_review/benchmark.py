@@ -10,7 +10,7 @@ from types import SimpleNamespace
 from urllib.error import HTTPError
 from urllib.request import build_opener, Request
 
-from paper_scout import daily_budget
+from paper_scout import daily_budget, provider_suspension
 from paper_scout.http import _NoRedirect
 from paper_scout.promotion_gate import request_payload, MAX_INPUT_BYTES, MAX_OUTPUT_TOKENS
 from paper_scout.promotion_protocol import (
@@ -114,6 +114,7 @@ def payload_for(obj, model, role):
 def review(ledger, obj, model, role, get_key):
     """Single request. The caller must checkpoint a fresh exclusive day claim first."""
     ctx, provider, payload = payload_for(obj, model, role)
+    provider_suspension.check(provider)
     wire = json.dumps(payload).encode()
     reference = "blind-v1-" + sha256(wire).hexdigest()
     api_key = get_key(provider)

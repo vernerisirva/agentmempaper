@@ -12,8 +12,8 @@ import test_provider_budget as budget_tests
 class AsyncReviewTests(unittest.TestCase):
     def setUp(self):
         self.b = budget_tests.DirectBudgetTests()
-        self.b.setUp()
         self.addCleanup(self.b.doCleanups)
+        self.b.setUp()
         self.work = {i:(i, batch.topical(i), None) for i in ("one", "two")}
         self.job = dict(metadata={"scout_batch":batch.marker(self.work)}, endpoint=batch.ENDPOINT,
                         id="batch_synthetic", status="completed", output_file_id="file_a")

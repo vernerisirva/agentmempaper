@@ -299,7 +299,7 @@ Optional state/output setting:
 
 - `PAPER_SCOUT_STATE_PATH`: override the SQLite state file.
 
-Optional OpenAI-compatible classifier:
+Optional OpenAI-compatible classifier. While OpenAI is suspended, an OpenAI base URL counts as unconfigured:
 
 - `PAPER_SCOUT_LLM_API_KEY` or `OPENAI_API_KEY`
 - `PAPER_SCOUT_LLM_PROVIDER=auto`
@@ -653,7 +653,21 @@ All scientific workflows use the same private UTC day claim. Persist the claim
 before inference. For manual work use the workflow dispatch inputs. Never start a
 paid run from a stale or fresh local database. The limits are **$10 Google,
 $5 OpenAI, $3 OpenRouter and $18 combined**. Independent caps are additive
-and no balance moves between providers. Ordinary work shares 300 starts. Each
+and no balance moves between providers. Ordinary work shares 300 starts.
+
+**OpenAI is suspended.** On 21 December 2026 the owner suspended all Paper Scout
+use of the OpenAI API until they explicitly authorize resumption. Its effective
+allowance is $0. Reports publish a $0 OpenAI limit and a $13 combined limit.
+The ledger refuses every new OpenAI reservation, whatever the model or purpose.
+The HTTP client, the classifier settings, the batch API and the experiment
+senders refuse before any connection opens. The runner and benchmark refuse before
+reading a key. The selector for the frozen corrections chooses no new request.
+The batch API refuses polls too, so no batch may be outstanding.
+The $5 accounting ceiling stays, so a disputed call still counts in full. An
+earlier hold keeps counting. If this ledger cannot price it, as with the Astra
+correction, it settles only at its maximum or as disputed; its own operator holds
+the reviewed price. Nothing moves to Google or OpenRouter. Only a reviewed change to
+[`provider_suspension.SUSPENDED`](paper_scout/provider_suspension.py) ends it. Each
 benchmark request also consumes one slot, tracked separately from library outcomes.
 Only the [pinned December 19 study](experiments/preliminary_reviews/README.md)
 could reach 398 that day. Its 100 calls earned no scientific completions.

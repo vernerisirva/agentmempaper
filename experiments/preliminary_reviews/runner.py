@@ -10,7 +10,7 @@ from urllib.request import build_opener, Request
 
 import jsonschema
 
-from paper_scout import daily_budget, preliminary
+from paper_scout import daily_budget, preliminary, provider_suspension
 from paper_scout.http import _NoRedirect
 from paper_scout.operational_preflight import CostCeilingExceeded
 from paper_scout.preliminary_pilot import exclusion_index, readonly
@@ -126,6 +126,8 @@ def _post(provider, payload, key):
 
 def dispatch(ledger, item, get_key):
     """Exactly one local transition. Never retry a timeout or a persisted prepared job."""
+    # Before any transition or credential: a suspended job stays prepared and held.
+    provider_suspension.check(item["provider"])
     validated = task({k:item[k] for k in ev.KEYS}, item["source"], item["route"])
     if item != validated:
         raise ValueError("task changed")

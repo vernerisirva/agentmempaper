@@ -3,7 +3,7 @@ import json
 import unittest
 from unittest.mock import patch
 
-from paper_scout import radar_metrics, tier_metrics
+from paper_scout import provider_suspension, radar_metrics, tier_metrics
 
 
 NOW = datetime(2026, 12, 19, 12, tzinfo=UTC)
@@ -101,8 +101,11 @@ class ReviewCostTests(unittest.TestCase):
             return radar_metrics._headroom(provider, amount, {"google"}, {"openai"})
         self.assertIsNone(result("google", 10)["usd"])
         self.assertEqual(0, result("google", 10)["remaining_usd"])
-        self.assertEqual("includes holds", result("openai", 2)["state"])
-        self.assertEqual(3, result("openai", 2)["remaining_usd"])
+        self.assertEqual("suspended", result("openai", 2)["state"])
+        self.assertEqual((0, 0, 2), tuple(result("openai", 2)[k] for k in ("limit_usd", "remaining_usd", "usd")))
+        with patch.object(provider_suspension, "SUSPENDED", frozenset()):
+            self.assertEqual("includes holds", result("openai", 2)["state"])
+            self.assertEqual(3, result("openai", 2)["remaining_usd"])
         self.assertEqual(0, result("openrouter", 3.01)["remaining_usd"])
         for invalid in (None, float("nan"), -1):
             self.assertIsNone(result("openrouter", invalid)["remaining_usd"])

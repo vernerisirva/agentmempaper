@@ -15,6 +15,8 @@ from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode, urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener, urlopen
 
+from paper_scout import provider_suspension
+
 LOGGER = logging.getLogger(__name__)
 
 
@@ -73,6 +75,9 @@ class HttpClient:
         return self._request("POST", url, body, request_headers)
 
     def _request(self, method: str, url: str, body: bytes | None, headers: dict[str, str] | None) -> str:
+        provider = provider_suspension.provider_of(url)
+        if provider_suspension.suspended(provider):
+            raise UnreservedInference(provider + "_suspended")
         last_error: Exception | None = None
         for attempt in range(1, self.retries + 1):
             try:

@@ -372,11 +372,12 @@ function radar({as_of,directions,priorities,papers,snapshot_utc,digest=[]}){
     page+=delta;render();byId("count").focus();byId("results").scrollIntoView();
   });
   render();
-  // On phones the reading lists scroll sideways: show the one restored from the address.
-  const pressed=byId("views").querySelector("[aria-pressed=true]");
-  if(pressed) byId("views").scrollLeft=Math.max(0,pressed.offsetLeft-byId("views").offsetLeft-16);
   byId("loading").hidden=true;
   byId("radar").hidden=false;
+  // On phones the reading lists scroll sideways: show the one restored from the address.
+  // Only a visible row has a scroll position, so this follows unhiding the radar.
+  const pressed=byId("views").querySelector("[aria-pressed=true]");
+  if(pressed) byId("views").scrollLeft=Math.max(0,pressed.offsetLeft-byId("views").offsetLeft-16);
 }
 async function loadIndex(){
   const {index,fallback}=byId("radar").dataset;

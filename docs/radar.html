@@ -26,7 +26,7 @@ summary{color:var(--green);font-weight:620}details{margin-top:.85rem}details[ope
 article{padding:1.3rem 0;border-top:1px solid var(--line);overflow-wrap:anywhere}
 .priority{font-weight:700;color:var(--ink)}.topics{font-size:.8rem;margin:.7rem 0;gap:.4rem}
 .topics span{background:var(--mint);color:var(--green);padding:.15rem .5rem;border-radius:.2rem}
-.screened{color:#176348;font-weight:650}.flag{color:var(--amber);font-weight:650}
+.screened{color:#176348;font-weight:650}.evidence{border-left:3px solid #9fb1a7;padding-left:.4rem}.evidence.screened{border-left-color:#176348}.flag{color:var(--amber);font-weight:650}
 .notes{border-left:3px solid #a7beae;padding-left:1rem}dt{font-weight:650}dd{margin:0 0 .85rem}
 blockquote{font-family:Georgia,serif;max-width:47rem;margin:.4rem 0 1.15rem;white-space:pre-wrap}
 .intro{display:grid;grid-template-columns:3fr 2fr;gap:1.75rem;align-items:center}
@@ -48,14 +48,14 @@ blockquote{font-family:Georgia,serif;max-width:47rem;margin:.4rem 0 1.15rem;whit
 .source{font-weight:650;color:var(--green)}
 #pages{padding:1rem 0;border-top:1px solid var(--line)}[hidden]{display:none!important}
 @media(max-width:56rem){.intro{grid-template-columns:1fr;gap:.5rem}.briefing{grid-template-columns:1fr;gap:0}.briefing dd{margin-bottom:.55rem}}
-@media(max-width:40rem){main{padding-top:1.25rem}input,select{font-size:1rem}#views{display:grid;grid-template-columns:1fr 1fr}#views button{height:100%}}
+@media(max-width:40rem){main{padding-top:1.25rem}input,select{font-size:1rem}#views{flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scroll-padding-inline:clamp(1rem,4vw,3rem);padding-block:.4rem;margin-inline:calc(-1*clamp(1rem,4vw,3rem));padding-inline:clamp(1rem,4vw,3rem)}#views button{flex:0 0 auto;white-space:nowrap;scroll-snap-align:start}.fields{grid-template-columns:1fr 1fr}form>.fields label:first-child{grid-column:1/-1}}
 </style></head>
 <body><header><a class="brand" href="index.html">Paper Scout</a><nav aria-label="Research resources"><a href="index.html">Research feed</a> <a href="most-cited.html">Most cited</a> <a href="trending.html">Trending AI &amp; LLM</a> <a href="leaderboard.html">Popularity leaderboard</a> <a href="coverage.html">Coverage</a> <a href="archive.html">Archive</a> <a href="about.html">Assessment methods</a></nav></header>
 <main>
 <div id="snapshot" class="meta"></div>
 <div class="intro"><div>
 <h1>My Research Radar</h1>
-<p>Fresh Tier 1 papers in the recent queue get earlier scientific review slots during their first 48 hours.
+<p>Fresh Tier 1 papers in the recent queue get earlier scientific review slots during their first 48 hours, and after that, behind on-time ones, until they are reviewed or leave the recent queue.
 Reading priority suggests what to read. Only the scientific screen can award a pass. Human verification requires documented human review.</p>
 <details class="tier-note"><summary>How my PhD topics affect the queue</summary>
 <p>Tier 1 covers self-evolving agents, agentic memory, learning from experience, knowledge supersession and long-term agent adaptation.
@@ -223,7 +223,8 @@ function paper(p,priority,preview){
   row.append(element("span",stage+(r?" · "+r.date:"")));
   if(r?.second && r.agreement==="disagree") row.append(element("span","AI reviewers disagree","flag"));
   if(r?.concerns) row.append(element("span","Concerns recorded","flag"));
-  row.append(element("span",scientific[p.status]||"Screen unknown",p.status==="screened"?"screened":""));
+  // Evidence status, kept visually apart from the reading-priority label above.
+  row.append(element("span","Evidence: "+(scientific[p.status]||"screen unknown"),p.status==="screened"?"evidence screened":"evidence"));
   article.append(row);
   if(!summary) article.append(reasons);
   if(r){
@@ -371,6 +372,9 @@ function radar({as_of,directions,priorities,papers,snapshot_utc,digest=[]}){
     page+=delta;render();byId("count").focus();byId("results").scrollIntoView();
   });
   render();
+  // On phones the reading lists scroll sideways: show the one restored from the address.
+  const pressed=byId("views").querySelector("[aria-pressed=true]");
+  if(pressed) byId("views").scrollLeft=Math.max(0,pressed.offsetLeft-byId("views").offsetLeft-16);
   byId("loading").hidden=true;
   byId("radar").hidden=false;
 }

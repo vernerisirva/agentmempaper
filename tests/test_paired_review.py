@@ -12,8 +12,8 @@ import test_provider_budget as budget_tests
 class PairedReview(TestCase):
     def setUp(self):
         self.b = budget_tests.DirectBudgetTests()
-        self.b.setUp()
         self.addCleanup(self.b.doCleanups)
+        self.b.setUp()
         self.obj = gate(RoleModels()).to_dict()
 
     def test_blind_full_evidence_and_unmodified_runtime_schema(self):

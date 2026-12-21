@@ -124,7 +124,8 @@ class OpenAISuspensionTests(unittest.TestCase):
         with patch.dict("os.environ", env, clear=True), patch("paper_scout.llm.os.environ.get",
                                                                wraps=__import__("os").environ.get) as read:
             self.assertIsNone(openai_compatible_settings_from_env())
-        self.assertNotIn("OPENAI_API_KEY", [c.args[0] for c in read.call_args_list])
+        names = [c.args[0] for c in read.call_args_list]
+        self.assertFalse({"OPENAI_API_KEY", "PAPER_SCOUT_LLM_API_KEY"} & set(names))
         with patch.dict("os.environ", {**env, "PAPER_SCOUT_LLM_BASE_URL": "https://openrouter.ai/api/v1/"}, clear=True):
             self.assertEqual("https://openrouter.ai/api/v1", openai_compatible_settings_from_env().base_url)
 

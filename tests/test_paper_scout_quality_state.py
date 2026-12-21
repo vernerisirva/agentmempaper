@@ -66,6 +66,7 @@ class PaperScoutQualityStateTest(unittest.TestCase):
             "PAPER_SCOUT_LLM_PROVIDER": "auto",
             "PAPER_SCOUT_LLM_API_KEY": "test-only-key",
             "PAPER_SCOUT_LLM_MODEL": "model-b",
+            "PAPER_SCOUT_LLM_BASE_URL": "https://llm.example.test/v1",
         }
         with patch.dict("os.environ", env, clear=True):
             self.assertFalse(quality_assessment_matches_mode(config, hybrid))

@@ -176,7 +176,7 @@ class PaperScoutQualityTest(unittest.TestCase):
         selected = select_assessment_text(candidate, None)
         deterministic = assess_quality_deterministically(candidate, "fixture:missing", selected)
         env = {"PAPER_SCOUT_LLM_PROVIDER": "auto", "PAPER_SCOUT_LLM_API_KEY": "test-only-key",
-               "PAPER_SCOUT_LLM_MODEL": "test-model"}
+               "PAPER_SCOUT_LLM_MODEL": "test-model", "PAPER_SCOUT_LLM_BASE_URL": "https://llm.example.test/v1"}
         with patch.dict("os.environ", env, clear=True), patch("paper_scout.quality_llm.HttpClient") as client:
             result = assess_with_optional_quality_llm(candidate, selected, deterministic, "llm")
         client.assert_not_called()

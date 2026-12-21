@@ -52,6 +52,35 @@ class ScientificPriority(unittest.TestCase):
                 self.assertFalse(self.select({"t": [replace(core, **change)]})[0].fresh_core)
         self.assertFalse(self.select({"t": [core]}, manual=frozenset({"core"}))[0].fresh_core)
 
+    def test_overdue_fresh_core_keeps_core_turns_after_on_time_core(self):
+        # The clock is 2026-10-16 00:00 UTC. These were fresh at discovery but are past 48 hours.
+        late = [paper(f"late{i}", title=f"Agentic Memory late {i}", seen=f"2026-10-1{i} 12:00:00",
+                      published="2026-10-11") for i in (2, 3)]
+        on_time = paper("core", title="Agentic Memory on time")
+        ordinary = [paper("ordinary" + str(i)) for i in range(4)]
+        result = self.select({"x": ordinary, "y": [*late, on_time]})
+        self.assertEqual([p.canonical_id for p in result],
+                         ["core", "late2", "ordinary0", "late3", "ordinary1", "ordinary2", "ordinary3"])
+        flags = {p.canonical_id: (p.fresh_core, p.core_debt) for p in result}
+        self.assertEqual(flags["core"], (True, False))
+        self.assertEqual(flags["late2"], (False, True))
+        self.assertTrue(result[1].to_dict()["core_debt"])
+        self.assertGreater(result[1].core_wait_seconds, result[3].core_wait_seconds)
+
+    def test_overdue_priority_needs_the_same_evidence_and_never_reaches_history(self):
+        late = paper("late", title="Agentic Memory late", seen="2026-10-13 12:00:00", published="2026-10-11")
+        self.assertTrue(self.select({"t": [late]})[0].core_debt)
+        for change in (dict(first_seen_at="2026-10-13"), dict(original_publication=None),
+                       dict(original_publication="2026-09-01", published_date="2026-09-01"),
+                       dict(title="Something else", abstract_summary="")):
+            with self.subTest(change=change):
+                result = self.select({"t": [replace(late, **change)]})
+                self.assertFalse(result and result[0].core_debt)
+        self.assertFalse(self.select({"t": [late]}, manual=frozenset({"late"}))[0].core_debt)
+        old = paper("old", title="Agentic Memory old", seen="2026-10-02 12:00:00", published="2026-10-01")
+        result = self.select({"t": [old]})
+        self.assertEqual((result[0].queue, result[0].core_debt), ("backlog", False))
+
     def test_deadlines_deferrals_overflow_and_peer_floor(self):
         group = [paper("core"+str(i), title="Agentic Memory "+str(i), seen=f"2026-10-14 0{i}:00:00")
                  for i in reversed(range(5))]

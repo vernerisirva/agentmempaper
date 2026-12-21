@@ -32,6 +32,18 @@ def record(path, snapshot):
                        ((key, snapshot["at"]) for group in snapshot["deadline_pool"] for key in group))
 
 
+def pool_start(path):
+    """When private deadline-pool records began. A paper first seen earlier cannot have
+    a complete first-24-hour pool record, so it is left out of that measurement."""
+    if not path or not Path(path).is_file():
+        return None
+    with closing(sqlite3.connect(Path(path).resolve().as_uri() + "?mode=ro", uri=True)) as db:
+        if not db.execute("PRAGMA table_info(deadline_pool_v1)").fetchone():
+            return None
+        (first,) = db.execute("SELECT MIN(nominated_at) FROM deadline_pool_v1").fetchone()
+    return _time(first)
+
+
 def events(folder, snapshot, path=None):
     nominations, walks, failures = (defaultdict(set) for _ in range(3))
     start = snapshot.date() - timedelta(days=6)
@@ -72,6 +84,7 @@ def events(folder, snapshot, path=None):
 
 def measure(entries, observations, snapshot, folder, flows, path=None):
     nomination, walk, failure = events(folder, snapshot, path)
+    since = pool_start(path)
     cohorts = {k: Counter() for k in ("fresh", "historical", "undated")}
     queues, misses = Counter(), Counter()
     for entry, obs in zip(entries, observations, strict=True):
@@ -107,6 +120,9 @@ def measure(entries, observations, snapshot, folder, flows, path=None):
         if age >= 24:
             row["mature24"] += 1
             row["pool24"] += within(nomination, 24)
+            if since and seen >= since:
+                row["pool_mature24"] += 1
+                row["pool_since24"] += within(nomination, 24)
             row["walk24"] += within(walk, 24)
             row["either24"] += within(nomination, 24) or within(walk, 24)
         if age >= 48:
@@ -146,7 +162,7 @@ def measure(entries, observations, snapshot, folder, flows, path=None):
             key = "history"
         if all(type(flow.get(k)) is int for k in ("queue_arrivals", "queue_departures")):
             movement[key].update(entered=flow["queue_arrivals"], exited=flow["queue_departures"], reports=1)
-    return dict(pool_recorded=bool(nomination), cohorts=cohorts, queues=queues, misses=misses, movement=dict(movement))
+    return dict(pool_recorded=bool(nomination), pool_since=since.isoformat() if since else None, cohorts=cohorts, queues=queues, misses=misses, movement=dict(movement))
 
 
 def _nominal_start(r):
@@ -227,7 +243,14 @@ def render(data):
     change = " · ".join(changes) or "No reconciled movement reports."
     trends = " · ".join(f'{x["days"]} days, {x["completed"]} completions across {x["reconciled_days"]} reconciled dates'
                         for x in data["operations"]["windows"] if x.get("completed") is not None)
-    pool = f"{count('pool24')} have a pool record" if sample["pool_recorded"] else "Full pool data unavailable"
+    since = (sample.get("pool_since") or "")[:16].replace("T", " ")
+    if not sample["pool_recorded"] or not since:
+        pool = "Full pool data unavailable"
+    elif count("pool_mature24"):
+        pool = (f"{ratio(count('pool_since24'), count('pool_mature24'))} of those first seen after pool "
+                f"records began ({since} UTC) have a pool record")
+    else:
+        pool = f"Pool records began {since} UTC; no paper first seen since then is 24 hours old yet"
     due = (f"{count('due12')} queued with 12 hours or less left" if data.get("queued") is not None
            else "Deadline queue unavailable")
     lanes = (f"""Visible science queue · recent or trending {q['core_recent']} core and {q['other_recent']} other,

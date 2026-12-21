@@ -85,12 +85,16 @@ class OperationalCandidate:
     fresh_priority: bool = False
     fresh_core: bool = False
     core_wait_seconds: float = 0
+    #: A fresh Tier 1 paper that is still in the recent queue but missed its 48-hour
+    #: slot. It keeps a core turn after every on-time core paper, oldest first.
+    core_debt: bool = False
 
     def to_dict(self) -> dict:
         return {"canonical_id": self.canonical_id, "track": self.track, "rank": self.rank,
                 "title": self.title, "queue": self.queue, "relevance": self.relevance, "trend": self.trend,
                 "screen_topics": list(self.topics), "fresh_priority": self.fresh_priority,
                 "fresh_core": self.fresh_core, "core_wait_seconds": self.core_wait_seconds,
+                "core_debt": self.core_debt,
                 "selection": self.retry.to_dict()}
 
 
@@ -106,21 +110,29 @@ def _priority_order(candidates):
     One in three non-deferred nominations prefers fresh core work. A second
     prefers it after a day's wait. Vacancies flow both ways. Recompute from
     the same discovery clock at each selection pass, even after truncation.
+    Overdue fresh core work (``core_debt``) follows every on-time core paper in
+    the same core turns, longest wait first, until it is assessed or leaves the
+    recent queue. Before this, a Tier 1 paper missing its 48 hours fell back to
+    ordinary relevance order, which a budget-limited walk rarely reached.
     """
     ranked = sorted(candidates, key=_priority)
     pending = []
     ordinary = []
     core = []
+    debt = []
     for c in ranked:
         if c.retry.reason == "adjudication_deferred":
             pending.append(c)
         elif c.fresh_core:
             core.append(c)
+        elif c.core_debt:
+            debt.append(c)
         else:
             ordinary.append(c)
-    if not core:
+    if not core and not debt:
         return pending + _ordinary_order(ordinary)
-    urgent = deque(sorted(core, key=lambda c: -c.core_wait_seconds))
+    urgent = deque(sorted(core, key=lambda c: -c.core_wait_seconds)
+                   + sorted(debt, key=lambda c: -c.core_wait_seconds))
     peers = deque(_ordinary_order(ordinary))
     result = []
     while urgent and peers:
@@ -155,15 +167,33 @@ def _within_48_hours(first_seen, now):
     return timedelta(0) <= now - datetime.fromisoformat(stamp) <= timedelta(hours=48)
 
 
-def _without_fresh_priority(observations, now, first_by_alias=None, components=None):
-    """Propagate the earliest UTC sighting and any uncertainty across active aliases."""
+def _past_48_hours(first_seen, now):
+    """A precise first sighting more than 48 hours ago. The recent-queue rule bounds the rest."""
+    stamp = first_discovery([first_seen])
+    if not stamp or now.tzinfo is None:
+        return False
+    return now - datetime.fromisoformat(stamp) > timedelta(hours=48)
+
+
+def _precise_past(first_seen, now):
+    stamp = first_discovery([first_seen])
+    return bool(stamp) and now.tzinfo is not None and datetime.fromisoformat(stamp) <= now
+
+
+def _without_fresh_priority(observations, now, first_by_alias=None, components=None, window=None):
+    """Propagate the earliest UTC sighting and any uncertainty across active aliases.
+
+    ``window`` decides which sightings keep an alias group eligible; by default a
+    precise sighting within the last 48 hours.
+    """
+    window = window or _within_48_hours
     neighbors = defaultdict(set)
     blocked = set()
     observed = {}
     for aliases, first_seen in observations:
         if not aliases:
             continue
-        if not _within_48_hours(first_seen, now):
+        if not window(first_seen, now):
             blocked.update(aliases)
         else:
             stamp = datetime.fromisoformat(first_discovery([first_seen]))
@@ -354,6 +384,8 @@ def select_operational_candidates(configs: dict[str, ScoutConfig], build_time: s
                             for papers in ranked_by_track.values() for p in papers)
     first_by_alias, components = {}, {}
     no_boost = _without_fresh_priority(observations, now)
+    # Overdue core priority tolerates age but not an imprecise or future sighting on any alias.
+    uncertain = _without_fresh_priority(observations, now, window=_precise_past)
     # A title can conservatively withhold a boost, never grant one. Keep
     # positive transfers and walk deduplication on bibliographic keys.
     strong = ((tuple(k for k in keys if not k.startswith("title:")), stamp)
@@ -472,11 +504,13 @@ def select_operational_candidates(configs: dict[str, ScoutConfig], build_time: s
                 relevance, topics = match.score, tuple(match.tags)
             if publication is not None:
                 publication[key].update(queued=True, topics=topics)
-            timely = (automatic and state.reason != "adjudication_deferred"
-                      and not no_boost.intersection(aliases) and _within_48_hours(paper.first_seen_at, now))
+            boostable = automatic and state.reason != "adjudication_deferred"
+            timely = boostable and not no_boost.intersection(aliases) and _within_48_hours(paper.first_seen_at, now)
             wait = 0
             core = False
-            if timely:
+            debt = False
+
+            def fresh_tier1_discovery():
                 local = datetime.fromisoformat(first_discovery([paper.first_seen_at]))
                 discovery = min([local, *(first_by_alias[k] for k in aliases if k in first_by_alias)])
                 # Use Radar's original publication day, not the revision or import date.
@@ -485,9 +519,23 @@ def select_operational_candidates(configs: dict[str, ScoutConfig], build_time: s
                     [key.removeprefix("canonical:") for key in aliases])
                 if is_fresh({"published": original}, discovery.date()):
                     tags = set(topics).union(getattr(paper, "research_topics", ()) or ())
-                    core = classify_subject(paper.title, getattr(paper, "abstract_summary", ""), tags)["tier"] == 1
-                    if core:
-                        wait = (now - discovery).total_seconds()
+                    if classify_subject(paper.title, getattr(paper, "abstract_summary", ""), tags)["tier"] == 1:
+                        return discovery
+                return None
+
+            if timely:
+                discovery = fresh_tier1_discovery()
+                core = discovery is not None
+                if core:
+                    wait = (now - discovery).total_seconds()
+            elif (boostable and not historical and not uncertain.intersection(aliases)
+                  and _past_48_hours(paper.first_seen_at, now)):
+                # Missed its 48 hours: no deadline-pool entry and no alias reservation,
+                # only an ordering preference among the papers already eligible here.
+                discovery = fresh_tier1_discovery()
+                debt = discovery is not None
+                if debt:
+                    wait = (now - discovery).total_seconds()
             # Register the complete deadline pool BEFORE applying any track or
             # acquisition limit. Discovery runs this same eligibility pass even
             # when no paid walk will follow. The pool cannot grant eligibility.
@@ -498,7 +546,7 @@ def select_operational_candidates(configs: dict[str, ScoutConfig], build_time: s
             candidate = OperationalCandidate(paper.canonical_id, track, rank, paper.title, state,
                                              identities=aliases, relevance=relevance, topics=topics,
                                              fresh_priority=fresh,
-                                             fresh_core=core, core_wait_seconds=wait,
+                                             fresh_core=core, core_wait_seconds=wait, core_debt=debt,
                                              queue="backlog" if historical else "recent")
             eligible.append((seen, candidate))
             if candidate.fresh_core:

@@ -64,6 +64,13 @@ class DeadlineTests(unittest.TestCase):
             self.assertEqual([c[k]for k in ("mature24","either24","pool24","walk24","mature48","science48")],
                              [4,2,1,2,4,1])
             self.assertEqual(data["misses"],dict(walk=1,unknown=2))
+            # Every paper here was first seen before pool records began, so none can show a
+            # complete first-24-hour record. They stay out of that measurement.
+            self.assertEqual(data["pool_since"], (seen+timedelta(hours=24)).isoformat())
+            self.assertEqual((c["pool_mature24"], c["pool_since24"]), (0, 0))
+            later = deadlines.measure(entries[:1], [obs("queued", None)], now, path.parent, [], db)
+            self.assertEqual(later["pool_since"], data["pool_since"])
+            self.assertIsNone(deadlines.measure(entries, rows, now, path.parent, [], None)["pool_since"])
             self.assertEqual(data["movement"]["history"]["entered"],4)
             self.assertEqual(deadlines.tokens(["title:do not publish","https://example.com"]),[])
             walk["origin"]=dict(purpose="experiment")

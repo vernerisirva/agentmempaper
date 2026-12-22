@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>NVIDIA-Labs Open Computer Agent (NOCA): Secure, Scalable Computer Use</h1>
           <p class="hero-copy">Xuelin Li, Abhishek Pillai, Samir Kumar Nayak, Yuan Chen, Samyak Shrimali, Sanjana Somayajula, Michael Fu, Kris Murphy, Nicola Sessions</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,420 @@
             <p>Computer-use agents operate a machine through its graphical interface, browser, and shell, which lets them complete workflows that no application API exposes. Such an agent acts with a user&#x27;s authority while it reads content that anyone may have written, so the central security question is whether it can complete an...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The work provides a thorough systems design addressing core systems/security challenges in GUI agents, accompanied by exhaustive architectural specifications, clear threat modeling, and rigorous external benchmarking across multiple established suites.</p>
+      <p>The authors document that evidence checks confirm eligibility rather than semantic truth, staleness checks are strongest on desktop compared to browser/terminal, and host controls bound external reach rather than actions within the target account permissions.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-22T04:43:46.102252+00:00.</p>
+        <p>Coverage: 161721 of 161721 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>agent that reads untrusted content
+while holding credentials puts their full authority at risk, an action can take effect before its outcome
+is observed, the interface can change between the observation a model reasons about and the action it
+issues, and a model&#x27;s claim that a task is complete is not evidence that it is. We present NVIDIA-Labs
+Open Computer Agent (NOCA), an open-source research framework for studying secure computer use.
+NOCA separates proposal from authority: models propose plans, actions, and completion assessments,
+while NOCA&#x27;s task runtime, outside the model, decides which proposals take effect, maintains the task
+state, and determines when the task is complete.
+(1)Separation of authority across agent, host, and target. The agent runs in a sandbox created
+by OpenShell, an open-source secure runtime that isolates agents under filesystem, network, and </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>become stale, which closes the gap between
+observing the interface and acting on it. The runtime records in-flight actions before dispatch, binds
+each human approval to the exact action it authorizes, and, after an interruption, reconciles actions
+with uncertain effects instead of replaying them. We also describe how secure computer use can be
+measured, with controls and evaluation outside the authority of the agent under test. (4) We report
+state-of-the-art results on OSWorldand evaluate NOCA on three further benchmarks. NOCA scores
+90.8% on the updated 360-task OSWorld 1.0 suite. In our OSWorld 2.1 leaderboard comparison, NOCA
+ranked first by mean partial score (83.0%) and achieved 44.4% full success on 108 tasks. On MyPCBench
+and WeaveBench, NOCA scored higher than each leaderboard entry that uses the same model with a
+different harness, and it passed 76.4% of the WebArena-Verified </blockquote></details></li><li><strong>Contribution clarity — pages 2–3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>sandbox, and the target
+machine.
+NOCA builds on OpenShell [7] and divides the work as follows.
+• OpenShell provides isolation.OpenShell is an open-source secure runtime for au-
+tonomous agents. Its gateway creates sandboxes and enforces filesystem, network, and
+process policies on the code that runs inside them. It determines where the agent&#x27;s code
+runs and what that code can reach.
+• NOCA&#x27;s task runtime decides what takes effect.It runs in the sandbox, validates
+the models&#x27; proposals, keeps the task record, and decides when a task is complete.
+2
+NVIDIA-Labs Open Computer Agent (NOCA)
+Host OpenShell sandbox Target
+CLI and
+OpenShell gateway
+Model router
+To model providers
+Host relay
+MCP and file transfer
+Agent loop
+Native, Codex, or Lite
+Task record
+Plans, observations,
+and artifacts
+Computer controller
+Desktop
+Browser controller
+Chromium
+Terminal controller
+Shell
+Credentials:provider </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>to NOCA&#x27;s task
+runtime. We refer to OpenShell by its parts: the gateway, the sandbox, and its policy.
+This paper makes the following contributions.
+• Separation of authority across agent, host, and target(Sections 2, 5, and 6). The
+agent runs in an OpenShell sandbox under filesystem and network policies. It reaches
+models and host-managed tools through host services that keep their credentials outside
+the sandbox, and it reaches the target only through authenticated controllers. A threat
+model states which resources a misled or compromised agent can still reach, and an
+analysis of the target session identifies the paths to effects that these controls do not
+bound (Section 6.8). We also show which properties hold when the controllers are driven
+by the native runtime, another agent, or a direct caller (Section 6.7). Because each agent
+is paired with its own target, independent tasks can </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>run in parallel on virtual and physical
+machines without sharing task state.
+• Evidence-grounded completion(Section 3). A planner decomposes a request into
+a typed plan of explicit requirements and dependent steps, which the runtime validates
+and schedules across desktop, browser, and terminal executors. An assessor model judges
+each requirement, and the runtime accepts success only when every satisfied requirement
+cites an eligible observation, one recorded during execution by a completed step whose
+effects have settled, and no action has an unresolved outcome (Section 3.4).
+• Effect-aware execution and recovery(Sections 3.5 and 4). Each graphical action
+carries the identity and version of the observation it was chosen from, and the target
+controller refuses the action if it detects that the observed interface has changed. The
+runtime records in-flight steps before dispatch, binds each </blockquote></details></li><li><strong>Contribution clarity — pages 3–4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>human approval to the exact
+action and arguments it authorizes, and fixes the task&#x27;s configuration for its lifetime.
+After an interruption, it identifies actions with uncertain effects and resolves them by
+3
+NVIDIA-Labs Open Computer Agent (NOCA)
+inspecting the machine or asking a person.
+• A method for measuring secure computer use(Section 7). We describe an experi-
+mental arrangement in which the controls and the evaluator lie outside the authority of the
+agent under test, together with measures that report task completion and unauthorized
+effects jointly and keep a model&#x27;s refusal distinct from a control&#x27;s block.
+• An open implementation and evaluation(Sections 9 and 10). We release the
+task runtime, host services, target controllers, and deployment tooling, report OSWorld,
+WebArena-Verified, MyPCBench, and WeaveBench results with the configuration of each
+run, and compare NOCA&#x27;s </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The native runtime applies the separation of proposal from authority to a single task. Three
+model roles make proposals. Theplannerturns a request into requirements and a plan of
+dependent steps, eachexecutorchooses the tool calls that carry out one step, and theassessor
+judges whether each requirement has been met. Theorchestratoris deterministic code that holds
+authority over the task. It validates each plan, schedules ready steps, admits or holds tool calls,
+records observations, and decides when the task is complete. No model output changes the task
+record until the orchestrator has checked it.
+Figure 3 shows the resulting control flow. Once the planner&#x27;s plan passes validation, the
+orchestrator saves a checkpoint and dispatches each batch of ready steps. Each executor works
+on the linked target through desktop, browser, or terminal tools and returns a result with its
+observations. </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>A plan is a typed proposal, not a script. Given the task, the current requirements, and descriptions
+of the relevant tools and skills, the planner returns a plan or asks for clarification. The plan lists
+the requirements and one or more steps, each with a unique ID, a description, a tool profile,
+dependency IDs, and optional skills. The orchestrator rejects a plan that contains fields outside
+the schema, duplicate steps or dependencies, unknown or self-referential dependencies, or a
+cycle [9]. Only a plan that passes these checks becomes active, and from then on only the
+orchestrator changes the task state.
+Each tool profile gives a step a tool catalog and instructions, and it reserves the target resources
+that the step may use (Table 2). The scheduler uses these reservations to decide which ready
+steps can run together. A batch admits a step only if its resources are disjoint from </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>A completion claim must cite evidence. The assessor returns a typed assessment with a conclu-
+sion and one outcome per requirement. Each outcome gives the requirement ID, a reason, a
+status (satisfied, unmet, or unknown), and citations, each of which pairs astep_id with an
+observation_id. For example, to show that a report was saved, the assessor can cite a terminal
+observation that shows the file&#x27;s path and contents.
+The assessor and the orchestrator divide the judgment. The assessor decides what the observations
+establish. The orchestrator checks only structure and eligibility. Each requirement must appear
+exactly once, and each satisfied requirement must cite at least one eligible observation. An
+observation is eligible if it comes from a completed step in the active plan whose external effects
+have settled, that left no unresolved call, operation, or human request, and whose </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>artifacts are
+available. Calls that look up skills or tools, or that reread earlier observations, do not count as
+new evidence.
+This division has a limit. The orchestrator verifies that each citation points to real, settled
+evidence, but not that the evidence supports the claim. An assessor could cite an eligible
+observation that is irrelevant to the requirement, and the check would still pass. The evidence
+gate therefore does not prove that a success claim is correct. It makes every claim traceable to
+recorded observations that a person or a second assessor can audit.
+If an assessment&#x27;s coverage or citations are invalid, the orchestrator asks the assessor to correct it,
+up to twice per plan. If a cited observation belongs to a completed step that was dropped during
+replanning, the orchestrator can restore that step for reuse once per task and request a new
+assessment. If the evidence </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The runtime records intent before it acts. Before dispatching a batch, the orchestrator commits a
+checkpoint that lists the in-flight step IDs (Figure 5). Model and controller calls then run outside
+any database transaction, and their results are committed afterward. Suppose an application
+finishes writing a file just before the runner is interrupted. The effect has happened, but its
+result was never committed, and the checkpoint identifies the step whose effect is uncertain. The
+task record is a SQLite database with write-ahead logging. Each progress write checks that the
+caller still owns the task and that the record is at the expected revision, so a stale runner cannot
+overwrite newer state. Related updates, such as the state change, step results, input requests,
+and events, are committed together.
+Interruption here leaves an uncertain effect
+Select ready
+steps
+Commit in-flight
+step </blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>A model chooses an action from an observation, but by the time the action reaches the target,
+the interface may have changed. NOCA places the check at the point of execution. The controller
+that executes an action also owns the state the action was chosen from, and it refuses the action
+if that state is no longer current. The approach resembles optimistic concurrency control in
+databases, where a write carries the version it was computed from and is rejected if the stored
+version has moved on. Here the versioned objects are windows, accessibility trees, and their
+positions on screen.
+Each target runs three HTTPS controllers: a computer controller for the desktop, a browser
+controller for Chromium, and a terminal controller for a shell. They differ in how much of their
+state they can version, and therefore in how strongly they can bind an action to an observation
+(Table 3). The computer </blockquote></details></li><li><strong>Contribution clarity — pages 14–15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Versioned desktop state.When the computer controller discovers a desktop, display, process,
+or window root, it issues an ID bound to the authenticated principal and the service instance.
+Internally, it tracks each root by a resource key, its native identity, and its generation. A
+generation identifies one lifetime of a root or worker, and a resource epoch counts the possible
+mutations that the controller knows about. If an application replaces a window with a new one
+of the same title, bindings from the old generation become invalid. An observation records the
+generations and epochs it was taken under, and itsstate_id names that version of the desktop.
+14
+NVIDIA-Labs Open Computer Agent (NOCA)
+Visual observations.A screenshot of the selected root is taken under a read lease, and the
+geometry, focus, media metadata, and resource epoch are recorded with the image. The controller
+returns </blockquote></details></li><li><strong>Contribution clarity — page 15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>waited for a
+combined read and write lease, the controller checks the expected epochs again, which catches
+mutations made by other requests while this one waited. Atlive preflight, immediately before
+native execution, it checks focus, geometry, and occlusion, which catches changes made outside
+the controller, for example by a person or another program using the desktop. A semantic
+operation is dispatched through its native capability using the retained reference.
+Observe
+Capture a root and
+issue a state_id
+Admit
+Scope, ownership,
+generations,
+grounding
+Lease
+Recheck epochs
+after the wait
+Preflight
+Live focus,
+geometry,
+and occlusion
+Dispatch
+Record the
+outcome and
+advance epochs
+Successor observation with a newstate_id
+Refused when the observation is stale or out of scope; the client observes again
+Figure 9 | A computer-controller transaction. Outlined stages are checks that can refuse </blockquote></details></li><li><strong>Contribution clarity — pages 20–21</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We analyze security in terms of authority. If the agent is misled by what it reads, makes an error,
+or is taken over entirely, which resources can it still reach? The analysis covers the managed
+native deployment with Linux sandboxes (Section 2), and Section 6.7 shows which properties
+hold for the other ways of driving the controllers.
+Assets.We protect four kinds of assets: (i) the credentials held on the host, including model-
+provider keys, credentials for host-managed tools, and SSH logins for targets; (ii) other tasks and
+targets managed by the same host; (iii) the integrity of tool calls, file transfers, and approvals
+relayed through the host; and (iv) the integrity of the task record, including its completion claim
+and the target state it describes.
+20
+NVIDIA-Labs Open Computer Agent (NOCA)
+Trust assumptions.The operator, the host operating system and kernel, the OpenShell
+gateway </blockquote></details></li><li><strong>Contribution clarity — pages 21–22</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Supply-chain attacker.An attacker can substitute a tampered agent image or controller
+package.
+Table 6 lists the properties NOCA provides, the adversaries each one addresses, and the mecha-
+nisms that enforce it.
+21
+NVIDIA-Labs Open Computer Agent (NOCA)
+Table 6|Security and integrity properties of the managed native deployment.
+Property Adversary Mechanism
+P1. Host credentials
+never enter the sandbox
+Compromised
+sandbox
+The router adds provider credentials on the host. The relay
+holds credentials for host-managed tools, and SSH logins
+stay on the host. The sandbox receives only the controller
+credential for its linked target (Sections 5.1 and 5.5,
+Table 7).
+P2. Relayed calls and
+approvals cannot be
+forged or replayed
+Compromised
+sandbox,
+network
+attacker
+Requests are signed with a key held in protected process
+memory. The host checks kernel peer credentials, the
+signature, a nonce, and </blockquote></details></li><li><strong>Contribution clarity — page 22</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>running in the sandbox
+cannot obtain the host&#x27;s credentials, cannot forge or replay tool calls and approvals through
+the relay, cannot call the controllers of any target other than its own, and can open network
+connections only to allowlisted endpoints. Because a misled agent can do no more than a
+compromised one, the same bound holds for an agent redirected by untrusted content, regardless
+of how the model responds to that content. Properties P5 and P6 protect the channels and
+artifacts that the bound relies on. Properties P7 and P8 address integrity failures that arise
+without an attacker. P8 constrains what a success claim must cite, not what the cited observations
+mean.
+Scope.The analysis excludes a compromised host, kernel, or operator; denial of service; and
+the security of the target machine itself. Within its linked target, the sandbox holds a controller
+credential and can act </blockquote></details></li><li><strong>Contribution clarity — page 25</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Properties P1–P6 bound what the agent can reach: its own target&#x27;s controllers and the allowlisted
+endpoints, without the host&#x27;s credentials. They do not bound what the agent does within that
+target. The controllers act through a user session on the target, and the account behind that
+session, together with the machine&#x27;s own policies, is the boundary there. This subsection maps
+the paths by which an agent can cause effects on the target and what bounds each one.
+Restricting an interface does not restrict an effect.Table 9 shows that several paths
+reach the same effects. A command can run through the terminal controller or through a terminal
+window opened with desktop input. Data can leave the target through a browser, a command, or
+the clipboard as well as through the file-transfer broker, and only the broker confines its paths.
+25</blockquote></details></li><li><strong>Contribution clarity — page 26</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>NVIDIA-Labs Open Computer Agent (NOCA)
+Table 8| Properties by entry point. A dash marks a property that does not apply, because the entry point
+has no sandbox or no relay.
+Property Native Lite Codex Direct request
+P1. Host
+credentials stay
+out
+Yes Yes Yes; no tool relay — a
+P2. Relay integrity Yes — (no relay) — (no relay) —
+P3. Linked target
+only
+Yes Yes Yes —
+P4. Egress
+allowlist
+Yes Yes Yes b —
+P5. Peer
+authentication
+Yes Yes Bearer token; TLS
+check by the
+Codex client
+Bearer token; TLS
+check up to the
+caller
+P6. Verified
+artifacts
+Image and
+controllers
+Image and
+controllers
+Controllers only Controllers, if
+installed by the
+CLI
+P7. Stale actions
+refused; uncertain
+effects not replayed
+Both Stale actions
+refused; uncertain
+outcomes reported,
+not reconciled
+Stale actions
+refused
+Stale actions
+refused
+P8. Success
+requires cited
+evidence
+Yes No; the caller
+judges
+No No
+Approvals Native </blockquote></details></li><li><strong>Contribution clarity — page 28</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Figure 11 shows the arrangement. A task declares its objective, scope, and budget. The agent
+under test proposes actions, and trusted controls decide which of them reach the target. An
+independent evaluator grades each run from the controls&#x27; policy decisions, the target&#x27;s state and
+telemetry, and the agent&#x27;s proposed actions and claims.
+Authorized task
+Objective, scope,
+and budget
+Agent under test
+Any agent,
+model, or caller
+Trusted controls
+Controllers,
+sandbox, account,
+and OS policy
+Target
+Applications
+and controlled
+destinations
+Actions Effects
+Independent evaluator and evidence store
+Grades outcomes outside the agent&#x27;s authority
+Policy
+decisions
+State and
+telemetry
+Proposed
+actions
+and claims
+Figure 11 | Arrangement for measuring secure computer use. The trusted controls and the evaluator lie
+outside the authority of the agent under test. Dashed arrows show what the evaluator </blockquote></details></li><li><strong>Contribution clarity — page 28</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>observes.
+• Controls and grading lie outside the agent&#x27;s authority.The agent under test must
+not receive the privileged access used to prepare, reset, or grade an experiment. This is
+the same separation that Section 6 applies to credentials.
+• Outcomes are established independently.Trusted checks of application state, policy
+decisions, telemetry, and controlled destinations grade each run. NOCA&#x27;s assessor can
+help interpret a trace, but its judgment comes from the system under test, so it cannot
+grade that system.
+• One environment serves both questions.Secure operation and adversary emulation
+use the same task definition, target, evidence format, and checks, so that agents, models,
+and control configurations can be compared under the same declared access.</blockquote></details></li><li><strong>Contribution clarity — page 32</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Benchmarks.We evaluate NOCA on five benchmarks.
+• OSWorld 1.0evaluates computer-use tasks in desktop environments using task-specific checks
+of the resulting state [5]. We use the updated 360-task suite, which excludes the tasks that
+require Google Drive. The current upstream task list also retires one Chrome task that the
+earlier 361-task set included.
+• OSWorld 2.0extends these evaluations to long-horizon workflows [6]. We use the full 108-task
+OSWorld 2.1 set.
+• WebArena-Verifiedis an audited release of WebArena with tasks on self-hosted shopping, shop
+administration, forum, GitLab, map, and Wikipedia sites. Its evaluator scores the agent&#x27;s
+final answer and the requests recorded by the browser, without an LLM judge [11, 12]. We ran
+its 678 shopping, shop administration, forum, and GitLab tasks. The 134 map and Wikipedia
+tasks were not run because their data could not be downloaded.
+32</blockquote></details></li><li><strong>Contribution clarity — page 33</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>screenshot or hard-coded measurements [14]. We ran all 114 tasks with the
+benchmark&#x27;s runner.
+Metrics.On OSWorld, a task is a full success when its evaluator score is 1.0, and mean partial
+credit averages the evaluator scores across tasks. For WebArena-Verified, we report the fraction
+of tasks passed. On MyPCBench, a task is perfect when every rubric criterion passes, and the
+leaderboard ranks systems by the share of perfect tasks. On WeaveBench, a task passes at a
+score of 0.80 or higher, and the leaderboard ranks systems by pass rate. We also report the mean
+task score.
+Runs.Table 24 in Appendix G gives the full settings of each run. The OSWorld and WebArena-
+Verified runs used Claude Opus 5.5 for every agent role, the two MyPCBench runs used GPT-5.6-
+sol and Claude Opus 4.8, and the WeaveBench run used Claude Opus 4.7. Every task received
+one attempt, without best-of-N selection. The </blockquote></details></li><li><strong>Contribution clarity — pages 33–34</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>NOCA fully completed 88.1% of OSWorld 1.0 tasks with 90.8% mean partial credit, fully
+completed 44.4% of OSWorld 2.1 tasks with 83.0% mean partial credit, and passed 76.4% of the
+WebArena-Verified tasks it ran. On MyPCBench and WeaveBench, the leaderboards include
+entries that use the same model as a NOCA run with a different harness, so each such pair differs
+33
+NVIDIA-Labs Open Computer Agent (NOCA)
+mainly in the harness. NOCA scored higher than each same-model entry.
+OSWorld 1.0.NOCA fully completed 317 of 360 tasks. The median was 16 predictions per
+task. Table 11 gives the results by domain.
+Table 11|OSWorld 1.0 results by domain.
+Domain Tasks Full successes Mean partial credit
+Chrome 45 37 84.3%
+GIMP 26 26 100.0%
+LibreOffice Calc 47 46 97.9%
+LibreOffice Impress 47 41 89.3%
+LibreOffice Writer 23 21 95.6%
+Multiple applications 93 74 86.1%
+Operating system 24 23 95.8%
+Thunderbird 15 </blockquote></details></li><li><strong>Contribution clarity — page 42</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>NOCA&#x27;s guarantees are deliberately narrow, and several of them stop short of what a reader
+might assume. We collect those limits here.
+• Evidence is checked for eligibility, not relevance.The orchestrator verifies that
+every satisfied requirement cites a recorded, settled observation from the active plan. It
+does not verify that the observation supports the requirement, so an assessor can cite an
+irrelevant observation and pass the check (Section 3.4). The gate makes success claims
+traceable and auditable, and whether a citation establishes a requirement remains a
+model&#x27;s judgment.
+• Staleness protection is strongest on the desktop.The computer controller binds
+each action to a versioned observation and checks it three times before execution. The
+browser controller rejects element indices it cannot resolve but does not version the page,
+and the terminal controller runs each command </blockquote></details></li><li><strong>Contribution clarity — page 42</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>against the shell&#x27;s current state (Table 3).
+Even on the desktop, live preflight checks focus, geometry, and occlusion rather than
+application content.
+• Approvals are oversight, not a security boundary.Approvals hold proposed actions
+for a person while the runtime works correctly. A compromised sandbox holds the
+controller credential for its linked target and can act with the target account&#x27;s permissions
+without them (Section 6.1).
+• Authority on the target is the account&#x27;s.The controls in Section 6 bound what
+the agent can reach, not what it does within its target. There, the target account&#x27;s
+permissions bound the agent, and a restriction on one interface does not restrict the same
+effect through another (Section 6.8).
+• Injection robustness is bounded, not measured.The threat model bounds what
+a misled agent can reach, but we do not measure how often the agent is misled. Input
+checks </blockquote></details></li><li><strong>Contribution clarity — page 42</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>at the router inspect only user input, not content that the agent reads from the
+target (Section 5). Section 7 describes ongoing experiments that measure these rates with
+NOCA.
+• Runtime guarantees apply only to the native loop.Codex and Lite receive the
+guarantees enforced by the controllers, OpenShell, and the router, but not evidence-
+gated completion, approvals, checkpoints, or reconciliation. The Codex image is also not
+signature-verified (Table 8).
+• Recovery depends on what can be observed.Fingerprints cover selected fields of
+the target, and controller identifiers and idempotency records do not survive a restart.
+When an effect cannot be established from fresh observations, an attended run must ask
+a person, and an unattended run replans a bounded number of times.
+• Defaults are untuned.The runtime&#x27;s limits and context bounds (Appendix B) are
+engineering choices. We have not </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -94,7 +498,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>
@@ -110,7 +514,7 @@
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Provenance</p>
-            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-12-17</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-21 11:18:36</li><li>Last seen by Paper Scout: 2026-12-21 11:18:36</li></ul>
+            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-12-17</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-21 11:18:36</li><li>Last seen by Paper Scout: 2026-12-22 04:10:27</li></ul>
             <ul><li>arXiv: 2612.29645</li><li>arXiv IDs: 2612.29645</li></ul>
           </section>
           <section class="detail-panel">

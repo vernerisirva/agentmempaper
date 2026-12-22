@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>Teaching a Language Model to Dose Chemotherapy with Reinforcement Learning</h1>
           <p class="hero-copy">Scott Goldin, Tasnim Alam</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,362 @@
             <p>Chemotherapy dosing is a control problem: too little drug lets the tumor grow, and too much harms healthy tissue. We fine-tune two open language models, Qwen3 8B and MedGemma 4B, with PPO to choose doses in the AhnChemoEnv simulator, using 4-bit LoRA adapters on one consumer GPU, and test every policy on the same 10...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The study provides clear negative and realistic findings regarding LLMs in sequential decision-making control tasks rather than hyping performance. The empirical setup, baselines, and statistical analyses are sound and reproducible.</p>
+      <p>The authors transparently discuss key limitations, including reliance on an in silico ODE simulator rather than clinical trials, single-seed training runs per configuration, potential confounding between update size and prompt variations, and disparate step budgets between LLM and MLP training.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-22T04:42:16.275826+00:00.</p>
+        <p>Coverage: 49371 of 49371 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Chemotherapy dosing is a control problem: too little drug lets the
+tumor grow, and too much harms healthy tissue. We fine-tune
+two open language models, Qwen3 8B and MedGemma 4B, with
+PPO to choose doses in the AhnChemoEnv simulator, using 4-
+bit LoRA adapters on one consumer GPU, and test every policy
+on the same 100 unseen simulated patients. The environment&#x27;s
+reward pays a policy to let hard-to-treat patients die, and a model
+trained on it learned to stop treating. A constant death penalty
+during training fixes this and keeps 23 more patients alive. With
+the corrected reward, MedGemma improves from 54 to 85 surviving
+patients, matching full-dose chemotherapy with half the drug. A
+small conventional PPO agent reaches the same survival with less
+drug, so in this simulator the language model matches conventional
+RL but does not beat it.
+Keywords
+reinforcement learning, large language </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>than the same model untrained, simple fixed-
+dose rules, and a conventional RL agent. Language models read a
+patient&#x27;s state written as text and already carry medical knowledge,
+but they are not trained to act well in a particular environment.
+We fine-tune two open models, Qwen3 8B and MedGemma 4B,
+with PPO in a simulated cancer patient, using 4-bit quantization
+and LoRA adapters so that training fits on one 16 GB consumer
+GPU. Our contributions are (1) a text interface and PPO pipeline for
+dosing in AhnChemoEnv; (2) the finding that the environment&#x27;s
+own reward pays a policy to let hard-to-treat patients die, and a
+death-penalty fix; and (3) an evaluation on 100 unseen patients
+against untrained models, fixed-dose rules, and conventional DQN
+and PPO agents. Code is available at https://github.com/scogold/
+LLM-Based-Reinforcement-Learning-for-Chemo-Dosing.</blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We use the AhnChemoEnv simulator from DTR-Bench [3]. It models
+normal cells, tumor cells, immune cells, and the drug concentration
+with four different ordinary differential equations (ODEs), build-
+ing on the tumor model of de Pillis and Radunskaya [ 2] and the
+chemotherapy scheduling setup of Ahn and Park [1]. In the model,
+the tumor and normal cells both grow, the immune cells attack the
+tumor, the tumor cells kill the normal cells, and the drug kills all
+three types of cells at different rates (Figure 1).
+The action is the amount of drug to give, which the environment
+defines as a continuous value between 0 and 1. We discretize it
+into five levels, labeled A to E, for doses of 0, 0.25, 0.5, 0.75 and</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The agent is an open-source LLM that chooses a chemotherapy
+dose for a simulated patient at every step. We use two base models,
+Qwen3 8B and MedGemma 4B. At each step the agent receives a
+structured prompt describing the patient and answers with one of
+five letters, A to E, each matching a dose level in AhnChemoEnv.
+The policy𝜋𝜃(𝑎|𝑠) is a softmax over the model&#x27;s next-token scores
+for those five letters, so the LLM itself is the PPO policy.
+The base model is loaded in 4-bit precision, and its weights stay
+frozen. We train only a LoRA adapter (rank 16,𝛼= 32) on the query,
+key, value, and output projections of the attention layers, and a
+value head. The value head is a single linear layer that maps the
+LLM&#x27;s final hidden state to a scalar value𝑉(𝑠) . The adapter uses a
+learning rate of10−5 and the value head10−4. Because the value
+head starts untrained, the first 5 updates train it alone, </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>When we examined the results of our first training run, we found a
+serious flaw in the environment&#x27;s reward. On an initial evaluation
+of 20 patients (seeds 100–119), the untrained Qwen3 8B model
+earned the highest mean return (112.6), followed by the never-treat
+baseline (79.3). These two policies also let the most patients die
+(55% and 60%). The always-full-dose policy had the fewest deaths
+(15%) but the lowest return (−213.9). Under this reward, the policies
+that lost the most patients scored best.
+The cause is the way the environment rewards death. When
+the patient dies, the episode ends with a single reward of−100. A
+patient who is kept alive keeps receiving a reward at every step
+of the 600-step episode, and while drug is being given or a tumor
+remains, that reward is negative: as low as −2.2per step in our
+evaluation runs. Over a full episode these losses can far exceed </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the
+one-time cost of dying (one surviving patient accumulated−1,025).
+The effect is clearest on the 46 patients who survive under full-dose
+treatment but die without it. For these patients, letting them die
+(never treat) earns a mean return of −167.9, while saving them
+(always full dose) earns−331.4, and dying scores higher for 70%
+of them. In effect, the reward pays the policy to let hard-to-treat
+patients die.
+To correct this, we add a constant penalty of 300 on death during
+training. With𝑟𝑡 the environment&#x27;s reward at step𝑡, the training
+reward is
+𝑟′𝑡 =
+{︄
+𝑟𝑡−300if the patient dies at step𝑡,
+𝑟𝑡 otherwise, (5)
+so a death now costs−400in total. A patient counts as dead when
+the environment terminates the episode because normal cells fall
+below 70% of their starting level; reaching the 600-step limit is not
+penalized. With discount factor 𝛾= 0.99, the discounted cost of
+keeping a </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>patient alive from any step is at most2.2/(1−𝛾)≈ 220.
+Because400 &gt; 220, death is always worse than survival under the
+training reward. The penalty is constant rather than dependent on
+the day because the policy does not observe the day. It is applied
+only during training; all evaluation reports the environment&#x27;s own
+reward, so returns remain comparable with DTR-Bench.</blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>All policies are scored by the same evaluation script on the same
+100 test patients (seeds 100 to 199). Each seed creates one patient
+4
+Teaching a Language Model to Dose Chemotherapy with Reinforcement Learning
+with its own drug response, and every policy plays one full episode
+of up to 600 steps (150 days) with each patient. The episode ends
+early if the patient dies. The language models take their most likely
+action letter at each step, the conventional agents take their most
+likely action, and the random baseline uses a fixed random seed.
+We compare the trained models against these baselines:
+•Never treat (always A).
+•Always half dose (C).
+•Always full dose (E).
+•A random dose.
+•Two conventional RL agents (see below).
+• Each language model before training, with its adapter switched
+off and the same prompt.
+The agent sees only the tumor, immune and drug values, but we
+compute all </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>metrics from the true simulator state, including normal
+cells. We use the environment&#x27;s own reward for every policy. The
+extra death penalty is only used during training, so returns stay
+comparable across methods.</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>For each patient we record:
+• Alive: the episode did not end in death, which happens
+when normal cells fall below 70% of their starting level.
+• Tumor cleared: the tumor at the end is at most 5% of its
+starting size.
+• Return: the environment&#x27;s reward summed over the episode.
+• Total drug: the sum of the doses over all steps, so one unit
+is full dose for one 6-hour step.
+• Lowest normal-cell level: the minimum normal-cell level
+during the episode, as a percentage of the starting level.
+• Final cell levels: the normal and immune cells at the end of
+the episode.
+We report means with 95% confidence intervals across patients
+(1.96 standard errors). The raw step-by-step logs of every policy are
+saved, so the metrics and figures can be remade without rerunning
+anything. To check the pipeline, we re-ran the four fixed baselines
+independently on a second computer and obtained the same </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To see whether the language model adds anything over a stan-
+dard approach, we trained two small non-LLM agents with Stable-
+Baselines3: DQN and PPO. DQN, or Deep Q-Network, is a method
+that uses a neural network to assess the value of each state–action
+pair,𝑄(𝑠,𝑎) . It collects experience using an𝜖-greedy policy, which
+takes the greedy action except for a proportion𝜖 of the time, when
+it takes a random action. Each agent is a network with two hidden
+layers of 128 units. They use the same environment, the same five
+dose levels and the same history as runs 2 to 4, flattened into one
+vector and scaled. Their training reward adds the same constant
+penalty of 300 on death used in runs 2 and 4. Each agent was trained
+for 200,000 environment steps on a CPU with seed 0, then evaluated
+like every other policy on the test patients.
+Table 2: Baselines on the same 100 test patients. Cleared </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>=
+tumor cleared; return is the environment reward summed
+over 600 steps (mean± 95% CI); drug = total dose units. Conv.
+= conventional (non-LLM) RL agent.
+Policy Alive Cleared Return Drug
+Never treat (A) 39 37%+77±650
+Always half dose (C) 66 59%−10±53211
+Always full dose (E) 85 74%−199±43518
+Random dose 66 59%−9±53209
+Conv. DQN 78 61%+8±85185
+Conv. PPO 85 74%+191±83137
+Run 4 (MedGemma) 85 73%+74±76259</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The conventional PPO agent is a strong baseline. It keeps 85 patients
+alive, the same as full dose and PPO-trained MedGemma. It has the
+highest mean return of any policy (+191± 83) and uses 137 units
+of drug, about half of MedGemma&#x27;s 259 and about a quarter of full
+dose. It uses no drug on about 70% of steps and full dose on about
+20%. DQN is more cautious: it keeps 78 patients alive, mostly at
+the 0.25 dose, with 185 units of drug and a return of+8± 85. PPO
+trained for 200,000 environment steps in under two minutes on a
+CPU, while each language-model run took 6 to 10 hours on a GPU
+for at most 38,400 steps.
+So in this simulator a small conventional agent matches the best
+language model on survival and beats it on drug use and return.
+This is one training run per agent, and the return intervals of several
+policies overlap, so we do not claim a significant difference.</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Training episodes finished: run 1 = 51, run 2 = 110, run 3 = 136, run 4 = 120.
+Table 4: Survival on the same 100 test patients (seeds 100–199) for each run, its untrained model, fixed-dose baselines and
+conventional RL baselines. DQN and PPO are Stable-Baselines3 MLP policies (two hidden layers of 128) over the same 5 doses
+and 6-step history, trained for 200,000 environment steps with the same death penalty. All learned policies act greedily. A
+patient dies when the environment ends the episode because normal cells fall below 70% of their starting level; otherwise the
+episode runs to the 600-step limit. Cleared means the final tumor is at most 5% of its starting size. Treatable patients (46) are
+those who survive under always-full dose but die without treatment; every patient who survives without treatment survived
+under every policy, so these 46 are the only patients any policy here </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>saves. Total drug is the mean summed dose per patient.
+Saved and lost are paired against the run&#x27;s untrained model: patients alive only under the trained policy, and alive only under
+the untrained one. 𝑝 is an exact two-sided McNemar test on those counts. Bold marks the best value in each column, with ties
+all bolded; for total drug it marks the lowest dose among policies with the best survival (85 alive), since never treating uses the
+least drug overall.
+Alive Cleared Treatable Total vs. untrained
+Run Policy (of 100) (of 100) saved (of 46) drug Saved Lost𝑝
+Fixed-dose baselines
+– Never treat (A) 39 37 0 0.0
+– Always half dose (C) 66 59 27 210.7
+– Always full dose (E)85 74 46517.8
+– Random dose 66 59 27 209.4
+Conventional RL (MLP, history, death penalty)
+– DQN 78 61 39 184.6
+– PPO85 74 46 137.5
+Qwen3 8B, no history, env reward
+– Untrained 54 49 15 51.0</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>quantized the model weights to 4-bit to save VRAM. We trained all
+adapters using a shared learning rate and batch size. See Table 3
+for more detailed information about the training. We evaluated the
+models&#x27; overall performance on 100 test patients over a period of
+150 days.
+Our first experiment, labeled run 1, used Qwen3 8B as the base
+model with a prompt that included only the patient&#x27;s current state.
+In the next experiment, run 2, we also included a few data points
+from the patient&#x27;s history in the prompt, and we used our modified
+reward function, which adds a constant penalty of 300 when a
+patient dies. In the third experiment, run 3, we included patient
+history and the original reward. In run 4, we switched the base
+model to MedGemma 4B and used the history prompt with the
+modified reward. Run 4 was the best-performing LLM policy, so we
+use it for the comparisons with </blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>baselines.
+Survival varied widely across runs (Table 4). It was highest
+for MedGemma 4B trained with the modified reward and history
+6
+Teaching a Language Model to Dose Chemotherapy with Reinforcement Learning
+Table 5: Paired survival comparisons on the same 100 test patients (seeds 100–199). For each pair of policies (A vs. B), every
+patient falls in one of four cells: alive under both, alive only under A, alive only under B, or dead under both. The exact
+two-sided McNemar test uses only the two discordant cells: under no difference, each discordant patient is equally likely to fall
+either way, so𝑝 is a two-sided binomial test with probability 0.5. Holm-adjusted 𝑝 corrects for all fourteen comparisons in the
+table.†Same reward, but run 1 used smaller updates (64 steps from 4 patients, 4 epochs vs. 128 from 8 and 2 epochs), so this pair
+does not isolate the prompt. ‡Differs in prompt, </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>reward and update size. §Same model, prompt and update settings; only the
+training reward differs (env reward plus a death penalty of 300 vs. env reward alone). DQN and PPO are Stable-Baselines3 MLP
+policies trained for 200,000 environment steps with the same death penalty and evaluated greedily on the same patients.
+Concordant Discordant
+Policy A Policy B
+Both
+alive
+Both
+dead
+Only A
+alive
+Only B
+alive𝑝
+Holm-
+adjusted𝑝
+Trained vs. untrained
+Run 1 (Qwen3 8B) Untrained, no history 54 31 15 06.1×10 −5 4.9×10 −4
+Run 2 (Qwen3 8B) Untrained, history 59 35 5 10.22 0.66
+Run 3 (Qwen3 8B) Untrained, history 41 40 0 193.8×10 −6 3.8×10 −5
+Run 4 (MedGemma 4B) Untrained, history 54 15 31 09.3×10 −10 1.3×10 −8
+History vs. no history (Qwen3 8B)
+Untrained, history Untrained, no history 54 40 6 00.031 0.19
+Run 3 (env reward) Run 1 (env reward) † 41 31 0 287.5×10 −9 9.7×10 −8
+Run 2 (penalty) Run 1 (env </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>reward) ‡ 64 31 0 50.062 0.25
+Death penalty vs. env reward (Qwen3 8B, history)
+Run 2 (penalty) Run 3 (env reward) § 41 36 23 02.4×10 −7 2.9×10 −6
+MedGemma 4B vs. Qwen3 8B (history prompt)
+Run 4 (MedGemma 4B) Run 2 (Qwen3 8B) 64 15 21 09.5×10 −7 1.0×10 −5
+Untrained MedGemma 4B Untrained Qwen3 8B 54 40 0 60.031 0.19
+Run 4 vs. fixed-dose baselines
+Run 4 (MedGemma 4B) Always full dose (E) 85 15 0 01 1
+Run 4 (MedGemma 4B) Always half dose (C) 66 15 19 03.8×10 −6 3.8×10 −5
+Run 4 vs. conventional RL
+Run 4 (MedGemma 4B) PPO (MLP) 85 15 0 01 1
+Run 4 (MedGemma 4B) DQN (MLP) 78 15 7 00.016 0.11
+Table 6: Normal (N), immune (I) and tumor (T) cells over time for every policy, averaged over all 100 test patients (seeds 100–199),
+from the true simulator state. When a patient dies, their normal and immune cells count as 0 from then on and their tumor
+stays at its level at death. Every patient starts at </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Scott Goldin and Tasnim Alam
+prompt (run 4, 85 alive), tied with conventional PPO and the always-
+full-dose baseline. Among the trained models, it was lowest for
+Qwen3 8B trained with history and the original environment re-
+ward (run 3, 41 alive).
+To compare differences between policies, we performed two-
+sided McNemar tests on survival (see Table 5). These tests show
+the concordant and discordant results, meaning which patients
+survived or died under both policies, and the number of patients
+who survived under only one of the two policies. One interesting
+result is that 39 &quot;easy patients&quot; survived in every case, including
+when they were not treated at all. There were also 15 &quot;hard patients&quot;
+who died in every scenario regardless of treatment. Therefore, the
+policies differ in survival on just 46 of the patients.
+The first set of tests measured the difference between trained </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>and
+untrained LLMs, meaning the LLMs that were post-trained with
+reinforcement learning versus the ones that were not. The trained
+models outperformed the untrained models on survival in three of
+the four tests. MedGemma 4B outperformed its untrained version
+by the largest margin, saving 31 additional patients. The only model
+that underperformed its untrained baseline was Qwen3 8B with
+the history prompt and the original environment reward. Under
+this model, 19 fewer patients survived than under the off-the-shelf
+version with the same prompt.
+The next evaluation judges whether the &quot;death penalty&quot; reward
+improves upon the original reward function. In this case, we com-
+pare two runs with the history prompt on Qwen3 8B, and we find
+that 23 more patients survive with the reward that adds a con-
+stant death penalty. This difference is significant (Holm-adjusted
+𝑝=2.9×10 −6) and supports the </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>divergence, clip fraction and early-stop
+count of any run, so its policy changed more at each update. At
+this compute budget MedGemma 4B is the clear winner, though it
+is unclear whether the larger model could outperform the smaller
+one with a larger compute budget.
+To compare the post-trained LLM results to the fixed baselines,
+we focus on run 4: MedGemma 4B with a history prompt and the
+modified reward. Run 4 keeps 19 more patients alive than the half-
+dose baseline (Holm-adjusted𝑝= 3.8× 10−5) and exactly the same
+85 patients as the full-dose baseline.
+Comparing our best run to conventional reinforcement learn-
+ing demonstrates some of the limitations of this approach. The
+MLP trained with PPO achieves a survival rate equal to that of our
+post-trained MedGemma 4B model. MedGemma 4B keeps 7 more
+patients alive than the MLP trained with DQN, though this differ-
+ence is not significant </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We fine-tuned open language models with PPO to choose chemother-
+apy doses in the AhnChemoEnv simulator, training 4-bit LoRA
+adapters on a single consumer GPU and evaluating every policy on
+the same 100 unseen patients. Three findings stand out. First, the
+environment&#x27;s reward was flawed: it scored letting hard-to-treat
+patients die above saving them, and a model trained on it learned
+to stop treating (run 3 gave no drug on 98% of steps). Adding a
+constant death penalty during training corrected this, and with the
+same model, prompt and update settings it kept 23 more patients
+alive. Second, RL fine-tuning substantially improved the language
+models. MedGemma 4B went from 54 to 85 of 100 patients alive (31
+saved, none lost) and saved all 46 patients whose survival depends
+on treatment. Third, the smaller medical model outperformed the
+larger general one: under identical training, </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>MedGemma 4B kept
+21 more patients alive than Qwen3 8B, even though the untrained
+MedGemma was the weaker starting point.
+Figure 5: Cell populations, drug level and dose over 150 days
+for one test patient (seed 100), for six policies: never treat,
+full dose, Run 2 (Qwen), Run 4 (MedGemma), and the con-
+ventional PPO and DQN agents.
+Trained MedGemma matched always-full-dose chemotherapy
+on survival while using half the drug and preserving more normal
+and immune cells. It did not, however, beat a small conventional
+PPO agent, which saved the same patients with less drug and faster
+immune recovery. In this simulator, the language model reaches
+the level of conventional RL but has not yet shown an advantage
+over it.</blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Our results come from a simulator. AhnChemoEnv is a set of or-
+dinary differential equations that captures the trade-off between
+killing the tumor and harming healthy tissue, but it is not a model
+of any real patient, and we do not expect the policies to transfer
+directly to clinical data.
+Each configuration was trained once, with a single seed, so we
+cannot separate the effect of a design choice from run-to-run varia-
+tion. The evaluation uses 100 patients, and most comparisons rest
+9</blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Scott Goldin and Tasnim Alam
+on the 46 patients whose survival depends on treatment; 39 survive
+under every policy and 15 die under every policy. Several compar-
+isons are also confounded. Run 1 used smaller updates than runs
+2–4, so no pair of runs isolates the effect of the history prompt, and
+the death penalty was set to a single value (300) rather than tuned.
+Compute limited what we could try. The language models were
+trained on at most 38,400 environment steps, against 200,000 for
+the conventional agents, so the comparison with conventional RL is
+not at equal training budgets. We trained 4- and 8-billion-parameter
+models with low-rank adapters in 4-bit precision, and did not test
+larger models, longer training or other RL algorithms.
+The policies in this paper are trained and tested only in a sim-
+ulator, and are not intended for clinical use. Using such a policy
+to inform real </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Language models can learn to dose chemotherapy through rein-
+forcement learning, but how well they learn depends heavily on
+the reward they are given. With a corrected reward, a 4-billion-
+parameter medical model trained on one consumer GPU learned
+to save every patient that full-dose chemotherapy saves, with half
+the drug and healthier immune systems. Whether language models
+can go beyond conventional RL, rather than only match it, remains
+an open question that larger and more carefully controlled experi-
+ments can answer.</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +428,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>
@@ -98,7 +444,7 @@
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Provenance</p>
-            <ul><li>Metadata sources: openalex, arxiv</li><li>Latest revision / source update: 2026-12-21</li><li>Publication date source: openalex</li><li>Publication date precision: day</li><li>Publication date confidence: medium</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-21 11:18:20</li><li>Last seen by Paper Scout: 2026-12-21 11:21:38</li></ul>
+            <ul><li>Metadata sources: openalex, arxiv</li><li>Latest revision / source update: 2026-12-21</li><li>Publication date source: openalex</li><li>Publication date precision: day</li><li>Publication date confidence: medium</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-21 11:18:20</li><li>Last seen by Paper Scout: 2026-12-22 04:12:53</li></ul>
             <ul><li>arXiv: 2612.29817</li><li>OpenAlex: W7253787206</li><li>OpenAlex IDs: W7253787206</li><li>arXiv IDs: 2612.29817</li></ul>
           </section>
           <section class="detail-panel">

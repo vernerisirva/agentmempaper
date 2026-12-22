@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../../index.html">Research feed</a> <a href="../../most-cited.html">Most cited</a> <a href="../../trending.html">Trending AI &amp; LLM</a> <a href="../../leaderboard.html">Popularity leaderboard</a> <a href="../../coverage.html">Coverage</a> <a href="../../archive.html">Archive</a> <a href="../../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment · <a href="../../papers/attention-dynamic-wave-and-hybrid-sequence-mixers-in-language-models-ecba8afb.html">Current research card and receipt</a></p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>Attention, Dynamic Wave and Hybrid Sequence Mixers in Language Models</h1>
           <p class="hero-copy">Dmytro Babarytskyi, Oleksandr Babarytskyi</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,537 @@
             <p>Large Language Models (LLMs) rely on Multi-Head Attention (MHA) for sequence modeling, but scaling to long contexts is constrained by the quadratic cost of attention, motivating sub-quadratic recurrent alternatives. This paper formalizes a Dynamic Wave recurrent layer, based on input-dependent exponential damping an...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The manuscript offers an exceptionally well-controlled study of recurrent and hybrid sequence mixers versus standard attention. It demonstrates clear negative and conditional results regarding recurrent memory scaling against fused kernels, validates an analytical memory model, and provides transparent ablations while acknowledging explicit scope boundaries.</p>
+      <p>The authors transparently document that experiments are limited to 10.94M parameter models on TinyStories trained for one epoch, that training time and throughput comparisons were confounded by torch.compile usage exclusively on the transformer baseline, and that an incremental state-caching decoding path was not yet implemented [E0a4a5f47c85cc0d4-B0038, E0a4a5f47c85cc0d4-B0058, E0a4a5f47c85cc0d4-B0067].</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-22T04:40:06.175178+00:00.</p>
+        <p>Coverage: 62541 of 62541 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>ORCID: 0000-0002-1690-1837
+Abstract—Large Language Models (LLMs) rely on Multi-
+Head Attention (MHA) for sequence modeling, but scaling to
+long contexts is constrained by the quadratic cost of attention,
+motivating sub-quadratic recurrent alternatives. This paper
+formalizes a Dynamic Wave recurrent layer, based on input-
+dependent exponential damping and cosine phase modulation,
+and evaluates three 10.94M-parameter configurations—Pure
+Transformer, Pure Wave, and Hybrid Wave-Attention—on TinyS-
+tories under perplexity, latency, throughput and peak VRAM
+profiling up to 4096 tokens. The Hybrid configuration reaches
+the best perplexity, 5.95 on the full held-out split against 6.93
+for the Transformer and 7.26 for Pure Wave. The efficiency
+picture, however, is governed by implementation rather than
+by architecture. Against an unfused attention baseline, Pure
+Wave uses 78.7% less peak VRAM at </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>a 4096-token context
+(1404.3 MB vs. 6601.6 MB); against a fused scaled-dot-product
+attention kernel the same comparison yields no advantage at
+all (1404.3 MB vs. 1403.6 MB), and in training mode Pure
+Wave is 8.3% more expensive than the Transformer. Likewise,
+hoisting elementwise terms out of the recurrence loop speeds the
+layer up 2.53-fold with no custom kernel, reducing its latency
+gap to attention from 2.48-fold to 1.12-fold. A hybrid stack is
+found to inherit the cost of its more expensive mixer rather
+than the advantage of its cheaper one, its peak VRAM matching
+the Pure Transformer to within 0.1%. A closed-form memory
+model reproduces these measurements and predicts the context
+length beyond which attention overtakes the vocabulary projection.
+The findings indicate that reported efficiency gains for recurrent
+attention replacements must be stated relative to a named </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>and trained on the TinyStories corpus [13]. They
+are evaluated under a measurement protocol that isolates each
+configuration on a clean allocator, separates the cost of the
+sequence mixer from that of the shared language-model head,
+and reports every memory figure against both a fused and an
+unfused attention backend.
+The main contributions of this paper are as follows:
+• The mathematical apparatus of the Dynamic Wave recur-
+rent layer, based on input-dependent exponential damping
+and cosine phase modulation, is formalized for sequence
+processing, and its relationship to complex-valued diago-
+nal state spaces is made explicit.
+• The recurrence is shown to be an associative scan, so that
+it admits the same O(logT) -depth parallelization as the
+state-space layers it is compared against.
+• Three comparable 10.94M-parameter architectures (Pure
+Transformer, Pure Wave, and Hybrid </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Wave-Attention)
+are proposed, implemented, and compared at a matched
+parameter budget.
+• A measurement protocol is introduced that separates mixer
+memory from output-layer memory and controls for the
+attention backend, the compilation setting, and allocator
+state; it is shown that omitting these controls produces
+qualitatively wrong conclusions.
+• An implementation-level ablation quantifies how much of
+the recurrent layer&#x27;s latency penalty is architectural and
+how much is an artifact of an unoptimized loop.
+• A closed-form model of peak activation memory is derived
+and validated against measurement; it reproduces the
+observed figures and predicts the context length beyond
+which attention, rather than the vocabulary projection,
+dominates memory.
+• A hardware-aware strategy selection model is developed
+to guide architectural choices under explicit operational
+constraints.
+II. </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>parameters [6], while remaining a much
+simpler, single-layer recurrence than a full structured state-
+space model.
+B. Mathematical Formalization
+Let X= (x 1, . . . , xT ) with xt ∈R d denote the layer-
+normalized input sequence of hidden dimension d. Three
+independent linear projections produce time-varying, input-
+dependent gate parameters for every channel:
+αt = softplus(xtWα +b α),
+ωt =x tWω +b ω,(1)
+φt =x tWφ +b φ,
+where αt &gt;0 is the channel-wise forgetting rate, ωt is an
+instantaneous angular frequency and φt a phase offset. The
+hidden state ht ∈R d is then updated by a single-step, per-
+channel recurrence withh 0 = 0:
+ht = exp(−αt)⊙h t−1 + cos(ωt +φ t)⊙x t,(2)
+where ⊙ denotes the Hadamard (element-wise) product. The
+first term exponentially damps the previous state channel-by-
+channel; the second injects the current input, scaled by a cosine
+carrier whose frequency and phase are </blockquote></details></li><li><strong>Contribution clarity — pages 3–4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>themselves functions
+of that same input. Unrolling the recurrence shows that the
+effective contribution of an earlier token xk to the state at a
+later step t is scaled by the product of all intermediate damping
+factors and by cos(ωk +φ k) evaluated at the time xk entered
+the recurrence—an exponentially decaying, phase-modulated
+memory kernel rather than a purely decaying one. Finally, the
+sequence of states is projected back to the model dimension
+by a linear output map:
+yt =W oht +b o.(3)
+C. Parallel Form as an Associative Scan
+Because αt, ωt and φt depend only on xt and not on ht−1,
+the coefficients of (2) are known before the recurrence begins.
+Writing at = exp(−αt) and bt = cos(ωt +φ t)⊙x t, both
+obtainable for every timestep in one batched operation, (2) is
+the first-order linear recurrence
+ht =a t ⊙h t−1 +b t.(4)
+Define on pairs of vectors the operator
+(ai, bi)•(a j, bj) = (ai ⊙a </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>j, aj ⊙b i +b j).(5)
+This operator is associative: both bracketings of a triple reduce
+to (a1 ⊙a 2 ⊙a 3, a3 ⊙(a 2 ⊙b 1 +b 2) +b3), and (1,0) is its
+identity. Withh 0 = 0, unrolling (4) gives
+ht =π 2[(a1, b1)•(a 2, b2)• · · · •(at, bt)],(6)
+where π2 selects the second component. The whole state
+sequence is therefore the prefix scan of {(at, bt)}Tt=1 under
+•, so a work-efficient parallel scan [28] evaluates all T states
+in O(logT) sequential depth and O(T·d) work—the same
+construction used to parallelize linear recurrent networks [29]
+and the selective state-space layers of Section II [6], [12].
+Two consequences matter for what follows. First, the
+sequential dependency in (2) is not an obstacle in principle: the
+layer admits exactly the same parallelization as the state-space
+layers it is compared against. Second, and independently of any
+scan, the fact that at and bt are precomputable </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>means they can
+simply be hoisted out of a sequential loop, leaving one multiply–
+add per step inside it. This restructuring changes neither
+the mathematics nor the parameter count, and Section VII-D
+measures what it is worth: most of the layer&#x27;s latency penalty,
+without writing a kernel at all.
+D. Integration into a Transformer Block
+The Dynamic Wave layer is used as a drop-in replacement for
+the mixer sub-layer of a standard pre-norm Transformer block,
+so that Wave and Attention blocks can be freely interleaved
+in the same backbone. For layer l with mixer function Mixerl
+(either Multi-Head Attention or the Dynamic Wave recurrence):
+u(l) =x (l) + Mixerl
 
-        <ul></ul>
+LN1(x(l)) ,(7)
+x(l+1) =u (l) + FFNLN2(u(l)) ,(8)
+where u(l) is the intermediate state after the mixer sub-layer,
+FFN(x) =W 2 GELU(W1x) with the smooth activation of
+Hendrycks and Gimpel [30], and pre-normalization is placed
+before </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>twice, because it is not a property of the mathematics
+but of the kernel: a fused, IO-aware implementation never
+materializes the T×T score matrix and is therefore O(T·d) ,
+whereas an unfused implementation is O(T 2). Section VII
+shows that this distinction, rather than the choice of mixer,
+determines every memory ranking reported in this paper.
+IV. MODELARCHITECTURES
+A. Shared Configuration
+Three model configurations are trained and compared, all
+sharing an identical backbone, hyper-parameters, and parameter
+budget, so that any difference in behavior can be attributed
+to the choice and placement of the sequence-mixing layer
+rather than to model capacity. All three use hidden dimension
+d= 384 , feed-forward dimension 1536, 6 attention heads
+(where attention is used), 4 transformer blocks, and a 10 000-
+token BPE vocabulary, giving 10.94M trainable parameters for
+every configuration </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>A. Perplexity
+Language-modeling quality is measured by perplexity on
+held-out TinyStories chunks. For a batch b with per-token
+cross-entropy loss CEb (averaged over tokens in the batch),
+the mean loss over B evaluated batches and the corresponding
+perplexity are
+L= 1B
+BX
+b=1
+CEb,(9)
+PPL = exp(L).(10)
+Two evaluation regimes are reported: a quick estimate over
+the first 50 evaluation batches, and a full evaluation over all
+63 batches of the held-out split (2000 chunks not seen during
+training).
+B. Token Generation Throughput
+Throughput is measured as generated tokens per second
+under greedy (arg-max) decoding, in two regimes that isolate
+the effect of context growth. In the bounded-window regime,
+the model generates 100 tokens while the context fed to the
+model at each step is truncated to the last 512 tokens, matching
+the sequence length used during training. In the </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>unbounded,
+growing-context regime, the model generates 1500 tokens while
+the full, ever-growing context is re-fed at every step without
+truncation.
+C. Peak VRAM Profiling
+Peak GPU memory is measured with torch.cuda.max_
+memory_allocated. Four controls are applied, each of
+which was found to be necessary to obtain architecture-
+attributable numbers:
+1) Isolation.Each configuration is constructed, measured
+and destroyed on its own, with an explicit garbage
+collection and cache release before and after, so that
+no other model&#x27;s weights or allocator state contribute to
+its peak. Measuring the three configurations while all of
+them remain resident inflates every figure and, worse,
+makes the last-measured configuration inherit the most
+fragmented allocator.
+2) Activation memory.The reported quantity is peak−
+steady state, where the steady state is measured after
+warm-up with only parameters </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>resident. This removes
+the constant weight footprint from the comparison.
+3) Output-layer separation.Every sweep is run twice, once
+with the tied language-model head and once stopping
+before it. The [B, T, V]logit tensor is the single largest
+allocation in the full model and is identical across the
+three configurations by construction, so it masks the
+mixers entirely unless removed (Section VII-D).
+4) Named attention backend.Every attention measurement
+is reported for both an unfused implementation, which
+materializes the [B, H, T, T]score matrix, and a fused
+scaled-dot-product implementation, which does not.
+Throughout,reference implementationdenotes the code
+used to train the three models and to obtain the through-
+put and wall-clock results: causal attention through nn.
+MultiheadAttention with an explicit floating-point mask,
+and the Dynamic Wave recurrence with exp(−αt) and
+cos(ωt </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>+φ t) evaluated inside the per-step loop.Optimized
+implementationdenotes the same two mixers with attention
+routed through a fused scaled-dot-product kernel and the Wave
+recurrence restructured as described in Section III-B. The two
+differ only in how the same mathematics is executed; parameter
+counts and outputs are identical.
+A short-context sweep measures peak VRAM and average
+forward-pass latency at sequence lengths of 128, 256 and 512
+tokens with batch size 16, after warm-up, averaged over 30
+timed iterations. An extreme-context sweep measures peak
+VRAM at 1024, 2048 and 4096 tokens with batch size 8. A
+separate sweep measures memory in training mode, with a
+backward pass, at 512 tokens and batch size 8.
+VI. EXPERIMENTALSETUP
+A. Dataset and Tokenization
+All models are trained on a 500 000-story subset of the
+TinyStories corpus [13], a dataset of short, syntactically </blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>simple
+children&#x27;s stories designed to let small models learn coherent
+English. A byte-pair-encoding tokenizer with a 10 000-token
+Fig. 1. Layer configurations of the three evaluated 10.94M-parameter models.
+Fig. 2. Computation graph of the Dynamic Wave layer at stept.
+vocabulary is trained from scratch on the same subset using
+whitespace pre-tokenization. Tokenized stories are concatenated
+and split into fixed-length chunks of 512 tokens, yielding
+207 113 training chunks; the last 2000 chunks are held out for
+evaluation and are not seen during training. Training batches
+of 32 chunks are sampled with shuffling and dropped-last
+batching, giving 6472 optimization steps per epoch.</blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>All three configurations are trained for one epoch (6472
+steps) with the AdamW optimizer (weight decay 0.01) [32],
+using a One-Cycle learning-rate schedule with cosine annealing,
+a peak learning rate of 5×10 −4, and a 500-step warm-up—the
+super-convergence recipe of Smith and Topin [33]. Training
+uses mixed-precision autocast with gradient scaling [34] and
+gradient-norm clipping at 1.0. All models are implemented in
+PyTorch [35]; the Pure Transformer baseline is additionally
+compiled with torch.compile, which lowers the model
+through TorchInductor onto Triton GPU kernels [36], [37],
+while the Pure Wave and Hybrid models are trained in eager
+mode, because torch.compile does not, at the time of
+writing, handle the explicit per-timestep Python loop of the
+Dynamic Wave recurrence. This asymmetry affects the training
+wall-clock comparison of Section VII-I and the generation-
+throughput </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the attention backend it is compared
+against?
+• RQ3:How much of the recurrent mixer&#x27;s measured
+latency penalty is attributable to the sequential dependency
+itself, and how much to unoptimized work placed inside
+the loop?
+• RQ4:Does a hybrid stack inherit the memory behavior
+of its cheaper or of its more expensive mixer?
+VII. RESULTS
+A. Language-Modeling Quality
+Table III reports the quick, 50-batch perplexity estimate
+together with the short-context latency and memory sweep;
+Table IV reports the full, 63-batch evaluation over the entire
+held-out split. Both evaluations rank the three configurations
+identically: Hybrid Wave-Attention achieves the lowest (best)
+perplexity, Pure Transformer is second, and Pure Wave is third.
+On the full evaluation, Hybrid reaches a perplexity of 5.95
+(average cross-entropy loss 1.7831) versus 6.93 (loss 1.9357)
+for the Transformer baseline and 7.26 (loss </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>TABLE III
+QUICKBENCHMARK: QUALITY, FORWARDLATENCY,ANDSHORT-CONTEXTACTIVATIONMEMORY(BATCH16)
+Model PPL Latency, reference impl. (ms) Latency @512 Activation memory @512 (MB)
+(quick) 128 256 512 optimized (ms) full model mixer only
+Pure Transformer 6.75 15.8 32.8 72.6 63.3 324.5 265.0
+Pure Wave 7.05 46.1 89.2 180.2 71.2 324.5 120.0
+Hybrid Wave-Attention 5.79 24.1 50.0 114.2 67.3 324.5 265.0</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>FULL-DATASETEVALUATION(63 HELD-OUTBATCHES)
+Model Avg. Cross-Entropy Loss Perplexity
+Pure Transformer 1.9357 6.93
+Pure Wave 1.9818 7.26
+Hybrid Wave-Attention 1.7831 5.95
+Fig. 4. Dynamics of the memory damping coefficient αt in the first Wave
+layer of the Hybrid model.
+In the first half of the sentence most of the attention mass
+in Fig. 3 stays on the current token and on the verb &quot;found&quot;.
+Later tokens attend selectively to earlier content words rather
+than to their immediate neighbors: &quot;climb&quot; and &quot;it&quot; place their
+largest weight on &quot;tree&quot; (0.44 and 0.25), and the sentence-
+final period places it on the subject &quot;Tom&quot; (0.29). The αt
+dynamics in Fig. 4 show that the forgetting gate is not a fixed
+decay rate: the channel-averaged rate varies from token to
+token between 0.53 and 1.49 and reaches its maximum of 2.19
+at the sentence-final period, where the state is flushed most
+strongly—a </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>content-dependent, selective forgetting behavior
+reminiscent of Mamba&#x27;s input-dependent transition parameters
+[6], obtained here from a much simpler recurrence.
+D. Short-Context Speed and Memory Trade-off
+At the short context lengths used during training (Table III),
+activation memory measured on the full model isidentical
+across all three configurations at every length: 81.1, 162.2 and
+324.5 MB at 128, 256 and 512 tokens respectively. This is
+not a property of the mixers. The peak is set by the [B, T, V]
+logit tensor produced by the tied language-model head, which
+at T= 512 with batch 16 in FP32 occupies 312.5 MiB, or
+96% of the measured activation total, and which is identical
+across configurations by construction. Repeating the sweep
+with the head removed separates the mixers: at 512 tokens the
+unfused attention stack allocates 265.0 MB against 120.0 MB
+for the Wave stack, a factor </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>of 2.2. Any memory comparison
+that includes the output layer at these scales measures the
+vocabulary projection, not the sequence mixer.
+Latency separates the configurations sharply, but the separa-
+tion is largely an implementation artifact. With the reference
+implementations—an unfused attention path and a Wave
+recurrence that evaluates exp(−αt) and cos(ωt +φ t) inside the
+per-step loop—Pure Wave requires 180.2 ms per forward pass
+at 512 tokens against 72.6 ms for the Transformer, a 2.48 ×
+penalty, with the Hybrid model at 114.2 ms in proportion to its
+share of Wave layers. Hoisting the two elementwise terms out
+of the loop, as noted in Section III-B, leaves the recurrence
+and the parameter count unchanged but reduces Pure Wave to
+71.2 ms—a 2.53 × speed-up obtained with no custom kernel,
+no fused scan, and no change to the mathematics. Against a
+fused attention baseline at 63.3 ms, </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the optimized Wave layer
+is then only 1.12 × slower. The sequential dependency itself is
+therefore a far smaller obstacle at these sequence lengths than
+the amount of work placed inside the sequential region.
+E. Extreme-Context Memory Scaling
+Table V and Fig. 5 report peak VRAM at 1024, 2048 and
+4096 tokens with batch size 8, for both attention backends.
+Against the unfused baseline the recurrent mixer&#x27;s advantage
+is large and grows with context: at 4096 tokens Pure Wave
+uses 1404.3 MB against 6601.6 MB for the Transformer,
+a 78.7% reduction, and on a mixer-only basis 480.0 MB
+against 6496.0 MB, a 92.6% reduction. Against a fused scaled-
+dot-product kernel the same comparison collapses entirely:
+1404.3 MB for Pure Wave against 1403.6 MB for the Trans-
+former, a difference of 0.05% in the Transformer&#x27;s favor, and
+on a mixer-only basis 480.0 MB for both. The Dynamic Wave
+layer&#x27;s </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>long-context memory advantage is thus not an advantage
+over attention as such, but over one particular way of computing
+attention—one that the field has already largely abandoned [4],
+[14], [39].
+The Hybrid configuration answers RQ4 unambiguously and
+in the same way under both backends: its peak matches the
+Pure Transformer to within 0.1% (6602.5 MB vs. 6601.6 MB
+unfused; 1404.5 MB vs. 1403.6 MB fused). A hybrid stack
+inherits the cost of its more expensive mixer, not the advantage
+of its cheaper one, because the peak is set by the largest single
+allocation anywhere in the forward pass, and replacing half
+the attention layers with Wave layers does not reduce that
+maximum. Halving the number of attention layers therefore
+buys nothing in peak memory, although it would reduce
+aggregate KV-cache size during incremental decoding.</blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>TABLE V
+PEAKVRAM (MB)ATEXTREMECONTEXTLENGTHS, BATCH8, LANGUAGE-MODELHEADINCLUDED
+Model Unfused attention Fused attention
+1024 2048 4096 1024 2048 4096
+Pure Transformer 565.4 1801.5 6601.6 429.9 755.5 1403.6
+Pure Wave 430.6 756.2 1404.3 430.6 756.2 1404.3
+Hybrid Wave-Attention 566.3 1802.3 6602.5 430.8 756.3 1404.5
+Fig. 5. Peak VRAM vs. context length at batch 8, under (a) an unfused attention implementation and (b) a fused scaled-dot-product kernel. The Pure Wave
+curve is identical in both panels because it contains no attention. Curves coincide where the underlying figures do: the Transformer and Hybrid curves overlie
+each other in (a), and all three overlie each other in (b), which is the result reported in Section VII-E.
+F . An Analytical Model of Peak Activation Memory
+The measurements above are not only reproducible; they
+are predictable in closed form, which makes the </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>qualitative
+conclusions independent of this particular hardware. In FP32,
+three tensor families account for essentially all activation
+memory in a forward pass:
+Alogit = 4B T V,(11)
+Aattn = 8B H T2,(12)
+Alin = 4c B T d,(13)
+where B is the batch size, V the vocabulary size, H the
+number of heads, and c the number of [B, T, d]activations
+simultaneously live inside a block. The factor 8 in Aattn (rather
+than 4) reflects that the unfused path holds the raw score
+matrix and its softmax output at the same time; a fused kernel
+contributes no T 2 term at all. Fitting c to the mixer-only sweeps
+gives c≈10 for the Wave stack and c≈11 for the attention
+stack.
+Peak memory is then set by whichever of two moments in
+the forward pass is larger: the interior of a block, where the
+mixer&#x27;s own activations are live, or the final projection, where
+the logit tensor and the last hidden state are live </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>together:
+Apeak ≈max(A attn +A lin, Alogit + 4B T d).(14)
+Table VI evaluates (14) against the measured configurations.
+Where the logit branch dominates, the model is exact to
+the reported precision; where the quadratic attention branch
+dominates it is accurate to a few percent at long context,
+degrading at short context as the constant-factor terms it does
+not model become comparatively larger.
+The model also predicts, without any further measurement,
+the context length at which unfused attention overtakes the
+output layer as the dominant allocation. Setting Aattn &gt; Alogit
+gives
+T ∗ &gt; V2H ,(15)
+which for the vocabulary and head count used here is T ∗ ≈
+10 000/12≈833 tokens. The measured crossover lies between
+512 tokens, where the Transformer&#x27;s activation memory equals
+the Wave model&#x27;s at 324.5 MB, and 1024 tokens, where it
+exceeds it at 460.0 MB against 324.5 MB—as (15) </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>requires.
+Equation (15) also explains the otherwise surprising fused
+column of Table V. A fused kernel removes Aattn entirely,
+leaving the logit branch dominant at every length tested,
+and that branch is identical for all three configurations by
+construction. The three architectures must therefore coincide,
+and they do, to within 0.1%. What is being compared in the
+fused regime is not the mixers at all but the shared vocabulary
+projection—which is the practical reason that a sub-quadratic
+mixer buys nothing here, and would begin to matter only for
+T≫T ∗ or for a substantially smaller vocabulary.</blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>TABLE VI
+PREDICTED(14)VS. MEASUREDACTIVATIONMEMORY(MB)
+Configuration B T Predicted Measured Error
+Wave, with head 16 512 324.5 324.5 0.0%
+Wave, with head 8 1024 324.5 324.5 0.0%
+Wave, with head 8 2048 649.0 650.0 −0.2%
+Wave, with head 8 4096 1298.0 1298.0 0.0%
+Fused attn., with head 8 4096 1298.0 1298.0 0.0%
+Fused attn., mixer only 8 4096 480.0 480.0 0.0%
+Unfused attn., with head 8 2048 1776.0 1696.0 +4.7%
+Unfused attn., with head 8 4096 6624.0 6496.0 +2.0%</blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>TABLE VII
+TRAININGACTIVATIONMEMORY, FORWARD ANDBACKWARD, 512
+TOKENS, BATCH8 (MB)
+Model Unfused attention Fused attention
+Pure Transformer 789.2 573.6
+Pure Wave 621.2 621.2
+Hybrid Wave-Attention 705.2 597.4</blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table VII reports activation memory for a full training
+step (forward and backward) at 512 tokens with batch size
+8. The ranking inverts relative to the unfused inference case.
+Against the unfused baseline Pure Wave retains an advantage
+(621.2 MB against 789.2 MB, 21.3% less), but against a fused
+attention baseline Pure Wave is themostexpensive of the
+three configurations, at 621.2 MB against 573.6 MB, 8.3%
+more. The reason is that the Wave recurrence must retain
+every intermediate state ht for the backward pass—an O(T·d)
+autograd tape with T separate nodes—whereas a fused attention
+kernel recomputes its intermediates and stores comparatively
+little. A recurrent mixer that is cheaper at inference time is
+therefore not automatically cheaper to train.
+H. Inference Throughput: Bounded vs. Unbounded Context
+Table VIII reports generation throughput for the reference
+implementations in the </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>bounded-window regime (100 tokens
+generated, context truncated to the last 512 tokens) and in the
+unbounded, growing-context regime (1500 tokens generated,
+full un-truncated context re-fed at every step). In the bounded-
+window regime the Transformer reaches 526.22 tokens/sec
+against 49.55 for Pure Wave and 80.25 for Hybrid. In the
+unbounded regime throughput collapses for the recurrent
+mixers: the Transformer falls to 102.31 tokens/sec, while Pure
+Wave falls to 3.96 and Hybrid to 7.75.
+This collapse has a different cause from the forward-pass
+latency discussed in Section VII-D, and it is not removed
+by hoisting work out of the loop. The implementation re-
+computes the Dynamic Wave recurrence from the first token
+at every decoding step, because no incremental, state-caching
+decoding path is implemented: a mechanism that is O(T) per
+step by construction is thereby executed as O(T 2) in </blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Several scope limitations qualify the conclusions above.
+First, all models are trained for a single epoch, at a single
+scale (10.94M parameters), on a single, syntactically simple
+dataset [13]; whether the perplexity ranking observed here
+holds at larger scale, over multiple training seeds, or on more
+complex, long-document corpora such as The Pile [38] is not
+established. Second, the training wall-clock comparison of
+Section VII-I and the generation-throughput comparison of
+Section VII-H remain confounded by the torch.compile
+asymmetry, since both were measured with a compiled baseline
+against uncompiled recurrent configurations; only the memory
+and forward-latency benchmarks are compile-free for all
+three. Third, no incremental, state-caching decoding path is
+implemented, so the generation-throughput results measure the
+current reference implementation rather than the </blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>recurrence&#x27;s
+ceiling. Fourth, the interpretability analysis uses a single
+example sentence and is illustrative rather than systematic;
+broader protocols such as HELM [44] would be a natural
+extension. Fifth, the comparison includes no established sub-
+quadratic baseline: benchmarking the Dynamic Wave layer
+against Mamba [6], RWKV [7] and linear attention [20] at
+a matched parameter budget is required before any claim of
+relative merit within the recurrent family can be made, and a
+targeted associative-recall benchmark in the style of Zoology
+[27] would test directly the recall behavior that Section VII-B
+only illustrates. Sixth, all profiling is performed in FP32 on
+a single GPU architecture; mixed-precision and multi-device
+behavior may differ, particularly for the attention backends,
+whose relative cost depends strongly on kernel availability.
+IX. </blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>This paper formalized a Dynamic Wave recurrent layer, based
+on input-dependent exponential damping and cosine phase
+modulation, as an alternative and a complement to standard
+Multi-Head Attention, and evaluated three 10.94M-parameter
+configurations under a measurement protocol that isolates
+each configuration, separates mixer memory from output-layer
+memory, and names the attention backend for every figure.
+On quality, the results are clear and favorable: the Hybrid
+Wave-Attention configuration achieves a perplexity of 5.95 on
+the full held-out split against 6.93 for the Transformer baseline
+and 7.26 for Pure Wave, and its peak memory matches the
+Transformer to within 0.1%, so this quality gain costs nothing
+in that dimension.
+On efficiency, the results are conditional in a way that the
+framing of much of the sub-quadratic literature obscures. Pure
+Wave uses 78.7% less peak VRAM than </blockquote></details></li><li><strong>Contribution clarity — pages 12–13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>attention at a 4096-
+token context when attention is computed without a fused
+kernel, and exactly as much when it is; in training mode it is
+8.3% more expensive. Similarly, hoisting elementwise terms out
+of the recurrence loop sped the layer up 2.53-fold without any
+custom kernel, reducing its latency gap to attention from 2.48-
+fold to 1.12-fold. Neither of the two efficiency effects usually
+attributed to the recurrent architecture survives a controlled
+measurement: the memory advantage belongs to the attention
+baseline&#x27;s implementation, and most of the latency penalty to
+the Wave layer&#x27;s own.
+The broader conclusion is methodological. Efficiency claims
+for attention replacements should state the attention backend,
+the compilation setting, the allocator protocol, and whether the
+output layer is included, because in this study such choices
+changed headline numbers by factors of two or </blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Opus 5 (Anthropic) in order to: review the measurement code
+and write the benchmark script of Sections V–VII; write
+the code that produces the figures from the recorded results;
+paraphrase and format the manuscript. The Dynamic Wave
+layer, the models and their training, the measurement protocol
+and the conclusions are the authors&#x27; own. Every reported
+number was checked against the raw measurement output, and
+the memory model against the measurements in Table VI. After
+using this tool, the authors reviewed and edited the content</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +603,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

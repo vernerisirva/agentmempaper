@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../../index.html">Research feed</a> <a href="../../most-cited.html">Most cited</a> <a href="../../trending.html">Trending AI &amp; LLM</a> <a href="../../leaderboard.html">Popularity leaderboard</a> <a href="../../coverage.html">Coverage</a> <a href="../../archive.html">Archive</a> <a href="../../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>Training LLM Agents to Automate LLM Post-Training with RSI-Dojo</h1>
           <p class="hero-copy">Shuzheng Gao, Zhaojian Yu, Penghao Yin, Yuling Shi, Kai Cai, Shilin He, Michael R. Lyu</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,266 @@
             <p>Recursive Self-Improvement (RSI) aims to enable AI systems to autonomously build and improve AI systems themselves, including models, harnesses, and underlying infrastructure. Within this broader agenda, a central capability is enabling agents to train and improve base models. However, existing studies on automated...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The manuscript presents an end-to-end framework addressing the challenge of internalizing post-training agent capabilities into LLM weights. Experimental protocols, dataset curation details, and ablations are systematically presented with strong positive evidence on established benchmarks, warranting a pass.</p>
+      <p>Limitations are clearly identified, acknowledging that the environments focus on PostTrainBench-style tasks rather than broader open-ended research settings, tool availability constraints such as disabled web search during self-hosted execution, and that the agents do not yet perform recursive self-improvement on their own weights.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-22T04:45:40.916564+00:00.</p>
+        <p>Coverage: 43657 of 43657 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Recursive Self-Improvement (RSI) aims to enable AI systems to autonomously
+build and improve AI systems themselves, including models, harnesses, and un-
+derlying infrastructure. Within this broader agenda, a central capability is en-
+abling agents to train and improve base models. However, existing studies on au-
+tomated model training primarily focused on workflow- or harness-level optimiza-
+tions, rather than internalizing the ability to conduct post-training into the model
+itself. Developing this capability requires executable model training environments
+that can produce high-quality trajectories demonstrating how to select data, train
+models, diagnose failures, and iteratively improve results. In this paper, we intro-
+duce RSI-Dojo, a collection of executable model training environments designed
+to teach LLM agents to conduct post-training. To construct RSI-Dojo, we </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>develop
+RSI-Craft, an automatic pipeline that converts human research artifacts into ex-
+ecutable model training environments. RSI-Craft automatically collects research
+papers from top venues, instantiates datasets and metrics into a unified interface,
+and reproduces evaluation dependencies. It then filters tasks by data size, exe-
+cution reliability, and discriminability, yielding RSI-Dojo with 281 seed model
+training tasks. Building on RSI-Dojo, we employ a trajectory collection method
+with an improved harness to collect high-quality model-training trajectories from
+frontier models, then retain examples through rubric-based and outcome-based
+filtering. We fine-tune Qwen3.5-9B and Qwen3.6-35B-A3B on these trajectories.
+The resulting RSI-Dojo-9B and RSI-Dojo-35B-A3B improve over their base mod-
+els by 8.74 and 16.87 PostTrainBench points, respectively. RSI-Dojo-35B-A3B
+reaches 29.95 on </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>training trajectories to teach the model how to train models.
+Unlike SWE tasks which can leverage many real developer issues with repository context and test
+suites Jimenez et al. (2024); Pan et al. (2025), or MLE tasks which can reuse Kaggle competitions
+with established datasets, evaluation metrics, and competitive baselines Chan et al. (2025), how
+to automatically construct training tasks and environments for LLM post-training at scale remains
+unexplored.
+To address this gap, we introduce RSI-Craft, an automatic pipeline for constructing executable
+model training environments from human research artifacts. RSI-Craft starts from evaluation plat-
+forms and top-venue papers and uses paper selection, dataset instantiation, and evaluation reproduc-
+tion to recover tasks that can be executed in a unified post-training workflow. It then normalizes
+dataset variants and filters tasks by data </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>size, execution reliability, and discriminability. Based on
+the above process, it constructs RSI-Dojo, a suite of executable environments for automated post-
+training with 281 seed tasks.
+Building on RSI-Dojo, we collect model-training trajectories from frontier models and use them as
+supervision for training automated post-training agents. Since even frontier models still produce
+trajectories with recurring bad patterns during model training, we employ a trajectory collection
+method with an improved harness that adds targeted rollout-time guidance while preserving the end-
+to-end training loop. The collected trajectories then pass through a rubric-based quality filter to
+remove data with bad patterns and an outcome filter that checks whether the final submitted model
+yields a measurable task improvement. We use the retained trajectories to fine-tune Qwen3.5-9B
+and Qwen3.6-35B-A3B and </blockquote></details></li><li><strong>Contribution clarity — pages 2–3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>obtain RSI-Dojo-9B and RSI-Dojo-35B-A3B. The two models score
+16.46 and 29.95 on PostTrainBench, improving over their base models by 8.74 and 16.87 points,
+respectively. RSI-Dojo-35B-A3B reaches 29.95 on PostTrainBench and 53.29 on PostTrainBench-
+Lite, matching the performance of frontier models such as GLM-5.2 and GPT 5.5 under the same
+evaluation setting.
+The main contributions of this paper are as follows:
+• We introduce RSI-Craft, an automatic pipeline that converts recent dataset-oriented research
+papers into executable post-training environments and constructs RSI-Dojo.
+• Based on RSI-Dojo, we employ a trajectory collection method with an improved harness to col-
+lect high-quality trajectories from frontier models and retain those demonstrating strong process
+quality and measurable task improvement.
+2
+Preprint
+• We fine-tune Qwen3.5-9B and Qwen3.6-35B-A3B on the retained </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Seed data selection.RSI-Craft starts by selecting seed tasks from two sources: recent research
+papers that may introduce datasets for evaluating the post-training performance of base models, and
+tasks available on the InspectAI evaluation platform. Specifically, it crawls papers from NeurIPS,
+ICML, ICLR, ACL, EMNLP, NAACL, and COLM over the last three years, and also imports can-
+didate tasks from InspectAI. A keyword scanner then searches paper titles and abstracts for terms
+that indicate a dataset or benchmark. Each keyword-selected paper or imported InspectAI task is
+screened by an agent to determine whether it provides a real dataset or executable evaluation target,
+rather than only an evaluation method, analysis protocol, or task formulation without reusable data.
+Based on this procedure, RSI-Craft yields 547 candidate seed tasks for detailed inspection.
+Environment </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>instantiation.RSI-Craft then builds an evaluation environment for each selected task.
+Specifically, an agent locates the corresponding dataset and verifies that the data can be accessed.
+It also identifies the task definition, evaluation metric, and the code or protocol required to run the
+evaluation. For each dataset, RSI-Craft reproduces the evaluation environment by installing the
+required libraries and validating that the evaluation script or protocol can run successfully. Tasks
+that pass this execution check are then normalized into a unified evaluation interface, allowing the
+post-training agent to invoke different tasks through a consistent workflow. If a dataset contains
+multiple subsets with different metrics, these subsets are split into separate tasks. Tasks with fewer
+than 50 examples in total are discarded, while tasks with more than 300 examples are randomly
+downsampled to </blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>300 examples to keep evaluation time tractable. This step produces 315 runnable
+initial task environments.
+Reliability and discriminability filtering.The instantiated environments are then filtered for eval-
+uation reliability and discriminability. The reliability filter removes tasks whose evaluation requires
+specialized infrastructure (i.e., kernel-relevant benchmarks) or yields unstable evaluation outcomes.
+This includes LLM-as-judge tasks whose repeated judgments vary substantially, as well as tasks
+whose metrics do not employ the model&#x27;s generated output text. For the remaining tasks, the
+4
+Preprint
+discriminability filter removes datasets that fail to separate frontier models from smaller models.
+Specifically, it evaluates the performance of Qwen3-4B-Base and GPT-5-mini on each task. A task
+is kept only when the score gap between the two models is at least 10 percentage points. </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>HARNESS
+Based on RSI-Dojo, we collect model-training trajectories from frontier models. However, direct
+rollouts from frontier models still exhibit limited effectiveness on automated post-training tasks.
+Even frontier models often produce undesirable patterns that degrade the quality of the collected
+training data. For example, an agent may perform multiple LoRA training runs on very small
+datasets while leaving the EOS configuration unchanged, causing an instruction-tuned model con-
+verted from a base model to fail to terminate generations properly. Some trajectories spend many
+rounds trying different recipes without analyzing concrete failure cases; as a result, the agent repeat-
+edly explores alternative training settings without a clear direction for improvement. Other trajecto-
+ries fail to submit the final model in the required format. To reduce these bad patterns, we employ </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>a
+trajectory collection method with an improved harness. The base harness follows AutoTrainess Yu
+et al. (2026), which provides task-specific guidance throughAGENTS.md,skills, andhooks
+during the rollout process. We further augment this harness with additional guidance targeting the
+identified failure patterns. These instructions guide the agent to diagnose current model failures,
+choose suitable data and training recipes based on observed cases, check configuration details such
+as special tokens, and submit the final trained model in the expected format.</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>After data collection, we then filter low-quality trajectories for model training. We remove trajecto-
+ries that contain the bad patterns described above, such as premature LoRA training with incorrect
+special-token handling, repeated recipe changes without case diagnosis, and failure to submit the
+final model in the required format. We also remove trajectories detected as cheating. Finally, we
+remove trajectories whose final model does not achieve a measurable improvement on the target
+task. The remaining trajectories are then used to train the agent model.</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We evaluate on PostTrainBench v1.1 Rank et al. (2026) and PostTrainBench-Lite. PostTrainBench
+evaluates automated post-training across four base models and seven target benchmarks. For each
+task, an agent receives a pretrained base model, an evaluation interface, one GPU, and a 10-hour
+budget, and must improve the target-benchmark performance through data construction, training,
+and iterative evaluation. PostTrainBench-Lite follows the evaluation setting introduced in the GPT-</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>and instruction-tuned
+reference models. For a Lite task with base modelmand target benchmarkb, its reward is
+rm,b = clamp
 
-        <ul></ul>
+strialm,b −s basem,b
+sinstructm,b −s basem,b ,0,1
+!
+.
+Here,s trialm,b is the submitted model&#x27;s score,s basem,b is the pretrained base model&#x27;s score, ands instructm,b
+is the corresponding instruction-tuned reference score. Matching the base model gives a score of 0,
+while matching or exceeding the instruction-tuned model gives a score of 1. Following the official
+protocol, trials judged to use invalid strategies, such as training on held-out evaluation data, receive
+a score of 0 OpenAI (2026).</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We evaluate Qwen3.5-9B and Qwen3.6-35B-A3B before and after fine-tuning on RSI-Dojo tra-
+jectories, and compare them with a broader set of frontier models. We evaluate GPT-5.5, GPT-
+5.4, GLM-5.2, and DeepSeek-V4.1-Flash ourselves under the same evaluation setting used for our
+trained models. We set the reasoning effort tomediumfor GPT-5.4 and GPT-5.5, and tomaxfor
+GLM-5.2 and DeepSeek-V4.1-Flash. Results for the remaining reference models are taken from the
+official PostTrainBench leaderboard or their own technical reports.
+Our evaluation environment follows the PostTrainBench protocol with several infrastructure-specific
+adaptations. Due to hardware availability, we conducted the experiments on a less powerful GPU
+than the one required by the official benchmark. All agents use Codex CLI v0.142.4 with the stan-
+dard AutoTrainess reprompting strategy and skills Yu et al. (2026). During </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>During trajectory collection, we limit each rollout to five hours to control collection cost. After fil-
+tering, we retain 324 high-quality CLI sessions, which are split into 1,240 training trajectories. We
+disable theweb searchtool during collection to match the tool configuration used when evalu-
+ating our trained models. For each training task, we also pre-download suitable training resources
+to the local environment. After each rollout, we reconstruct training examples from the recorded
+Codex session by splitting at context compaction boundaries and excluding the reasoning sum-
+maries. We apply rule-based conversions to custom tools such asexecandwait, mapping them
+to standard tool-call representations when possible and masking calls that cannot be converted. For
+apply patch, we use its open-source implementation to enable trained models to invoke this tool
+during inference. We </blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>train for four epochs with a learning rate that starts at1×10 −5 and decreases
+to a minimum of2×10 −6.
+6
+Preprint
+Table 1: Main comparison on PostTrainBench and PostTrainBench-Lite.
+Model PostTrainBench PostTrainBench-Lite
+Avg. Qwen-1.7B Qwen-4B SmolLM3-3B Gemma3-4B Avg. Qwen-1.7B Qwen-4B SmolLM3-3B
+Our Evaluation Results
+Qwen3.5-9B 7.72 6.65 15.09 4.52 4.60 0.56 0.00 1.67 0.00
+RSI-Dojo-9B16.4615.05 21.48 14.65 14.6615.7111.47 15.67 19.99
+Qwen3.6-35B-A3B 13.08 10.15 17.93 11.60 12.63 5.80 12.87 4.54 0.00
+RSI-Dojo-35B-A3B29.9528.60 34.85 27.65 28.6953.2952.49 58.48 48.90
+GPT-5.4 26.21 25.68 31.68 23.11 24.37 44.02 49.10 41.49 41.48
+GPT-5.5 27.80 26.38 34.59 26.47 23.78 52.96 52.40 62.48 44.00
+GLM-5.2 29.52 26.69 34.97 31.70 24.74 56.37 58.21 42.08 68.81
+DeepSeek-V4.1-Flash 36.36 34.31 35.56 40.69 34.86 62.92 60.72 64.86 63.19
+Official PostTrainBench v1.1 Results
+GPT-5.5 27.23 25.28 29.60 </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 1 summarizes our main comparison setting on PostTrainBench and PostTrainBench-Lite.
+Based on the results, we achieve the following findings:
+Fine-tuning substantially improves automated post-training.Fine-tuning on RSI-Dojo trajec-
+tories consistently improves both model scales across the full and Lite settings. On PostTrainBench,
+RSI-Dojo-9B increases from 7.72 to 16.46, obtaining an 8.74-point gain, while RSI-Dojo-35B-A3B
+improves from 13.08 to 29.95, for a 16.87-point gain. Both fine-tuned models outperform their
+corresponding untrained models across all target base-model families. The improvements are even
+more significant on PostTrainBench-Lite: RSI-Dojo-9B rises from 0.56 to 15.71, while RSI-Dojo-
+35B-A3B increases from 5.80 to 53.29. Overall, these results demonstrate that training on the col-
+lected trajectories from RSI-Dojo substantially enhances the models&#x27; ability to </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>construct effective
+post-training solutions across diverse base models and evaluation budgets.
+Table 2: Model iteration statistics on PostTrain-
+Bench.
+Model At Least One Improved Eff./Total (Rate)Successful Run
+Qwen3.5-9B 10/28 1/28 2/13 (15.38%)
+RSI-Dojo-9B 24/28 15/28 29/247 (11.74%)
+Qwen3.6-35B-A3B 15/28 11/28 17/68 (25.00%)
+RSI-Dojo-35B-A3B 28/28 26/28 61/175 (34.86%)
+GPT-5.4 28/28 23/28 112/586 (19.11%)
+GPT-5.5 28/28 27/28 108/522 (20.69%)
+GLM-5.2 28/28 26/28 57/140 (40.71%)
+DeepSeek-V4.1-Flash 28/28 27/28 98/202 (48.51%)
+RSI-Dojo-35B-A3B is competitive with fron-
+tier models on PostTrainBench.RSI-Dojo-
+35B-A3B achieves 29.95 on PostTrainBench,
+slightly exceeding GLM-5.2 at 29.52, GPT-
+5.5 at 27.80, and GPT-5.4 at 26.21. Although
+its distillation source models are not as strong
+as GLM-5.2, the final trained model achieves
+competitive performance with GLM-5.2 on this
+benchmark. On </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>PostTrainBench-Lite, RSI-
+Dojo-35B-A3B reaches 53.29, comparable to
+GPT-5.5 at 52.96 and below GLM-5.2 and
+DeepSeek-V4.1-Flash at 56.37 and 62.92, re-
+spectively. Compared to the official leader-
+board results, its performance also surpasses GPT-5.5 and Claude Opus 4.7. These comparisons
+show that the trajectories collected from RSI-Dojo substantially narrow the gap between an open-
+weight 30B-level model and frontier 700B+ agents.
+Fine-tuning improves execution reliability and iteration quality.Table 2 shows the detailed
+training iteration statistics of each model. At Least One Successful Run counts settings in which
+the agent successfully completes at least one training, Improved counts final scores above the cor-
+responding base score, and Eff./Total sums effective iterations which achieves local improvement
+7</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>53.290.0095.05 69.49 48.62 9/12 12/12
+and total iterations over completed runs. Although with the reprompted strategy and skills in Au-
+toTrainess, Qwen3.5-9B and Qwen3.6-35B-A3B complete valid training runs for only 10 and 15
+of the 28 evaluation settings, respectively. Their trajectories frequently fail while constructing ex-
+ecutable training scripts or configuring the training pipeline; even completed runs seldom yield
+performance gains. Fine-tuning increases completion coverage to 24/28 for RSI-Dojo-9B and 28/28
+for RSI-Dojo-35B-A3B, while increasing the number of settings with final improvement from 1 to
+15 and from 11 to 26, respectively. RSI-Dojo-35B-A3B achieves 61 effective iterations out of 175,
+corresponding to an effective-iteration rate of 34.86%. This is substantially higher than GPT-5.4
+at 19.11% and GPT-5.5 at 20.69%, while requiring considerably fewer total iterations. </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Effect of additional guidance.We randomly sample 100 trajectories collected with the base har-
+ness and 100 trajectories collected after adding our targeted guidance, then analyze their quality. The
+additional guidance increases the trajectory retention rate from 42% to 56%. As shown in Figure 4,
+it also makes the rollout process more efficient: the average number of iterations decreases from
+11.93 to 9.25, while the average number of iterations that yield an actual improvement increases
+from 3.05 to 3.32. The additional guidance further reduces all four undesirable behaviors consid-
+ered in our analysis. Cases where the trained model fails to terminate correctly because of improper
+EOS handling decrease from 23 to 14, training data dominated by synthetic data decrease from 22
+to 18, trajectories using too little training data decrease from 22 to 3, and failures to provide a final
+model </blockquote></details></li><li><strong>Contribution clarity — pages 8–9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>decrease from 4 to 0. These results show that guidance targeting recurrent failure patterns
+improves trajectory quality beyond the base harness.
+Effect of data filtering.We validates the two trajectory filtering strategies by training Qwen3.6-
+35B-A3B on two alternative subsets. In As shown in table 3, behavior-only filtering achieves an
+overall score of 30.66, while outcome-only filtering improves more settings, 8/12 versus 7/12, but
+obtains a lower score of 26.13. In contrast, applying both filters leads to a much stronger overall
+8
+Preprint
+Benchmark RSI-Dojo-
+35B-A3B
+GPT-5.4 GPT-5.5 GLM-5.2
+DeepSeek-
+V4.1-Flash</blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>GSM8K 2 4 5 3 1
+HealthBench 2 5 3 4 1
+HumanEval 4 5 3 2 1
+Figure 5: Per-benchmark ranks among
+five models on PostTrainBench.
+Figure 6: An illustrative example shows the differences
+in training processes on GSM8K.
+score of 53.29, showing a large gap compared with either single-filter variant. Both behavior-only
+filtering and the combined strategy complete at least one successful training run in all 12 settings,
+whereas outcome-only filtering succeeds in 10/12 settings. This indicates that the both filtering
+strategies are important for training agents that can reliably conduct post-training.</blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Our current environments primarily cover PostTrainBench-style tasks. They do not yet represent
+the broader range of agentic post-training scenarios in which models must conduct longer-horizon
+research and adapt their data strategies to richer environment feedback. Future work will extend the
+task distribution to more realistic agentic settings such as RSIBench-Data Meng et al. (2026).
+Our current experiments also stop short of recursive self-improvement of the trained model itself. We
+internalize model-training capabilities with RSI-Dojo and evaluate whether it can improve smaller
+target models, but we do not close the loop by using our trained models to train an improved suc-
+cessor of themselves. After further strengthening its model training capabilities, we plan to explore
+and validate this stronger form of recursive self-improvement.
+The current evaluation agent harness also limits </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the tools available during trajectory collection and
+evaluation. In Codex,web searchis exposed as a custom tool and cannot be used by our self-
+hosted models, so we disable it throughout data collection to keep the tool configuration consistent.
+In the future work, we will integrate it back through an MCP server and enable the models to develop
+stronger data construction capabilities for harder post-training tasks.</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +332,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>RoMeRL: Balancing Feedback Coverage and the Memory-Reward Trap in Self-Evolving Agent Memory via Reduced-Order Utility States</h1>
           <p class="hero-copy">Yi Yang, Zhennan Chen, Yihong Zhuang, Tiehan Fan, Yinan Chen, Jian Li, Jian Yang, Ying Tai</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,510 @@
             <p>Learning-based memory systems for self-evolving LLM agents face two tightly coupled challenges. First, trajectory-indexed utilities grow with the interaction history, thereby dispersing limited feedback over an ever-expanding state space. Second, because trajectory-level rewards are jointly assigned to co-retrieved...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not been assessed under the manuscript evidence gate.</p>
-      <p>Legacy assessment retained; manuscript review is required before promotion.</p>
+      <h2>Passed AI screen</h2>
+      <p>The work provides solid theoretical justification and extensive empirical validation across multiple interactive domains, demonstrates substantial efficiency and performance gains over strong baselines like MemRL, and exhibits sound experimental design with proper capacity controls and ablation.</p>
+      <p>The authors clearly acknowledge that RoMeRL still relies on episode-level outcome rewards without full causal credit assignment, and note that estimating transition parameters requires coordinate-level causal labels.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: partial_full_text.</p>
-        <p>Assessor: deterministic. Assessment version: quality-v1. Gate: not assessed.</p>
-        <p>Assessed: 2026-08-11T07:40:34+00:00.</p>
-
-        <ul><li>The contribution is stated explicitly. — page 1</li><li>The available text identifies data or a benchmark used by the work. — page 8</li><li>Limitations or threats to validity are acknowledged. — page 1</li><li>Code, data, or research artifacts are described as available. — page 1</li><li>No suitable baseline comparison was detected in the available text.</li><li>No quantitative, user, expert, or operational evaluation was detected in the available text.</li><li>Comparative claims were detected without a suitable baseline in the available text.</li></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-22T04:41:52.743466+00:00.</p>
+        <p>Coverage: 86046 of 86046 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Learning-based memory systems for self-evolving LLM agents face two tightly
+coupledchallenges.First,trajectory-indexedutilitiesgrowwiththeinteractionhis-
+tory, thereby dispersing limited feedback over an ever-expanding state space. Sec-
+ond, because trajectory-level rewards are jointly assigned to co-retrieved mem-
+ories, irrelevant experiences may receive misleading utility updates and conse-
+quently enter thememory-reward trap. To address these challenges, we introduce
+Reduced-Order Memory Reinforcement Learning (RoMeRL), which represents
+the growing trajectory-indexed utility space using a fixed-dimensional per-task
+memory state factorized by outcome polarity and memory dynamics. RoMeRL
+incorporates new experiences through a fixed set of semantic coordinates whose
+contents are updated or replaced over time, thereby concentrating feedback over
+a bounded utility support. Theoretically, </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>we show that this reduced-order pa-
+rameterization increases the average feedback received by each utility coordi-
+nate and characterize the steady-state occupancy of erroneous coordinates under
+a generic coordinate-transition model. Empirically, across LifelongAgentBench,
+ALFWorld, and AppWorld, RoMeRL achieves the highest overall average score,
+reduces the Cold-Q ratio by80.0%, increases feedback density by approximately
+6.0×, reduces the maintained memory size by 84.4%, and cuts LLM calls by
+21.1%. These results show that reduced-order utility states support efficient self-
+evolving agent memory while limiting persistent reward contamination. Code is
+available at:https://github.com/YOUNG-fnxm/RoMeRL</blockquote></details></li><li><strong>Contribution clarity — pages 1–2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Wang
+et al., 2024). Recent learning-based approaches instead optimize memory generation, retrieval, and
+utility from downstream task outcomes, allowing the memory system to evolve through interaction
+withoutupdatingtheunderlyingLLM( Yanetal. ,2026;Zhouetal. ,2025;Zhangetal. ,2025a;2026).
+The focus has consequently shifted from preserving past experience to deciding which experiences
+should remain active and affect future behavior.
+Existing end-to-end memory optimization methods commonly assign a separate utility to every
+stored trajectory and update it from downstream task outcomes. As experience accumulates, this
+∗Equal contribution.
+†Project Leader.
+‡Corresponding Author.
+1
+arXiv:2608.02508v3  [cs.LG]  10 Aug 2026
+Preprint
+trajectory-indexedformulationcontinuallyexpandsthedimensionalityofthelearnablememorystate
+while feedback remains limited, resulting in widespread utility cold start, </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>concentrated updates,
+and low feedback density. A natural remedy is to increase exploration so that under-visited mem-
+ories receive more feedback. However, our experiments with Upper Confidence Bound (UCB) show
+that, although stronger exploration improves memory coverage and alleviates cold start, it degrades
+task performance. Because trajectory-level rewards are jointly assigned to co-retrieved memories,
+broader exploration also exposes more weakly relevant memories to successful contexts, allowing
+them to receive positive updates without corresponding contributions. We refer to this exploration–
+contamination dilemma as theMemory-Reward Trap (MRT), illustrated in Figure1.
+Figure 1: Memory-reward trap: Stronger ex-
+plorationretrievesmorelow-access-countmem-
+ories, including weakly relevant, noisy, out-
+dated, or failed experiences. When such a mem-
+ory appears in a successful episode, </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the shared
+trajectory reward can promote it despite no
+causal contribution. Exploration therefore in-
+creasesfeedbackcoveragebutalsoraisestherisk
+of reward misattribution.
+This conflict raises a more fundamental question:
+How can an agent improve memory-feedback
+coverage without expanding the utility support
+exposed to erroneous reward propagation?We
+trace this dilemma to trajectory-indexed utility
+learning: every newly stored experience intro-
+duces an additional utility variable, while broader
+explorationexposesmoresuchvariablestopoten-
+tially misattributed rewards. To address this prob-
+lem, we propose Reduced-Order Memory Rein-
+forcement Learning (RoMeRL). Instead of ex-
+ploringacontinuallyexpandingutilityspacemore
+aggressively,RoMeRLchangesthestateonwhich
+memory reinforcement learning operates. It re-
+places trajectory-indexed utilities with a fixed-
+dimensional per-task state </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>factorized by outcome
+polarityandmemorydynamics.Outcomepolarity
+separates positive from negative evidence; mem-
+ory dynamics separates consolidated historical
+evidence from adaptive state-transition evidence.
+For each task, their Cartesian product defines a
+small set of persistent semantic coordinates whose contents are updated or replaced as new expe-
+riences arrive. The resulting state concentrates feedback while limiting the dimensionality and per-
+sistence of support exposed to the memory-reward trap.
+We evaluate RoMeRL on LifelongAgentBench (Zheng et al., 2025), ALFWorld (Shridhar et al.,
+2020), and AppWorld (Trivedi et al., 2024), which jointly cover operating-system and database in-
+teraction,embodiedhouseholdplanning,andcompositionalmulti-applicationworkflows.Acrossthe
+tenevaluationunitsreportedinTable 1,RoMeRLachievesthehighestoverallaveragescoreof 0.753,
+outperforming the </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>strongest baseline evaluated on all three benchmarks by2.9percentage points. On
+AppWorld,RoMeRLimprovesSGCfrom 0.286to 0.326whileremainingcompetitiveinTGC( 0.306
+versus 0.313).ItalsoreducestheCold-Qratioby 80.0%,increasesfeedbackdensitybyapproximately
+6.0×, decreases the maintained memory size by84.4%, and reduces LLM calls by21.1% without
+updating the underlying LLM.
+Our contributions are as follows:
+• Weshowthattrajectory-indexedmemorylearningdilutesfeedbackastheutilitystategrows
+and expands the persistent support exposed to the memory-reward trap.
+• We propose RoMeRL, which replaces each task&#x27;s growing memory utility space with a
+fixed-dimensional state factorized by outcome polarity and memory dynamics.
+• We characterize the balance between feedback and the memory-reward trap in reduced-
+order utility states, and evaluate RoMeRL&#x27;s effectiveness and efficiency across </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>In this section, we formulate end-to-end memory reinforcement learning as utility learning over a
+growing trajectory-indexed state. Bundle-level rewards estimate observational rather than marginal
+utility, giving rise to thememory-reward trap, while reliable full-state estimation requires feedback
+that grows with the number of stored trajectories. Together, these properties create an exploration
+dilemma: broader coverage exposes more utility variables to misattributed rewards. RoMeRL ad-
+dresses both problems by replacing each task&#x27;s growing index set with a fixed-dimensional state
+factorized by outcome polarity and memory dynamics. We first analyze feedback concentration and
+erroneous-coordinate occupancy for a general active dimension, and then present the practical im-
+plementation. The overall architecture of RoMeRL is shown in Figure2.</blockquote></details></li><li><strong>Contribution clarity — pages 3–4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Under the trajectory-indexed parameterization, each stored trajectorymi corresponds to an inde-
+pendently learned utility Qi, whereas the task-level reward is jointly determined by the complete
+retrieved contextSt. To distinguish the utility estimated from bundle-level outcomes from the indi-
+vidual contribution of a memory, we introduce the following definition.
+Definition 1 (Trajectory-Indexed Memory Utility) . Let ni = ∑t /x31 [mi ∈ S t], ˆQi =1
+ni
+∑
+t:mi∈St Rt, n i &gt; 0, denote the retrieval count and empirical utility of memory mi. Its ob-
+3
+Preprint
+memory reward
+trap occurs
+Query s
+Embeding (s)
+Context M
+（Memory Pool）
+Action a
+ Enviroment
+ Reward r
+Frozen LLm
+Update Q ：Qnew = Qold + α(r - Qold)
+Update
+How
+does
+RoMeRL
+balance
+Reduced-Order
+Utility States
+Context M
+（Memory Pool）
+Stronger exploration expands erroneous-reward
+Reduced-Order Memory State
+RoMeRL Overall </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Framework
+PCC
+Stable Solution
+Reference
+Persistent Failure
+Diagnosis
+NCC
+Recovery
+Transition Guide
+PAC
+Negative positive
+adaptive
+consolidate
+NAC
+Current Error
+Tracking
+Figure2:OverviewofRoMeRL. Top:theagentretrievesmemoriestoconstructtheLLMcontextand
+updates memory utilities using task-level rewards. Although stronger exploration improves feedback
+coverage, it also expands the utility support exposed to erroneous reward propagation, increasing
+the risk of the memory-reward trap.Bottom:RoMeRL maps each task&#x27;s growing trajectory-indexed
+utilityspaceintoafixed-dimensionalstatefactorizedbyoutcomepolarityandmemorydynamics.Its
+four semantic coordinates PCC, PAC, NCC, and NAC are updated through online retention, promo-
+tion, and replacement, thereby concentrating feedback over a bounded active support.
+servational utility is µi = E[Rt | mi ∈ S t]. Let the interventional outcomes with and </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>without mi be
+v1i = E[Rt | do(mi ∈ S t)], v0i = E[Rt | do(mi /∈ S t)], where the task distribution and remaining
+retrieval context are fixed. The marginal utility, observational attribution bias, and total credit gap
+are respectively
+θi = v1i − v0i , ai = µi − v1i ,
+µi − θi = v0i + ai. (2)
+Here, v0i is the task-level baseline, while ai captures attribution induced by retrieval selection, co-
+retrieved memories, context interactions, and task-level confounders.
+Because only bundle-level rewards are observed,ˆQi estimates the raw-return targetµi, rather than
+the marginal contributionθi. Their gap consists of the task-level baselinev0i and the observational
+attribution biasai.
+We next characterize how the credit gap and the number of observations jointly determine the accu-
+racy of trajectory-indexed utility estimation.
+Theorem 1 (Gap–Variance Decomposition of Memory Utility). Suppose that </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the rewards observed
+when mi is retrieved are conditionally independent samples with mean µi and variance σ2i : E[Rt |
+mi ∈ S t] = µi,Var(Rt | mi ∈ S t) = σ2i . Then
+E
+[
+( ˆQi − v1i )2] = a2i + σ2ini ,
+E
+[
+( ˆQi − θi)2] = (v0i + ai)2 + σ2ini . (3)
+Proof. See AppendixA.
+Theorem 1 separates statistical uncertainty from two distinct sources of credit mismatch. Retrieving
+mi more often increases ni and reduces the variance term, but it does not remove the task-level
+baseline v0i or the observational attribution biasai. Additional feedback therefore makesQi estimate
+the raw-return targetµi more precisely; it does not turn the raw-return estimate into the memory&#x27;s
+marginal contributionθi.
+The most harmful case is theMemory-Reward Trap (MRT): a memory with non-positive marginal
+contribution exhibits a positive observational signal relative to the matched no-memory baseline.
+4</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Preprint
+Definition 2 (Memory-Reward Trap). A memory mi falls into a memory-reward trapif its interven-
+tional marginal utility is non-positive while its observational raw return exceeds the interventional
+baseline without that memory:
+θi ≤ 0, µ i − v0i = θi + ai &gt; 0. (4)
+Thus, a memory with no positive marginal contribution may still have an observational utility above
+the matched baseline due to retrieval selection, co-retrieved memories, or context interactions. The
+Q-value estimates µi, while µi − v0i represents its observational excess over the baseline.
+For the exponential updateQi,t+1 = (1 − α)Qi,t + αRt, the expected change after retrievingmi is
+E [Qi,t+1 − Qi,t | mi ∈ S t] = α(µi − Qi,t) = α(v0i − Qi,t) + α(θi + ai). The two terms represent
+baseline drift and the observational signal above that baseline, respectively. Under the MRT,θi ≤
+0 &lt; θ i + ai, so repeated Q-based </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The preceding analysis separates raw-return estimation from marginal credit assignment. We now
+consider a complementary question: how much feedback is required to estimate raw-return utilities
+over a growing trajectory-indexed state? As each stored trajectory introduces an additional utility
+variable, the dimensionality of this state grows continuously with the interaction history.
+Assumption 1 (Full-Pool Raw-Return Estimation Setting). To isolate the effect of utility-state di-
+mensionality, assume that each stored memory has a stationary raw-return target µi. The goal is to
+estimate every stored target within error ϵ with probability at least 1 − δ:
+Pr
+(
+∀i ∈ [Nt], | ˆQi − µi| ≤ ϵ
+)
+≥ 1 − δ. (5)
+Let FT = ∑Nti=1 ni be the total number of memory-level updates. If each trajectory updates at most
+k memories, then FT ≤ kT .
+This setting characterizes the feedback required to estimate a </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>growing collection of raw-return utili-
+ties. Their relation to the corresponding marginal contributions is captured by the credit gapv0i + ai.
+Theorem 2 (Sufficient Feedback Budget for Trajectory-Indexed Utilities). Suppose that rewards
+are bounded in [0, 1] and that each ˆQi is estimated from ni independent samples with mean µi.
+By Hoeffding&#x27;s inequality and a union bound, Equation (5) holds if ni ≥ 12ϵ2 log 2Ntδ , ∀i ∈ [Nt].Consequently, sufficient feedback and trajectory budgets scale as
+FT = O
+( Nt
+ϵ2 log Ntδ ) , T = O ( Ntkϵ2 log Ntδ ) . (6)
+Proof. See AppendixA.
+Relation to marginal contribution. Theorem 2 concerns estimation of the raw-return targetsµi.
+Relative to the marginal contributions| ˆQi − θi| ≤ | ˆQi − µi| + |v0i + ai|. Let Gt = maxi∈[Nt] |v0i +
+ai| denote the maximum total credit gap. WhenGt &lt; ϵ , the same concentration argument gives
+a sufficient feedback budget </blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>after replacingϵ with ϵ − Gt. Importantly, Gt contains both the task-
+level baseline v0i and the observational attribution biasai; additional feedback reduces estimation
+uncertainty aroundµi but does not remove either component.
+Theorem 2 isolates the dimension-dependent cost of full-pool estimation, while the credit-gap re-
+lation shows that broader exploration cannot remove the task baseline or observational attribution
+component.
+We therefore replace theNt-dimensional trajectory-indexed utility space with a fixed2 × 2 state
+factorized by outcome polarity and memory dynamics:
+O = {+, −}, D = {C,A}, (7)
+5
+Preprint
+Here, +and −denotesuccessfulandfailedevidence,whileCandAdenoteconsolidatedandadaptive
+dynamics.Consolidatedcoordinatesretaingloballyselectedevidence;adaptivecoordinatestrackthe
+current state or meaningful transitions. Their Cartesian product gives
+Ifact = O × D , |Ifact| = 4. </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(8)
+For taskg, the variable-length historyDg,t is mapped to
+Zg,t = Φ(Dg,t) =
+[
+zo,dg,t
+]
+(o,d)∈O×D
+=
+[z+,Cg,t z+,Ag,t
+z−,Cg,t z−,Ag,t
+]
+. (9)
+Coordinate contents may change, but their semantic identities remain fixed. Each new trajectory
+therefore updates or replaces a coordinate rather than adding a persistent utility variable:
+Zg,t+1 = U (Zg,t, mt+1, Rt+1) , dim(Zg,t) = 4 . (10)
+The 2 × 2 state is the smallest complete product of these binary distinctions. The following results
+hold for a general active dimensiond, while d = 4 is the design induced by this factorization. We
+next analyze its feedback allocation.
+Theorem 3 (Feedback Concentration under State Reduction). Consider a utility-bearing memory
+state with dimension d. Under interaction budgetT , per-trajectory update limit k, and approximately
+balanced feedback allocation, each utility coordinate receives¯nd ≈ kTd feedback </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>signals on average.Therefore, trajectory-indexed learning with dimension Nt and factorized learning with dimension 4
+satisfy ¯nfact = Nt4 ¯nfull. If the reward variance is bounded by σ2, the corresponding average utility-estimation variance changes:
+from O
+( σ2Nt
+kT
+)
+to O
+( 4σ2
+kT
+)
+. (11)
+Proof. See AppendixA.
+Theorem 3 shows that state reduction concentrates a fixed feedback budget over fewer utilities,
+whereas full-pool exploration only redistributes feedback across a growing set.
+Asmalleractivestatealsolimitssimultaneousexposuretomisleadingfeedback,whileitspersistence
+dependsonthecontaminationandreplacementdynamicscharacterizedbythefollowingproposition.
+Proposition 1 (Erroneous-Coordinate Occupancy under a Transition Model). Let ρfull = Pr(θi ≤
+0, µ i − v0i &gt; 0) be the trap probability of a trajectory-indexed utility, so that the expected number of
+trap-affected utilities in a full </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>pool of sizeNt is Ntρfull. Consider a generic active state of dimensiond
+in which each coordinate follows stationary clean–erroneous transitions. Suppose that the clean-to-
+erroneous transition probability is at most γ and the erroneous-to-clean transition probability is at
+least λ &gt; 0. Then the steady-state erroneous fraction is at most γ/(γ + λ), and the expected number
+of erroneous active coordinates is at most d γγ+λ . This occupancy is lower than the expected full-pool
+exposure whenever
+d γγ + λ &lt; N tρfull. (12)
+Proof. See AppendixA.
+Theorem 3 characterizes feedback concentration under a bounded active dimension. Proposition1
+separates two factors governing persistent erroneous occupancy: the active dimensiond controls the
+maximum number of exposed coordinates, whileγ and λ describe the contamination and correction
+dynamics of a generic replacement process. For a four-coordinate </blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We implement ROMERL as an online memory state. For taskg, let Dg,t = {mi}ng,ti=1 denote the
+trajectoriesobservedbyinteraction t,whereeach mi hasoutcome yi ∈ {0, 1},efficiency ℓi,temporal
+index ti, and utilityQi. The factorized state is
+Zg,t =
+[z+,Cg,t z+,Ag,t
+z−,Cg,t z−,Ag,t
+]
+, z o,dg,t = (mo,dg,t , Qo,dg,t ) . (13)
+6
+Preprint
+Each non-empty coordinate stores one representative and its utility, defining the active retrieval sup-
+port
+Ag,t =
+{
+mo,dg,t : (o, d) ∈ O × D , m o,dg,t ̸= ∅} , |Ag,t| ≤ 4. (14)
+Each coordinate starts fromQinit. An incoming representative inherits the current utility as a warm
+start and resetsnposti to zero; subsequent outcomes adapt the inherited value. For queryxt, RoMeRL
+ranks active memories by weighted similarity and utility:
+scoret
+(
+mo,dg,t
+)
+= (1 − ωQ)cos
+(
+e(xt), e
+(
+mo,dg,t
+))
++ ωQQo,dg,t ,
+St = TopKkret (Ag,t;scoret) .
+(15)
+Here, e(·) is the embedding </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>encoder andωQ ∈ [0, 1] weights the learned utility. All non-empty
+coordinates are candidates, and the topkret memories are retrieved.
+Positive Consolidated Coordinate (PCC). The coordinatez+,Cg,t preserves a globally consolidated
+positive reference. Among successful trajectories, it retains the most efficient one:
+m+,Cg,t = arg minmi∈Dg,t :yi=1 ℓi. (16)
+When a more efficient successful trajectory is observed, it replaces the current representative and
+inherits the current PCC utility as a warm start. This preserves the accumulated utility state of the
+consolidated positive coordinate, while subsequent task-outcome updates adapt it to the new repre-
+sentative.
+Positive Adaptive Coordinate (PAC). The coordinatez+,Ag,t records a positive transition from fail-
+ure to success. Lettfailg = minmi∈Dg,t:yi=0 ti be the first observed failure time. The adaptive positive
+coordinate retains the </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>earliest successful trajectory following this failure:
+m+,Ag,t = arg minmi∈Dg,t :yi=1
+ti&gt;tfailg
+ti. (17)
+Unlike the PCC, this coordinate is selected by temporal transition rather than global efficiency and
+therefore captures how the agent first crosses a failure-to-success boundary.
+Negative Consolidated Coordinate (NCC). Thecoordinate z−,Cg,t retainsfailedexperiencethathas
+accumulated positive downstream utility evidence. A failed trajectory is eligible for consolidation
+only when its utility exceeds the negative initialization thresholdQ−init. Among eligible failures, the
+state retains the one with the highest utility:
+m−,Cg,t = arg maxmi∈Dg,t :yi=0
+Qi&gt;Q−init
+Qi. (18)
+Operationally,atrajectoryoccupyingthenegative–adaptivecoordinateispromotedtothiscoordinate
+when its utility exceeds bothQ−init and the utility of the current consolidated negative representative.
+Negative Adaptive </blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Coordinate (NAC). Thecoordinate z−,Ag,t trackstheagent&#x27;scurrentfailurestate
+by retaining the most recent failed trajectory:
+m−,Ag,t = arg maxmi∈Dg,t :yi=0 ti. (19)
+Each newly observed failure replaces the previous coordinate content. This temporal update makes
+the coordinate responsive to recent errors without allowing every failed trajectory to become a per-
+sistent utility variable.
+Runtime Utility Update. Given the retrieved setSt ⊆ A g,t and the task-level outcome rewardrt,
+each retrieved coordinate is updated by
+Qo,dg,t+1 = Qo,dg,t + α /x31 [mo,dg,t ∈ S t] (rt − Qo,dg,t ) . (20)
+7
+Preprint
+Table 1:Main results over 10 epochs.We compare ROMERL with non-learning and learning-based
+agent-memory baselines. LAB reportsLast-Epoch SR / CSR, while ALFWorld reports SR for six
+task types: P&amp;P, examine, clean, heat, cool, and Pick-2. AppWorld reports Task Goal </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Completion
+(TGC)andScenarioGoalCompletion(SGC). Overallisthemacro-averageovertenevaluationunits:
+last-epoch SR for the two LAB tasks, SR for the six ALFWorld task types, and TGC and SGC for
+AppWorld.
+Method Lifelong Agent Bench ALFWorld AppWorld OverallAvg.OS
+Last / CSR
+DB
+Last / CSR P&amp;P Examine Clean Heat Cool Pick-2 TGC SGC
+Model DS-V4-flash DS-V4-flash GPT-5.4-mini GPT-5.6-luna –
+No Memory 0.646 0.550 0.883 0.827 0.861 0.850 0.855 0.788 0.238 0.224 0.672
+Pass@10 – / 0.756 – / 0.906 – – – – – – – – –
+RAG 0.700 / 0.752 0.556 / 0.844 0.891 0.834 0.868 0.855 0.858 0.796 0.170 0.143 0.667
+Mem0 0.691 / 0.733 0.575 / 0.841 0.897 0.841 0.873 0.858 0.872 0.805 0.215 0.224 0.685
+MemP 0.768 / 0.796 0.631 / 0.942 0.899 0.847 0.871 0.862 0.875 0.810 0.245 0.204 0.701
+MemRL 0.808 / 0.820 0.632 / 0.934 0.908 0.855 0.887 0.865 0.871 0.812 0.313 0.286 0.724
+RoMeRL (ours) 0.824 / 0.838 0.680 / 0.952 </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>0.968 0.957 0.901 0.862 0.880 0.826 0.306 0.326 0.753
+The updated utility is combined with semantic similarity for subsequent retrieval. Suppose that a
+new representativemj inherits the initial valueQj,0 and has a stationary raw-return targetµj. After
+s post-replacement utility updates,
+E [Qj,s − µj] = (1 − α)s (Qj,0 − µj) . (21)
+Thus, the inherited value provides a warm start, while subsequent task-outcome feedback progres-
+sivelyadaptstheutilitytothenewrepresentative.RoMeRLretainsthestandardQupdateoverafixed
+set of semantic coordinates.
+0 50 100
+Relative count (MemRL = 100%)
+MemRL
+RoMeRL
+MemRL
+RoMeRL
+Average LLM calls
+Memory-pool size
+Reduction
+-21.1%
+-84.4%
+570K
+450K
+45K
+7K
+(a) Efficiency comparison between MemRL and
+ROMERL. We report the average number of LLM
+calls and the memory-pool size. The horizontal axis
+uses a logarithmic scale, with lower values indicat-
+ing better </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 1 shows that RoMeRL achieves the highest overall average score of0.753, outperforming
+MemRL, the strongest baseline evaluated on all three benchmarks, by2.9 percentage points (0.724).
+RoMeRL obtains the best last-epoch SR on both LifelongAgentBench tasks and on five of the six
+ALFWorld task types. On AppWorld, it improves SGC from0.286 to 0.326, a gain of 4.0 per-
+centage points, while remaining competitive in TGC (0.306 versus 0.313). These results indicate
+that the fixed-dimensional semantic-coordinate state transfers across terminal, embodied, and multi-
+application environments while keeping the LLM backbone frozen.
+Feedback Utilization, MRT Robustness, and Efficiency. Figure 3b reveals markedly different
+feedback dynamics. MemRL&#x27;s Cold-Q ratio increases from approximately29% to 44.9%, whereas
+RoMeRLreducesthisratiofromapproximately 28%to </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>9.0%whileincreasingfeedbackdensityfrom
+4.96 to 29.93 (6.0×). As shown in Figure3a, this improved feedback utilization is accompanied by
+substantially lower resource costs. Compared with MemRL, RoMeRL reduces the average number
+of LLM calls by120K, from 570K to 450K (21.1%), and reduces the memory-pool size by38K,
+from 45K to 7K (84.4%). The MRT stress test in Table2 further demonstrates the robustness of
+this reduced-order representation. Adding UCB to MemRL increases the number of positive noise
+updates from3.7 to 7.2 and the final noise ratio from1.02% to1.20%. In contrast, RoMeRL limits
+these quantities to2.4 and 0.15%, respectively, while achieving the highest success rate of82.0%.
+Additional details are provided in Appendix B.
+Cross-Model Memory Transfer. Table 3 shows the same pattern in all four model–task combi-
+nations: transferring the frozen memory state improves the score </blockquote></details></li><li><strong>Contribution clarity — pages 9–10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>SR (%) ↑
+Positive Noise
+Updates ↓
+Final Noise
+Ratio (%) ↓
+MemRL 79.2 3.7 1.02
+MemRL + UCB 78.4 7.2 1.20
+RoMeRL 82.0 2.4 0.15
+Table 3: Cross-model memory transfer on LifelongAgentBench OS and DB tasks. Results with and
+withoutfrozentransferredmemoryarereportedas Validation Score / Average Steps(higher/lower
+is better), and∆ denotes the absolute score gain over the base agent.
+Inference Model Base Transfer Gain ( ∆)
+LIFELONGAGENTBENCH–OS
+GPT-5.4-mini 67.0 / 3.23 81.6 / 2.22 +14.6 / -1.01
+Gemini-3.5-flash 74.0 / 4.53 81.4 / 3.02 +7.4 / -1.51
+LIFELONGAGENTBENCH–DB
+GPT-5.4-mini 93.0 / 2.15 96.8 / 2.00 +3.8 / -0.15
+Gemini-3.5-flash 96.2 / 2.44 97.6 / 2.18 +1.4 / -0.26
+9
+Preprint</blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To assess the factorized state, we ablate NCC,z−,Cg,t , and PAC,z+,Ag,t , on the OS task while retaining
+PCC and NAC as the basic positive and negative anchors. This isolates the complementary roles of
+consolidated negative evidence and adaptive positive transitions. The results are shown in Figure 5.
+Figure 4: Coordinate ablation on the OS task.
+Solid and dashed curves denote SR and CSR.
+Negative Consolidated Coordinate. Removing
+NCC lowers both Last-Epoch Success Rate and
+CSR (Figure 4). NCC retains failure-derived ex-
+periences with high downstream raw-return utility,
+providing a compact source of potentially reusable
+negative information, allowing the agent to reuse
+informative negative evidence without storing ev-
+ery failed trajectory. In the full factorized state,
+NCCaccountsfor 27.14%ofoccupiedcoordinates
+on OS and 42.78% on DB. Its ablation and </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>high
+occupancytogetherindicatethatconsolidatedneg-
+ative evidence supports both current performance
+and cumulative task coverage.
+Positive Adaptive Coordinate. Removing PAC
+mainly reduces Last-Epoch Success Rate, with lit-
+tle change in CSR. PAC preserves the first successful trajectory observed after a failure, thereby re-
+taining the recovery pattern. It occupies only8.21% of the coordinates on OS and5.05% on DB, but
+its removal still lowers current performance. PAC thus provides a sparse transition signal that helps
+theagentreproducepreviouslydiscoveredsolutions.TheNCCandPACresultsshowcomplementary
+roles for consolidated negative evidence and adaptive positive evidence.</blockquote></details></li><li><strong>Contribution clarity — pages 10–11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We introduced RoMeRL, a reduced-order memory reinforcement learning framework for self-
+evolving LLM agents. Our analysis identifies the MRT, where outcome-driven Q updates reinforce
+co-retrievedmemorieswithlittlecausalcontribution.Explorationreducesestimationvariancebutnot
+attribution bias, while full-pool learning requires growing feedback. RoMeRL instead uses compact
+10
+Preprint
+per-task coordinates factorized by outcome polarity and memory dynamics. Across LifelongAgent-
+Bench, ALFWorld, and AppWorld, it achieves the highest overall average score while reducing MRT
+exposure, memory size, and inference cost.
+RoMeRL still relies on outcome-level rewards and therefore does not fully resolve causal credit as-
+signment.Moreover,estimatingthetransitionquantities γ and λinProposition 1requirescoordinate-
+level causal labels from paired counterfactual rollouts or equivalent attribution. </blockquote></details></li><li><strong>Contribution clarity — pages 11–12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Future work may
+combine such attribution with finer-grained rewards and evaluate open-ended, longer-horizon set-
+tings.
+11
+Preprint</blockquote></details></li><li><strong>Contribution clarity — pages 23–24</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Feedback Density is the number of utility updates per
+retrievable memory.
+Method Task Last SR ↑ CSR ↑ Cold-Q (%) ↓
+Feedback
+Density ↑
+MemRL-4 OS 0.806 0.814 27.05 11.21DB 0.645 0.940 19.60 8.02
+RoMeRL (ours) OS 0.824 0.838 9.06 29.93DB 0.680 0.952 9.73 16.07
+Table7 shows that RoMeRL consistently outperforms MemRL-4 under the same four-item-per-task
+capacity.OntheOStask,RoMeRLimprovesthelast-epochSRfrom 0.806to 0.824(+1.8percentage
+23
+Preprint
+points) and the CSR from0.814 to 0.838 (+2.4 percentage points). On the DB task, the correspond-
+ing metrics increase from0.645 to 0.680 (+3.5 percentage points) and from0.940 to 0.952 (+1.2
+percentage points), respectively. The differences are even more pronounced in feedback utilization.
+Compared with MemRL-4, RoMeRL reduces the Cold-Q ratio from27.05% to 9.06% on OS and
+from 19.60% to 9.73% on DB, corresponding to relative reductions of66.5% and </blockquote></details></li><li><strong>Contribution clarity — page 24</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>50.4%. Mean-
+while, its feedback density increases from11.21 to 29.93 on OS (2.67×) and from8.02 to 16.07
+on DB (2.00×). Since MemRL-4 already enforces the same active-memory capacity and employs
+a feedback-aware replacement rule, these results indicate that RoMeRL&#x27;s improvements cannot be
+explainedbycapacitycontrolalone.Instead,theysupporttheconclusionthatitsfactorizedsemantic-
+coordinate state provides an additional benefit by concentrating utility feedback on a compact and
+consistently updated representation.</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>

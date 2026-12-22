@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Assessment inconclusive</p>
           <h1>Evidence-Guided Scientific Agents for Molecular Photophysics</h1>
           <p class="hero-copy">Kuo-cheng Wu, Zexin Wei, Zijie Qiu, Tan Lee, Shuquan Ye, Zhihui Wang</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,185 @@
             <p>LLM agents are increasingly used to explain molecular behavior, but they are typically judged on whether their predictions match reference answers, not on whether their evidence supports them. We study this gap in molecular photophysics, where multiple mechanisms often coexist and a structural motif can make a mecha...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Assessment inconclusive</h2>
+      <p>The work addresses a real gap in evaluating scientific agent explanations rather than pure answer recovery, provides comprehensive implementation details and prompts, validates its evaluation judge with human concordance tests, and offers sound empirical ablation analyses.</p>
+      <p>The manuscript explicitly addresses its SMILES-only boundary conditions, the small benchmark size (120 cases), and reliance on an LLM judge (DeepSeek-V4-Flash) which shares backbone identity with evaluated models, corroborating that judge with human re-scoring.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-22T04:29:49.279156+00:00.</p>
+        <p>Coverage: 105559 of 105559 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>LLM agents are increasingly used to explain molecular behavior, but they are typically judged on
+whether their predictions match reference answers, not on whether their evidence supports them. We
+study this gap in molecular photophysics, where multiple mechanisms often coexist and a structural
+motif can make a mechanism plausible without establishing it. We introducePhotoMechBench, 120
+human-verified cases in which a system receives only a SMILES string, ranks three of 11 mechanism
+families, and justifies each with evidence. Mechanism recovery is scored against source-reported
+annotations, evidence support with mechanism-specific criteria (MechRubric), and both jointly with
+ES-nDCG@3. Neither chemistry-specialized models nor tool-augmented LLMs reliably outperform
+direct reasoning. We proposeMechCAL, a planner-centered multi-agent loop that targets evidence
+gaps, collects structural and </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>therefore treats the problem as ranking plausible mechanisms and evaluating their evidence,
+rather than inferring one unique mechanism from SMILES.
+To formulate the above problem as a reproducible evaluation challenge, we proposePhotoMechBench. It contains 120
+cases from recent primary studies in molecular photophysics and covers 11 mechanism families. Approximately 87%
+of the cases include multiple mechanisms and multiple types of evidence, which is common in real-world research. To
+construct reliable reference annotations, we design a pipeline that combines LLM-assisted extraction with expert review.
+These reference annotations record the mechanisms reported in the source papers.
+At inference time, the verified SMILES is the only case-specific input; the molecular name, source paper, and
+experimental measurements are unavailable. Based on this input, the system ranks three distinct </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>mechanisms and, for
+each, reports supporting evidence, limitations of that evidence, and additional validation needs. PhotoMechBench
+then evaluates two complementary aspects. Reference annotations measure whether the ranking recovers mechanisms
+reported in the source papers. MechRubric separately rates the submitted evidence as &quot;sufficient,&quot; &quot;partial,&quot; or
+&quot;insufficient&quot; using criteria tailored to each mechanism. This distinction matters because different mechanisms require
+different forms of evidence. Finally, ES-nDCG@3 combines reference relevance with the MechRubric rating at
+each rank, with greater weight placed on mechanisms near the top. A high score therefore requires both an accurate
+mechanism order and strong evidence support.
+We evaluate direct LLM reasoning, specialized chemistry models, and general and chemistry agent systems. These
+baselines do not perform satisfactorily on </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Each PhotoMechBench case is constructed from one molecule and its corresponding source paper. Construction
+produces two evaluation components: a verified SMILES string and a hidden set of source-reported mechanism
+annotations. Annotation uses a fixed pool of 11 mechanism families from the molecular photophysics literature.
+The pool spans restricted motion, molecular environment, charge transfer, aggregate interactions, and excited-state
+pathways [Leung et al., 2014, Crespo-Otero et al., 2019, Grabowski et al., 2003, Hestand and Spano, 2018]. The family
+list was fixed before candidate discovery, and the families are not mutually exclusive.
+The construction pipeline first used GPT-5.5 [OpenAI, 2026] to assist with structured extraction and annotation drafting,
+but its outputs were treated only as proposals. Two human reviewers then made all final decisions. One is a PhD
+researcher in </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Evidence-Guided Scientific AgentsA PREPRINT
+Evidence Support.We use MechRubric to assess how well the submitted evidence supports each predicted mechanism.
+An LLM first drafted literature-based criteria for each mechanism family. The same two human reviewers checked the
+cited sources and refined these criteria. The final rubric was fixed before evaluation and contains no case-level answers.
+Following established LLM-as-a-Judge frameworks [Zheng et al., 2023, Liu et al., 2023], we use an LLM judge to
+apply MechRubric to each prediction. The three predictions are evaluated independently. For each prediction, the judge
+receives the submitted prediction, consisting of the predicted mechanism, the submitted evidence, and the system&#x27;s
+self-reported confidence, support strength, and claim status, together with the MechRubric criteria for that mechanism.
+It determines whether the evidence </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>relevance, ranking, and
+evidence support. It extends nDCG [Järvelin and Kekäläinen, 2002] by weighting each reference gain with its evidence
+score:
+ES-nDCG@3 = 1IDCG@3
+3∑︂
+j=1
+g( ˆmj)ej
+log2(j+ 1),(1)
+where g( ˆmj) is the hidden-reference gain of prediction ˆmj, and ej is its evidence score. IDCG@3 is the maximum
+discounted gain under an ideal reference ranking. An unmatched mechanism has g( ˆmj) = 0. A high score therefore
+requires source-reported mechanisms near the top and evidence that supports them. All metrics are computed per case
+and then averaged over the benchmark.</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>MECHCAL assigns different roles and decision rights to its agents. The Planner is the only agent authorized to
+synthesize the recorded evidence into mechanism priorities and determine their order. The Reviewer, evidence workers,
+and Support Auditor provide bounded inputs or feedback. None of them can create or change the ranking.
+The Reviewer looks for gaps in mechanism and evidence coverage and summarizes them in a coverage memo. In the
+first round, it considers only the verified SMILES and the full pool of 11 mechanisms. In later rounds, it also examines
+the shared Evidence Record and the current portfolio. The Planner uses the resulting memo to select the Macro route,
+the Microscopic route, or both. The first round collects evidence without producing a mechanism ranking.
+The Macro Evidence Worker uses RDKit [Landrum et al., 2015] to analyze molecular structure, </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The first Planner update initializes priorities with a deterministic reducer that maps each recorded evidence item to the
+mechanisms it can inform. Later updates rebuild the ranking from the verified SMILES, Evidence Record, coverage
+memo, and audit feedback. Previous ordinal positions are withheld so that the Planner reconstructs the ranking rather
+than adjusting the earlier order. The Support Auditor verifies cited findings against the Evidence Record and checks for
+proxy overreach, missing boundaries, conflicts, and unsupported claims. It assigns Sufficient, Partial, or Insufficient
+support and returns feedback, but cannot add evidence or change the mechanism order. A deterministic Claim Gate maps
+5</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Loop
+Next round: unresolved evidence gaps
+Val: Required
+Sup: Partial
+Cl: Supported
+Val: ---
+Sup: Sufficient
+Claim Gate
+Set claimstatus
+Set validationneeds
+Figure 2: Overview of MECHCAL. Each round reviews coverage, collects evidence through one or both routes, updates
+the ranking, audits its support, and applies the stopping rule. The latest audited portfolio forms the Top-Koutput.
+Sufficient to Supported, Partial to Qualified with further validation, and Insufficient to Hypothesis or Underdetermined.
+These claim states do not affect the ranking. This internal audit is independent of MechRubric, which is used only by
+the external judge after inference.
+Rather than ending after a single audit, the loop runs for at least five and at most thirty rounds. R001 counts toward
+the five-round minimum even though it collects evidence without producing a mechanism ranking. Starting at R005,
+the </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>tools as MECHCAL. Tool-augmented LLM and adapted ChemGraph are
+limited to 30 tool actions per case, whereas MECHCAL is bounded by its 30-round budget and may terminate earlier
+under the stopping rule described above. Per-case resource usage is reported in the appendix.
+We use DeepSeek-V4-Flash as the fixed judge for all systems. Because LLM judges may exhibit systematic bi-
+ases [Zheng et al., 2023], we restrict the information provided to the judge. For each prediction, the judge receives the
+predicted mechanism, the submitted evidence, the system&#x27;s self-reported confidence, support strength, and claim status,
+and the relevant MechRubric criteria. It cannot see the source paper, hidden reference, or method identity. Because the
+self-reported fields remain visible, the judge prompt explicitly states that cautious boundary statements and proposed
+validation do not count as evidence. To </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>assess the reliability of this evaluation, human reviewers independently re-scored
+all three predictions for 30 of the 120 cases (90 judgments) using the same MechRubric criteria; human and judge
+scores agreed on 85% of these judgments (see appendix).
+Except for Chem-R-8B, all model inferences use official APIs provided by their respective developers. Chem-R-8B is
+evaluated using its released checkpoint. Following the recommended configuration for the Intern-S1 series, we set the
+temperature to 0.7 and top-p to 1.0. For all other models, both the temperature and top-p are set to 1.0. Exact model
+identifiers, prompts, retry rules, and execution settings are provided in the appendix.</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 1 compares the three core frameworks across general-purpose backbones. Tool-augmented LLM does not
+consistently improve over direct inference and sometimes lowers mechanism recovery. In contrast, MECHCAL
+improves Recall@3 by 31.1%–44.4% and ES-nDCG@3 by 40.4%–77.8% relative to Direct LLM. These gains remain
+consistent across all three backbones. Support@Top1 varies by model, but MECHCAL achieves the highest ES-
+7</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Evidence-Guided Scientific AgentsA PREPRINT
+Backbone / Prior Inference Framework Top-1 Primary↑Recall@3↑ES-nDCG@3↑Support@Top1↑
+Rule prior CommonPrior@3 0.333 0.466 0.000 0.000
+DeepSeek-V4-Flash Direct LLM 0.383 0.448 0.162 0.800
+Tool-augmented LLM 0.333 0.414 0.165 0.625
+MECHCAL0.425 0.647 0.288 0.867
+DeepSeek-V4-Pro Direct LLM 0.417 0.451 0.1850.858
+Tool-augmented LLM 0.350 0.441 0.195 0.792
+MECHCAL0.425 0.647 0.2790.808
+GPT-5.5 High Direct LLM 0.433 0.517 0.223 0.858
+Tool-augmented LLM 0.425 0.508 0.222 0.825
+MECHCAL0.458 0.678 0.313 0.975
+Table 1: Core framework comparison across general-purpose backbones. CommonPrior@3 is included as a backbone-
+free reference. Bold denotes the best result within each backbone.
+Backbone / Model Inference System Top-1 Primary↑Recall@3↑ES-nDCG@3↑Support@Top1↑
+(a) Specialized models under direct inference
+Chem-R-8B Direct inference 0.333 0.298 0.001 </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>0.000
+Intern-S1-mini Direct inference 0.225 0.365 0.054 0.283
+Intern-S1 Direct inference0.400 0.4340.118 0.525
+Intern-S1-Pro Direct inference 0.367 0.3960.157 0.742
+(b) External agent systems
+DeepSeek-V4-Flash Adapted ChemGraph 0.383 0.434 0.222 0.808
+MECHCAL0.425 0.647 0.288 0.867
+GPT-5.5 High Adapted ChemGraph 0.375 0.490 0.2460.975
+Codex0.508 0.6890.293 0.867
+MECHCAL 0.458 0.6780.313 0.975
+Table 2: Comparison with specialized models and external agent systems. Panel (a) evaluates specialized models under
+direct inference. Panel (b) compares external agent systems; the MECHCAL rows reproduce the corresponding results
+from Table 1. Bold denotes the best specialized model in Panel (a) or the best result within each backbone group in
+Panel (b), including ties.
+nDCG@3 in every backbone group. Thus, tool access alone does not account for the improvement. The rule-based
+CommonPrior@3 </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 3 isolates the main parts of the MECHCAL workflow. Running both evidence workers once improves coverage,
+but the Parallel-Worker Summary reaches only 0.128 ES-nDCG@3. A Planner without iterative feedback is also
+insufficient. Removing feedback reduces ES-nDCG@3 from 0.288 to 0.042 and Support@Top1 from 0.867 to 0.317.
+These drops identify iterative revisitation as a major contributor to the full workflow.
+8</blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Evidence-Guided Scientific AgentsA PREPRINT
+The two routes are complementary. The Microscopic-only variant achieves higher Recall@3 (0.472), whereas the
+Macro-only variant obtains higher ES-nDCG@3 and Support@Top1. Combining both routes with iterative planning
+performs best across all four metrics, outperforming either route and one-pass aggregation.
+Workflow Configuration Performance
+Method Macro Micro Planner Iteration T1-P↑R@3↑ES-N@3↑S@1↑
+Parallel-Worker Summary✓ ✓– – 0.275 0.481 0.128 0.600
+MECHCAL w/o Iterative Feedback✓ ✓ ✓– 0.333 0.416 0.042 0.317
+MECHCAL w/o Macro –✓ ✓ ✓0.208 0.472 0.127 0.675
+MECHCAL w/o Microscopic✓–✓ ✓0.317 0.432 0.181 0.825
+Full MECHCAL✓ ✓ ✓ ✓0.425 0.647 0.288 0.867
+Table 3: Workflow ablation using DeepSeek-V4-Flash. Checkmarks denote available components or evidence routes.
+Iteration refers to repeated evidence collection and ranking updates rather than the </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Evidence-Guided Scientific AgentsA PREPRINT
+interpretations under a SMILES-only protocol, not mechanistic proof. Evidence support is scored by a single LLM
+judge, DeepSeek-V4-Flash, which is also one of the evaluated backbones and the backbone of all ablations; although
+human re-scoring agreed with the judge on 85% of sampled judgments, self-preference bias cannot be ruled out. Future
+work will add condition-specific inputs, expand the mechanism space and human validation, and verify computational
+claims directly against tool artifacts.</blockquote></details></li><li><strong>Contribution clarity — page 21</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Two human reviewers participated in the review. One is a PhD researcher in computer science. The other is a PhD
+researcher in materials physics. The review was conducted over approximately two months. Approximately 30 of the
+120 cases were first used to calibrate the review protocol. This calibration aligned the mechanism-family boundaries
+and the definitions ofprimary,co-primary, andsecondary. The resulting annotation guideline was fixed before the full
+independent review.
+The two reviewers then examined all 120 cases independently. They checked each verified SMILES against the
+molecular identity reported in the source paper. They checked each evidence unit against its cited source passage. They
+checked the mechanism-family mapping for each interpretation. They also checked the role assigned to each supported
+mechanism. Model-generated annotations were treated only as proposals.
+The </blockquote></details></li><li><strong>Contribution clarity — page 25</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We evaluated the reliability of the LLM judge on 30 of the 120 benchmark cases, corresponding to 25% case coverage.
+Human reviewers independently reassessed all three mechanism predictions for each selected case using the same
+MechRubric criteria and the same 0/0.5/1 evidence-support scale, resulting in 90 prediction-level judgments. The
+human assessments and LLM judge scores agreed on 85% of these judgments. This result provides an empirical check
+on the use of the LLM judge for benchmark-scale evidence evaluation.
+C MECHCAL Implementation Details
+The main text describes the workflow and agent roles. This section provides only the prompt templates, stopping
+conditions, and execution settings required for reproducibility.</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +251,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>
@@ -98,7 +267,7 @@
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Provenance</p>
-            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-12-18</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-21 11:17:25</li><li>Last seen by Paper Scout: 2026-12-21 11:20:55</li></ul>
+            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-12-18</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-21 11:17:25</li><li>Last seen by Paper Scout: 2026-12-22 04:10:09</li></ul>
             <ul><li>arXiv: 2612.31142</li><li>arXiv IDs: 2612.31142</li></ul>
           </section>
           <section class="detail-panel">

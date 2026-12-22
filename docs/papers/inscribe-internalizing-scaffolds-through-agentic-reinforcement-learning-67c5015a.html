@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>InScribe: Internalizing Scaffolds through Agentic Reinforcement Learning</h1>
           <p class="hero-copy">Chunyu Sun, Jiahao Zhang, Yuchen Cao, Bowei Zeng, Siyi Li</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,326 @@
             <p>Reinforcement learning with verifiable rewards trains coding and terminal agents from expensive rollouts, yet a task on which every rollout fails yields no group-relative solver signal and is discarded. Such failures need not mark the model&#x27;s limits: with the weights frozen, different harnesses--the programs that or...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The work presents a clear, well-supported conceptual and empirical contribution addressing the zero-reward exploration bottleneck in agentic RL. The study provides exhaustive ablation controls, rigorous multi-run benchmark evaluations, and thorough implementation details in the appendices.</p>
+      <p>The manuscript acknowledges that under the default stock harness InScribe still lags behind running a base model under superior hand-written harnesses like Terminus2, and notes the compute-intensive asynchronous training footprint required for multi-rollout cohorts.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-22T04:33:24.379276+00:00.</p>
+        <p>Coverage: 85780 of 85780 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Reinforcement learning with verifiable rewards trains coding and terminal agents from expensive
+rollouts, yet a task on which every rollout fails yields no group-relative solver signal and is discarded.
+Such failures need not mark the model&#x27;s limits: with the weights frozen, different harnesses—the
+programs that organize the agent&#x27;s planning, tool use, and verification—recover a substantial share
+of them, and a short teacher diagnosis of the failed attempts recovers more of the remainder. Can
+these gains outlast the support that made them possible? We treat harnesses and hints as scaffolds:
+supports put up during training and taken down once the policy has learned what they made
+reachable. InScribe is a two-stage on-policy RL recipe for internalizing the benefits of both. In
+Stage I the policy writes its own harness before each task, so that choosing how to work becomes
+one of its </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>actions; each harness is used once and discarded. In Stage II, training continues on
+the tasks that a Stage-I probe leaves unsolved under both the stock harness and sampled rewrites,
+keeping harness generation and adding a verifier-informed teacher diagnosis as context rather than
+as a prediction target. Main evaluations run under fixed harnesses, with no generated harness and
+no teacher hint. A 9B student trained this way outperforms Stock RL by 7.49 percentage points on
+Terminal-Bench 2.0 and 6.74 on SWE-bench Verified. Its scores are 10.1 and 11.0 points above
+those of its base model, respectively. The gains hold under harnesses it never trained with and
+transfer to function-calling and interactive-agent benchmarks it never saw. Through scaffolded
+training, the policy learns to use harnesses more effectively and retains that ability in its weights.</blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>actions. Each rewrite is used once and discarded. As the policy
+learns to write harnesses, it also learns to use them more effectively, for example by interpreting tool
+feedback to choose its next action. We useinternalizationfor this learned ability when it carries over to
+fixed harnesses without generation or teacher hints. Stage II continues from the Stage-I checkpoint on the
+tasks left unsolved by a probe under both the stock harness and sampled rewrites. Harness generation
+continues, while each task is presented with and without a fixed, verifier-informed teacher diagnosis, used
+as context rather than as a prediction target.
+Our contributions are the recipe and three findings about it.
+• InScribe, a two-stage on-policy RL recipe that uses harnesses and hints as training-time scaffolds;
+main evaluations use fixed harnesses with neither scaffold present (Section 3).
+• The gains live </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>in the weights.A 9B student gains 10.12 points on Terminal-Bench 2.0 and 11.00 on
+SWE-bench Verified over its base model; the improvement holds under three fixed harnesses, two
+of them never used in training, and transfers to function-calling and interactive-agent benchmarks
+(Sections 4.2 and 4.3).
+• Harness evolution is worth more than longer training.Letting the policy write its harness beats
+stock-harness RL with fewer updates, and Stage I learns harnesses that are executable and, by
+mid-training, better than the default (Sections 4.4 and 4.5).
+• Diagnoses unlock the all-failure tasks.Continuing RL on the residual tasks without diagnoses
+leaves the policy where Stage I left it; the same tasks with diagnoses raise it further, and this stage
+is most effective after harness evolution rather than from the base model or after stock-harness RL
+(Section 4.4).</blockquote></details></li><li><strong>Contribution clarity — pages 3–4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>InScribe trains one policy, πθ , through two stages of on-policy RL (Figure 2). Throughout, an attempt at
+a task is made by anagent configuration a= (πθ ,S,h) : the policy, the harness S it runs under, and any
+guidance h placed in its context. Stage I (Section 3.2) lets the policy write S: each rollout rewrites a fixed
+default harness for its task, executes under the result, and is credited separately for the rewrite and for
+the solution. Stage II (Section 3.3) also lets a teacher write h for the tasks that still fail under the stock
+harness and the harnesses sampled in a probe. Both scaffolds are removed once training ends: in the main
+evaluations the configuration is (πθ ,S eval,/ 0), with Seval a fixed benchmark harness, so whatever the two
+stages taught must be carried byπ θ alone.
+3
+Stage I  Harness evolution RL
+Stage II  Residual hint curriculum RL
+Stock anchor Solve Verifier </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Baseline
+8 candidates
+Student
+policy
+Generate harness
+Execute &amp;
+verify
+RL update
+Update weights
+Continue Stage-I weights
+Stage-I
+weights
+Probe
+Unsolved
+in probe
+Clean (x)
+Hinted (x, h)
+RL update
+Failed trace +
+private verifier Fixed teacher
+diagnosis
+Figure 2. Training mechanics.Stage I uses one loss-masked stock anchor and eight candidates that adapt the fixed
+default for the current rollout. The RL update changes policy weights, not a persistent harness. Stage II uses the
+2,500 residual tasks, each present as a clean record and as a record with a fixed teacher diagnosis, shuffled 1:1. The
+teacher produces each diagnosis from the student&#x27;s failed traces and the training task&#x27;s private verifier script.</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Tasks x∼D live in executable environments. An attempt under configuration a ends with a verifier
+verdict Y(x;a,ξ)∈ {0,1}, where ξ collects sampling and environment randomness. Episodes that fail
+for infrastructure reasons—a sandbox that does not start, a verifier that does not run—are excluded from
+every reward statistic below; an invalid attempt is not a zero.
+The unit of training is acohort: G+1 rollouts of one task under one policy version, sharing the verifier,
+environment, sampling temperature, and token budget. Slot 0 runs the stock harness S0 and yields the
+anchor reward r0; slots 1, . . . ,Geach run a candidate configuration and yield rewardsr1, . . . ,rG. Candidates
+use policy-written harnesses in both stages, with or without a teacher diagnosis in Stage II. The cohort
+shape and the credit rules of Section 3.2 remain unchanged.
+Group-relative methods learn from disagreement </blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Three choices realize Stage I: the harness is a program the policy writes and then executes under; every
+cohort carries a stock anchor that did no rewriting; and writing and solving are credited separately.
+The harness as a policy action.Each candidate starts from the stock harness S0, the TMax Bash-agent
+control program [2], which fixes six concerns: planning, tool use, context retention, verification, recovery,
+and termination. Before touching the environment, the policy receives the task, the stock specification, and
+4
+its schema, and writes a task-conditioned replacement Si as one JSON object covering the same concerns
+(Appendix C.1). It sees no reference solution, verifier output, or history from other episodes. The runtime
+validates Si, hashes it, and loads it; it enforces the tool, loop, and context fields and renders the remaining
+fields into the solver&#x27;s system prompt. The hash </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>fixes the candidate&#x27;s status:EXECUTEDif a valid harness
+other than S0 ran,CLONEif the policy returned S0 exactly,FALLBACKif its object failed validation twice
+and S0 ran instead. The harness is discarded when the rollout ends; what persists is the policy that wrote it.
+The stock anchor.Slot 0 executes S0 and is excluded from the loss: it is the baseline a rewrite is
+judged against, not a behavior being trained. We use G=8 candidates, six directed rewrites and two free
+rewrites, with the direction the only difference in their prompts; directed slots spread the rewrites across
+the concerns, free slots let the policy change what it judges most relevant, and any slot may return S0
+when a change is not warranted.
+Credit for writing and for solving.The solver channel uses the verifier reward ri. The harness channel
+scores an executed rewrite against the stock anchor and penalizes invalid </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>generation:
+δi =1[status i =EXECUTED] (r i −r 0)−λ1[status i =FALLBACK],(2)
+so a clone scores 0, a fallback −λ, and for λ&gt;0 an unparseable harness can never silently buy the default.
+Candidate i&#x27;s tokens split into harness tokens Hi from the writing turn and solver tokens Ei from the
+solving turns (H0 =/ 0). Candidates share the task and verifier across generation prompts and executed
+harnesses. Each channel is centered within theGcandidates without variance normalization [47],
+Asoli =r i − 1G G∑j=1 r j,A hari =δ i − 1G G∑j=1 δ j,(3)
+each token takes its channel&#x27;s advantage, Ai,t = 1[t∈E i]A soli + 1[t∈H i]A hari , and enters the PPO
+clipped surrogate [48] ℓi,t(A) =min{ρi,tA,clip(ρ i,t,1−ε,1+ε)A} with importance ratio ρi,t =π θ (yi,t |
+ci,t)/πθold(yi,t |c i,t). Here yi,t is the sampled token andci,t its autoregressive context, including the assigned
+prompt during harness generation and </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the executed harness during solving. The objective normalizes each
+channel by its token count and weights the harness channel byβ,
+LI(θ) =− 1Zsol G∑i=1 ∑t∈Ei ℓi,t(︁Asoli )︁ − βZhar G∑i=1 ∑t∈Hi ℓi,t(︁Ahari )︁ ,(4)
+with Zsol = ∑i |Ei|, Zhar = ∑i |Hi|, β=0.1 , and λ=0.05 (Appendix B.2), so the balance between channels
+does not depend on harness length.
+Where the split matters.When every candidate isEXECUTED, centering cancels r0 and Ahari =A soli
+(Appendix C.3); since almost every candidate executes as training progresses (Figure 3), the anchor
+and penalty act mainly while harnesses are forming and recede afterward. When every reward is zero,
+Equation (1) empties the solver channel and only status differences remain: such a cohort teaches the
+policy to write valid harnesses and nothing about solving the task. Stage II is built for these tasks.</blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Stage II changes what the policy trains on, not how it trains. The cohort, the status labels, and the credit
+rules of Section 3.2 are used unchanged; what changes is the task set and the context. Three choices
+realize the stage: the tasks are only those Stage I still fails; the guidance is a fixed diagnosis from a teacher
+that can see the verifier; and every hinted task is paired with an unhinted copy of itself.
+5
+Selecting residual tasks.We freeze the end-of-Stage-I checkpoint θI and probe every training task
+with one Stage-I cohort—the stock anchor and eight harness-writing candidates, no hints—recording the
+anchor reward r0(x;θ I) and candidate rewards ri(x;θ I), i=1, . . . ,G. A task enters the residual pool only
+if all nine outcomes are infrastructure-valid and zero,
+F1 ={x∈D train :r i(x;θ I) =0 for alli=0, . . . ,G}.(5)
+These are the tasks that neither the default harness nor any </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>sampled rewrite solves, so the probe found
+no solver contrast on them and, since nearly every candidate now executes, little harness contrast either
+(Section 3.2). The probe&#x27;s failed attempts are kept as evidence for the teacher (Appendix D.1). Training
+resumes from θII,0 =θ I with a lower learning rate and every other setting unchanged (Appendix B.2), and
+each candidate again starts fromS 0.
+The diagnosis as context.For each x∈F 1 the teacher πT, DeepSeek-V4-Flash [49], receives the task
+instruction, a compressed record of the probe&#x27;s failed attempts, and the private verifier script for that
+training task as privileged information (Appendix D.3). It returns one short diagnosis hx—a concept-level
+diagnosis, evidence the student overlooked, a next direction, and an observable self-check—without
+executing the task or seeing a reference solution. The student receives only the diagnosis; </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the teacher
+prompt prohibits verifier-only details, including test paths, test names, and expected values (Appendix D.4
+gives two diagnoses verbatim). Each hx is generated once, fixed for the stage, and placed in the student&#x27;s
+context before it writes its harness, so it can shape the rewrite and the solution alike. It is loss-masked: the
+policy is never trained to reproduce it.
+Pairing clean and hinted records.Every residual task contributes two records, a clean one (x,/ 0)and
+a hinted one (x,h x), identical in task, image, verifier, tools, and limits; the records are shuffled in a 1:1
+mixture with no other replay. Hinted records guide exploration; clean records train the same policy to
+solve the task without that guidance. Transfer runs through the shared weights: a success under hx updates
+the same policy that the clean record of x then tests without hx, and the clean cohort has </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>nonzero solver
+advantages only when its candidate rewards differ. This is why the diagnosis can stay context rather than
+become a target—what the policy keeps is not the text of the hint but the behavior that earned reward with
+it. Each record forms its own cohort of one stock anchor and eight candidates, with advantages centered
+inside that cohort and never across the clean and hinted arms. Writing a∈ {clean,hinted}with hclean =/ 0
+andh hinted =h x, the curriculum and objective are
+µII = 12 D cleanF1 + 12 D hintedF1 ,L II(θ) =E(x,ha)∼µII [LI(θ;x,h a)],(6)
+with Equations (2)–(4) applied within each cohort. Every verifier-scored candidate in an admitted cohort
+enters the update, failures included; only the anchor and the non-policy context are masked. Stage II is
+therefore continued on-policy RL rather than fine-tuning on filtered successes, and the teacher is called
+only on the frozen </blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We train Qwen3.5-9B [50] with TMax&#x27;s default Bash harness on executable tasks from the TMax and
+R2E-Gym-Subset sources [ 2, 4]. The Stage-I probe admits 2,500 of the 10,000 training tasks to the
+6
+residual pool, so Stage II trains on 5,000 records. Table 1 summarizes the two stages; the training pool is
+deduplicated against the two primary evaluation benchmarks. Appendix B.4 describes the asynchronous
+system that makes nine-rollout cohorts practical.
+Table 1. Training setup.Both stages train the same student; Stage II uses fixed, verifier-informed DeepSeek-V4-
+Flash diagnoses.
+Stage I Stage II
+Initialization Base Qwen3.5-9B End-of-Stage-I checkpoint
+Tasks 10,000-task training pool 2,500 residual tasks from Stage I
+Curriculum Harness adaptation Clean/hinted records, 1:1; no replay
+Updates 200 100 additional
+Our primary evaluations use Terminal-Bench 2.0 under Terminus2 [7] and SWE-bench </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Verified under
+OpenHands [8, 46]. Broader evaluations cover terminal tasks, code generation, function calling, and
+interactive agents (Appendix B.1). Evaluation removes generated harnesses and hints. Scores are mean ±
+sample standard deviation over three evaluation runs; reported gaps are differences between displayed
+means.
+Five control paths isolate continued training, harness adaptation, and teacher guidance; hint RL below
+means continued RL with the diagnoses in context. Stock-harness RL matches the full recipe&#x27;s 300
+updates; the no-hint continuation matches Stage II while replacing each diagnosis with a clean copy. Full
+control definitions and checkpoint-specific residual selection appear in Appendix B.2, with the training
+settings in Table 8 and the run footprint in Table 9.</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 2 compares the base model, the released TMax-9B checkpoint (itself trained from Qwen3.5-9B
+with the TMax recipe), the Stage-I checkpoint, and InScribe across ten benchmarks, all under fixed
+evaluation harnesses without hints or generated harnesses. All InScribe entries come from the same
+Stage-II checkpoint. On the two main benchmarks InScribe reaches 31.09% on Terminal-Bench 2.0 and
+60.67% on SWE-bench Verified, 10.12 and 11.00 points above the base model and 4.87 and 2.20 above
+Stage I.
+Gains across the two stages.The two stages leave different footprints. Stage I lifts the three terminal
+and repair benchmarks that resemble its training pool: it exceeds the released TMax-9B by 3.37 points
+on Terminal-Bench, 4.40 on SWE-bench Verified, and 2.55 on TBLite. Stage I also improves on the
+base model on BFCL-v3. Stage II improves 9 of the 10 scores relative to Stage I. It adds 5.14 </blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>If harness training left its benefit in the generated harness, taking that harness away would remove the
+benefit.Internalizationmeans the policy learns to use harnesses more effectively as it learns to write them.
+Table 3 compares checkpoints under the same fixed harness, without generation or teacher hints, to test
+transfer. Generated evaluates each checkpoint with a harness it writes at inference.
+7
+Table 2. Agent and code benchmark results.Mean scores (%, higher is better) over three evaluation runs, reported
+as mean ± standard deviation. All models are 9B. TB2: Terminal-Bench 2.0; SWE-V: SWE-bench Verified; TBLite:
+OpenThoughts-TBLite; LCB: LiveCodeBench. Bold marks the largest mean per column. All InScribe entries use
+the same checkpoint. All entries use fixed evaluation harnesses, with harness generation and teacher hints disabled.
+(a) Terminal, software engineering, and code </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>generation
+Model / method TB2 SWE-V TBLite LCB-v6
+Qwen3.5-9B 20.97±1.72 49.67±1.72 43.53±1.40 49.93±0.46
+TMax-9B 22.85±1.30 54.07±0.81 57.37±1.44 50.66±0.58
+Stage I 26.22±1.30 58.47±1.70 59.92±1.41 49.15±0.17
+InScribe (Stage II)31.09±1.2960.67±1.7262.61±1.4254.29±1.73
+(b) Function calling and interactive agents
+BFCL
+Model / method v1 v2 v3
+Qwen3.5-9B 83.19±0.69 79.55±0.28 31.79±2.15
+TMax-9B 81.92±0.72 78.11±0.71 51.34±0.32
+Stage I83.50±0.48 79.09±0.49 47.96±1.73
+InScribe (Stage II) 82.69±0.4880.41±0.3253.04±1.40
+τ2-Bench
+Model / method Airline Retail Telecom
+Qwen3.5-9B 46.00±2.00 44.74±2.32 81.87±0.51
+TMax-9B 55.33±3.05 57.02±3.04 77.49±1.83
+Stage I 52.67±3.05 53.51±1.52 79.82±1.52
+InScribe (Stage II)68.67±3.0559.65±3.5185.20±1.63
+The ordering holds under fixed harnesses.Under each fixed harness, the means rise from stock-
+harness RL to Stock-started Stage I to InScribe. Under Terminus2 </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>and OpenHands, programs it never saw
+in training, InScribe leads stock-harness RL by 7.49 and 5.62 points. Under Stock, the gains over Stock
+RL are 1.49 points for Stage I and 2.62 for InScribe, with a modest additional gain of 1.13 points from
+Stage I to InScribe.
+Table 3. Policy performance across evaluation harnesses on TB2.Mean scores (%, higher is better) over three
+evaluation runs, reported as mean ± standard deviation, as in Table 2. No teacher hints are supplied. Stock denotes
+the fixed default; Generated denotes a rollout-local adaptation of it. The Stage I only checkpoint starts from Stock
+Bash. Dashes mark unmeasured settings. Terminus2 scores for the base and released TMax-9B checkpoints are
+from Table 2. For Stock RL, Stage I only, and InScribe, Terminus2 statistics are reused from Table 4. Bold marks
+the largest mean per column.
+Checkpoint Stock Generated Terminus2 </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 4 tests whether harness evolution beats longer stock-harness RL and whether hint RL benefits from
+it. Section 4.1 and Appendix B.2 define the controls.
+Harness evolution beats more of the same training.Our stock-harness RL run closely matches
+released TMax-9B. With 100 fewer updates, Stage I improves on this baseline by 2.62 points on TB2 and
+4.54 on SWE-V . At the same 300-update budget, InScribe widens these gains to 7.49 and 6.74 points.
+Table 4. Stage-level ablations.Evaluation uses fixed benchmark harnesses without hints; reporting follows Table 2.
+C and D are matched Stage-I continuations without and with diagnoses, respectively. Training budgets and control
+definitions are in Appendix B.2.
+Training path TB2 SWE-V
+Stock RL 23.60±1.13 53.93±1.30
+Stage I only 26.22±1.30 58.47±1.70
+Stock RL→hint 24.72±1.12 53.00±1.44
+Base→hint 25.09±1.29 52.53±1.55
+Stage I→no hint (C) </blockquote></details></li><li><strong>Contribution clarity — pages 9–10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>25.84±1.13 57.40±1.40
+Stage I→hint (D, InScribe) 31.09±1.2960.67±1.72
+9
+Practice without new experience does not help.Control C continues from the Stage-I checkpoint
+on the same record sequence as D, with every diagnosis removed. One hundred further updates yield
+25.84% and 57.40%, near Stage I&#x27;s 26.22% and 58.47%. D, on the same tasks in the same order with the
+diagnoses visible, reaches 31.09% and 60.67%, 5.25 and 3.27 points above C; since the two differ only in
+whether the diagnosis is visible, that gap is attributable to the diagnoses. The credit rules of Section 3
+predict as much: residual tasks were selected because every rollout failed at θI, so their clean cohorts
+are predominantly all-zero and carry little solver signal, whereas a diagnosis can restore within-cohort
+contrast when some candidates succeed and others fail.
+Teacher verifier access and distillation.We reran Stage II </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>from the same Stage-I checkpoint with D&#x27;s
+setup. The teacher saw only the task description and failed traces, and the original verifier still supplied
+rewards. Without verifier access, means fell by 0.75 points on TB2 and 1.00 on SWE-V but stayed above
+C (Table 5). For on-policy distillation (OPD), Qwen3.5-27B supervises tokens on the student&#x27;s own
+rollouts. InScribe uses diagnoses to guide exploration and learns from verifier rewards. With the same
+Stage-I start, InScribe has higher means than this OPD setup on both benchmarks. Appendix D.5 gives
+the comparison scope and standalone diagnostic-teacher scores.
+Table 5. Stage-II diagnosis and distillation controls.Success rate (%), mean ± reported evaluation SD. Students
+run without diagnoses under fixed Terminus2 on TB2 and fixed OpenHands on SWE-V . C and D are from Table 4.
+Stage-II setting TB2 SWE-V
+No diagnoses (C) 25.84±1.13 </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>57.40±1.40
+Diagnoses from teacher without verifier access 30.34±1.12 59.67±0.70
+Diagnoses from teacher with verifier access (D) 31.09±1.29 60.67±1.72
+On-policy distillation from Qwen3.5-27B 28.09±1.12 58.73±0.81
+Harness evolution is the best first stage among those compared.Two paths put hint RL after
+something other than Stage I, each probing the residual pool of its own starting checkpoint. One hundred
+updates of hint RL from the base model reach 25.09% and 52.53%; hint RL after 200 updates of stock-
+harness RL reaches 24.72% and 53.00%. Both improve on the base model but fall 6 to 8 points short
+of the full recipe on each benchmark. The two are within a point of each other, with the Stock RL start
+trailing on TB2 and leading on SWE-V . Both also trail control C, so Stage I without hints already beats
+hint RL from either other start. Among the three first stages compared, harness </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Figure 3 separates harness formation from online utility on the Stage-I training run. Panel (b) shows valid
+non-stock execution becoming prevalent during training: early on, a substantial share of candidates clone
+the stock harness or fall back after an invalid generation, and by the second half of the run essentially
+every candidate executes a harness that passes the schema, validates, and differs from the default.
+In panel (a), the smoothed reward of generated-harness rollouts overtakes the stock anchor around update
+120 and stays above it for the rest of training. Because the anchor and the candidates share the task, policy
+version, and rollout limits within each cohort, this is evidence that the learned adaptations improve online
+reward on the sampled training tasks, not merely that the generated harnesses are executable.
+10</blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(a) Online reward (b) Harness formation
+20-update moving averages · first 200 Stage-I updates
+0 50 100 150 200
+0.45
+0.60
+0.75
+0.90
+Stock Generated
+Stage-I update
+0 50 100 150 200
+0
+25
+50
+75
+100
+Executed Clone
+Fallback
+Stage-I update
+≈120 updates
+Candidate share (%)
+Figure 3. Stage-I training dynamicsover the first 200 updates of the training run. (a) Online reward of
+the stock anchor and of the generated-harness candidates. (b) Share of candidates that execute a valid
+non-stock harness, clone the stock harness, or fall back.</blockquote></details></li><li><strong>Contribution clarity — page 16</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The student is Qwen3.5-9B. Stage I trains for 200 optimizer updates on the 10,000-task pool of Section 4.1;
+Stage II continues from that checkpoint for 100 updates on the residual records of Appendix D. Table 8
+lists the settings. Stage II lowers the learning rate and leaves every other setting unchanged. Stock-harness
+RL uses the same optimizer and batch under the stock harness for 300 updates. Two details of the
+two-channel update of Section 3.2: a cohort is discarded when its harness and solver masks overlap or
+either channel is empty, and the learner recomputes Zsol and Zhar exactly over each padded batch rather
+than approximating them per minibatch.
+The five control paths are defined as follows:
+• Stock-harness RL:300 updates under the stock harness with the same optimizer and batch, without
+harness generation or hints, matching the full recipe&#x27;s total update count.
+•Stock RL→hint </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +392,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>
@@ -98,7 +408,7 @@
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Provenance</p>
-            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-12-18</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-21 11:17:47</li><li>Last seen by Paper Scout: 2026-12-21 11:21:12</li></ul>
+            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-12-18</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-21 11:17:47</li><li>Last seen by Paper Scout: 2026-12-22 04:10:10</li></ul>
             <ul><li>arXiv: 2612.30546</li><li>arXiv IDs: 2612.30546</li></ul>
           </section>
           <section class="detail-panel">

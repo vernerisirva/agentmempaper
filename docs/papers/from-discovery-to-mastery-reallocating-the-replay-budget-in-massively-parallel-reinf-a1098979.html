@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>From Discovery to Mastery: Reallocating the Replay Budget in Massively Parallel Reinforcement Learning</h1>
           <p class="hero-copy">Guozheng Ma, Qi Zhao, Lu Li, Zilin Wang, Pierre-Luc Bacon, Dacheng Tao</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,487 @@
             <p>Massively parallel interaction makes rare successful behavior available for learning, yet discovering these behaviors does not ensure that a policy learns to reproduce them. We identify a discovery-mastery gap: policies learn to reliably reproduce discovered high-quality behaviors only after substantial delays or fa...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The paper identifies a clear limitation in existing off-policy parallel RL pipelines, provides a simple and effective algorithmic solution, and substantiates it through extensive experiments, ablations, and scaling analyses across multiple domains.</p>
+      <p>The work evaluates empirical reinforcement learning benchmarks in physics simulation engines without real-world robot deployment, and investigates episodic tasks with fixed horizon structures.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-22T04:32:13.582401+00:00.</p>
+        <p>Coverage: 63198 of 63198 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Massively parallel interaction makes rare successful behavior available for learning, yet
+discovering these behaviors does not ensure that a policy learns to reproduce them. We
+identify adiscovery–mastery gap: policies learn to reliably reproduce discovered high-quality
+behaviors only after substantial delays or fail to do so within the training budget. We find
+that increasing the replay share of successful experience can accelerate learning and enable
+task success without increasing interaction or update budgets, suggesting that insufficient
+exposure to such experience contributes to this gap. Motivated by these findings, we propose
+return-guided reallocation of the replay budget (REAP), a generic sampling mechanism that
+mixes a base sampling distribution with one proportional to positive centered return-to-go.
+Its return-based scores are computed once from observed rewards when each </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Massively parallel simulation allows reinforcement learning (RL) agents to interact with thou-
+sands of environments on a single GPU [15]. By keeping simulation and learning on the same
+device, these systems have enabled locomotion training in minutes and extended large-scale
+learning to a growing range of manipulation and whole-body control tasks [16, 20, 24, 28].
+Recent off-policy systems pair this throughput with exploration mechanisms that promote di-
+verse and temporally coherent behavior [10, 14, 22]. Together, massive parallelism and these
+exploration machanisms substantially increase the likelihood of discovering successful behavior.
+However, discovering successful behaviors does not guarantee that the learned policy will
+reliably reproduce them. We observe settings in which successful trajectories enter the replay
+buffer while policy performance remains near zero, with </blockquote></details></li><li><strong>Contribution clarity — pages 2–3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>existing budget. To apply this principle across reward settings, we
+seek a signal that captures both successful outcomes and partial progress without requiring
+explicit success labels. The signal should also be simple to maintain when experience arrives
+rapidly and individual transitions receive limited replay. In prioritized experience replay (PER),
+temporal-difference (TD) errors depend on the critic and require repeated evaluation to reflect
+2
+From Discovery to Mastery: Reallocating the Replay Budget in Massively Parallel Reinforcement Learning
+its changing estimates [13, 21]. Observed returns instead record the outcomes of collected
+experience and remain fixed as the critic changes, providing a simple basis for replay allocation.
+We therefore presentreturn-guided reallocation of the replay budget (REAP), a simple im-
+plementation of this allocation principle. REAP mixes a base </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>with four times the default batch size. Effective replay allocation also improves training
+efficiency as the number of parallel environments increases.
+Our key contributions are:
+• We identify adiscovery–mastery gapin massively parallel RL: policies learn to reliably
+reproduce discovered high-quality behaviors only after substantial delays or fail to do so
+within the training budget (Section 2.1).
+• We show that increasing the replay share of successful experience can accelerate learning
+and enable task success under fixed interaction and update budgets (Section 2.2).
+• We introduce REAP, a generic implementation of return-guided replay allocation, and
+demonstrate its benefits across 48 control tasks.</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>10−6 10−4 10−2
+7.32 × 10−4
+6.05 × 10−4
+2.25 × 10−4
+1.42 × 10−4
+6.91 × 10−4
+1.22 × 10−6
+Not observed
+2.30 × 10−3
+0% 50% 100%
+4/10
+2/10
+8/10
+10/10
+2/10
+1/10
+0/10
+10/10
+1 10 100 1k 10k 100k
+Parallel environments, N
+10−4
+10−3
+10−2
+10−1
+1
+Probability /
+success fraction
+Discovery probability
+Success fraction: p = 10−4
+PullCube-v1
+PushCube-v1
+PullCubeTool-v1
+PushT-v1
+LiftPegUpright-v1
+PokeCube-v1
+PlaceSphere-v1
+PickCube-v1
+(A) Rare Successes Before Learning
+Mean success rate Initializations with success
+(B) Parallel Discovery
+Figure2:Discovery at scale.(A) Success rate under
+random-initialized policy over 10 runs. (B) Discovery
+probabilityandexpectedsuccessfractionforafixedpolicy.
+Raresuccessatscale.Massivelyparal-
+lel interaction expands the scale of trial
+and error, allowing an agent to attempt
+a task in thousands of environments si-
+multaneously [15]. Recent off-policy
+methods show that </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>how discovery translates into learning,
+we examine whether exploration can produce successful trajectories, whether successful experi-
+ence is available in replay, and whether the policy learns to reproduce success reliably. Across
+representative sparse- and dense-reward tasks, we track these through stochastic evaluation,
+the fraction of successful episodes represented in replay, and deterministic evaluation, respec-
+tively. We follow FlashSAC training with uniform replay, evaluating the same frozen checkpoints
+both deterministically and with the stochastic action rule used in training. The full protocol is
+provided in Appendix A.
+In tasks that are eventually learned, stochastic evaluation produces successes and successful
+experience is present in replay millions of environment steps before deterministic performance
+improves (Figure 3). This delay occurs across both sparse- and </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>When successful experience is already available in replay, a natural question is whether it
+receives enough opportunities to influence learning. Under uniform sampling, its replay share
+simply matches its fraction of stored transitions. We therefore test whether increasing this share,
+within the existing replay budget, can help the policy turn discovered successes into reliable
+task performance.
+We investigate this question through controlled interventions on the same three tasks inFigure 3,
+where successful experience remains available in replay buffer. We introduce the same interven-
+tion at five checkpoints per task to examine its effect as the policy and the fraction of successful
+experience evolve over training. At each checkpoint, we restore the learner and buffer and
+use the task&#x27;s success signal to draw half of the replay samples uniformly from transitions in
+successful </blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We seek a metric that identifies higher-return experience across tasks while remaining simple to
+maintain. Three considerations guide our choice.∙ General applicability.The score should use
+the task&#x27;s existing rewards to reflect both successful outcomes and partial progress, allowing
+it to guide replay when success labels are unavailable or too coarse to distinguish different
+degrees of progress.∙ Simple maintenance.When transitions arrive rapidly and receive limited
+replay [12], the score should be computed once from observed experience and remain fixed
+as the learner changes. This avoids repeatedly recomputing TD-error priorities as the critic
+changes [13, 21].∙ Richer outcome information.The score should use outcome information
+6
+From Discovery to Mastery: Reallocating the Replay Budget in Massively Parallel Reinforcement Learning
+to identify a broader set of useful transitions, </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>return-to-go
+𝐺′𝑖 =
+𝐿𝑖−1∑︁
+𝑘=0
+𝛾𝑘(︀𝑟𝑖+𝑘−𝑟 ref)︀,(1)
+where 𝛾 is the discount factor. We use the positive part,(𝐺′𝑖)+ = max(𝐺′𝑖,0), as the replay score,
+assigning additional replay only to transitions with positive centered return-to-go. Computed
+once from observed rewards when an episode ends, the score remains fixed as the learner
+changes. We examine alternative outcome signals and score transformations in Section 4.3.</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We combine return-guided sampling with a base sampler to increase replay of above-reference
+outcomes while keeping other experience available for learning.
+Return-guided sampling.We sample transitions in direct proportion to(𝐺′𝑖)+. The buffer
+shown inFigure 5, collected from sparse-reward PullCube at 5M environment steps, illustrates
+why this changes replay allocation. Here, the replay scores equal the return-to-go because
+rewards take values in{0,1} and 𝑟ref = 0. Positive-return transitions constitute only 2.4% of the
+buffer and are therefore rarely sampled under uniform replay. Truncated Geometric Sampling
+(TGS), which emphasizes recent experience [12], samples these transitions more often, but still
+assigns over 90% of its sampling probability to zero-return transitions. Direct return guidance
+instead concentrates sampling on transitions with positive scores.
+Mixing with a base </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>buffer. Positive-return transitions make up only 2.4% of the buffer
+but receive over half of the sampling probability under both REAP variants.
+𝑝base𝑖 the base sampling distribution. REAP samples transition𝑖with probability
+𝑝𝑖 =𝜆 (𝐺′𝑖)+∑︀
+𝑗∈𝒞 (𝐺′𝑗)+ + (1−𝜆)𝑝 base𝑖 , 𝜆∈[0,1]. (2)
+Separate normalization lets𝜆 control the return-guided sampling budget independently of how
+rare positive-score experience is. Setting𝜆= 1 would restrict replay to the positive-return
+subset inFigure 5, whereas mixing in the base sampler keeps the rest of the buffer available for
+learning. Although 𝜆 can be tuned for individual tasks, our aim is to test whether a common
+setting remains effective across tasks and reward settings. We therefore fix𝜆= 1/2 throughout
+the main experiments and examine sensitivity to this choice in Section 4.3.
+In practice, transitions enter replay with zero return-based weight and </blockquote></details></li><li><strong>Contribution clarity — pages 8–9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>In this section, we evaluate REAP and examine the benefits of reallocating the replay budget. We
+first test whether reallocation accelerates learning and enables success on sparse-reward tasks
+where uniform replay struggles (Section 4.1). We then examine whether these gains extend
+to dense-reward tasks and another off-policy algorithm (Section 4.2). We use ablation studies
+to examine REAP&#x27;s main design choices and understand how they affect learning performance
+(Section 4.3). Finally, we investigate how replay allocation affects budget efficiency and parallel
+scaling (Section 4.4).
+8
+From Discovery to Mastery: Reallocating the Replay Budget in Massively Parallel Reinforcement Learning
+0 5 10 15
+0.0
+0.2
+0.4
+0.6
+0.8
+1.0
+PullCube-v1 (Sparse)
+0 5 10 15
+PushCube-v1 (Sparse)
+0 20 40
+PullCubeTool-v1 (Sparse)
+0 20 40 60
+PushT-v1 (Sparse)
+0 5 10 15
+0.0
+0.2
+0.4
+0.6
+0.8
+1.0
+LiftPegUpright-v1 </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(Sparse)
+0 10 20 30
+PokeCube-v1 (Sparse)
+0 20 40
+PlaceSphere-v1 (Sparse)
+0 20 40
+PickCube-v1 (Sparse)
+Normalized Score
+Compute Time (min)
+Uniform TGS PER REAP (Uniform base) REAP (TGS base)
+Figure6:REAP enables success and accelerates learning under sparse rewards.Success rates versus
+wall-clock time on eight ManiSkill tasks. Both REAP variants accelerate learning on tasks where the
+baselines make progress (top row). They also enable task success where Uniform and TGS remain near
+zero throughout training (bottom row).
+Experimental setup.Our main study compares Uniform, TGS [12], PER [21], REAP (Uniform
+base), and REAP (TGS base) using FlashSAC [10] across four benchmarks [16, 24, 25, 28].
+Both REAP variants use𝜆= 1/2 in the main comparisons. Within each task, we keep the
+FlashSAC configuration, exploration settings, and collection and update budgets fixed across
+replay methods. All </blockquote></details></li><li><strong>Contribution clarity — pages 9–10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Sparse rewards are attractive for robot learning because they specify task success without
+requiring carefully designed reward shaping for intermediate behavior [1]. Making effective use
+of this simple feedback in massively parallel simulation could reduce the task-specific reward
+engineering needed to train new robotic skills. We therefore first test whether REAP can turn
+rare successes into reliable task performance using only the original sparse rewards. We apply
+9
+From Discovery to Mastery: Reallocating the Replay Budget in Massively Parallel Reinforcement Learning
+the same implementation throughout training on eight sparse-reward ManiSkill tasks [24] and
+report success rates against wall-clock time.
+Figure 6shows that REAP substantially improves learning on all eight sparse-reward tasks.∙ On
+tasks where FlashSAC with uniform replay already makes progress (top row), TGS and PER
+can </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>principle using the task&#x27;s observed
+rewards.
+0 0.5 1
+0
+0.2
+0.4
+0.6
+0.8
+1
+Mean Normalized Score
+ManiSkill Dense
+(12 tasks)
+0 0.5 1
+Genesis
+(4 tasks)
+0 0.5 1
+IsaacLab
+(8 tasks)
+0 0.5 1
+MJP
+(16 tasks)
+40 20 0
++3.26%
++23.32%
++6.35%
++7.48%
+Time Overhead
+(%)
+0.1 0.2
++0.05
++0.02
++0.14
++0.16
+Normalized
+AUC Gain
+Normalized Training Progress vs. Uniform
+Uniform TGS PER REAP (Uniform base) REAP (TGS base)
+Figure7:REAP improves learning across benchmarks with modest overhead.Both REAP variants
+improve aggregate learning performance and normalized AUC across diverse tasks, with a small increase
+in wall-clock training time relative to uniform replay.</blockquote></details></li><li><strong>Contribution clarity — pages 10–11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We next examine whether the benefits of replay reallocation extend to dense-reward settings.
+By scoring experience with return-to-go, REAP can account for partial progress as well as task
+completion. We therefore evaluate the same implementation on 40 additional tasks across four
+benchmarks, covering manipulation and locomotion under different reward designs.
+Figure 7shows faster learning and higher final performance with both REAP variants across all
+four benchmarks. Across the 40 tasks, REAP (Uniform base) improves mean normalized AUC
+by approximately 0.14 compared with uniform replay. TGS already improves learning through
+10
+From Discovery to Mastery: Reallocating the Replay Budget in Massively Parallel Reinforcement Learning
+recency-based sampling, and REAP (TGS base) provides a further gain of approximately 0.11
+compared with TGS. These results show that return guidance remains </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>beneficial even when
+recency-based replay already improves learning, extending the allocation principle to tasks
+with richer reward feedback. Detailed task-level results and learning curves are provided in
+Appendices D.2–D.4.
+-0.2
+0
+0.2
+0.4
+0.6
+Normalized AUC Gain
+(vs. Uniform)
+-0.01 -0.02
++0.36 +0.34
+ManiSkill Sparse
+(4 tasks)
+0
+0.1
+0.2
++0.05
++0.02
++0.12
++0.14
+ManiSkill Dense
+(4 tasks)
+TGS PER REAP (Uniform base) REAP (TGS base)
+Figure8: REAP improves learning with TD3
+under both sparse and dense rewards.
+We also replace SAC with TD3 [7] within the Flash-
+SAC training framework [10] and evaluate REAP
+on four sparse-reward and four dense-reward tasks.
+Both REAP variants improve normalized AUC in
+each setting (Figure 8), showing that the benefits
+of replay reallocation also extend to another repre-
+sentative off-policy RL algorithm.
+REAP achieves substantial learning gains with only
+a </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Our ablations use four representative tasks spanning sparse and dense rewards and a TGS base
+unless otherwise stated. Detailed definitions and task-level results are provided inAppendix E.
+0.0 0.2 0.4 0.6
+AUC Gain over Uniform
+Immediate reward
+10-step reward sum
+Episode return
+Positive-set uniform
+Return-to-go (REAP)
+0.0 0.2 0.4 0.6
+Mean Normalized AUC
+REAP (TGS base)
++ IS
+REAP (Uniform base)
++ IS
+0 0.25 0.5 0.75 1
+Probability of Improvement
+Overall
+MS Sparse
+MS Dense
+Genesis
+Isaac Lab
+MJP
+Favors Abs Favors Plus
+0 0.25 0.5 0.75 1
+Mixing Coefficient λ
+0.0
+0.2
+0.4
+0.6
+0.8
+1.0
+Mean Normalized AUC
+(a) Replay scoring (b) Importance weighting (c) Return transformation (d) Mixing coefficient
+Figure9:Ablations of REAP.We examine replay scoring (a), importance weighting (b), positive-part
+versus absolute-value scores (c), and sensitivity to the mixing coefficient𝜆 (d). Results are </blockquote></details></li><li><strong>Contribution clarity — pages 11–12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>aggregated
+across 44 tasks in panel c and four tasks in the remaining panels.
+(a)We compare alternative ways to score experience for replay. Return-to-go yields the largest
+mean AUC gain. Ten-step reward sums also perform well, while immediate rewards and episode
+returnsarelesseffective, supportingtheuseofsubsequentrewardstoscoreindividualtransitions.
+Uniformsamplingwithinthepositive-scoresetretainsmuchoftheimprovement,whileweighting
+11
+From Discovery to Mastery: Reallocating the Replay Budget in Massively Parallel Reinforcement Learning
+these transitions by return-to-go yields a further gain. This suggests that distinguishing different
+degrees of progress among these transitions helps guide replay more effectively.
+(b)We test PER-style importance weighting [21] that moves updates toward the corresponding
+base distribution while keeping sampling unchanged. This reduces mean normalized </blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>AUC for
+both REAP variants, supporting our choice to preserve the additional emphasis introduced by
+return-guided sampling during updates. This choice is also consistent with TGS, which uses
+non-uniform replay without importance correction [12].
+(c)We compare positive-part scores (𝐺′𝑖)+ with absolute-value scores|𝐺′𝑖| across 44 tasks.
+Positive-part scoring achieves an aggregate probability of improvement of 0.73. Absolute-
+value scores also emphasize outcomes far below the reference; the advantage of positive-part
+scoring supports directing additional replay toward better observed outcomes rather than large
+deviations in either direction.
+(d)The intermediate mixtures 𝜆∈{0.25,0.5,0.75} outperform both base-only (𝜆= 0) and
+return-only (𝜆= 1) sampling, supporting the use of return guidance while retaining a base
+sampler. Their similar performance suggests that the benefits of replay </blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The previous experiments show that reallocating replay improves learning at a fixed budget.
+We now ask:can better replay allocation make more effective use of the training budget as replay
+volume and parallel collection change?These analyses use the same four tasks and REAP (TGS
+base). Our default setting is (𝑁, 𝐵, 𝑈) = (1,024,2,048,2), where 𝑁 denotes the number of
+parallel environments,𝐵 the batch size, and𝑈 the number of updates per collection step. We
+vary these quantities while keeping the total environment-step budget fixed.
+N = 512
+U = 1
+N = 1024
+U = 2
+N = 2048
+U = 4
+0.0
+0.2
+0.4
+0.6
+0.8
+1.0
+Runtime-Adjusted AUC
+Uniform
+REAP
+Fixed U/N
+N = 512
+U = 2
+N = 1024
+U = 2
+N = 2048
+U = 2
+Fixed U
+0.0 0.2 0.4 0.6 0.8
+Mean Normalized AUC
+Uniform
+TGS
+REAP
+−16.5%
+−78.0%
+−32.4%
+−85.7%
+−4.5%
+−20.6%
+U = U0, B = B0
+U = U0, B = B0/2
+U = U0/2, B = B0
+2048 4096 8192
+Batch </blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>benefits of replay reallocation persist with larger batches?FastTD3 and FlashSAC
+highlight the benefits of large batches in massively parallel off-policy training [10, 22]. Larger
+batches also increase replay volume, which prior work finds can reduce the advantage of recency-
+based sampling [12]. We therefore increase𝐵 from 2,048 to 8,192 while keeping𝑁 and 𝑈 fixed.
+REAP maintains a clear advantage across these batch sizes: even with four times the default
+batch size, uniform replay and TGS remain below REAP at its default setting. These results
+show that outcome-guided replay remains beneficial even when each update uses substantially
+more samples.
+(c)Does increasing the number of parallel environments improve training efficiency?
+Increasing parallelism can speed up data collection, but whether this improves overall training
+efficiency also depends on how the data are used. We </blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Non-uniform replay in RL.Effective experience replay depends on both how much stored
+data are reused and which transitions are selected for updates [6, 17]. Non-uniform sampling
+addresses the latter through TD errors or gradient information [13, 19, 21], preferences for
+recent experience [26], or equal mixtures of offline and online data [3]. These two aspects are
+closely related: Korniak et al.[12] show that recency-based sampling is particularly effective
+when each collected transition receives little replay, a setting common in massively parallel RL,
+while uniform replay remains competitive when data reuse is high. WarpSAC further examines
+age-based replay together with normalization and critic design across collection scales [27]. In
+massively parallel RL, where large-scale interaction makes rare successful experience available
+for learning, we study how replay allocation helps turn </blockquote></details></li><li><strong>Contribution clarity — page 18</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>This appendix provides diagnostic and intervention protocols (Appendix A), implementation
+details (Appendix B), experimental settings (Appendix C), individual-task results (Appendix D),
+and ablation and budget settings (Appendix E).
+A. Diagnostics and interventions
+Random initialization.For Figure 2, we evaluate ten independently initialized frozen policies
+on each sparse-reward task using the training action-sampling rule. Each policy runs 81,920
+complete episodes: 40 episodes in each of 2,048 environments. Success means meeting the task
+criterion at least once during an episode. Panel B illustrates independent attempts with fixed
+per-episode success probability𝑝= 10−4.
+Training diagnostics.Each frozen checkpoint is evaluated deterministically and stochastically
+over 1,024 episodes per mode, with matched initial-state distributions and episode limits.
+Evaluation neither updates the </blockquote></details></li><li><strong>Contribution clarity — page 20</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The tables below list the evaluation metrics, training budgets, and fixed normalization references
+used in our experiments. For run𝑟 on task 𝑒, we normalize the evaluation score𝑌𝑒,𝑟(𝑠) at
+environment step𝑠as
+𝑍𝑒,𝑟(𝑠) = 𝑌𝑒,𝑟(𝑠)−𝐿 𝑒
+𝐻𝑒−𝐿 𝑒
+.(4)
+Success rates use𝐿𝑒 = 0and 𝐻𝑒 = 1and are therefore unchanged. Scores are not clipped to
+[0,1], and normalization does not affect training rewards.
+Let 𝑠0 &lt;···&lt; 𝑠 𝐾 be the evaluation steps within the common observed window for a task. We
+compute AUC using the trapezoidal rule and normalize by the window length:
+AUC𝑒,𝑟 = 1𝑠𝐾−𝑠 0
+𝐾∑︁
+𝑘=1
+𝑍𝑒,𝑟(𝑠𝑘−1) +𝑍𝑒,𝑟(𝑠𝑘)
+2 (𝑠𝑘−𝑠 𝑘−1).(5)
+We average runs within each task and weight tasks equally. Aggregate learning curves use
+normalized training progress when task budgets differ. Main comparisons use five independent
+training runs per setting. The 95% bootstrap confidence intervals use 10,000 resamples of
+complete </blockquote></details></li><li><strong>Contribution clarity — page 26</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Scoring variants.We compare five replay scores while keeping the base distribution, mixing
+coefficient, reward reference, discount, and score-availability time unchanged. Let𝑠𝑖 denote
+the nonnegative score used for proportional sampling in the return branch, and let𝑎(𝑖) denote
+the first transition of the completed episode or segment containing𝑖.
+•Immediate reward:
+𝑠𝑖 = (𝑟𝑖−𝑟 ref)+.
+•Ten-step reward sum:
+𝑠𝑖 =
+⎡
+⎣
+min(10,𝐿𝑖)−1∑︁
+𝑘=0
+𝛾𝑘(𝑟𝑖+𝑘−𝑟 ref)
+⎤
+⎦
++
+.
+•Episode return:All transitions in an episode or segment receive its initial centered return:
+𝑠𝑖 = (𝐺′𝑎(𝑖))+.
+•Positive-set uniform:Transitions with positive centered return receive equal weight:
+𝑠𝑖 =1{𝐺′𝑖 &gt;0}.
+•Return-to-go (REAP):
+𝑠𝑖 = (𝐺′𝑖)+.
+All scores become available at episode or segment completion. Reward sums stop at the observed
+episode boundary without value bootstrapping.
+26</blockquote></details></li><li><strong>Contribution clarity — page 28</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Score transformation.The comparison of (𝐺′𝑖)+ and|𝐺′𝑖| uses a TGS base,𝜆= 1/2, and five
+runs per setting on 44 tasks: the main task set excluding dense-reward PegInsertionSide-v1,
+PickCubeSO100-v1, PullCube-v1, and StackCube-v1. MJP HumanoidStand and HumanoidWalk
+use 20M-step analysis windows. Probability of improvement compares every pair of runs within
+a task by AUC, assigning one for a positive-part win, zero for a loss, and one half for a tie, then
+averages equally across tasks. Bootstrap resampling operates on runs, not run pairs.Figure 17
+shows the individual-task curves.
+TD3.The TD3 comparison uses all five replay methods with matched training settings. Sparse
+tasks are PullCube, PushCube, PullCubeTool, and PushT; dense tasks are PlaceSphere, Lift-
+PegUpright, PegInsertionSide, and MS-HumanoidWalk, all with the-v1suffix. Analysis windows
+extend to approximately 20M environment </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +553,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>
@@ -98,7 +569,7 @@
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Provenance</p>
-            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-12-18</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-21 11:18:15</li><li>Last seen by Paper Scout: 2026-12-21 11:18:15</li></ul>
+            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-12-18</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-21 11:18:15</li><li>Last seen by Paper Scout: 2026-12-22 04:10:13</li></ul>
             <ul><li>arXiv: 2612.29924</li><li>arXiv IDs: 2612.29924</li></ul>
           </section>
           <section class="detail-panel">

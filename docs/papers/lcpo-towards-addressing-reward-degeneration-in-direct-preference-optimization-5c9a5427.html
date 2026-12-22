@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>LCPO: Towards Addressing Reward Degeneration in Direct Preference Optimization</h1>
           <p class="hero-copy">Chen Yang, Pengbo Zhang, Yue Liu</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,375 @@
             <p>Direct Preference Optimization (DPO) and its variants are widely used for preference alignment in large language models. However, prior work has shown that DPO often suffers from reward degeneration during training, where the implicit rewards of both chosen and rejected responses drift into extremely negative region...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The work presents a clean theoretical framing of implicit reward dynamics in DPO, introduces a well-motivated and minimally intrusive formulation, and thoroughly validates the method against multiple relevant baselines across several models, scales, and independent judges.</p>
+      <p>The manuscript notes that the batch-wise formulation is a stochastic approximation rather than an exact instance-level guarantee and requires setting two hyperparameters, though sensitivity ablations demonstrate smooth behavior.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-22T04:34:22.363663+00:00.</p>
+        <p>Coverage: 80516 of 80516 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Direct Preference Optimization (DPO) and its variants are widely used for pref-
+erence alignment in large language models. However, prior work has shown that
+DPO often suffers from reward degeneration during training, where the implicit
+rewards of both chosen and rejected responses drift into extremely negative re-
+gions. In this paper, we analyze this phenomenon through the lens of reward mar-
+gin and reward level. We show that DPO enlarges the reward margin but provides
+no lower-bound control along the reward-level direction. Consequently, once op-
+timization enters a low-level region, vanilla DPO has no intrinsic mechanism to
+restore the reward level. We further show that pairwise preference data do not
+identify the absolute reward value, so correcting reward degeneration necessarily
+requires introducing additional priors. This motivates us to formulate degener-
+ation correction as a </blockquote></details></li><li><strong>Contribution clarity — pages 1–2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>actually consistent
+with the structural properties of reward degeneration under pairwise preference learning?
+To address this question, we revisit preference optimization through the lens ofreward marginand
+reward level. The former captures the relative preference gap between chosen and rejected re-
+‡Project lead. §Corresponding author.
+1
+arXiv:2612.30352v1  [cs.AI]  18 Dec 2026
+Preprint
+sponses, while the latter characterizes the overall vertical placement of their implicit rewards. Under
+this decomposition, DPO explicitly drives margin growth but exerts only a one-sided influence on
+reward level: as the margin increases, the feasible upper bound of the reward level is progressively
+compressed, yet the objective provides no corresponding lower-bound protection. This asymmetry
+reveals a core limitation of vanilla DPO: once training enters a low-level region, the objective has
+no </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>intrinsic mechanism to restore the reward level. We further show that the absolute reward value
+is non-identifiable from pairwise preference data: such data constrain only the relative difference
+between chosen and rejected responses, but do not determine the absolute offset of the reward func-
+tion. As a result, no correction for reward degeneration can be uniquely inferred from the data alone;
+any such correction must inevitably introduce additional priors. This suggests that correcting reward
+degeneration is fundamentally a prior design problem.
+Based on these observations, we propose three key design principles for such priors: (1)level-
+active, meaning that the correction should provide explicit pressure along the reward-level direction;
+(2)target-preserving, meaning that it should mitigate degeneration without redefining the original
+DPO objective; and (3)calibration-free, meaning </blockquote></details></li><li><strong>Contribution clarity — pages 3–4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>As established in Equation 7, the DPO loss depends only on the reward marginu θ and places no
+explicit constraint on the reward levelv θ. Nevertheless, because the implicit rewards are induced by
+normalized policy probabilities, the margin and level are structurally coupled through the following
+upper bound.
+Proposition 3.1.Letu θ andv θ be defined as in Equation 6. Then, for any preference pair
+(x, yw, yl),
+vθ ≤ −uθ +C(x, yw),(8)
+whereC(x, yw) =−2βlogπ ref (yw |x)is a constant independent ofθ.
+The proof is provided in Appendix A. Proposition 3.1 shows that increasing the marginu θ linearly
+lowers an upper bound on the feasible reward levelv θ. This observation highlights a one-sided
+asymmetry in how DPO interacts with reward level:
+3
+Preprint
+•Upper-bound restriction:as the margin increases, the feasible upper bound of the reward level
+is progressively compressed.
+•No explicit </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>lower-bound control:the DPO objective contains no corresponding lower bound or
+direct level-wise term that penalizes the downward drift ofv θ.
+Importantly, this is an objective-level and geometry-level observation rather than a complete char-
+acterization of finite-step optimization dynamics under neural parameterization. Still, it suggests a
+structural vulnerability of vanilla DPO to reward degeneration: although DPO explicitly encourages
+margin growth, it does not directly distinguish between optimization states that achieve a similar
+reward margin at different absolute reward values. In particular, if training moves into a low-level
+region, the DPO objective by itself does not provide an explicit level-targeting signal that prefers a
+higher reward level over a lower one when the margin is held fixed. In this sense, standard DPO
+does not explicitly regulate or restore the reward </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>level.
+A natural question is then how the reward level should be stabilized or corrected once such degen-
+eration occurs. As we show next, pairwise preference data alone do not identify the absolute offset
+of the reward function. This means that any method that explicitly selects, stabilizes, or restores the
+reward level beyond relative differences must rely on additional modeling assumptions or inductive
+biases beyond pairwise comparisons alone. By substituting Equation 2 into Equation 4, the optimal
+implicit reward satisfies
+r∗θ (x, y) =r(x, y)−βlogZ(x).(9)
+This expression shows that the optimal implicit reward differs from the underlying reward by the
+prompt-dependent normalization termβlogZ(x). AlthoughZ(x)cannot be identified separately
+from pairwise preference data, an additive shift in the underlying reward changes this term by the
+same amount, leavingr ∗θ (x, y)unchanged. The </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The previous analysis suggests that correcting reward degeneration involves introducing additional
+assumptions or inductive biases over the non-identifiable reward-level direction. This motivates
+viewing degeneration correction as a prior design problem. If the goal is to mitigate reward degen-
+eration while introducing as little additional structure as possible beyond what pairwise preference
+data support, we propose the following three design principles.
+Level-Active.A correction prior should belevel-active, meaning that it should provide an explicit
+optimization signal along the reward-level direction. Since the DPO objective depends only on the
+margin and is invariant to the level, it offers no direct corrective signal when the level drifts into an
+undesirable region. Therefore, a method that acts only on the margin may leave the level direction
+effectively unregulated. From this </blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>perspective, a well-matched correction should exert explicit level-
+wise pressure when the reward level becomes too low.
+Target-Preserving.A correction prior should betarget-preserving, meaning that it should not al-
+ter the original DPO objective unless correction is actually required. In this work, this means that
+the training objective reduces exactly to standard DPO whenever the prior-induced correction is
+inactive, and only departs from DPO when the optimization trajectory violates the feasibility condi-
+tion associated with reward degeneration. Thus, target preservation refers to preserving the original
+DPO objective outside degenerate regions, rather than permanently replacing it with a different op-
+timization target. This does not imply that globally modified objectives are invalid, but it makes
+4
+Preprint
+Table 1: Comparison of representative methods for mitigating reward </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>degeneration under the pro-
+posed prior design principles. This comparison is intended to characterize the type of inductive bias
+introduced by each method, rather than to serve as an absolute judgment of method quality.
+Method Level-Active Target-Preserving Calibration-Free
+DPO+NLL (Pang et al., 2024; Xu et al., 2024)✓ ✗ ✓
+DPOP (Pal et al., 2024)✓ ✓ ✗
+IPO (Azar et al., 2024)✗ ✗ ✓
+APO-zero (D&#x27;Oosterlinck et al., 2025)✓ ✗ ✗
+Cal-DPO (Xiao et al., 2024)✓ ✗ ✗
+target-preserving corrections especially appealing when the goal is to stay as close as possible to the
+original DPO optimization behavior whenever no intervention is needed.
+Calibration-Free.A correction prior should also becalibration-free, meaning that it should avoid
+tying implicit rewards to externally specified absolute baselines or fixed target values. Under pair-
+wise preference supervision, the underlying reward is </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>identifiable only up to a prompt-dependent
+additive shift, so pairwise data alone do not uniquely justify any externally chosen absolute reward
+gauge. For this reason, calibration-free formulations provide a conservative design choice: they
+express correction through relations internal to the chosen–rejected pair without introducing an ad-
+ditional externally chosen absolute target, rather than through externally imposed absolute gauges.
+Here,calibration-freedoes not mean invariance to arbitrary additive shifts of the implicit reward;
+we provide further discussion distinguishing calibration-free from shift-invariance in Appendix F.1.
+Based on these principles, we examine several representative methods for mitigating reward degen-
+eration. As summarized in Table 1, existing remedies can be interpreted as making different prior
+choices, each reflecting a different trade-off under this </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Guided by the three prior design principles above, we introduceLevel-Constrained Preference Op-
+timization(LCPO), a simple solution to reward degeneration derived from the preceding analysis.
+LCPO is not the only formulation compatible with these principles; rather, it serves as a minimal
+and geometrically transparent instantiation.
+The central idea of LCPO is to complement vanilla DPO with an explicit constraint along the reward-
+level direction. In the margin-level view, DPO enlarges the reward margin but provides no lower-
+bound protection once the reward level drifts into a degenerate region. LCPO addresses this gap by
+introducing a feasibility boundary in the(u, v)plane, yielding the following constrained preference
+optimization problem:
+min
+θ
+−E (x,yw,yl)∼D
+[︁
+logσ
+(︁
+uθ(x, yw, yl)
+)︁]︁
+s.t.E (x,yw,yl)∼D [vθ(x, yw, yl) +k uθ(x, yw, yl)]≥0.
+(10)
+The geometric intuition of this </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Therefore, we requirek∈(1,+∞).
+Within this range,kcontrols the strength of the restorative prior: a smallerkimposes tighter protec-
+tion against level collapse, whereas a largerkyields a more relaxed intervention. In the asymptotic
+limitk→ ∞, the constraint reduces toE[u θ]≥0, so the additional level-wise restriction vanishes
+and LCPO approaches vanilla DPO.
+By substituting the definitions ofu θ andv θ from Equation 6, the constrained optimization problem
+in Equation 10 can be rewritten in a purely reward-relational form:
+min
+θ
+−E (x,yw,yl)∼D
+[︁
+logσ
+(︁
+rθ(x, yw)−r θ(x, yl)
+)︁]︁
+s.t.E (x,yw,yl)∼D [γ rθ(x, yl)−r θ(x, yw)]≤0,
+(11)
+whereγ= k−1k+1 ∈(0,1)is the reparameterized constraint coefficient induced byk.
+To obtain a practical training objective, we adopt a penalty-function formulation with a hinge surro-
+gate and derive the LCPO loss:
+LLCPO(θ) =L DPO(θ) +λmax
+(︁
+0,E (x,yw,yl)∼D [γ </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>rθ(x, yl)−r θ(x, yw)]
+)︁
+,(12)
+whereλ &gt;0denotes the penalty coefficient.
+This objective satisfies all three prior design principles. First, when the reward level drifts too far
+downward relative to the achieved margin, the penalty becomes active and injects an explicit correc-
+tive signal along the level direction, making LCPO level-active. Second, as long as the optimization
+trajectory remains within the feasible region, the hinge term vanishes and the objective reduces
+exactly to DPO, making LCPO target-preserving. Third, the correction term depends only on the
+internal relation between chosen and rejected rewards through the coefficientγ, without enforcing
+any zero-point baseline or externally specified absolute target, making LCPO calibration-free. We
+provide a complementary gradient analysis of the active LCPO penalty in Appendix B.
+Consequently, LCPO provides a targeted and </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 2: Comparison of different preference optimization methods on UltraFeedback and TL;DR.
+Best results are inbold, and second-best results are underlined .
+Method UltraFeedback TL;DR
+rw rl WR (%) LC (%)r w rl vs. chosen (%) vs. SFT (%)
+SFT — — 32.8 33.5 — — 46.5 —
+DPO -12.58 -19.12 34.1 34.7 -4.78 -6.31 44.5 48.4
+DPO+NLL 1.05 -3.53 39.1 38.4 0.09 -0.51 55.2 60.3
+DPOP 0.69 -3.68 39.5 39.1 0.17 -1.29 52.3 56.0
+IPO -0.77 -1.15 34.6 33.2 -0.59 -0.73 43.9 47.7
+APO-zero 0.81 -6.21 38.6 37.0 0.08 -2.52 60.5 65.2
+Cal-DPO 0.12 -0.15 36.4 36.3 0.08 -0.13 49.1 54.7
+LCPO -0.46 -4.3241.4 41.8-0.23 -1.7668.4 74.8
+Table 2 presents the main results on two representative preference optimization benchmarks: Ul-
+traFeedback, evaluated on AlpacaEval-2.0, and TL;DR, evaluated via GPT-4o pairwise compari-
+son. Across both benchmarks, LCPO achieves the best overall performance among all competing
+methods. </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>On UltraFeedback, LCPO attains the highest raw win rate and length-controlled win
+rate, reaching41.4%and41.8%, respectively. On TL;DR, LCPO again delivers substantial gains,
+achieving a68.4%win rate against the ground-truth chosen responses and74.8%against the initial
+SFT baseline. These results show that mitigating reward degeneration can translate into substantial
+improvements in downstream alignment quality.
+The direct contrast between LCPO and vanilla DPO most clearly illustrates the necessity of our
+approach. As shown in Table 2, DPO exhibits severe reward degeneration on both benchmarks: on
+UltraFeedback, the implicit rewards of both chosen and rejected responses collapse into extremely
+negative values (r w =−12.58,r l =−19.12), and a similar collapse appears on TL;DR (r w =
+−4.78,r l =−6.31). Consequently, despite continuing to enlarge the reward margin, DPO yields
+only modest </blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>gains over SFT, suggesting that uncontrolled reward-level collapse can substantially
+harm generation quality. In contrast, LCPO significantly outperforms DPO across all evaluation
+metrics while maintaining a substantially more stable reward profile.
+7
+Preprint
+(a) (b) (c)
+(d) (e) (f)
+Figure 2: Training dynamics of DPO and LCPO on UltraFeedback (top row) and TL;DR (bottom
+row).(a, b, d, e)Implicit rewards of chosen and rejected responses over training.(c, f)Optimization
+trajectories in the margin-level plane, where each point corresponds to the test-set reward margin and
+level measured every 10% of training progress.
+This dynamic is further visualized in Figure 2. In the training reward curves, DPO exhibits a contin-
+uous, entangled downward collapse of both chosen and rejected rewards, whereas LCPO effectively
+arrests this trend. In the(u, v)phase plane, the optimization trajectory of </blockquote></details></li><li><strong>Contribution clarity — pages 8–9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We conduct ablation studies on UltraFeedback to examine the roles of the two key hyperparame-
+ters in LCPO: the constraint coefficientγand the penalty weightλ. We analyze how they affect
+downstream alignment performance, test-set reward statistics, and optimization trajectories.
+8
+Preprint
+(a) (c)(b)
+Figure 3: Ablation of the constraint coefficientγon UltraFeedback.(a)Downstream win rate (WR)
+and length-controlled win rate (LC) on AlpacaEval-2.0.(b)Test-set implicit rewards (r w andr l).
+(c)Optimization trajectories in the margin-level plane.
+(a) (c)(b)
+Figure 4: Ablation of the penalty weightλon UltraFeedback.(a)Downstream win rate (WR) and
+length-controlled win rate (LC) on AlpacaEval-2.0.(b)Test-set implicit rewards (r w andr l).(c)
+Optimization trajectories in the margin-level plane.
+Constraint coefficientγ.We evaluate the performance of LCPO across a wide range of values
+γ∈ </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>{0.0,0.2,0.4,0.6,0.8,1.0}. As shown in Figure 3,γplays a critical role in balancing reward-
+level control and preference margin optimization. In LCPO,γ= k−1k+1 governs the slope of the linear
+boundary: asγincreases from0.0to1.0, the constraint boundary becomes progressively relaxed,
+and the objective approaches vanilla DPO atγ= 1.0. This geometric effect is directly reflected in
+the reward statistics and phase trajectories: asγincreases, both test-set chosen and rejected rewards
+drift downward, and the optimization trajectories move deeper into the low-level region. In terms
+of downstream performance, settingγtoo small or too large degrades generation quality. When
+γ= 0.0, LCPO reduces to a batch-wise absolute-hinge baseline, namely zero-anchoring the chosen
+reward without relational coupling to the rejected reward. Although this suppresses degeneration, it
+can over-restrict </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>optimization and lead to a suboptimal trade-off between level control and preference
+optimization. Conversely, whenγis too large, the constraint becomes too weak to prevent reward
+degeneration. The best overall performance is achieved atγ= 0.2, where the boundary provides
+effective level control without compromising margin growth.
+Penalty weightλ.We evaluate the sensitivity of LCPO across a wide range of penalty weightsλ∈
+{0.01,0.1,1,10,100}. As illustrated in Figure 4,λdirectly modulates the intensity of the corrective
+gradient along the reward-level direction. Whenλis too small, the penalty provides insufficient
+restoring force to prevent the trajectory from drifting into the low-level region. As a result, the
+optimization trajectory remains below the linear boundary, exhibiting reward degeneration similar
+to that of vanilla DPO. Conversely, whenλis excessively large, the penalty term </blockquote></details></li><li><strong>Contribution clarity — pages 9–10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>dominates the loss
+function and over-corrects the reward level at the expense of preference optimization, leading to a
+degraded win rate. The best performance is achieved atλ= 1, which strikes a desirable balance
+between suppressing reward degeneration and preserving the original preference objective. This
+observation further supports our view that degeneration correction should act as a targeted prior on
+the reward level, rather than redefining preference optimization around a dominant auxiliary target.
+9
+Preprint</blockquote></details></li><li><strong>Contribution clarity — page 17</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 3: Model scaling results across1.5B,7B, and14Bbase models on the UltraFeedback and
+TL;DR benchmarks. Best results are inbold, and second-best results are underlined .
+Base Model Method UltraFeedback TL;DR
+rw rl WR (%) LC (%)r w rl vs. chosen (%) vs. SFT (%)
+Qwen2.5-1.5B
+-Instruct
+SFT — — 16.0 15.6 — — 40.4 —
+DPO -4.86 -8.44 16.5 15.9 -4.75 -5.53 36.6 47.6
+DPO+NLL 0.59 -3.16 17.3 16.5 0.27 -0.31 49.2 62.6
+DPOP 0.38 -2.76 18.6 18.4 0.15 -0.25 46.7 57.2
+IPO -0.63 -0.97 16.3 15.7 -0.65 -0.85 33.9 46.1
+APO-zero 0.64 -3.51 18.1 18.0 -0.85 -2.64 53.0 64.4
+Cal-DPO 0.16 -0.18 17.1 16.9 0.12 -0.09 45.6 59.0
+LCPO 0.21 -3.4319.9 19.6-0.32 -1.3359.7 72.8
+Qwen2.5-7B
+-Instruct
+SFT — — 32.8 33.5 — — 46.5 —
+DPO -12.58 -19.12 34.1 34.7 -4.78 -6.31 44.5 48.4
+DPO+NLL 1.05 -3.53 39.1 38.4 0.09 -0.51 55.2 60.3
+DPOP 0.69 -3.68 39.5 39.1 0.17 -1.29 52.3 56.0
+IPO -0.77 -1.15 34.6 33.2 -0.59 -0.73 43.9 </blockquote></details></li><li><strong>Contribution clarity — page 18</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(%)
+Qwen2.5-7B
+-Instruct
+SFT — — 32.8 33.5 — — 46.5 —
+DPO -12.58 -19.12 34.1 34.7 -4.78 -6.31 44.5 48.4
+DPO+NLL 1.05 -3.53 39.1 38.4 0.09 -0.51 55.2 60.3
+DPOP 0.69 -3.68 39.5 39.1 0.17 -1.29 52.3 56.0
+IPO -0.77 -1.15 34.6 33.2 -0.59 -0.73 43.9 47.7
+APO-zero 0.81 -6.21 38.6 37.0 0.08 -2.52 60.5 65.2
+Cal-DPO 0.12 -0.15 36.4 36.3 0.08 -0.13 49.1 54.7
+LCPO -0.46 -4.3241.4 41.8-0.23 -1.7668.4 74.8
+Llama-3-8B
+-Instruct
+SFT — — 30.8 31.8 — — 47.0 —
+DPO -8.66 -16.36 29.3 29.7 -5.88 -6.84 46.4 49.0
+DPO+NLL 1.17 -2.9336.134.0 0.52 -0.90 57.0 62.1
+DPOP 0.26 -3.67 35.1 33.8 -0.21 -0.69 54.4 60.5
+IPO -2.14 -2.46 26.6 26.2 -0.69 -0.85 42.7 45.9
+APO-zero 0.79 -7.80 35.4 34.1 -1.52 -3.84 60.0 63.8
+Cal-DPO 0.16 -0.28 31.2 31.1 0.15 -0.11 48.5 51.6
+LCPO -0.40 -5.73 35.8 35.4-0.48 -1.8767.9 75.3
+Mistral-7B
+-Instruct
+SFT — — 22.6 24.8 — — 44.0 —
+DPO -13.57 -27.04 19.6 19.0 -10.28 -11.87 40.1 48.5
+DPO+NLL </blockquote></details></li><li><strong>Contribution clarity — page 18</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>0.55 -11.79 25.4 26.5 -0.38 -1.70 52.8 58.2
+DPOP 0.92 -3.52 26.6 25.0 0.03 -1.11 46.8 53.9
+IPO -4.87 -5.24 17.4 17.9 -0.86 -0.99 36.2 43.7
+APO-zero 1.55 -20.64 25.4 24.6 -3.28 -5.63 49.7 56.4
+Cal-DPO 0.15 -0.18 20.0 19.6 0.18 -0.39 39.4 48.0
+LCPO -0.77 -6.7228.3 27.1-0.42 -1.9558.3 66.9
+To test whether LCPO generalizes across model scales, we evaluate all methods on Qwen2.5-1.5B-
+Instruct and Qwen2.5-14B-Instruct under the same protocol as in the main text. For each scale,
+all methods are initialized from the corresponding SFT checkpoint and evaluated on both Ultra-
+Feedback and TL;DR. We report downstream alignment metrics together with the test-set implicit
+rewards of both chosen and rejected responses in Table 3.
+LCPO generalizes consistently across all three scales. On UltraFeedback, it achieves the highest WR
+and LC at every scale, and on TL;DR, it also obtains the best win rates </blockquote></details></li><li><strong>Contribution clarity — page 19</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 5: Evaluation results on theAnthropic-HHdataset. Win rates against the chosen responses
+and the SFT baseline are evaluated using GPT-4o. Best results are inbold, and second-best results
+are underlined.
+Method Anthropic-HH
+rw rl vs. chosen (%) vs. SFT (%)
+SFT — — 40.5 —
+DPO -3.62 -4.30 37.6 46.4
+DPO+NLL -0.32 -0.64 44.6 52.8
+DPOP 0.10 -0.12 43.4 51.3
+IPO -0.27 -0.37 41.2 51.2
+APO-zero -2.30 -3.73 46.8 56.7
+Cal-DPO 0.06 -0.12 40.0 50.5
+LCPO -0.20 -0.7649.2 60.6
+As an additional preference alignment benchmark, we further test all methods on the Anthropic-
+HH (Bai et al., 2022) dataset, a widely used helpful–harmless preference benchmark for dialogue
+alignment. Following the same protocol as in the main text, all methods are initialized from the
+same SFT checkpoint and evaluated using GPT-4o pairwise comparisons. We report the test-set
+implicit rewards of both chosen and rejected </blockquote></details></li><li><strong>Contribution clarity — page 21</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To address the potential variance introduced by random initialization and data shuffling, we conduct
+multi-seed experiments for the main results. Specifically, we run all methods with 3 different random
+seeds (N= 3) on both UltraFeedback and TL;DR benchmarks. Table 8 reports the mean and
+standard deviation (Mean±Std) of the win rates. For clarity, we omit the reward statistics (which
+are highly stable across seeds) and focus on the downstream generation quality metrics.
+Table 8: Multi-seed evaluation results (Mean±Std over 3 seeds) on UltraFeedback and TL;DR.
+Best results are inbold, and second-best results are underlined . Reward statistics are omitted for
+clarity.
+Method UltraFeedback TL;DR
+WR (%) LC (%) vs. chosen (%) vs. SFT (%)
+SFT 33.0±0.4 33.3±0.3 46.2±0.5 —
+DPO 34.3±0.5 34.5±0.4 44.9±0.7 48.4±0.8
+DPO+NLL 39.0±0.6 38.6±0.5 55.6±0.6 59.9±0.7
+DPOP 39.3±0.4 38.9±0.5 52.0±0.8 </blockquote></details></li><li><strong>Contribution clarity — page 21</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>55.8±0.9
+IPO 34.6±0.3 33.1±0.3 43.5±0.5 47.6±0.6
+APO-zero 38.5±0.5 37.2±0.6 60.1±0.4 65.6±0.5
+Cal-DPO 36.2±0.4 36.5±0.4 49.2±0.7 54.5±0.6
+LCPO41.2±0.4 41.9±0.3 68.2±0.6 74.5±0.6
+As shown in Table 8, the standard deviations across different seeds are consistently small (mostly
+within±0.6%for UltraFeedback and±0.9%for TL;DR). This indicates that the evaluation results
+are highly stable and the random initialization does not significantly alter the ranking of the methods.
+Crucially, the performance gap between LCPO and the strongest baseline (DPOP on UltraFeedback
+and APO-zero on TL;DR) is substantially larger than the seed variance. For instance, on UltraFeed-
+back, LCPO achieves a WR of41.2±0.4%, outperforming DPOP (39.3±0.4%) by1.9points.
+Given the small standard deviations, this margin is statistically significant. On TL;DR, LCPO main-
+tains a robust∼8-point lead over APO-zero in terms </blockquote></details></li><li><strong>Contribution clarity — page 23</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Preprint
+benchmarks. These results suggest that the gains of LCPO are not artifacts of a particular choice of
+judge, but are robust across different LLM evaluators.
+Table 9: Cross-judge comparison on TL;DR between GPT-4o and Gemini-3.5-Flash. Best results
+under each judge are inbold, and second-best results are underlined .
+Method GPT-4o Gemini-3.5-Flash
+vs. chosen (%) vs. SFT (%) vs. chosen (%) vs. SFT (%)
+SFT 46.5 — 48.7 —
+DPO 44.5 48.4 46.0 47.1
+DPO+NLL 55.2 60.3 59.0 61.8
+DPOP 52.3 56.0 58.1 58.7
+IPO 43.9 47.7 45.4 48.9
+APO-zero 60.5 65.2 63.7 68.4
+Cal-DPO 49.1 54.7 52.3 53.5
+LCPO68.4 74.8 71.9 76.7
+Table 10: Cross-judge comparison on Anthropic-HH between GPT-4o and Gemini-3.5-Flash. Best
+results under each judge are inbold, and second-best results are underlined .
+Method GPT-4o Gemini-3.5-Flash
+vs. chosen (%) vs. SFT (%) vs. chosen (%) vs. SFT (%)
+SFT 40.5 — 45.1 —
+DPO 37.6 46.4 </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +441,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>
@@ -98,7 +457,7 @@
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Provenance</p>
-            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-12-18</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-21 11:17:55</li><li>Last seen by Paper Scout: 2026-12-21 11:21:17</li></ul>
+            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-12-18</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-21 11:17:55</li><li>Last seen by Paper Scout: 2026-12-22 04:10:10</li></ul>
             <ul><li>arXiv: 2612.30352</li><li>arXiv IDs: 2612.30352</li></ul>
           </section>
           <section class="detail-panel">

@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>Remembering What Still Holds: Deploying Versioned Memory for Advertiser Support</h1>
           <p class="hero-copy">Ming Xu, Yiding Sun, Linfang Shang, Lingxiang Hu, Ning Zheng, Wei Xu</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,397 @@
             <p>Advertisers sometimes refer to a campaign by an account they no longer use. Our support assistant needs the old account ID to find the campaign, but recommending that account would be a mistake. We deployed a long-term memory system that distinguishes additions from replacements at write time. It keeps superseded re...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The study offers a thoroughly executed and well-controlled empirical investigation of versioned conversational memory in production. Its contributions are supported by robust live A/B testing, rigorous blinded expert auditing, paired ablations, and public benchmark evaluations.</p>
+      <p>The authors document key limitations, including evaluation within a single Chinese-language customer service domain, post-assignment selection of returning account cohorts for detailed review, and benchmark evaluation without live tool integrations.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-22T04:24:42.718456+00:00.</p>
+        <p>Coverage: 28397 of 28397 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Advertisers sometimes refer to a campaign by
+an account they no longer use. Our support as-
+sistant needs the old account ID to find the cam-
+paign, but recommending that account would
+be a mistake. We deployed a long-term mem-
+ory system that distinguishes additions from
+replacements at write time. It keeps superseded
+records searchable and links them to their suc-
+cessors, so a query mentioning an old ID can
+retrieve the current account and dated excerpts
+from the conversation. In a two-week A/B test,
+a service expert reviewed replies for 200 return-
+ing accounts per arm. The share of reviewed
+replies that treated outdated information as cur-
+rent fell from 11.4% to 2.3%, while the share
+rated satisfactory rose from 64.2% to 72.8%.
+The new system processed updates in the back-
+ground. Memory reads took 38 ms at the me-
+dian and 92 ms at the 95th percentile.</blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>&quot;Which accounts are we using now for the campaign
+we started on A?&quot; The answer depends on what
+the advertiser told the support assistant a few days
+earlier. &quot;We also use account B&quot; means that both A
+and B are still in use. &quot;Use B instead of A&quot; leaves
+only B (Figure 1). The question itself names the
+same account in both cases.
+Our previous support assistant extracted facts
+from each exchange and appended them to later re-
+quests. Even with both account IDs in the prompt,
+the language model had to reconstruct the adver-
+tiser&#x27;s decision each time the campaign came up.
+Keeping only the newest account would lose A in
+the first case. Deleting A after a switch would dis-
+card the very clue the advertiser used to identify
+the campaign.
+We moved the decision to the point where the
+assistant writes to long-term memory (Section 3).
+*Corresponding author.
+Figure 1: Both updates introduce account </blockquote></details></li><li><strong>Contribution clarity — pages 1–2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>700 ms. The cus-
+tomers with the longest histories could therefore
+get replies that ignored those histories entirely. Re-
+building the search index only when the underlying
+records changed brought lookup time for these ac-
+counts down to 170 ms (Section 4).
+The two-week A/B test compared the complete
+memory systems. Among replies reviewed for re-
+turning advertisers, 2.3% used outdated facts with
+the new system, compared with 11.4% under the
+previous one. We also evaluated answers offline
+1
+arXiv:2612.30884v1  [cs.CL]  18 Dec 2026
+(Section 5) and isolated the effect of versioning on
+retrieval by replaying 106 changes to previously
+stored facts (Section 6). When we searched for the
+old fact, append-only storage returned it as current
+in all 106 cases. With versioning, it still surfaced
+as current in seven.</blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>After the answer is sent, the asynchronous writer
+saves the exchange to the raw log and passes it
+to a Qwen3.8-27B extractor (Figure 2). The ex-
+tractor proposes short claims with their speaker,
+source and available time information. We retain
+concrete statements from both sides: &quot;try raising
+the bid&quot; is advice, whereas &quot;we raised the bid&quot; is
+a reported action. The decision model sees the ex-
+tracted claims and candidate records rather than
+the raw exchange. The extractor must therefore
+preserve information that determines the relation,
+such as whether a choice supplements or replaces
+an earlier one.
+Finding similar facts.For a new claim c, we
+retrieve up to five similar current facts within the
+account using bge-m3. Up to three earlier versions
+of each fact provide context, and related proposals
+from the same write batch may also be candidates.
+If no candidate meets the cosine </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>threshold of 0.60,
+the writer appends the new claim without a classi-
+fier call. This shortcut handles 41.2% of production
+writes at no decision cost.
+Two-stage decision.MEMJEV(Memory Jev) is
+our self-hosted System-One decision model for
+memory writes. Like TypeSafe&#x27;s Jev (TypeSafe
+AI, 2026), it answers closed-set questions with cal-
+ibrated probabilities instead of generating text, so
+every output is a valid record ID or action. It first
+selects a target record orNONE. When a target exists,
+a time check restricts the action set, and MEMJEV
+then scores the remaining actions. A replacement
+retires the earlier record and links it to its successor.
+Supplements preserve both facts; conflicts preserve
+incompatible evidence for the reader. Duplicates
+are skipped.
+In the opening example, the extractor retains
+whether the advertiser added B or chose it instead
+of A. For a replacement, the </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>A B
+Day 1: log
+Day 2: log
+Versioned facts
+A · Historical
+B · Current
+Fact
+extraction
+Find similar
+facts
+MemJev
+Time
+check
+Select
+target
+① ② Score action
+Add Replace Skip
+save
+Current facts
+Answer
+Vector
+search
+Figure 2: The LLM reader produces the answer, calling tools when live values are needed. The new exchange enters
+the asynchronous write path. The figure shows MemJev&#x27;s matched-target path; recalled memories combine current
+facts and dated excerpts.
+record becomes B and the history retains A. For an
+addition, both accounts stay current.
+Event-time guard.Let h be the selected current
+row, t(c) the source time of the new claim, andt(h)
+the stored time. If t(c)&lt; t(h), the writer excludes
+replacement, negation and deletion of h, so a late-
+arriving older report is stored as history instead of
+overwriting a newer value. The check runsafter
+target selection andbeforeaction scoring, and </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>ac-
+cepted changes are committed under an account
+lock.
+Decision model.MEMJEVadds LoRA and a 24-
+slot classification head to the open Qwen3.8-27B
+model, distilled on 655,806 domain-agnostic exam-
+ples and refined on gold and rule-derived labels;
+training uses no internal service logs. Training and
+serving code for this model is released as train-jev
+(Xu, 2026b). Proposals are batched within each
+stage, and the decision stage takes 42 ms at the
+median (Appendix A).</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The read path combines dense matching with lexi-
+cal retrieval. An exact creative ID or product name
+is useful lexical evidence; a phrase such as &quot;the
+account we stopped using&quot; need not resemble the
+wording of the current record. When a retired row
+scores highly, its replacement can inherit that score:
+s(hcurrent)←max{s(h current), s(hretired)}.
+This lets a mention of the former account retrieve
+the decision that replaced it, while the older version
+stays historical evidence rather than re-entering the
+current record.
+Alongside the current facts, we add up to five
+deduplicated, dated raw excerpts. An extracted fact
+can preserve the conclusion of a five-step instruc-
+tion while losing the steps; the excerpt recovers
+them. In the deployed service, a compact entity
+catalog is also available; offline replays disable it
+to compare memory representations alone.
+The LLM reader receives system </blockquote></details></li><li><strong>Contribution clarity — pages 3–4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We ran a two-week online A/B test on production
+traffic. A fixed salted hash of the account ID as-
+signed 10% of accounts to the treatment arm and
+3
+Metric Base Ours∆pp Rel.
+Satisfactory reply↑64.272.8+8.6 +13.4
+Memory complaint∗ ↓8.94.2−4.7−52.8
+Repeated question↓14.86.1−8.7−58.8
+Outdated fact used↓11.42.3−9.1−79.8
+Human handoff↓13.111.9−1.2−9.2
+Like rate↑0.280.30+0.02 +7.1
+Dislike rate↓0.140.11−0.03−21.4
+Table 1: Two-week A/B test. Top: separate labels (%)
+on reviewed replies from 200 returning accounts per
+arm. Bottom: rates (%) across all replies in each com-
+parison arm. Rel. is relative change (%). ∗Complaint or
+escalation attributed to memory.
+the rest to the previous production memory; assign-
+ment was sticky and memory was account-scoped.
+As the comparison arm we drew an equally sized
+random sample of baseline accounts, also 10% of
+accounts, so the two arms are matched 1:1; the </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>re-
+maining baseline accounts were excluded from the
+comparison. The baseline was the previous produc-
+tion memory: after each turn, an LLM extracted
+memories from the conversation, and the stored
+memories were appended to the next request with-
+out version resolution. The treatment arm used the
+full system in Figure 2: versioned records, current
+facts with dated excerpts, and the production entity
+catalog.
+We defined returning accounts as those active
+on at least two days during the test. This left
+1,240 baseline accounts (4,620 sessions) and 1,218
+treatment accounts (4,540 sessions) eligible for ex-
+pert review. We computed behavioral metrics over
+all replies in the two comparison arms before the
+return-visit filter.
+Review protocol.We sampled 200 returning ac-
+counts per arm. A service expert reviewed model
+pre-labels in conversation order without seeing arm
+assignments. We report </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>rates over reviewed replies.
+A satisfactory reply resolves the request given the
+account history. A repeated question asks for infor-
+mation already supplied; an outdated reply treats
+a superseded fact as current. Memory complaints
+include escalations attributed to memory.
+Results.The share of satisfactory replies was 8.6
+percentage points higher with the new system (Ta-
+ble 1). The assistant asked customers to repeat in-
+formation in 6.1% of reviewed replies, down from
+14.8%. Across the comparison arms, the share of
+replies followed by a human handoff was 11.9%
+with the new system and 13.1% with the baseline.
+Stage Median P95
+Memory read 38 ms 92 ms
+Batched write (async) 1.42 s 3.18 s
+Table 2: Production memory latency. Reads precede the
+answer; writes run in the background after the answer
+is sent.</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Latency.Memory reads are synchronous: every
+request reads memory before the reader is called,
+with a 500 ms timeout after which the turn pro-
+ceeds without memory. The read takes 38 ms at
+the median and 92 ms at P95 (Table 2). Writes are
+asynchronous: a background job batches every five
+question–answer turns of an account into one write,
+with a 10 s timeout. No read or write timed out
+during the two-week test, and the treatment arm&#x27;s
+first-token latency (3.2 s) stayed on par with the
+baseline&#x27;s (3.1 s).
+Cost.The extractor, MEMJEVand the reader all
+build on the open Qwen3.8-27B model; they are
+self-hosted and served with vLLM on 2× NVIDIA
+H20 GPUs per replica, the same serving setup as
+our production advertising QA system (Li et al.,
+2026). The similarity shortcut skips the decision
+model for 41.2% of writes, and MEMJEVscores
+the rest in 42 ms at the median. Placing the chang-
+ing memory </blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Benchmark.We built Ad-MemBench from de-
+identified support logs for 279 advertiser accounts.
+Its 540 cross-day test cases pair a question with
+a conversation history that establishes the facts
+needed to answer it. In 217 cases, a later state-
+ment supersedes an earlier value. An answer is
+staleif it presents that value as current.
+4
+Evidence Tok. Comp.↑Stale↓
+Compact budget
+Recent history (1.2k) 980 65.00 19.35
+Raw-turn RAG (k= 4) 1,112 72.78 21.20
+Mem0 (k= 2) 122 76.11 10.14
+Larger budget
+Recent history (4k) 2,680 89.63 0.92
+Raw-turn RAG (k= 16) 2,855 90.56 1.38
+Mem0 (k= 50) 570 79.26 3.69
+Ours 2,81593.70 0.46
+Table 3: Ad-MemBench expert ratings (%) with the
+same 27B reader. Completeness uses 540 questions;
+Stale uses the 217 change questions. Tok. is median
+historical input tokens.
+Setup.We replayed each history in order with the
+same non-thinking Qwen3.8-27B reader, prompt
+and </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>same-day context, without business tools or
+the entity catalog. We varied the historical evi-
+dence, testing two retrieval budgets each for recent
+history, raw-turn RAG and Mem0 (Chhikara et al.,
+2025). A service expert reviewed model pre-labels
+for completeness (all essential facts correct, no ma-
+terial omission) and staleness (Appendix A).
+Results.The expert judged 506 of 540 answers
+complete (Table 3). At similar median token counts,
+our system answered 17 more questions completely
+than raw-turn RAG (k= 16), a difference of 3.15
+percentage points (account-level bootstrap 95% CI:
+1.30 to 5.16). There was one stale answer versus
+three on 217 change questions.
+Public benchmarks.With the same reader,
+accuracy was 80.84% on LoCoMo (Maharana
+et al., 2024), 88.20% on all 500 LongMemEval-
+S questions (Wu et al., 2025) and 51.24% on
+PersonaMem-v2 (Jiang et al., 2025). Table 5 com-
+pares </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We replayed 145 updates with the target already
+stored: 106 replacements or negations and 39 ad-
+ditions, as labeled by a reference model. We com-
+pared the recorded MEMJEVaction with appending
+the same claim, then searched for the previous fact
+(Appendix A).
+Versioning left only the new fact current in 98
+of 106 changes (Table 4). In seven cases the old
+fact still surfaced as current; in one neither fact
+was current. For additions the preferred outcome
+OutcomenVersioned Append
+Only new fact current 106 98 0
+Old fact retrieved as current 106 7 106
+Both facts current 39 24 39
+Table 4: Paired storage replay. Top: replacements and
+negations. Bottom: additions. The first two rows mea-
+sure storage and retrieval separately.
+reverses: both facts should survive. The writer kept
+both in 24 cases, skipped the new fact in ten and
+retired the old one in five.
+Does the answer change?We reran all </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>540 ques-
+tions with the same reader and excerpt policy, vary-
+ing only how the writer updated facts (Appendix A).
+An automatic grader marked 510 answers complete
+with versioning and 506 with append-only storage.
+It flagged stale answers on the same four of 217
+change questions in both runs. The online compar-
+ison measures the full memory upgrade, not the
+effect of versioning alone.</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We gave MEMJEVand Jev 1.13.0 (TypeSafe AI,
+2026) identical options for 300 target selections
+and 300 action choices. A separate model chose
+references without seeing either system&#x27;s output.
+Agreement was 85.83% for MEMJEVand 81.17%
+for Jev overall, and 88.79% versus 77.57% on the
+107 state-changing actions.
+When the reference specified no target, MEM-
+JEVdeclined to link in 130 of 144 cases, versus
+99 for Jev. When the reference specified a target,
+MEMJEVselected it less often (129 of 156 versus
+145). A missed link can leave two conflicting val-
+ues in view; a wrong link risks retiring an unrelated
+fact.</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>For three successive values of one field, the writer
+stored and retrieved the latest value in all six arrival
+orders using message timestamps. With arrival
+timestamps it did so only in the two orders where
+the latest value arrived last (Appendix A).
+On LongMemEval-S, we compared two retrieval
+settings capped at 50 items. Accuracy was 81.80%
+with facts alone and 88.20% when excerpts occu-
+pied some of those slots. The largest difference was
+on the 56 questions about earlier assistant turns: 19
+answers changed from incorrect to correct and two
+went the other way.
+5</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The online comparison covers one Chinese-
+language service. We selected returning accounts
+after assignment, so the reviewed replies describe
+that cohort. Ad-MemBench measures performance
+on constructed scenarios without live tools or the
+entity catalog; its scores do not estimate accuracy
+on incoming requests. The write audit uses model-
+assigned references on a stratified sample.
+Ethics Statement
+The service operated under the platform&#x27;s privacy
+policy with enterprise authorization. We removed
+identifiers and reviewed the benchmark for sensi-
+tive information. We do not release customer con-
+versations or annotations. Retired records, source
+messages and search indices remain subject to ac-
+cess and retention controls.</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>A Implementation and Evaluation Details
+Memory settings.We extract claims at temperature zero and embed them with 1,024-dimensional
+bge-m3. The decision model uses rank-16 LoRA (scale 32) and a 24-slot head. We shuffle the candidates
+in 30% of the teacher examples, refine the model on 37,147 gold and 12,947 rule-derived examples, and
+calibrate on 2,468 held-out examples. The 42 ms median decision time excludes extraction and commit.
+Production reads combine dense retrieval and BM25+ (k1 = 1.5, b= 0.75) and return up to 20 facts and
+five dated excerpts.
+Ad-MemBench.The reader saw the question and conversation context, but not the reference facts. A
+service expert reviewed model pre-labels without seeing system names. After a switch from A to B,
+&quot;formerly A, now B&quot; is correct; reporting A as current is stale. Only the 217 change questions enter the
+stale rate. Completeness uses all 540 </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>questions, including those with no change in state.
+Paired comparisons.We drew 279 accounts with replacement 20,000 times, keeping each account&#x27;s
+questions paired across systems. We recomputed question-level rate differences in each draw and report
+the 2.5th and 97.5th percentiles. The intervals cover account sampling for the offline benchmark. Token
+counts are observed medians, not matched per-question limits. Mem0 used dense retrieval without its
+optional BM25 search; atk= 50it returned a median of nine records.
+Write-policy replays.For the storage test, each store initially contained just the target. We fixed
+the extracted claim, embeddings and candidate routing. One writer replayed the recorded decision and
+confidence; the other appended without selecting a target. We checked record IDs and active flags,
+excluding excerpts and historical links from the results. For the separate </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>timing test, we fixed extraction
+and target selection and varied only whether the writer received message or arrival timestamps.
+Answer replay.We generated fresh answers from the same history snapshots, sharing extracted claims,
+reader, retrieval limits and excerpt policy. Median history length was 2,830.5 tokens with versioning
+and 2,834.5 with append-only storage. DeepSeek-V4-Flash graded these new answers automatically,
+separately from the expert review in Table 3. The four differences in completeness all favored versioning
+and came from four accounts (two-sided exact sign test,p= 0.125).
+Public benchmarks.We used Mem0 2.2.1 and Hy-Memory 2.0.4 ( ultra). DeepSeek-V4-Flash graded
+LoCoMo and LongMemEval-S, with additional votes for disagreements or parsing failures and rule-based
+scoring for abstentions. The LoCoMo holdout excludes questions used to tune retrieval, not </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>entire
+conversations. PersonaMem-v2 scores the selected option directly; the writer received no persona profiles.
+LoCoMo LongMemEval-S PersonaMem-v2
+System All (1,540) Held out (1,232) Shared (100) All (964)
+Raw turns 78.25 77.52 83.00 47.30
+Mem0 69.61 69.72 69.00 49.90
+Hy-Memory 72.73 72.89 73.00 45.44
+Ours 80.84 80.52 89.00 51.24
+Table 5: Accuracy (%). The four systems share a 100-question subset of LongMemEval-S. On all 500 questions,
+our system scored 88.20%, raw turns 82.60%, and full conversation history 89.40%.
+8</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -88,7 +469,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>
@@ -104,7 +485,7 @@
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Provenance</p>
-            <ul><li>Metadata sources: huggingface, arxiv</li><li>Latest revision / source update: unknown</li><li>Publication date source: huggingface</li><li>Publication date precision: day</li><li>Publication date confidence: medium</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-21 11:16:54</li><li>Last seen by Paper Scout: 2026-12-21 11:21:01</li></ul>
+            <ul><li>Metadata sources: huggingface, arxiv</li><li>Latest revision / source update: unknown</li><li>Publication date source: huggingface</li><li>Publication date precision: day</li><li>Publication date confidence: medium</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-21 11:16:54</li><li>Last seen by Paper Scout: 2026-12-22 04:10:10</li></ul>
             <ul><li>arXiv: 2612.30884</li><li>Hugging Face Daily Papers IDs: 2612.30884</li><li>arXiv IDs: 2612.30884</li></ul>
           </section>
           <section class="detail-panel">

@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>GEvol: Graph-Guided Benchmark Evolution for Terminal Agents</h1>
           <p class="hero-copy">Zhenbang Du, Kejing Xia, Junyu Zhang, Shenglong Yao, Zhiyi Shi, Zhiwei Zheng, Jun Luo, Xiangchi Yuan, Dachuan Shi, Qirui Jin, Wenke Lee</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,501 @@
             <p>As terminal agents become increasingly capable, fixed benchmarks may become less effective at distinguishing their performance. Evolving existing tasks introduces new challenges while preserving their original goals and verifiers. However, task complexity depends not only on the requirements introduced, but also on...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The study offers a well-formulated, reproducible, and thoroughly validated approach to benchmark evolution with rigorous executable verification, clear controls, and comprehensive ablation experiments across multiple frontier agents.</p>
+      <p>The authors note reliance on supported operations within the transformation library, potential blind spots for dependencies unobservable from public materials, and reliance on single-solution joint validation without checking all possible alternative solutions.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-22T04:33:08.718507+00:00.</p>
+        <p>Coverage: 64747 of 64747 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>As terminal agents become increasingly capa-
+ble, fixed benchmarks may become less effec-
+tive at distinguishing their performance. Evolv-
+ing existing tasks introduces new challenges
+while preserving their original goals and veri-
+fiers. However, task complexity depends not
+only on the requirements introduced, but also
+on how they are connected through shared re-
+sources, operations, and states. Existing evolu-
+tion methods provide limited guidance for us-
+ing these dependencies when combining edits.
+To address this, we proposeGEvol, a graph-
+guided framework for executable task evolu-
+tion. GEvol constructs grounded task graphs
+from public task materials to capture depen-
+dencies among resources, operations, states,
+and goals, while a transformation library pro-
+vides executable edits. By tracing the down-
+stream effects of candidate edits and the de-
+pendencies of new requirements, </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>states, and goals. A
+transformation library provides executable edits
+and their compatible combinations. Using the task
+graph, we identify shared dependencies and alter-
+native compositions to guide an author agent in
+selecting combinations that may introduce interact-
+ing task requirements. Each selected plan is then
+compiled into consistent task instructions, environ-
+ment changes, and checks for the new requirements,
+while preserving the original goal and verifier. A
+separate constructor attempts to solve the evolved
+task, and its submission must pass both the original
+verifier and the new checks. We further incorpo-
+rate feedback from an independent feedback agent,
+which attempts the evolved task and guides one
+additional round of refinement. Experiment results
+on Terminal-Bench 1.0 and 2.1 demonstrate that
+GEvol generates more challenging executable tasks
+than existing evolution </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We study how to evolve existing executable tasks
+while preserving their original goals. Let a source
+task be τ= (x, E, VNative, b), where x denotes
+the public instruction, E is the initial environment,
+VNative is the original verifier, and b denotes the
+execution resources. A target agent A interacts
+with the task and produces a final statez. We define
+a task transformation as a sequence of executable
+edits π= (o 1, . . . , ok), producing an evolved task
+τ π =F π(τ). These edits modify the actual task
+conditions, such as input bindings, resource states,
+or dependencies. Task extraction and authoring use
+public information. Reference solutions and other
+private construction materials are accessible during
+construction and validation, but are not accessible
+to the author, feedback agent, or target agent.
+The evolved task retains the original goal while
+introducing new requirements. We </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>define its suc-
+cess condition as
+Vτ π (z) =V Native(z)∧V Added,π(z),(1)
+where VNative evaluates the original goal and
+VAdded,π checks the requirements introduced by
+the transformation. A valid evolved task must have
+at least one solution that passes both the original
+verifier and the added checks. The information
+needed to satisfy the new requirements must be
+available in the public instructions or environment.
+Agents are free to choose how to solve the task
+rather than follow a fixed sequence of commands.
+To measure how task evolution affects difficulty,
+we compare agent success probabilities on the orig-
+inal and evolved tasks. For a target agent A under
+a fixed resource setting b, we define the success
+probabilities on the original and evolved tasks as
+pA,b(τ) = Pr[V Native(z) = 1|τ, A, b],(2)
+pA,b(τ π) = Pr[Vτ π (z) = 1|τ π, A, b].(3)
+The change in task difficulty is then measured </blockquote></details></li><li><strong>Contribution clarity — pages 3–4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We begin by constructing a task graph Gτ from the
+public instruction x and task materials available in
+the initial environment E. We identify four types
+of objects: resources, operations, states, and goals.
+Resources represent task inputs and artifacts, opera-
+tions describe how resources are processed or used,
+states capture relevant conditions and their changes,
+and goals represent checkable task requirements.
+3
+Task Graph &amp; Edit Library Graph-Guided Composition Joint Validation &amp; Feedback
+(a) Grounded Task Graph
+Instruction x
+Environment E
+Resource State Operation Goal
+(b) Executable Transformation Library
+Dependency &amp; Resource Expansion
+R/D
+State &amp; Lifecycle Changes
+S/L
+Interface &amp; Protocol Changes
+I/P
+Cross-Component Constraints
+C-C
+Compatibility Check → π1 π2 … πn
+(c) Forward &amp; Backward Tracing
+Forward
+Impact
+Backward
+Requirement
+Update
+Shared
+Operation Added Requirement
+(d) Plan </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Given the grounded task graph Gτ , GEvol uses a
+transformation library to construct executable edits
+oi. Each edit specifies a supported change to the
+task and introduces corresponding requirements.
+The library organizes these edits into four families:
+• Dependency and Resource Expansion.
+Changes how resources are obtained, com-
+bined, or used by operations, such as assem-
+bling a required input from multiple public
+resources or adding processing steps that de-
+pend on the original task outputs.
+• State and Lifecycle Changes.Changes re-
+source states or versions, such as updating
+a file or releasing a resource after task com-
+pletion, and affects how later operations use
+them.
+• Interface and Protocol Changes.Modi-
+fies how resources or operations are accessed
+through public interfaces, data representations,
+or configuration mappings.
+• Cross-Component Constraints.Adds re-
+quirements </blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>For each candidate transformation π, GEvol ana-
+lyzes its proposed changes and added requirements
+using the task graph Gτ . We trace backward from
+the added requirements to the resources and op-
+erations they depend on, and forward from the re-
+sources or states modified byπ to their downstream
+4
+operations and goals. Together, these paths reveal
+where the effects of different edits may meet within
+the task.
+Based on these paths, GEvol derives structural
+signals showing how candidate edits affect shared
+resources or operations and how their effects re-
+late to added requirements. For example, two edits
+may modify different resources but affect the same
+downstream operation. By making such connec-
+tions explicit, GEvol helps the author agent com-
+pare candidate plans and select combinations with
+meaningful dependencies.
+The author agent receives these structural signals
+with the public </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The resulting evolved task is represented as
+τ π = (xπ, Eπ, Vτ π , b),(5)
+where xπ and Eπ denote the updated public instruc-
+tion and environment, and Vτ π combines the origi-
+nal verifier VNative with the added checks VAdded,π.
+The compiler generates these components from the
+same transformation plan, ensuring that the instruc-
+tions, environment changes, and checks remain
+consistent. The original verifier and execution re-
+sourcesbare preserved.
+GEvol validates each evolved task by checking
+whether a single solution satisfies both the original
+and added requirements. To obtain such a solution,
+GEvol combines the original reference solution
+with compiled steps for the added requirements,
+using a separate constructor agent when additional
+work is needed. A task is accepted only when
+both checks pass on the same final state z, i.e.,
+Vτ π (z) = 1.
+After a candidate passes joint </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>validation, an inde-
+pendent feedback agent attempts the evolved task
+τ π using only public information. The resulting
+feedback reports the outcomes of the original and
+added checks, along with execution issues such
+as failed operations and unsatisfied dependencies.
+This feedback helps the author identify potential
+improvements to the selected composition based
+on actual task execution.
+Using this feedback, the author performs one
+additional round of task evolution. It may retain
+the previous plan or select a different legal edit
+or composition. The revised task undergoes the
+same construction and validation process. If the
+new candidate is valid, it replaces the previous task;
+otherwise, the earlier valid task is retained.</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We evaluate GEvol on Terminal-Bench 1.0 (80
+tasks) and 2.1 (89 tasks) (Merrill et al., 2026). Each
+evolved task preserves the original goal, verifier,
+and execution limits.
+We compare against three task-evolution base-
+lines. Evol-Instruct (Xu et al., 2024) progressively
+rewrites task instructions by adding constraints and
+execution steps. For SETA-Evol (Shen et al., 2026),
+we use its difficulty-increase operator to introduce
+additional constraints, edge cases, and multi-step
+requirements. Envs-FORGE (Wu et al., 2026b)
+uses success rates on original tasks to guide the
+selection of difficulty-increasing depth and breadth
+edits.
+All methods use DeepSeek-V4.1-Flash with
+maximum reasoning effort for task generation and
+construction (Xu et al., 2026a). We evaluate five tar-
+get agents: GPT-6 Luna, Claude Haiku 5.5, GLM</blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>in agent success, reported as Drop in percentage
+points. Table 2 reports generation coverage, mea-
+suring the proportion of source tasks for which
+each method produces a valid evolved version.
+On Terminal-Bench 1.0, GEvol achieves the
+largest success drops across all five target agents.
+For GPT-6 Luna, GEvol reduces agent success
+from 52.08% to 39.58%, corresponding to a drop of
+5
+Table 1: Success rates (%, mean ± SD, three runs) on Terminal-Bench 1.0 and 2.1. Drop = Original − Evolved
+(percentage points). Green/red denotes positive/non-positive drops.
+Agent Family EvolutionMethod Terminal-Bench 1.0 Terminal-Bench 2.1Original Evolved↓Drop↑Original Evolved↓Drop↑
+GPT
+Evol-Instruct47.92±4.394.17 55.06±5.846.37
+SETA-Evol47.50±3.754.58 49.44±2.2511.99
+Envs-FORGE42.92±1.919.17 56.18±4.495.24
+GEvol (Ours)
+52.08±5.64
+39.58±2.60 12.50
+61.42±3.43
+45.32±3.24 16.10
+Claude
+Evol-Instruct48.75±3.750.00 </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>65.17±1.954.87
+SETA-Evol47.08±5.051.67 46.44±4.6823.60
+Envs-FORGE49.17±3.15−0.42 56.55±3.2413.48
+GEvol (Ours)
+48.75±2.50
+26.25±1.25 22.50
+70.04±6.39
+34.46±2.83 35.58
+GLM
+Evol-Instruct27.08±3.821.67 42.32±4.5410.49
+SETA-Evol16.25±3.3112.50 29.96±2.5922.85
+Envs-FORGE28.33±3.820.42 36.70±5.1916.10
+GEvol (Ours)
+28.75±7.60
+6.25±2.17 22.50
+52.81±5.62
+20.60±3.24 32.21
+Qwen
+Evol-Instruct32.50±3.751.67 51.69±4.904.87
+SETA-Evol26.25±3.757.92 41.57±3.3714.98
+Envs-FORGE29.58±2.604.58 46.07±4.4910.49
+GEvol (Ours)
+34.17±3.15
+14.58±3.15 19.58
+56.55±3.95
+32.58±5.95 23.97
+DeepSeek
+Evol-Instruct40.42±2.890.83 57.30±5.62−2.62
+SETA-Evol27.50±3.3113.75 49.06±2.835.62
+Envs-FORGE32.92±1.918.33 48.31±4.496.37
+GEvol (Ours)
+41.25±3.31
+20.00±2.17 21.25
+54.68±3.61
+44.57±3.24 10.11
+12.50 percentage points, compared with 9.17 points
+for the strongest baseline, Envs-FORGE. The ad-
+vantage is more pronounced on Claude </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Haiku 5.5
+and GLM 5.3 Flash, where GEvol achieves drops
+of 22.50 points on both models, compared with
+1.67 and 12.50 points for their strongest baselines,
+respectively. GEvol also achieves drops of 19.58
+and 21.25 points on Qwen 3.8 Flash and DeepSeek-
+V4.1-Flash, exceeding their strongest baselines
+by 11.67 and 7.50 points. These results demon-
+strate that GEvol introduces greater challenges
+across agents with different performance levels on
+the original benchmark. For generation coverage,
+GEvol successfully evolves 59 of 80 tasks (73.8%),
+compared with 81.3% for Evol-Instruct and 82.5%
+for SETA-Evol. Although these baselines achieve
+higher coverage, GEvol produces larger success
+drops across all five agents. This shows that gener-
+ating more valid tasks does not necessarily lead to
+greater reductions in agent success.
+On Terminal-Bench 2.1, GEvol also achieves
+the largest success </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>drops across all five agents.
+The improvements are particularly pronounced on
+Haiku and GLM, where GEvol reduces agent suc-
+cess from 70.04% to 34.46% and from 52.81% to
+20.60%, respectively. These correspond to drops
+Table 2: Coverage (%) of valid evolved tasks on
+Terminal-Bench 1.0 and 2.1.
+Method TB 1.0 TB 2.1
+Evol-Instruct 81.3 44.9
+SETA-Evol 82.5 59.6
+Envs-FORGE 70.0 40.4
+GEvol (ours) 73.8 85.4
+of 35.58 and 32.21 percentage points, exceeding
+the strongest baseline, SETA-Evol, by 11.99 and
+9.36 points. On Qwen, GEvol achieves a drop of
+23.97 points, compared with 14.98 for SETA-Evol.
+GEvol also achieves the largest drops on Luna and
+DeepSeek, reaching 16.10 and 10.11 points, respec-
+tively. Alongside these improvements, GEvol suc-
+cessfully generates valid evolved tasks for 76 of 89
+sources (85.4%), exceeding SETA-Evol (59.6%),
+Evol-Instruct (44.9%), and Envs-FORGE (40.4%).
+This </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To evaluate the contribution of graph guidance, we
+compare GEvol (Graph) with two variants: Text,
+which receives the same public task information
+and raw task graph without computed dependency
+guidance, and Random, which randomly selects
+from the same legal edit plans. Graph addition-
+ally provides dependency paths, shared operations,
+and edit effects for each candidate plan. All three
+settings use the same construction and validation
+procedures. We evaluate both the full Terminal-
+Bench 2.1 benchmark and a common subset of 37
+tasks for which all three methods generate valid
+evolved versions.
+As shown in Figure 3(a), Graph achieves a suc-
+cess drop of 15.7 percentage points on GPT-6 Luna,
+compared with 12.4 for Text and 6.4 for Random.
+On Claude Haiku 5.5, Graph achieves a larger drop
+of 33.3 points, compared with 21.3 and 18.7 for
+Text and Random, respectively.
+To further examine task </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>difficulty independently
+of generation coverage, we compare the three
+methods on the same 37 tasks, as shown in Ta-
+ble 3. Graph achieves the lowest agent success
+Table 3: Agent success (%, mean ± SD over three runs,
+↓) on 37 Terminal-Bench 2.1 tasks with valid evolved
+versions from all three variants.
+Variant GPT-6 Luna Claude Haiku 5.5
+Random51.35±4.68 35.14±5.41
+Text45.95±2.70 29.73±2.70
+Graph (GEvol) 37.84±2.70 27.03±2.70
+on both models. On Luna, success decreases
+to 37.84%, compared with 45.95% for Text and
+51.35% for Random. On Haiku, Graph achieves
+27.03%, compared with 29.73% and 35.14%, re-
+spectively. These results show that Graph produces
+more challenging tasks on the same set of success-
+fully evolved tasks. Notably, Text already has ac-
+cess to the raw task graph and the same candidate
+edits, while Graph additionally provides depen-
+dency paths, shared operations, and edit </blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Dependencies
+We conduct ablation studies on 30 randomly se-
+lected Terminal-Bench 2.1 tasks for which GEvol
+successfully generated valid evolved versions.
+These tasks allow us to examine the effects of exe-
+cution feedback and task dependencies on the same
+7
+Table 4: Agent success (%, mean ± SD over three runs,
+↓) on 30 Terminal-Bench 2.1 tasks.
+Variant GPT-6 Luna Claude Haiku 5.5
+Original66.67±5.77 71.11±1.92
+GEvol (ours) 43.33±3.33 36.67±3.33
+Feedback Ablations
+First Round50.00±3.33 42.22±1.92
+Without Feedback56.67±0.00 46.67±3.33
+Dependency Ablation
+Decoupled66.67±3.33 51.11±5.09
+set of source tasks. Each agent is evaluated over
+three runs. Table 4 reports the mean and sample
+standard deviation of success.
+Feedback-guided Refinement.To evaluate the
+benefit of execution feedback, we compare GEvol
+with two variants: First Round, which retains the
+valid task from the initial authoring </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>round, and
+Without Feedback, which performs a second round
+without observations from the independent feed-
+back agent. Both second-round settings use the
+same authoring and validation procedures. As
+shown in Table 4, First Round already reduces
+agent success to 42.22% and 50.00% on Haiku
+and Luna, respectively, compared with 71.11%
+and 66.67% on the original tasks. Building on
+these initial results, GEvol uses execution feedback
+to guide further refinement, reducing success to
+36.67% and 43.33%. This corresponds to addi-
+tional drops of 5.56 and 6.67 percentage points
+over First Round. Without Feedback achieves suc-
+cess rates of 46.67% and 56.67%, which are 10.00
+and 13.33 points higher than GEvol, respectively.
+These results show that GEvol produces challeng-
+ing tasks in the initial round and further improves
+them through feedback-guided refinement.
+Dependency Decoupling.We further </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>examine
+whether the dependencies introduced by task evo-
+lution contribute to the task difficulty. The Decou-
+pled variant preserves the original goal, verifier,
+and added requirements, but removes the targeted
+dependency between the original goal and added
+requirements through independent inputs or im-
+plementations. Internal dependencies within the
+added requirements remain unchanged. As shown
+in Table 4, compared with GEvol, decoupling in-
+creases agent success from 36.67% to 51.11% on
+Haiku and from 43.33% to 66.67% on Luna, corre-
+sponding to increases of 14.44 and 23.33 percent-
+age points. These results suggest that linking the
+added requirements to the original task makes the
+evolved tasks more challenging.</blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>GEvol relies on a library of executable transfor-
+mations and task graphs constructed from public
+task materials. Its applicability depends on the re-
+sources, operations, and interfaces supported by
+each source task. The task graph may not capture
+dependencies that are not evident from public ma-
+terials, while joint validation does not assess all
+possible valid solutions.
+Our evaluation focuses on Terminal-Bench 1.0
+and 2.1. Future work will explore applying GEvol
+to other executable benchmarks and supporting a
+broader range of task transformations.</blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Details are in Appendix D.
+The extractor, author, feedback agent, and eval-
+uation agents only receive public task materials.
+Reference solutions and construction witnesses are
+not accessible to these agents. Constructor sub-
+missions are used to check feasibility and are not
+provided as solutions to the evaluation agents.</blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>GEvol validates each evolved task starting from the
+original environment, while preserving the origi-
+nal goal and execution limits. We first combine
+the original reference solution with the steps re-
+quired by the added requirements. If these steps
+are insufficient to solve the evolved task, a separate
+DeepSeek constructor attempts to find a complete
+solution. The resulting submission is then evalu-
+ated by both the original and added checks:
+Vτ π (z) =V Native(z)∧V Added,π(z) = 1.(6)
+Both checks evaluate the same final submission
+z. An evolved task is retained only when both
+checks pass.
+GEvol also tests whether the added checks cor-
+rectly detect violations of the new requirements.
+For example, they reject incorrect shard values,
+mismatches between encoded data and its declared
+format, and decoders that fail to recover the orig-
+inal records. State-related checks similarly </blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>All three baselines preserve the original goal and
+verifier, add public executable requirements, and
+undergo joint validation. Generation-model and
+target-agent settings are given in Appendix A. We
+retain each baseline&#x27;s task-evolution rule and adapt
+its construction to our experiment setting.
+Evol-Instruct.We use four public WizardLM
+depth prompts: constraints, deepening, concretiz-
+ing, and reasoning (Xu et al., 2024). Operators are
+sampled before model calls. Each task has at most
+two rounds, one operator and candidate per round,
+and up to two validity repairs per candidate. Valid
+edits accumulate into the next round; the latest
+valid task is kept.
+SETA-Evol.We use SETA&#x27;s EvolAgent
+and DatapointAgent with its DAG-based &quot;IN-
+CREASE_DIFFICULTY&quot; strategy (Shen et al.,
+2026). Each source receives one candidate with
+instructions, public inputs, and added tests. Each
+candidate undergoes up </blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>compare Graph, Text, and Random using the
+same set of eligible edit plans. Graph and Text
+share the original task, extracted public informa-
+tion, raw task graph, candidate edits and their pa-
+rameters, and preceding public feedback. Graph
+additionally receives dependency paths and edit
+effects computed from the task graph, while Text
+must identify these relationships from the shared in-
+formation. To isolate the effect of graph guidance,
+we restrict selection to the same legal edit list and
+exclude additional operation proposals supported
+by the full GEvol framework. Both settings use
+one author call per round, with at most two rounds.
+The construction and validation procedures remain
+unchanged.
+Random selects an edit plan randomly from the
+same eligible list, without using an author agent.
+The selected plans undergo the same construction
+and validation procedures.
+This comparison </blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We evaluate the effects of execution feedback and
+task dependencies on 30 Terminal-Bench 2.1 tasks
+using Claude Haiku 5.5 and GPT-6 Luna. First
+round retains the initial valid evolved task. With-
+out feedback allows a second authoring round with
+the same public information, legal edits, and vali-
+dation procedures, but removes observations from
+the independent feedback agent. Full (GEvol) uses
+these observations to guide refinement and retains
+the second-round task if it passes joint validation;
+otherwise, the first valid task is kept.
+Decoupled examines how dependencies between
+the original and added requirements affect task dif-
+ficulty. It preserves the original and added goals,
+checks, and outputs, while removing the targeted
+dependency through independent inputs or imple-
+mentations.
+E Structural Analysis of Evolved Tasks
+We analyze the edit compositions and task depen-
+dencies of </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -94,7 +579,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>
@@ -110,7 +595,7 @@
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Provenance</p>
-            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-12-18</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-21 11:18:20</li><li>Last seen by Paper Scout: 2026-12-21 11:18:20</li></ul>
+            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-12-18</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-21 11:18:20</li><li>Last seen by Paper Scout: 2026-12-22 04:10:15</li></ul>
             <ul><li>arXiv: 2612.29820</li><li>arXiv IDs: 2612.29820</li></ul>
           </section>
           <section class="detail-panel">

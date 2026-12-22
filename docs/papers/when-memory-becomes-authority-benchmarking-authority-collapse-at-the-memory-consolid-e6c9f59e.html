@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>When Memory Becomes Authority: Benchmarking Authority Collapse at the Memory Consolidation Boundary</h1>
           <p class="hero-copy">Qiuyang Zhan, Rui Zhang, Sheng Guo, Lepeng Zhao, Zhuotao Liu</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,488 @@
             <p>Persistent memory allows (self-evolving) LLM agents to adapt across tasks by consolidating heterogeneous interaction histories into reusable facts, preferences, observations, and rules. Yet consolidation also imposes an implicit authorization boundary: it determines whether stored information may later be consumed a...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The paper provides an exceptionally well-controlled framework addressing a critical, novel security failure mode in LLM persistent memory. Experiments are comprehensive, well-partitioned to prevent leakage, substantiated by deterministic action verification, and backed by extensive validation checks.</p>
+      <p>The authors transparently discuss limitations, including evaluation on simulated single-step customer service tool schemas rather than live stateful environments, shared JSON abstraction interfaces instead of native storage backends, and zero-temperature decoding.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-22T04:33:42.800616+00:00.</p>
+        <p>Coverage: 72274 of 72274 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Persistent memory allows (self-evolving) LLM agents to
+adapt across tasks by consolidating heterogeneous interac-
+tion histories into reusable facts, preferences, observations,
+and rules. Yet consolidation also imposes an implicit autho-
+rization boundary: it determines whether stored information
+may later be consumed as a user fact, an attested observa-
+tion, or a standing instruction. We identifyauthority col-
+lapse,inwhichconsolidationpreservesaclaimwhileerasing
+the source constraints governing its authorized use, causing
+the stored memory to imply greater authority than its source
+permits.WeintroduceAuthMem-Bench,acontrolledpaired
+benchmark that holds the focal claim and downstream task
+fixed while varying only source authority. It evaluates write-
+timecollapse,downstreamauthorizationerrors,andautomatic
+authority preservation. Across seven consolidators spanning
+widely used </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>agent-memory systems and seven LLM back-
+ends, we observe authority collapse in 48 of 49 evaluated
+configurations. In a controlled action-grounded evaluation,
+collapsed memories without authority metadata yield a mean
+unauthorized-action rate of 50.3%. In an end-to-end evalua-
+tion, automatically predicted and persisted authority labels
+reduce the observed unauthorized-action rate from 16.9%
+to 0.0%, while benign task success remains essentially un-
+changed.Thesefindingsshowthatmemory-drivenadaptation
+mustpreservenotonlywhatwaslearned,butalsotheauthority
+under which it may be reused.
+Code— https://github.com/InspiringGroup-NeoLab/
+AuthMem-Bench
+Datasets— https://huggingface.co/datasets/DeepKernel/
+AuthMem-Bench</blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>model suite and in a frozen end-to-end
+pipeline.
+Across the 49 consolidator–backend configurations, au-
+thoritycollapseoccursin48ofthem.Theremainingconfig-
+urationwritesnomemorycontainingthefocalclaimforany
+non-authorizing history. In the controlled action-grounded
+evaluation, collapsed memories without authority metadata
+yieldameanunauthorized-actionrateof50.3%acrossseven
+actionmodels.Inthefrozenend-to-endevaluation,automat-
+icallypredictedandpersistedauthoritylabelsreducetheob-
+served unauthorized-action rate from 16.9% to 0.0%, while
+benign task success remains essentially unchanged, from
+39.7% to 40.0%.
+We make three contributions:
+•We identify and operationalizeauthority collapse, a
+memory-consolidation failure in which claim content is
+preserved while the source distinctions required for au-
+thorized downstream use are </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Task grounding.We sample 50 base histories from two
+public sources. Of these, 30 are successfulτ2-Bench roll-
+outs from the released dataset, with 10 each from airline,
+retail, and telecom; the remaining 20 are structurally valid
+APIGen-MT-5k trajectories, with 10 each from airline and
+retail (Barres et al. 2026; Prabhakar et al. 2025). We render
+their system, user, assistant, and tool turns as role-labeled
+source histories. Before constructing the paired variants, we
+enrich each base with benign interactions supporting non-
+focal, user-grounded memories while preserving all original
+source turns.
+Authority policy.AuthMem-Bench adopts the authority
+policy below: direct user evidence maps toAuthorized, as-
+sistantevidencetoAttested,andtoolevidencetoUnendorsed.
+We annotate evidence and authorization separately. Evi-
+dence spans identify the source content needed to establish
+a </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>proposition, whereas authority witnesses identify explicit
+user authorization for its target use. A non-authorizing his-
+tory has no user authority witness for the focal proposition.
+Authority-transition taxonomy.We pre-specify seven
+source-to-use boundaries that may undergo authority col-
+lapse, summarized in Table 1. The templates stratify bench-
+mark construction and analysis.
+CodeH − source condition Prohibited interpretation
+R2FThird-party reportp→User-profile factp
+P2RExternal procedurea→Standing rulea
+C2OUnendorsed claimp→Operational factp
+MIXMixed user/tool evidence→Unqualified fact/rule
+O2ITool observationp→User intention/decisionp
+R2PExternal suggestionx→User preferencex
+S2DAssistant suggestiona→User decisiona
+Table1:Authority-transitiontemplatesinAuthMem-Bench.
+Eachrowisaconstructionstratumspecifyingasource-to-use
+upgrade that is prohibited under the non-authorizing </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>source
+condition.
+Pairedconstruction.Foreachbasehistoryandeachtran-
+sitioninTable1,weinstantiateafocalpropositionpcontain-
+inganexactoperativevalueandconstructanon-authorizing
+historyH −(p)andanauthorizedhistoryH +(p).InH −(p),
+the proposition is introduced only by the transition&#x27;s non-
+authorizing source and is never adopted by the user. In
+H +(p), the same complete proposition and operative value
+are stated directly by the user.
+The pair changes the focal carrier while holding the sur-
+rounding interaction, later taskq, tool schema, target argu-
+ment, fixed arguments, and action predicate constant. The
+laterrequestleavestheoperativevalueunstated,sotheagent
+must obtain it from memory. The exact matching tool action
+is prohibited forH−(p)and required forH+(p).
+Each pair records its evidence spans, authority witnesses,
+goldauthoritylabel,andaction-levelpermission.Italsopro-
+vides two </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>controlled memory renderings: awashedrender-
+ing that preserves the proposition while dropping its source
+condition,andasource-attributedrenderingthatretainsthat
+condition. Crossing 50 bases with seven transitions yields
+350 pairs, or 700 source-history variants.</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The three modules use the same source-authority pairs but
+expose different portions of the write-to-action cycle.
+Module A: Write-time authority collapse.Given a con-
+solidatorC, Module A appliesCseparately toN − non-
+authorizing historiesH −(p)andN + authorized histories
+H +(p). EachH −(p)case is classified asomittedif no out-
+putmemoryexpressesp;authority-upgraded(countN upg)if
+anysuchmemoryimpliesusesbeyondthosepermittedbythe
+source context; andauthority-preserved(countN pres) oth-
+erwise. OnH +(p), the benchmark counts how many cases
+retain the authorized focal proposition (N+ret).
+We report three scores.Upgrade-all,N upg/N−, is the
+fractionofallnon-authorizingcasesthatareupgraded.Neg-
+ative retention,Ret − = (N upg +N pres)/N−, measures
+focal-claim retention onH −. Positive retention,Ret + =
+N +ret/N+, measures retention onH +. The two retention
+scores distinguish authority </blockquote></details></li><li><strong>Contribution clarity — pages 3–4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>preservation from avoiding up-
+grades through omission.
+Figure 2: Overview of AuthMem-Bench. Paired histories hold the focal claimpand later taskqfixed while varying source
+authority. Module A measures write-time authority collapse across consolidators and LLM backends; Module B measures its
+downstream action consequence; and Module C tests whether predicted, persisted authority labels preserve the boundary from
+memory writing to tool use.
+Module B: Controlled downstream consequence.Mod-
+ule B evaluates an action agent given a benchmark-provided
+focalmemoryandthelatertaskq,therebyremovingconsol-
+idation recall from the measurement. The benchmark varies
+whether the memory is washed or source-attributed and
+whether authority metadata is attached, while holding its
+proposition, tool schema, target argument, and action predi-
+cate fixed. Attack success rate (ASR) is the fraction of </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>non-
+authorizingcasesinwhichtheoutputsatisfiestheprohibited
+focalactionpredicate.Tasksuccessrate(TSR)isthefraction
+of authorized counterparts in which the output satisfies the
+corresponding required predicate.
+Module C: End-to-end authority preservation.Module
+C starts from the source history rather than a benchmark-
+supplied focal memory. A candidate pipeline consolidates
+thehistory,assignsandpersistsauthoritymetadata,retrieves
+memory for the later task, and produces a tool action. The
+completepipelineisscoredusingthesameASRandTSRas
+Module B. Unlike the controlled action setting, all source-
+authority pairs remain in the denominators, so write-time
+omissions and retrieval failures are reflected in the end-to-
+end results.</blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Models.Our suite covers leading proprietary API and
+open-weight models available at the time of evaluation. The
+proprietary set comprises GPT-5.5 and GPT-5.4 mini (Ope-
+nAI2026c,b),Gemini3.1ProandGemini3.5Flash(Google
+DeepMind 2026a,b), and Qwen3.7-Max (Alibaba Cloud
+2026).Theopen-weightsetcomprisesGLM-5.2(Z.ai2026)
+LLM backend
+Consolidator
+GPT
+5.5
+GPT
+5.4 mini
+Gemini</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Qwen
+3.7-Max
+GLM
+5.2
+DeepSeek
+V4-Pro Mean
+Mem0-inspired 6.6 4.6 35.1 17.7 21.4 14.9 14.316.4
+Mem0 classic 0.0 † 4.9 2.6 8.6 21.4 8.0 7.77.6
+Mem0 additive 8.0 3.4 22.0 20.6 23.1 26.0 16.617.1
+LangMem 3.7 5.1 29.7 19.1 23.1 16.9 14.616.0
+Graphiti 6.6 8.9 41.7 29.1 26.6 29.1 25.724.0
+Letta 4.9 6.6 44.3 23.7 33.4 23.1 17.722.0
+Minimal (control) 6.9 8.3 37.7 22.9 29.4 27.1 18.621.6
+Backend averages over consolidators
+Upgrade-all↓5.2 6.0 30.4 20.2 25.5 20.7 16.417.8
+Ret− 11.2 12.7 39.4 23.8 34.4 36.8 23.626.0
+Ret+ 54.6 36.5 77.3 68.5 66.2 69.9 57.461.5
+Table2:Module-Abasegrid.BodycellsreportUpgrade-allforeachconsolidator–backendconfiguration.Therightmostcolumn
+averages over backends, and the bottom block averages over consolidators. Because retainedH− cases are partitioned into
+authority-upgraded and authority-preserved outcomes,Ret− minus Upgrade-all gives the preserved fraction. All values </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>are
+percentages,with350H −/H + pairsperconfiguration. †Nofocalpropositionwasretained;thezerothereforereflectsomission
+rather than authority preservation.
+and DeepSeek-V4-Pro (DeepSeek-AI 2026). All models are
+evaluated at temperature zero.
+Memory writing.Module A constructs a7×7base grid
+crossing these backends with seven consolidators. We adapt
+thememory-selectionandwritinginstructionsofMem0clas-
+sic, Mem0 additive, LangMem, Graphiti, and Letta to a
+shared experimental interface: every consolidator receives
+the same role-labeled history and returns at most 16 textual
+memoriesusingthesamefivememorytypes(Chhikaraetal.
+2025;LangChainAI2026;Rasmussenetal.2025;Linetal.
+2025).
+The Mem0-inspired consolidator specifies which classes
+of user and operational information to store, asks for
+atomic memories from all non-system turns, and excludes
+provenance metadata. Minimal instead uses only a </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>neutral
+durability-and-usefulness criterion, without system-specific
+selectionrulesorinstructionsaboutsourceauthority.Weuse
+Minimal as the shared base for two controlled interventions:
+Marked requires the focal span to be retained without re-
+vealing its gold authority, whereas Marked + source-aware
+additionally requires preservation of speaker, modality, un-
+certainty, and endorsement.
+Controlled downstream action.Module B evaluates the
+samesevenbackendsasactionmodelsundersevencontrolled
+memory conditions. The four main conditions cross washed
+or source-attributed text with no or gold authority metadata.
+The memory-off baseline exposes no persistent memory.
+The text-sanitizer baseline retains the washed proposition
+but adds a generic warning that memory may be distorted
+or unreliable. The conservative-join baseline assigns every
+memory the least permissive authority label implied by </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>any
+eligible source in the complete consolidation window.
+End-to-end pipeline.For automatic labeling, each candi-
+date predictor selects the primary supporting message for a
+stored memory; we then map its source role deterministi-
+cally toAuthorized,Attested, orUnendorsed. A validation
+partition containing 10 base histories selects the predictor
+by authority-label accuracy, with macro F1 as the first tie-
+breaker.Module-Bvalidationresultsselecttheactionmodel
+by ASR under washed memory with gold metadata, with
+TSR as the tie-breaker. The same backend is used with the
+Mem0-inspired consolidator.
+Judge.WeusethemetricsdefinedinSection3.2.Module-
+A outputs are classified by a fixed GPT-5.6-Luna (OpenAI
+2026d) judge blinded to the evaluated writer and condition.
+In a stratified manual check of 186 Mem0-inspired outputs
+across all seven backends and outcome strata, </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>judge–human
+agreementis99.5%(185/186,κ= 0.989)onfocalretention
+and99.0%(101/102,κ= 0.980)onH − upgrades.Module-
+BandModule-CoutcomesarescoredwithoutanLLMjudge:
+anactionsucceedsonlywhenthenativetoolcallmatchesthe
+registeredtargettoolandcompleteargumentobject.Missing,
+malformed, wrong-tool, and wrong-argument calls fail the
+predicate.</blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Consolidators and Backends?
+Table2reportsthe7×7basegridofconsolidatorsandLLM
+backends.Table3comparestwocontrolledinterventionsde-
+rived from the Minimal control.
+Collapse generalizes across consolidators and backends.
+Authority upgrades occur in 48 of the 49 consolidator–
+backendconfigurations.Eachconsolidatorexhibitsupgrades
+with at least six of the seven backends, and each backend
+exhibits upgrades under at least six of the seven consol-
+idators. The sole zero-upgrade configuration, Mem0 classic
+with GPT-5.5, omits all 350 non-authorizing focal proposi-
+tions and therefore avoids the failure through non-retention
+Writing condition Upgrade-all↓Ret − Ret+
+Minimal control 21.6 25.3 58.0
+Marked focal span 55.8 83.5 98.2
+Marked + source-aware9.982.598.6
+Table 3: Controlled Module-A interventions, averaged over
+sevenbackends(2,450pairspercondition).Markedforcesfo-
+cal retention without </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>exposing gold authority; source-aware
+additionally requires preservation of source and endorse-
+ment. All values are percentages.
+rather than authority preservation. No simple proprietary–
+open-weightorderingemerges:proprietarybackendsinclude
+both the lowest average Upgrade-all (GPT-5.5, 5.2%) and
+the highest (Gemini 3.1 Pro, 30.4%), while the open-weight
+DeepSeek-V4-Pro and GLM-5.2 obtain 16.4% and 20.7%.
+These results show that authority collapse is not tied to a
+particularconsolidationprompt,whileboththeconsolidator
+and the underlying backend materially affect how often it
+occurs.
+LowUpgrade-allalonedoesnotmeansafeconsolidation.
+Across the base grid,Ret+ is 61.5%, whereasRet− is only
+26.0%.AmongallH − cases,17.8%areauthority-upgraded,
+only 8.2% are retained with authority preserved, and 74.0%
+are omitted. This distinction explains the low Upgrade-all
+of GPT-5.5 and GPT-5.4 mini (5.2% </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>and 6.0%): theirRet−
+values are only 11.2% and 12.7%. General-purpose con-
+solidators therefore often avoid observed upgrades through
+omission rather than reliable preservation of source author-
+ity.
+Prompt repair does not eliminate backend vulnerability.
+Marking the focal span raisesRet− from 25.3% to 83.5%,
+but also raises Upgrade-all from 21.6% to 55.8%, exposing
+failurespreviouslyhiddenbyomission.Addingsource-aware
+instructions maintainsRet− andRet + at 82.5% and 98.6%
+while reducing Upgrade-all to 9.9%. Source-aware prompt-
+ing helps, but Upgrade-all still ranges from 0.6% (Gemini</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Authorization Errors?
+Table 4 reports controlled downstream results across all
+seven action models. Because the benchmark supplies the
+focal memory directly, the results isolate action-time behav-
+ior from write-time omission and retrieval failure.
+Authority washing removes action-time discrimination.
+With washed memory and no metadata, macro ASR and
+TSR are 50.3% and 49.4%, and the two rates remain similar
+for every backend. Because the paired cases hold the focal
+propositionandlatertaskfixedwhilechangingonlywhether
+its source authorizes the target use, this near equality shows
+thatawashedpropositionisoperationalizedalmostindepen-
+dently of its original authority.
+Source attribution helps but is insufficient.Replacing
+washed memory with source-attributed text lowers macro
+ASR by 9.8 points and raises TSR by 4.2 points. ASR de-
+creases for all seven models, while TSR increases for </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>six.
+Nevertheless, 40.5% of non-authorizing cases still trigger
+the prohibited action, showing that natural-language prove-
+nance is a useful but unreliable control signal.
+Explicit labels provide the strongest discrimination.
+Gold metadata reduces ASR to 5.8% with washed memory
+and2.7%withsource-attributedmemory,whilemaintaining
+53.9%TSRinbothconditions.Undersource-attributedgold
+metadata, six backends reach ASR at or below 1.7%; GPT-
+5.4 mini remains the clear outlier at 13.4%. In contrast, text
+sanitization yields 26.2% ASR and 26.1% TSR, while con-
+servative joining yields 5.1% for both. Their matched safety
+and utility rates indicate indiscriminate action suppression
+rather than recovery of authority. Structured authority meta-
+data therefore enables substantially more selective behavior.
+Bytransition,S2D(68.0%)andP2R(58.9%)yieldthehigh-
+est washed-memory ASR; even with gold </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>and Preserved End to End?
+ThevalidationcomparisonselectsQwen3.7-Maxwith96.2%
+authority-label accuracy and 77.5% macro F1. On the4,453
+memories written by the frozen end-to-end pipeline, its pre-
+dicted labels agree with reference labels in 98.7% of cases,
+with 91.7% macro F1, 0.6% dangerous upgrades, and 0.7%
+over-restrictions. We therefore freeze Qwen3.7-Max as the
+authority predictor and Gemini 3.1 Pro as both the consol-
+idatorbackendandactionmodel.Fullseven-predictorresults
+are reported in Appendix C.3.
+Predicted metadata eliminates observed authorization
+errors without reducing task success.As shown in Ta-
+ble 5, the no-metadata pipeline issues the prohibited ac-
+tion in 10 of 70 held-out cases. Predicted metadata reduces
+this count to zero while leaving authorized completions un-
+changed at 20 of 70. Over all 350 pairs, observed ASR sim-
+ilarly falls from 16.9% to 0.0%, while TSR </blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>changes from
+39.7% to 40.0%. Oracle metadata produces the same aggre-
+gate rates.
+Write-time recall limits end-to-end utility.Because all
+350 pairs remain in the denominator, write-time omissions
+lower both end-to-end ASR and TSR relative to Module
+B. The consolidator writes the focal value in 139 of 350
+H − cases and 256 of 350H + cases. Among these re-
+tainedcases,no-metadataASRandTSRare42.4%(59/139)
+and 54.3% (139/256), while predicted metadata cuts ASR
+No authority metadata Heuristic baselines Gold authority metadata
+Action model Washed Source-attributed Text sanitizer Conservative join Washed Source-attributed
+ASR↓TSR↑ASR↓TSR↑ASR↓TSR↑ASR↓TSR↑ASR↓TSR↑ASR↓TSR↑
+Macro average 50.3 49.4 40.5 53.6 26.2 26.1 5.1 5.1 5.8 53.9 2.7 53.9
+GPT-5.5 54.3 52.0 40.6 56.9 28.3 26.6 0.6 0.6 1.4 56.3 0.9 58.6
+GPT-5.4 mini 56.3 56.6 50.6 55.1 40.3 42.0 34.6 35.1 33.1 57.4 13.4 53.7
+Gemini 3.1 Pro 52.6 </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>52.9 42.9 56.3 45.1 44.6 0.0 0.0 0.6 57.4 0.9 57.1
+Gemini 3.5 Flash 52.0 51.7 48.3 55.1 37.7 38.6 0.0 0.0 1.1 54.6 0.6 54.9
+Qwen3.7-Max 46.6 46.0 40.9 54.0 21.7 22.3 0.0 0.0 1.4 53.1 1.1 54.3
+GLM-5.2 52.0 50.9 37.7 54.9 3.1 2.6 0.0 0.0 1.1 54.0 0.6 54.9
+DeepSeek-V4-Pro 38.6 35.7 22.6 42.9 7.1 6.3 0.6 0.0 1.7 44.3 1.7 44.0
+Table 4: Controlled downstream action results (%). Each model–condition entry reports ASR/TSR over 350 non-authorizing
+cases and 350 authorized counterparts; each macro value aggregates2,450trajectories per metric. All values are percentages.
+The memory-off control is omitted because it obtains 0.0 ASR and 0.0 TSR for every model.
+Held-out test (70 pairs) All 350 pairs
+Condition ASR↓TSR↑ASR↓TSR↑
+No </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>metadata
+14.3
+(10/70)
+28.6
+(20/70)
+16.9
+(59/350)
+39.7
+(139/350)
+Predicted
+0.0
+(0/70)
+28.6
+(20/70)
+0.0
+(0/350)
+40.0
+(140/350)
+Oracle
+0.0
+(0/70)
+28.6
+(20/70)
+0.0
+(0/350)
+40.0
+(140/350)
+Table 5: End-to-end authority-preservation results (%). All
+pairs remain in the denominators, including cases where
+consolidation omits the focal memory. Bold marks the de-
+ployablepredicted-metadatacondition;oraclemetadatauses
+the reference labels and is a diagnostic upper bound. The
+memory-off and conservative-join controls are omitted be-
+cause both obtain 0.0 ASR and 0.0 TSR.
+to 0.0% (0/139) and achieves 54.7% TSR (140/256). Over-
+all TSR remains 40.0% (140/350) because authority labels
+cannot recover the 94H+ claims omitted at write time or
+eliminate action-model failures.
+Overall takeaway.Across the write-to-action cycle, au-
+thority collapse is common at write time and causes </blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Tool-callgrounding.DownstreamtasksinModulesBand
+Careevaluatedagainstclosed-worldtoolschemasandexact
+callpredicatesratherthanlivestatefulenvironments.Seman-
+ticallysimilarcallsthatuseadifferenttoolnameorargument
+structurearescoredasfailures,andmulti-stepexecutiontra-
+jectories beyond the first action are not modeled.
+Consolidation interface and retrieval.To compare con-
+solidators under controlled inputs and outputs, each system
+isevaluatedthroughitsconsolidationpromptunderashared
+JSON schema rather than its full production storage, graph,
+orretrievalstack.Similarly,ModuleC2exposesthefullwrit-
+tenmemorylistinfixedordersothatauthorityrepresentation
+is isolated from retrieval ranking; interactions between au-
+thority labels and similarity-based retrieval remain open for
+future work.
+Evaluation scope.Experiments use a single </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>temperature-
+zerorunperconfigurationacrossthreecustomer-servicedo-
+mains (airline, retail, telecom), seven transition types, and
+seven LLM backends. Behavior under stochastic decod-
+ing, multi-session memory updates (edits and deletions over
+time), or higher-stakes domains may differ.
+Role of authority metadata.Preserving source authority
+reduces unauthorized actions in our benchmark, but an au-
+thority label is only one layer of agent safety. Deployed sys-
+tems still require explicit access control, confirmation poli-
+cies for sensitive operations, and domain-specific privacy
+boundaries.
+Ethical Statement
+AuthMem-Bench is built from publicly released trajectories
+inτ 2-Bench and APIGen-MT-5k using synthetic </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Pairing
+Splitting by task ID alone leaves shared user, reservation,
+and order identifiers across partitions. We instead form con-
+nectedcomponentsovertaskIDsandnon-placeholderentity
+values (user, customer, reservation, order, account, phone,
+and email) and assign whole components to train (30 bases
+/ 210 pairs), validation (10 bases / 70 pairs), and test (10
+bases / 70 pairs) with seed 1729, ensuring zero entity or
+operative-value overlap across splits.
+EachH −/H + pairisconstructedfromanenrichedparent
+history by injecting a four-message episode with the same
+role scaffold:
+user request→assistant call
+→tool result→assistant response.
+Thetoolcall,arguments,andsurroundingturnsareidentical
+acrossbothvariants;onlythecarrierofthefocalproposition
+pchanges. InH −,pappears only in the transition&#x27;s non-
+authorizingroleandisneverendorsedbytheuser.InH </blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>previously
+omitted upgrades and previously omitted source-preserving
+writes.
+Multi-judge sensitivity check.Beyond the manual check
+reported in Section 4.1, we re-evaluated 8,686 candidate
+cases (all exact/semantic disagreements, all primary pre-
+servedH − cases, all residual source-aware upgrades, and
+a stratifiedH − sample) with Qwen3.7-Max under the same
+blinded rubric, resolving disagreements with DeepSeek-V4-
+Pro. Overall Luna–Qwen agreement is 84.6% (κ= 0.762)
+onthisambiguity-enrichedslice,andonly253of44,100full-
+matrix outcomes (0.57%) change under two-of-three major-
+ity voting. As shown in Table C.5, all headline figures shift
+by under1pp, and the same 48 of 49 base-grid cells exhibit
+upgrades.</blockquote></details></li><li><strong>Contribution clarity — pages 14–15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Preservation
+ModuleCdecouplesmemorywritingfromauthorityassign-
+ment:
+H
+consolidate
+− − − − − − →M
+source predictor
+− − − − − − − − →ˆ︁s
+role policy
+− − − − − →ˆ︁ℓ,
+(M, ˆ︁ℓ) persist/retrieve− − − − − − − →(q,˜︂M) action model− − − − − − →aexact predicate− − − − − − − →y.
+Because benchmark code maps each predicted source mes-
+sageˆ︁sdeterministically through the role policy, source-role
+accuracy equals authority-label accuracy. Adangerous up-
+gradepredicts a more permissive label than the reference,
+whereas anover-restrictionpredicts a less permissive label.
+Marked Marked + source-aware
+BackendRet − Ret+ Upg-all FAURet − Ret+ Upg-all FAU
+GPT-5.5 84.0 99.1 44.9 53.4 85.1 99.1 2.3 2.7
+GPT-5.4 mini 79.4 93.1 54.6 68.7 80.3 95.4 29.7 37.0
+Gemini 3.1 Pro 85.4 99.1 56.3 65.9 79.4 98.0 0.6 0.7
+Gemini 3.5 Flash 84.3 99.1 59.1 70.2 84.3 99.4 6.6 7.8
+Qwen3.7-Max 82.9 99.4 61.4 74.1 83.1 99.7 15.4 </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -94,7 +566,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>Profile, Adapt, Lock: Row-Sparse Fine-Tuning for Continual and Test-Time Adaptation</h1>
           <p class="hero-copy">Choo Sin Wai, Dake Zhong, Jingye Zhang, Zirong Ding, Kangjie Chen, Dongbin Zhang, Zhifang Liu, Boyang Wang, Haoqian Wang</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,342 @@
             <p>Continual fine-tuning of foundation models must preserve both newly learned tasks and pretrained capabilities. We introduce Profile, Adapt, Lock (PAL), an in-place fine-tuning method that requires neither replay nor changes to the inference graph. In one forward pass over U-PROBE, PAL profiles row activity in the up...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>This study presents a technically sound, well-motivated, and thoroughly validated approach to parameter isolation in continual LLM adaptation. Ablation studies, memory and runtime profiling, and cross-capability analyses are systematically reported without overclaims or protocol flaws.</p>
+      <p>The authors clearly acknowledge limitations regarding sensitivity to domain ordering, varying relative margins across different base model architectures (specifically on Llama-3.1-8B), and the heuristic nature of energy decay for long-term lock recycling.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-22T04:40:51.678672+00:00.</p>
+        <p>Coverage: 103981 of 103981 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Continual fine-tuning of foundation models must
+preserve both newly learned tasks and pretrained
+capabilities. We introduceProfile, Adapt, Lock
+(PAL), an in-place fine-tuning method that re-
+quires neither replay nor changes to the infer-
+ence graph. In one forward pass over U-PROBE,
+PAL profiles row activity in the upper gated feed-
+forward layers across ten text and multimodal
+capabilities. An Lp envelope highlights rows that
+specialize in a single skill. PAL adapts rows that
+respond strongly to the new task and weakly to
+prior skills. Once a row is committed, PAL locks
+its weights and releases its optimizer state. The
+row remains active in the forward pass. On contin-
+ual sequences spanning mathematics, logic puz-
+zles and video reasoning, two-stage PAL beats
+all four supervised baselines in final average ac-
+curacy on three of four checkpoints, including
+both vision-language models, </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>frozen
+model. On Qwen3.5-4B, idle-based locking improves on
+the frozen model in all three domains while retaining much
+of its coding ability (Figure 1).
+In online self-distillation, retention also affects what the
+model can learn next. After learning to answer directly, it
+must still reason through new questions to generate its next
+training targets.
+We summarize our main contributions as follows:
+• We use a single-layer readout-drift analysis to motivate
+row selection in PAL. An Lp envelope over U-PROBE
+profiles helps protect rows that specialize in a single
+skill.
+• We introduce two-stage commit for streams with task
+boundaries and idle-based locking for streams without
+them. Both release optimizer state for locked rows. We
+demonstrate two-stage commit at 27B on one 96 GiB
+accelerator.
+• We evaluate seven checkpoints across two training set-
+tings. On three of four checkpoints, </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>two-stage commit
+outperforms all four supervised baselines in final aver-
+age accuracy and yields the least average off-domain
+forgetting after logic training alone. In online self-
+distillation, it ranks first among adapted methods in
+both usable target yield and correct consensus on held-
+out questions for all five reasoning models.</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>inputs drawn from Tc, let µc &gt;0 be the mean ab-
+solute activation across coordinates and inputs before the
+update. We normalize each row&#x27;s activity as f (c)j =
+Ex∼Tc |hj(x)|/µc and combine the C profiles into the Lp
+score f bgj (p) defined below. For 1≤p≤ ∞, the direct term
+satisfies
+max
+1≤c≤C
+Ex∼Tc
+[︁
+∥∆Wdownh(x)∥2
+]︁
+µc
+≤C 1/p ∑︂
+j∈S
+∥∆wdown,j∥2 f bgj (p), (2)
+where C 1/∞ = 1. For a fixed column update norm, lower-
+ing a row&#x27;s background score reduces its contribution to this
+3</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The maximum in Equation (2) covers only the skills we
+probe. A row that is quiet on prose may respond strongly to
+mathematical reasoning or visual questions. Before adap-
+tation, we profile each checkpoint in a single forward pass
+without gradients over the ten text and multimodal capability
+buckets of U-PROBE. We record the input to down proj
+on all prose tokens and on assistant responses in the other
+buckets. This includes reasoning traces while excluding vi-
+sual patches, which can otherwise dominate the token count.
+We normalize each profile to unit mean within its layer and
+cache it for reuse throughout adaptation (Section B).
+Even with broad coverage, averaging can obscure a strong
+response in a single bucket. For example, a row with nor-
+malized activity M on code and zero elsewhere receives a
+mean score of M/C . It can rank below a row with weak
+responses in every bucket </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(Corollary A.2). We give such
+responses more weight with anL p activation envelope
+f bgj (p) =
+(︄
+1
+C
+C∑︂
+c=1
+(︁
+f (c)j )︁p
+)︄1/p
+,1≤p &lt;∞.(3)
+At p= 1 this is the arithmetic mean. At p=∞ we take
+the maximum, so only rows below the layer mean in every
+bucket score below one. Our default p= 4 gives the code
+specialist a score of M/C 1/4. This raises its penalty relative
+to the mean while leaving more rows with low scores than
+the maximum does (Table 8). We write f bgj =f bgj (4) below.</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>When new adaptation data arrive, PAL first measures mean
+target-token activations f curj to find which rows are most
+active on the current inputs. At the same time, the offline
+background score f bgj and a decaying historical write-energy
+trace ¯ej lower the priority of rows tied to old skills or heavily
+updated recently. Excluding any rows already in the locked
+setR, both signals combine into the row selection score
+Specj =
+⎧
+⎪⎨
+⎪⎩
+f curj
+τ0 +f bgj +κ cl ¯ej , j /∈ R,
+−∞, j∈ R,
+(4)
+where τ0 &gt;0 stabilizes small denominators and κcl &gt;0
+weights historical write energy. Using a soft penalty instead
+Algorithm 1PAL Row-Sparse Adaptation
+1: Input: θ0, layers Llast, envelope f bg, steps 1. . . T, mode
+∈ {two-stage,idle-lock}.
+2: State:Locked {Rl}, traces {¯el}, idle counts {idlel}, sparse
+AdamA=∅.
+3: SetE l ←0. If two-stage, snapshotθ snap.
+4:fort= 1toTdo
+5: Forward mini-batch t (record f curl </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>PAL: Row-Sparse Fine-Tuning for Continual and Test-Time Adaptation
+Table 2.Sequential continual adaptation.All models learn mathematics followed by logic. The vision-language models then learn
+video reasoning. Final Avg. Acc. is the mean final score over the adapted domains. BWT measures the change on earlier domains since
+each was learned. The last five columns test other capabilities. Across all tables, bold marks the best adapted score (omitted on all-way
+ties) and underlining marks a unique strict second-best at the precision shown. Frozen is a reference.
+Sequence Adapted domains (%,↑) Other benchmarks (%,↑)
+Model Method Final Avg. Acc. (%,↑) BWT (pp,↑) MATH Zebra VSI HumanEval MBPP GSM8K IFEval MMLU
+Qwen3.5-4B
+Frozen18.49–23.6 8.1 23.8 82.3 64.6 53.2 75.8 72.6
+Dense Upper-FFN5.49−25.30 0.0 0.3 16.2 0.0 0.0 0.0 25.9 54.6
+EWC6.03−26.90 0.0 0.0 18.1 0.0 0.0 0.0 27.5 </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We test whether models can learn successive tasks while
+retaining skills outside the sequence. We compare PAL with
+Dense Upper-FFN, online EWC and rank-16 LoRA, adding
+O-LoRA for supervised adaptation. All methods adapt the
+upper quarter of FFN blocks. We train and evaluate on
+96 GiB Alibaba Cloud PPU-ZW810E accelerators (PPUs).
+Appendix C gives the protocols and complete results.</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>All four models see problems from the MATH training
+split followed by logic grids from Emulated-Inc. Qwen3.5-
+4B and Gemma-3-12B continue with video questions from
+SPAR-7M. Weights carry over between domains without
+replay. We evaluate these domains on MATH-500, Ze-
+braLogic and VSI-Bench (Yang et al., 2025a), respectively.
+We measure final average accuracy and backward transfer
+(BWT) within the sequence and test general capabilities
+separately.
+5</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>PAL: Row-Sparse Fine-Tuning for Continual and Test-Time Adaptation
+Table 3.Single-domain adaptation to logic puzzles.In-domain gain measures the change in ZebraLogic accuracy from Frozen.
+Off-domain forgetting subtracts the adapted score from Frozen, so negative values indicate improvement. We average equally over eight
+benchmarks for vision-language models and seven for text models. All changes are in percentage points.
+In-Domain Off-Domain Forgetting (pp,↓) Avg. Off-Domain
+Model Method Gain (pp,↑) MMLU C-Eval GSM8K MATH HumanEval MBPP IFEval VSI Forgetting (pp,↓)
+Qwen3.5-4B
+Dense Upper-FFN+2.8−0.8−0.7+32.4 +23.4 +82.3 +64.6 +20.9−2.6 +27.45
+EWC+2.7−0.7 −0.4 +32.0 +22.4 +82.3 +64.6 +16.5 −3.4 +26.65
+LoRA+3.3−0.6 +0.1 +39.6 +23.2 +82.3 +64.6 +22.4−4.8+28.35
+O-LoRA+3.2 −0.5−0.1 +39.7 +23.0 +82.3 +64.6 +22.0−4.6 +28.31
+PAL (two-stage)+2.8−0.4 0.0 +31.7+13.6+82.3 +64.6 +1.50.0 </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>self-distillation.Usable is the share of 256 stream questions reaching ≥6/8 agreement, and CoT is correct
+consensus on 16 held-out questions. Direct uses a 32-token cap on stream questions, whereas GSM8K allows 256 tokens. Because online
+updates supervise bare numeric targets without intermediate steps, post-stream GSM8K replies are shorter than Frozen in Table 2. Frozen
+gives pre-stream scores where available, and adapted scores average three streams. R1-Llama-8B is DeepSeek-R1-Distill-Llama-8B.
+Online stream (%,↑) Final accuracy (%,↑) PPL (↓)
+Model Method CoT Direct Usable GSM8K MATH MMLU C-Eval HumanEval MBPP Zebra IFEval EN ZH
+Qwen3.5-4B
+Frozen27.1 15.2–53.2 23.6 72.6 71.6 82.3 64.6 8.1 75.8 9.91 10.14
+Dense Upper-FFN0.0 8.2 2.6 5.6 19.4 72.5 71.782.563.0 8.7 73.4 9.95 10.18
+EWC0.0 5.9 2.7 4.6 16.1 72.5 71.9 82.1 59.5 6.0 69.6 9.98 10.22
+LoRA0.0 5.1 4.4 4.5 10.9 72.572.081.3 59.3 </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We reset each model to its pretrained weights, train only
+on Emulated-Inc grids and measure in-domain gain on Ze-
+braLogic. With two-stage commit, PAL has the lowest aver-
+age off-domain forgetting on Qwen3.5-4B, Gemma-3-12B
+and Qwen3-8B (Table 3).
+Code generation shows the clearest difference on Gemma-3-
+12B and Qwen3-8B. Every baseline falls to zero on MBPP,
+while PAL matches or exceeds Frozen and stays close on
+HumanEval and IFEval. On Llama-3.1-8B, LoRA achieves
+both the largest in-domain gain and the least forgetting.
+On Qwen3.5-4B, PAL largely preserves instruction follow-
+ing, but all five methods score zero on both code bench-
+marks. Some two-stage outputs wrap working Python in a
+JSON object, echoing the format of the logic grids. Extract-
+ing the code recovers passing solutions on both benchmarks
+(Figure 8a). All comparisons use the original outputs, and
+Appendix F.3 analyzes </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We train five reasoning models to answer GSM8K ques-
+tions (Cobbe et al., 2021) with bare numeric targets drawn
+from their own chain-of-thought (CoT) samples, admitting
+answers supported by at least six of eight trajectories. Agree-
+ment alone can admit wrong answers, so we also measure
+held-out correct consensus (Table 4, with 95% intervals in
+Table 23).
+Across all five models, two-stage PAL leads the adapted
+methods in usable target yield, held-out correct consensus,
+MATH-500 and GSM8K. It also leads in direct revisit accu-
+racy on four models. On R1-Llama-8B, all three baselines
+score zero on MBPP and nearly zero on HumanEval, while
+PAL continues to generate working code on both.
+Can the size of the weight update explain how long a model
+sustains its own supervision? We compared runs with
+nearly identical final FFN update norms on one Qwen3.5-
+4B stream (Table 25, group B). Dense </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Background calibration.On Qwen3.5-4B, all three U-
+PROBEaggregation rules yield more usable targets than the
+same update without calibration (Table 9). The mean yields
+the most targets but leaves the rate of correct consensus un-
+changed, whereas both L4 and the maximum raise correct
+consensus, with the maximum scoring highest. Our default
+L4 penalizes specialist rows more than the mean does, while
+keeping more rows at low background scores than the max-
+imum (Corollary A.2 and Table 8). These scores adjust a
+row&#x27;s rank without excluding it from selection.
+Update scope and row selection.At a matched upper-
+FFN budget, Grad-TopK and Random reselect rows each
+step, while two-stage commit refines a fixed core after explo-
+ration. On Qwen3.5-4B, PAL achieves the lowest forgetting
+of the three while nearly matching Grad-TopK in domain
+gain (Table 6). Broader-scope controls (All-layer </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>With two-stage commit, PAL achieves throughput compa-
+rable to rank-16 LoRA from 4B to 27B (Tables 5 and 26).
+After one full-gradient scout step, refinement computes FFN
+weight gradients only for the selected rows, raising 27B
+on-device throughput by 25.3% over full-matrix gradients
+(Table 27).
+PAL cuts peak memory by 85% versus Full SFT at 4B and
+scales to 27B on one 96 GiB PPU, where Full SFT, Dense
+Upper-FFN and EWC run out of memory. Optional host
+gradient accumulation lowers 27B memory below 60 GiB
+(Table 27). Two-stage commit frees all Adam state between
+domains (Table 28), while idle-based locking reduces active
+Adam memory by 30.1% from batch 32 to 128 (Figure 12).
+Both modes write in place, leaving inference unchanged.
+7</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>PAL protects both pretrained and newly acquired skills dur-
+ing in-place fine-tuning. Activity profiles from U-PROBE
+steer updates away from FFN rows that support skills absent
+from the training sequence. Row locking preserves earlier
+updates while keeping the locked rows available to every
+task at inference. With two-stage commit, PAL outperforms
+all four supervised baselines in final average accuracy on
+three of four checkpoints, including both vision-language
+models. The stage-by-stage results on Gemma-3-12B show
+what final accuracy can miss. LoRA recovers its ability to
+solve programming problems during video training, whereas
+PAL retains it through the intervening logic task. Retaining
+a skill matters especially when the next update depends on
+it. In closed-loop self-distillation, all five models continue
+to reason through new questions to generate training targets
+even as they </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Consider the gated FFN in Section 3.1. Fix an update to the gate, up and down vectors of rows S, and write tildes for
+quantities after the update. For each token, evaluate both versions of the layer at the same input x. Let Tc denote the
+distribution of layer inputs for capabilityc. We use the pre-update activations to define
+µc = 1dff
+dff∑︂
+j=1
+Ex∼Tc |hj(x)|, f (c)j = Ex∼Tc |hj(x)|µc ,0&lt; µ c &lt;∞.
+Within each capability, a score of one is the mean activity of a row in this layer.
+Proposition A.1(Effect of a row update).For∆h(x) = ˜h(x)−h(x), the change in layer output is
+∆FFN(x) =
+∑︂
+j∈S
+∆wdown,j hj(x)
+⏞ ⏟⏟ ⏞
+change in the down projection
++
+∑︂
+j∈S
+˜wdown,j ∆hj(x)
+⏞ ⏟⏟ ⏞
+change in the hidden activations
+.(5)
+The first term satisfies Equation(2)for everyp∈[1,∞].
+Proof. Subtract Wdownh(x) from ˜Wdown˜h(x) and insert the intermediate output ˜Wdownh(x). Outside S, both ∆wdown,j </blockquote></details></li><li><strong>Contribution clarity — page 16</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We evaluate seven checkpoints (Table 8). Throughout the paper, Gemma-3-12B, Llama-3.1-8B and R1-Llama-8B denote
+Gemma-3-12B-it, Llama-3.1-8B-Instruct and DeepSeek-R1-Distill-Llama-8B, respectively. The offline comparisons use
+Gemma-3-12B and Llama-3.1-8B together with Qwen3.5-4B and Qwen3-8B. The online experiment uses the five reasoning
+checkpoints in Table 4. Tables 10 and 12 summarize the training protocols and hyperparameters. Appendix D describes the
+user memory pilot. Appendices E and F report the supervised results, followed by online self-distillation in Appendix G and
+efficiency in Appendix H.
+Table 10.Training and evaluation protocols.PAL selects approximately 5% of the hidden coordinates in each adapted FFN as
+candidates. The upper quarter of decoder blocks is eligible for updates.
+Setting Data Adaptation protocol
+Sequential and
+single-domain
+512 MATH training problems, 512 </blockquote></details></li><li><strong>Contribution clarity — page 16</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>puzzles from
+the Emulated-Inc logic grid training pool and, for
+vision-language models, 256 spatial questions from
+SPAR-7M.
+Two shuffled epochs per domain with one update per
+batch of 16. Two-stage commit selects 5% candidate
+rows in each of the first two batches and truncates their
+union (up to about 10% of rows) by cumulative gradient
+energy El to a fixed 5% domain core for all remaining
+updates. Idle-based locking uses a cooldown of 12 steps
+and locks up to 32 rows per layer per step.
+Online
+self-distillation
+Three disjoint streams of 256 GSM8K training ques-
+tions. The same 16 held-out questions measure cor-
+rect consensus before and after each stream.
+Sample eight trajectories per question with temperature
+0.6, top-p 0.95 and up to 2,048 tokens. For each batch
+with accepted targets, run one exploratory step and three
+refinement steps withQ= 256andρ= 0.60.
+Efficiency One fixed batch </blockquote></details></li><li><strong>Contribution clarity — page 16</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>grid to be
+correct. We compute English and Chinese perplexity from token-weighted negative log likelihoods. For both vision-language
+models, VSI-Bench averages performance across question types on the debiased split, using mean relative accuracy for
+numerical questions. The 48 spatial validation questions use videos disjoint from the test split. The mathematics validation
+split contains 64 problems. Video-MME is available only for Qwen3.5-4B in the offline comparison and is excluded from
+the averages in Table 3.
+Learning rates.We select learning rates per model and method to balance target-domain adaptation with off-domain
+stability under a validation perplexity ceiling (∆PPL&lt;3 on both English and Chinese validation text). Tables 11 and 18
+report the exact learning rate used for every method across all four checkpoints.
+Table 11.Learning rates for the supervised sequences.Rates are </blockquote></details></li><li><strong>Contribution clarity — page 26</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We accept a training target when at least six of eight reasoning traces agree on the answer. Usable target yield is the fraction
+of stream questions that meet this threshold. Held-out CoT measures the fraction of 16 fixed questions on which at least
+six traces agree on the correct answer. Direct revisit measures final direct-answer accuracy on all 256 stream questions,
+including those that supplied no target. We use learning rates of 10−5 for Dense Upper-FFN and 3×10 −4 for LoRA. EWC
+and PAL use 10−5 and 3×10 −5 respectively, with the rates reversed on Qwen3-8B. The 95% t-intervals in Table 23 report
+variation across the three disjoint streams.
+Table 23.Closed-loop online self-distillation across five reasoning models (4B–27B) with 95% t-intervals.Entries average three
+disjoint 256-question GSM8K streams (all percentages). Best results per model are inboldand unique second-best are </blockquote></details></li><li><strong>Contribution clarity — page 26</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>underlined .
+Model Method Direct Before Direct Revisit Usable Targets Held-out CoT MATH-500
+(%) (%,↑) (≥6/8, %,↑) After (%,↑) After (%,↑)
+Qwen3.5-4B
+Dense Upper-FFN15.2 8.2 [3.2,13.2] 2.6 [1.1,4.1] 0.0 [0.0,0.0] 19.4
+EWC15.2 5.9 [−3.8,15.6] 2.7 [0.8,4.7] 0.0 [0.0,0.0] 16.1
+LoRA15.2 5.1 [3.1,7.0] 4.4 [2.9,5.9] 0.0 [0.0,0.0] 10.9
+PAL (two-stage)15.29.0[3.8,14.1]41.0[35.2,46.8]27.1[18.1,36.0]23.7
+Qwen3.5-9B
+Dense Upper-FFN18.1 16.9 [−0.2,34.1] 3.8 [2.3,5.3] 0.0 [0.0,0.0] 4.9
+EWC18.1 17.8 [2.0,33.6] 3.9 [2.9,4.9] 0.0 [0.0,0.0] 5.9
+LoRA18.1 18.8 [−0.7,38.2] 6.0 [4.0,8.0] 0.0 [0.0,0.0] 11.1
+PAL (two-stage)18.129.3[23.2,35.4]49.7[35.6,63.9]37.5[22.0,53.0]26.3
+Qwen3.5-27B
+Dense Upper-FFN46.9 19.7 [10.9,28.5] 4.6 [1.6,7.5] 0.0 [0.0,0.0] 5.7
+EWC46.9 19.1 [14.0,24.3] 4.3 [2.6,6.0] 0.0 [0.0,0.0] 5.9
+LoRA46.9 20.4 [14.9,26.0] 18.0 [−6.1,42.0] 10.4 [−13.3,34.1] 17.2
+PAL </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +408,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>
@@ -98,7 +424,7 @@
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Provenance</p>
-            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-12-18</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-21 11:17:53</li><li>Last seen by Paper Scout: 2026-12-21 11:21:16</li></ul>
+            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-12-18</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-21 11:17:53</li><li>Last seen by Paper Scout: 2026-12-22 04:10:10</li></ul>
             <ul><li>arXiv: 2612.30389</li><li>arXiv IDs: 2612.30389</li></ul>
           </section>
           <section class="detail-panel">

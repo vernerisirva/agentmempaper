@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>When Does Reranking Resolve Conflicts in Conversational Memory?</h1>
           <p class="hero-copy">Jinhu Qi, Wentao Zhang, Bingguang Hao, Irwin King</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,337 @@
             <p>Conversational memory systems frequently retrieve conflicting reports of past states, yet standard benchmark replays conflate delivering relevant evidence with selecting the report that matches a question&#x27;s temporal direction. On LongMemEval-S (470 questions), MemReranker-4B raises accepted answers from 287 to 323 o...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The study provides clear conceptual decomposition, excellent experimental control with counterfactual pairs, thorough statistical analysis, and sound scientific validation of the gap between evidence delivery and conflict resolution in conversational memory.</p>
+      <p>The manuscript explicitly addresses its scope limitations, noting that natural conflict labels have low inter-annotator agreement, probes rely on curated rather than uniform samples, and evaluations are conducted on frozen open-weight models rather than freshly trained direction-aware rerankers.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-22T04:42:51.959453+00:00.</p>
+        <p>Coverage: 28349 of 28349 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Conversational memory systems frequently retrieve conflicting
+reports of past states, yet standard benchmark replays conflate de-
+livering relevant evidence with selecting the report that matches
+a question&#x27;s temporal direction. On LongMemEval-S (470 ques-
+tions), MemReranker-4B raises accepted answers from 287 to 323
+over hybrid fusion under a fixed reader and token budget; on
+180 native MemConflict questions over full observed histories, it
+raises blind acceptance from 51 to 72. To isolate direction-sensitive
+selection, we construct four-way date-swap tests that exchange
+report dates while holding candidate pools, wording, and ques-
+tions fixed across earlier/later directions. All nine page scorers pass
+0/32 LongMemEval-S report-order histories, and even an oracle
+constant-offset correction recovers at most 2/32 for Qwen3-8B. On
+100 MemConflict report pairs queried the next day, </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>MemReranker-
+4B and BGE-Reranker-v2-M3 pass 0/100, unconditionally favoring
+the later report on 90 and 70 pairs; shifting the query 91 days later
+drops MemReranker&#x27;s always-later count to 25 while passes stay at
+0/100, and Qwen3-8B passes drop from 1–30 to 0–4 across equiva-
+lent wordings. Conversely, delivering both reports resolves many
+ranker errors: unlabeled lexical pairing lifts 14B four-way passes on
+LongMemEval-S from 2/32 to 10–11/32, and supplying the correct
+report label lifts Gemma 3 12B eight-way naming on MemConflict
+from 43/100 to 99/100. Evaluating conversational memory thus re-
+quires separating evidence delivery, direction-sensitive selection,
+and answer generation. (The first author of this paper is a student.)
+CCS Concepts
+•Information systems→Information retrieval.
+Keywords
+conversational memory, reranking, conflicting evidence, counter-
+factual evaluation</blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>favoring newer passages
+on update-heavy queries without tracking temporal direction. We
+disentangle these mechanisms across LongMemEval-S [ 17] and
+MemConflict [15] with three contributions:
+• Controlled four-way report-order evaluation.We ex-
+change report dates while holding candidate pools, wording,
+and questions fixed, crossing both date worlds withearlier
+andlaterqueries. Passing all four decisions rules out both
+a constant page preference and an unconditional recency
+bias.
+• Empirical separation of QA gains and temporal selec-
+tion.Relative to hybrid fusion, MemReranker-4B adds 36
+accepted answers on 470 LongMemEval-S questions and 21
+on 180 native MemConflict questions. Yet MemReranker
+and BGE each pass 0/100 MemConflict report-order pairs
+(favoring the later report on 90 and 70 pairs), and shifting
+query dates or wording exposes sharp prompt and recency
+dependence.
+• Matched </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Corpora, frozen pools, and models.Following LongMemEval [ 17],
+we fix the page index and study reranking and packing downstream
+of retrieval. On LongMemEval-S (470 answerable questions; 30 ab-
+stentions scored separately), we fuse BM25 and Qwen3-Embedding
+(0.6B) chunk rankings via reciprocal rank fusion (RRF) [5, 11, 19] and
+freeze the top 12 distinct session-local pages, so evidence changes
+arise only from reordering or packing. Our evaluation spans five
+suites: (i) 470-question LongMemEval-S replay and a 120-question
+source audit; (ii) 120 synthetic short-page controls; (iii) 120 dedu-
+plicated edited histories (38 shared IDs with the audit, verified by
+exclusion) plus 35 histories for listwise joint scoring; (iv) 100 Mem-
+Conflict report pairs; and (v) 180 native MemConflict full-history
+questions.
+We evaluate general Qwen3 checkpoints (4B, 8B) via next-token
+yes/no logit differences </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>[10], dedicated Qwen3-Reranker-4B [19],
+MemReranker-4B (under shared and default prompts) [ 7], BGE-
+Reranker-v2-M3 [ 3], Olmo 3 7B Instruct, and dense reasoning
+models ReasonIR-8B and ReasonEmbed-4B [4, 12]. Fixed readers
+(Qwen3.5-4B or Qwen3-14B) decode greedily up to 512 tokens under
+a 2,048-token evidence cap. Corpus-wide replay uses the benchmark
+rubric; audited subsets and MemConflict use blind model judges
+(Qwen3-14B, Gemma 3 12B, Olmo 3 7B) with system identity hid-
+den.
+Counterfactual validity and four-way reversal.Let 𝑞 be a dated
+question, 𝑝𝐴 and 𝑝𝐵 two candidate records, and 𝑏 the deciding
+relation. Avalidrecord supplies a fact applicable to the entity,
+time, or state requested by 𝑞; aninvalid alternativesupports a
+plausible answer under a different constraint; anordinary topical
+negativeoffers no competing answer. In each paired intervention,
+𝑝𝐴 is valid in world 0 and 𝑝𝐵 </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>is valid in world 1 while keeping 𝑞
+and candidate identities fixed. Writing the within-scorer margin
+𝑑𝑤 =𝑠𝑤(𝑝𝐴)−𝑠 𝑤(𝑝𝐵), we require astrict reversal:
+strict reversal=1[𝑑 0 &gt;0&gt;𝑑 1],(1)
+where ties fail. For temporal probes (report order and date win-
+dows), we cross both worlds with opposite question directions
+(earliervs.later, orbeforevs.on-or-after). A history passes thefour-
+way testonly when the valid record strictly beats its alternative
+across all four world× direction combinations, ruling out both a
+constant page preference and an unconditional bias toward newer
+timestamps.</blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Candidate depth creates budget competition.Widening the Qwen3-
+4B candidate pool on LongMemEval-S from 12 pages to 24, 40, 80,
+and full history raises marked-turn availability from 91.70% to
+100.00%, yetlowersdelivered coverage inside the 2,048-token cap
+from 66.66% to 65.29%, 64.29%, 62.73%, and 61.35% while increasing
+median RTX 4090 latency (60-question sample) from 1.64 s to 20.45 s.
+For 431 questions already complete in top-12, expanding to 80 can-
+didates lowers delivered coverage (70.41%→ 65.67%) via budget
+competition; only 39 incomplete pools gain (25.17%→30.21%).
+Fixed-budget benchmark replay.Table 1 compares reranking poli-
+cies on all 470 LongMemEval-S questions using a fixed Qwen3-14B
+reader, 12-page pool, and 2,048-token budget, reusing one canonical
+answer per identical reader input. MemReranker-4B corrects 69
+fusion answers and loses 33 (+7.7percentage points, 95% </blockquote></details></li><li><strong>Contribution clarity — pages 2–3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>question-
+bootstrap CI[3.4, 11.9];+7.7pp [3.3, 12.0] on the 418 pools with-
+out post-question pages). Packing granularity interacts strongly
+with ranking: with Qwen3.5-4B under the same 2,048-token cap,
+switching from whole-page to chunk admission lifts marked-turn
+completeness from 226 to 281 for fusion (QA315→ 327, the highest
+4B score) and from 258 to 301 for Qwen3-8B (QA314→315).
+Recency mimics conflict resolution—and natural labels are noisy.
+Auditing 120 hash-sampled LongMemEval-S questions yields 92
+2
+Table 1: LongMemEval-S replay (fixed Qwen3-14B reader, 12-
+page pool, 2,048-token cap). Marks: all annotated chunks
+delivered; Time/Update: temporal-reasoning and knowledge-
+update subsets.
+Evidence policy Marks/470 QA/470 Time/127 Update/72
+Fusion 226 287 67 46
+Qwen3-8B 258 305 70 61
+Qwen3-Reranker-4B 240 286 64 59
+MemReranker-4B 309 323 78 62
+Top-four recency 140 266 55 56
+BM25 </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>turn pair 125 279 75 50
+sufficient pools and 37 nominated conflict pairs (36 questions). Fu-
+sion exhibits 10 conflict inversions (ranking the invalid alternative
+above the valid record); Qwen3-8B corrects seven and introduces
+four (−5.6pp, 95% CI [−22.2, 11.1]), while MemReranker-4B has
+5–6 inversions. Crucially, all seven Qwen3-8B corrections favor
+a newer update, and merely sorting the top four fusion pages by
+recency reproduces all seven—yet loses 21 accepted answers overall
+(266 vs. 287, Table 1) and misses all 5/5 audited pairs where an
+older fact outweighs a newer unexecuted plan (e.g., sneakers cur-
+rently under the bed vs. a later plan to buy a shoe rack, where both
+recency and Qwen3-8B prefer the plan). Moreover, independent
+model judges show low agreement on natural conflict orientation
+(𝜅= 0.082), and only 4/37 pairs retain their nominated direction
+under passage-order </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Short controls rule out surface shortcuts.On 120 template pairs,
+crossing entity bindings with clause order (32 pairs) breaks a posi-
+tion heuristic (32 aligned, 0 opposed), while Qwen3-8B passes 30/32
+and Qwen3-4B passes 31/32 across layouts (fusion 3/32). Equal-
+length filler-free updates (40 pairs) yield 39/40 for both 8B and 4B
+(22/40 for Qwen3-Reranker-4B). Adding 703 unrelated words to all
+four pages (1,011–1,039 tokens) drops 4B from 88 to 68/120 (−16.7pp
+[−26.7,− 7.5]), while 8B holds at 99–100/120 (vs. 109 short), ruling
+out input length as the primary cause.
+Original histories expose directional failures.Table 2 evaluates
+nine scoring settings across 120 deduplicated edited LongMemEval-
+S histories: 51 two-world document edits (entity, attribute, or state),
+34 date windows, 32 report-order histories, and 7 body-state con-
+trasts. On entity and attribute edits, MemReranker-4B </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>passes 21/51,
+while both Qwen3-8B and the dedicated Qwen3 reranker pass 19/51
+(vs. 3/51 for fusion), including 6–9/19 on lexical-invariant subsets
+preserving page length and BM25 term counts. Yet on four-wayre-
+port order,all nine settings pass 0/32 histories, and date windows
+reach at most 2/34 (Qwen3-8B). Across five report-order histories
+with matched value controls on identical records, Qwen3-Reranker-
+4B passes 3/5 value swaps but 0/5 date swaps; in the French-press
+case (Figure 1), Qwen3-8B flips from+16.5to−9.25on values yet
+stays positive (+6.0→+1.75) on dates.
+A constant page preference cannot explain the errors.For Qwen3-
+8B, 28 of 32 report-order histories favor the same page across all
+four decisions. To test whether a static baseline page advantage
+Table 2: Counterfactual passes on 120 edited LongMemEval-S
+histories. Document pairs require both worlds; temporal and
+state </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>columns require all four world×direction decisions.
+Scorer Doc Top-1 Win. Order State
+(51) (51) (34) (32) (7)
+Fusion 3 1 0 0 0
+Qwen3-4B 17 15 1 0 0
+Qwen3-8B 19 15 2 0 1
+Qwen3-Reranker-4B 19 14 1 0 0
+Olmo 3 7B Instruct 1 0 0 0 0
+ReasonEmbed-4B 1 1 0 0 0
+ReasonIR-8B 5 2 0 0 0
+MemReranker-4B (shared) 21 18 0 0 2
+MemReranker-4B (default) 21 19 0 0 1
+explains this, we align all four margins to𝑑=𝑠(𝑝 𝐴)−𝑠(𝑝 𝐵), letting
+𝐿 be the largest𝑑 where𝐵 is valid and𝑈 the smallest𝑑 where𝐴 is
+valid. Subtracting a history-specific constant offset𝑡 recovers all
+four decisions if and only if
+𝐿&lt;𝑡&lt;𝑈.(2)
+Choosing𝑡 with oracle access to all four labels gives an optimistic
+ceiling. As shown in Figure 2(a), Qwen3-8B admits such an offset
+on 14/34 date windows (2 raw) but only2/32 report orders(0
+raw); Qwen3-4B admits 7/34 and 1/32, and Qwen3-Reranker-4B
+admits 11/34 and 1/32. Excluding the 38 IDs shared with the </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>natu-
+ral audit preserves the exact pattern (9/25 date windows vs. 1/21
+report orders for 8B). Thus the margins themselves are ordered
+inconsistently with temporal direction.
+Cue visibility and joint listwise scoring.Moving the deciding bind-
+ing from local pages into a shared prefix restores Qwen3-8B rever-
+sals on short templates from 0/40 (hidden/neutral) to 30/40 (vs.
+32/40 local), yet fails on eight pilot original histories (3/8 local→
+0/8 shared; 4B goes 3/8→ 2/8). We next test listwise joint scoring
+[1, 13] on 35 original histories (8 pilot + 9 each from entity, window,
+and report-order strata), presenting both candidate pages and deci-
+sive shared turns in both candidate orders with matched prompt
+lengths. Requiring strict reversal inbothpresentation orders yields
+0/35 for Qwen3-4B(a parsing-free forced-choice logit readout on
+the same 4B weights also yields 0/35) and1/35 for </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Readers resolve pairs that rankers misorder.When Qwen3-8B
+ranks the wrong page first on 40 report-order trials (20 histories),
+passing both target pages to Qwen3.5-4B yields 31/40 order-stable
+accepted answers; passing only the two located turns raises this to
+35/40, and appending parsed dates yields 37/40 (39 misordered date-
+window trials: 25, 23, and 28). Across all 32 report-order histories
+(128 trials), appending the competing report&#x27;s turn to the top-ranked
+turn lifts 4B acceptance from 43/128 to 120/128 ( +60.2pp, 95%
+history-bootstrap CI[53.1,67.2]).
+3</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>regress.
+Unlabeled lexical pairing.To deliver a partner without source
+labels, we rank pre-question user turns in the 12-page pool by
+BM25, keep the first turn, and append the top turn from adifferent
+page (vs. a closest-length turn from a third page; median gap 2
+tokens). Evaluated with Qwen3-14B and two independent blind
+graders (Gemma 3 12B and Olmo 3 7B,𝜅= 0.810), lexical pairing
+recovers both target turns on 48/128 trials (vs. 6/128 control), raising
+accepted answers from 50 to 70 (both graders) and strict four-way
+history passes from2/32 to 10–11/32(Gemma paired gain +28.1
+pp[12.5, 46.9]; both oracle turns achieve 22/32, Figure 1c). Under
+Gemma grading, lexical pairing answers 44/48 when both turns
+arrive, 26/52 with one, and 0/28 with neither.
+Matched slots and support-driven replay gains.Substituting a
+length-matched valid excerpt into the same evidence slot on 19
+audited </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We replicate our controlled and native evaluations on 30 synthetic
+MemConflict personas [15]: 100 constructed residence/employer
+report pairs and 180 native questions retrieved over full dialogue
+prefixes (median 202.5 pages, range 40–327).
+Wording and query-date sensitivity (Table 3A).Queried one day
+after the later report with originalearlier/laterwording, Mem-
+Reranker and BGE-Reranker-v2-M3 both pass 0/100 pairs (BGE:
+30/200 earlier, 171/200 later), choosing the later report on all four
+decisions for 90 and 70 pairs. Shifting only the query date to 91
+days later drops MemReranker&#x27;s always-later pairs from 90 to 25
+(earlier10→ 71, later190→ 127), yet four-way passes stay at 0/100
+(0–1/100 across all wordings). Qwen3-8B passes 16, 1, and 30 pairs
+Table 3: MemConflict external tests (100 report pairs). A:
+Wording and query-date shift (1 vs. 91 days after later report);
+E/L strict wins </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(/200), Four 4-way passes (/100). B: Two-turn
+retrieval (Qwen3-14B). C: Gemma 3 12B given both dated
+turns in both orders (800 trials).
+A. Independent page scores across wording and query date
+MemReranker-4B Qwen3-8B
+Wording Days E L Four E L Four
+Earlier/later 1/91 10/71 190/127 0/0 139/109 125/121 16/4
+First/second 1/91 10/72 192/134 0/1 140/84 84/118 1/0
+Older/recent 1/91 13/70 191/134 0/0 149/104 149/128 30/3
+B. Two retrieved turns, Qwen3-14B reader (400 trials / 100 pairs)
+Page pool Selector Both/400 Correct/400 Four/100
+Controlled BM25 / BGE 0 / 62 38 / 151 0 / 14
+BM25 top 12 BM25 / BGE 0 / 32 39 / 101 0 / 7
+BM25 top 12 Endpoint rule 148 229 38
+C. Gemma 3 12B with both target turns supplied
+Requested output Correct/800 Both ord./400 All 8/100
+Report label (A/B) 734 343 57
+City or company name 709 314 43
+Name, given correct label 799 399 99
+at one day </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>underearlier/later,first/second, andolder/more recent,
+dropping sharply to 4, 0, and 3 at 91 days. Direction sensitivity thus
+depends heavily on surface phrasing and recency relative to the
+query date.
+Turn retrieval and reader label-vs.-value gap (Table 3B–C).Select-
+ing two cross-page turns for Qwen3-14B, BGE outperforms BM25
+by+28.3pp ([20.6, 36.0]) with target pages guaranteed and+15.5
+pp ([9.8, 21.3]) within BM25 top-12 episode pools (with both turns
+visible, Qwen3-14B answers 32/32; requested turn only, 65/68; alter-
+native only, 2/68). A question-blind endpoint heuristic taking first
+and last session turns scores 229/400 in episode-bounded windows
+because target sessions form the endpoints, but collapses to 2/100
+recovery over full pre-question histories (BM25 top-12 recovers
+20/100). Given both dated target turns with A/B labels across all
+4</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 4: Native MemConflict replay (180 questions over
+full dialogue prefixes; fixed Qwen3-14B reader). Sess.: all
+reference-event sessions touched; Cond./Dyn./Static: Olmo
+grades (/60).
+Policy Sess. Cond. Dyn. Static Olmo Gemma
+Fusion 62 29 17 5 51 51</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>BM25 68 38 11 8 57 70
+MemReranker-4B 104 37 24 11 72 87
+Newest pages 59 4 17 2 23 26
+Endpoint turns 68 2 16 3 21 26
+eight world× direction× order presentations, Gemma 3 12B passes
+57/100 pairs when returning the report label (A/B) vs. 43/100 when
+returning the city or company name (+14.0pp [5.0, 22.8]). All 91
+naming errors output the competing report&#x27;s value; inserting the
+correct A/B label before the unchanged prompt eliminates all 91
+errors (799/800;99/100 eight-way passes, lifting employer pairs
+from 1/44 to 44/44).
+Native full-history MemConflict replay (Table 4).On 180 native
+MemConflict questions (60 per conflict type) retrieved over all dia-
+logue through the question session (12-page RRF pool, 2,048-token
+cap, Qwen3-14B), MemReranker raises reference-session delivery
+from 62 to 104 and blind Olmo acceptance from 51 to 72 (+11.7pp,
+persona-bootstrap CI[5.6, 18.3]; </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>question-directed Gemma grad-
+ing51 → 87,+20.0pp [12.8, 27.2]; excluding 24 dynamic yes/no
+questions gives 55 vs. 37 of 156). Newest-page sorting (23/180) and
+endpoint turns (21/180) fail severely. Strong native QA gains thus
+coexist directly with 0/100 four-way temporal selection.</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Related work.Multi-session benchmarks such as LoCoMo, Long-
+MemEval, and MemConflict evaluate long-horizon retrieval [8, 15,
+17], while reflective memory managers and listwise rerankers sur-
+face relevant records [1, 13, 14]. NevIR evaluates retrieval under
+negation [16], TempRAGEval tests time-sensitive retrieval [18], and
+MemReranker targets memory retrieval under temporal and dia-
+logue constraints [7]; our four-way swaps instead fix queries and
+pools while intervening on report dates. Set-selection and utiliza-
+tion studies (SetR, UtilMem, CounterMem) examine context utility
+[2, 6, 9], which we link directly to direction-sensitive ranking fail-
+ures.
+Limitations.Natural conflict labels show low cross-model agree-
+ment, and source-sufficiency labels originate from one development
+pass (checked by blind multi-model regrading). Edited histories and
+the 35-history listwise suite are </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>curated probes rather than uni-
+form samples, though excluding all 38 shared IDs preserves our
+conclusions. Our findings target frozen open-weight models under
+budgeted prompting; training direction-aware rerankers remains
+future work.
+Conclusion.Reranking substantially raises end-to-end QA when
+it delivers missing evidence into a tight budget, adding 36/470 an-
+swers on LongMemEval-S and 21/180 on native MemConflict. Yet
+four-way date swaps expose that the same rerankers rely on re-
+cency and prompt phrasing rather than temporal order (0/32 on
+LongMemEval-S; 0/100 for MemReranker and BGE on MemCon-
+flict), and listwise scoring fails across orders ( ≤ 1/35). Deliver-
+ing both competing reports—and separating report selection from
+extraction—recovers most errors. Benchmarks should therefore
+measure evidence delivery, direction-sensitive selection, and reader
+attribution separately.</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -88,7 +409,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>
@@ -104,7 +425,7 @@
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Provenance</p>
-            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-12-18</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-21 11:18:08</li><li>Last seen by Paper Scout: 2026-12-21 11:18:08</li></ul>
+            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-12-18</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-21 11:18:08</li><li>Last seen by Paper Scout: 2026-12-22 04:10:11</li></ul>
             <ul><li>arXiv: 2612.30091</li><li>arXiv IDs: 2612.30091</li></ul>
           </section>
           <section class="detail-panel">

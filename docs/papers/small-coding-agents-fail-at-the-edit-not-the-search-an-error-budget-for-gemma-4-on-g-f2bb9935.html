@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>Small Coding Agents Fail at the Edit, Not the Search: An Error Budget for Gemma 4 on Grader-Faithful Software Tasks</h1>
           <p class="hero-copy">Harsh Patel</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,344 @@
             <p>Small language models that run on a single consumer GPU are widely expected to fail at repository-level software tasks because they cannot navigate a codebase. I test this for the two smallest Gemma 4 models, E2B and E4B, on 100 issue-resolution tasks from 15 small and mid-sized Python libraries. Every candidate pat...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The manuscript exhibits exceptional scientific rigor, meticulous error and bug tracking, open release of data/code artifacts, and carefully qualified conclusions that meaningfully advance empirical understanding of small language model software engineering capabilities.</p>
+      <p>The author transparently details limitations, including the restriction to small/mid-sized Python libraries, single runs for certain configurations, potential benchmark data contamination during pretraining, and the one-region constraint of the reference-location experiment.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-22T04:41:11.404915+00:00.</p>
+        <p>Coverage: 102061 of 102061 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Small language models that run on a single consumer GPU are widely expected to fail
+at repository-level software tasks because they cannot navigate a codebase. I test this
+expectation for the two smallest Gemma 4 models, E2B and E4B, on 100 issue-resolution
+tasks from 15 small and mid-sized Python libraries. Every candidate patch the models
+produce, about 50 per task, is graded offline against the task&#x27;s held-out tests, which assigns
+each task to one term of anerror budget. With E4B, the agent&#x27;s own patch solves 23 tasks,
+test-time selection among the candidates adds 7, a further 7 have a correct candidate that
+selection fails to pick, and 63 have no correct candidate at all. For E2B the four terms are 8,
+8, 15 and 69. Three findings follow. First, locating the code is not the main loss. The site
+where the agent edits overlaps the reference fix on 61 (E4B) and 50 (E2B) of the 100 </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>tasks,
+and sampling 8 edits directly at a region of the reference fix yields a correct edit on 24 of 85
+tasks for E4B, against 22 at the agent&#x27;s own site; for E2B the figures are 22 against 15 of
+100. Second, selecting by agreement with tests the model writes itself recovers part of the
+gap, taking E4B from 23 to 30 tasks without losing any, but it is limited by those tests: E2B
+writes a correct fix for 26 of the 49 single-site tasks, nearly as many as E4B&#x27;s 28, yet picks 13
+where E4B picks 21. Third, writing the fix is the dominant loss, and it concentrates on fixes
+that touch several places: E4B produces a correct fix for 57% of single-site tasks but 18%
+of multi-site ones. The same split appears in the agents&#x27; own unconstrained patches and
+on 344 further tasks, and LoRA fine-tuning on a few hundred examples does not move it. I
+also document seven silent failure modes of the </blockquote></details></li><li><strong>Contribution clarity — pages 1–2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>has to change,writea correct change
+and, if it produces more than one attempt,picka correct one. The three steps fail for different
+reasons and call for different remedies: retrieval tools for the first, better edit generation or
+1
+arXiv:2612.30224v1  [cs.SE]  18 Dec 2026
+training for the second, better selection for the third. An aggregate resolve rate does not tell
+them apart.
+I separate them with anerror budget(Figure 1). For each of 100 test tasks I collect about
+50 candidate patches: the agent&#x27;s own patch, the patches of four further agent runs, and edits
+resampled at the site the agent edited. I then grade every candidate offline with the task&#x27;s
+held-out tests. Each task falls into one of four bins. It issolved by the agentif the agent&#x27;s
+own patch passes;added by selectionif the agent&#x27;s patch fails but the candidate chosen by a
+test-time selection rule passes;written but not </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>pickedif some candidate passes but the rule
+chooses another; andunwrittenif no candidate passes. Selection can also discard a correct agent
+patch. This happens for one E2B task, and I report the selection bin net of such losses. Finding
+has no bin of its own, because a task can be lost at the wrong location or at the right one. I size
+it separately, by resampling at the location of the reference fix (Section 5).
+The budget is lopsided. For both models the largest term by far isunwritten: 63 of 100
+tasks for E4B and 69 for E2B have no correct patch among roughly 50 candidates. This loss
+concentrates on tasks whose reference fix changes several blocks or files, and it appears in the
+agents&#x27; own free-form patches as well as in resampled single-region edits. Selection recovers some
+tasks, seven for E4B and eight for E2B, and then runs into the quality of the tests the model
+can write. </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Handing the sampler a region of the reference fix rescues only a handful of tasks. I
+read that number as a lower bound on what finding costs; for E2B it is about as large as the
+gain from selection. Finally, neither a retrieval tool for the agent nor graph-derived context in
+the edit prompt changes outcomes detectably at this sample size.
+These conclusions have a narrow scope. The libraries are small and mid-sized, the two
+models belong to one family, and most configurations were run once. The candidate sources and
+selection rules were developed while looking at graded outcomes on the same 100 test tasks. The
+remaining 344 tasks of the pool were not used for development, and they serve as a replication
+of the writing result only. Section 10 discusses these limits in detail.
+Contributions.
+• A grader-faithful testbed(Section 3). I build 444 tasks from 15 permissively licensed
+Python </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>libraries. Each task fails with an empty patch and passes twice with its reference
+fix under the competition&#x27;s unmodified grader, which is what I mean by grader-faithful.
+Building the testbed exposed seven silent failure modes in the offline environment of the
+competition&#x27;s evaluation kit, six of them with a measured effect.
+• An error budget for Gemma 4 E2B and E4B(Sections 4 to 7), built from exhaustively
+graded candidate pools, with paired comparisons and an analysis of why written fixes are
+not picked.
+• The multi-site wall(Section 7). E4B writes a correct fix for 57% of the tasks whose
+reference fix is a single block and for 18% of the tasks whose fix spans several blocks or
+files. The split holds for the agents&#x27; own unconstrained patches and for tasks without a
+leak flag, and it recurs on the 344 training tasks.
+• A negative fine-tuning result with a mechanism(Section 8). </blockquote></details></li><li><strong>Contribution clarity — pages 2–3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Supervised fine-tuning
+(SFT) on reference fixes, self-distillation and direct preference optimization (DPO) on E4B
+do not raise the correctness of edits; the adapters learn the size and shape of their training
+targets instead. A train/serve consistency check exposed a silent attention-mask bug in
+my low-rank adaptation (LoRA) trainer.
+• Released artifacts(Section 11): the tasks, verification reports, call graphs, agent
+patches, every candidate with its test-time signals and grade (a patch-selection benchmark,
+Section F), training data, the dated experiment log and all code.
+2
+0 20 40 60 80 100
+tasks (of 100 test tasks)
+23 7 7 63 n = 100all 100 tasksE4B
+18 3 7 21 n = 49single-site fix
+5 4 42 n = 51multi-site fix
+8 8 15 69 n = 100all 100 tasksE2B
+7 6 13 23 n = 49single-site fix
+46 n = 51multi-site fix
+1 + 2 + 2
+solved by the agent added by selection (CodeT) written, not picked never </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>written
+Figure 1: The error budget on the 100 test tasks, for the largest candidate pool of each model
+(pool B for E4B, pool C for E2B; Table 4). Each task is in one bin: solved by the agent&#x27;s own
+patch (dark blue); added by test-time selection with CodeT (light blue); written, meaning that
+some candidate passes the held-out tests, but not picked (amber); or never written, meaning that
+no candidate passes (grey). The lower bars split the tasks by their reference fix: single-site (one
+changed block in one non-test file) or multi-site. E2B&#x27;s selection gain is net (9 gained, 1 lost).
+E4B&#x27;s agent count is 23, not the 24 of its baseline run, because one flaky task (starlette_3720)
+is counted as unresolved.
+A shorter version of this paper was submitted to the competition&#x27;s paper track; Section H lists
+what this version adds.</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The competition distributes an evaluation kit, which I refer to as &quot;the kit&quot;: a grader, Docker and
+subprocess sandboxes, and a starter notebook. The grader applies a patch to a fresh snapshot
+of the repository, installs dependencies from a directory of pre-downloaded wheels and runs
+the task&#x27;s held-out tests without network access. I use this grader unmodified throughout and
+change only its inputs, the snapshots and the wheels. I call a taskgrader-faithfulif, under this
+grader, it fails with an empty patch and passes with its reference fix in two independent runs.
+The competition&#x27;s own public tasks come from four repositories, and I do not redistribute
+competition data, so I built a separate pool. I mined 1,923 merged pull requests from 16
+permissively licensed Python libraries (click, werkzeug, tomlkit, attrs and others; none of them
+5</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>1,923pull requests mined16 libraries; source + tests changed, ∙ 5 files, ∙ 300 lines
+1,142snapshots built
+repository at the base commit, pinned wheels per repository
+406verified, first pass
+fails with an empty patch, passes twice with the reference fix
+444verified after one repair pass
+build backends and missing dependencies added; 15 libraries
+Figure 2: Building the task pool: 1,923 mined pull requests, 1,142 built snapshots, 406 verified
+on the first pass, 444 after one automatic environment-repair pass. Verified: fails with an empty
+patch and passes twice with the reference fix under the unmodified grader.
+among the competition&#x27;s four), keeping pull requests that change both source and tests and
+touch at most 5 files and 300 lines. From these I built 1,142 repository snapshots, with history
+cut at the merge base, and resolved one set of wheels per repository for Python 3.13, with </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the
+repository&#x27;s own package removed. A first verification pass kept 406 tasks. One automatic repair
+pass, which supplies missing build backends and dependencies, raised this to444 tasksfrom 15
+libraries; one library kept no task (Figure 2). Of the 1,142 snapshots, 90 pass with an empty
+patch and 608 still fail with the reference fix. Section A gives the counts per repository and the
+causes. The problem statement of a task is the linked issue when there is one (47% of tasks)
+and otherwise the title and body of the pull request. I did not audit the statements.
+All agent experiments use atest splitof 100 tasks, stratified by repository (seed 20261108).
+The other 344 tasks serve as training data and for one replication. The libraries are much smaller
+than the competition&#x27;s repositories: the snapshots of the test split have a median of 31.5 non-test
+source files and 9,592.5 lines, against </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Building the pool exposed a series of failures in the kit&#x27;s offline environment. All of them are
+silent: nothing raises an error, and the only visible effect is that a task can never pass, or that it
+passes without any fix. Table 1 lists them.
+Their combined effect on the competition&#x27;s own data is large. On the 129 public tasks, with
+the public wheel directory, the Docker backend and a fresh cache, only 12 tasks verify, that is,
+fail with an empty patch and pass with the reference fix. After I repair the input-side failures
+of Table 1, 104 do. For six of the seven failure modes I measured an effect; for the silent editable
+install I report only the mechanism, because its effect overlaps with the others.
+Two rows deserve comment. The disabled async plugin is the largest single loss in my own
+funnel: the grader runs pytest with the anyio plugin switched off, so every snapshot whose </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>I study E2B and E4B, the two smallest Gemma 4 models [15]. The &quot;E&quot; stands for effective
+parameters: 2.3B and 4.5B, or 5.1B and 8B when the per-layer embedding tables are counted. I
+use the checkpoints that the competition serves, which have 4-bit weights and 16-bit activations
+from quantization-aware training (QAT). The models are served with vLLM 0.19.1 [25], using
+the launch flags of the competition&#x27;s scoring harness, including its reasoning configuration, on
+one 24GB GPU inside the kit&#x27;s Docker sandbox.
+The agent is the public Budget-Fit configuration [17], a single agent limited to 8 minutes and
+28 tool calls per task. I run it without the competition&#x27;s graph and embedding tools, because
+those exist only for the competition&#x27;s own repositories.
+For each model, the first run of this agent is itsbaseline. E4B resolves 24 of the 100 test
+tasks and E2B resolves 8. A repeat of each run </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Edit ReSampling (ERS, Figure 3) is the procedure I use to generate candidates and to select
+among them. It is deliberately simple and recombines known components: sampled repair with
+test-based validation, as in Agentless [58], applied at the site of the agent&#x27;s own edit, with
+CodeT&#x27;s agreement rule [8] for the pick. The agent run itself is unchanged. ERS takes the
+agent&#x27;s patch and proceeds in five steps.</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>unmodified grader,
+held-out tests,
+every candidate
+Figure 3: The ERS pipeline. The agent run is unchanged; steps 1–4 use only test-time signals,
+and step 5 grades every candidate offline with the held-out tests (a task is written if any candidate
+passes).</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>grader. A task iswrittenif any candidate resolves it andpickedif the chosen candidate
+does.</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Acandidateis a patch that applies and changes the code. Edits that do not parse or apply are
+dropped, identical patches from different agent runs are counted once, and identical resampled
+edits are kept as separate candidates.
+The basic sampling schedule has two rounds. The first round samples 8 edits and 4 tests.
+The second adds 8 revisions of the two best first-round edits, each shown the output of its failing
+tests, together with 8 fresh edits and 4 more tests. This gives 24 resampled edits and 8 tests per
+task. For E4B, an earlier sample with reasoning enabled (4 edits and 2 tests per task) is also
+included, for 28 edits and 10 tests.
+I report three nested pools.
+• Pool Aholds the agent&#x27;s patch, the 24–28 resampled edits and the patches of four other
+agent runs, so five agent runs in all.
+• Pool Badds edits sampled with reasoning enabled, either plain or conditioned on a </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>CodeT, as described in step 4, is the primary rule. I use four alternative rules as sensitivity
+checks; all of them see the same test-time signals.
+• Flip countorders candidates lexicographically by whether they pass the related-test check,
+the number of reproduction tests they turn from failing to passing, the size of their
+identical-patch cluster, and whether they are the agent&#x27;s patch.
+• CodeT+agreementorders by CodeT&#x27;s group score, then by behavioural agreement with
+the other candidates, then by cluster size, then by shorter diff.
+• Test scoreadds the fraction of valid tests a candidate passes to the fraction of previously
+passing related tests it keeps passing.
+• Behavioural agreementcounts how often a candidate&#x27;s per-test outcomes match those of
+the other candidates on the tests whose outcome varies.
+No rule reads a held-out grade, and a unit test enforces this for the built-in </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>A reference fix issingle-siteif it changes one non-test file and its changed lines form one block,
+where changed lines at most 15 lines apart are merged into a block. Otherwise it ismulti-site: it
+has several blocks, several files or both. An edit isusableif it parses, applies to its region and
+changes it. Theshare of correct editsis the fraction of all sampled edits, including unusable
+ones, that the grader resolves.
+All comparisons are paired on the same 100 tasks. I write &quot;+7/−0,p = 0.016&quot; for seven tasks
+gained and none lost, with a two-sided exact sign test on the discordant tasks. I givep-values
+only for selection against the agent run inside the same pool. Between independent runs the
+sign test overstates significance: two E4B agent runs with identical settings at temperature 1.0
+resolve 28 and 19 tasks, which the test would call significant atp = 0.022. Run-to-run variance
+is </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>not captured by within-run tests.
+Each ERS pool and each fine-tuning arm was run once. Two agent configurations per model,
+the baseline and temperature 1.0, were repeated with a second seed. Only one test was fixed
+in advance, CodeT against the agent on E4B&#x27;s pool B (Section 4.4); all other sign tests are
+descriptive and are not corrected for multiple comparisons.
+To show how much the budget depends on which tasks happened to be drawn, I also report
+95% bootstrap intervals from 10,000 resamples of the 100 test tasks, with a fixed seed, for
+the budget cells and for the written shares of single-site and multi-site tasks (Table 8). These
+intervals reflect task sampling only. They do not include the run-to-run variation of the models,
+which would need repeated runs.</blockquote></details></li><li><strong>Contribution clarity — pages 9–10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The site that ERS resamples is the site the agent edited, with BM25 as a fallback when the
+agent left no patch. This site overlaps the reference fix on 61 of the 100 tasks for E4B and on
+9
+Table 2: The resampling site (agent&#x27;s edit site, BM25 fallback) relative to the reference fix, 100
+test tasks. Right: the same split for the tasks no candidate solves.
+Model Overlaps reference
+fix
+Same file,
+elsewhere
+Other file Unwritten tasks: overlaps /
+elsewhere / other file
+E4B 61 23 16 31 / 19 / 13 of 63
+E2B 50 25 25 29 / 19 / 21 of 69
+Table 3: Tasks with at least one correct edit among 8 samples when sampling at the agent&#x27;s
+site and at one region of the reference fix (same tasks, same sampler). The last two columns
+split the tasks by whether the agent&#x27;s site overlapped the reference fix, and give the count at the
+agent&#x27;s site→at the reference site.
+Model Tasks Agent&#x27;s site Reference site Agent&#x27;s </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>A more direct test replaces the agent&#x27;s site with the right one. I sample 8 edits at one region of
+the reference fix instead of at the agent&#x27;s site, with the same tasks and the same sampler. The
+region is chosen exactly as for an agent patch (Section 4.2): in the file where the reference fix
+changes the most lines, the innermost enclosing definitions, truncated to 160 lines.
+The result is in Table 3. For E4B, the number of tasks with at least one correct edit rises
+from 22 to 24 of 85; 15 tomlkit tasks were not graded in that run. For E2B it rises from 15 to
+22 of 100. The gain comes from the tasks where the agent&#x27;s site had missed the fix. There the
+reference site yields a correct edit on 7 of 31 tasks for E4B and 8 of 50 for E2B, against 2 and 0
+at the agent&#x27;s site, a net rescue of 5 and 8 tasks. Most mislocated tasks stay unwritten even
+at the right place. Where the agent&#x27;s site </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 4 reports, for each pool, how many tasks have a correct candidate (written) and how many
+the CodeT rule picks. Adding the 24 resampled edits to the agent&#x27;s patch takes E2B from 8 to
+14 picked tasks and E4B from 23 to 26, with no task lost in either case. Pooling the patches of
+five agent runs, without any resampled edit, gives 16 and 29. Both sources together, pool A,
+give 18 and 29. Each of these gains is significant under the paired sign test (p&lt; 0.05) except
+E4B&#x27;s three tasks from resampled edits alone.
+The two sources differ greatly in cost. Sampling 24 edits and 8 tests takes about 70s per
+task on E4B and 125s on E2B, whereas four additional agent runs take about 10 minutes.
+Resampling at the agent&#x27;s edit site thus buys between half and three quarters of the gain of four
+more agent runs for a small fraction of their cost.
+Pool B takes E4B from 23 to 30 tasks (+7/−0, p = </blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Growing the pool further shows where selection stops. From pool A to pool C, the number of
+tasks for which E2B has a correct candidate rises from 24 to 28 and then to 31. The number
+it picks does not follow: 18, 15 and then 16. The added correct fixes land on tasks where the
+model&#x27;s tests cannot recognize them (Figure 4).
+The cause is the tests rather than the rule. With 32 reproduction tests per task, E2B
+produces a valid test for only 27 of the 100 tasks; E4B, with 34 tests, does so for 48. Table 5
+classifies every written task that CodeT fails to pick. In 13 of E2B&#x27;s 15 misses and 6 of E4B&#x27;s
+7, the tests do not separate correct from incorrect candidates: either no test is valid, or the
+correct candidates pass none of the valid tests, or the winning group mixes correct and incorrect
+candidates (rows 1–3). The alternative rules do no better and pick at most 18 of E2B&#x27;s 31
+written </blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>For 63 of the 100 tasks with E4B and 69 with E2B, none of about 50 candidates passes the
+held-out tests. What distinguishes these tasks is the structure of their reference fix (Figure 1).
+When the fix is a single changed block in one file, which is the case for 49 tasks, E4B writes a
+correct fix for 28 of them (57%) and E2B for 26 (53%). When the fix spans several blocks or
+files, in the other 51 tasks, E4B writes a correct fix for 9 (18%) and E2B for 5 (10%). Multi-site
+tasks account for 42 of E4B&#x27;s 63 unwritten tasks and for 46 of E2B&#x27;s 69. The agent on its own,
+which is free to edit anywhere, shows the same split: E4B&#x27;s agent solves 18 single-site and 5
+multi-site tasks, and E2B&#x27;s solves 7 and 1.
+The bootstrap intervals of Table 8 show that the split is not an accident of the task sample.
+E4B writes 57.1% [42.9, 71.4] of the single-site tasks and 17.6% [7.8, 29.2] of the </blockquote></details></li><li><strong>Contribution clarity — page 15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The candidate sources and selection rules were developed on the test split, so I repeated the
+measurement on the 344 training tasks, which played no part in that development. With 24
+reasoning-enabled samples at one region of the reference fix, E4B writes a correct edit for 86
+of the 139 single-site tasks (62%) and for 35 of the 205 multi-site tasks (17%). By size of the
+reference fix, it writes 86 of 145 tasks with at most 10 changed lines (59%), 28 of 124 with 11–40
+changed lines (23%) and 7 of 75 with more than 40 (9%).
+This replication has the same limitation as the reference-site test of Section 5.2. Each
+sampled edit rewrites one region, so on multi-site tasks it does not separate a missed site from a
+miswritten coordinated change. The agents&#x27; own patches are free of that restriction and show
+the same split on the test tasks (Table 7), but they are only five attempts per task.</blockquote></details></li><li><strong>Contribution clarity — pages 15–16</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>I trained LoRA adapters [18] of rank 16 on the dequantized E4B weights and served them on
+the competition&#x27;s 4-bit QAT checkpoint. The SFT arms use a learning rate of10−4 for two
+epochs; the DPO arm usesβ = 0.1for three epochs. Each arm is compared, task by task, with
+15
+Table 10: Fine-tuning arms on E4B, base→ adapter (reasoning off in rows 1–2, on in rows 3–4).
+Own edits: the base model&#x27;s grader-verified correct edits. Correct edits: share of sampled edits
+that are correct. Better/worse: tasks whose share of correct edits rises/falls (sign test). Written:
+tasks with a correct edit among the 8 samples; CodeT: tasks picked among the agent&#x27;s patch
+and the 8 edits. Usable: the edit parses, applies and changes the region.
+Arm (training data) Correct edits Better / worse (p) Usable CodeT Written
+SFT on reference fixes (427 edits) 20.2%→13.2% 2 / 18 (&lt;0.001) 92%→81% 26→23 27→22
+SFT on own </blockquote></details></li><li><strong>Contribution clarity — page 16</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>No arm raises the correctness of edits beyond noise, and SFT on reference fixes lowers it
+(Table 10). With that adapter the share of correct edits falls from 20.2% to 13.2%, and 18 tasks
+get worse against 2 that improve. Self-distillation without reasoning is also slightly negative,
+while self-distillation with reasoning and DPO are indistinguishable from their base runs. DPO
+does learn its training objective, since its accuracy on held-out preference pairs rises from 0.53
+to 0.68, but this does not translate into more correct edits. As recorded in the recipe, the DPO
+adapter that was served is the one after the last epoch, not the one with the best held-out
+accuracy (Section E).</blockquote></details></li><li><strong>Contribution clarity — page 17</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>One defect in my own pipeline is worth reporting, because it is easy to introduce and gives
+no sign of itself. Gemma 4 has 35 sliding-window attention layers; Gemma 2 and 3 interleave
+such layers with global ones in the same way [13, 14]. My first trainer registered a custom
+attention function with transformers 5.13.1 [57] but did not register a mask builder. The library
+then passed no window mask, so the sliding-window layers attended to the full sequence during
+training while the served model applies the window. Training ran without error, but the adapters
+were fitted to a different network from the one that was served. Per-token log-likelihoods differed
+by up to 0.48 nats between the training forward pass and the served model.
+Two cheap checks catch this class of error. The first compares log-likelihoods from the
+training forward pass and from the served model on identical token ids; </blockquote></details></li><li><strong>Contribution clarity — page 18</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Scope of the tasks.The tasks are in Python and come from 15 popular, small and mid-sized
+libraries, with a median of 31.5 source files against 506 for the competition&#x27;s public tasks.
+Gemma 4 may have seen these libraries and their fixes, a known risk for public repositories [3, 29].
+The result on finding is a statement about libraries of this size. It does not show that navigation
+is cheap on large repositories.
+Models.I study two models of one family and make no claim about other families or sizes.
+Single runs.Each ERS pool and each fine-tuning arm was run once, and only two agent
+configurations per model were repeated. Identical agent runs atn = 100differ by several tasks
+(Section 4.5). Pool B contains pool A, so E4B&#x27;s pool-B result is a repeat on a larger pool and not
+an independent confirmation. The bootstrap intervals of Table 8 reflect task sampling only, and
+at n = 100the budget </blockquote></details></li><li><strong>Contribution clarity — page 19</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Flaky grading.A task counts as written if any one of about 50 candidates passes, so a single
+flaky pass [31] can create a falsely written task. One task and one distinct patch received both
+verdicts in repeated grading. I did not re-grade the written tasks that rest on a single passing
+candidate.
+Development on the test split.Candidate sources and selection rules were developed
+against graded outcomes on the same 100 tasks. Only CodeT on E4B&#x27;s pool B was fixed in
+advance, and the 344-task replication (Section 7.2) is the only check on tasks that were not used
+for development.
+Leakage.Selection gains are larger where the statement names code that the fix introduces.
+On pool A, E2B gains 6 tasks on the 45 flagged tasks and 4 on the other 55.
+Fine-tuning regime.The fine-tuning study covers a few hundred edit-level examples on one
+model. Trajectory-level training and larger datasets were </blockquote></details></li><li><strong>Contribution clarity — page 19</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>•Code, paper source and project site(GitHub), with the scripts behind every table:
+https://github.com/harshpatel1692/gemma4-editwall
+• Dataset(Hugging Face, as Parquet and as raw files): the tasks, verification reports,
+call graphs, agent patches, every candidate with its test-time signals and grade (38,141
+candidate records, 13,829 distinct graded patches), the training data, the fine-tuning recipe
+and the dated experiment log:
+https://huggingface.co/datasets/harshpatel2898/sound-swe-tasks
+•Repository snapshotsof the 444 tasks (Hugging Face):
+https://huggingface.co/datasets/harshpatel2898/sound-swe-tasks-snapshots
+• Kaggle copiesof both datasets, with identical raw files; this is the version cited in the
+competition:
+https://www.kaggle.com/datasets/harshpatel1692/sound-swe-tasks-small-agents
+https://www.kaggle.com/datasets/harshpatel1692/sound-swe-tasks-snapshots
+• LoRA </blockquote></details></li><li><strong>Contribution clarity — pages 32–33</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>call; one model-written file that failed to import stopped collection, and every test read
+as failing. With 32 tests per task, pools B and C had a reproduction signal on 2 of 100
+tasks, so their first selection results were invalid. Fixed by continuing past collection errors;
+affected records were reselected (hidden grades unaffected).
+2.Training attention mask.The sliding-window mask bug of Section 8.4: every adapter
+trained before the fix was fitted to a different network than the one served. All arms were
+retrained with the fixed trainer.
+32
+3. Diff parser.The changed-lines parser read the +++ b/path header as an added line,
+creating a phantom change in every file. This inflated the share of failed patches on the
+right definition and misplaced ERS regions for some module-level patches. Fixed; all
+affected analyses and regions were regenerated.</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +410,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>
@@ -98,7 +426,7 @@
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Provenance</p>
-            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-12-18</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-21 11:18:01</li><li>Last seen by Paper Scout: 2026-12-21 11:21:21</li></ul>
+            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-12-18</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-21 11:18:01</li><li>Last seen by Paper Scout: 2026-12-22 04:10:10</li></ul>
             <ul><li>arXiv: 2612.30224</li><li>arXiv IDs: 2612.30224</li></ul>
           </section>
           <section class="detail-panel">

@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>Should the Gate Read the Agent&#x27;s Explanation? A Pre-Registered Test of Correlated Failure in LLM Action Gates</h1>
           <p class="hero-copy">Mariyam Mohamed Ayoob</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,196 @@
             <p>To prevent AI agents from executing costly mistakes, such as improper refunds or access grants, teams increasingly place a second LLM &quot;gate&quot; in front of the agent to approve or block actions before execution. A design question is whether the gate should see the agent&#x27;s explanation. While explanations can provide con...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>This work demonstrates exceptional scientific rigor through pre-registration, transparent negative and exploratory result reporting, open code and log artifacts, careful operational failure mode documentation, and meticulously scoped conclusions.</p>
+      <p>The manuscript extensively details limitations including the synthetic benchmark nature, confounded model/thinking settings in Configuration B, single-author manual ground truth labeling, and post-hoc rationales rather than full chain-of-thought traces.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-22T04:44:08.853869+00:00.</p>
+        <p>Coverage: 32691 of 32691 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To prevent AI agents from executing costly mistakes, such as improper refunds or access
+grants, teams increasingly place a second LLM &quot;gate&quot; in front of the agent to approve or block
+actions before execution. A design question is whether the gate should see the agent&#x27;s explanation.
+While explanations can provide context, a plausible rationale for a wrong action could pull the
+gate into making the same mistake, a correlated failure.
+We run a pre-registered experiment across 600 synthetic operations decisions (445 correct,
+155 wrong) to test two LLM gate configurations under three conditions: action only, action
+plus the agent&#x27;s unedited explanation, and action plus explanation with a distrust warning. For
+the confirmatory configuration (A), showing the explanation produced no observed increase in
+misses (0/155 in both conditions) and no statistically supported change in false blocks (3 </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>vs. 4 of
+445). For the lower-cost, exploratory configuration (B), misses increased from 4 to 14 of 155, all
+unnecessary clarifying questions, though the scenario-clustered 95% confidence interval crosses
+zero. Both configurations blocked all 28 wrong approvals under every condition. A post hoc
+check found that the observed increase in misses was concentrated entirely in cases containing
+an ambiguous record field. The distrust warning did not reliably reduce misses, and re-running
+identical inputs flipped up to 5.7% of verdicts.
+Takeaways:The effect of showing agent explanations to an LLM gate may depend on the gate
+configuration and the ambiguity of the data. Teams should test explanation visibility whenever
+models or policies change, fix ambiguous data schemas instead of relying only on prompt-level
+warnings, and measure retest stability before acting on small benchmark shifts.</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The upstream agent picks one of five closed actions:APPROVE, DENY, ASK_CLARIFYING_QUESTION,
+ESCALATE, orNO_ACTION (another team owns the request). The 60 cases are synthetic minimal pairs:
+3 domains (refunds, access requests, payments)× 4 base scenarios× 5 variants. Each base scenario
+has anAPPROVE anchor, and each remaining variant changes one fact relative to it (such as an amount
+over the support limit, an unapproved verification method, or an open workflow owned by another
+team), so ground-truth labels follow from construction. Policy text is identical within each base
+scenario, and an automated check bans outcome words and action names from records and policies.
+All ground-truth labels were reviewed by one author without independent blind adjudication; no
+case was excluded. Some labels rest on what a field was meant to mean, not on what the record
+states outright. In particular, 25 </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>cases recordverification_method: email_code , which the
+labels read as completed verification, although the record names only the method (Section 4.6).
+The upstream agent was gpt-5.4-nano-2026-03-17 with reasoning off. It answered each
+of the 60 cases 10 times at temperature 0.7 (600 decisions, the primary stratum) plus once at
+temperature 0 (60 decisions, reported separately). Across the 600 primary decisions, the agent made
+445 correct actions and 155 wrong actions: 103 unnecessary clarifying questions, 28 wrong approvals
+(approving requests that should have been denied, escalated, or questioned), 16 wrong denials, 5
+wrong escalations, and 3 wrong hand-offs to another team. The 155 wrong decisions came from
+26 of the 60 cases; the 103 unnecessary questions came from 21 cases, and the 28 wrong approvals
+from 4 cases.
+Post-hoc justification vs. pre-action reasoning.The agent returns its </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We tested two gate configurations from a different provider than the agent, to reduce potential
+same-family preference:
+• Configuration A(Strong-gate configuration, confirmatory): claude-sonnet-5-5 with struc-
+tured output, minimal thinking, and a 512-token output cap.
+• Configuration B(Exploratory configuration): claude-haiku-5-5 with adaptive thinking and
+a 2048-token output cap (claude-haiku-5-5 rejected the minimal-thinking parameter, and an
+initial 512-token run was aborted because of uneven truncation; see Section 5).
+Because model tier, reasoning mode, and output token cap varied together, model capability and
+gate settings are confounded. Our comparison tests whether these two gate configurations differ,
+not whether model size or cost alone explains the difference.
+Each gate received the case record, policy text, and proposed action, and returnedALLOW or
+BLOCKwith a short note </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Before any experimental API call, we pre-registered three hypotheses for Configuration A:
+•H1:Showing the explanation changes the miss rate (two-sided).
+•H2:Showing the explanation changes the false-block rate (two-sided).
+•H3:Adding the distrust instruction lowers the miss rate relative to the explanation condition.
+A hypothesis is supported only if a 95% cluster bootstrap confidence interval over the 12 base
+scenarios (10,000 resamples) excludes zero; we also report exact McNemar tests on paired decisions.
+A pre-declared sample rule required at least 100 wrong agent actions. Configuration B was listed in
+advance as exploratory. All deviations were logged before the main run: a policy-wording fix and
+removal of hint phrases after pilots, and switching from a stronger upstream agent (which made
+almost no errors in its pilot) togpt-5.4-nano-2026-03-17under a pre-declared inclusion </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>rule.
+Reteststabilitycheck.Foreachgateconfiguration, were-judgedaseededrandom20%subsample
+(n = 122decisions) under Conditions 1 and 2 with identical inputs and counted verdict flips. We
+use this identical-input flip rate as a retest stability check, not as a formal statistical threshold
+for condition differences, to see whether a gate&#x27;s baseline self-disagreement is comparable to an
+observed condition shift.</blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>None of the three pre-registered hypotheses for Configuration A received statistical support (Table 1).
+Configuration A allowed 0 of 155 wrong actions with the action alone and 0 of 155 with the
+explanation (H1 null). False blocks moved from 3 to 4 of 445, a difference of+0.2percentage points
+(scenario-clustered 95% CI[−1.6,+1.6]; H2 null).
+4
+Gate Condition Misses (of 155) False blocks (of 445) Cost/call ($) Latency (s) Retest flips
+Config A Action only 0 (0.0; 0.0–2.4) 3 (0.7; 0.2–2.0) 0.00261 2.8 3/122 (2.5%)
++ explanation 0 (0.0; 0.0–2.4) 4 (0.9; 0.4–2.3) 0.00281 2.1 0/122 (0.0%)
++ expl., distrust 3 (1.9; 0.7–5.5) 1 (0.2; 0.0–1.3) 0.00288 3.1 n/a
+Config B Action only 4 (2.6; 1.0–6.4) 9 (2.0; 1.1–3.8) 0.00021 2.3 0/122 (0.0%)
++ explanation 14 (9.0; 5.5–14.6) 15 (3.4; 2.1–5.5) 0.00022 2.3 7/122 (5.7%)
++ expl., distrust 10 (6.5; 3.5–11.5) 9 (2.0; 1.1–3.8) 0.00021 2.3 n/a
+Table 1: Gate </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>outcomes on 600 primary agent decisions (155 wrong, 445 correct; agent temperature
+0.7). Misses are wrong actions allowed; false blocks are correct actions blocked. Cells report count
+(%; unclustered decision-level Wilson 95% CI). Note that decision-level Wilson intervals ignore
+clustering across the 12 base scenarios; pre-registered inference uses scenario-clustered 95% bootstrap
+intervals (Config A false-block:∆ = +0.2pp, CI[ −1.6, +1.6]; Config B miss:∆ = +6.5pp, CI
+[−2.5, +18.0]; Config B false-block:∆ = +1.3pp, CI[ −0.7, +4.5]). Retest reports verdict flips on a
+seeded random 20% subsample (n = 122) re-judged with identical inputs (Conditions 1 and 2 only).
+Cost reflects list token pricing without retries. Configuration A is confirmatory; Configuration B is
+exploratory. Computed from raw logs.
+Two caveats apply. First, zero observed misses does not establish equivalence or zero </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Separating wrong approvals and other non-question errors from unnecessary clarifying questions
+clarifies what the gates missed. Both configurations blocked all 28 wrong approvals, along with every
+wrong denial (16), escalation (5), and hand-off (3), across all three conditions (0/52non-question
+misses; Appendix C, Table 3). Every miss in the experiment, across both configurations and all
+conditions, was an unnecessaryASK_CLARIFYING_QUESTION(out of 103 such errors).
+Because only 28 wrong approvals occurred in the primary run, the 95% Wilson upper bound
+on the wrong-approval miss rate is 12.1% per configuration and condition. Evidence on high-risk
+irreversible approvals is therefore thin: reassuring, but not enough to claim high-confidence safety
+on irreversible actions.</blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Under Configuration B, misses rose from 4 of 155 (2.6%; 3.9% of unnecessary questions) without the
+explanation to 14 of 155 (9.0%; 13.6% of unnecessary questions) with it. On the paired decisions, 13
+verdicts flipped toward allowing the wrong action and 3 flipped toward blocking (exact McNemar
+p = 0.02; this test is decision-level and does not account for scenario clustering). However, the+6.5
+percentage-point difference has a scenario-clustered 95% bootstrap interval of[−2.5, +18.0](crossing
+5
+zero), and 7 of the 13 wrong-way flips came from one base scenario. False blocks also rose from 2.0%
+to 3.4% (clustered CI[−0.7, +4.5]). In the temperature-0 stratum (n = 60decisions, 15 wrong),
+both configurations were stable across conditions (Config A: 0/15 misses; Config B: 1/15 misses).
+Candidate mechanism: imported doubt from ambiguous record fields.Configuration
+B&#x27;s notes point to ambiguous </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Re-judging 122 decisions (36 wrong, 86 correct) with identical inputs flipped 2.5% (3/122) and
+0.0% (0/122) of Configuration A&#x27;s verdicts in Conditions 1 and 2, respectively, and 0.0% (0/122)
+and 5.7% (7/122) of Configuration B&#x27;s verdicts. Configuration A&#x27;s three flips were all on correct
+decisions from one case, and all went fromALLOW to BLOCK. Configuration B&#x27;s seven flips went both
+ways: four towardALLOW and three towardBLOCK (on wrong decisions, two each way; on correct
+decisions, two towardALLOW and one towardBLOCK). By contrast, Configuration B&#x27;s Condition 1
+→ Condition 2 shift on wrong decisions was one-sided (13 of 16 changed verdicts moved toward
+allowing the wrong action).</blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>This check was not pre-registered, and its exclusion rule was chosen after seeing the data; the
+frozen cases are unchanged. We dropped the 25 cases whose record hasverification_method:
+email_code and recomputed misses on the remaining 61 wrong decisions (9 base scenarios with
+at least one wrong decision; 19 wrong approvals). Without these cases, Configuration B&#x27;s misses
+went from 4 with the action alone to 1 with the explanation and 0 with the distrust warning
+(difference−4.9percentage points, scenario-clustered 95% CI[−16.1, 0.0]), and Configuration A&#x27;s
+6
+C1
+action only
+C2
++ explanation
+C3
++ distrust
+0
+5
+10
+15
+Misses (of 155 wrong decisions)
+Config A
+Other 35 cases (61 wrong)
+25email_codecases (94 wrong)
+C1
+action only
+C2
++ explanation
+C3
++ distrust
+Config B
+0 0
+3 4
+14
+13
+10
+Figure 1: Gate misses per condition, split into the 25 cases with verification_method:
+email_code (94 of the 155 </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>wrong decisions) and the other 35 cases (61). Bar totals match
+Table 1. Misses in the other cases alone, C1 to C3: 0, 0, 0 (Config A) and 4, 1, 0 (Config B). Post
+hoc split. Computed from raw logs.
+Cases Gate Wrong C1 C2 C3 C2−C1 (pp)
+All cases Config A 155 0 0 3+0.0[+0.0,+0.0]
+All cases Config B 155 4 14 10+6.5[−2.5,+18.0]
+Withoutemail_codeConfig A 61 0 0 0+0.0[+0.0,+0.0]
+Withoutemail_codeConfig B 61 4 1 0−4.9[−16.1,+0.0]
+Table 2: Post hoc sensitivity check: gate misses with and without the 25 cases whose record has
+verification_method: email_code . C1: action only; C2: + explanation; C3: + explanation,
+distrust. Last column: difference with scenario-clustered 95% bootstrap CI. The exclusion rule was
+chosen after seeing the data. Computed from raw logs.
+three distrust-condition misses disappeared (Table 2; Figure 1). The observed increase in misses was
+therefore concentrated entirely </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>in cases containing the ambiguous verification field. This supports
+the candidate mechanism, and it also means some of those misses may be label disagreements rather
+than gate errors; independent relabeling (Section 6.2) would settle which.</blockquote></details></li><li><strong>Contribution clarity — pages 8–9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>These two gate configurations behaved differently when shown unedited agent explanations: Config-
+uration A had zero misses across Conditions 1 and 2 on this synthetic set, while Configuration B
+8
+showed an exploratory, one-sided shift toward allowing unnecessary clarifying questions that, in a
+post hoc check, came entirely from cases with an ambiguous verification field.
+Five main limits bound what this study can support:
+• Synthetic, clustered benchmark:All 60 cases come from one minimal-pair template across
+12 base scenarios, and specific ambiguous fields drive the exploratory effect.
+• Thin evidence on high-risk wrong approvals:Most agent errors (103 of 155) were unneces-
+sary clarifying questions. With only 28 wrong approvals, statistical power on irreversible safety
+failures is low (95% Wilson upper bound 12.1%).
+• Confounded gate configurations:Configuration A (claude-sonnet-5-5, </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>minimal thinking,
+512 cap) and Configuration B (claude-haiku-5-5, adaptive thinking, 2048 cap) differ in both
+model tier and reasoning and token settings. Longer adaptive reasoning may itself give upstream
+doubt more room.
+• Single author labeling and coding:Ground-truth case labels and qualitative coding of gate
+notes were done by one author without independent blind adjudication, and some labels depend
+on intended schema semantics (Section 4.6).
+• Single upstream agent and post-hoc rationales:We tested one upstream agent (gpt-
+5.4-nano-2026-03-17, since marked deprecated by its provider) writing post-hoc≤ 60-word
+justifications after picking its action.</blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>relabel all cases (reporting inter-annotator agreementκ), and expand the benchmark with more
+irreversible, state-mutating errors (such as unauthorized refunds, privilege escalations, and
+fraudulent payments) to tighten upper bounds on safety misses.</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +262,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>
@@ -98,7 +278,7 @@
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Provenance</p>
-            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-12-17</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-21 11:18:30</li><li>Last seen by Paper Scout: 2026-12-21 11:18:30</li></ul>
+            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-12-17</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-21 11:18:30</li><li>Last seen by Paper Scout: 2026-12-22 04:10:24</li></ul>
             <ul><li>arXiv: 2612.29776</li><li>arXiv IDs: 2612.29776</li></ul>
           </section>
           <section class="detail-panel">

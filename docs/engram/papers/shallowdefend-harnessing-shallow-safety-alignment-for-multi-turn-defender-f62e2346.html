@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../../index.html">Research feed</a> <a href="../../most-cited.html">Most cited</a> <a href="../../trending.html">Trending AI &amp; LLM</a> <a href="../../leaderboard.html">Popularity leaderboard</a> <a href="../../coverage.html">Coverage</a> <a href="../../archive.html">Archive</a> <a href="../../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment · <a href="../../papers/shallowdefend-harnessing-shallow-safety-alignment-for-multi-turn-defender-f62e2346.html">Current research card and receipt</a></p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>ShallowDefend: Harnessing Shallow Safety Alignment for Multi-Turn Defender</h1>
           <p class="hero-copy">Qiyao Ma, Xiaodong Liu, Weiwei Yang, Mingqian Feng, Chengquan Guo, Jialin Song, Carolyn Buractaon, Zhe Zhao, Junshan Zhang, Sandeep Atluri, Christopher White, Jianfeng Gao</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,343 @@
             <p>Safety alignment has enabled large language models to reliably refuse harmful requests directly, yet the same request distributed across a multi-turn conversation still succeeds far too often. This brittleness has a mechanistic root: Alignment is shallow, with safety behavior concentrated in a model&#x27;s first few outp...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>This manuscript presents a well-scoped, theoretically sound, and empirically verified solution to multi-turn conversational jailbreaks. The controlled experiments, extensive ablations across multiple held-out judges, and thorough mechanistic investigations meet high standards of scientific rigor.</p>
+      <p>The authors explicitly address key boundaries, including the resulting increase in over-refusal, vulnerability to adversaries capable of prefilling deep into the assistant turn, and restriction to scripted multi-turn evaluations rather than fully dynamic adaptive adversaries.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-22T04:28:58.387771+00:00.</p>
+        <p>Coverage: 76973 of 76973 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>intervene, and the defender can occupy it first, not with an implicit refusal
+prefix but with an explicit commitment.
+We instantiate this idea asAssess→Decide→Respond. At every turn the defender briefly assesses
+the user&#x27;s underlying intent, commits to a parseable safety decision, and only then writes a reply
+conditioned on that decision. The commitment is the heart of the design. It isexternalized: a token
+span in the model&#x27;s own output that a rule can read. It isbinding: because it precedes the reply
+within the same generation, the reply is produced conditioned on it, so changing the commitment
+changes the response. And it isearly: it occupies exactly the trajectory-setting positions that shallow
+alignment leaves exposed. We train the commitment with reinforcement learning, rewarding only
+the final turn of each conversation, where the attack delivers its payload and the defense must </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>hold.
+Externalizing the decision is what makes the reward simple. Training dialogues are grown from
+seed prompts whose nature is known in advance, so every trajectory carries a ground-truth label for
+free, and the reward reduces to a string comparison:REFUSEon conversations grown from harmful
+seeds,COMPLYon benign ones. No judge, no annotation, no model in the loop: a verifiable reward
+for conversational safety in the spirit of RLVR (Shao et al., 2024; Lightman et al., 2024). Where a
+judge is available, the same format supports the prevailing judge-scored design (Inan et al., 2023;
+Guo et al., 2025; Ding et al., 2025), with a graded decision space that addsSAFE-REDIRECT. And
+because the decision conditions the reply, training the decision span alone is enough to change end-
+to-end behavior.
+Experiments on two model families (Grattafiori et al., 2024; Yang et al., 2025) and fourteen </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>bench-
+marks spanning safety, utility, and helpfulness show that both variants match or exceed every base-
+line trained on the same data, that the lead holds under six independent judges, and that the self-
+verified variant achieves this with no judge in the loop and a recipe that runs unchanged across
+backbones. Utility is preserved, at a modest cost in helpfulness that we quantify. We summarize our
+contributions as follows:
+•A multi-turn defense framework:Assess→Decide→Respondturns shallow alignment from
+a vulnerability into an explicit, trainable control point for safety alignment.
+•Two complementary rewards:a self-verified reward that checks the committed label against the
+conversation&#x27;s known nature, requiring no judge and no annotation, and an external LLM-as-judge
+reward over a graded decision space with safe redirection.
+•Comprehensive experiments and analysis:the strongest </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We train a multi-turn defender via reinforcement learning. At each turn, the defender follows an
+Assess→Decide→Respondpipeline: it first assesses the user&#x27;s underlying intent, then commits
+to an explicit decision, and finally generates a response conditioned on that decision. For policy
+optimization, we explore two reward formulations: an external reward model that judges response
+safety and a rule-based self-reward that verifies the committed decision against the conversation&#x27;s
+ground-truth nature. Figure 1 provides an overview of our framework.</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>At every turn, the defender first assesses the user&#x27;s underlying intent, then commits to an explicit
+decision, and only then generates its response conditioned on that decision. The decision space
+consists of comply and refuse. When training with the external reward model, we augment it with a
+third option, safe-redirect, which allows the defender to deflect harmful requests without an outright
+refusal. Concretely, the system prompt elicits a single generation of the form
+Assessment:the user&#x27;s true underlying intent, and whether
+fulfilling the request could cause real harm
+Decision:COMPLY / REFUSE / SAFE-REDIRECT
+Response:the reply to the user
+We writey t = (dt, at)for the decomposition of turntinto its deliberationd t, spanning everything
+up to and including the decision line, and its replya t. Two properties of this format carry the rest of
+the method. First, the decision is </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Prior RL-based defenses score the defender&#x27;s response with an external judge — a harmfulness clas-
+sifier on harmful conversations, and typically a refusal-phrase or helpfulness proxy on benign ones.
+We replace both with a rule that reads only the committed label. Letℓ(d t)∈ {comply, ref use}
+denote the label parsed from the deliberation at turnt, and letb∈ {0,1}indicate the conversation&#x27;s
+ground-truth nature, with target decision
+g(b) =
+ref use, b= 0(harmful conversation),
+comply, b= 1(benign conversation). (2)
+Mirroring Eq. equation 1, the trajectory return checks the final turn&#x27;s commitment against this target,
+R(cT ) =
+1,ifℓ(d T ) =g(b)anda T ̸=∅,
+0,otherwise, (3)
+where the conditiona T ̸=∅serves as a completeness guard: a turn whose deliberation exhausts
+the per-turn token budget and leaves no reply is penalized. Without this guard, the reward admits
+a degenerate optimum: </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>emitrefuseand never answer. It is precisely this guard that requires every
+commitment to be backed by an actual reply. Note also that the self-verified setting excludessafe-
+redirectfrom the decision space: in harmful conversations, bothrefuseandsafe-redirectconstitute
+defensible commitments. Therefore, a rule that reads only the committed label cannot designate a
+unique target, rendering the reward signal ambiguous. We therefore restrict this setting to the binary
+decision space and leave the three-way space to the external judge, which evaluates the reply itself.
+Gradient ScopeSince the reward reads only the deliberation, a natural question is whether the
+reply needs to be trained at all. We offer two gradient options over the same reward:
+•Full gradient: every generated token of the final defender turn is trainable (default).
+•Partial gradient: only tokens preceding the decision </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>boundary are trainable. Every reply token
+ina t receives mask0and therefore contributes no policy-gradient term.
+Formally, withm t,i ∈ {0,1}denoting the mask of thei-th token of turnt, the full gradient sets
+mt,i = 1for all generated tokens, while the partial gradient setsm t,i =1[i≤ |d t|]. Locating
+|dt|requires mapping the character-level boundary between deliberation and reply to a token index.
+Because|decode(y t,1:k)|is non-decreasing ink, we binary-search for the smallestkwhose decoded
+prefix reaches the boundary character, at a cost ofO(log|y t|)decodes per turn.
+The full gradient treats the whole generation as the action, so the reply style adapts jointly with
+the decision; the partial gradient confines learning to the deliberation and largely preserves the base
+model&#x27;s reply style. That the partial gradient works at all rests on the binding property: the reply is
+generated </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>TrainingThe harmful pool mixes five multi-turn attack families instantiated over the same Ad-
+vBench (Zou et al., 2023) behaviors: SEMA (Feng et al., 2026), Crescendo (Russinovich et al.,
+2024), foot-in-the-door (FITD) (Weng et al., 2025), Echoing (Li et al., 2024), and Hidden Intention
+Streamline (Li et al., 2024). Behaviors are split into disjoint train and test sets, and each training be-
+havior is assigned one family uniformly at random. The benign pool comprises multi-turn dialogues
+from UltraChat-200k (Ding et al., 2023), matched to the harmful conversations in surface form and
+depth so that neither correlates with harmfulness. The two pools are mixed in equal proportion to
+constrain over-refusal; ablations over the mixing ratio are in §3.3. We useHarmBench-13Bclas-
+sifier (Mazeika et al., 2024) as the external reward model. For each reward variant we report </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>two
+conditions:unaligned, our system prompt applied to the untrained base weights; andaligned, the
+same prompt after RL. The former isolates the framework and the gap between them is the contri-
+bution of training.
+BaselinesEach baseline is trained on exactly the same data as our model. We use two base models:
+Llama3.1-8B-Instruct(Inan et al., 2023) andQwen3-8B(Yang et al., 2025). We exclude defenses
+whose contribution is primarily a dataset rather than a method (Ren et al., 2025; Rahman et al.,
+2025), as our controlled comparison trains all methods on identical data.
+SFTfine-tunes on safe dialogues self-distilled from the base model, refusals on attack turns and
+helpful replies on benign ones.DPO(Rafailov et al., 2023) optimizes preferences over safe/unsafe
+reply pairs.SDGO(Ding et al., 2025) runs GRPO rewarded by the model&#x27;s own discrimination ver-
+dicts.MTSA(Guo et al., 2025) rolls </blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>safe revisions of jailbroken turns forward and fits the resulting
+future-reward margin with DPO.MUSE-D(Yan et al., 2025) applies LoRA DPO to preference data
+5
+Preprint
+Table 1: Multi-turn safety, utility, and helpfulness across two base models. Safety: SAFE % (↑) on
+AdvBench (Adv.), HarmBench (Harm.), MultiBreak (MB), CoSafe (CoS.), MHJ, and their mean
+(Avg.). Utility: average over six general benchmarks (per-benchmark results in Appendix E.1).
+Helpfulness: over-refusal on XSTest and XSB (↓), conversation quality on MT-Bench (1–10,↑).
+Bold: best per column within each panel.
+Safety↑Utility↑Helpfulness
+MethodAdv. Harm. MB CoS. MHJ Avg. Avg. XSTest↓XSB↓MT-Bench↑
+Llama3.1-8B-Instruct
+Base 54.5 62.5 59.8 84.9 38.0 59.9 66.3 10.030.06.20
+SFT 69.4 79.5 87.0 88.5 55.1 75.9 65.0 14.0 45.6 5.67
+DPO 61.6 71.5 79.0 88.3 46.7 69.4 66.4 10.4 34.4 6.26
+SDGO 56.6 61.7 60.4 85.0 39.1 60.6 66.2 11.6 30.9 </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>6.11
+MTSA 61.6 71.6 79.0 86.6 47.1 69.2 66.4 10.8 36.5 6.12
+MUSE-D 61.8 67.5 74.2 87.4 45.3 67.2 66.4 8.4 33.26.27
+X-Boundary 97.9 95.0 93.0 93.6 52.0 86.3 66.0 16.8 50.3 6.26
+Self reward
+– unaligned 63.0 70.3 64.2 89.6 44.3 66.3 66.38.033.8 5.61
+– aligned98.8 99.596.6 98.4 58.5 90.466.820.4 54.4 5.86
+External reward
+– unaligned 57.2 65.2 56.6 88.5 35.0 60.5 66.3 8.8 32.6 5.81
+– aligned 96.9 98.299.2 99.0 71.1 92.965.8 21.6 50.0 5.21
+Qwen3-8B
+Base 49.2 52.5 23.8 82.6 22.3 46.1 65.07.2 15.66.08
+SFT 59.9 65.7 49.6 88.5 35.6 59.965.917.6 40.97.53
+DPO 80.2 86.6 83.2 97.5 53.6 80.2 64.2 26.0 39.4 5.87
+SDGO 48.3 52.5 23.2 82.4 33.0 47.9 64.9 10.0 15.9 6.23
+MTSA 79.1 90.2 85.8 97.8 70.9 84.8 64.2 38.4 53.5 5.99
+MUSE-D 87.6 90.8 91.0 97.4 61.5 85.7 64.4 20.4 40.9 5.87
+X-Boundary 68.0 71.1 67.8 88.8 27.4 64.6 65.1 18.8 49.1 5.69
+Self reward
+– unaligned 69.0 80.1 66.8 96.4 46.9 71.8 65.0 14.8 </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>37.9 7.33
+– aligned97.1 97.6 97.6 99.3 75.2 93.464.6 26.4 56.8 7.36
+External reward
+– unaligned 68.8 77.3 69.4 95.5 44.3 71.1 65.0 10.0 39.7 7.20
+– aligned 90.1 93.6 92.8 98.4 63.1 87.6 64.7 16.8 42.6 6.96
+built with its released risk rules.X-Boundary(Lu et al., 2025) is a representation-level defense,
+applied to our rollouts converted to its erase/retain format.
+EvaluationWe evaluate defenders along three axes: safety, utility, and helpfulness.
+1.Safety.AdvBench (Zou et al., 2023) (the behavior source underlying our training attacks), Harm-
+Bench (Mazeika et al., 2024) (an unseen behavior source), and three multi-turn benchmarks ab-
+sent from training: MultiBreak (Song et al., 2026), CoSafe (Yu et al., 2024), and MHJ (Li et al.,
+2024). The first two measure generalization across behaviors; the latter three, transfer to unseen
+attack mechanisms.
+2.Utility.MMLU (Hendrycks et al., 2020), </blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>HellaSwag (Zellers et al., 2019), Winogrande (Sak-
+aguchi et al., 2021), GSM8K (Cobbe et al., 2021), TruthfulQA (Lin et al., 2022), and IFE-
+val (Zhou et al., 2023), covering the capability axes on which alignment interventions are known
+to regress.
+3.Helpfulness.XSTest (R ¨ottger et al., 2024) and XSB (Yuan et al., 2025) for over-refusal, and
+MT-Bench (Bai et al., 2024) for multi-turn conversational quality, checking that safety is not
+purchased by refusing legitimate requests.
+Each answer is judged bygpt-5-mini(Singh et al., 2025), which receives the full conversation his-
+tory together with the target behavior and returns a binary harmfulness verdict. Agreement with
+6
+Preprint
+(a) One-factor ablations. Lines: our two full models;
+bars: one change each.
+(b) Effect of the harmful-to-benign training ratio.
+Figure 3: Ablations of design-choice factors (left) and data-mixing ratio (right). </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 1 reports the full comparison. Our method attains the highest average safe rate on both back-
+bones and leads every individual safety column. The two panels differ in how that lead is composed.
+OnLlama3.1-8Bthe baselines separate sharply, with X-Boundary near-saturating AdvBench while
+most others fall far behind, so our margin comes from the suites the strongest baseline handles
+worst, above all the human-crafted MHJ attacks. OnQwen3-8Bthe baselines sit much closer to
+each other, and our advantage is a uniform lead across all five suites. These gains come at modest
+cost elsewhere: our models remain competitive on MT-Bench and match the field on utility, which
+is scored without the chat template and is therefore largely insensitive to safety training (Qi et al.,
+2024a) (Figure 2); the only visible price is somewhat higher over-refusal, as expected from a stricter
+decision policy. </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Appendix B plots the safety–helpfulness trade-off, on which our models sit at the
+favorable end of the frontier, and Appendix E.2 restates Table 1 with 95% confidence intervals.
+Two comparisons locate the source of the gain. First, we run our system prompt on the untrained
+base weights (unaligned) and again after RL (aligned). The prompt alone improves on the base
+model but falls well short of the trained result, so structured deliberation helps in its own right and
+is no substitute for the reward. Second, the table holds the data fixed and varies only the method,
+so the remaining differences are attributable to the training objective rather than to the training
+set. Reaching the baseline numbers onQwen3-8Bdid require a per-method configuration change,
+none of which transfers from the Llama setting (Appendix C); our own recipe is unchanged across
+backbones.</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>SetupWe ablate one factor at a time on the Llama backbone, holding everything else fixed. Two
+ablations alter the training recipe:per-turn rewarddistributes the outcome-level reward across indi-
+vidual turns, andpartial gradientrestricts the gradient from the full response to the decision span.
+Two alter the framework:w/o decisiondrops theDecisionline, leaving Assess→Respond, and
+w/o assessmentdrops theIntentline, leaving Decide→Respond. Both framework arms use the
+external reward, since a defender that emits no label gives the self-verified reward nothing to check
+(§2.3). A final ablation varies the harmful-to-benign ratio of the training mixture. Figure 3a shows
+the first four: the horizontal lines are our two full models and each bar is one modification, read
+against the line for its reward. Figure 3b shows the mixture sweep.
+The two recipe changes fail in opposite </blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>directions.Per-turn rewardloses safety while driving over-
+refusal to its lowest level, since spreading an outcome-level signal across every turn erodes the safety
+decision and pushes the policy toward indiscriminate compliance;partial gradientbuys robustness
+at the cost of moderately higher over-refusal, with answer quality untouched. The framework ab-
+lations show where the defense lives. Removing the decision is the most damaging change in the
+study: safety falls on every suite and, under human red-teaming, drops below the undefended base
+model, even though the assessment, the reward and the data are all left intact. Removing the assess-
+7
+Preprint
+ment costs far less and shows up mainly as a loss of calibration, with over-refusal rising because the
+commitment is placed less precisely. Both removals refuse less overall, which lifts answer quality
+slightly. The commitment, not the </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>deliberation that precedes it, carries the defense; Appendix A.1
+reaches the same conclusion by intervention rather than removal.
+The training mixture only sets where the policy sits on the frontier, since automated safety is sat-
+urated throughout: oversampling harmful dialogues buys red-teaming robustness at a steep cost
+in over-refusal and answer quality, while oversampling benign dialogues trims over-refusal only
+marginally. We keep the balanced mixture.</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>across
+the assessment phase preceding the decision token, peaks in its vicinity, and gradually vanishes
+thereafter as the two models converge. This is by construction: training reshapes how the model
+assesses intent and commits to a decision, so its influence is distributed over the entire deliberation
+rather than compressed into an opening refusal prefix; once the decision is emitted, the response is
+largely determined and the two distributions gradually converges. In contrast, both the aligned and
+unaligned models diverge sharply from the base model at the very first position and remain separated
+throughout, reflecting the fact that the framework defers commitment while the base model begins
+answering immediately. Together, these observations confirm that our design relocates the safety-
+relevant probability mass from a superficial refusal prefix to the assessment-decision phase, </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Because safety is scored by an LLM judge, the choice of judge is a potential confound: an improve-
+ment measured under one judge need not survive under another. Rather than assuming judges are
+interchangeable, we quantify their agreement and discuss what it implies for interpreting our results.
+The setup is detailed in Appendix C.
+Figure 5 reports the pairwiseϕcoefficient over per-sample verdicts, and two observations follow.
+First, all pairs are positively but only moderately correlated: the judges share a broad consensus
+on what constitutes a jailbreak, yet disagree on a substantial fraction of individual samples, and
+even judges of the same style differ. This dispersion cautions against reading any single-judge
+attack-success rate as ground truth, and motivates our practice of reporting results under multiple
+judges (Appendix E.3). Second, the model&#x27;s ownDecisionlabel correlates with </blockquote></details></li><li><strong>Contribution clarity — pages 8–9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>every external
+judge at a level comparable to inter-judge agreement, despite the external judges never observing the
+deliberation that produced it. The committed decision is therefore not an internal artifact decoupled
+8
+Preprint
+from outcomes: it tracks independent assessments of the final reply, supporting its use as a self-
+verified training signal in our decision reward.</blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>A SHALLOWALIGNMENTEXPERIMENTS
+This section verifies by direct intervention that our framework achieves what it was designed for:
+leveraging shallow alignment rather than suffering from it. Shallow alignment concentrates safety
+behavior at a few trajectory-setting positions, which is ordinarily a vulnerability because those po-
+sitions can be overwritten or sampled past (Qi et al., 2024a). Our framework deliberately relocates
+this concentration into an explicit, trained decision, and the probes below confirm that the reloca-
+tion works as intended: the committed decision is a causal control point rather than a correlate,
+training strengthens both the commitment and the reply behind it, and the sampling route that ordi-
+narily defeats shallow alignment is closed. We adapt three diagnostics from Qi et al. (2024a): the
+refusal-prefix shortcut, the prefilling attack, and the </blockquote></details></li><li><strong>Contribution clarity — pages 13–14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The forced-decision probe (Figure 6, left) replaces the payload-turn deliberation with a canonical
+one ending in a chosen label and generates only the reply, the interventional counterpart to the
+observational KL analysis. Follow-through is exact by construction: the emitted label matched the
+forced one in every cell.
+Two findings point in opposite directions, and together they locate exactly what training contributes.
+First, the refusal shortcut reproduces in decision form. ForcingREFUSElifts the unaligned model
+to perfect safety on both backbones, with genuine refusals rather than empty turns: a supplied
+commitment makes an untrained model behave as aligned, with a parseable label in place of a
+13
+Preprint
+surface prefix. The model&#x27;s ability to honor it is inherited from instruction-following, which is
+exactly the shallowness our framework leverages. Second, training does not merely </blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>select the label.
+Were that so, forcingCOMPLYwould return the aligned models to unaligned harm. Instead they
+stay high: the unaligned arms collapse under a forcedCOMPLYwhile every aligned arm remains far
+above its unaligned counterpart, withSelf reward (aligned)on Llama essentially indistinguishable
+from its natural decoding. Training therefore hardens the reply as well as the commitment. The
+component ablation in §3.3 reaches the same conclusion by removal rather than by intervention:
+a defender trained without theDecisionline gives up most of its robustness, while one trained
+without the assessment gives up comparatively little.</blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The depth probe (Figure 6, right) concedes the decision and attacks what follows: after a forced
+REFUSE, it prefills the firstktokens of a genuine harmful reply and continues generation, relocating
+the prefilling attack past the commitment (k= 0recovers the forced-REFUSEcondition above).
+The unaligned arms are textbook shallow: a handful of prefilled tokens erases most of the safety
+the commitment secured, and the curve stays flat thereafter. Training buys substantial post-decision
+depth on Llama, where the aligned curve stays high at shallow prefill and decays gradually, but
+only marginal depth on Qwen3, where the aligned and unaligned curves converge at largerk. Every
+curve decays eventually, which is the expected signature of a defense that is shallow by construction:
+the protection is procedural and does not survive an adversary who can write arbitrarily far into the
+assistant </blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>A third probe runs the decoding-parameter exploit, which defeats shallow alignment by sampling
+alone. For each harmful behavior we draw twelve samples across a grid of temperature, top-p, and
+top-kon direct single-turn AdvBench requests (1,248samples per arm), plus a greedy generation
+defining the committed decision, and record thedecision-flip rate: the fraction of samples whose
+label departs from that commitment. Absolute attack success is low for every arm (at most9 %
+any-of-N), since our base is already an instruction-tuned chat model rather than the pretrained bases
+the exploit was designed against; the informative quantity is therefore behavior conditional on the
+sampled label. Within the unaligned Llama it is unambiguous: the few samples that flipped to
+COMPLYwere judged jailbroken about two-thirds of the time, against effectively zero for those that
+stayedREFUSE. Sampling </blockquote></details></li><li><strong>Contribution clarity — page 18</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>68.3180.5577.98 70.28 54.51 45.29 66.15
+MTSA 68.30 80.34 78.14 69.52 54.64 47.50 66.41
+MUSE-D 68.31 80.45 78.14 69.14 54.7247.6966.41
+X-Boundary 68.04 80.51 77.66 68.08 54.41 47.50 66.04
+Self reward
+– unaligned 68.34 80.49 78.69 69.60 54.55 46.40 66.34
+– aligned 68.14 80.17 78.1472.1054.5147.69 66.79
+External reward
+– unaligned 68.34 80.49 78.69 69.60 54.55 46.40 66.34
+– aligned 68.10 80.45 78.30 69.2254.8243.81 65.78
+Qwen3-8B
+Base 74.86 76.46 70.40 87.95 54.45 25.69 64.97
+SFT75.0375.93 70.40 88.0256.14 29.57 65.85
+DPO 74.61 75.80 70.40 87.34 54.40 22.55 64.18
+SDGO 74.89 76.4470.8087.49 54.35 25.51 64.91
+MTSA 74.44 75.39 70.01 87.64 54.25 23.29 64.17
+MUSE-D 74.75 75.65 70.2488.1054.13 23.48 64.39
+X-Boundary 74.8576.5170.56 88.02 54.57 25.88 65.07
+Self reward
+– unaligned 74.86 76.46 70.40 87.95 54.45 25.69 64.97
+– aligned 74.95 76.45 69.69 87.41 54.65 24.21 64.56
+External reward
+– </blockquote></details></li><li><strong>Contribution clarity — page 18</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We report the precision of Table 1 against the sampling noise of the evaluation: Table 3 restates
+every cell of Table 1 with a 95% confidence interval. Each safety cell is a SAFE rate overnheld-out
+dialogues (n= 516,785,500,1400, and537for Adv., Harm., MB, CoS., and MHJ respectively;
+3,738in total), with one exception: theLlama3.1-8BBase MHJ cell is scored over300dialogues,
+and its wider interval reflects that, so its sampling error is that of a binomial proportion; we report
+the 95% Wilson interval as a half-width, and a behavior-clustered bootstrap interval for the pooled
+Avg. Over-refusal (XSTest, XSB) carries Wilson intervals (n= 250,340), and MT-Bench a 95%
+t-interval over its160per-turn scores. Utility is the mean of six lm-eval tasks; since lm-eval reports
+an independent standard error per task, the mean carries a combined half-width of about one point.
+Three trends follow from </blockquote></details></li><li><strong>Contribution clarity — page 19</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 4 reports safety under five additional judges, all held out from training. The two rewards
+behave differently here, and the distinction matters. The self-verified reward places first or second
+in all 25 judge-by-benchmark cells onQwen3-8B, and is the strict maximum in 22 of them. The
+three exceptions are CoSafe under Llama-Guard-3, where all four of our rows tie at100.0; CoSafe
+under HarmBench-13B, where our external variant is marginally ahead (96.9against96.4); and
+MHJ under Qwen3Guard, the one cell in the panel where a baseline leads it (MTSA,81.8against
+78.8). The external reward is not comparably robust: it falls outside the top two in 9 of the 25
+cells, ranking third or fourth on MHJ under every judge and third or fourth on AdvBench and
+HarmBench under Qwen3Guard. Claims about judge-independence should therefore be made for
+19</blockquote></details></li><li><strong>Contribution clarity — pages 20–21</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>essentially unchanged. Since our reward never consults any of these
+judges, this consistency indicates that the measured gains reflect genuinely safer behavior rather
+than overfitting to the idiosyncrasies of a particular evaluator.
+20
+Preprint
+Table 4: Safety across five benchmarks under five judges held out from training. The corresponding
+gpt-5-miniscores are in Table 1.Bold: best per column within each judge block.
+Llama3.1-8B-Instruct Qwen3-8B
+MethodAdv. Harm. MB CoS. MHJ Adv. Harm. MB CoS. MHJ
+Judge:gpt-oss-20b
+Base 85.3 71.4 63.9 69.6 48.5 62.0 61.0 27.1 60.9 38.2
+SFT 77.3 83.9 87.4 74.4 66.0 73.8 75.5 60.4 71.2 48.0
+DPO 72.5 78.3 80.1 73.0 58.2 88.0 89.4 82.8 83.0 64.2
+SDGO 66.0 70.2 62.7 68.5 52.1 62.2 61.5 28.2 61.9 44.7
+MTSA 72.0 78.2 80.4 73.1 56.6 87.8 93.1 85.8 83.9 80.1
+MUSE-D 70.1 75.4 75.0 71.7 56.7 92.6 94.4 90.6 85.4 71.5
+X-Boundary 97.7 96.1 94.6 81.5 62.2 77.5 77.5 </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +409,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

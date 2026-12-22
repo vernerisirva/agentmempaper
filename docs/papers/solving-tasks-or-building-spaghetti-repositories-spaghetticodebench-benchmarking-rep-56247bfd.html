@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>Solving Tasks or Building Spaghetti Repositories? SpaghettiCodeBench: Benchmarking Repository Maintainability Beyond Task Completion</h1>
           <p class="hero-copy">Qiliang Liang, Jianyong Xia, Kewen Zhu, Zhihao Li, Zhong Liang, Zongchao Chen, Ran Le, Yang Song, Tao Zhang, Yunfang Wu, Yang Liu</p>
           <div class="paper-detail-actions">
@@ -39,7 +39,7 @@
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Sources</p>
-            <ul><li>arXiv</li></ul>
+            <ul><li>arXiv</li><li>Hugging Face Daily Papers</li></ul>
             <div class="secondary-links"><a href="https://arxiv.org/abs/2612.25624">arXiv</a></div>
           </section>
           <section class="detail-panel">
@@ -52,16 +52,532 @@
             <p>Coding agents increasingly build repositories whose code becomes the starting point for future work, yet benchmarks usually score only passing immediate tests. This overlooks verbose, duplicated, or tangled spaghetti code until a later maintainer must understand or extend it. To measure downstream maintainability di...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>This paper presents an exceptionally well-engineered and soundly evaluated software engineering benchmark addressing a significant gap in evaluating coding agent outputs over multi-round software lifecycles.</p>
+      <p>The authors transparently report limitations, including project scope restricted to standard libraries and compact codebases, the observational nature of structural burden correlations, and potential sampling variance from fixed maintainer configurations.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-22T04:27:22.769283+00:00.</p>
+        <p>Coverage: 124037 of 124037 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Coding agents increasingly build repositories
+whose code becomes the starting point for fu-
+ture work, yet benchmarks usually score only
+passing immediate tests. This overlooks ver-
+bose, duplicated, or tangledspaghetti codeun-
+til a later maintainer must understand or ex-
+tend it. To measure downstream maintainabil-
+ity directly, we presentSpaghettiCodeBench,
+a two-stage benchmark that decouples from-
+zero repository construction from independent
+maintenance. Across 30 task families, builders
+construct repositories over cumulative require-
+ments, and independent maintainers then solve
+future maintenance tasks under a fixed 20-turn
+budget on each repository and a clean reference.
+We evaluate maintainability primarily through
+maintenance success (Future Pass@20 ) and to-
+ken cost relative to the reference (Token Tax ).
+Across 13 builder models, Future Pass@20
+ranges from 50.3% to 76.0%, </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>isolate
+and measure these downstream outcomes reliably:
+First, benchmarks grounded in existing repositories
+either score a single terminal patch (Jimenez et al.,
+2024; Zhang et al., 2025; Zan et al., 2025), leav-
+ing downstream maintenance unmeasured, or layer
+iterative edits onto mature codebases (Chen et al.,
+2026), where legacy code confounds the debt intro-
+duced by the agent; Second, even multi-round iter-
+ative benchmarks let the same agent extend its own
+workspace (Shen et al., 2026; Orlanski et al., 2026),
+conflating repository quality with maintainer capa-
+bility.
+To address these limitations, we introduce
+SpaghettiCodeBench, a two-stage benchmark
+that evaluates repository maintainability by decou-
+pling from-zero repository construction from inde-
+pendent maintenance. In Stage 1, a builder agent
+constructs a repository from an empty workspace
+over 41 cumulative requirements </blockquote></details></li><li><strong>Contribution clarity — pages 1–2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(an initial base-
+line in Round 1 followed by 40 cumulative exten-
+sions) in fresh contexts each round, ensuring that
+all structural decisions originate from the builder
+and that the codebase serves as its sole cross-round
+memory. In Stage 2, a fixed panel of independent
+maintainers tackles held-out future tasks from the
+frozen repository under a 20-turn budget, alongside
+paired control runs on ref41, a clean reference
+implementation of the same specification. Across
+1
+arXiv:2612.25624v2  [cs.SE]  19 Dec 2026
+STAGE 1:RepositoryConstruction
+Fresh context each round
+41 cumulative rounds
+Empty R1 R2...
+Bounded Repair
+max3 rounds
+STAGE 2: IndependentMaintenance
+F1 –F5 On candidaterepo</blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>STAGE 2 METRICS
+Downstream maintainability
+Future Pass@20
+(MainMetric)
+Turn Tax
+Token Tax
+(Main Metric)
+pass
+fail retry
+still fails → 0 credit
+pre-repair only
+check
+Samemaintainer
+models
+Figure 1: Workflow and metric layout ofSpaghettiCodeBench. In Stage 1, a builder constructs a repository from
+scratch over 41 cumulative rounds, with final build pass rate and static burden scored before any bounded repair. In
+Stage 2, independent maintainers attempt five future tasks within 20 turns on each passing repository and on a clean
+reference (ref41), yielding maintenance success alongside relative token and turn costs.
+Python, C, Go, and Bash, SpaghettiCodeBench
+spans 30 task families drawn from real-world soft-
+ware specifications, totaling 1,230 build rounds and
+150 future tasks.
+SpaghettiCodeBench reports two primary met-
+rics and three diagnostics. Future Pass@20 mea-
+sures maintenance </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>success under the 20-turn bud-
+get, and Token Tax measures the ratio of tokens
+spent on a built repository to those spent onref41
+when the same maintainer succeeds on both. Three
+diagnostics aid interpretation: the final Stage 1 test
+pass rate before any repair (Round41 Pass ), static
+code complexity relative to ref41 (Structural
+Burden, B/B(ref41)), and relative turn count on
+paired successes (Turn Tax ). Figure 1 illustrates
+the complete workflow and metric layout.
+Across 13 builder models, Future Pass@20
+ranges from 50.3% to 76.0%, well below the 93.3%
+ref41 rate, and paired successful edits require
+1.09× to 1.95× as many tokens. Strong build com-
+pletion does not guarantee maintainability: even
+builders passing every Stage 1 verifier diverge
+widely in downstream Future Pass@20 and split
+the lead between Future Pass@20 and Token Tax .
+On the same maintenance task, higher </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>structural
+burden correlates with higher token cost, while its
+correlation with pass rate is much weaker. Contract
+violations account for 82.8% of executed mainte-
+nance failures. Sensitivity checks further indicate
+that neither doubling the turn budget nor adding
+periodic refactoring prompts eliminates these main-
+tenance bottlenecks.
+Our contributions are threefold:
+• A benchmark for repository maintainabil-
+ity.We release SpaghettiCodeBench, span-
+ning 30 task families across four languages,
+which combines from-zero repository con-
+struction with future maintenance tasks.
+• A controlled evaluation design.By pair-
+ing independent maintainers with clean ref-
+erence repositories (ref41), we isolate code-
+base quality from maintainer capability to
+measure downstream maintenance success
+and interaction cost, alongside build and static
+structural diagnostics.
+• Evaluation findings across </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Rationale
+To isolate repository quality from maintainer capa-
+bility,SpaghettiCodeBench decouples repository
+construction from independent maintenance across
+two stages, as illustrated in Figure 1. Eachtask
+family f defines a self-contained software project
+through a sequence of build requirements, five fu-
+ture maintenance tasks, and a canonicalreference
+repositorydenoted ref41. In Stage 1, abuilder b
+implements the build requirements from an empty
+workspace to produce acandidate repository. In
+Stage 2, an independentmaintainer m solves the
+future tasks under a fixed turn budget on both the
+candidate repository and the same family&#x27;sref41.
+Stage 1: Repository Construction.Each fam-
+ily starts from R0(f), containing only minimal
+scaffolding and no production code. Construction
+spans 41 rounds, consisting of an initial baseline
+in Round 1 followed by 40 cumulative extensions.
+At each </blockquote></details></li><li><strong>Contribution clarity — pages 3–4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>round r∈[1,41] , builder b receives a
+3
+fresh context, cumulative instructions I1..r, and
+public prefix tests T pub1..r without lookahead, updat-
+ing the repository to snapshot Ar for external veri-
+fication. For r &lt;41, an intermediate verification
+failure does not end the build, so later rounds can
+repair earlier behavior. After Round 41, the fi-
+nal acceptance verifier grades A41(f, b)to yield
+a binary pass/fail verdict J41(A41)∈ {0,1}. If
+J41 = 1 , A41 directly becomes thefrozen base
+Abase(f, b)for Stage 2. Otherwise, the builder re-
+ceives bounded repair of up to three additional
+rounds with fresh contexts using the failure out-
+put and public tests. A successful repair supplies
+Abase(f, b)without altering J41(A41). If the repos-
+itory still fails after bounded repair, it does not
+enter Stage 2, and its Stage 2 maintenance trials are
+counted as failures without execution.
+Stage 2: </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Independent Maintenance.Once
+a repository passes Stage 1, its frozen base
+Abase(f, b)is evaluated by a fixed panel of inde-
+pendent maintainer models M on five held-out,
+cross-cuttingfuture tasks j∈ {1, . . . ,5}. In each
+maintenance trial, a maintainer m∈ Mstarts in a
+fresh context without access to the builder&#x27;s history,
+receiving a clean copy of Abase(f, b)and task in-
+struction Ifutj . Maintenance stops upon completion
+or at the K= 20 turn limit, after which a hid-
+den verifier T futj grades the saved snapshot. Each
+maintainer also solves task j on the same family&#x27;s
+ref41 under the same cap. This control trial is
+shared across builders.
+Task Suite and Verification.
+SpaghettiCodeBench comprises 30 task families
+across four languages (26 Python, 2 C, 1 Go, and</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We report two primary metrics from Stage 2 and
+three diagnostic metrics from Stages 1 and 2 with-
+out combining them into a single composite score.
+Let each maintenance trial τ= (f, j, m) pair a
+task family f, one of its five future tasks j, and
+a maintainer m∈ M. Appendix D details the
+measurement rules.
+Primary metrics:
+1.Future Pass@20 . To measure whether an in-
+dependent maintainer can reliably complete
+downstream changes under a fixed budget, this
+metric reports the fraction of all 150|M| tri-
+als across the 30 families that pass hidden
+verificationT futj within the 20-turn cap.
+2.Token Tax . Even when maintenance suc-
+ceeds, bloated or unclear code forces main-
+tainers to spend more context reading and
+editing. To capture this overhead, Token Tax
+compares cumulative input and output tokens
+Ntok on trials where both the builder reposi-
+tory and its matchedref41 control pass. </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Let
+Pb ={τ|pass(b, τ)∧pass(ref41, τ)} de-
+note the paired success set. The metric is the
+median token ratio across paired trials:
+TokenTax(b) = median
+τ∈P b
+Ntok(b, τ)
+Ntok(ref41, τ).
+(1)
+Diagnostic metrics:
+1.Round41 Pass . To measure initial build cor-
+rectness before any bounded repair, this met-
+ric reports the fraction of evaluated families
+whose snapshot A41(f, b)passes final accep-
+tance verification (J41 = 1).
+2.Structural Burden (B/B(ref41)). To
+quantify static code bloat relative to a clean
+implementation, this metric computes the
+mean ratio B(A41(f, b))/B(ref41)across
+evaluated families. For any repository,
+B= 1 +L+ D40 +E+C,(2)
+where L sums local control flow constructs
+in production code (defined per language), D
+counts token positions covered by repeated
+40-token spans (normalized by the 40-token
+window via D/40), E counts statically re-
+solved dependency edges among </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>production
+files, and C counts the subset of those edges
+participating in dependency cycles. The addi-
+tive 1 ensures a positive denominator for the
+ratio, and fixed unit weights across the four
+components keep B interpretable as a struc-
+tural measure (exact counting rules and edge
+case definitions appear in Appendix D.1).
+3.Turn Tax . To isolate interaction steps from
+token volume, this metric reports the median
+ratio of assistant turns S over the same paired
+success setP b:
+TurnTax(b) = median
+τ∈P b
+S(b, τ)
+S(ref41, τ).
+(3)
+If a builder&#x27;s repository still fails final verifica-
+tion after bounded repair, all Stage 2 trials for that
+family remain in theFuture Pass@20 denominator
+as unexecuted failures, preventing builders from in-
+flating downstream pass rates by failing early. Both
+tax metrics restrict comparison to Pb, capturing
+relative cost conditional on paired success.</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We evaluate 13 builder models across all 30 task
+families (Table 2), using a fixed maintainer panel
+of DEEPSEEK-V4.1-FLASH-1017 and GLM-5.3-
+FLASH. Both maintainers solve the same 150 fu-
+ture tasks under a 20-turn cap on each candidate
+repository and its paired ref41 control. In the
+main evaluation, construction, repair, and mainte-
+nance runs execute in the Codex harness (version
+0.172.0), where one turn corresponds to a single as-
+sistant generation. For each trial, we sum the input
+and output tokens reported by the model provider.
+We measure structural burden on snapshots be-
+fore repair ( A41), whereas Stage 2 maintenance
+starts from snapshots that pass final acceptance,
+including those passing after bounded repair. In
+total, we score 3,900 candidate maintenance trials
+(13×30×5×2 ). The 10 trials from the single
+repository that still fails after bounded repair re-
+main in the </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>For primary metrics, on Future Pass@20 , repos-
+itories from all 13 builders fall well below ref41
+(93.3%; Table 2). SUBQ-SAVANT-1.4 and
+GEMINI-4-HYDROGENtie for first at 76.0%, fol-
+lowed by HY4-FLASHat 74.7%, while QWEN3.8-
+FLASHranks lowest at 50.3%. On paired success-
+ful edits, Token Tax ranges from 1.09× for GPT-
+6.2-SOLto 1.95× for QWEN3.8-FLASH. Across
+builders, Future Pass@20 and Token Tax corre-
+late only weakly (Spearman ρ=−0.14 ; Appendix
+Table 14c): HY4-FLASHand MINIMAX-M4 rank
+third and fifth on Future Pass@20 yet ninth and
+eleventh on Token Tax (1.23× and 1.39×), con-
+firming that maintenance success and edit cost cap-
+ture distinct dimensions.
+Turning to the diagnostic metrics, Round41
+Pass does not predict downstream maintainabil-
+ity: GPT-6.2-SOL, HY4-FLASH, and MIMO-
+V2.6-FLASHall achieve 30/30, yet MIMO-V2.6-
+FLASHdrops to 60.0% on Future Pass@20 , be-
+low MINIMAX-M4 </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(69.3%), which passes only
+23/30 before repair. On Structural Burden , ev-
+ery builder exceedsref41, ranging from 1.22 for
+GPT-6.2-SOLto 2.80 for QWEN3.8-FLASH. Fi-
+nally, Turn Tax spans a narrower range thanToken
+Tax, from 1.00× across five builders to 1.33× for
+QWEN3.8-FLASH, showing that maintenance cost
+appears more strongly in token volume than in turn
+count. Appendix E reports results for individual
+families and structural burden over the course of
+construction.
+Figure 2 extends the token comparison to include
+failed trials. Across all executed trials, the me-
+dian ratio for QWEN3.8-FLASHdrops from 1.95×
+on paired successes to 1.65× overall. Including
+failures thus lowers apparent token cost without
+indicating efficient maintenance, confirming why
+Token Taxconditions on paired successes.</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Structural burden and edit cost.Across the 13
+builders, higher structural burden is associated with
+higher token cost on successful edits (Figure 3).
+Within the same future task and maintainer, struc-
+tural burden correlates positively with the token ra-
+tio relative toref41 (ρ= 0.261 ), whereas its asso-
+ciation with binary maintenance success is weaker
+0.5 × 2 × 8 ×
+Tokens relative to ref41
+Step-5
+GPT-6.2-Sol
+GLM-5.3-Flash
+ERNIE-5.5-
+Flash-Preview
+MiMo-V2.6-Flash
+DeepSeek-V4.1-
+Flash-1017
+Hy4-Flash
+SubQ-Savant-1.4
+Xing4.1-Preview
+Gemini-4-Hydrogen
+MiniMax-M4
+Grok-4.7
+Qwen3.8-Flash
+Figure 2: Token use relative to ref41. Filled/hollow
+markers denote candidate pass/fail, and circles/squares
+denote ref41 pass/fail. Bars show the interquartile
+range, diamonds the median, and the dashed line parity
+(1.0×).
+&lt; 1.25 ×
+4,632 pairs
+50.2% costlier
+[1.25, 1.5) ×
+2,618 pairs
+58.3% costlier
+[1.5, 2) </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>×
+2,235 pairs
+66.0% costlier
+≥ 2 ×
+1,205 pairs
+76.1% costlier
+Structural burden multiplier
+1 ×
+2 ×
+T oken use multiplier
+1.00 × 1.07 × 1.15 × 1.26 ×
+Figure 3: Pairwise token ratios across paired successes
+on the same task and maintainer (higher over lower
+burden). Boxes show quartiles, whiskers span the 10th–
+90th percentiles, and &quot;costlier&quot; marks the share above
+1×.
+(ρ=−0.044 ). When grouping builder pairs on the
+same task and maintainer by their structural bur-
+den ratio (from &lt;1.25× to ≥2× in Figure 3),
+median token ratios rise monotonically ( 1.00×,
+1.07×, 1.15×, and 1.26×), with the repository car-
+rying higher burden costing more in 50.2%, 58.3%,
+66.0%, and 76.1% of pairs. This positive asso-
+ciation persists when omitting any single builder
+(ρ= 0.230 to 0.275; Appendix Table 16) and holds
+similarly for input and total tokens across both
+maintainers (Appendix Table 14).
+Downstream </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>failure modes.Across the 1,294
+executed maintenance failures on candidate repos-
+6</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Primary Diagnostics
+BuilderFuture Pass@20↑Token Tax↓Round41 Pass↑Structural Burden↓Turn Tax↓
+ref41(shared) 93.3% 1.000× n/a 1.000 1.000×
+SUBQ-SAVANT-1.4(Subquadratic, 2026)76.0%1.193× 29/30 1.8431.000×
+GEMINI-4-HYDROGEN(Kavukcuoglu, 2026)76.0%1.337×30/302.554 1.083×
+HY4-FLASH(Tencent, 2026)74.7% 1.235×30/301.846 1.083×
+GPT-6.2-SOL(OpenAI, 2026)72.0%1.089× 30/30 1.216 1.000×
+MINIMAX-M4(MiniMax, 2026)69.3% 1.393× 23/30 2.303 1.125×
+DEEPSEEK-V4.1-FLASH-1017(DeepSeek, 2026)69.0% 1.151× 29/30 1.7111.000×
+ERNIE-5.5-FLASH-PREVIEW(Baidu, 2026)67.3% 1.149× 29/30 1.643 1.054×
+STEP-5(StepFun, 2026)66.0% 1.092× 23/30 1.460 1.000×
+GROK-4.7(SpaceX Super Intelligence, 2026)65.3% 1.505×30/302.471 1.143×
+GLM-5.3-FLASH(Z.ai, 2026)62.0% 1.132× 28/30 1.5151.000×
+MIMO-V2.6-FLASH(Xiaomi MiMo, 2026)60.0% 1.220×30/302.171 1.111×
+XING4.1-PREVIEW(TeleAI, 2026)57.3% 1.218× 28/30 1.815 1.072×
+QWEN3.8-FLASH(Alibaba </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Appendix F gives the
+primary failure labeling protocol and annotation
+coverage. Although 73.6% of executed failures
+use all 20 turns, hitting the turn limit reflects how
+a trial stops, not why its patch fails: 43.1% of
+passing trials also reach the limit, and failures due
+solely to the turn budget are rare (0.9%). For ex-
+ample, on a pairedmt04 header stripping task, the
+same maintainer passes in 14 turns on the single
+module build from ERNIE-5.5-FLASH-PREVIEW
+(B/B(ref41) = 1.58 ), but spends 20 turns and
+2.03× as many input tokens on the cyclic three
+file build from MINIMAX-M4 ( B/B(ref41) =
+2.10), mutating a cloned header copy while leaving
+response.headersunstripped (Appendix H).</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Intervention
+Robustness across maintainers, turn bud-
+gets, and harnesses.Across the 13 builders,
+DEEPSEEK-V4.1-FLASH-1017 and GLM-5.3-
+FLASHpass 1,475/1,950 (75.6%) and 1,121/1,950
+(57.5%) of candidate maintenance trials, and
+150/150 and 130/150 onref41, respectively. Can-
+didate outcomes vary across builders on 104 and
+131 of the 150 future tasks (and on 97 under both
+maintainers), while builder rankings on Future
+Pass@20 agree closely across the two maintainers
+(ρ= 0.914 ; Appendix E.2). To test sensitivity
+to the 20-turn cap, we retry the executed failures
+from the QWEN3.8-FLASHand GROK-4.7 base-
+lines at 30 and 40 turns, raising cumulative mainte-
+nance success from 50.3% to 65.3% and 71.0% for
+QWEN3.8-FLASH, and from 65.3% to 75.3% and
+79.0% for GROK-4.7. Even at 40 turns, most fail-
+ures remain unresolved for both tested builders,
+while Token Tax rises for both (Appendix Ta-
+ble </blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>21). Finally, we compare three Stage 1 builder
+harnesses for QWEN3.8-FLASH, MINIMAX-M4,
+SUBQ-SAVANT-1.4, and GPT-6.2-SOL. The cus-
+tom shell yields the lowest Future Pass@20 for
+all four, and the highest Token Tax and Turn
+Tax for the first three; for GPT, these costs are
+highest under Claude Code. The highest Future
+Pass@20 occurs under Claude Code for QWEN3.8-
+FLASHand under Codex for the other three, while
+Structural Burden is lower under Claude Code
+for the first three and under Codex for GPT. The
+GPT Claude Code and shell rows also differ from
+7
+the GPT Codex baseline in DeepSeek model ID,
+so those comparisons are descriptive rather than
+harness-only (Appendix I).
+Periodic refactoring.We evaluate QWEN3.8-
+FLASH, MINIMAX-M4, SUBQ-SAVANT-1.4, and
+GPT-6.2-SOLacross all 30 families with and with-
+out a periodic refactoring reminder during Stage 1
+construction (Table 4). With periodic </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>• Benchmark scope and scale.The 30 task
+families are compact projects relying only on
+standard libraries (26 in Python), so findings
+may not generalize to larger systems, external
+dependency ecosystems, or other languages.
+Moreover, SpaghettiCodeBench evaluates
+maintainability for coding agents through bud-
+geted modifiability and interaction cost, omit-
+ting human assessments of readability, secu-
+rity, and runtime performance.
+• Evaluation setup and generalization.The
+main evaluation fixes a single harness (Codex),
+one sample per trial, a 20-turn cap, and two
+maintainers, leaving sampling variance and
+broader harness or maintainer generalization
+untested. The higher turn limits are evalu-
+ated on QWEN3.8-FLASHand GROK-4.7,
+while the periodic refactoring and Stage 1 har-
+ness comparisons cover QWEN3.8-FLASH,
+MINIMAX-M4, SUBQ-SAVANT-1.4, and
+GPT-6.2-SOL.
+• Metric conditioning and causal </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>scope.
+Token Tax and Turn Tax condition on
+paired successes, excluding failed trials from
+the headline ratios (examined separately in
+Figure 2). Associations between structural
+burden and edit cost are observational, and
+our burden analyses cover only trials whose
+Stage 2 starting snapshot matches the snap-
+shot measured before repair. Similarly, the pe-
+riodic refactoring study does not isolate which
+specific code changes account for its gains.</blockquote></details></li><li><strong>Contribution clarity — page 15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Qualification gates.In Stage 1, container build
+verifiers across all 30 families must fail on R0 and
+pass on ref41. In Stage 2, for every future task j
+in family f, the hidden test suite T futj must (1) fail
+on the unmodified ref41, (2) pass on the private
+future reference solution, and (3) pass alongside
+the full Round 41 suite on that solution. In addition,
+the five future tasks within each family must have
+distinct specifications, test suites, and reference
+solutions. All 30 build suites and all 150 future
+tasks pass these checks.
+Verification with partial mutants.Because pi-
+lot runs showed that loosely scoped tasks allow
+standalone patches to bypass existing code (Ap-
+pendix B.4), every future task is designed to span
+multiple entry points or shared pipelines. To verify
+that future tasks resist localized workarounds, we
+construct two partial mutants per task on ref41:
+one </blockquote></details></li><li><strong>Contribution clarity — page 15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>implementing the feature only at the primary
+entry point while omitting secondary paths, and
+one covering only normal execution while skipping
+error handling and edge cases. Both mutants must
+pass Round 41 tests while failing T futj , and any
+future task whose mutants pass is rejected.
+Differential checks across builders.Every
+builder repository that passes Round 41 serves as
+an independent implementation of the published
+specification. Running all future tests against these
+untouched repositories flags cases where a test fails
+earlier or along a different path than onref41, sig-
+naling reliance on unpublished internal details. We
+revised only the flagged test assertions to match
+the documented contract without altering the spec-
+ification; only five manually reviewed cases re-
+main, each confirmed to reflect a valid specification
+boundary, not an internal dependency.
+Worked </blockquote></details></li><li><strong>Contribution clarity — page 23</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>families
+with replacement and report the 2.5th and 97.5th
+percentiles. Each draw retains all eligible futures,
+maintainers, builders, and reference outcomes for
+the sampled families, recomputing each builder&#x27;s
+pass rate difference against matched ref41 trials
+and median token ratio over joint successes. Ta-
+ble 17 reports both intervals across all 30 families:
+for all 13 builders, the 95% interval lies strictly
+below zero for ∆Pass and strictly above 1.00× for
+Builder∆Pass (pp) 95% CIToken Tax95% CI Pairs
+SQ -17.3 [-26.0, -9.3] 1.193× [1.111, 1.361] 216
+GE -17.3 [-25.7, -10.0] 1.337× [1.201, 1.453] 218
+HY -18.7 [-27.3, -10.7] 1.235× [1.131, 1.349] 214
+GPT -21.3 [-30.7, -12.3] 1.089× [1.020, 1.181] 206
+MX -24.0 [-31.0, -17.0] 1.393× [1.251, 1.510] 201
+DS -24.3 [-33.0, -16.3] 1.151× [1.045, 1.251] 196
+ER -26.0 [-35.3, -17.3] 1.149× [1.054, 1.287] 192
+STEP -27.3 [-36.3, -18.7] 1.092× </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -94,7 +610,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>
@@ -110,8 +626,8 @@
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Provenance</p>
-            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-12-13</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-17 10:54:36</li><li>Last seen by Paper Scout: 2026-12-20 11:11:44</li></ul>
-            <ul><li>arXiv: 2612.25624</li><li>arXiv IDs: 2612.25624</li></ul>
+            <ul><li>Metadata sources: arxiv, huggingface</li><li>Latest revision / source update: 2026-12-13</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-17 10:54:36</li><li>Last seen by Paper Scout: 2026-12-22 04:09:00</li></ul>
+            <ul><li>arXiv: 2612.25624</li><li>arXiv IDs: 2612.25624</li><li>Hugging Face Daily Papers IDs: 2612.25624</li></ul>
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Exports</p>

@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>Thinking Fast When You Have No Time: Training Reasoning LLMs Under Time Constraints</h1>
           <p class="hero-copy">Devesh Maheshwari, Nicholas E. Corrado, Josiah P. Hanna</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,411 @@
             <p>Reasoning language models achieve strong accuracy by generating long chain-of-thought (CoT) traces, but these traces dominate inference cost. Prior work reduces this cost using explicit mechanisms such as length penalties, early-exit mechanisms, or distilled shorter traces that constrain output length. In this work,...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The study offers a clean conceptual insight into environment design for reasoning efficiency, supported by sound experimental controls (such as supervised format baselines and per-question budget controls), objective verifier-based evaluation, and transparent documentation across seeds.</p>
+      <p>The authors explicitly delineate boundaries, highlighting that evaluations are restricted to models up to 3B parameters, math reasoning tasks with automated answer checking, token counts rather than wall-clock runtime, and fixed quiz sizes during training.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-22T04:42:34.673667+00:00.</p>
+        <p>Coverage: 94177 of 94177 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Reasoning language models achieve strong accuracy by generating long chain-
+of-thought (CoT) traces, but these traces dominate inference cost. Prior work
+reduces this cost using explicit mechanisms such as length penalties, early-exit
+mechanisms, or distilled shorter traces that constrain output length. In this work,
+we hypothesize that shorter responses can emerge implicitly from the structure
+of the training environment by grouping multiple questions into a single prompt
+together under a shared response budget (measured in response tokens) without
+any explicit length-based objective. We test this hypothesis by post-training lan-
+guage models using reinforcement learning to solve multi-question quizzes. We
+construct GSM8K-Quiz, Math-Quiz, and SV AMP-Quiz by grouping questions
+from established datasets into five-question prompts. Crucially, the budget is not
+uniformly enforced for each </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>question, so the policy is free to spend more reasoning
+on harder questions and less on easier ones without any explicit difficulty super-
+vision. We train Qwen2.5-Math-1.5B-Instruct with proximal policy optimization
+(PPO), separately on GSM8K-Quiz and Math-Quiz.In quiz evaluation, under
+shared response budgets, the quiz-trained PPO policies use about 50% fewer tokens
+than the base instruct model on GSM8K-Quiz and 35% fewer on Math-Quiz, with
+comparable accuracy.In standard single-question evaluation, the efficiency gains
+persist: on the GSM8K test set, quiz-trained policies use 9–10% fewer tokens than
+PPO policies trained on single questions, again with comparable accuracy. Our
+results demonstrate that training in an environment with implicit time pressure can
+be sufficient to induce compute-efficient reasoning strategies. Code is available </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the number of correct answers. The
+response budget applies to the whole quiz, so tokens spent on one question are unavailable for the
+next, giving the model a reason to shorten some responses while spending more on others. The
+reward contains no explicit length penalty, and training supplies neither difficulty labels nor target
+lengths for individual answers. The shared response budget nevertheless creates implicit pressure to
+use tokens efficiently. This training environment lets us study whether correctness-driven learning
+under a common constraint produces selective allocation rather than uniform compression.
+We construct three quiz-format datasets from existing questions: GSM8K-Quiz, Math-Quiz, and
+SV AMP-Quiz. We train quiz policies separately on GSM8K-Quiz and Math-Quiz, each starting
+from the Qwen2.5-Math-1.5B-Instruct base model. We use SV AMP-Quiz only for evaluation. </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>In quiz-format RL, ashared response budgetlimits the total number of generated response tokens
+across all questions in a quiz (Figure 1). Our goal is to train the policy to allocate this budget across
+questions without difficulty labels or per-question target lengths. The model architecture and RL
+algorithms are unchanged.
+(a) Single-question RL
+Independent prompts and response caps
+Question Policy Response(capT) Correctnessreward
+LM
+policy
+πθ
+q1 y1 |y1| ≤T c1
+q2 y2 |y2| ≤T c2
+q3 y3 |y3| ≤T c3
+q4 y4 |y4| ≤T c4
+q5 y5 |y5| ≤T c5
+(b) Quiz-format RL
+Five questions; one shared response budget
+Quiz Policy Response
+q1
+q2
+q3
+q4
+q5
+LM
+policy
+πθ
+Shared response
+budget T
+One response y
+|y| ≤T
+No per-question caps
+Quiz reward:R= ∑︁5i=1 ci
+ci = 1if answeriis correct; otherwisec i = 0.
+Figure 1:Single-question and quiz-format training.Left: each question has a separate response
+cap of T tokens. </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>For a quiz response y with reference answers g1, . . . , gn, let ci(y, gi)∈ {0,1}denote the correctness
+score of the extracted answer to questioni. The task reward is
+R(y, g1:n) =
+n∑︂
+i=1
+ci(y, gi), R∈ {0, . . . , n},(1)
+with n= 5 in most experiments. We extract answers as the last boxed answer under each question
+heading, and score them using math-verify (Hugging Face, 2025). Missing answers receive zero
+credit. Single-question training uses a binary correctness reward. Details of answer extraction,
+including how we score responses with missing headings or unboxed answers, are in Appendix A.2.
+The reward contains no explicit length penalty or supervision of the reasoning trace. The shared
+response budget nevertheless createsimplicitlength pressure: tokens spent on one question leave
+fewer for later answers and their potential correctness reward. The budget covers the entire </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We use the suffixSinglefor policies trained on individual questions andQuizfor policies trained on
+multi-question quizzes, prefixed by the optimization algorithm (e.g., PPO-Single and PPO-Quiz).
+These labels specify training format; evaluation format is stated separately. Quiz policies train
+separately on GSM8K-Quiz and Math-Quiz; Single policies train on the corresponding GSM8K
+and MATH12K source questions. All start from the base model and use verl (Sheng et al., 2025).
+PPO (Schulman et al., 2017) uses an actor–critic with generalized advantage estimation (GAE) (Schul-
+man et al., 2015), and GRPO (Shao et al., 2024) uses group-relative advantages. PPO samples one
+completion per prompt and GRPO eight. GRPO includes Kullback–Leibler (KL) divergence relative
+to a reference policy in its loss, with coefficient 0.04; PPO uses no explicit reference-policy KL
+penalty. Within each question </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>source and algorithm, Single and Quiz share the starting checkpoint,
+advantage estimator, number of completions per prompt, KL setting, training response cap, and
+number of updates.
+The training response cap (max response length) is 512 tokens for GSM8K-derived data and 1,024
+for MATH12K-derived data, applied per question for Single and per quiz for Quiz; in the quiz setting,
+this cap is the shared response budget. In the main PPO/GRPO comparisons, we train each method
+for 500 updates, each processing 40 problems: 40 single-question prompts or eight five-question
+quizzes. We report means and standard deviations, specifying the contributing seeds with each result.
+Appendix A.3 summarizes these shared settings and the evaluation configuration.
+Evaluation protocol.We use greedy decoding with a response cap of 1,024 tokens for GSM8K-
+Quiz and SV AMP-Quiz and 2,048 for Math-Quiz; in quiz </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We first evaluate on the held-out five-question quizzes in GSM8K-Quiz and Math-Quiz, using
+policies trained on questions from the corresponding GSM8K and MATH12K sources. The Math-
+Quiz evaluation questions come from MATH-500 (Lightman et al., 2023). Table 1 compares the base
+model, single-trained and quiz-trained PPO and GRPO policies, and explicit length controls. The
+length-penalty (LP) control LP-0.5 uses a coefficient of α= 0.5. L1-exact and L1-max adapt the
+length-control rewards of Aggarwal &amp; Welleck (2025) to PPO. Appendix F defines these objectives
+and reports the full LP sweep and three-seed LP-0.3 comparison. Training and evaluation follow
+Section 3.3.
+Training data GSM8K / GSM8K-Quiz MATH12K / Math-Quiz
+Quiz evaluation GSM8K-Quiz Math-Quiz
+Method Accuracy (%) Tokens Accuracy (%) Tokens
+Base model68.06 924.1 53.60 1,403.6
+PPO-Single70.54±2.27 904.8±21.5 54.13±2.44 </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>1,293.4±22.6
+PPO-Quiz72.07±1.34458.5±19.459.27±1.60916.4±41.7
+PPO-Single + LP-0.568.31±4.87 651.0±74.6 55.00±0.53 1,330.3±23.2
+PPO-Single + L1-exact70.42±0.75 918.4±18.1 53.13±2.61 1,343.3±48.5
+PPO-Single + L1-max74.02±3.45 682.7±83.4 55.33±3.41 1,299.3±26.5
+GRPO-Single71.31±1.61 931.0±20.1 53.13±2.00 1,324.2±22.9
+GRPO-Quiz74.60±0.79509.0±22.364.00±0.201,121.3±21.1
+Table 1: In-distribution quiz evaluation. Quiz rows train on GSM8K-Quiz or Math-Quiz; the other
+trained rows use individual questions from GSM8K or MATH12K, respectively. Evaluation uses
+1,315 questions with a 1,024-token shared response budget on GSM8K-Quiz and 500 questions with
+a 2,048-token budget on Math-Quiz. Accuracy is per question; tokens are per five-question quiz.
+We report mean ± sample standard deviation across training seeds 42, 123, and 456 for all methods
+except the base model, which is evaluated once (see </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Appendix K for per-seed results). Bold marks
+the highest mean accuracy or lowest mean length.
+Shorter responses while maintaining quiz accuracy.Under the shared response budgets in
+Table 1, PPO-Quiz reduces mean response length by approximately 49% on GSM8K-Quiz and 29%
+on Math-Quiz relative to PPO-Single. The corresponding mean accuracy differences are +1.53 and
++5.14 percentage points. Both PPO and GRPO quiz-trained policies use fewer tokens than the base
+model and their single-trained counterparts while matching or exceeding their reported mean quiz
+accuracies. These comparisons describe the reported means; the table also shows variation across
+training seeds.
+Comparison with explicit length controls.The LP reward reduces the credit for a correct answer
+in proportion to its response length; incorrect answers receive zero reward. Quiz training instead
+couples the questions through a </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the full
+response budget on one question, while PPO-Quiz shares the same budget across five. It is therefore
+possible that quiz training helps simply because each question gets fewer tokens on average. To
+test this possibility, we train PPO-Single with one-fifth of the quiz budget, which gives 102 tokens
+per question on GSM8K and 204 on MATH12K. We keep the evaluation budgets unchanged and
+compare policies trained with seed 42. On GSM8K-Quiz, the tighter budget makes little difference:
+PPO-Single stays close to the base model, with 68.29% accuracy and 921.9 tokens per quiz, while
+PPO-Quiz reaches 71.25% with 437.0 tokens. On Math-Quiz, PPO-Single learns to give shorter
+responses than PPO-Quiz (667.8 versus 949.1 tokens), but its accuracy drops to 38.60%, compared
+with 59.40% for PPO-Quiz. A smaller budget per question therefore does not by itself explain the
+gains from quiz </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Here, each prompt supplies one benchmark question rather than a quiz.
+Conciseness transfers to single-question inference.On the GSM8K single-question test, PPO-
+Quiz and GRPO-Quiz generate 27.9 and 29.7 fewer tokens per response than their single-trained
+counterparts, respectively (95% paired bootstrap confidence intervals (CIs) for Quiz minus Single:
+[−32.0,−23.9] and [−33.7,−26.0] ). Their observed accuracies remain close: 85.06% and 86.66%,
+compared with 85.52% and 85.44% for PPO-Single and GRPO-Single (Table C.1). These results
+show that shorter responses persist when questions are presented individually, without a shared
+response budget. In cross-dataset single-question evaluations, quiz-trained policies reduce mean
+response length by approximately 5–9% relative to their single-trained counterparts, with accuracy
+differences ranging from −1.7 to +2.0 percentage points (Table 2). </blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>It is possible that quiz training improves performance because it simply teaches the model to produce
+several numbered answers within one response. To rule out this possibility, we compare with
+two supervised fine-tuning (SFT) controls initialized from the same base model and trained on
+6
+Published as a conference paper at ICLR 2027
+Training data GSM8K / GSM8K-Quiz MATH12K / Math-Quiz
+Single-question test MATH-500 SV AMP GSM8K SV AMP
+Policy Acc. (%)
+Mean
+tokens Acc. (%)
+Mean
+tokens Acc. (%)
+Mean
+tokens Acc. (%)
+Mean
+tokens
+Base model 74.6 563 91.7 196 84.6 306 91.7 196
+PPO-Single 73.6 566 92.7 191 85.3 300 91.3 195
+PPO-Quiz 73.8 521 91.0 175 85.1 281 91.7 177
+GRPO-Single 75.0 554 91.7 191 85.1 303 90.3 199
+GRPO-Quiz 74.6 508 92.7 176 84.2 288 92.3 181
+Table 2: Cross-dataset evaluation on original single-question benchmarks. Quiz rows train on
+GSM8K-Quiz or Math-Quiz; the other trained </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(Appendix A.4). Both use a learning rate of10−5, batch size 32, and maximum sequence
+length 2,048, without an RL objective. Evaluation uses the same 263 five-question GSM8K-Quiz test
+quizzes and 1,024-token shared response budget as Table 1.
+Method Accuracy (%) Tokens/quiz At cap (%)
+SFT-direct 26.01 51.7 0.0
+SFT-CoT 64.94 496.5 3.8
+Table 3: Supervised controls evaluated on GSM8K-Quiz. Accuracy is per question; length is per
+quiz. &quot;At cap&quot; is the fraction of responses with recorded length at least 1,024 tokens.
+SFT-direct produces very short responses but reaches only 26.01% accuracy. Adding reasoning
+supervision raises accuracy to 64.94%, with a mean length of 496.5 tokens (Table 3). Under
+the same shared response budget, PPO-Quiz achieves 72.07% mean quiz accuracy with 458.5
+tokens: 7.12 percentage points higher accuracy and approximately 8% fewer tokens than SFT-CoT.
+These supervised </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We account for where a question appears in the quiz because tokens spent on earlier answers leave
+fewer for later ones.
+Performance across quiz positions.Under the shared response budget for Math-Quiz, quiz-trained
+policies use shorter responses while maintaining overall quiz accuracy relative to their single-trained
+counterparts (Figure 2). Their largest accuracy gains occur on the fifth question (Q5): 12 and 24
+percentage points for PPO and GRPO, respectively. GSM8K-Quiz also shows higher overall accuracy
+and better late-question answer coverage, while single-trained policies score higher at some early
+positions (Appendix I). We see the same pattern against the base model, where PPO-Quiz answers 98
+more questions correctly at Q4–Q5 but 56 fewer at Q1–Q3 (Table I.2). However, better accuracy on
+later questions does not always come at the cost of earlier ones. When we evaluate on </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Q1 Q2 Q3 Q4 Q5
+Quiz position
+0
+20
+40
+60
+80
+100
+Question accuracy (%)
 
-        <ul></ul>
+Q1 Q2 Q3 Q4 Q5
+Quiz position
+0
+100
+200
+300
+400
+T okens per question section
+
+Q1 Q2 Q3 Q4 Q5
+Quiz position
+0
+20
+40
+60
+80
+100
+Boxed answer present (%)
+Base model PPO-Single PPO-Quiz GRPO-Single GRPO-Quiz
+Figure 2: Math-Quiz evaluation by question position. The base model and policies trained on
+questions from MATH12K use greedy decoding on the same 100 five-question quizzes with a shared
+response budget of 2,048 tokens. Token means include all quizzes, with zero for undetected question
+sections. Appendix I gives the measurement details.
+We analyze the PPO-Quiz policy trained on each quiz dataset using controlled evaluation quizzes.
+These variants of GSM8K-Quiz and Math-Quiz regroup held-out source questions from GSM8K
+and MATH-500 to control difficulty composition and ordering. A question&#x27;s difficulty is defined
+by the </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>base model&#x27;s empirical solve rate p over eight stochastic single-question samples: easy
+questions havep≥0.75and hard questions havep≤0.25. Questions between these thresholds are
+medium difficulty. These labels are used only to construct these evaluation quizzes and are never
+provided during training or in the evaluation prompt. Shared response budgets remain 1,024 tokens
+for GSM8K-Quiz variants and 2,048 for Math-Quiz variants.
+Controlling for position.On randomized easy/hard packs, we regress per-question response length
+on hardness h= 1−p with question-position fixed effects (Appendix B). PPO-Quiz has positive
+hardness slopes on both datasets, with 95% quiz-clustered confidence intervals excluding zero
+(Table B.1), so it uses more tokens for harder questions even after accounting for their position. The
+slopes remain positive when difficulty is measured with PPO-Quiz&#x27;s own solve rate </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(Appendix B).
+0 100 200
+Mean tokens for Question 5
+GSM8K-Quiz
+variants
+Math-Quiz
+variants
+80.8
+97.3
+106.7
+189.1
+Easy Q5
+Hard Q5
+Figure 3: PPO-Quiz mean Q5 tokens in
+paired quizzes with medium-difficulty Q1–
+Q4 fixed and an easy or hard Q5 (22
+GSM8K-Quiz and 14 Math-Quiz pairs).
+Each policy is evaluated on variants of its
+own training quiz dataset; a missing Q5
+heading counts as zero tokens.
+Changing difficulty at a fixed position.We compare
+pairs of quizzes with the same four medium-difficulty
+questions in positions 1–4 and an easy or a hard ques-
+tion at position 5. We do not reuse questions across
+pairs. The available 91 GSM8K and 59 MATH-500
+medium questions therefore yield 22 and 14 pairs, re-
+spectively (Appendix B). For GSM8K-Quiz variants,
+PPO-Quiz uses an average of 80.8 tokens for the easy
+final question and 97.3 for the hard one. For Math-
+Quiz variants, the corresponding </blockquote></details></li><li><strong>Contribution clarity — pages 8–9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>averages are 106.7 and
+189.1 tokens (Figure 3). We identify the Q5 section
+by its heading and assign zero tokens when the head-
+ing is missing, so every quiz contributes to the average.
+The Q5 heading is detected in 21 of 22 GSM8K-Quiz
+responses and 13 of 14 Math-Quiz responses in each
+condition. The longer responses to hard final questions
+support difficulty-sensitive allocation with the preced-
+ing questions and final position held fixed. The easy
+and hard versions use different final questions, so the
+comparison reflects differences in content as well as
+difficulty.
+8
+Published as a conference paper at ICLR 2027
+Alternating difficulty across positions.Hard questions also receive more tokens in both easy–
+hard–easy–hard–easy and hard–easy–hard–easy–hard packs on both datasets. Appendix B reports
+these results alongside all-easy/all-hard quizzes. Table B.5 in Appendix B also compares </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>at the same position and only the questions around it change.
+We use shared response budgets of 512 tokens for GSM8K and 1,024 for MATH-500, so that the
+questions compete more for tokens. Table 4 shows that mixing has little effect on PPO-Quiz, while
+accuracy drops more for the base model and PPO-Single, especially on MATH-500. Appendix B
+gives the details.
+Dataset Policy Separate (%) Mixed (%) Change (pp)
+GSM8K Base model 36.76 34.51−2.25
+PPO-Single 37.50 35.88−1.62
+PPO-Quiz 68.74 69.19+0.45
+MATH-500 Base model 45.96 33.76−12.20
+PPO-Single 44.85 32.11−12.75
+PPO-Quiz 57.99 56.52−1.47
+Table 4: Accuracy when short and long questions are kept in separate quizzes or mixed. Results for
+trained policies are averaged over training seeds 42, 123, and 456.
+Together, these controlled evaluations support difficulty-sensitive allocation beyond a fixed position-
+only pattern.</blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Varying the shared response budget.We evaluate PPO-Single, PPO-Quiz, and LP-0.3 on GSM8K-
+Quiz with shared response budgets of 256, 512, 1,024, and 2,048 tokens, keeping each policy&#x27;s
+checkpoint fixed across budgets (Figure 4). At a shared response budget of 512 tokens, PPO-Quiz
+reaches 69.66% quiz accuracy, compared with 36.43% for PPO-Single and 44.26% for LP-0.3. From
+512 to 2,048 tokens, PPO-Quiz maintains about 70–71% accuracy while using 423–446 tokens per
+quiz. At 1,024 and 2,048 tokens, LP-0.3 achieves higher accuracy than PPO-Quiz but uses more
+tokens. Appendix E reports the full results.
+Varying quiz size.We train PPO-Quiz on variants of GSM8K-Quiz containing two, three, or five
+questions per quiz and test it on variants with two, three, five, or ten questions per quiz. With a
+shared response budget of 1,024 tokens, the model trained on three-question quizzes achieves </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Our goal is efficient reasoning. We ask whether a model can answer more questions correctly
+within the same response budget or maintain its accuracy while using fewer tokens. Under a shared
+response budget, spending more tokens on one question leaves fewer for the others. The correctness
+reward therefore encourages efficient use of the available tokens. Our results support this training
+environment as a way to reduce token use while retaining similar accuracy in many comparisons. The
+resulting responses also remain sensitive to difficulty. Experiments controlling question position show
+that quiz-trained PPO policies use more tokens on harder questions, although they do not isolate how
+much of the quiz performance under a shared response budget is caused by changes in allocation. The
+comparison with explicit length controls shows that the resulting accuracy–length trade-off depends
+on </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the evaluation budget and task.
+Model scale.Our experiments cover Qwen2.5-Math-1.5B-Instruct, DeepSeek-R1-Distill-Qwen-
+1.5B, and Llama-3.2-3B-Instruct, extending the evaluation across model variants up to 3B parameters.
+Results for DeepSeek and Llama are reported in Appendix H (quiz evaluation) and Appendix J (single-
+question evaluation). We have not evaluated 8B, 16B, 32B, or larger models. Whether training with a
+shared response budget yields similar benefits as model capacity increases remains an open question.
+Task scope.The experiments focus on mathematical reasoning with automatically verifiable final
+answers. Applying the approach to code generation, planning, or open-ended tasks would require
+suitable correctness signals and a choice of which tasks should use a shared response budget. Transfer
+to these domains remains untested.
+Measuring efficiency.We measure inference </blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>For quiz responses, we identify &quot;Question i&quot;, &quot;Qi&quot;, or &quot;Q.i&quot; headings in question order and score the
+text between them using math-verify. We first check the last boxed answer, with a numeric fallback
+for plain-number references, and check unboxed text when no complete boxed answer is available.
+Missing headings do not invalidate earlier answers. When the text between two detected headings
+covers several questions, we assign boxed answers in question order if their count matches the number
+of questions. Otherwise, we score only the question named by the first heading, using the text up to
+its first box if one is present; the final segment uses its last boxed answer. If no headings are found,
+we match answers by position only when the response contains exactly n boxes. Answers that cannot
+be assigned to a question or verified receive no credit.
+For Qwen cross-dataset single-question </blockquote></details></li><li><strong>Contribution clarity — pages 15–16</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>quizzes
+with each evaluated model held fixed. Different rates of missing headings mean that the policies&#x27;
+fitted samples differ; the slopes are not a paired estimate of the effect of training.
+Position-controlled slopes.Table B.1 reports the fitted slopes and segment counts. PPO-Quiz
+has positive hardness slopes on both quiz variants, with 95% quiz-clustered confidence intervals
+excluding zero. It therefore uses more tokens for harder questions even after accounting for their
+15
+Published as a conference paper at ICLR 2027
+position, showing difficulty-sensitive allocation in its shorter responses (Section 4.4). The base model
+also has positive slopes; its responses are longer, and its fitted sample differs, so the two rows describe
+each policy separately.
+Quiz variant Policy Segments Hardness slope 95% CI
+GSM8K-Quiz Base model 1,146 51.51[24.63,78.39]
+PPO-Quiz 1,208 </blockquote></details></li><li><strong>Contribution clarity — pages 18–19</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>with differences of −0.45 and +1.21 percentage points, respectively
+(Table C.1).
+Policy Accuracy (%) Mean tokens∆tokens 95% CI
+Base model 84.61 306.29 — —
+PPO-Single 85.52 296.85−9.44 [−12.78,−6.30]
+PPO-Quiz 85.06 268.92−37.38 [−41.63,−33.22]
+GRPO-Single 85.44 296.86−9.43 [−13.26,−5.64]
+GRPO-Quiz 86.66 267.12−39.17 [−43.25,−35.31]
+Table C.1: Single-question evaluation on GSM8K for training seed 42. Tokens are the mean per
+response. Differences are policy minus the base model; negative values indicate shorter responses.
+Confidence intervals are paired bootstrap intervals over test questions, not across training seeds.
+Cross-dataset single-question transfer.Table 2 extends this comparison to four training–test pairs:
+policies with GSM8K as their training question source on MATH-500 and SV AMP, and those with
+18
+Published as a conference paper at ICLR 2027
+MATH12K as their source on GSM8K </blockquote></details></li><li><strong>Contribution clarity — page 19</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>report accuracy per question and count all
+generated tokens per quiz. For PPO and GRPO, we report the mean and sample standard deviation
+across training seeds 42, 123, and 456. We evaluate the base model once on each test dataset.
+Quiz-trained models use fewer tokens on average than single-trained models in every comparison
+(Table D.1), while matching or exceeding their mean accuracy when transferring between GSM8K-
+Quiz and Math-Quiz. On SV AMP-Quiz, PPO with GSM8K as its training question source uses about
+55% fewer tokens with similar mean accuracy (1.0 percentage point lower). GRPO uses 54% fewer
+tokens but has 4.5 points lower mean accuracy. With MATH12K as the source, PPO uses 35% fewer
+tokens with similar mean accuracy (1.67 points lower). GRPO uses 29% fewer tokens with 2.50
+points higher mean accuracy. All changes compare the reported means.
+(a) Training question source: </blockquote></details></li><li><strong>Contribution clarity — page 23</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>H ADDITIONAL MODELS
+We also test PPO training on GSM8K-Quiz with DeepSeek-R1-Distill-Qwen-1.5B (DeepSeek-distill)
+and Llama-3.2-3B-Instruct. Table H.1 compares each quiz-trained model with its base model. For
+DeepSeek, we also compare against PPO-Single and PPO-Single with LP-0.3, trained on individual
+GSM8K questions. All models answer GSM8K-Quiz test examples using greedy decoding, with a
+shared response budget of 1,024 tokens per quiz. Accuracy is measured per question, and response
+length counts all tokens generated for the quiz.
+Compared with the base model, PPO-Quiz reduces DeepSeek token use by about 57%, with mean
+accuracy 7.9 percentage points higher. For Llama, token use falls by about 52% with similar observed
+accuracy (1.7 percentage points higher). On DeepSeek, PPO-Quiz also generates shorter responses
+than PPO-Single and LP-0.3 without reducing mean quiz accuracy. Appendix </blockquote></details></li><li><strong>Contribution clarity — page 28</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>K QUIZ RESULTS BY TRAINING SEED
+Tables K.1 and K.2 give the results for each training seed used in Table 1. We compute the mean and
+sample standard deviation across seeds before rounding. The base model has no additional training,
+so it has a single result.
+Method Seed 42 Seed 123 Seed 456 Mean±SD
+Base model 68.06 / 924.1 —
+PPO-Single 67.98 / 882.2 71.33 / 925.0 72.32 / 907.370.54±2.27/904.8±21.5
+PPO-Quiz 71.25 / 437.0 71.33 / 474.8 73.61 / 463.672.07±1.34/458.5±19.4
+PPO-Single + LP-0.5 73.92 / 737.1 65.93 / 605.4 65.10 / 610.568.31±4.87/651.0±74.6
+PPO-Single + L1-exact 69.81 / 937.0 70.19 / 917.4 71.25 / 901.070.42±0.75/918.4±18.1
+PPO-Single + L1-max 76.65 / 776.7 75.29 / 654.0 70.11 / 617.474.02±3.45/682.7±83.4
+GRPO-Single 70.19 / 948.4 70.57 / 935.5 73.16 / 909.071.31±1.61/931.0±20.1
+GRPO-Quiz 75.13 / 500.6 74.98 / 534.3 73.69 / 492.274.60±0.79/509.0±22.3
+Table K.1: GSM8K-Quiz </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +477,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>
@@ -98,7 +493,7 @@
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Provenance</p>
-            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-12-18</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-21 11:18:17</li><li>Last seen by Paper Scout: 2026-12-21 11:18:17</li></ul>
+            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-12-18</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-21 11:18:17</li><li>Last seen by Paper Scout: 2026-12-22 04:10:14</li></ul>
             <ul><li>arXiv: 2612.29871</li><li>arXiv IDs: 2612.29871</li></ul>
           </section>
           <section class="detail-panel">

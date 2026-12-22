@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>Learning from What Users Do Not Say: Self-Evolving Assistants by Internalizing Latent Thoughts</h1>
           <p class="hero-copy">Jiawei Chen, Ruotong Pan, Boxi Cao, Yunfei Zhang, Lingdi Kong, Wenwu Ou, Xianpei Han, Le Sun, Xiangyu Wu, Hongyu Lin</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,321 @@
             <p>Large language models (LLMs) are increasingly used as interactive assistants, yet their ability to understand users remains limited by partial observability: user utterances often reveal only incomplete information about the underlying intents, preferences, and concerns. In this paper, we study whether such latent u...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The study presents an original and well-scoped method to internalize latent user state reasoning into interactive models. The experimental design includes rigorous controls (SFT and OPD without privileged information, shuffled thoughts), multiple model scales, multi-seed reliability analysis, and independent evaluations corroborating the headline outcomes.</p>
+      <p>The authors acknowledge that simulated thoughts remain approximations of complex human cognition, evaluations are focused on two domains and specific model architectures, and further research is needed for longer-horizon interactions.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-22T04:35:16.103846+00:00.</p>
+        <p>Coverage: 74954 of 74954 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Large language models (LLMs) are increasingly used as interactive assistants,
+yet their ability to understand users remains limited by partial observability: user
+utterances often reveal only incomplete information about the underlying intents,
+preferences, and concerns. In this paper, we study whether such latent user infor-
+mation can serve as privileged supervision during training and be internalized into
+the assistant for real-world interactions. We propose OASIS, a three-stage frame-
+work that learns from latent user thoughts without relying on a stronger teacher
+model. OASIS first uses user simulators to expose latent user states for supervised
+cold-start training, and then performs on-policy asymmetric self-distillation, where
+the same assistant learns from the information gap between a privileged view
+with latent thoughts and an observable view with dialogue only. Experiments </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>actually determine a suitable recommendation: a limited budget, sensitive skin,
+and a preference for practicality, remain unstated. An assistant that relies only on surface cues may
+therefore recommend a premium product, whereas accounting for these hidden constraints leads to a
+fundamentally different response strategy. We refer to such unexpressed user-side information as
+latent user thoughts. Without effectively accounting for these latent states, assistants may fail to
+anticipate user needs or correct an interaction when it deviates from the user&#x27;s true objective. This
+raises a central challenge:how can we train assistants to benefit from user information that
+matters for interaction but is not directly observable at deployment?
+Building on the above insights, we proposeOASIS(On-policyAsymmetricSelf-distillation of
+ImplicitStates), a three-stage framework that uses latent user </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>thoughts as training-time privileged
+information and internalizes their benefits into the assistant itself. As depicted in Figure 2, our
+approach consists of three key components. First, we introduce reasoning-capable user simulators
+to make user thoughts accessible during training. By using their chain-of-thought generation, the
+simulators produce a latent thought before each user utterance, providing a natural source of user
+privileged information. For general assistance, we train a user simulator on ThoughtTrace, which
+contains real users&#x27; self-reported thoughts alongside conversations on diverse everyday tasks. For
+commercial customer service, we adopt a user simulator trained on real user–agent interaction logs
+from industrial scenarios (Chen et al., 2026a), which similarly generates an implicit user thought
+before producing an utterance. These simulators allow us to construct </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>multi-turn trajectories in
+which the assistant can access both observable utterances and their underlying latent user states
+during training. Second, we use these trajectories for supervised fine-tuning, providing a cold
+start that teaches the assistant to associate conversational evidence with latent user needs and more
+appropriate response strategies. Third, because offline SFT trajectories cannot fully capture the
+state distribution induced by the evolving assistant itself, we further introduce on-policy asymmetric
+self-distillation. The deployment view interacts using only observable dialogue, while a privileged
+view of thesame assistantadditionally observes latent user thoughts at the resulting on-policy states
+and provides supervision to the deployment view. The resulting asymmetry comes from information
+rather than model capacity: OASIS requires no stronger external teacher, and </blockquote></details></li><li><strong>Contribution clarity — pages 2–3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>continuously transfers
+user understanding available under privileged information into a policy that must operate without it.
+We evaluate OASIS in two complementary settings: open-ended general assistance on WildBench (Lin
+et al., 2025) and goal-oriented commercial customer service on DianJin-CSC (Zhu et al., 2026), using
+2
+Published as a conference paper at ICLR 2027
+(1) UserSimulator (2)SupervisedColdStart (3) On-policySelf-distillation
+Tur n1
+Consistently Higher User Satisfaction self-distillationlossteacher guidance via privileged view
+I&#x27;m looking for a running shoe.
+Ineedsomethingcomfortable
+forlongrunsandunder$80.
+Tur n2
+Doyou have lighter options?
+I preferaminimalistdesign
+andgoodcushioning.
+Tur n3
+I also don&#x27;t want anything flashy.
+I want something versatile
+fordaily wear, not just for
+racingactivity.
+ATraining trajectoryfromsimulator
+Assistant
+model
+DialogueSetting
+Dialogue </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>response
+strategies through supervised fine-tuning.(3) On-policy Asymmetric Self-distillation: the same
+assistant interacts on-policy under an observable view with dialogue only and a privileged view
+additionally containing latent user thoughts from user simulator. The privileged policy then guides
+the observable policy through token-level self-distillation, enabling the assistant to further internalize
+user-side information without an external teacher model.
+both Qwen3-4B and Qwen3-8B. OASIS consistently improves assistant performance across model
+scales and evaluation protocols. Latent-thought SFT provides substantial gains over the corresponding
+base models, while on-policy asymmetric self-distillation further improves the SFT initialization
+by up to 52.4% on WildBench and 22% in response-strategy accuracy on DianJin-CSC. These
+improvements are consistent across two independent </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>WildBench judges and under both reference-
+context and the stricter generated-context evaluation on DianJin-CSC. Importantly, all privileged
+information is removed at evaluation time: the resulting assistant requires neither latent thoughts,
+user simulators, nor additional teacher models, demonstrating that user privileged information can be
+effectively internalized into the assistant&#x27;s own capabilities.
+The major contributions of this paper are summarized as follows:
+• We introduce a new perspective on assistant self-evolution by treating latent user thoughts as
+training privileged information. By leveraging reasoning-capable user simulators, we expose
+user-side information that is unavailable in ordinary human–assistant interaction and use it to
+improve the assistant rather than merely simulate the user.
+• We propose OASIS, a three-stage framework that combines latent-thought SFT with </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>on-policy
+asymmetric self-distillation. The same assistant operates under privileged and deployment views,
+allowing user-side information to be progressively transferred through information asymmetry
+without relying on a stronger external teacher.
+• We systematically validate OASIS across open-ended assistance and commercial customer
+service. Experiments across model scales and evaluation settings show substantial gains from
+latent-thought supervision and consistent further improvements from on-policy self-distillation,
+all while requiring only standard dialogue context at deployment.</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>be factorized as
+pϕ(zt,u t |g,h t−1) =p ϕ(zt |g,h t−1)p ϕ(ut |g,h t−1,z t).
+This formulation makes the otherwise hidden user reasoning accessible during training while preserv-
+ingu t as the only user-side observation available in real deployment.
+We define two information views of the same assistant. Let z≤t = (z 1,. . .,zt) denote the latent-
+thought history associated with the conversation. The deployment view observes only the dialogue,
+πDθ (yt |h t) =p θ(yt |h t), while the privileged view additionally receives the latent user thoughts,
+πPθ (yt |h t,z ≤t) =p θ(yt |h t,z ≤t). Here, yt denotes the assistant completion, including its internal
+reasoning and final response. In practice, we encourage the assistant to first identify the user&#x27;s current
+blocker or latent need, then determine an appropriate response strategy, and produce the answer.
+The central objective of OASIS is to </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Although the latent-thought simulator makes privileged user information available, directly per-
+forming on-policy optimization from the base assistant can be unstable: the initial policy may visit
+low-quality interaction states and may not yet know how to exploit the additional user-side informa-
+tion. Follow the prior experience (Guo et al., 2025), we establish an initialization through privileged
+trajectory generation. Specifically, let θ0 denote the parameters of the assistant backbone before
+OASIS training. At each interaction state, we provide the same assistant with both the observable
+history ht and latent user thoughts z≤t. The privileged assistant identifies the user&#x27;s current blocker or
+need, selects an appropriate response strategy, and generates the response:y+t ∼π Pθ0 (· |ht,z ≤t). Thegenerated response is then returned to the user simulator, which produces the next latent </blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>thought and
+4
+Published as a conference paper at ICLR 2027
+utterance. In this way, the assistant and simulator interact for multiple turns to form a complete tra-
+jectory τ. Importantly, no stronger teacher model is introduced in this process. The target-generating
+policy uses exactly the same assistant backbone that will subsequently be trained and its advantage
+comes solely from privileged access to the user&#x27;s hidden state. We retain high-quality trajectories for
+which the simulated interaction reaches a satisfactory final state, yielding a filtered trajectory set T +.
+From these trajectories, we construct the training dataset DSFT ={(h t,y +t )|τ∈ T +}. The latent
+thought is used to produce the privileged target but is removed from the deployment input, forcing
+the assistant model to reproduce the resulting user-aware reasoning.
+LSFT(θ) =−E (h,y+)∼DSFT
+⎡
+⎣ 1
+|y+|
+|y+|∑︂
+n=1
+logπ Dθ </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Although privileged SFT provides a strong initialization, it relies on a fixed set of offline trajectories
+and cannot fully cover the interaction states induced by the evolving assistant. We apply on-policy
+distillation (OPD), which trains the student on trajectories generated by its own policy using supervi-
+sion from a frozen reference model. OASIS introduces asymmetric self-distillation: the privileged
+reference view additionally receives latent user thoughts, while the student continues to observe only
+dialogue. The student policy πθ is initialized from the SFT checkpoint, while a frozen reference
+policy πref is initialized from the same checkpoint. The student interacts with the user simulator using
+only observable dialogue, thereby generating on-policy multi-turn trajectories. For an interaction
+state (ht,z ≤t) and a student-sampled response ˆyt ∼π θ(· |ht), we evaluate each </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>sampled token with
+the frozen reference model under two information views:
+ℓDt,n = logπ ref (ˆyt,n |h t, ˆyt,&lt;n),ℓ Pt,n = logπ ref (ˆyt,n |h t,z ≤t, ˆyt,&lt;n).
+Since the two views share identical model parameters and token prefixes, their difference isolates the
+contribution of privileged user information. We define the token-level privileged-information gain as
+∆t,n =ℓ Pt,n −ℓ Dt,n. A positive ∆t,n indicates that access to latent user thoughts makes the sampled
+behavior more compatible with the reference policy, while a negative value indicates the opposite. We
+convert this information gain into a detached policy-gradient advantage. Let mt,n indicate whether a
+valid latent thought is available for the target token. The training objective is
+LPI(θ) =−E τ∼π θ,Uϕ
+[︄
+1
+Nvalid
+∑︂
+t,n
+sg(mt,n∆t,n) logπ θ(ˆyt,n |h t, ˆyt,&lt;n)
+]︄
+.
+This reinforces on-policy behaviors that become more likely under </blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>privileged user information and
+suppresses those that become less likely, while the trainable student itself never observes the latent
+thoughts. To control policy drift, we additionally regularize the student towards the observable-view
+frozen reference using the low-variance KL estimator. Let δt,n =ℓ Dt,n −logπ θ(ˆyt,n |h t, ˆyt,&lt;n) and
+ˆ︁DL VKL(t,n) = exp(δ t,n)−δ t,n −1. The final objective is
+LOASIS(θ) =L PI(θ) +βE τ∼π θ,Uϕ
+[︄
+1
+N
+∑︂
+t,n
+ˆ︁DL VKL(t,n)
+]︄
+.
+5
+Published as a conference paper at ICLR 2027
+Model Creative Planning Math / Data Info / Advice Coding / Debug Raw Score WB Score
+Qwen3-8B -15.45 / 12.30 -19.01 / 8.64 -25.48 / 3.97 -14.75 / 12.57 -29.53 / -4.62 4.02 / 5.41 -19.51 / 8.18
++ OPD -13.70 / 28.99 -17.13 / 23.98 -22.70 / 16.43 -13.32 / 25.40 -31.51 / 6.13 4.10 / 6.10 -17.91 / 22.01
++ OASIS-SFT 29.66 / 50.80 26.43 / 46.64 21.90 / 41.03 26.78 / 48.47 17.92 / 32.83 6.23 / </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>7.28 24.71 / 45.53
++OASIS 38.14 / 58.40 41.05 / 56.35 33.81 / 52.38 40.45 / 56.14 37.45 / 46.51 6.88 / 7.73 37.66 / 54.67
+Qwen3-4B -22.17 / 5.84 -23.35 / 3.32 -28.57 / 0.16 -16.29 / 9.55 -33.49 / -9.91 3.83 / 5.16 -23.48 / 3.20
++ OPD -16.64 / 10.39 -20.12 / 6.01 -24.92 / 2.30 -13.96 / 11.58 -33.40 / -7.55 3.97 / 5.29 -20.62 / 5.84
++ OASIS-SFT 22.17 / 32.87 17.22 / 27.83 11.59 / 24.31 18.71 / 28.02 3.02 / 15.86 5.78 / 6.37 15.55 / 27.40
++OASIS 25.87 / 45.48 19.04 / 39.10 14.44 / 32.94 21.14 / 40.30 7.92 / 23.02 5.91 / 6.90 18.28 / 38.01
+Table 1: Results on general-task benchmark WildBench. Scores are evaluated by GPT-OSS-120B
+(left) and Qwen3-235B (right), respectively. Across both Qwen3-8B and Qwen3-4B, latent-thought-
+aware SFT yields substantial improvements over the base model and applying OPD alone. Building
+on this initialization, our on-policy asymmetric self-distillation further </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>For general assistance, we evaluate on WildBench (Lin et al., 2025), a challenging benchmark
+constructed from real-world user queries. The task is open-ended response generation: given a
+user query, together with conversation history when available, the assistant must generate a helpful
+response that satisfies the user&#x27;s intent and task-specific requirements. The benchmark covers diverse
+scenarios, including creative writing, planning, math and data analysis, information seeking, and
+coding and debugging. Following its evaluation protocol, we report category-level scores and the
+final WB Score. To reduce evaluator bias, we independently evaluate each model with GPT-OSS-
+120B (Agarwal et al., 2025) and Qwen3-235B (Yang et al., 2025) as judges. For each judge, we
+average the 1–10 ratings across all evaluation samples to obtain Raw Score and compute WB
+Score=(Raw Score-5)×20, consistent </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>For open-ended assistance, we train a reasoning-capable user simulator on about 10K thought-
+annotated examples from ThoughtTrace (Jin et al., 2026), whose thought annotations are collected
+from real users during human–AI interactions. At each turn, the simulator first generates an implicit
+user thought and then produces the observable utterance. These thoughts capture user privileged
+information that may remain unspoken in the dialogue, such as the current blocker, latent preference,
+concern, or unmet need. We train the simulator based on Qwen3-8B with supervised fine-tuning
+using LLaMA-Factory (Zheng et al., 2024). More details are provided in Appendix A. We further
+evaluate the faithfulness of the generated latent thoughts against held-out human-reported thoughts.
+As shown in Table 2, the trained simulator improves over the original backbone, indicating that its
+6</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>resulting SFT checkpoint and performs on-policy
+asymmetric self-distillation as described in Section 2. Training and evaluation are conducted on
+NVIDIA A800 GPUs, with inference accelerated using vLLM (Kwon et al., 2023). Additional
+implementation details are provided in Appendix A.3.
+Model Plaus. Cons. Align.≥4 (%)
+Qwen3-8B 3.72 3.86 3.41 69.2
+User Simulator 4.31 4.39 3.96 86.8
+Table 2: Faithfulness evaluation of latent thoughts
+generated by the general-domain user simulator.
+We further validate whether the latent thoughts
+exposed by our user simulators provide reason-
+able traces for users&#x27; underlying states. In the
+general domain, we evaluate the simulator on 500
+turns from held-out ThoughtTrace users, using
+the self-reported thoughts as human references.
+Three annotators with master&#x27;s degrees in engi-
+neering independently evaluate each generated thought. To reduce reference-induced </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>bias, annotators
+first assess plausibility (Plaus., whether the thought represents a plausible human internal state)
+and context consistency (Cons., whether it is consistent with the preceding dialogue) based only on
+the preceding dialogue, and are then shown the human reported thought to evaluate human-thought
+alignment (Align., whether it captures the key intentions, concerns, and constraints in the real user&#x27;s
+reported thought). All dimensions use a five-point rating scale (1–5), where a score of 4 indicates
+substantial satisfaction of the criterion. We report ≥4 (%), defined as the proportion of turns whose
+average rating across the three dimensions and three annotators is at least 4. As shown in Table 2,
+simulator training consistently improves all three dimensions over the original backbone, indicating
+that the generated thoughts better capture plausible and grounded latent user </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Results in Tables 1 and 3 show OASIS&#x27;s superior performance across different scenarios.
+OASIS consistently improves assistant performance across domains, model scales, and evalua-
+tion protocols.The full OASIS model achieves the strongest overall performance for both Qwen3
+models across the two benchmarks. On WildBench, the improvements are consistently observed
+under two independent judges and span diverse task categories. On DianJin-CSC, OASIS improves
+not only response-generation quality but also response-strategy accuracy under both evaluation
+settings. These gains suggest that learning from latent user states benefits both open-ended assistance
+and goal-oriented interaction, rather than being specific to a particular task format or evaluator.
+Latent user thoughts provide the primary supervision signal for improving user-aware behavior.
+Across both domains, the cold start stage </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>B-2 B-4 R-L BS BR ACC B-2 B-4 R-L BS BR ACC
+Qwen3-8B 7.94 2.10 19.66 68.17 53.23 15.59 6.90 1.57 18.89 67.46 52.58 13.11
++ OPD 9.02 2.95 21.59 68.65 53.39 17.70 7.79 2.39 20.51 67.72 52.53 15.41
++ OASIS-SFT 10.96 4.02 22.58 69.36 53.52 33.71 9.00 3.16 21.66 68.99 54.49 33.72
++OASIS 11.97 5.12 25.65 72.34 54.58 37.92 10.07 4.21 23.24 70.02 58.32 39.45
+Qwen3-4B 6.97 1.76 17.60 66.48 50.16 15.20 5.86 1.37 16.55 65.83 49.85 14.99
++ OPD 7.64 2.20 19.03 67.12 50.74 19.13 6.77 1.86 18.55 66.73 50.84 20.44
++ OASIS-SFT 10.29 3.64 21.03 68.82 52.03 25.99 8.69 3.01 20.84 69.10 54.62 29.33
++OASIS 11.31 4.28 22.65 69.29 52.72 31.24 9.82 3.69 22.91 69.67 55.01 35.78
+Table 3: Results on the commercial customer-service benchmark DianJin-CSC under reference-
+context and generated-context evaluation. Latent-thought supervision consistently improves perfor-
+mance across both model scales, while the full </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>OASIS framework further achieves the strongest
+results under both settings. The gains remain evident even in the stricter generated-context evaluation,
+indicating better policy quality and more robust multi-turn interaction in commercial scenarios.
+with clear gains under generated-context evaluation on DianJin-CSC. Since this setting exposes the
+model to histories induced by its own responses, the stronger improvement suggests that on-policy
+training better complements offline SFT under policy-induced distribution shifts.
+Human Evaluation of Assistant.To evaluate the assistant&#x27;s effectiveness in real-world conversa-
+tions, we conduct a human evaluation on 200 held-out real-user dialogues from ThoughtTrace. Three
+independent annotators, each with a master&#x27;s degree in engineering, evaluate assistant responses using
+users&#x27; self-reported thoughts as references, while the assistants observe </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>only the dialogue history. We
+consider four dimensions: Constraint Alignment, Need Satisfaction, Assumption Grounding, and
+Clarification Appropriateness. As shown in Table 4, OASIS improves the overall human evaluation
+score from 61.1 to 79.9, outperforming both the original Qwen3-8B and OASIS-SFT (73.6). These
+results provide direct human evidence that OASIS better addresses real users&#x27; underlying needs and
+constraints, while reducing unsupported assumptions about user preferences. More details about
+human evaluation are provided in Appendix A.6.
+Model Constraint Align. Need Satis. Assumpt Ground. Clarification Overall
+Qwen3-8B 57.2 58.8 75.9 52.6 61.1
++ OASIS-SFT 70.1 72.0 83.7 68.4 73.6
++OASIS 76.8 78.1 87.3 77.3 79.9
+Table 4: Real-user need understanding evaluation on held-out ThoughtTrace conversations. All
+metrics are reported on a 0–100 scale, with higher scores indicating better </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Model WB Score
+Qwen3-8B -19.51
++ SFT w/o Privileged -17.50 (↑2.0)
++ SFT (Ours) 24.71 (↑44.2)
++ OPD w/o Privileged 24.98 (↑44.5)
++ OPD (Ours)37.66 (↑57.2)
+Qwen3-4B -23.48
++ SFT w/o Privileged -20.41 (↑3.1)
++ SFT (Ours) 15.55 (↑39.0)
++ OPD w/o Privileged 15.71 (↑39.2)
++ OPD (Ours)18.28 (↑41.8)
+Table 5: Ablation results on WildBench. Per-
+centages indicate gains over the correspond-
+ing base model.
+Source of performance gains.Do the gains come
+from latent user thoughts or simply additional train-
+ing? We construct two controlled variants to isolate
+the source of improvement in each stage of OASIS.
+First, for the SFT stage, we replace our privileged tra-
+jectories with approximately the same amount of stan-
+dard multi-turn dialogue data sampled from WildChat,
+while keeping the backbone and training procedure
+unchanged. This control preserves the effect of ad-
+ditional supervised </blockquote></details></li><li><strong>Contribution clarity — pages 8–9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>optimization while removing the
+latent-state supervision that distinguishes OASIS-SFT.
+8
+Published as a conference paper at ICLR 2027
+As shown in Table 5, standard dialogue SFT provides little improvement and substantially under-
+performs OASIS-SFT for both model scales. The consistent gap indicates that simply exposing the
+model to more multi-turn dialogue is insufficient to reproduce the gains of our method. Instead, the
+improvement is closely associated with supervision derived from user-side latent thoughts, which
+provides training signals beyond those available in ordinary dialogue trajectories.
+Second, we remove the information asymmetry from the OPD stage by providing the frozen reference
+model with exactly the same observable context in both views, while otherwise retaining the same
+on-policy training procedure. Without latent thoughts, this additional training brings only </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>suggest that user simulators can serve not only as environments for evaluation
+or data generation, but also as a source of privileged supervision for developing assistants that better
+account for users&#x27; implicit needs. We hope OASIS will inspire future work on leveraging user-side
+privileged information to build assistants that better understand and adapt to users&#x27; evolving latent
+needs.
+Limitations.Although our faithfulness evaluation shows agreement between simulated and human-
+reported thoughts, such thoughts remain proxies for users&#x27; underlying states and may not fully capture
+the complexity or ambiguity of real human cognition. In addition, our experiments focus on two
+interaction domains and Qwen3 series backbones, leaving broader validation across model families,
+domains, and longer-horizon interactions in the future. Future work could explore more ways of
+obtaining such </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +387,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>
@@ -98,7 +403,7 @@
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Provenance</p>
-            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-12-18</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-21 11:18:03</li><li>Last seen by Paper Scout: 2026-12-21 11:21:22</li></ul>
+            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-12-18</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-21 11:18:03</li><li>Last seen by Paper Scout: 2026-12-22 04:12:22</li></ul>
             <ul><li>arXiv: 2612.30186</li><li>arXiv IDs: 2612.30186</li></ul>
           </section>
           <section class="detail-panel">

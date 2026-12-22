@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>SkillZip Pro Max: Bridging the Last Gap from Skill Compression to Real Billing Cost Savings for Self-Evolving Agents</h1>
           <p class="hero-copy">Xiaofan Bai, Shixin Li, Chao Liu, Hongqiang Lin, Di Wu, Mingli Song, Xuan Jin, Xiaojing Ma, Xipeng Cao, Yuhong Li</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,833 @@
             <p>Self-evolving agents accumulate lessons and exceptions in reusable skills. SkillZip compresses repeated instructions within a skill, and SkillZip Pro extends this approach to progressively loaded file bundles while preserving loading paths and public entries. However, fewer tokens do not always mean less real billin...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The paper provides a well-defined theoretical and practical solution to the gap between token compression and serving cache economics. The experimental methodology isolates each mechanism cleanly via ablations, includes both simulation replays and live model API runs, and satisfies all quality criteria.</p>
+      <p>The authors acknowledge that additional gains require shared instruction structure across routes and discounted cache hits, collapsing to token-only selection when caching is disabled, fully unshared, or priced uniformly.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-22T04:38:04.931831+00:00.</p>
+        <p>Coverage: 133054 of 133054 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>SkillZip Pro Max: Bridging the Last Gap from Skill Compression
+to Real Billing Cost Savings for Self-Evolving Agents
+Xiaofan Bai1, Shixin Li 1,2, Chao Liu 1, Hongqiang Lin 1,3, Di Wu 1, Mingli Song 3,
+Xuan Jin1,†, Xiaojing Ma 2, Xipeng Cao 1, Yuhong Li 1
+1Alibaba Group 2Huazhong University of Science and Technology 3Zhejiang University
+baixiaofan.bxf@alibaba-inc.com
+†Project leader
+Abstract—Self-evolving agents accumulate lessons and excep-
+tions in reusable skills. SkillZip compresses repeated instructions
+within a skill, and SkillZip Pro extends this approach to
+progressively loaded file bundles while preserving loading paths
+and public entries. However, fewer tokens do not always mean
+less real billing cost. To turn these token reductions into serving-
+cost savings, a compiler must also preserve input that the
+inference cache can reuse. We introduceSkillZip Pro Max,
+which extends </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>SkillZip Pro by accounting for cache reuse
+when choosing how to compress and organize skill files. For
+each option that preserves the skill&#x27;s requirements, it tokenizes
+complete requests and calculates the total cost of building the files
+and processing their inputs, charging cached and uncached tokens
+separately. Instructions shared by private branches are moved to
+a common prefix, allowing requests that use different branches
+to reuse cached computation. For continual compression, as
+skills evolve, updates are applied immediately to the skills. The
+system recompresses these files only when the expected savings
+on future requests outweigh the cost of recompression and the
+extra cost of processing previously cached tokens again.
+In our comprehensive experimental evaluation, SkillZip Pro Max
+consistently costs less than existing skill compression methods in
+all settings with shared </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>prefixes and discounted hits. When cached
+input costs one tenth of new input, it saves 23% on average over
+token-only compression. On a six-route triage library, it reduces
+warm cost by 44% and tariff-priced input cost by 17% relative
+to SkillZip Pro. External-cache evaluations reduce weighted cost
+by 45–60% relative to SkillZip Pro, and the compressed skills
+achieve comparable task performance on three benchmarks with
+6–24% fewer input tokens during real API experiments. On a
+production content audit skill&#x27;s reconstructed update windows,
+cost is 24% lower than SkillZip Pro rebuilds with comparable
+and even slightly better performance than the uncompressed one.
+Available at:https://github.com/yutou520131/SkillZip-Pro-Max
+I. Introduction
+A reusable agent skill usually contains a root file that selects
+a procedure, reference files that provide details when needed,
+and public subskills </blockquote></details></li><li><strong>Contribution clarity — pages 1–2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>cost therefore requires considering both
+arXiv:2612.28833v1  [cs.AI]  17 Dec 2026
+the tokens removed and the cache reuse retained. Removing
+uncached branch text saves its full input price on each request.
+SkillZip Pro&#x27;s main study reports 19.7% fewer deployed
+tokens and 14.3% fewer loaded-path tokens on 102 paired
+tasks, with task success comparable to the uncompressed
+source (Section VI-H). These measurements quantify the text
+stored and loaded; serving cost also depends on which tokens
+reuse cached computation.
+SkillZip Pro Maxextends SkillZip Pro from token
+reduction to serving-cost selection through three components.
+Arequest ledgertokenizes complete assembled requests
+and records their cache hits through replay. Acontent-and-
+layout selectorcompares valid representations by the resulting
+cost, with a rendering step that places universally shared
+instructions in a common prefix. </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Aselective repack gate
+manages updates: it applies each source patch immediately and
+performs additional recompression when the forecast saving
+covers rebuilding and cache migration.
+Candidate selection is evaluation-free: replay determines
+each candidate&#x27;s cost from tokenized requests, the cache policy,
+and initial cache residency. Traces or scenarios supply traffic
+and worker assignments, so the same inputs reproduce the
+selection. Separate API runs measure task behavior and input-
+token savings.
+Cache-aware prompt compression and context ordering
+already account for the value of prefix reuse [4]–[6]. Skill
+bundles introduce additional structural requirements: removed
+instructions need surviving evidence, public entries need
+standalone support, and loading guards must remain intact.
+SkillZip Pro Max optimizes serving cost while satisfying these
+requirements. Our contributions are:
+• </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>An explicit serving-cost objective.We combine new-token
+cost, cached-token cost, and rebuild cost. Section IV derives
+a cost identity for comparing representations.
+• A cache-aware extension of SkillZip Pro.SkillZip Pro
+Max selects content, legal layout, and repack actions
+from a validated pool. Section V includes SkillZip Pro&#x27;s
+representation in the pool and compares all candidates on
+the same declared workload.
+• Lower serving cost across cache settings.SkillZip Pro
+Max has lower cost than every compared policy in the 72
+cache settings with shared prefixes and discounted hits. At a
+cache-to-new input price ratio of 𝜌=0.1 , it saves 23.0% on
+average over token-only compression. The triage evaluation
+gives 44% lower warm cost and 17% lower tariff-priced
+input cost relative to SkillZip Pro. External-cache evaluations
+give 45–60% lower weighted cost relative to SkillZip Pro.
+• Lower input </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Requests
+A deployment profile 𝜃 specifies tokenization, serialization,
+loader behavior, and cache policy. It also records model
+identity, cache capacity, eviction, worker assignment, and
+prices. A scenario 𝜔 supplies the initial cache state and an
+ordered stream of requests, file reads, continuations, patches,
+and cache events. Serializing and tokenizing request𝑡gives
+𝑥𝑡(𝐵;𝜃,𝜔)=Tok 𝜃(Serialize𝜃(𝐵,𝜔,𝑡)).(2)
+The cache adapter is a transition function
+(𝐻𝑡,𝑠𝑡+1)=Φ 𝜃(𝑥𝑡,𝑠𝑡,𝑒𝑡), 𝑁 𝑡 =|𝑥 𝑡|, 𝑈 𝑡 =𝑁 𝑡−𝐻𝑡.(3)
+Here𝑠𝑡 is the cache state and 𝑒𝑡 contains the relevant insertion,
+invalidation, and scheduling events. Of the 𝑁𝑡 input tokens,
+𝐻𝑡 are reused and 𝑈𝑡 are newly processed. Cache keys can
+depend on the preceding prefix, adapters, multimodal inputs,
+and salts [2], [22]. Tokenizing each complete request ensures
+that joins and delimiters are counted.
+For a resident full-block prefix cache with </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>block size 𝑏, a
+matching prefix of length ℓ yields 𝑏⌊ℓ/𝑏⌋ reusable tokens,
+subject to lookup caps and residency. Other engines and cache
+designs plug in their own transition functionΦ 𝜃.
+F. The Joint Cost Objective
+Under a linear input tariff, the lifecycle objective over a
+declared horizon of𝑀requests is
+𝐽(𝐵;𝜔,𝜃)=𝐾(𝐵)+
+𝑀∑︁
+𝑡=1
+(𝑝𝑢𝑈𝑡+𝑝 ℎ𝐻𝑡).(4)
+An uncached token costs 𝑝𝑢 and a cached token costs 𝑝ℎ.
+𝐾(𝐵) is the additional build cost of producing 𝐵 at the current
+decision, expressed in the same units; past compilation costs
+are not charged again. Lifecycle totals accumulate these charges
+from the initial build through subsequent updates. With 𝑝𝑢=1 ,
+the ratio 𝜌=𝑝 ℎ/𝑝𝑢 specifies the cached price: for example,
+𝜌=0.1 prices a cached token at one tenth of a new token.
+Build time, storage size, and input cost retain their natural units,
+with an explicit conversion for combined lifecycle </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>accounting.
+The deployment profile specifies any additional tariff rules.
+For self-hosted engines, the profiled function 𝑔𝜃 maps token
+workload to GPU time or latency, with inputs (𝑈,𝐻,𝑁,𝑂,𝑞)
+that include output length 𝑂 and load 𝑞. Calibration incorpo-
+rates batching, kernels, and memory traffic. The linear tariff
+provides a simple input-cost objective; Section VI-B specifies
+the counters and prices used in our evaluations.
+Given scenario weights𝑤 𝜔, SkillZip Pro Max selects
+𝐵∗=arg min
+𝐵∈A𝐶(𝑆𝑣)
+∑︁
+𝜔∈Ω
+𝑤𝜔𝐽(𝐵;𝜔,𝜃).(5)
+The weights 𝑤𝜔 are nonnegative and sum to one. The finite
+validated pool A𝐶 includes the current source and a valid
+incumbent, such as SkillZip Pro&#x27;s bundle. Selection compares
+content, legal layouts, and repack actions within this pool.
+When traffic is uncertain, a worst-case objective can replace
+the weighted average.</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Source contracts and request scenarios provide all selection
+inputs. The compiler records the costs of model-assisted
+extraction and optional W3 checks, then uses token-level replay
+to determine each candidate&#x27;s cache reuse. Final selection
+therefore requires no task-quality evaluation.
+Requests and cache events come from recorded traces or
+declared scenarios, with fixed continuations holding the replay
+workload constant. Separate rollouts test task behavior.
+IV . Analysis: When Does Compression Lower Serving
+Cost?
+Structural validity determines which representations may
+be compared, and serving cost determines which of them to
+deploy. We first explain the scope constraints, then derive the
+cache-aware ranking rule.
+A. Scoped Sharing Comes Before Cache Optimization
+Suppose a 𝑞-token rule appears in 𝑘 branches. One shared
+copy and𝑘 references of length𝑑 save(𝑘−1)𝑞−𝑘𝑑 deployment
+tokens. </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>coverage, which is checked again after the files are
+materialized. Section VI-C2 tests the bundles&#x27; behavior.
+D. The Value of Tokens and Cache Reuse
+Proposition IV.2(Exact ranking under a linear input tariff).
+For two admissible candidates𝑎 and𝑏 evaluated from the same
+initial state on the same scenario, define Δ𝑁= ∑︁𝑡(𝑁𝑎𝑡 −𝑁 𝑏𝑡)
+and Δ𝐻= ∑︁𝑡(𝐻𝑎𝑡 −𝐻 𝑏𝑡). Candidate 𝑏 is cheaper precisely
+when
+𝑝𝑢Δ𝑁 &gt;(𝑝𝑢−𝑝 ℎ)Δ𝐻+𝐾(𝑏)−𝐾(𝑎).(6)
+Proof. Substitute𝑈=𝑁−𝐻 in Equation (4), subtract the two
+objectives, and rearrange. Each candidate&#x27;s hit count comes
+from its own complete replay, so all downstream changes in
+residency are already included.□
+The left side is the value of the removed input tokens; the
+right side is the lost cache discount plus any additional build
+cost. In Figure 1, removing 100 tokens loses 800 hits. The lost
+discount is 0.9×800=720 units, so the request costs 620 units
+more. The same </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>cost is
+cost=(𝑁−𝐻)+𝜌𝐻=𝑁−(1−𝜌)𝐻.
+At fixed length, each extra hit saves 1−𝜌 . Summing request
+costs and adding the incremental build cost gives Equation (4).
+The selector keeps the incumbent on a cost tie, while the
+rendering gate requires a higher hit rate without raising cost.
+D. Cache-Friendly Rendering
+The rendering step finds unguarded instruction lines repeated
+in every private branch. When each request loads one branch,
+it already contains one copy of those lines. SkillZip Pro Max
+places a surviving copy in the common root and removes the
+branch copies, reducing inventory and allowing the reusable
+prefix to extend across routes. Complete-request tokenization
+measures the new input length, and cache replay measures the
+resulting saving.
+Partially shared and guarded lines remain within their legal
+scope, and public entries keep copies reachable without loading
+the root. The rendering </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>SKILL.md
+C0 interfaces
+verdict · evidence · exception
+one branch / request
+A.md
+R
+steps A
+C1 exceptions
+B.md
+R
+steps B
+C1 exceptions
+Root after sharing R
+Preserve the original evidence
+Public: direct entry R
+C2 surviving witnesses
+Admit content + legal layouts
+Source Current a b
+Across routes: move R before input
+Before Host/root Input A R Read A
+After A Host/root R Input A Read A
+After B Host/root R Input B Read B
+Shared prefix A/B diverge at input
+Across versions: one old cache
+Old cache Host R stable old input read
+First change stops prefix reuse
+a Revision first Host new R stable input read
+cached H new U
+b Stable first Host R stable new input read
+cached H new U
+Candidate ledger
+Build Cached New
+Source Ks Hs,t Us,t
+Current Kc Hc,t Uc,t
+a Ka Ha,t Ua,t
+b Kb Hb,t Ub,t
+Total over horizon
+J = K + Σt(phHt + puUt)
+incremental build K
+migration misses in replay
+Lowest weighted cost
+ties </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>keep current
+Independent disk check
+Persistent Transient
+Continual update mandatory patch → optional repack
+Patch Update source Refresh contracts Patch current
+Keep
+Repack Recheck + replay
+Compiler state ≠ KV cache · No task rollouts for selection
+Fig. 2. From shared rules to cache-aware publication.Left: an unguarded rule 𝑅 shared by every private branch moves to the root; one branch is
+loaded per request. Unique steps, exceptions, and independent public support remain. Contract checks admit the source, a valid incumbent, and proposed
+alternatives. Middle: aligned requests show reuse across routes and versions. Each candidate replays the same scenarios from the same initial cache under
+one deployment profile;𝐻𝑡 and𝑈𝑡 count cached and new input. Reuse follows cache-block and residency rules. Right: selection adds incremental build
+cost, weights scenario costs, and keeps the incumbent on </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>ties. Migration misses are included in replay. Bottom: patches update the source, contracts, and
+current representation before optional repacking. Selected files are checked from disk before publication. The two caches remain separate.
+The extended per-request cost is
+cost=𝑀 loc𝑝comp+𝑀 rem𝑝trans+𝐻 hot𝑝read+𝐻 ssd𝑝io.
+Here 𝑀loc and 𝑀rem count locally computed and remotely
+retrieved tokens, while 𝐻hot and 𝐻ssd count tokens reused
+from GPU memory and storage. The profile also specifies
+any snapshot migration charge. The weighted terms express
+computation, transfer, and storage reuse in a common cost
+unit. Section VI-E5 evaluates the three cache configurations.
+F. Two Deployment Lifecycles and Two Update Modes
+TABLE I. Four deployment modes, inherited from SkillZip Pro.All
+modes use contracts from the current source and the same cost ledger.
+One-shot Continual
+Persistent Compile a </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>inc}∪StructuralCandidates(𝐺,C,𝑐)
+3:𝐴←𝐴∪LegalLayouts(𝐴,C,𝑐)
+4:𝐴←ContractAudit(𝐴,𝑆,C)
+5:foreach𝑎∈𝐴do
+6:𝐽 𝑎←ReplayFromCommonState(𝑎,𝜃,Ω)
+7:𝑎 ∗←SelectWithOverhead(𝐴,𝐽)
+8:𝐷←MaterializeTemporary(𝑎 ∗)
+9:ifIndependentDiskAudit(𝐷,𝑆,𝜃)passesthen
+10:returnAtomicPublish(𝐷,manifest)
+11:else
+12:returncurrent raw source with failure record
+b) Candidate generation:Candidates factor repeated
+rules and procedures while retaining exceptions, using host
+support, scoped sharing, or guarded capsules for cross-file
+edits. The pool also retains the unchanged source and any
+supplied valid incumbent. Layout edits stay within certified
+order-independent regions, with stable-first proposals guided
+by version diffs or supplied volatility labels. Source order and
+candidate identifiers make enumeration deterministic.
+Search first generates structural alternatives, then legal
+layouts within the candidate budget. The </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>reductions, cache evaluations explain the
+serving-cost gains, and continual-update studies show how
+those gains accumulate as the library grows.
+A. What We Ask
+• Q1: What is saved, and what is preserved?We report
+cost, structural checks, and task success (Section VI-C).
+• Q2: Why does layout affect cost?A controlled bundle
+separates content, order, and cache price (Section VI-D).
+• Q3: How much does cache-aware selection save?We vary
+cache policies, capacities, and tariffs (Section VI-E).
+• Q4: When does repacking pay?We study update frequency,
+build cost, and continual growth (Section VI-F).
+• Q5: How stable are fidelity and token savings?We test
+direct entries and additional models (Section VI-G).</blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>a) Benchmarks:BFCL web search tests multi-hop tool
+use on a frozen response corpus [35]. LiveMathematicianBench
+tests mathematical reasoning on a dated snapshot; boxed
+answers use symbolic-equivalence checks [36]. Spreadsheet-
+Bench tests workbook manipulation, with success requiring
+all sandbox checks [37]. Our live subsets contain 82 LiveMath
+tasks across four topics, 36 BFCL tasks across three domains,
+and 36 spreadsheet tasks.
+b) Skill bundles:Theevolved math librarycontains a
+root, topic references, and a public subskill produced for Live-
+Math. BFCL and SpreadsheetBench use their corresponding
+evolved skills.pymatgenandcitationare authored SkillsBench
+bundles. Thetriage libraryis a six-route evaluation fixture
+with a twelve-line preamble repeated at different offsets. Its
+controlled duplication pattern makes the value of shared-prefix
+rendering directly observable. Theproduction </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>audit skillis
+the audit bundle used in SkillZip Pro&#x27;s evaluation; its ledger
+of 20 review lessons supplies a source-grounded update replay.
+A separate four-route controlled bundle supports the factorial
+study.
+c) Models:The primary API study uses Qwen3.6-Plus,
+with Qwen3.7-Max and Kimi K2.6 providing transfer checks.
+Temperature is 0, thinking is disabled, and each request has
+one completion. Provider usage counters report prompt and
+completion tokens. Runs use three agent turns, at most four
+lazy reads, identical task order, and paired task IDs. Bundles
+are compiled once and frozen before rollouts; the cold-request
+SkillZip Pro and SkillZip Pro Max conditions use the same
+SkillZip Pro artifact.
+d) Baselines:Methods share source versions, entry
+declarations, locks, and task budgets.No compressionserves
+the source;Root-onlycompresses the root;Per-filecompresses
+files independently; </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>andFlatcompresses their concatenation.
+We adapt SkillReducer per file [16] and compare with SkillZip
+Pro as the direct structural predecessor [1].
+Four replay controls isolate SkillZip Pro Max&#x27;s components.
+Token-only(the token-minimizing compressor, i.e., SkillZip
+Pro&#x27;s objective) selects the candidate with the fewest complete-
+request tokens from the same pool.Cache-onlyprices the
+structural pool without reordering, whileOrder-onlychanges
+legal order without removing content [5]. TheCAPC-style
+scoring control applies one pooled hit-rate discount [4]. Update
+controls either patch locally or repack after every patch.
+e) Cache evaluation:Cache evaluations use complete-
+request tokenization with the pinned Qwen2.5 tokenizer [38].
+The evaluator replays the same serialized requests from a
+common initial cache state, using each configuration&#x27;s prefix-
+matching, capacity, and eviction rules. </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The external-cache
+evaluation also prices storage reloads, remote retrievals, and
+snapshot migration under their configured rates. Monetary
+input cost is calculated from the resulting new and cached
+token counts at the published input prices (the study&#x27;s tariff).
+This common protocol supplies the cost and hit-rate fields
+throughout the cache studies.
+f) Deployment regimes:The common serving case is a
+bounded KV cache handling heterogeneous requests while the
+skill library keeps evolving, so cache pressure and update churn
+are present. The static, unbounded, update-free setting is an idle
+boundary case. The triage, audit, and external-cache studies
+measure the common regime; the source-warmed real-bundle
+replay below measures the boundary case.
+g) Metrics:Input cost.A request costs 𝑈+𝜌𝐻 :𝑈 new
+tokens at unit price and 𝐻 cache hits at price 𝜌. Cost reduction
+is 100(𝐶source−𝐶 </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>method)/𝐶source. Positive values mean lower
+cost; negative values mean higher cost. Lifecycle studies add
+their configured build cost.Cache hit rate. 𝐻/𝑁 is the fraction
+of input tokens reused from the cache.Task success.The
+benchmark checker determines the fraction of tasks solved,
+with comparisons paired by task ID. We use exact McNemar
+tests and 2,000-resample paired-bootstrap token intervals.
+Instruction-line coverage.The lexical check counts source
+instruction lines recognizable in reachable output text. Contract
+checks verify instruction support, and benchmark success
+measures task behavior.Links and entries intact.Structural
+checks verify file routes and public-entry discoverability and
+independence. A pass confirms that the checked links and
+public entries retain their required support. Replay settings
+are deterministic design points, for which we report means,
+ranges, and </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>counts of lower-cost settings.
+C. Main Results
+1) Lower cost with preserved routes and entries:Table II
+compares all methods on three real bundles, using the same
+source for each comparison. Serving cost is measured from a
+cache warmed on the verbatim source, so each method pays
+for its own migration misses.
+a) Cost and preservation together:SkillZip Pro and
+SkillZip Pro Max pass the routing and public-entry checks on
+all three bundles in Table II.SkillZip Pro Max reduces cost
+by 9.2%, 3.9%, and 17.9%, and retains 100% instruction-
+line coverage on evolved math.The three metrics capture
+complementary outcomes: input-cost savings, functional load-
+ing structure, and recognizable source instructions. The other
+methods show why all three matter. For example, SkillReducer
+cuts cost by 20.4% on evolved math, but scores 0% lexical
+line coverage and fails the public-entry check.
+9</blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>TABLE II. Lower input cost with preserved loading structure.Methods share the source, request stream, and source-warmed initial cache;𝜌=0.1 .
+Cost reduction is the percentage saved against the source. &quot;Yes&quot; means the routing and public-entry checks pass. Line coverage is the lexical share of
+source instructions recognizable in reachable output. SkillZip Pro Max&#x27;s 9.2% on evolved math means it serves at 90.8% of source cost, with intact links
+and entries and 100% line coverage.
+Method Evolved math library pymatgen citation
+Cost saved
+(%)
+Routes /
+entries
+Line coverage
+(%)
+Cost saved
+(%)
+Routes /
+entries
+Line coverage
+(%)
+Cost saved
+(%)
+Routes /
+entries
+Line coverage
+(%)
+Root-only 0.5 Yes 100−0.8 No 99 1.4 No 89
+Per-file 2.0 Yes 100 4.5 No 98 10.7 No 86
+Flat concat−3.6 No 100−13.2 No 98 1.6 No 96
+SkillReducer 20.4 No 0 0.4 Yes 97 1.3 Yes 40
+SkillZip Pro 3.4 Yes 100 3.9 Yes 99 17.9 Yes </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>87
+SkillZip Pro Max 9.2 Yes 100 3.9 Yes 99 17.9 Yes 87
+Root-only Per-file Flat SkillReducer SkillZip
+Pro
+SkillZip
+Pro Max
+−10
+0
+10
+20
+Cost reduction vs. source (%)
+9.2
+3.9
+17.9
+Bars within each method: Math / Materials / Citation
+(a) Existing skill bundles
+Failed structural check
+0 100 200 300
+Warm cost per run (units)
+Source
+Per-file
+SkillZip Pro
+SkillZip Pro Max
+236.9hit 0.600
+232.3hit 0.615
+244.3hit 0.577
+137.5hit 0.810
+44% lower than Pro
+(b) Triage: tight cache
+Fig. 3. Serving-cost reductions on existing bundles and the triage library.(a) Cost reduction against the source at 𝜌=0.1 ; hatching marks failed
+structural checks. (b) Warm cost per run under a tight cache, with hit rates inside the bars. The triage shared-prefix representation lowers cost by 44%
+relative to SkillZip Pro.
+Both methods pass structural checks and reduce cost on all
+three bundles. Their reductions on evolved </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>math are 3.4% and
+9.2%, respectively. They tie on pymatgen and citation because
+neither bundle has a universally repeated branch line for the
+rendering step (the idle boundary case).
+The evolved math gain comes from improved reuse: SkillZip
+Pro Max gains 1,520 cache hits and raises the hit rate from
+0.772 to 0.801.The additional cache discounts outweigh
+the 2.7% increase in input length, producing the net saving
+predicted by Equation (6). Pricing each token as cached or
+new explains the serving-cost benefit.
+Result
+SkillZip Pro Max lowers cost while retaining the skill&#x27;s
+loading structure.It preserves routes and public entries on all
+three bundles and achieves cost reductions of 3.9–17.9%.
+Observation 1Additional savings from shared prefixes.Gathering
+repeated instructions into one prefix raises reuse across routes
+and provides SkillZip Pro Max&#x27;s additional savings. This benefit
+is </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>especially clear with scattered duplication, bounded caches,
+and frequent skill updates.
+2) Live: task success and real input tokens:Table III
+evaluates frozen bundles through the Qwen3.6-Plus API.
+SkillZip Pro and the SkillZip Pro Max cold-request condition
+use the same artifact, achieving observed success of 0.390 on
+LiveMath, 0.361 on BFCL, and 0.333 on SpreadsheetBench,
+compared with source values of 0.390, 0.250, and 0.306.
+Relative to the source, LiveMath has four gained and four
+lost tasks (𝑝=1.0 ), BFCL has five gained and one lost, and
+SpreadsheetBench has one gained and none lost.Provider-
+reported input tokens decrease by 6.2%, 23.5%, and
+13.6%, respectively, with the LiveMath and BFCL token
+intervals excluding zero. These results show lower input use
+with retained task performance across the three benchmarks.
+The baselines illustrate different trade-offs. Flat </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>concatena-
+tion loads all text at once, increasing input by 32.1% on
+LiveMath and 82.9% on BFCL while losing progressive
+routing. Its BFCL success is higher than the source, with
+paired 𝑝=0.06 . SkillReducer reduces input by 16.0% on
+LiveMath and 16.6% on SpreadsheetBench, but has lower
+observed success on all three benchmarks. Per-file compression
+reduces LiveMath input by 11.8% with success 0.317. These
+outcomes explain why task success, input use, and structural
+checks are reported together.
+Result
+Compression reduces live input by 6.2–23.5% with compa-
+rable task success.Success matches the source on LiveMath
+and is higher on the tool-use and spreadsheet benchmarks.
+D. Why the Savings Appear
+1) Stable-first layout reduces cost at equal length:The
+controlled bundle has four candidates: full or compact content,
+10</blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>TABLE III. Live task success and input reduction on Qwen3.6-Plus.Success is the fraction of tasks solved. Input reduction compares provider-reported
+input with the source; positive values mean fewer tokens. Dashes mark unrun conditions. SkillZip Pro and SkillZip Pro Max&#x27;s cold condition use the same
+artifact, and their rows report the shared artifact&#x27;s measurements.
+LiveMath BFCL Spreadsheet
+Method Success↑Input saved↑Success↑Input saved↑Success↑Input saved↑
+Source (verbatim) 0.390 – 0.250 – 0.306 –
+Root-onlySkillZip0.329 4.9% 0.333 0.8% – –
+Per-fileSkillZip0.317 11.8% 0.250 0.9% – –
+Flat concat 0.341−32.1% 0.389−82.9% – –
+SkillReducer 0.366 16.0% 0.194 10.5% 0.250 16.6%
+SkillZip Pro Max(cold) 0.390 6.2% 0.361 23.5% 0.333 13.6%
+SkillZip Pro0.390 6.2% 0.361 23.5% 0.333 13.6%
+LiveMath BFCL Spreadsheet
+0.0
+0.1
+0.2
+0.3
+0.4
+0.5Task </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>success
+0.39
+0.25
+0.31
+0.34
+0.39
+0.37
+0.19
+0.25
+0.39
+0.36
+0.33
+0.39
+0.36
+0.33
+(a) Task success
+LiveMath BFCL Spreadsheet
+−80
+−60
+−40
+−20
+0
+20
+40
+Input-token reduction (%)
+-32.1
+-82.9
+16.0
+10.5
+16.6
+6.2
+23.5
+13.6
+6.2
+23.5
+13.6
+(b) Provider input use
+Triage Math
+0
+10
+20
+30
+40
+50
+60Input cost (¢ / 10k requests)
+48.4
+15.7
+40.4
+15.3
+(c) Warm serving
+Source Flat (inadmissible) SkillReducer SkillZip Pro SkillZip Pro Max
+Fig. 4. Retained task success, lower input use, and lower warm-serving cost.(a,b) Live success and provider-reported input reductions; SkillZip Pro
+and SkillZip Pro Max share the cold-request artifact. Hatching identifies the inadmissible Flat representation. (c) Warm-cache evaluation priced at the study
+tariff: 40.4 versus 48.4 cents for triage and 15.3 versus 15.7 for evolved math per 10,000 requests.
+each with revision-first or stable-first order. Compact content
+removes an </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>exact repeated block while retaining a literal copy.
+Reordered sections are declared independent, and references,
+public-entry text, schemas, and routes remain fixed. Full and
+compact roots contain 1,084 and 601 tokens, a 44.6% reduction.
+All 260 candidate-version snapshots pass the structural checks.
+Each scripted task issues two complete requests: an activa-
+tion request with the user message, and a follow-up after a
+fixed file-read call and its tool response. Four routes cycle in
+equal proportion, including direct calls to the public subskill.
+The bundled Qwen2.5 tokenizer [38] and an explicit serializer
+produce the complete token sequences. The reference cache
+uses exact prefix-dependent block keys. It excludes the final
+token from lookup, inserts prompt blocks only, and is either
+unbounded or limited to 512 blocks with leaf-LRU eviction.
+The factorial design crosses two root </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>positions (before or after
+the user message), block sizes {16,32} , two capacities, price
+ratios 𝜌∈{0,0.1,0.5,1} , revision intervals of{1,4,16} tasks,
+and cold or warm starts. This gives 192 settings and 768
+candidate replays of 64 tasks, two requests each. Warm starts
+prime the cache with the same four version-0 tasks. Every
+evaluated candidate applies the mandatory newer revisions.
+Token-only selection minimizes input length and retains
+revision-first order on ties, while SkillZip Pro Max minimizes
+𝑈+𝜌𝐻 . Both use the same pool, requests, and initial cache.
+Building is free in this experiment; the update study adds
+declared build charges.
+With the root before the user message,compact-front costs
+36.6 thousand units and compact-stable 29.1 thousand,
+although both roots contain 601 tokens.Full-stable costs
+0 25 50 75 100
+Replay cost (thousand units)
+Full, revision first
+(1,084 </blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(%)
+Saving
+range (%)
+Lower-cost
+settings
+Before user 0.0 30.3 7.2–56.1 24/24
+Before user 0.1 23.0 4.7–44.8 24/24
+Before user 0.5 8.1 1.3–17.1 24/24
+Before user 1.0 0.0 0.0–0.0 0/24
+After user 0.0 0.0 0.0–0.0 0/24
+After user 0.1 0.0 0.0–0.0 0/24
+After user 0.5 0.0 0.0–0.0 0/24
+After user 1.0 0.0 0.0–0.0 0/24
+TABLE V. Serving-cost saving of SkillZip Pro Max against each policy.
+Each cell averages the 24 settings of one root position and price ratio.
+Parentheses count the settings, out of 24, in which SkillZip Pro Max is
+strictly cheaper. Grey rows indicate ties with SkillZip Pro at equal prices or
+after changing user text.
+Root𝜌 Cost reduction (%); lower-cost settings in parentheses
+No comp. SkillZip Pro Cache-only Order-only
+before 0 43.3 (24) 30.3 (24) 30.3 (24) 3.6 (24)
+before 0.1 41.3 (24)23.0(24) 23.0 (24) 15.4 (24)
+before 0.5 34.7 (24) 8.1 (24) 8.1 (24) 27.0 (24)
+before 1 30.3 (24) </blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Source
+SkillZip
+Pro
+SkillZip
+Pro Max
+Hit↑Cost↓Hit↑Cost↓Hit↑Cost↓
+vLLM (16) 0.968 35.8 0.966 34.60.978 32.4
+vLLM (32) 0.924 46.6 0.936 41.80.948 39.6
+Radix (8) 0.989 30.4 0.989 29.20.993 28.8
+No cache — 277 — 265 — 270
+Result
+SkillZip Pro Max has lower warm cost on all three tested
+caching profiles.The improvement holds for vLLM with 16- or
+32-token blocks and an SGLang-style radix tree. With 16-token
+blocks, gathering repeated branch instructions into the common
+prefix raises the hit rate from 0.966 to 0.978 and lowers warm
+cost from 34.6 to 32.4 per run.
+SkillZip Pro Max has lower warm cost than SkillZip Pro on
+all three caching profiles. With 16-token blocks, hit rate rises
+from 0.966 to 0.978 and cost falls from 34.6 to 32.4 units
+per run. Inventory falls from 553 to 513 tokens. The 16-token
+configuration gives finer prefix alignment than the 32-token
+one. The no-cache control gives </blockquote></details></li><li><strong>Contribution clarity — page 15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Hit↑Cost↓
+Source (verbatim) 2037 1.000 1.000 pass 0.600 236.9
+Root-only 208 0.0770.000pass 0.769 35.2
+Per-file 2082 1.000 1.000 pass 0.615 232.3
+Flat concat 2036 1.0000.000pass 0.812 250.4
+SkillZip Pro 2040 1.000 1.000 pass 0.577 244.3
+SkillZip Pro Max 1005 1.000 1.000 pass 0.810 137.5
+Source 0.797 0.600 0.373 0.895 0.950
+Pro 0.792 0.577 0.420 0.900 0.951
+16 tokens 32 tokens 64 tokens 8 tokens 4 tokens
+0.2
+0.4
+0.6
+0.8
+1.0Cache hit rate
+0.868
+0.810 0.776
+0.900 0.951
+vLLM / blocks SGLang / radix
+(a) Across cache mechanisms
+Unbounded 800 400
+Cache capacity (tokens)
+0
+100
+200
+300Warm cost per run (units)
+244.3 244
+137.5
+163
+71.5
+(b) As the cache fills
+Source SkillZip Pro SkillZip Pro Max
+Fig. 9. The evolved triage library across cache mechanisms and cache sizes. (a)hit rate per cache mechanism (tight cache); SkillZip Pro Max is highest
+on every vLLM mechanism and ties on radix. </blockquote></details></li><li><strong>Contribution clarity — page 16</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Weighted
+cost↓Hit↑
+Prefill
+work↓
+vLLM hot tier
+Source 327.6 0.404 306.8
+SkillZip Pro 335.0 0.378 315.8
+SkillZip Pro Max 133.4 0.819 91.8
+vLLM + LMCache
+Source 155.8 0.881 135.0
+SkillZip Pro 158.2 0.876 139.0
+SkillZip Pro Max 82.0 0.964 40.4
+vLLM + LMCache + Mooncake
+Source 137.4 0.881 116.6
+SkillZip Pro 139.2 0.876 120.0
+SkillZip Pro Max 76.5 0.964 34.9
+Result
+Lesson updates cost 24% less, and the audit skill retains
+its binary accuracy.SkillZip Pro Max keeps the cached root
+through each patch and raises reuse from 0.822 to 0.900.
+F. Updates and Repacking
+1) Update streams and selective repacking:As a skill
+evolves, the compiler must decide whether to repack the bundle
+after applying a mandatory patch. Repacking can shorten
+requests, but it also changes reusable token prefixes and incurs
+a build charge. We compare three policies on a replayed 128-
+task stream with a new revision every 4 </blockquote></details></li><li><strong>Contribution clarity — page 17</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>window (patches 1–5) Accuracy (%)↑
+Method Tokens↓Hit↑Prefill↓Cost↓Input cost↓Lifecycle↓Binary Strict
+Source 31256 0.838 4169 6319 0.2202 4041 81.82 75.32
+SkillZip Pro 10570 0.822 1641 2898 0.0820 1590 81.82 76.62
+SkillZip Pro Max 10457 0.900 940 2195 0.0684 1459 81.82 76.62
+Source SkillZip
+Pro
+SkillZip
+Pro Max
+0
+10k
+20k
+30kFinal inventory tokens
+31,256
+10,570 10,457
+(a) Inventory size
+P1 P2 P3 P4 P5 Prod.0.7
+0.8
+0.9
+1.0Cached-input fraction
+S</blockquote></details></li><li><strong>Contribution clarity — pages 18–19</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>one mandatory patch, three repack policies.Success
+and mean provider-reported input tokens on the tasks after the patch. All
+policies apply the patch immediately. The selective gate sends the fewest
+input tokens on both benchmarks.
+LiveMath BFCL
+Policy Success Tokens Success Tokens
+Patched source 0.390 672 0.278 974
+Full repack 0.390 657 0.306 782
+Selective
+SkillZip Pro Max 0.354 654 0.389 767
+serves 256 requests with a 2,000-token cache, and the gate
+prices four repeated generation workloads. Build charges are
+2,000 new-token equivalents for a full rebuild and 200/patch.
+Figure 16 shows both final size and lifecycle cost. Source
+inventory grows from 2,490 to 8,595 tokens, while final
+18
+1 2 4 8 16 32 64 128
+Tasks after the patch
+−5
+0
+5
+10
+Net saving (thousand units)
+First positive sample
+1 task
+(a) K = 0 units
+1 2 4 8 16 32 64 128
+Tasks after the patch
+First positive sample
+16 tasks
+(b) </blockquote></details></li><li><strong>Contribution clarity — page 19</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>shows token savings and task performance across the three models.
+LiveMath BFCL Spreadsheet
+Model Bundle Success↑Input tokens↓Success↑Input tokens↓Success↑Input tokens↓
+Qwen3.6-Plus Source 0.390 683 0.250 998 0.306 1134
+SkillZip Pro Max(cold) 0.390 640 0.361 764 0.333 979
+SkillZip Pro0.390 640 0.361 764 0.333 979
+Qwen3.7-Max Source 0.458 681 0.458 1077 0.208 821
+SkillZip Pro Max(cold) 0.500 662 0.375 792 0.167 791
+SkillZip Pro0.500 662 0.375 792 0.167 791
+Kimi K2.6 Source 0.458 524 0.417 870 0.167 982
+SkillZip Pro Max(cold) 0.375 500 0.375 731 0.250 755
+SkillZip Pro0.375 500 0.375 731 0.250 755
+inventories for SkillZip Pro, eager SkillZip Pro Max, and
+selective SkillZip Pro Max are 6,841, 6,841, and 4,685 tokens.
+The eager representation is smaller during several intermediate
+generations, whereas selective SkillZip Pro Max is smaller at
+the final generation. Selective SkillZip Pro Max </blockquote></details></li><li><strong>Contribution clarity — page 20</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>public-entry discoverability and independence.
+Equal scores show the layouts retain SkillZip Pro&#x27;s structure.
+Bundle Retention↑Routing↑Audit
+Evolved math library 1.000 1.000 pass
+Evolved library (Kimi) 1.000 1.000 pass
+Evolved library (Qwen) 1.000 1.000 pass
+pymatgen 0.990 1.000 pass
+citation 0.867 1.000 pass
+The scores match on every listed bundle. Cache-aware
+rendering relocates surviving literal copies within their val-
+idated scope, andall 260 controlled candidate-version
+snapshots pass the structural checks.Both methods have
+lexical coverage of 0.867 on citation. The shared kernel retains
+instruction support, while the ledger prices each valid layout.
+Result
+The tested cache-aware outputs retain SkillZip Pro&#x27;s preser-
+vation scores.The listed bundles retain equal lexical coverage,
+routing, and public-entry scores while reducing cost.
+2) Public entries still work when called </blockquote></details></li><li><strong>Contribution clarity — page 20</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>LiveMath
+success↑
+BFCL
+success↑
+Source 0.333 1.000
+Root-onlySkillZip0.667 1.000
+Flat concat 0.000 0.000
+SkillZip Pro Max 0.667 1.000
+SkillZip Pro0.667 1.000
+SkillZip Pro Max solve two of the three math tasks, compared
+with one for the source.The four tasks verify that these entries
+remain independently callable.
+3) The token saving carries over to other models:Table XV
+uses the frozen bundles on Qwen3.7-Max and Kimi K2.6,
+with 24 paired tasks per benchmark.Input reductions range
+from 2.7% to 26.4% across the nine model-benchmark
+combinations.LiveMath reductions are 6.2%, 2.7%, and 4.6%
+on the three models. Transfer success differs from the source
+by at most two tasks per 24-task subset. The paired transfer
+subsets retain input savings, with success varying by model.
+4) Replay and live input changes have consistent direc-
+tions:The LiveMath comparisons show consistent directions
+for </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +899,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>
@@ -98,7 +915,7 @@
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Provenance</p>
-            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-12-17</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-18 10:28:13</li><li>Last seen by Paper Scout: 2026-12-21 11:18:39</li></ul>
+            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-12-17</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-18 10:28:13</li><li>Last seen by Paper Scout: 2026-12-22 04:10:29</li></ul>
             <ul><li>arXiv: 2612.28833</li><li>arXiv IDs: 2612.28833</li></ul>
           </section>
           <section class="detail-panel">

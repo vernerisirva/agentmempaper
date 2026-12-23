@@ -19,8 +19,8 @@ from datetime import timedelta
 
 from paper_scout import interest, interest_budget
 from paper_scout.batch_population import identities
-from paper_scout.interest_run import (BATCH, SCORE_DAYS, Client, announce, connect, first_scores, now, prepare, reserved,
-                                      send)
+from paper_scout.interest_run import (BATCH, SCORE_DAYS, SMALL_BATCH, Client, announce, chunks, connect, first_scores,
+                                      now, prepare, reserved, send)
 from paper_scout.operational_preflight import CostCeilingExceeded
 from paper_scout.runtime_snapshot import STATE_PATHS
 
@@ -28,12 +28,15 @@ from paper_scout.runtime_snapshot import STATE_PATHS
 GROUPS = ("relevant", "maybe")
 #: The archived computer vision library, which comes last in STATE_PATHS, is not part of this.
 LIBRARIES = STATE_PATHS[:3]
-#: A paper that this many answers left out is not asked about again.
-TRIES = 4
+#: A paper that this many answers left out is asked about alone, so it cannot spoil its
+#: neighbours' answer, and after TRIES it is not asked about again.
+ALONE, TRIES = 2, 4
+#: Left for a second reading list when arXiv did not return every recent day in the morning.
+SECOND_LIST = interest_budget.USD // 2
 #: No request starts after this many minutes, and none lasts longer than ANSWER seconds.
 #: Together they end well before the workflow's own limit.
 MINUTES, ANSWER = 25, 540
-EXPECTED = {"todays_list_comes_first", "history_is_complete", "interest_share_unavailable"}
+EXPECTED = {"todays_list_comes_first", "too_late_today", "history_is_complete", "interest_share_unavailable"}
 REPORTS = """CREATE TABLE IF NOT EXISTS interest_history_v1(
     owner TEXT PRIMARY KEY NOT NULL, day TEXT NOT NULL, report TEXT NOT NULL)"""
 
@@ -85,6 +88,7 @@ def library(root, today):
         paper["state"] = ("scored" if paper["paper"] in scored else "reserved" if hidden(paper) else
                           "no_abstract" if not paper["abstract"] else
                           "unanswered" if tries.get(paper["paper"], 0) >= TRIES else "waiting")
+        paper["tries"] = tries.get(paper["paper"], 0)
         result.append(paper)
     return result
 
@@ -101,24 +105,34 @@ def progress(papers):
     return counts
 
 
-def list_is_finished(root, today):
-    """New papers come first. The day's own run has to have ended without being cut short."""
+def left_by_the_list(root, today):
+    """New papers come first. What the history must leave today, or nothing if it has to wait.
+
+    The day's own run must have made a list and scored its papers. It can end normally and
+    still leave many unscored, because it keeps money for the explanations."""
     with connect(root / STATE_PATHS[0]) as db:
         last = db.execute("SELECT report FROM interest_reports_v1 WHERE day=? ORDER BY rowid DESC LIMIT 1",
                           (str(today),)).fetchone()
-    return bool(last) and not json.loads(last["report"]).get("stopped")
+    last = json.loads(last["report"]) if last else {}
+    if last.get("stopped") or not last.get("listed") or last.get("unscored", 0) >= SMALL_BATCH:
+        return None
+    return 0 if last["listings"]["complete"] else SECOND_LIST
 
 
 def open_run(root, reasons):
-    today, path = now().date(), root / STATE_PATHS[0]
+    moment, path = now(), root / STATE_PATHS[0]
+    today = moment.date()
     prepare(path)
-    if not list_is_finished(root, today):
+    leave = left_by_the_list(root, today)
+    if (moment + interest_budget.LIFETIME + interest_budget.GRACE).date() != today:
+        reasons.append("too_late_today")   # If such a run died, its hold would count tomorrow as well.
+    elif leave is None:
         reasons.append("todays_list_comes_first")
     elif not waiting(library(root, today)):
         reasons.append("history_is_complete")
     else:
         try:
-            return interest_budget.open_run(path, reasons=reasons)
+            return interest_budget.open_run(path, reasons=reasons, leave=leave)
         except CostCeilingExceeded as exc:
             reasons.append(str(exc))
     return None
@@ -127,11 +141,13 @@ def open_run(root, reasons):
 def score(root, owner, *, transport=partial(send, timeout=ANSWER), pause=20, minutes=MINUTES):
     """Spend one hold on the next papers. Each answer is saved before the next request."""
     path, today, started = root / STATE_PATHS[0], now().date(), time.monotonic()
-    todo = waiting(library(root, today))
+    papers = waiting(library(root, today))
+    todo, stuck = [p for p in papers if p["tries"] < ALONE], [p for p in papers if p["tries"] >= ALONE]
     client = Client(path, owner, transport, pause, tier=interest_budget.FLEX, until=started + 60 * minutes)
     # One request first. If the cheaper tier is refused, only that one is charged for nothing.
     done = first_scores(client, todo[:BATCH], today)
     done |= first_scores(client, todo[BATCH:], today)
+    done |= client.grouped("score", chunks(stuck, 1), today=today)
     with connect(path) as db:
         calls = [dict(r) for r in db.execute("""SELECT i.status,i.seconds,json_extract(i.usage,'$.service_tier') tier,
             COALESCE(c.debit,c.maximum) debit FROM interest_calls_v1 i JOIN operational_provider_calls c USING(reference)

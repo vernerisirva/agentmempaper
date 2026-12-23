@@ -290,14 +290,14 @@ class Client:
             except CostCeilingExceeded as exc:
                 self.stopped = str(exc)
             answered = status == "complete" or status.startswith("finish_")
-            again = attempt == 1 and (status in RETRY or bool(tier) and not answered and status not in REFUSED)
+            again = attempt == 1 and (status in RETRY or bool(tier) and not answered)
             if tier and not answered:
                 self.tier = None   # Refusals are charged in full, so the rest of the run pays the normal price.
             if answered:
                 self.failures = 0   # The provider answers. A truncated answer is this request's own problem.
             elif not again:
                 self.failures += 1
-            if self.failures >= STOP_AFTER or status in REFUSED:
+            if self.failures >= STOP_AFTER or status in REFUSED and not again:
                 self.stopped = self.stopped or "provider_unavailable"
         if status == "complete" and not wrong:
             return reference, text

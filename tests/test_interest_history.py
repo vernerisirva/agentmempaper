@@ -55,8 +55,15 @@ class HistoryCase(FeedCase):
                 "https://arxiv.org/abs/" + aid, published, group)
 
     def finish_list(self):
-        self.intake(*(paper(n) for n in range(12)))
+        day = self.moment.date()
+        first = 100 * (day - TODAY).days   # new papers every day, so that every day has a list
+        self.intake(*(paper(first + n, day=day - timedelta(days=1)) for n in range(12)))
         self.score()
+
+    def report(self, change):
+        with closing(sqlite3.connect(self.path)) as db, db:
+            row = json.loads(db.execute("SELECT report FROM interest_reports_v1").fetchone()[0])
+            db.execute("UPDATE interest_reports_v1 SET report=?", (json.dumps(row | change),))
 
     def past(self, model=None, **options):
         self.model = model or Tiered()
@@ -79,9 +86,32 @@ class HistoryTests(HistoryCase):
         self.assertIsNone(history.open_run(self.root, reasons))
         self.assertEqual(reasons, ["todays_list_comes_first"])
         self.finish_list()
-        with closing(sqlite3.connect(self.path)) as db, db:   # a list from a run that was cut short
-            db.execute("UPDATE interest_reports_v1 SET report=json_set(report,'$.stopped','provider_unavailable')")
-        self.assertIsNone(history.open_run(self.root, []))
+        for change in (dict(stopped="provider_unavailable"), dict(stopped=None, unscored=312), dict(unscored=0, listed=0)):
+            self.report(change)
+            self.assertIsNone(history.open_run(self.root, reasons), change)
+        self.assertEqual(set(reasons), {"todays_list_comes_first"})
+        self.report(dict(listed=11, unscored=1))   # one paper without an answer does not hold up the rest
+        self.assertTrue(history.open_run(self.root, []))
+
+    def test_an_incomplete_listing_leaves_money_for_a_second_list(self):
+        self.library([self.old(1)])
+        self.finish_list()
+        self.report(dict(listings=dict(complete=False)))
+        owner = history.open_run(self.root, [])
+        left = interest_budget.InterestLedger(self.path, owner).remaining()
+        with closing(sqlite3.connect(self.path)) as db:
+            self.assertEqual(interest_budget.headroom(db, TODAY), history.SECOND_LIST)
+        self.assertLess(left, interest_budget.FEED - history.SECOND_LIST)
+
+    def test_no_run_starts_so_late_that_its_hold_would_count_tomorrow(self):
+        self.library([self.old(1)])
+        self.finish_list()
+        self.moment = self.moment.replace(hour=22, minute=49)
+        self.assertTrue(history.open_run(self.root, []))
+        self.moment = self.moment.replace(minute=51)
+        reasons = []
+        self.assertIsNone(history.open_run(self.root, reasons))
+        self.assertEqual(reasons, ["too_late_today"])
 
     def test_a_paper_is_scored_once_and_the_next_run_continues(self):
         self.library([self.old(n) for n in range(60)])
@@ -157,6 +187,18 @@ class HistoryTests(HistoryCase):
         asked, = self.rows("SELECT COUNT(*) FROM interest_calls_v1 WHERE papers LIKE '%2609.00001%'")[0]
         self.assertEqual(asked, history.TRIES)
 
+    def test_a_paper_that_spoils_every_answer_does_not_take_its_neighbours_along(self):
+        self.library([self.old(n) for n in range(30)] + [self.old(99, title="Older poisonous study for agents")])
+        for _ in range(4):
+            self.finish_list()
+            if not history.waiting(history.library(self.root, self.moment.date())):
+                break
+            self.past(Tiered(score=lambda c: "not an answer" if "poisonous" in c else FakeGemini().score(c)))
+            self.moment += timedelta(days=1)
+        states = {p["arxiv"]: p["state"] for p in history.library(self.root, self.moment.date()) if p["arxiv"].startswith("2609")}
+        self.assertEqual({k for k, v in states.items() if v != "scored"}, {"2609.00099"})
+        self.assertEqual(states["2609.00099"], "unanswered")
+
     def test_the_half_price_needs_the_answers_own_word(self):
         self.library([self.old(n) for n in range(24)])
         self.finish_list()
@@ -174,6 +216,14 @@ class HistoryTests(HistoryCase):
         report = self.past(Tiered(refuse=[503]))
         self.assertEqual(self.model.tiers, ["flex"] + [None] * 5)
         self.assertEqual((report["scored"], report["failed"], report["half_price"]), (120, 1, 0))
+
+    def test_a_project_without_the_cheaper_tier_still_scores_and_a_bad_key_stops(self):
+        self.library([self.old(n) for n in range(24)])
+        self.finish_list()
+        self.assertEqual(self.past(Tiered(refuse=[403]))["scored"], 24)
+        self.library([self.old(n) for n in range(30, 90)])
+        bad = self.past(Tiered(score=lambda c: HTTPError("u", 401, "x", {}, io.BytesIO())))
+        self.assertEqual((bad["scored"], bad["requests"], bad["stopped"]), (0, 2, "provider_unavailable"))
 
     def test_only_the_feeds_own_tables_change_and_the_list_does_not(self):
         self.library([self.old(n) for n in range(30)])

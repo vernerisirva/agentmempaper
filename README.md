@@ -652,7 +652,9 @@ It runs [after the day's list is finished](.github/workflows/interest-history.ym
 spends what is left of that day's $2.50. Each answer is saved at once in
 `interest_scores_v1`, which is also the progress: a scored paper is never sent again, and
 the next run continues with the rest. One paper with several library records is sent once.
-A paper that four answers left out is given up and counted.
+A paper that two answers left out is asked about alone, and after four it is given up
+and counted. New papers keep priority: history waits while many of the day's papers are
+unscored, and leaves $0.50 for a second list if arXiv's listing was incomplete.
 
 Requests ask for Google's half-price
 [Flex tier](https://ai.google.dev/gemini-api/docs/flex-inference), which may refuse when

@@ -103,8 +103,8 @@ def headroom(db, day):
                       provider_budget.allowance(PROVIDER) - google - max(0, SCIENCE - science) - RECOVERY))
 
 
-def open_run(path, *, reasons=None):
-    """Take one hold for this run, or return nothing and say why."""
+def open_run(path, *, reasons=None, leave=0):
+    """Take one hold for this run, or return nothing and say why. ``leave`` stays free for a later run."""
     def refuse(reason):
         if reasons is not None:
             reasons.append(reason)
@@ -124,7 +124,7 @@ def open_run(path, *, reasons=None):
             return refuse("interest_run_active")
         if db.execute("SELECT 1 FROM operational_provider_calls WHERE provider=? AND basis='disputed'", (PROVIDER,)).fetchone():
             return refuse("google_bill_disputed")
-        hold = headroom(db, day)
+        hold = headroom(db, day) - leave
         if hold < MINIMUM:
             return refuse("interest_share_unavailable")
         owner = uuid4().hex

@@ -125,9 +125,9 @@ def _allowance(path, today, limit, science_slots, recovery_slots, science_google
                       OR (? BETWEEN day AND ended AND
                           (basis NOT IN ('estimated','verified_carry','unsent')
                            OR provider NOT IN ('google','openai')
-                           OR benchmark NOT IN (0,1) OR debit NOT BETWEEN 0 AND maximum
+                           OR benchmark NOT IN (0,1,2) OR debit NOT BETWEEN 0 AND maximum
                            OR (basis='estimated' AND debit=0)
-                           OR (basis='unsent' AND (debit!=0 OR benchmark!=0))))""", (day,)).fetchone():
+                           OR (basis='unsent' AND (debit!=0 OR benchmark=1))))""", (day,)).fetchone():
             return 0, 0
         science, = db.execute("""SELECT SUM(debit) FROM operational_provider_calls
             WHERE day=? AND ended=? AND provider='google' AND model=? AND benchmark=0

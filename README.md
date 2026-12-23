@@ -672,6 +672,22 @@ benchmark request also consumes one slot, tracked separately from library outcom
 Only the [pinned December 19 study](experiments/preliminary_reviews/README.md)
 could reach 398 that day. Its 100 calls earned no scientific completions.
 
+#### Interest feed share
+
+On 23 December 2026 the owner approved a separate share for the interest feed inside
+these limits. No limit rises: $10 Google, $3 OpenRouter, $0 OpenAI, $13 combined.
+[`interest_budget`](paper_scout/interest_budget.py) may commit at most $2.50 of
+Google's $10 per UTC day. It first leaves $4.50 for science, less what science already
+used that day, and $0.50 for recovery. OpenRouter's $3 always stays with science. The
+backlog share is zero until the owner approves the next stage.
+
+Each run takes one hold, recorded as spent, and saves it before the first request.
+Requests move their maximum out of the hold and return what they did not use. An
+interrupted run therefore costs its whole hold on its own day and leaves nothing open.
+The hold does not use the scientific day claim, so neither side can block the other.
+Both count against the same Google limit. These rows carry `benchmark=2`: they use no
+paper or experiment slot, and they do not count as scientific spending.
+
 #### Preliminary notes and rollback
 
 The expanded December 19 experiment failed its citation and limitation checks.

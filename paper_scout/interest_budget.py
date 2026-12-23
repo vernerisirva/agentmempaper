@@ -21,6 +21,7 @@ a person reconciles it.
 from contextlib import closing
 from datetime import UTC, date, datetime, timedelta
 import math
+from pathlib import Path
 import sqlite3
 from uuid import uuid4
 
@@ -112,6 +113,8 @@ def open_run(path, *, reasons=None):
     provider_budget.prices(PROVIDER, MODEL, day)  # Refuses a stale price table before anything is held.
     if provider_suspension.suspended(PROVIDER):
         return refuse("google_suspended")
+    if not Path(path).is_file():
+        return refuse("private_ledger_missing")
     with closing(sqlite3.connect(path, timeout=30)) as db, db:
         db.execute("BEGIN IMMEDIATE")
         if not db.execute("PRAGMA table_info(operational_daily_budget)").fetchone():
@@ -119,6 +122,8 @@ def open_run(path, *, reasons=None):
         _tables(db)
         if not _expire(db, moment):
             return refuse("interest_run_active")
+        if db.execute("SELECT 1 FROM operational_provider_calls WHERE provider=? AND basis='disputed'", (PROVIDER,)).fetchone():
+            return refuse("google_bill_disputed")
         hold = headroom(db, day)
         if hold < MINIMUM:
             return refuse("interest_share_unavailable")

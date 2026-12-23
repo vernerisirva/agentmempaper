@@ -1,4 +1,5 @@
 """Report commitments separately from quality and eligibility. No dispatch decisions here."""
+from paper_scout import interest_budget
 from paper_scout.provider_budget import LIMIT, STUDY_DAY, USD
 
 ROUTES = {"gemini-standard-low": "Gemini 3.8 Flash", "mini-low": "GPT-5.4 mini", "nano-low": "GPT-5.4 nano"}
@@ -21,8 +22,8 @@ def measure(db, tables, day, disputed):
             GROUP BY 1,2,3""", (str(day),)):
         if provider not in ("google", "openai"):
             continue
-        purpose = ("science" if not benchmark else "preliminary" if origin
-                   else "experimental")
+        purpose = ("science" if not benchmark else "interest" if benchmark == interest_budget.LANE
+                   else "preliminary" if origin else "experimental")
         counts.setdefault(purpose, {})[provider] = dict(
             calls=calls, usd=None if provider in disputed else debit / USD)
     result = dict(direct=counts, study={})
@@ -48,7 +49,8 @@ def measure(db, tables, day, disputed):
 
 def render(data):
     lines = []
-    for key, label in (("science", "Science including recovery"), ("preliminary", "Recurring notes"),
+    for key, label in (("science", "Science including recovery"), ("interest", "Interest feed"),
+                       ("preliminary", "Recurring notes"),
                        ("experimental", "Experiments including manual pilots")):
         values = []
         for provider, name in (("google", "Gemini"), ("openai", "OpenAI")):

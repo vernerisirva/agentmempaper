@@ -774,9 +774,10 @@ December 2026, whatever the cron minute. `paper-scout-clock.yml` therefore start
   the wait. Seven environments, `paper-scout-clock-15` … `paper-scout-clock-960`, carry fixed timers of 15 × 2^k
   minutes. The plan job chooses timers that end a few minutes early; the last job sleeps the remainder and then
   dispatches `paper-scout.yml` with `trigger=clock` at 06:30 Stockholm. It then arms the next day's clock.
-- The start follows arXiv. Its [API refreshes once a day at midnight US Eastern](https://info.arxiv.org/help/api/user-manual.html),
-  06:00 in Stockholm. The starts of 22 and 23 December 2026 were at 05:00, before that refresh, so the latest
-  announcement waited for the next day's run.
+- The start follows arXiv. Its [API manual](https://info.arxiv.org/help/api/user-manual.html) says new papers become
+  searchable once a day, at midnight. In US Eastern time, which arXiv keeps, that is normally 06:00 in Stockholm.
+  The first clock run, at 05:00 on 22 December 2026, found no paper submitted the day before. A later start
+  does not help when arXiv requests fail, as they did on 23 December.
 - The plan refuses to run if any environment is missing or its timer differs. GitHub would otherwise create a
   missing environment without a timer and fire at once.
 - Duplicate clocks for one target are harmless. The lowest run ID keeps the target, checked when the wait is

@@ -184,6 +184,16 @@ class Fire(Harness):
         self.assertEqual(fake.scout_dispatches(), [{"trigger": "clock"}])
         self.assertEqual(fake.armed(), ["2026-12-23T04:00Z"])
 
+    def test_the_later_start_carries_over_midwinter_and_both_clock_changes(self):
+        # The last start at the earlier time hands over to 06:30 Stockholm, and so does every one after it.
+        for target, following in (("2026-12-23T04:00Z", "2026-12-24T05:30Z"), ("2026-12-24T05:30Z", "2026-12-25T05:30Z"),
+                                  ("2027-03-27T05:30Z", "2027-03-28T04:30Z"), ("2027-10-30T04:30Z", "2027-10-31T05:30Z")):
+            with self.subTest(target=target):
+                fake = FakeGitHub([run(500, target, status="in_progress")])
+                self.call(fake, ["fire", "--target", target], clock.parse(target))
+                self.assertEqual(fake.scout_dispatches(), [{"trigger": "clock"}])
+                self.assertEqual(fake.armed(), [following])
+
     def test_tomorrows_clock_is_not_armed_twice(self):
         fake = FakeGitHub([run(500, self.TARGET, status="in_progress"), run(501, "2026-12-23T04:00Z")])
         self.call(fake, ["fire", "--target", self.TARGET], at("2026-12-22T04:00"))
@@ -266,6 +276,12 @@ class Watchdog(Harness):
         self.assertEqual(fake.armed(), ["2026-12-23T04:00Z"])
         self.call(fake, ["ensure"], at("2026-12-22T10:31"))
         self.assertEqual(fake.armed(), ["2026-12-23T04:00Z"])
+
+    def test_ensure_and_next_arm_the_later_start(self):
+        for command in (["ensure"], ["plan", "--target", "next"]):
+            fake = FakeGitHub()
+            self.call(fake, command, at("2026-12-24T07:00"))
+            self.assertEqual(fake.armed(), ["2026-12-25T05:30Z"])
 
     def test_pending_lists_targets_for_the_claim_decision(self):
         fake = FakeGitHub([run(1, "2026-12-22T04:00Z"), run(2, "2026-12-22T04:00Z", dry=True)])

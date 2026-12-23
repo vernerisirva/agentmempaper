@@ -35,11 +35,12 @@ from zoneinfo import ZoneInfo
 
 ROOT_DATABASE = Path("data/paper_scout.sqlite3")
 LOCAL_ZONE = ZoneInfo("Europe/Stockholm")
-#: The normal run starts at this local time. The arXiv API refreshes once a day at midnight
-#: US Eastern (https://info.arxiv.org/help/api/user-manual.html). That is 06:00 in Stockholm,
-#: or 05:00 in the weeks when only one of the two has changed its clocks. An earlier start
-#: finds the latest announcement a day late. Science begins about 20 minutes after the start
-#: (state restore, validation and discovery) and the site is published before 07:30.
+#: The normal run starts at this local time. The arXiv API manual says new papers become
+#: searchable once a day, at midnight after they were processed
+#: (https://info.arxiv.org/help/api/user-manual.html). We read that as US Eastern, arXiv's own
+#: clock: 06:00 in Stockholm, or 05:00 in the weeks when only one side has changed its clocks.
+#: An earlier start can find the latest announcement a day late. Science begins about 20
+#: minutes after the start and the site is published about 70 to 90 minutes after it.
 LOCAL_START = time(6, 30)
 #: Until this day the clock started at 05:00, an hour before the winter refresh. Reports still
 #: measure those starts against the time they were meant to keep.

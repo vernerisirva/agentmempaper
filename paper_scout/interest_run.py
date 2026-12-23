@@ -447,8 +447,8 @@ def explain(client, paper, today):
             text = interest.parse_text(answer[1])
         except (KeyError, ValueError, TypeError):
             break
-        if attempts and all(text[k] == attempts[-1]["text"][k] for k in interest.STATEMENTS):
-            break  # The same text again. Asking again until a check agrees would be no check.
+        if attempts and "check" in attempts[-1] and all(text[k] == attempts[-1]["text"][k] for k in interest.STATEMENTS):
+            break  # The rejected text again. Asking until a check agrees would be no check.
         problems = interest.mechanical(text, paper["title"], paper["abstract"])
         attempt = dict(write=answer[0], text=text, problems=problems)
         attempts.append(attempt)

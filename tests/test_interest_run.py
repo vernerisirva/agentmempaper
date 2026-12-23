@@ -376,6 +376,12 @@ class RunTests(FeedCase):
         self.assertEqual(self.score(Lenient())["explained"], 0)
         self.assertEqual(efforts, ["medium"])
 
+    def test_a_repair_that_only_corrects_a_quote_is_checked(self):
+        texts = iter([GOOD | dict(what_quote="words that are not in it"), GOOD])
+        self.intake(paper(1))
+        self.assertEqual(self.score(FakeGemini(write=lambda c: next(texts)))["explained"], 1)
+        self.assertEqual([s for s, _ in self.model.sent].count("check"), 1)
+
     def test_a_check_that_ran_too_long_is_asked_once_more_with_less_thinking(self):
         self.intake(paper(1))
         class Long(FakeGemini):

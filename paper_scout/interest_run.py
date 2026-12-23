@@ -224,30 +224,34 @@ def _votes(db):
 
 # --- Provider -------------------------------------------------------------------------
 
-def send(wire):
+def send(wire, timeout=120):
     request = Request(ENDPOINT, wire, {"Authorization": "Bearer " + os.environ["GEMINI_API_KEY"],
                                        "Content-Type": "application/json"})
-    with build_opener(_NoRedirect).open(request, timeout=120) as response:
+    with build_opener(_NoRedirect).open(request, timeout=timeout) as response:
         return response.read(1 << 20)
 
 
 class Client:
     """Dispatches ledgered requests. Each has one reservation, one receipt and one settlement."""
 
-    def __init__(self, path, owner, transport=send, pause=20):
+    def __init__(self, path, owner, transport=send, pause=20, *, tier=None, until=None):
         self.path, self.owner, self.transport, self.pause = path, owner, transport, pause
+        self.tier, self.until = tier, until   # a cheaper tier to try first, and when to stop asking
         self.ledger = interest_budget.InterestLedger(path, owner)
         self.lock, self.stopped, self.failures = threading.Lock(), None, 0
 
     def call(self, step, body, papers, *, keep=0, attempt=1):
         """Return the model's text, or nothing. A failure never raises and never repeats silently."""
-        wire = json.dumps(body).encode()
+        tier = self.tier
+        wire = json.dumps(body | dict(service_tier=tier) if tier else body).encode()
         reference = f"{interest.VERSION}-{self.owner}-{attempt}-{sha256(wire).hexdigest()}"
         with self.lock:
+            if self.until and time.monotonic() >= self.until:
+                self.stopped = self.stopped or "time_is_up"
             if self.stopped:
                 return None
             try:
-                self.ledger.reserve(reference, body, keep=keep)
+                self.ledger.reserve(reference, json.loads(wire), keep=keep)
             except CostCeilingExceeded as exc:
                 # Running out of the scoring share must not end the steps it was kept for.
                 if not (keep and str(exc) == "interest_share_exhausted"):
@@ -262,7 +266,7 @@ class Client:
         try:
             data = json.loads(self.transport(wire))
             data = data[0] if isinstance(data, list) and data else data
-            usage = _reported_usage(data)
+            usage = _reported_usage(data) | (dict(service_tier=str(data.get("service_tier"))[:20]) if tier else {})
             if data.get("error"):
                 status = "provider_error"
             else:
@@ -282,11 +286,14 @@ class Client:
                 db.execute("UPDATE interest_calls_v1 SET status=?,seconds=?,usage=?,response=? WHERE reference=?",
                            (status, round(time.monotonic() - started, 2), json.dumps(usage), text, reference))
             try:
-                self.ledger.settle(reference, usage, wrong_model=wrong)
+                self.ledger.settle(reference, usage, wrong_model=wrong, tier=usage.get("service_tier"))
             except CostCeilingExceeded as exc:
                 self.stopped = str(exc)
-            again = attempt == 1 and status in RETRY
-            if status == "complete" or status.startswith("finish_"):
+            answered = status == "complete" or status.startswith("finish_")
+            again = attempt == 1 and (status in RETRY or bool(tier) and not answered and status not in REFUSED)
+            if tier and not answered:
+                self.tier = None   # Refusals are charged in full, so the rest of the run pays the normal price.
+            if answered:
                 self.failures = 0   # The provider answers. A truncated answer is this request's own problem.
             elif not again:
                 self.failures += 1
@@ -318,6 +325,16 @@ class Client:
             for part in pool.map(one, groups):
                 result.update(part)
         return result
+
+
+def first_scores(client, papers, today, *, keep=0):
+    """Score papers in groups, then the ones left over in smaller groups. Returns what was scored."""
+    # An abstract that addresses its reviewer is judged alone, so it cannot influence the other papers.
+    alone = [p for p in papers if reviewer_directed_text(p["title"] + ". " + p["abstract"])]
+    rest = [p for p in papers if p not in alone]
+    done = client.grouped("score", chunks(rest, BATCH) + chunks(alone, 1), keep=keep, today=today)
+    todo = [p for p in rest if p["paper"] not in done]
+    return done | client.grouped("score", chunks(todo, min(SMALL_BATCH, max(1, len(todo) // 2))), keep=keep, today=today)
 
 
 # --- Selection ------------------------------------------------------------------------
@@ -512,13 +529,8 @@ def score(root, owner, *, transport=send, today=None, similar=similarity, refere
     with connect(path) as db:
         waiting = pending(db, today)
     waiting = [p for p in waiting if not hidden(p)]
-    tail, done = client.ledger.remaining() * TAIL // 100, {}
-    # An abstract that addresses its reviewer is judged alone, so it cannot influence the other papers.
-    alone = [p for p in waiting if reviewer_directed_text(p["title"] + ". " + p["abstract"])]
-    rest = [p for p in waiting if p not in alone]
-    done |= client.grouped("score", chunks(rest, BATCH) + chunks(alone, 1), keep=tail, today=today)
-    todo = [p for p in rest if p["paper"] not in done]
-    done |= client.grouped("score", chunks(todo, min(SMALL_BATCH, max(1, len(todo) // 2))), keep=tail, today=today)
+    tail = client.ledger.remaining() * TAIL // 100
+    done = first_scores(client, waiting, today, keep=tail)
     left = [p for p in waiting if p["paper"] not in done]
 
     def pool():
@@ -632,6 +644,16 @@ def metrics(path, owner, result, covered):
 EXPECTED = {"todays_normal_run_has_not_started", "todays_list_is_complete", "interest_share_unavailable"}
 
 
+def announce(owner, reasons, expected=frozenset(EXPECTED)):
+    """Pass the run identifier to the next workflow step, or say why there is none."""
+    if not owner:
+        print(f"::warning::Interest scoring skipped ({reasons[0]})", file=sys.stderr)
+    # stdout becomes a step output. It carries the run identifier and nothing else.
+    print("owner=" + (owner or ""), flush=True)
+    if not owner and not set(reasons) & expected:
+        sys.exit("Interest scoring needs attention.")  # A red run, so the owner hears about it.
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("step", choices=("intake", "open", "score", "close", "publish"))
@@ -651,12 +673,7 @@ def main(argv=None):
                 owner = interest_budget.open_run(path, reasons=reasons)
         except CostCeilingExceeded as exc:
             reasons = [str(exc)]
-        if not owner:
-            print(f"::warning::Interest scoring skipped ({reasons[0]})", file=sys.stderr)
-        # stdout becomes a step output. It carries the run identifier and nothing else.
-        print("owner=" + (owner or ""), flush=True)
-        if not owner and not set(reasons) & EXPECTED:
-            sys.exit("The reading list needs attention.")  # A red run, so the owner hears about it.
+        announce(owner, reasons)
     elif args.step == "score":
         owner, today = os.environ["PAPER_SCOUT_INTEREST_RUN"], now().date()
         result = score(args.root, owner, today=today)

@@ -1,0 +1,260 @@
+"""Historical interest scoring: after the day's list, once per paper, inside the same share."""
+from contextlib import closing, redirect_stderr, redirect_stdout
+from datetime import timedelta
+import io
+import json
+from pathlib import Path
+import sqlite3
+import unittest
+from unittest.mock import patch
+from urllib.error import HTTPError
+
+import yaml
+
+from paper_scout import interest, interest_budget, interest_history as history, interest_page, interest_run as run
+from paper_scout.runtime_snapshot import STATE_PATHS
+from test_interest_run import ABSTRACT, FakeGemini, FeedCase, TODAY, paper
+
+WORKFLOW = Path(__file__).parent.parent / ".github/workflows/interest-history.yml"
+
+
+class Tiered(FakeGemini):
+    """Serves the half-price tier and says so, unless told what else to do."""
+
+    def __init__(self, tier="flex", refuse=(), **steps):
+        super().__init__(**steps)
+        self.tier, self.refuse, self.tiers = tier, list(refuse), []
+
+    def __call__(self, wire):
+        asked = json.loads(wire).get("service_tier")
+        self.tiers.append(asked)
+        if asked and self.refuse:
+            raise HTTPError("https://example.org", self.refuse.pop(0), "busy", {}, None)
+        answer = json.loads(super().__call__(wire))
+        if asked and self.tier:
+            answer["service_tier"] = self.tier
+        return json.dumps(answer).encode()
+
+
+class HistoryCase(FeedCase):
+    def setUp(self):
+        super().setUp()
+        self.enterContext(patch.object(history, "now", lambda: self.moment))
+        self.enterContext(patch.object(history, "reserved", lambda root: lambda p: p["paper"] in self.hidden))
+
+    def library(self, rows, path=STATE_PATHS[0]):
+        (self.root / path).parent.mkdir(parents=True, exist_ok=True)
+        with closing(sqlite3.connect(self.root / path)) as db, db:
+            db.execute("""CREATE TABLE IF NOT EXISTS papers(canonical_key TEXT, arxiv_id TEXT, title TEXT, abstract TEXT,
+                          url TEXT, published_date TEXT, first_seen_at TEXT, relevance_decision TEXT)""")
+            db.executemany("INSERT INTO papers VALUES(?,?,?,?,?,?,'2026-10-01',?)", rows)
+
+    def old(self, n, group="relevant", *, title=None, abstract=ABSTRACT, published="2026-09-10"):
+        aid = f"2609.{n:05d}"
+        return (f"arxiv:{aid}", aid, title or f"Older replay study number {n} for agents", abstract,
+                "https://arxiv.org/abs/" + aid, published, group)
+
+    def finish_list(self):
+        self.intake(*(paper(n) for n in range(12)))
+        self.score()
+
+    def past(self, model=None, **options):
+        self.model = model or Tiered()
+        reasons = []
+        owner = history.open_run(self.root, reasons)
+        self.assertTrue(owner, reasons)
+        with redirect_stderr(io.StringIO()):
+            report = history.score(self.root, owner, transport=self.model, pause=0, **options)
+        interest_budget.InterestLedger(self.path, owner).close()
+        return report
+
+    def scored(self):
+        return {r[0] for r in self.rows("SELECT paper FROM interest_scores_v1 WHERE paper LIKE 'arxiv:2609%'")}
+
+
+class HistoryTests(HistoryCase):
+    def test_the_days_own_list_comes_first(self):
+        self.library([self.old(1)])
+        reasons = []
+        self.assertIsNone(history.open_run(self.root, reasons))
+        self.assertEqual(reasons, ["todays_list_comes_first"])
+        self.finish_list()
+        with closing(sqlite3.connect(self.path)) as db, db:   # a list from a run that was cut short
+            db.execute("UPDATE interest_reports_v1 SET report=json_set(report,'$.stopped','provider_unavailable')")
+        self.assertIsNone(history.open_run(self.root, []))
+
+    def test_a_paper_is_scored_once_and_the_next_run_continues(self):
+        self.library([self.old(n) for n in range(60)])
+        self.finish_list()
+        first = self.past(minutes=0)
+        self.assertEqual((first["scored"], first["stopped"], self.model.sent), (0, "time_is_up", []))
+        self.assertEqual(self.past()["scored"], 60)
+        self.assertEqual(len(self.scored()), 60)
+        reasons = []
+        self.assertIsNone(history.open_run(self.root, reasons))
+        self.assertEqual(reasons, ["history_is_complete"])
+
+    def test_money_ends_a_run_and_nothing_is_lost_or_repeated(self):
+        self.library([self.old(n) for n in range(24 * 30)])
+        self.finish_list()
+        with closing(sqlite3.connect(self.path)) as db, db:   # most of the share is gone
+            db.execute("UPDATE operational_provider_calls SET debit=?,maximum=? WHERE rowid=1",
+                       (interest_budget.FEED * 70 // 100,) * 2)
+        first = self.past(Tiered(tier=None))
+        self.assertEqual(first["stopped"], "interest_share_exhausted")
+        self.assertTrue(0 < first["scored"] < 720)
+        spent, = self.rows("SELECT SUM(debit) FROM operational_provider_calls")[0]
+        self.assertLessEqual(spent, interest_budget.FEED)
+        self.moment += timedelta(days=1)
+        self.finish_list()
+        before = self.scored()
+        self.past()
+        asked = [t for _, c in self.model.sent for _, t in FakeGemini.titles(c)]
+        titles = dict(self.rows("SELECT arxiv_id,title FROM papers"))
+        self.assertFalse({titles[p.removeprefix("arxiv:")] for p in before} & set(asked))
+        self.assertEqual(len(self.scored()), 720)
+
+    def test_one_paper_in_several_libraries_is_asked_about_once(self):
+        self.library([self.old(1), ("doi:10.1/x", None, "Older replay study number 1 for agents", ABSTRACT, None, None, "maybe")])
+        self.library([self.old(1), self.old(2)], STATE_PATHS[1])
+        self.finish_list()
+        self.assertEqual(self.past()["scored"], 2)
+
+    def test_new_papers_belong_to_the_daily_run(self):
+        new = paper(3)
+        self.library([("arxiv:" + new.arxiv_id, new.arxiv_id, new.title, ABSTRACT, new.url, new.published_date, "relevant"),
+                      self.old(1)])
+        self.finish_list()
+        self.assertEqual([p["paper"] for p in history.waiting(history.library(self.root, TODAY))], ["arxiv:2609.00001"])
+
+    def test_a_dropped_new_paper_becomes_historical(self):
+        self.intake(paper(1))
+        self.moment += timedelta(days=run.SCORE_DAYS + 1)
+        self.assertEqual([p["state"] for p in history.library(self.root, self.moment.date())], ["waiting"])
+
+    def test_filtered_archived_reserved_and_empty_papers_are_not_sent(self):
+        self.library([self.old(1), self.old(2, "irrelevant"), self.old(3), self.old(4, abstract="")])
+        self.library([self.old(5)], STATE_PATHS[3])
+        self.hidden = {"arxiv:2609.00003"}
+        self.finish_list()
+        report = self.past()
+        self.assertEqual(self.scored(), {"arxiv:2609.00001"})
+        self.assertEqual(report["progress"]["relevant"]["reserved"], 1)
+        self.assertEqual(report["progress"]["relevant"]["no_abstract"], 1)
+
+    def test_relevant_papers_come_before_doubtful_ones_and_new_before_old(self):
+        self.library([self.old(1, "maybe", published="2026-11-01"), self.old(2, published="2025"), self.old(3, published="2026-08-01")])
+        self.assertEqual([p["arxiv"][-1] for p in history.waiting(history.library(self.root, TODAY))], ["3", "2", "1"])
+
+    def test_a_paper_the_model_never_returns_is_given_up(self):
+        self.library([self.old(1)])
+        for _ in range(6):
+            if history.waiting(history.library(self.root, self.moment.date())):
+                self.finish_list()
+                self.past(Tiered(score=lambda c: dict(papers=[]) if "Older" in c else FakeGemini().score(c)))
+            self.moment += timedelta(days=1)
+        self.assertEqual([p["state"] for p in history.library(self.root, TODAY) if p["paper"] == "arxiv:2609.00001"], ["unanswered"])
+        asked, = self.rows("SELECT COUNT(*) FROM interest_calls_v1 WHERE papers LIKE '%2609.00001%'")[0]
+        self.assertEqual(asked, history.TRIES)
+
+    def test_the_half_price_needs_the_answers_own_word(self):
+        self.library([self.old(n) for n in range(24)])
+        self.finish_list()
+        half = self.past()
+        self.assertEqual((half["half_price"], set(self.model.tiers)), (1, {"flex"}))
+        with closing(sqlite3.connect(self.path)) as db, db:
+            db.execute("DELETE FROM interest_scores_v1 WHERE paper LIKE 'arxiv:2609%'")
+        silent = self.past(Tiered(tier=None))
+        self.assertEqual(silent["half_price"], 0)
+        self.assertAlmostEqual(silent["usd"], 2 * half["usd"], places=5)
+
+    def test_a_refused_tier_costs_one_request_and_the_rest_pays_the_normal_price(self):
+        self.library([self.old(n) for n in range(24 * 5)])
+        self.finish_list()
+        report = self.past(Tiered(refuse=[503]))
+        self.assertEqual(self.model.tiers, ["flex"] + [None] * 5)
+        self.assertEqual((report["scored"], report["failed"], report["half_price"]), (120, 1, 0))
+
+    def test_only_the_feeds_own_tables_change_and_the_list_does_not(self):
+        self.library([self.old(n) for n in range(30)])
+        self.finish_list()
+        names = [r[0] for r in self.rows("SELECT name FROM sqlite_master WHERE type='table'")]
+        allowed = {"interest_scores_v1", "interest_calls_v1", "interest_runs_v1", "operational_provider_calls"}
+        before = {n: self.rows(f"SELECT * FROM {n}") for n in names}
+        self.past()
+        after = {n: self.rows(f"SELECT * FROM {n}") for n in names}
+        self.assertLessEqual({n for n in names if before[n] != after[n]}, allowed)
+        for name in allowed:   # rows are added, and none that existed is altered
+            self.assertLessEqual(set(before[name]), set(after[name]))
+        with run.connect(self.path) as db:
+            pool = run.candidates(db, TODAY + timedelta(days=1), interest.load_reference())
+        self.assertFalse(self.scored() & pool.keys())
+        self.assertEqual(interest_page.collect(self.root)["scored"], 12)
+
+    def test_the_commands_pass_only_the_run_identifier_and_report_counts(self):
+        self.library([self.old(1, title="A private title nobody should see in a log")])
+        self.finish_list()
+        out, err = io.StringIO(), io.StringIO()
+        with redirect_stdout(out), redirect_stderr(err):
+            history.main(["open", "--root", str(self.root)])
+        owner = out.getvalue().strip().removeprefix("owner=")
+        self.assertRegex(owner, "^[0-9a-f]{32}$")
+        out = io.StringIO()
+        with patch.dict("os.environ", PAPER_SCOUT_INTEREST_RUN=owner), redirect_stdout(out), \
+                patch.object(history, "score", lambda root, o: dict(self.score_with(root, o))):
+            history.main(["score", "--root", str(self.root)])
+        self.assertNotIn("private title", out.getvalue())
+        self.assertEqual(json.loads(self.rows("SELECT report FROM interest_history_v1")[0][0])["scored"], 1)
+
+    def score_with(self, root, owner, real=history.score):
+        return real(root, owner, transport=Tiered(), pause=0)
+
+    def test_an_expected_pause_is_quiet_and_anything_else_is_red(self):
+        with redirect_stdout(io.StringIO()), redirect_stderr(io.StringIO()):
+            history.main(["open", "--root", str(self.root)])   # no list yet
+            with patch.object(history, "open_run", lambda root, reasons: reasons.append("google_bill_disputed")):
+                with self.assertRaises(SystemExit):
+                    history.main(["open", "--root", str(self.root)])
+
+
+class HistoryWorkflowTests(unittest.TestCase):
+    def setUp(self):
+        self.text = WORKFLOW.read_text()
+        self.flow = yaml.safe_load(self.text)
+        self.job, = self.flow["jobs"].values()
+        self.steps = {s.get("name"): s for s in self.job["steps"]}
+
+    def test_it_shares_the_lock_and_can_write_nothing_public(self):
+        main = yaml.safe_load((WORKFLOW.parent / "paper-scout.yml").read_text())
+        self.assertEqual(self.flow["concurrency"], main["concurrency"])
+        self.assertEqual(self.flow["permissions"], dict(contents="read"))
+        self.assertNotIn("permissions", self.job)
+        self.assertNotIn("git ", self.text)
+
+    def test_only_scoring_sees_a_key_and_only_geminis(self):
+        self.assertEqual([n for n, s in self.steps.items() if any(k.endswith("_API_KEY") for k in s.get("env", {}))],
+                         ["Score the next historical papers"])
+        self.assertNotIn("secrets.OPENROUTER_API_KEY", self.text)
+        self.assertNotIn("OPENAI_API_KEY", self.text)
+
+    def test_the_hold_is_saved_first_and_always_released(self):
+        names = [s.get("name") for s in self.job["steps"]]
+        order = ["Hold what the reading list left", "Save the hold before any request", "Score the next historical papers",
+                 "Release the unused share and save every receipt"]
+        self.assertEqual([n for n in names if n in order], order)
+        self.assertEqual(self.steps[order[2]]["if"], "steps.checkpoint.outcome == 'success'")
+        self.assertEqual(self.steps[order[3]]["if"], "always() && steps.checkpoint.outcome == 'success'")
+
+    def test_the_last_request_ends_before_the_job_and_the_job_before_the_hold(self):
+        self.assertLess(history.MINUTES * 60 + history.ANSWER + 300, self.job["timeout-minutes"] * 60)
+        self.assertLess(timedelta(minutes=self.job["timeout-minutes"]), interest_budget.LIFETIME)
+        self.assertLess(timedelta(seconds=history.ANSWER), interest_budget.GRACE)
+
+    def test_it_follows_a_finished_reading_list(self):
+        self.assertEqual(self.flow[True]["workflow_run"]["workflows"],
+                         [yaml.safe_load((WORKFLOW.parent / "interest-feed.yml").read_text())["name"]])
+        self.assertIn("workflow_run.conclusion == 'success'", self.job["if"])
+
+
+if __name__ == "__main__":
+    unittest.main()

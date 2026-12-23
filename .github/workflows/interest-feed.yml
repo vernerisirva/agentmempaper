@@ -1,0 +1,178 @@
+name: Paper Scout reading list
+# Scores the day's new papers and publishes docs/today.html after the normal daily run.
+# Spending: its own share of Google's daily limit (paper_scout/interest_budget.py), at
+# most $2.50, held and saved before the first request. It never calls OpenRouter or
+# OpenAI. It never assesses, promotes or rejects a paper.
+
+on:
+  workflow_run:
+    workflows: ["Paper Scout"]
+    branches: [main]
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# The one lock every writer of the private state shares.
+concurrency:
+  group: paper-scout-refs/heads/main
+  cancel-in-progress: false
+  queue: max
+
+jobs:
+  score:
+    # Only the normal daily run starts this, whether or not its scientific part succeeded.
+    # A deployment, recovery or manual run does not, so the deployment below cannot recurse.
+    if: >-
+      github.repository == 'vernerisirva/agentmempaper' && github.ref == 'refs/heads/main' &&
+      github.run_attempt == 1 && (github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.head_repository.full_name == github.repository &&
+      github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.run_attempt == 1 &&
+      github.event.workflow_run.path == '.github/workflows/paper-scout.yml' &&
+      github.event.workflow_run.conclusion != 'skipped' &&
+      (github.event.workflow_run.event == 'schedule' ||
+      github.event.workflow_run.display_title == 'Paper Scout · daily clock')))
+    runs-on: ubuntu-latest
+    # Shorter than interest_budget.LIFETIME, so nothing can be billed after a hold expires.
+    timeout-minutes: 45
+    environment: github-pages
+    outputs:
+      generation: ${{ steps.final.outputs.state_persist_generation }}
+      scored: ${{ steps.score.outcome }}
+    env:
+      PAPER_SCOUT_INTEREST_RUN: ""
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: python -m pip install --disable-pip-version-check -r requirements-dev.txt
+      - name: Restore private state
+        env:
+          PAPER_SCOUT_STATE_REPO: ${{ vars.PAPER_SCOUT_STATE_REPO }}
+          PAPER_SCOUT_STATE_TOKEN: ${{ secrets.PAPER_SCOUT_STATE_TOKEN }}
+        run: python .github/scripts/paper_scout_state.py restore
+      - name: Collect new papers
+        run: python -m paper_scout.interest_run intake
+      - name: Hold this run's share of the daily limit
+        id: open
+        env:
+          PAPER_SCOUT_STARTED_BY: ${{ github.event.workflow_run.event }}
+        run: python -m paper_scout.interest_run open >> "$GITHUB_OUTPUT"
+      - name: Save the hold before any request
+        id: checkpoint
+        if: steps.open.outputs.owner != ''
+        env:
+          PAPER_SCOUT_STATE_REPO: ${{ vars.PAPER_SCOUT_STATE_REPO }}
+          PAPER_SCOUT_STATE_TOKEN: ${{ secrets.PAPER_SCOUT_STATE_TOKEN }}
+        run: |
+          python .github/scripts/prepare_paper_scout_state.py data/paper_scout.sqlite3 data/deep_research/paper_scout.sqlite3 data/engram/paper_scout.sqlite3 data/computer_vision/paper_scout.sqlite3
+          python .github/scripts/paper_scout_state.py persist
+      - name: Score, compare and explain
+        id: score
+        if: steps.checkpoint.outcome == 'success'
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          PAPER_SCOUT_INTEREST_RUN: ${{ steps.open.outputs.owner }}
+        run: python -m paper_scout.interest_run score
+      - name: Release the unused share and save every receipt
+        id: final
+        if: always() && steps.checkpoint.outcome == 'success'
+        env:
+          PAPER_SCOUT_INTEREST_RUN: ${{ steps.open.outputs.owner }}
+          PAPER_SCOUT_STATE_REPO: ${{ vars.PAPER_SCOUT_STATE_REPO }}
+          PAPER_SCOUT_STATE_TOKEN: ${{ secrets.PAPER_SCOUT_STATE_TOKEN }}
+        run: |
+          python -m paper_scout.interest_run close
+          python .github/scripts/prepare_paper_scout_state.py data/paper_scout.sqlite3 data/deep_research/paper_scout.sqlite3 data/engram/paper_scout.sqlite3 data/computer_vision/paper_scout.sqlite3
+          python .github/scripts/paper_scout_state.py persist
+
+  publish:
+    needs: score
+    if: needs.score.outputs.scored == 'success' && needs.score.outputs.generation != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment: github-pages
+    permissions:
+      contents: write
+    outputs:
+      commit: ${{ steps.commit.outputs.commit }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: python -m pip install --disable-pip-version-check -r requirements-dev.txt
+      - name: Restore the saved scores
+        id: restore
+        env:
+          PAPER_SCOUT_STATE_REPO: ${{ vars.PAPER_SCOUT_STATE_REPO }}
+          PAPER_SCOUT_STATE_TOKEN: ${{ secrets.PAPER_SCOUT_STATE_TOKEN }}
+        run: python .github/scripts/paper_scout_state.py restore
+      - name: Build and check the page
+        id: build
+        env:
+          EXPECTED: ${{ needs.score.outputs.generation }}
+          RESTORED: ${{ steps.restore.outputs.state_restore_generation }}
+        run: |
+          set -o pipefail
+          test "$RESTORED" = "$EXPECTED"
+          python -m paper_scout.interest_run publish | tee "$RUNNER_TEMP/published.json"
+          echo "published=$(jq -r .published "$RUNNER_TEMP/published.json")" >> "$GITHUB_OUTPUT"
+          python .github/scripts/check_paper_scout_site.py
+      - name: Commit only the reading list
+        id: commit
+        if: steps.build.outputs.published == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          files=(docs/today.html docs/data/reading-list.json reports/paper_scout/interest-*.json)
+          git diff --cached --quiet
+          for file in "${files[@]}"; do test -f "$file" && test ! -L "$file" || exit 1; done
+          python .github/scripts/check_generated_file_sizes.py "${files[@]}"
+          if grep -qE '(GEMINI_API_KEY|OPENROUTER_API_KEY|PAPER_SCOUT_STATE_TOKEN)[=:][[:space:]]*[A-Za-z0-9_-]{8,}' "${files[@]}"; then
+            echo "::error::Potential credential in generated content"
+            exit 1
+          fi
+          git add -- "${files[@]}"
+          if git diff --cached --quiet; then echo "The reading list is unchanged."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore: publish the daily reading list"
+          auth=(-c credential.helper= -c "credential.helper=!gh auth git-credential")
+          for attempt in 1 2 3; do
+            if git "${auth[@]}" push origin HEAD:refs/heads/main; then break; fi
+            if [ "$attempt" = 3 ]; then echo "::error::Could not push the reading list."; exit 1; fi
+            # Only these files are staged above, so replaying the commit is safe.
+            git stash --include-untracked --quiet
+            git "${auth[@]}" pull --rebase --no-edit origin main
+          done
+          echo "commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+  deploy:
+    needs: publish
+    if: needs.publish.outputs.commit != ''
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: write
+    steps:
+      - name: Queue one deployment of the committed page
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EXPECTED: ${{ needs.publish.outputs.commit }}
+        run: |
+          test "$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)" = "$EXPECTED"
+          gh api "repos/$GITHUB_REPOSITORY/actions/workflows/paper-scout.yml/dispatches" \
+            --method POST --input - <<JSON
+          {"ref":"main","inputs":{"deploy_only":"true","run_assessment":"false","expected_deploy_sha":"$EXPECTED"}}
+          JSON

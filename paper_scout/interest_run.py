@@ -634,7 +634,7 @@ EXPECTED = {"todays_normal_run_has_not_started", "todays_list_is_complete", "int
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("step", choices=("intake", "open", "score", "close"))
+    parser.add_argument("step", choices=("intake", "open", "score", "close", "publish"))
     parser.add_argument("--root", type=Path, default=Path("."))
     args = parser.parse_args(argv)
     path = args.root / STATE_PATHS[0]
@@ -664,11 +664,14 @@ def main(argv=None):
         with connect(path) as db, db:
             db.execute("INSERT OR REPLACE INTO interest_reports_v1 VALUES(?,?,?)", (owner, str(today), json.dumps(report)))
         print(json.dumps(report))
-    else:
+    elif args.step == "close":
         try:
             interest_budget.InterestLedger(path, os.environ["PAPER_SCOUT_INTEREST_RUN"]).close()
         except ValueError:
             print("The run was already closed.")
+    else:
+        from paper_scout.interest_page import publish
+        print(json.dumps(publish(args.root)))
 
 
 if __name__ == "__main__":

@@ -600,6 +600,46 @@ Reports include run assessments and `library-quality-YYYY-MM-DD.json`: relevance
 
 Record [22735829](https://zenodo.org/records/22735829), *Structured Episodic Memory (SEM)* by Berat Araç, was fetched from the public API and its 13-page manuscript inspected on 2026-09-16. The API labels it a preprint, with no creator affiliation; the PDF cover says Independent Researcher. It is classified `repository_only` because no external journal/conference publication is documented. The manuscript supports a scoped scientific pass through explicit methods, numerical paired ablations and limitations; results were not independently reproduced. Small seed counts, engineered Pong tasks and absent conventional RL baselines limit generalization. Topically it is an adjacent Agentic Memory review candidate, and outside Deep Research/Engram. The curation correction is about topical fit, independent of quality and affiliation. The factual fixture retains metadata, file checksum and manuscript evidence, excluding mutable counters.
 
+## Daily reading list
+
+[`docs/today.html`](docs/today.html) answers one question: which papers should I read
+today, and why. It is separate from the scientific review and changes nothing there.
+Stage 1 of the rollout was approved on 23 December 2026. The homepage, the Radar and
+the assessment queue are unchanged.
+
+**What is scored.** Every paper submitted to the four core arXiv categories, new library
+papers from the other sources, and up to 40 a day from neighbouring fields. The topic
+filter does not apply. Reserved papers are recognised by identity and never sent. A
+paper without an abstract waits up to 14 days, and a paper that could not be scored is
+tried again for a week. If arXiv does not return a complete day or papers are still
+unscored, the page says so. An abstract that addresses its reviewer is scored alone.
+
+**How it is ordered.** One Gemini request reads 24 titles and abstracts and scores six
+scales. Each score becomes a rank against a fixed set of 400 papers
+([`interest_reference_v1.json`](config/interest_reference_v1.json)), so days stay
+comparable. The weights are relevance 35, novelty 25, inspiration 20, credibility 15
+and community 5. Inspiration is the best two of transferable method, unexpected
+connection and open question, whatever the topic. Votes can only help. The best 36 are
+then compared side by side. The list holds five picks, five reserves and at most one
+wildcard, with two papers per topic and one per story. A wildcard must name people from
+another field, profession or public role who would do something differently. Many days
+have few such papers, so its place can stay empty.
+
+**What is checked.** The writer first names the abstract's most important caveat. Its
+text needs faithful quotes and may not contain a number the abstract lacks. A separate
+request then judges each statement, and whether something important is missing. One
+repair is allowed. If any statement still fails, the page shows the authors' own words.
+These checks reduce errors and do not exclude them.
+
+**What stays separate.** Each card shows reading relevance, scientific reliability and
+methodological limitations as three fields. The full-text review never moves a paper in
+this list, and doubts never remove one.
+
+The [workflow](.github/workflows/interest-feed.yml) starts after the normal daily run,
+whether or not that run succeeded, and spends only the
+[interest feed share](#interest-feed-share). Scores, texts and receipts stay in private
+`interest_*_v1` tables.
+
 ## Automatic paper assessment
 
 Scheduled runs use Gemini to assess each manuscript and DeepSeek to adjudicate it

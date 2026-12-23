@@ -160,7 +160,7 @@ def _card(paper, *, lead=False):
 <p class="note">Topic fit {fit["fit"]} · novelty {fit["novelty"]} · reusable ideas {fit["ideas"]}</p>{terms}</dd></div>
 <div><dt>Scientific reliability</dt><dd><p>{review}</p>
 <p class="note">Credibility judged from the abstract alone: {known["impression"]}. Provisional.</p></dd></div>
-<div><dt>Methodological limitations</dt><dd>{limits or "<p>None checked yet.</p>"}</dd></div>
+<div><dt>Methodological limitations</dt><dd>{limits or "<p>No limitation has been confirmed yet. That does not mean there is none.</p>"}</dd></div>
 </dl></article>"""
 
 

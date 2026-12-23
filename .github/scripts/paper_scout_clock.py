@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Start the normal Paper Scout run at 05:00 Europe/Stockholm without GitHub's cron.
+"""Start the normal Paper Scout run at 06:30 Europe/Stockholm without GitHub's cron.
 
 GitHub created this repository's scheduled runs 4-25 hours late on every date from
 November to December 2026, whatever the cron minute. ``workflow_dispatch`` runs start
@@ -64,7 +64,7 @@ def stamp(t: datetime) -> str:
 
 def parse(text: str) -> datetime:
     if not re.fullmatch(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}Z", text or ""):
-        raise ValueError("target must look like 2026-12-22T04:00Z")
+        raise ValueError("target must look like 2026-12-24T05:30Z")
     return datetime.strptime(text, "%Y-%m-%dT%H:%MZ").replace(tzinfo=UTC)
 
 

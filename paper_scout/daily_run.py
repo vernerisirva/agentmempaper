@@ -2,7 +2,7 @@
 
 GitHub's ``schedule`` event has started this repository's workflows 4-25 hours late
 since November 2026. A clock workflow (``paper-scout-clock.yml``) therefore dispatches
-the normal run at 05:00 Europe/Stockholm, and the late cron remains as a fallback.
+the normal run at 06:30 Europe/Stockholm, and the late cron remains as a fallback.
 Either trigger may arrive more than once, out of order, or after the other one has
 already done the day's work. This module makes that harmless.
 
@@ -35,9 +35,16 @@ from zoneinfo import ZoneInfo
 
 ROOT_DATABASE = Path("data/paper_scout.sqlite3")
 LOCAL_ZONE = ZoneInfo("Europe/Stockholm")
-#: The normal run starts at this local time. Science begins about 20 minutes later
-#: (state restore, validation and discovery) and the site is published before 06:00.
-LOCAL_START = time(5, 0)
+#: The normal run starts at this local time. The arXiv API refreshes once a day at midnight
+#: US Eastern (https://info.arxiv.org/help/api/user-manual.html). That is 06:00 in Stockholm,
+#: or 05:00 in the weeks when only one of the two has changed its clocks. An earlier start
+#: finds the latest announcement a day late. Science begins about 20 minutes after the start
+#: (state restore, validation and discovery) and the site is published before 07:30.
+LOCAL_START = time(6, 30)
+#: Until this day the clock started at 05:00, an hour before the winter refresh. Reports still
+#: measure those starts against the time they were meant to keep.
+RETIMED = date(2026, 12, 24)
+EARLIER_START = time(5, 0)
 NORMAL_TRIGGERS = ("schedule", "clock")
 SCHEMA = """CREATE TABLE IF NOT EXISTS normal_daily_runs(
     day TEXT PRIMARY KEY NOT NULL,
@@ -53,10 +60,11 @@ def target_on(day: date) -> datetime:
     """The UTC instant of the normal start on a Stockholm calendar day.
 
     Stockholm's daylight-saving changes happen between 02:00 and 03:00 local time, so
-    05:00 local is never skipped or repeated: it is 04:00 UTC in winter and 03:00 UTC
+    06:30 local is never skipped or repeated: it is 05:30 UTC in winter and 04:30 UTC
     in summer, always on the same UTC date as the Stockholm date.
     """
-    return datetime.combine(day, LOCAL_START, LOCAL_ZONE).astimezone(UTC)
+    start = LOCAL_START if day >= RETIMED else EARLIER_START
+    return datetime.combine(day, start, LOCAL_ZONE).astimezone(UTC)
 
 
 def next_target(now: datetime, lead: timedelta = timedelta(minutes=20)) -> datetime:

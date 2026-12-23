@@ -168,8 +168,8 @@ def measure(entries, observations, snapshot, folder, flows, path=None):
 
 
 def _nominal_start(r):
-    """The intended creation time of a normal first attempt: the clock's 05:00 Stockholm
-    target, or 03:37 UTC for the fallback cron, on the run's UTC date."""
+    """The intended creation time of a normal first attempt: the clock's target for
+    that day, or 03:37 UTC for the fallback cron, on the run's UTC date."""
     created = _time(r["created_at"])
     if not created:
         return None, None
@@ -198,7 +198,7 @@ def normal_start_timing(history):
     ok = sum(r["result"] == "success" for r in closed)
     clock = sum(r["event"] == "clock" for r in worked)
     result = f"{ok}/{len(closed)} ended successfully" if closed else "no final results yet"
-    timing = (f"Normal daily runs · {clock} started by the 05:00 Stockholm clock and {len(worked) - clock} "
+    timing = (f"Normal daily runs · {clock} started by the daily clock and {len(worked) - clock} "
               f"by the 03:37 UTC fallback cron · {result}. {len(worked) - len(closed)} pending or unknown. "
               f"{len(stood_down)} triggers stood down because the day's run was complete or a clock owned the start.")
     for r in worked:

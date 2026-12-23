@@ -1,13 +1,13 @@
 """One durable normal daily run: DST targets, decisions, claims and trigger simulations.
 
 Nothing here sends a request. The simulations replay the trigger patterns observed in
-production (a clock at 05:00 Stockholm, a cron 4-25 hours late, duplicate dispatches,
+production (a clock at a fixed Stockholm time, a cron 4-25 hours late, duplicate dispatches,
 failed runs, reruns and runs that cross midnight) against a temporary private database.
 """
 from __future__ import annotations
 
 from contextlib import redirect_stderr, redirect_stdout
-from datetime import UTC, date, datetime, timedelta
+from datetime import UTC, date, datetime, time, timedelta
 import io
 import os
 from pathlib import Path
@@ -15,6 +15,7 @@ import sqlite3
 import tempfile
 import unittest
 from unittest.mock import patch
+from zoneinfo import ZoneInfo
 
 from paper_scout import daily_run
 from paper_scout.daily_run import (accounting_day, claim, complete, decide, next_target, read,
@@ -26,26 +27,43 @@ def at(text: str) -> datetime:
 
 
 class Targets(unittest.TestCase):
-    def test_five_in_stockholm_is_four_utc_in_winter_and_three_in_summer(self):
+    def test_half_past_six_in_stockholm_follows_the_season(self):
+        self.assertEqual(target_on(date(2026, 12, 24)), at("2026-12-24T05:30"))
+        self.assertEqual(target_on(date(2027, 7, 1)), at("2027-07-01T04:30"))
+
+    def test_starts_before_the_correction_keep_their_original_time(self):
         self.assertEqual(target_on(date(2026, 12, 22)), at("2026-12-22T04:00"))
-        self.assertEqual(target_on(date(2027, 7, 1)), at("2027-07-01T03:00"))
+        self.assertEqual(target_on(date(2026, 12, 23)), at("2026-12-23T04:00"))
+
+    def test_every_start_follows_the_daily_arxiv_refresh(self):
+        # The arXiv API refreshes at midnight US Eastern. Both zones change their clocks,
+        # on different dates, so check two full years including the weeks in between.
+        eastern = ZoneInfo("America/New_York")
+        margins = set()
+        for offset in range(800):
+            day = date(2026, 12, 24) + timedelta(days=offset)
+            refresh = datetime.combine(day, time(0), eastern).astimezone(UTC)
+            margins.add(target_on(day) - refresh)
+        self.assertEqual(margins, {timedelta(minutes=30), timedelta(minutes=90)})
 
     def test_daylight_saving_change_days_keep_one_target_on_the_same_utc_date(self):
-        # Stockholm switches at 02:00/03:00 local time, before the 05:00 start.
-        self.assertEqual(target_on(date(2027, 3, 27)), at("2027-03-27T04:00"))
-        self.assertEqual(target_on(date(2027, 3, 28)), at("2027-03-28T03:00"))
-        self.assertEqual(target_on(date(2027, 10, 30)), at("2027-10-30T03:00"))
-        self.assertEqual(target_on(date(2027, 10, 31)), at("2027-10-31T04:00"))
+        # Stockholm switches at 02:00/03:00 local time, before the 06:30 start.
+        self.assertEqual(target_on(date(2027, 3, 27)), at("2027-03-27T05:30"))
+        self.assertEqual(target_on(date(2027, 3, 28)), at("2027-03-28T04:30"))
+        self.assertEqual(target_on(date(2027, 10, 30)), at("2027-10-30T04:30"))
+        self.assertEqual(target_on(date(2027, 10, 31)), at("2027-10-31T05:30"))
         for offset in range(800):
             day = date(2026, 12, 1) + timedelta(days=offset)
             self.assertEqual(target_on(day).date(), day)
-            self.assertIn(target_on(day).hour, (3, 4))
+            self.assertIn(target_on(day).hour, (3, 4, 5))
 
     def test_next_target_needs_twenty_minutes_of_lead(self):
         self.assertEqual(next_target(at("2026-12-22T03:30")), at("2026-12-22T04:00"))
         self.assertEqual(next_target(at("2026-12-22T03:45")), at("2026-12-23T04:00"))
         self.assertEqual(next_target(at("2026-12-21T23:30")), at("2026-12-22T04:00"))
-        self.assertEqual(next_target(at("2027-03-27T12:00")), at("2027-03-28T03:00"))
+        self.assertEqual(next_target(at("2027-03-27T12:00")), at("2027-03-28T04:30"))
+        # The first corrected day, seen from the last run that started at the earlier time.
+        self.assertEqual(next_target(at("2026-12-23T04:01")), at("2026-12-24T05:30"))
 
     def test_the_accounting_day_is_utc(self):
         late = datetime(2026, 12, 22, 0, 30, tzinfo=daily_run.LOCAL_ZONE)  # 23:30 UTC on the 21st

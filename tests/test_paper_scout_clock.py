@@ -386,11 +386,19 @@ class Reporting(unittest.TestCase):
                      result="success", job="success")]
         text = normal_start_timing(dict(runs=runs))
         # A failed claim job skips the scout job too, but it is a failure, not a stand-down.
-        self.assertIn("1 started by the 05:00 Stockholm clock and 2 by the 03:37 UTC fallback cron", text)
+        self.assertIn("1 started by the daily clock and 2 by the 03:37 UTC fallback cron", text)
         self.assertIn("2/3 ended successfully", text)
         self.assertIn("1 triggers stood down", text)
         self.assertIn("Latest fallback cron start created 423 min after its nominal time", text)
         self.assertEqual(normal_start_timing({}), "No normal daily first attempts recorded yet.")
+
+    def test_clock_delay_uses_the_start_time_of_its_own_day(self):
+        from paper_scout.deadlines import normal_start_timing
+        for created, minutes in (("2026-12-23T04:02:00Z", 2), ("2026-12-24T05:33:00Z", 3)):
+            row = dict(workflow="paper-scout.yml", event="clock", attempt=1, created_at=created,
+                       result="success", job="success")
+            self.assertIn(f"Latest clock start created {minutes} min after its nominal time",
+                          normal_start_timing(dict(runs=[row])))
 
     def test_history_recognises_the_clock_run_name(self):
         from paper_scout import workflow_history

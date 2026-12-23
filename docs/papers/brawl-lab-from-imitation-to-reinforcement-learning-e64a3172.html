@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>Brawl Lab: From Imitation to Reinforcement Learning</h1>
           <p class="hero-copy">Sagar Chethan Kumar, Rohith Kanathur</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,325 @@
             <p>How far can a fighting-game agent get by imitating an expert? What does it gain by learning from its own games? We trained a neural network to copy Chosen, the strongest built-in bot in the platform fighting game Brawlhalla. After four hours of training on 32,417 games, it predicted Chosen&#x27;s button presses correctly...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The paper provides an exceptionally detailed, well-designed, and scientifically honest empirical investigation into the transition from imitation learning to reinforcement learning in a complex fighting game. The evidence thoroughly supports all core claims with rigorous statistical metrics and well-conceived baseline comparisons.</p>
+      <p>The authors clearly acknowledge key limitations, including performance drops against unencountered stationary bots (Dummy), reliance on an offline turn-taking simulation rather than real-time screen pixels, and single training run constraints for RL policies.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-23T04:50:57.806425+00:00.</p>
+        <p>Coverage: 41435 of 41435 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>How far can a fighting-game agent get by imitating an expert? What does it gain
+by learning from its own games? We trained a neural network to copy Chosen, the
+strongest built-in bot in the platform fighting game Brawlhalla. After four hours
+of training on 32,417 games, it predicted Chosen&#x27;s button presses correctly 91%
+of the time on unseen games, but only 48% when Chosen changed buttons. It won
+just 2 of 300 games against the three hardest bots. We then let the same network
+learn from 4,096 games with Proximal Policy Optimization (PPO). Against the
+three hardest bots it won 290 of 300 games, including 96 of 100 against Chosen. In
+those same games, the share of active time it spent in states Chosen rarely visited
+fell from 13.0% to 6.5%. To our knowledge, this is the first learned Brawlhalla
+agent to reliably beat Chosen. We continued training against earlier versions of
+the policy for </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>1,024 games of self-play. The final policy won 72 of 100 games
+against its own version from halfway through self-play, but showed no clear gain
+against the built-in bots. Imitation was enough to beat the easier bots, but high
+accuracy on the expert&#x27;s games was a poor guide to how well the agent would
+play on its own.</blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Play frozen earlier
+versions of itself
+1,024 games
+2/300 wins vs. hardest bots 290/300 wins vs. hardest bots 283/300 wins vs. hardest bots
+(b) Playing: The network chooses buttons every 16 ms of game time.
+Game state
+Entity encoder
+summarizes the
+current game state
+Transformer
+reads the last
+32 ticks (≈0.5 s)
+Next buttons
+one of 1,024
+combinations
+Brawlhalla applies the buttons and advances one tick
+Figure 1: One network first copies an expert, then learns from its own games. (a) The three training
+phases. The three hardest bots are Hard, Extreme and Chosen, and the network played the same 300
+test games after each phase. (b) How the trained network plays. At each tick it reads the game state
+and chooses which buttons to press.
+0 25 50 75 100
+Chosen
+Extreme
+Hard
+Medium
+Easy
+Weak
+Dummy
+Games won (of 100)
+(a) Games won
+−3 0 3
+Lives taken−lost per game
+(b) Lives
+Imitation PPO 4,096 Chosen </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>reference
+−500 0 500
+Damage dealt−taken per game
+(c) Damage
+Figure 2: Learning from its own games lets the agent beat the three hardest bots. Each row is one
+built-in bot, from easiest (top) to hardest (bottom). Imitation and PPO (after 4,096 training games)
+played the same 100 test games against each bot. Black ticks show the Chosen bot&#x27;s results over 100
+separate games against each bot. Higher is better in all three panels.
+To our knowledge, this is the first demonstration of a learned Brawlhalla agent that reliably beats
+Chosen. Imitation alone won 2 of 300 games against the three hardest bots, and the same network
+won 290 after PPO. We built an offline environment that exposes the game state every 16 millisec-
+onds of simulated time and waits for the policy to choose its buttons. We recorded 36,007 games
+played by Chosen, saving the game state and the buttons it pressed at each </blockquote></details></li><li><strong>Contribution clarity — pages 3–4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>bots from Weak through Chosen. We split the
+recorded games into 32,417 for training, 1,834 for validation and 1,756 for testing. The network
+learns to predict only Chosen&#x27;s button presses, not those of the other bots.
+Games and scoring.Asetupfixes the stage, the two characters, the opponent and the random seed
+of a game. We play every setup twice. The policy controls one fighter in the first game and the
+other fighter in the second (the twofighter slots), so neither side gains from its character or starting
+position. A game ends when one fighter has lost three lives or after 480 seconds. The fighter that
+took more lives wins, and equal lives is a draw. A win earns onematch point, a draw half a point
+and a loss none. We also report net damage (damage dealt minus damage taken) and the lead in lives
+3
+(lives taken minus lives lost). At each tick the policy gives every button combination a </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>probability,
+then picks one at random using those probabilities.
+Evaluation games.Thetest gamesuse 50 setups for each of the seven opponents, each played
+twice:50×7×2 = 700games. We chose these setups before training began and used them only
+for testing. Their random seeds do not overlap with those used in recorded, training or development
+games. For the main run, we evaluated the imitation policy, PPO after 2,048, 3,072 and 4,096 games,
+and self-play after 256, 512 and 1,024 games once each on this set. The 70development gamesuse
+five other setups per opponent to compare imitation variants and track training progress. To see
+how strong the expert itself is, we also had the Chosen bot play 100 games against each opponent.
+These include the 70 development games but none of the test games. We call them theChosen
+reference. We drew 50 fresh setups for each direct match between policies and </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>a separate 50 for
+each comparison against a common opponent, Chosen or PPO 4,096.
+Intervals.We resample setups with replacement within each opponent level, keeping both fighter
+slots and all policies together. We report the 2.5th and 97.5th percentiles of 50,000 resamples as
+a 95% confidence interval (CI). We trained each policy once, so these intervals measure variation
+across matchups for a fixed training run.</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Policy.Figure 1(b) shows the network. It first summarizes the game at each tick, then looks across
+the last 32 ticks, about half a second, to choose the next buttons. Leto t be the observation at tickt
+andh t = (ot−31, . . . , ot)the last 32 ticks. An entity encoder turns each fighter, each object and the
+overall game state into a vector. Two self-attention layers then let these vectors share information,
+for example where a weapon is relative to a fighter. We concatenate the two fighter vectors and the
+global vector and linearly project them tox t. A causal transformer, which sees only the current and
+past ticks, with eight layers, eight heads and width 256 readsx t−31, . . . , xt and produces a feature
+zt =f θ(ht). Four linear heads predict the next four button combinations:
+πθ,j (a|h t) = softmax
+(︁
+Wjzt +b j
+)︁
+a, j= 1, . . . ,4, a∈ {1, . . . ,1024}.(1)
+Each head gives a probability </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>to all 1,024 combinations. Only the first head is used in play: the
+policy samplesa t+1 ∼π θ,1(· |ht), applies it and observes again. The other three are used only as
+extra targets during imitation. We writeπ θ =π θ,1. The final network has 10.5 million parameters.
+Across the 2,100 games in Figure 16, the median of the per-game median CPU decision times was
+8.4 ms.
+Imitation.The network first learns to copy Chosen&#x27;s recorded button presses. Leta∗t+j be the button
+combination Chosen heldjticks aftertin the recordingsD. We minimize the cross-entropy of the
+four predictions, with most weight on the next tick:
+LBC(θ) =−
+4∑︂
+j=1
+wj E(ht,a∗)∼D
+[︁
+logπ θ,j (a∗t+j |h t)]︁, w= (0.4,0.2,0.2,0.2).(2)
+The loss is low when the network gives high probability to the buttons Chosen pressed. Training
+ran for four hours on one H100 GPU: 54,573 updates with AdamW. We call the result theimitation
+policyand </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>write itπ 0.
+PPO from the imitation policy.PPO learns by trial and error: actions that turn out better than
+expected become more likely, and worse ones less likely. In eachiteration, the current policy plays
+eight new games. We then update the network using those games. The reward for choosinga t+1
+fromh t is
+rt = 0.01 (d+t −d −t ) + (k+t −k −t )−s t,(3)
+whered +t andd −t are the damage dealt and taken,k +t andk −t the lives taken and lost, ands t = 1
+when the policy loses a life with less than 50 damage on it. A fighter with so little damage is hard
+to knock out, so such a loss is usually a fall or a failed return to the stage. With these weights, 100
+damage counts as much as one life, and a life lost at low damage counts twice. A value headV ϕ
+onz t estimates the discounted return, the total future reward with later rewards counting less. With
+γ= 0.995andλ= 0.95, the advantage of an </blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>action, how much better it was than expected, is [10]
+ˆAt = ∑︂
+k≥0
+(γλ)kδt+k, δ t =r t +γV ϕ(ht+1)−V ϕ(ht).(4)
+4
+Table 1: Match points on paired setups. The change is the later policy&#x27;s score minus the earlier
+policy&#x27;s score, with its 95% CI. In the last three rows the two policies play each other.
+Earlier Later Change [95% CI]
+700 test games
+Imitation→PPO 4,096 368 682.5+314.5 [+303,+325.5]
+of these, the 300 against Hard, Extreme and Chosen 2.5 290+287.5 [+280.5,+293.5]
+PPO 2,048→PPO 4,096 668 682.5+14.5 [+2.5,+26.5]
+PPO 3,072→PPO 4,096 681 682.5+1.5 [−7.5,+10.5]
+PPO 4,096→self-play 256 682.5 680.5−2 [−11.5,+7.5]
+Self-play 256→self-play 512 680.5 684+3.5 [−5.5,+13]
+Self-play 512→self-play 1,024 684 681−3 [−12.5,+6.5]
+Direct matches of 100 games
+PPO 4,096 against self-play 256 34 66+32 [+12,+50]
+Self-play 256 against self-play 512 39 61+22 [+4,+40]
+Self-play 512 against self-play 1,024 </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>26.5 73.5+47 [+32,+61]
+Letπ old be the policy that played these games,ρ t =π θ(at+1 |h t)/πold(at+1 |h t)how much
+more likely the new policy is to choose the same action, and ˜At the advantage standardized within
+the iteration. PPO&#x27;s clipped objective [2] gives no further gain onceρ t moves more thanϵfrom 1
+in the direction the advantage favors. This discourages large changes in one iteration. We use the
+Kullback–Leibler divergence (KL) to penalize moving away from the imitation policyπ 0 [7] and
+minimize
+LPPO(θ) =−Et
+[︁
+min(ρt ˜At,clip(ρ t,1−ϵ,1 +ϵ) ˜At)]︁⏞ ⏟⏟ ⏞
+standard PPO
++βE t
+[︁
+KL
+(︁
+πθ(· |ht)∥π 0(· |ht)
+)︁]︁
+⏞ ⏟⏟ ⏞
+stay close to imitation
+.(5)
+We setϵ= 0.2andβ= 0.02. We take at most 64 gradient steps per iteration, stopping early when
+the minibatch estimate ofKL(π old ∥π θ)exceeds 0.01:
+ˆEt[︁(ρt −1)−logρ t]︁ &gt;0.01.(6)
+Algorithm 1 in Appendix E gives the full loop. Each iteration </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>uses one new setup against each of
+Medium, Hard, Extreme and Chosen, from both slots. We ran 512 iterations: 4,096 games, 49.0
+million actions and 23,531 updates.
+Two parts differ from standard PPO. We start from the imitation policy and penalize moving away
+from it, as in AlphaStar [7]. We also add a penalty for losing a life at low damage, which is usually
+a fall off the stage.
+Self-play.Starting from PPO 4,096, we continued training with the same optimizer, PPO settings
+and fixed imitation policyπ 0. We ran four rounds of 32 iterations each, or 256 games per round.
+In each round the opponent was a frozen copy of the policy at the start of that round. We name the
+resulting checkpoints by their cumulative self-play games, 256, 512, 768 and 1,024. Self-play 768
+served as the final round&#x27;s opponent. Appendix E gives the training settings.</blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Test games.The four-hour policy won 361 of 700 games, drew 14 and lost 325. It scored 100, 96.5
+and 74 points against Weak, Easy and Medium, and 1, 1.5 and 0 against Hard, Extreme and Chosen.
+Network selection.We compared nine imitation policies on the same 70 development games (Fig-
+ure 4). With pooling and 64 ticks of history, widths 256, 384 and 512 had similar validation losses
+5
+after two hours (Figure 5). After four hours, widths 256 and 512 won 174 and 173 of the same 350
+games (25 setups per bot from both slots, including the 70 development games). We chose width
+256 for its shorter median CPU decision time (6.3 versus 17.9 ms).
+On the 70 development games, halving the history to 32 ticks made little difference (36 to 36.5
+points). Replacing pooling with entity attention raised the score to 38.5. It also added 41 net
+damage per game (95% CI[12,70]) with about the same number of </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>parameters. Hiding loose
+weapons lowered the score to 34 (change−4.5, 95% CI[−7.5,−1]). Hiding the opponent&#x27;s buttons
+gave 36.5. We kept 32 ticks, entity attention and both inputs.
+Training time and weighting.Training for six or eight hours instead of four lowered the validation
+loss slightly but brought no gain in play (38.5, 37 and 38 points). Weighting examples from 0.5
+to 2 by damage, lives and game outcome over the next two seconds gave 37 points. We selected
+the four-hour policy, which scored 38.5 points to Chosen&#x27;s 61. All nine policies lost all 30 games
+against Hard, Extreme and Chosen.
+Action prediction.The four-hour policy&#x27;s most probable action matched Chosen&#x27;s on 91% of
+57,128 ticks from 128 validation games. Simply repeating the previous buttons would score 85.8%,
+because Chosen rarely changes them. Button changes accounted for 14.2% of ticks but 81.9% of
+errors. On those </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>8,105 ticks the policy predicted a change 68% of the time but matched the new
+combination only 48.3% of the time. Accuracy on changes was 47.9% at six hours and 48.6% at
+eight.
+States reached in play.We grouped states by position, vertical speed, distance to the opponent and
+air jump use (Figure 6). Rare states are those Chosen almost never visits: the least common 5% of
+its time, plus any it never reached in the training sample. In 524 test games the policy spent 10.5% of
+its active time in rare states, against 5.3% in matched Chosen recordings (difference 5.3 percentage
+points, 95% CI[5.0,5.5]). It lost a life within two seconds of 11.4% of rare states and 1.9% of other
+states. Chosen showed the same pattern (3.3% versus 0.7%).
+DAgger .In our earlier DAgger pilot [3], Chosen labeled the learner&#x27;s states in 160 games. We
+trained two policies for 500 updates each, one on expert games </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>alone and one with these labels
+added. Adding the labels improved agreement with Chosen on sampled ticks from 22 held-out
+games (60.0% to 62.2%) but did not improve play. The DAgger policy won 1 of 90 games against
+the three hardest bots and the control won 6. Chosen may itself struggle to recover from positions it
+rarely reaches in its own games.</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Test games.PPO 4,096 won 677 of the 700 games, drew 11 and lost 12 (Figures 7–9). Of the 314.5
+match points it gained over imitation, 287.5 came against Hard, Extreme and Chosen (Table 1).
+Against these bots it scored 99, 95 and 96 points out of 100. The Chosen reference scored 70, 68
+and 50 on its own games. Across all seven opponents, mean damage dealt per game rose from 297
+to 454, and damage taken fell from 340 to 119.
+On the 524 games in Figure 6, PPO 4,096 spent 7.1% of its active time in rare states, down from
+10.5% for imitation. The share of rare observations followed by a lost life within two seconds fell
+from 11.4% to 6.1%.
+How did imitation help?We ran PPO twice more on the same training setups without the imitation
+penalty (β= 0), once from the imitation policy and once from scratch (random weights). After
+4,096 training games, PPO won 666 of 700 test games starting from </blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>imitation and 12 from scratch.
+Against the three hardest bots, wins fell from 290 to 279 out of 300 when we removed the penalty
+and to zero when we also skipped imitation. After 8,192 training games, PPO from scratch won 15
+of 700, including 1 of 300 against the three hardest bots. In these runs, even doubling the number of
+PPO games did not make up for skipping imitation.
+Learning curve.Damage improved before wins did (Figures 3, 11 and 12). After 128 training
+games, the policy dealt 44 more net damage per development game than imitation (95% CI[14,75]),
+while its score rose by 2 points (CI[0,5]). Mean reward over the last 128 training games crossed
+zero near game 550 and reached+5.25by game 2,048.
+6
+0 1,024 2,048 3,072 4,096
+−4
+0
+4
+PPO training games
+Mean reward per game
+(a) Training reward
+0 1,024 2,048 3,072 4,096
+0
+10
+20
+30
+Chosen reference
+PPO training games
+Games won (of 30)
+(b) </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Wins against Hard, Extreme and Chosen
+256 512
+Self-play games
+Figure 3: PPO training from the imitation policy. (a) Mean reward over the last 128 training games.
+(b) Games won against Hard, Extreme and Chosen at the checkpoints shown, on the 30 such games
+among the 70 development games. The line marks the Chosen reference on the same 30 games.
+Squares follow one and two rounds of self-play from PPO 4,096.
+After 2,048, 3,072 and 4,096 training games, the policy won 27, 28 and 27 of 30 development games
+against the three hardest bots. On the 700 test games the second 2,048 training games added 14.5
+match points (CI[2.5,26.5]), 10 against Chosen.
+On 50 new setups against Chosen (Figure 10), PPO 4,096 won 89 games. PPO 2,048 won 84 and
+drew two. Their scores were 89 and 85 (change+4, CI[−6,14]). PPO 4,096 took 83 less damage
+per game (CI[55,112]) and finished 40 seconds sooner (CI[29,52]).</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Self-play 256 won 66 of 100 games against PPO 4,096 (95% CI[56,75]). Self-play 512 then won
+61 of 100 against self-play 256 (CI[52,70], Figure 13). Against the bots, their mean leads grew by
+0.07 and 0.09 lives per game over PPO 4,096 (Table 3).
+Would two more rounds widen that lead? Self-play 1,024 won 72 games against self-play 512, drew
+3 and lost 25, earning 73.5 of 100 points (CI[66,80.5]). Yet against the bots its lead fell from 2.48
+to 2.43 lives per game (change−0.057, 95% CI[−0.121,0.009]). Its score fell from 684 to 681
+points (CI for the change[−12.5,6.5]).
+We also played both checkpoints against PPO 4,096 on the same 50 new setups. Self-play 512
+scored 82 points and self-play 1,024 scored 83.5 (change+1.5, CI[−8,11]). Net damage rose
+against PPO but fell against the bots (Table 2). The later policy beat the earlier one directly, but we
+found no clear gain in points against </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>common opponents.
+Table 2: Doubling self-play from 512 to 1,024 games. Both checkpoints faced the same opponents
+on the same setups. Changes are later minus earlier, with paired 95% CIs.
+Opponent Measure 512 1,024 Change [95% CI]
+PPO 4,096 Points out of 100 82 83.5+1.5 [−8,+11]
+Net damage per game 163 231+68 [+33,+103]
+Lead in lives per game 1.15 1.32+0.17 [−0.13,+0.47]
+Seven bots Points out of 700 684 681−3 [−12.5,+6.5]
+Net damage per game 356 343−13 [−24,−2]
+Lead in lives per game 2.483 2.426−0.057 [−0.121,+0.009]
+Wins by three lives 448 440−8 [−31,+15]
+7</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>PPO narrowed the policy&#x27;s attacks. Four attack types made up 85% of PPO 4,096&#x27;s attacks in the test
+games, against 54% for imitation and 42% for the Chosen reference (Figure 14). On the development
+games it picked up a weapon on 58% of its visits to one, against 44% for imitation (Figure 15).
+The games also show two weaknesses. First, Dummy. PPO 4,096 drew 11 of its 100 test games
+against it, all at the time limit. Dummy sometimes starts a life on a high platform and stays there.
+PPO took 11 of 41 such lives, and the Chosen reference 47 of 51. Self-play 256 and 512 still drew
+13 and 8 games against Dummy. Second, PPO 4,096 lost 103 lives at low damage in the test games,
+against 63 for PPO 2,048, although it lost fewer lives overall (342 against 399).</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Unfamiliar opponents.PPO 4,096 scored lowest against Dummy, a bot it never trained on. PPO
+trained against four of the seven bots, Medium through Chosen. All 11 of PPO 4,096&#x27;s draws were
+against Dummy, which sometimes stays on a high platform. Low-damage losses rose from 63 to
+103 between PPO 2,048 and PPO 4,096, and 26 of those 40 extra losses were against Dummy, Weak
+and Easy. The policy likely became more specialized to its training opponents. Adding the easier
+bots to training would test this.
+Recovering from mistakes.Gu&#x27;s earlier imitation policy could recover from unusual inputs [4].
+Human replays may show more ways to recover than a single bot&#x27;s games. We could train separate
+policies on human and Chosen games and compare them from the same offstage positions.
+Real-time play.The offline game waits for each decision and exposes its state directly. In a live
+game, the agent would </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>have to read the screen, and the game would move on while it decides. We
+expect it to play worse there, since it never trained with delay or missing information. Training with
+a delay of a few ticks would be a first step. Playing humans in real time from screen images would
+require a different evaluation.
+Training budgets.We ran each PPO condition once. Without the imitation penalty, PPO took 48.0
+million actions in 4,096 games when it started from imitation and 14.3 million when it started from
+scratch. The policy trained from scratch played shorter games, so even after 8,192 games it had
+taken only 37.7 million actions.
+Self-play.Each self-play round trains against one frozen opponent. A policy can learn to exploit
+that opponent&#x27;s habits without improving against others. We could train against a mix of bots and
+earlier checkpoints, as in AlphaStar&#x27;s league [7]. To test whether gains </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>against the latest opponent
+come at the cost of earlier wins, we would play a round-robin among saved checkpoints and test
+each against all seven bots on the same new setups.</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +391,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

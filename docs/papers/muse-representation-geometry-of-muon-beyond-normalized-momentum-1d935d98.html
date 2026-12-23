@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>Muse: Representation Geometry of Muon Beyond Normalized Momentum</h1>
           <p class="hero-copy">Da Chang, Qiankun Shi, Lvgang Zhang, Di He, Yaoshuai Ma, Ganzhao Yuan, Yongxiang Liu</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,289 @@
             <p>Muon applies a spectral transformation to matrix momentum, whereas normalized SGD with momentum (nSGDM) normalizes its vectorized form. We introduce \method{} to isolate what matrix representation contributes beyond vector normalization by varying matrix shape and entry organization while keeping parameters and mome...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>This work clearly articulates a substantial theoretical and empirical contribution to understanding matrix spectral optimization, supported by sound mathematical proofs and extensive controlled ablations on real pretraining workloads.</p>
+      <p>The authors explicitly discuss boundaries of their scope, noting that local directional curvature does not entirely dictate multi-step training dynamics, that diagnostics rely on pointwise rather than trajectory-wide Hessian measurements, and noting single-seed tuning for some RMNP baselines.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-23T04:41:28.354233+00:00.</p>
+        <p>Coverage: 96723 of 96723 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Muon applies a spectral transformation to matrix momentum, whereas normalized SGD with momentum
+(nSGDM)normalizesitsvectorizedform. WeintroduceMusetoisolatewhatmatrixrepresentationcontributes
+beyond vector normalization by varying matrix shape and entry organization while keeping parameters and
+momentum in their native coordinates. In 130M and 600M language-model pretraining, order-preserving
+reshaping retains Muon&#x27;s validation-loss advantage over nSGDM, whereas fixed-shape entry shuffling eliminates
+it and degrades performance below nSGDM. To explain this dichotomy, we establish unified stationarity bounds
+for exact polar and fixed-coefficient five-step Newton–Schulz updates and show that under heterogeneous native
+row-block curvature, spectral constraints cap row-group update energy and replace nSGDM&#x27;s worst-block
+curvature cost with weighted-average curvature. Comparing nSGDM, </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>row-block quadratic objective versus native-row curvature ratio
+(log scales, three-seed mean): shuffling entries at fixed native shape destroys Native&#x27;s advantage at high curvature
+heterogeneity for both five-step Newton–Schulz (NS5) and exact polar updates.
+To separate matrix shape from entry organization, we introduceMuse(Section 2), a Frobenius-isometric
+representation framework that transforms momentum before the spectral map and maps the resulting di-
+rection back to original parameter coordinates. Comparingorder-preserving reshapes—Native, near-square
+Square, narrower Skinny, and single-row Vector—againstfixed-shape entry shufflingreveals a sharp empirical
+dichotomy (Figure 1). In both 130M and 600M LLaMA2 pretraining, Square and Skinny retain substantial
+validation-loss gains over Vector under both coupled and fixed-auxiliary AdamW learning-rate protocols: the
+native aspect ratio </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>is not required. In contrast, preserving exact native dimensions while randomly permut-
+ing entry assignments destroys Muon&#x27;s advantage on controlled row-block objectives and degrades 600M
+language-model validation loss well below both Native Muon and nSGDM (Table 2).
+Classical smoothness analysis cannot account for this separation. We first establish a unified ˜︁O(K−1/4)
+nonconvex stationarity guarantee covering arbitrary fixed representations for both exact polar and fixed-
+coefficient five-step Newton–Schulz (NS5) updates (Section 3.1). Under structure-agnostic smoothness,
+dimension-dependent terms grow with the short sidepT and favor Vector (pT = 1). Motivated by Hessian
+block heterogeneity in Transformers (Zhang et al., 2024; 2025b; Dong et al., 2025), we analyze optimization
+under heterogeneous native row-block curvature with bounded cross-group coupling (Section 3.2). </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>threefold. On strongly coupled MLP-Down matrices, however, row normaliza-
+tion loses leverage, whereas full spectral orthogonalization continues to cut directional curvature nearly nine-
+fold. Shared-state energy-exchange and Hessian curvature-relocation interventions further isolate curvature–
+energy correspondence from momentum spectra and first-order alignment.
+Our main contributions are threefold:
+•Empirical separation of shape and entry organization. Museunifies Muon and nSGDM inside
+one spectral family and demonstrates across controlled tasks and 130M and 600M language models that
+order-preserving reshaping preserves Muon&#x27;s advantage whereas fixed-shape entry shuffling destroys it.
+•Row-block curvature theory with exact NS5 bounds.We derive unified stationarity bounds for
+exact polar and fixed-coefficient NS5 updates and show how heterogeneous native row-block curvature
+2</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Throughout,⟨A,B⟩ F = tr(A⊤B)denotes the Frobenius inner product, and∥·∥ F,∥·∥ 2, and∥·∥ ∗ denote
+the Frobenius, spectral, and nuclear norms. A fixed row-major vectorization identifiesRm×n withR d, where
+d=mn. For a compact SVDA=UΣV ⊤ retaining nonzero singular values, we defineOrth(A) =UV⊤
+withOrth(0) =0.
+Amatrix representationis a Frobenius-isometric entry bijectionT:R d →R pT×qT withp TqT =dand
+pT≤q T. GivenZ∈R m×n, its exact spectral direction is
+DT (Z) =T −1(Orth(T(Z))).
+We study the possibly nonconvex stochastic objective
+min
+W∈Rm×n
+f(W), f(W) =E ξ∼D[f(W;ξ)],(1)
+writingFt−1 forthehistorybeforesamplingξ t,Gt =∇f(W t), andˆ︁Gt =∇f(W t;ξt). Algorithm1maintains
+parameters and momentum in original coordinates while computing the spectral direction in represented
+coordinates.
+Algorithm 1 Muse:MUon under reShaping and rEordering
+1:Input:Initial weightsW 1 ∈R m×n, representationT, stepsK, </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To vary matrix aspect ratio without changing entry ordering, we arrange the row-major flattened entries
+into ap×(d/p)matrix withp|dandp≤d/p:
+•Nativeretains the original matrix layout, transposed when needed so thatp≤q.
+•Squareselects the largest divisorp≤d 1/2.
+•Skinnyuses Square&#x27;s row countpto target⌊θp+ 1/2⌋forθ∈{1/8,1/4,1/2,3/4}, choosing the nearest
+valid divisor at mostp(smaller divisor on ties; abbreviated Sk in legends). At 600M,θ= 3/4andθ= 1/2
+produce identical shapes for all224blocks, so we report only distinct layouts (Appendix C.1).
+•Vectorsetsp= 1, placing all entries in one row. For nonzero momentum,DT (M) =M/∥M∥ F, exactly
+recovering per-matrix nSGDM; NS5 produces the same direction up to a fixed scalar absorbed into the
+learning rate.
+3</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We adopt standard smoothness and stochastic-oracle assumptions (Cutkosky &amp; Orabona, 2019; Shen et al.,
+2025; Chang et al., 2025).
+Assumption 3.1.The objectivefis differentiable andL-smooth:∥∇f( ˜︂W)−∇f(W)∥ F≤L∥˜︂W−W∥ F for
+allW, ˜︂W∈R m×n.
+Assumption 3.2.At each stept,ξt is sampled independently ofFt−1, with unbiased gradientsE[ˆ︁Gt|F t−1] =
+Gt and bounded varianceE[∥ˆ︁Gt−Gt∥2F|F t−1]≤σ 2.
+TocapturepracticalMuonimplementations, weanalyzethefixed-coefficientquinticNewton–Schulzmap(Jor-
+dan et al., 2024; Liu et al., 2025): for integerJ≥1andA̸=0, setX 0 =A/∥A∥ F,
+Xj+1 =a 0Xj +a 1(XjX⊤j )Xj +a 2(XjX⊤j )2Xj,(2)
+forj= 0,...,J−1, andN J(A) =X J withN J(0) =0, fixing(a 0,a 1,a 2) = (3.4445,−4.7750,2.0315). The
+represented direction is˜︁DT,J (M) =T −1(NJ(T(M))).
+Theorem 3.1.LetTbe a fixed Frobenius-isometric representation with short sidep T. Fixη &gt;0and
+0&lt;α≤1, and setη t =ηt−3/4 andα t = </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>1−αt−1/2. Run Algorithm 1 withDT using(c,B) = (1,1), or with
+˜︁DT,J using(c,B) = (1/(2 √pT ),5/4); forJ= 5, the tighter constantc= max{1/(2 √pT ),972/(pT + 1458)}
+holds withB= 5/4. Suppose Assumptions 3.1 and 3.2 hold,f≥f⋆,E[f(W 1)]&lt;∞, andE∥∇f(W 1)∥2F &lt;∞.
+Then for everyK≥2,
+min
+1≤t≤K
+E∥T(∇f(Wt))∥∗≤ 1cηK1/4
+[︄
+E[f(W 1)]−f ⋆ + (1−α) 2E∥∇f(W1)∥2F +α 2σ2
++ (1 + lnK)
+(︃
+α2σ2 + 2
+√
+2L2B2pTη2
+α + (c+B) 2pTη22α + LB2pTη22 )︃]︄. (3)
+The proof is deferred to Appendix B.2. Theorem 3.1 establishes an˜︁O(K−1/4)rate for every fixed representa-
+tion under exact polar and fixed-coefficient NS updates, and also controls original-coordinate stationarity via
+mint E∥∇f(Wt)∥∗≤
+√︁
+min(m,n) mint E∥T(∇f(Wt))∥∗. Crucially, however, all dimension-dependent terms
+in (3) increase withpT, favoring Vector (pT = 1). Generic smoothness alone therefore fails to explain why
+matrix representations outperform Vector in </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Because fixed-shape entry shuffling alters which coordinates share a row while preserving matrix dimensions,
+the gap must depend on how representation rows interact with the objective&#x27;s Hessian structure (Zhang
+et al., 2024; 2025b; Dong et al., 2025). We model native row groups (such as individual output rows or
+64-row attention heads) with bounded cross-group coupling.
+Assumption 3.3.ForW∈R p×q withp≤q, letfbe twice continuously differentiable and fix a partition
+of native rows into nonempty groupsI1,...,I k. In group-ordered coordinates, writeH=∇ 2f(W)and
+B= blkdiag j Hjj. Along every update segment of the compared methods,
+∥Hjj∥2≤L j,∥H−B∥ 2≤ε,
+for common nonnegative boundsLj andε.
+To measure curvature heterogeneity across native groups whenmax jLj &gt;0, define the maximum-to-
+weighted-average ratios
+hr = maxjLrj
+p−1∑︁kj=1|Ij|Lrj, r∈{1,2},1≤h r≤p.(4)
+Muon&#x27;s spectral constraint caps </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>each native row group&#x27;s update energy proportionally to|Ij|/p, replacing
+nSGDM&#x27;sworst-blockcurvaturecostmax jLj withmaxjLj/h1 andmaxjLj/√h2. Optimizingeachmethod&#x27;s
+base step size yields a direct comparison under one common stationarity metric.
+Proposition 3.2.Suppose the assumptions of Theorem 3.1 and Assumption 3.3 hold withmaxjLj &gt;0, using
+zero initial momentum. Index NS5-Native, exact-polar Native, and nSGDM byi= 1,2,3with directions
+N5(Mt)/√p,Orth(M t)/√p, andM t/∥Mt∥F, respectively. Setc 5 = max{1/(2√p),972/(p+ 1458)},R=
+E[f(W 1)]−f ⋆ + (1−α) 2E∥∇f(W1)∥2F + 2α2σ2, and
+C1 = 25
+√
+2
+8αc25
+(︃maxjLj√h2 +ε)︃2 + (c5 + 5/4)22αc25 + 2532c25(︃maxjLjh1 +ε)︃,
+C2 = 2
+√
+2
+α
+(︃maxjLj√h2 +ε)︃2 + 2α + 12(︃maxjLjh1 +ε)︃,
+C3 = 2
+√
+2
+α (maxj Lj +ε) 2 + 2α + maxjLj +ε2 .
+IfR&gt;0, optimizing each method&#x27;s base step size gives, for everyK≥2andi∈{1,2,3},
+min
+1≤t≤K
+E∥∇f(Wt)∥∗≤ 2(1 + lnK)√pRCiK1/4 </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We jointly optimize four16×32quadratic blocks where one row group has curvature bound20and the
+remaining groups have bound20/ρ, sweepingρ∈{1,3,10,30,100,300,1000}to varyh r = 16/(1 + 15ρ−r)
+at fixed maximum curvature (Appendix C.5). We test both uncoupled singleton rows and coupled groups
+of sizes1,5,5,5sharing the sameh r. All methods follow the theoretical schedules of Theorem 3.1 for1000
+steps from three shared initializations, selecting base learning rates independently over17candidates.
+Figure 2 confirms the exact crossover predicted by Proposition 3.2. When row curvatures are equal (ρ= 1),
+nSGDM achieves lower final loss than Native Muon. As heterogeneity increases toρ= 1000in the uncoupled
+benchmark, NS5-Native and exact-polar Native drop to1.73×10−7 and1.38×10 −7, an order of magnitude
+below nSGDM at1.89×10−6, with matching gains in gradient nuclear-norm stationarity and </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Muse: Representation Geometry of Muon Beyond Normalized Momentum TECHNICAL REPORT
+Table 1.LLaMA2-130M on FineWeb (2.60B to-
+kens).Three-seed terminal validation loss under sepa-
+rately selected learning rates.
+Method Val. loss (Mean±SD)
+AdamW3.3453±0.0012
+Native3.2413±0.0021
+Square3.2363±0.0021
+Skinny-75%3.2687±0.0025
+Skinny-50%3.2900±0.0010
+Skinny-25%3.2933±0.0006
+Skinny-12.5%3.3067±0.0006
+Vector (nSGDM)3.4017±0.0035
+Fixed shuffle3.4910±0.0334
+Table 2.LLaMA2-600M on C4 (12.58B tokens).
+Three-seed terminal validation loss across distinct 600M
+representations, RMNP, and shuffling (Appendix C.3).
+Method Val. loss (Mean±SD)
+Native2.6684±0.0014
+Square2.6745±0.0013
+Skinny-50%2.6857±0.0013
+Skinny-25%2.7111±0.0026
+RMNP (row-normalized)2.7110±0.0073
+Vector (nSGDM)2.7491±0.0020
+Stepwise shuffle2.8882±0.0301
+Fixed shuffle2.8911±0.0305
+Table 3.Native row-block curvature heterogeneity and </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>cross-group coupling in LLaMA2-600M.Median
+values across measured states. Attention Query and Key use 64-row attention-head groups; all other modules use
+individual native output rows.
+Attention MLP
+Metric Query Key Value Output Gate Up Down
+h1 3.18 2.91 2.92 1.26 6.59 18.39 1.42
+h2 5.64 5.53 7.16 1.57 26.07 224.27 2.01
+ρoff 0.090 0.078 8.629 10.697 1.139 2.497 68.591
+Order-preserving reshaping retains Muon&#x27;s advantage.At both model scales, Square and Skinny
+finish well below Vector (nSGDM). At 130M, Square (3.2363) slightly outperforms Native (3.2413) and beats
+Vector (3.4017) by0.165nats. At 600M, Native (2.6684), Square (2.6745), Skinny-50% (2.6857), and Skinny-
+25% (2.7111) all finish below Vector (2.7491), degrading smoothly as the short sidepT narrows toward
+Vector.
+Fixed-shape entry shuffling destroys the advantage.Keeping every matrix&#x27;s native dimensions intact
+while permuting </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>entry assignments severely degrades validation loss: at 130M, Fixed shuffle finishes at3.4910
+(0.089worse than Vector); at 600M, Fixed and Stepwise shuffle degrade to2.8911and2.8882, roughly0.14
+nats worse than Vector and0.22nats worse than Native. Both the ordered-reshaping advantage and shuffling
+collapsepersistwhenauxiliaryAdamWlearningratesareheldfixedandonlymatrixratesaretuned(Table8),
+and offline re-evaluation of all 600M checkpoints on a fresh16.77M-token C4 validation split preserves the
+exact method ranking with zero reversals (Table 10).
+Two-level gap between Vector, RMNP, and Muon.In 600M pretraining, row-normalized RMNP
+attains2.7110±0.0073, landing almost midway between Vector (2.7491) and Native Muon (2.6684). Row-
+energy control alone therefore accounts for47.2%of the validation-loss reduction from Vector to Native
+Muon, leaving52.8%to full matrix orthogonalization beyond </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To connect these pretraining outcomes to Proposition 3.2, we measure native row-block curvature and update-
+energy allocation across all32layers and four checkpoints along the 600M Native trajectory (Appendix D.2).
+Foreachmatrix, weestimateblocknormsL j =∥H jj∥2 andtheoff-blockcouplingratioρ off =∥H−B∥ 2/∥B∥2
+on seven shared 512-token C4 prefixes.
+Module-dependent heterogeneity and coupling.Table 3 reveals sharp architectural structure across
+the seven matrix types (visualized in Figure 13 and Figures 15–20). Attention Query and Key exhibit pro-
+nounced head heterogeneity (h2 = 5.64,5.53) paired with weak cross-head coupling (ρoff = 0.090,0.078),
+directly matching the low-εregime of Proposition 3.2. MLP Gate and Up display extreme single-row het-
+7</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Muse: Representation Geometry of Muon Beyond Normalized Momentum TECHNICAL REPORT
+Table 4.Dissecting Muon&#x27;s directional-curvature advantage in LLaMA2-600M.Left:Shared-state direc-
+tional curvatureq/q Vector and squared Hessian actionh/hVector for unit-Frobenius directions at layer16, step9600
+(full step-2400 and step-9600 results in Table 13): RMNP cuts curvature threefold on weakly coupled Query yet stalls
+on strongly coupled MLP-Down, whereas Muon suppresses curvature strongly in both.Right:Targeted attention-
+head curvature relocation across36states per projection with update directions, momentum spectra, and first-order
+actions held fixed: permuting four disjoint head pairs cuts median signed103(qVector−q Native)far below 32 matched
+random controls.
+Query (ρoff = 0.090) MLP-Down (ρoff = 68.59)
+Directionq/q Vector h/hVector q/qVector h/hVector
+Native0.00087 0.000920.1224 </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>curvature to0.326×Vector, demonstrating that row-energy cap-
+ping removes two-thirds of nSGDM&#x27;s local second-order cost, while full spectral orthogonalization reduces
+it further to0.00087×Vector. On strongly coupled MLP-Down (ρoff = 68.59), row-only normalization fails
+at0.948×Vector, matching Fixed Shuffle at0.944×, whereas Native and Square Muon still cut directional
+curvature to0.122×and0.112×Vector via cross-row spectral whitening. This contrast explains why RMNP
+lands midway between Vector and Native Muon in 600M pretraining (Table 2).
+Causal interventions isolate curvature–energy correspondence.We run two controlled interven-
+tions on Query and Key to isolate row-group energy allocation from momentum spectra and first-order
+alignment (Appendix D.2). First, holding within-head unit directions fixed and exchanging only head ener-
+gies between Native and Vector across128states </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>accounts for medians of17.5%for Query and19.1%for Key
+ofq Vector−q Native, compared with3.3%on strongly coupled MLP-Down. Across48matched global-shuffling
+pairs at layer16, shuffling raises the energy share in the four highest-curvature heads in all48/48cases,
+and energy exchange explains a median21.4%of the curvature gap. Second, holding update directions, mo-
+mentum spectra, and first-order actions⟨G,D⟩F strictly fixed, we permute complete attention-head blocks
+of the measured Hessian using four disjoint swaps selected on an independent calibration prefix. Across36
+states per projection (Table 4, right), targeted curvature relocation cuts median103(qVector−q Native)from
+6.680to2.204for Query and from1.086to0.249for Key, well below32matched random-swap controls at
+4.377and0.586.</blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We introducedMuseto isolate matrix shape from entry organization in Muon&#x27;s spectral update. Across
+controlled row-block quadratics and 130M and 600M language-model pretraining, Muon&#x27;s advantage over
+normalized momentum survives order-preserving reshaping yet collapses under fixed-shape entry shuffling.
+Our convergence theory explains this behavior through heterogeneous native row-block curvature: spectral
+constraints cap row-group update energy and replace worst-block curvature costs with weighted-average
+curvature. Contrasting nSGDM, RMNP, and Muon in 600M training and shared-state interventions further
+reveals a two-level mechanism: row-energy capping accounts for roughly half of the validation-loss gain and
+sharply reduces directional curvature on weakly coupled Query and Key blocks, whereas cross-row spectral
+coupling provides an essential second layer on strongly coupled modules </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>such as MLP-Down.
+Conditional representation principle.These results translate into a concrete guideline for matricizing
+tensor parameters in spectral optimizers. First, layouts should preserve the native row-group organization
+of weakly coupled, curvature-heterogeneous structures such as attention heads and MLP input projections.
+Second, when hardware tiling or communication constraints favor non-native aspect ratios, boundary-aligned
+order-preservingreshapesretainmostofMuon&#x27;sbenefit, whereastransformationsthatmixcoordinatesacross
+heterogeneous groups should be avoided.
+Limitations.Three boundaries define the scope of our findings. First, local directional curvature is one
+contributor alongside first-order alignment and multi-step dynamics: on 600M MLP-Down, Square exhibits
+slightly lower median local curvature than Native (ratio0.900over128states), yet Native attains marginally
+lower </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>final loss (2.6684versus2.6745). Second, Proposition 3.2 assumes trajectory-wise Hessian bounds,
+whereas our 600M diagnostics measure pointwise Hessians at shared checkpoints. Third, our 600M RMNP
+baseline tuned its learning rate on one seed rather than three-seed means, and designing fused or head-
+partitioned layouts that consistently beat Native Muon in wall-clock efficiency remains an important next
+step.</blockquote></details></li><li><strong>Contribution clarity — page 25</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>C.1 Language-Model Architectures, Data, and Training Budgets
+We train LLaMA2-style decoder-only Transformers (Touvron et al., 2023) with RMSNorm, tied token em-
+beddings, no bias terms, and no dropout. Model/training settings and optimizer matrix-block shapes are
+summarized side by side in Tables 6 and 7.
+Parameter groups, evaluation, and representation maps.Spectral updates act on the attention
+and MLP matrices in Table 7 with momentum0.95, no Nesterov acceleration, and five Newton–Schulz
+iterations (Jordan et al., 2024; Liu et al., 2025). Token embeddings, the tied language-model head, and
+RMSNorm weights use auxiliary AdamW (Kingma &amp; Ba, 2015; Loshchilov &amp; Hutter, 2019) with(β1,β 2) =
+(0.9,0.95); the 130M all-parameter baseline applies AdamW to all weights. Following Liu et al. (2025), matrix
+25</blockquote></details></li><li><strong>Contribution clarity — page 26</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To isolate matrix-representation effects from auxiliary AdamW learning-rate changes, Table 8 fixes the auxil-
+iary AdamW base rate at0.008(130M) and0.002(600M) and tunes only the matrix base rate via single-seed
+terminal validation loss before running two additional seeds. Figures 4 and 5 show all evaluated single-seed
+sweep candidates; every selected rate lies strictly interior to its grid, and the Native/Square advantage over
+Vector and shuffling degradation persist cleanly.
+Table 8.Terminal validation losses with fixed auxiliary AdamW base rate (0.008at 130M;0.002at 600M). Matrix
+LR is selected on Seed 1 and replicated across three seeds.
+LLaMA2-130M on FineWeb (2.60B tokens; AdamW LR0.008) LLaMA2-600M on C4 (12.58B tokens; AdamW LR0.002)
+Method LR S1 S2 S3 Mean±SD Method LR S1 S2 S3 Mean±SD
+Native 0.01 3.243 3.247 3.2403.2433±0.0035Native 0.002 2.668 2.667 2.6702.6683±0.0015
+Square </blockquote></details></li><li><strong>Contribution clarity — pages 27–28</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>shuffle:{0.0005,
+0.001,0.002,0.003}) and replicates across three seeds (Table 9, Figures 6 and 8). At 600M, ordered repre-
+sentations select by three-seed mean over{0.001,0.002,0.005,0.01}(Native, Skinny),{0.002,0.005,0.01}
+(Square), and{0.003,0.008,0.02}(Vector), while RMNP (official implementation (Deng et al., 2026); mo-
+mentum0.95, zero weight decay, no Nesterov) and shuffling select on Seed 1 and replicate across three seeds
+(Table 10, Figure 7). To verify robustness against validation-set reuse, Table 10 (rightmost column) also
+reports offline re-evaluation of all selected 600M checkpoints on a fresh fixed4096×4096 = 16.77M-token
+C4 split, preserving the complete method ranking with zero reversals.
+27
+Muse: Representation Geometry of Muon Beyond Normalized Momentum TECHNICAL REPORT
+Table 9.LLaMA2-130M per-seed terminal validation losses under the coupled-rate protocol (2.60B </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +355,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

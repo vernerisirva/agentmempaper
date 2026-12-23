@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>GIRO: Robust Reinforcement Learning with Generative Model Induced Uncertainty Set</h1>
           <p class="hero-copy">Zilong Deng, Alvaro Velasquez, Shaofeng Zou</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,287 @@
             <p>Offline model-based reinforcement learning uses learned transition dynamics to generate training experience, but policies optimized against an estimated model may exploit its errors and fail under distribution shift. We introduce GIRO, a distributionally robust RL method that defines an uncertainty set of generative...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The work presents a mathematically rigorous formulation and practical algorithm for non-rectangular robust MDPs with generative models. The experiments are comprehensive and well-controlled across varied perturbations, meeting scientific standards for publication.</p>
+      <p>The authors transparently discuss non-vanishing residual terms in the convergence bounds stemming from function approximation errors and distribution shift, as well as the reliance on stationary point guarantees due to non-convex policy network parameterization.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-23T04:51:59.802679+00:00.</p>
+        <p>Coverage: 89746 of 89746 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Offline model-based reinforcement learning uses learned transition dynamics to
+generate training experience, but policies optimized against an estimated model
+may exploit its errors and fail under distribution shift. We introduce GIRO, a
+distributionally robust RL method that defines an uncertainty set of generative
+transition models through a training-loss budget. Because shared model param-
+eters couple transitions across state–action pairs, the resulting set is generally
+non-rectangular, making robust policy evaluation challenging. GIRO alternates
+adversarial model updates with robust policy improvement. For robust policy
+evaluation, it uses a primal-only update that decreases policy value when the loss
+constraint is satisfied and reduces constraint violation otherwise. Under stated
+assumptions, we bound robust evaluation suboptimality and constraint violation
+and establish a </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>stationarity guarantee for policy improvement. Across nine D4RL
+task–dataset combinations and eight test perturbations, GIRO attains the high-
+est aggregate worst-case return and lowest aggregate across-perturbation variance
+among the compared methods.</blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Bellman-style optimization. In contin-
+uous or high-dimensional spaces, however, estimating and calibrating a separate uncertainty set for
+every state–action pair is difficult. Moreover, rectangular sets allow these distributions to vary inde-
+pendently, potentially admitting combinations of transitions that cannot be generated by any single
+model with shared parameters.
+These limitations motivate us to define an uncertainty set through the parameters of a generative
+transition model. Building on the loss-budget construction of Wen &amp; Yang (2026), we include mod-
+els whose training loss on the offline data falls below a prescribed threshold, constraining adversarial
+dynamics by their aggregate fit to observed transitions. This does not require a separate uncertainty
+radius at every state–action pair, and the construction retains the dependence among transitions in-
+duced by shared </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>parameters. Moreover, within this uncertainty set, generative models can produce
+next states beyond those observed in the finite dataset, allowing the worst-case search to consider
+transitions that are absent from the observed samples. Parameterizing the set also turns the search
+over transition kernels into an optimization over model parameters, while shared parameters pre-
+serve dependencies across state–action pairs. This coupling makes the uncertainty set generally
+non-rectangular, creating the main challenge for robust policy evaluation and improvement.
+To solve the resulting robust RL problem, we introduce Generative-model-Induced Robust Policy
+Optimization (GIRO), which alternates between robust policy evaluation and robust policy improve-
+ment. Robust policy evaluation is challenging because the loss-defined uncertainty set is gener-
+ally non-rectangular and does not admit a </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>simple projection in transition-kernel space (Wang et al.,
+2023a; Li et al., 2026). We address this challenge by deriving model gradients using diffusion tra-
+jectories or V AE state–latent pairs, and by adapting a primal-only update for the adversarial model.
+The update decreases policy value when the model satisfies the loss budget and switches to reducing
+the loss when the budget is violated, without introducing dual variables or projecting transition ker-
+nels (Xu et al., 2021; Lan &amp; Zhou, 2020). We establish bounds on the evaluation gap and constraint
+violation, followed by an approximate stationarity guarantee for policy improvement.
+Finally, we evaluate GIRO on a range of D4RL benchmark tasks (Fu et al., 2020), using both
+conditional V AE and diffusion models trained on the corresponding offline datasets. We evalu-
+ate the trained policies across eight disturbance settings, </blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>conditional score of the forward diffusion process:
+J(ξ) = 12 ∫︂ K0 ED,P[︄Exk∼Pk|0(·|s′,s,a)[︂r2(k)⃦⃦∇xk logP k|0(xk |s ′, s, a)−uξ(xk, k, s, a)⃦⃦2]︂]︄dk.
+After training, the learned reverse diffusion process induces a conditional generative transition ker-
+nel, denoted byP ξ(· |s, a), which serves as the learned generative model for the transition kernel.
+The denoising score-matching objective provides an empirical measure of how well the diffusion
+model fits the offline dataset. We then define the diffusion-based uncertainty set as
+Ξ :={ξ:J(ξ)≤τ},P :={P ξ :ξ∈Ξ},(4)
+whereτis a prescribed tolerance level andP ξ denotes the transition kernel induced by the diffusion
+model with parametersξ.
+4
+Preprint
+Conditional V AE.We next consider a conditional variational autoencoder (V AE) as the generative
+model for transition dynamics. A conditional V AE introduces an auxiliary latent </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>this pretraining step, we fix the encoderq ζ0 and define an uncertainty
+set over the generative parametersξ:
+ΞV AE={ξ:J V AE(ξ, ζ0)≤τ},P V AE={P ξ :ξ∈Ξ V AE}.(7)
+We keep the encoder fixed when defining the uncertainty set because it is used only during pre-
+training and does not participate in the generative sampling process used for subsequent policy
+optimization.</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To solve the problem in eq. (1), we take a robust policy gradient approach (Wang et al., 2023a; Li
+et al., 2022; Wang et al., 2023a; Sun et al., 2024; Li et al., 2026). Let the policy be parameterized
+byθ:π θ. The robust objective in eq. (1) is generally nondifferentiable. As shown in Lemma 2.2 of
+Li et al. (2022), its Fr´echet supergradient can be obtained by evaluating the policy gradient under its
+worst-case transition kernel:
+h(θ) = 11−γ E(s,a)∼dPξ⋆πθ ,ρ, s′∼Pξ⋆ (·|s,a) [︂∇θ logπ θ(a|s) (︂R(s, a) +γVPξ⋆πθ (s′))︂]︂ .(8)
+whereP ξ∗ ∈arg min Pξ∈P V Pξπθ (ρ)denotes the worst-case transition kernel in the uncertainty set
+given policyπ θ. Thus, solving eq. (1) requires identifying the worst-case transition kernel within
+the generative-model-induced uncertainty set and evaluating its value function.
+We adopt an adversarial training approach that updates the generative model&#x27;s parameters </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>using
+gradients of the robust value function w.r.t. the generative model parameterξ. To ensure that
+the adversarially updated generative model remains within the prescribed uncertainty set, we use
+a primal-only method (Xu et al., 2021; Lan &amp; Zhou, 2020): when the uncertainty constraint is sat-
+isfied, the generative model is updated to decrease the policy value; when the constraint is violated,
+the update is redirected toward reducing the constraint violation. After robust policy evaluation, we
+perform robust policy optimization using eq. (8). We then derive the gradient with respect to the
+transition-kernel parameterξin the following proposition.
+Proposition 1(Model gradient).The gradient ofV Pξπ (ρ)with respect to the transition-kernel pa-
+rameterξis given by
+∇ξV Pξπ (ρ) = 11−γ E(s,a)∼dPξπ,ρ
+[︂
+Es′∼Pξ(·|s,a)
+[︂
+∇ξ logP ξ(s′ |s, a)GPξπ (s, a, s′)]︂]︂ ,(9)
+whereG Pξπ (s, a, s′) =γV Pξπ </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>robust policy improvement.
+For the inner loop, in order to find the worst-case transition kernel, a naive approach is to run gradient
+descent using eq. (9). But the key challenge is that we also need to enforce the constraint that the
+resulting generative model is still in the uncertainty set, which is non-rectangular. Existing methods
+achieve this through a projection method, e.g., (Wang &amp; Si, 2026; Wang et al., 2023a; Li et al.,
+2026), which, however, requires a linear affine structure of the uncertainty set, and therefore cannot
+be applied to our problem.
+In this paper, we develop a primal-only method. More specifically, given the predefined loss thresh-
+oldτand toleranceη, ifJ(ξ)≥τ+η, i.e., the modelξis outside of the uncertainty set, we update
+the model in the direction of∇ ξJ(ξ)to reduce the loss; otherwise, we use the approximate-natural-
+gradient direction (will be defined later </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>in Section 5.2.2). To estimate the model gradient, we use
+Monte Carlo and sample from the current policy and generative model and use the learned value
+function to estimate the gradient.
+For the outer loop, we perform a robust policy gradientθ←θ+βh(θ)with respect to the value
+function induced by the worst-case transition kernel in the inner loop, whereh(θ)is defined in
+eq. (8) andβis the outer loop learning rate.
+Algorithm 1Robust RL with Generative Model Induced Uncertainty Set
+1:Input:Offline datasetD, generative model parameterξ 0, initial policy parameterθ 0.
+2:fort= 0,1, . . . , T−1do
+3:Find the worst-case modelξ t using Algorithm 2.
+4:Updateθ t+1 using the robust policy gradient in eq. (8).
+5:end for
+Algorithm 2Robust Policy Evaluation
+1:Initialize:diffusion model parametersξ t; policyπ θt.
+2:Setξ 0t ←ξ t
+3:fori= 0,1, . . . , N−1do
+4:Compute the uncertainty lossJ(ξ it).
+5:ifJ(ξ </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>it)≤τ+ηthen
+6:Sample trajectoriesD i ={(s 0, a0, s1, . . .)}fromPξit under policyπ θt.
+7:Train the criticV
+Pξit
+πθt withD i.
+8:Update the model by a natural-gradient step as in eq. (14)
+9:else
+10:Update the model parameters to reduce the constraint violation:ξ i+1t ←ξ it −α∇ ξJ(ξ it).
+11:end if
+12:end for</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Preprint
+Theorem 1(Convergence of robust policy evaluation).In Algorithm 2, letN≥ 2BKLlW 2 and choose
+α=
+√︃
+2BKL
+lW 2N andη= 4
+√︃
+2BKLlW 2
+λ2N + 4 max{ϵ1, ϵ2}λ .
+Then
+E
+[︂
+V Pξoutπ (ρ)−V P ∗π (ρ)]︂ ≤ √︄ 8BKLlW 2(1−γ) 2N + 2 max{ϵ1, ϵ2}1−γ ,(15)
+and
+E[J(ξ out)]−τ≤η.(16)
+Here,ϵ 1 captures world-model approximation and statistical errors, whileϵ2 measures the distribu-
+tion mismatch between the offline data and policy execution under the worst-case transition kernel;
+see Appendix A.2 for its definition.
+As shown in Theorem 1, starting from the initial generative model parameterξ 0, the inner robust
+policy evaluation procedure is guaranteed to identify the worst-case transition-kernel parameter up to
+small errors determined by the representational capacity of the generative model. The non-vanishing
+terms in eq. (15) and eq. (16) asN→ ∞mainly arise from function approximation error and </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>In this section, we present the outer loop convergence results. LetΦ(θ, ξ) =V Pξπθ (ρ)andΨ(θ) =
+minξ∈Ξ V Pξπθ (ρ). We assume thatlogπ θ(a|s)isl θ-smooth and that∥∇ θ logπ θ(a|s)∥ ≤B Θ
+for all(s, a). Then, by Lemma 3.4 of (Zhang et al., 2020),Φ(θ, ξ)is smooth with respect toθ,
+i.e.,∥∇ θΦ(θ1, ξ)− ∇θΦ(θ2, ξ)∥ ≤LΘ∥θ1 −θ 2∥,whereL Θ = lθ(1−γ)2 + (1+γ)B 2Θ(1−γ)3 .ΨisL π-
+Lipschitz continuous, whereL π = BΘ(1−γ)2 . Then we define the Moreau envelope ofΨasΨ 12LΘ (θ) =
+maxθ′
+{︂
+Ψ(θ′)−L Θ∥θ′ −θ∥ 2
+}︂
+.
+Theorem 2(Convergence of robust policy improvement).In algorithm 1, the average squared norm
+of the gradient of the Moreau envelope satisfies
+1
+T
+T−1∑︂
+t=0
+⃦⃦⃦∇θΨ 12LΘ (θt)⃦⃦⃦2 ≤4 √︃ L3πLΘ∥θT −θ 0∥T + 4LΘT T−1∑︂t=0 ϵt.(17)
+Here,ϵ t denotes the suboptimality gap between the value under the model parameterξ t and the
+worst-case modelP ∗t :
+ϵt =V
+Pξt
+πt (ρ)−V P ∗tπt (ρ).(18)
+The parameterξ t is </blockquote></details></li><li><strong>Contribution clarity — pages 8–9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We evaluate the robustness of our proposed algorithm on standard offline RL benchmarks under
+controlled perturbations. The GIRO results reported in the main text use a conditional variational
+autoencoder (CV AE) world model, denoted GIRO (V AE). We consider eight perturbation settings
+that introduce noise into the state or action space or modify the agent&#x27;s body mass or environmental
+friction.
+8
+Preprint
+For the MuJoCo experiments, we use the D4RL (Fu et al., 2020) offline datasets for three tasks—
+HalfCheetah, Hopper, and Walker2d—under three dataset regimes: medium, medium-replay, and
+medium-expert. All results are reported over three random seeds. We compare our algorithm with
+the model-free methods CQL (Kumar et al., 2020) and IQL (Kostrikov et al., 2021), as well as the
+model-based methods RAMBO (Rigter et al., 2022), MOPO (Yu et al., 2020), and MOBILE (Sun
+et al., 2023). </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Model-Based SAC denotes a standard SAC agent trained on synthetic transitions gen-
+erated by the CV AE world model, whereas our algorithm uses the same SAC backbone with robust
+policy evaluation. For all other methods, we evaluate the released checkpoints from OfflineRLKit
+(Yihao Sun, 2023).
+We use two complementary robustness metrics. Table 1 reports the worst-case return for each
+method and task, defined as the lowest mean return across the eight perturbation settings. Table
+2 reports the variance of the mean returns across these settings, where a lower value indicates more
+consistent performance under perturbations. Further details on the experimental protocol and per-
+turbation configurations are provided in Section B in the appendix.
+Table 1: Worst-case normalized D4RL scores across eight disturbances (mean±population SD over
+three seeds; last row: sum over nine tasks). Model-based </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>SAC and GIRO (V AE) use CV AE world
+models.
+Dataset Model-based SAC CQL MOPO IQL RAMBO MobileGIRO(V AE)
+HC-M66.2±1.8 47.7±0.2 69.9±5.6 46.3±0.4 76.2±0.8 70.7±5.3 64.6±1.3
+HC-MR32.8±12.1 42.0±0.4 55.5±1.2 39.5±2.1 60.0±0.4 56.3±1.4 47.1±1.1
+HC-ME62.9±7.0 68.0±4.4 45.8±5.1 65.9±1.4 68.8±6.9 62.8±6.1 68.8±4.4
+Hopper-M40.4±29.5 48.3±0.9 30.9±11.7 57.1±3.8 53.2±17.7 82.4±29.0 97.9±1.4
+Hopper-MR35.9±2.5 70.0±28.1 83.5±19.2 65.9±9.7 73.4±20.8 80.1±13.5 95.9±0.8
+Hopper-ME63.4±14.4 75.8±2.0 63.9±42.1 56.8±10.9 96.2±4.9 78.7±4.4 78.3±4.6
+Walker2d-M68.8±9.8 82.0±1.1 82.5±2.3 74.5±8.5 86.3±1.2 75.5±8.0 83.9±0.6
+Walker2d-MR79.2±5.6 63.4±18.7 73.5±16.0 65.7±6.9 72.3±8.4 87.8±0.7 79.1±8.6
+Walker2d-ME97.4±13.9 108.1±1.4 106.1±5.5 102.9±2.1 62.5±37.0 112.8±2.5 98.7±16.1
+Worst-Case Sum↑547.0 605.4 611.6 574.6 648.9 707.1714.2
+Table 2: Return variance across eight disturbances (lower is better; last row: </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>sum over nine tasks).
+Model-based SAC and GIRO (V AE) use CV AE world models.
+Dataset Model-based SAC CQL MOPO IQL RAMBO MobileGIRO(V AE)
+HC-M1.46 0.91 3.47 0.37 0.73 2.69 0.51
+HC-MR67.95 4.42 45.01 3.02 13.57 38.99 14.94
+HC-ME94.10 56.43 83.69 77.64 85.40 158.32 60.34
+Hopper-M72.51 39.44 156.55 78.60 36.56 64.08 0.59
+Hopper-MR51.85 74.52 54.28 88.00 33.06 88.87 1.38
+Hopper-ME52.85 101.12 42.13 205.16 7.90 120.68 28.64
+Walker2d-M23.20 0.56 3.17 5.84 0.08 21.67 0.15
+Walker2d-MR4.84 43.16 12.76 11.97 3.21 0.46 9.88
+Walker2d-ME24.35 0.19 5.94 3.46 18.54 0.33 21.34
+Variance Sum↓393.12 320.76 407.00 474.06 199.06 496.09137.78</blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We have made several efforts to ensure reproducibility. For the theoretical results, all assumptions
+are stated in Section 5.2 and in full in Appendices A.2 and A.3, and complete proofs of Lemma 1,
+Proposition 1, and Theorems 1 and 2 are provided in Appendix A. For the experiments, we use the
+publicly available D4RL datasets, and our implementation builds on the open-source OfflineRL-
+Kit codebase (Appendix B.1). Appendix B describes the world-model training, the robust policy
+training, and the differences between the implementation and the analyzed algorithm. The hyperpa-
+rameters are listed in Tables 3–5, and the evaluation perturbations are defined in Appendix C.1.</blockquote></details></li><li><strong>Contribution clarity — page 22</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>For policy optimization, we follow the standard Soft Actor-Critic (SAC) implementation provided
+in OfflineRLKit. We use a 50% real-data ratio, such that each training batch contains equal propor-
+tions of transitions generated by the world model and transitions sampled from the offline dataset.
+We also employ automatic entropy-temperature tuning. Our primary modification is the addition
+of a robust policy evaluation step. Detailed hyperparameter settings are reported in Table 4. To
+improve computational efficiency, our implementation uses standard gradient updates rather than
+natural gradient updates during adversarial world-model optimization.</blockquote></details></li><li><strong>Contribution clarity — pages 25–26</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The robustness evaluation in the main text perturbs body mass and friction by±5%. To test larger
+shifts in the dynamics, we scale the body mass and the friction coefficient of the evaluation environ-
+ment by factors of0.8,0.9,0.95,1.05,1.1, and1.2, and evaluate every method with 20 episodes per
+condition and three seeds. Table 8 reports the normalized score for each dataset and scaling factor,
+25
+Preprint
+Table 7: Aggregate robustness across nine D4RL tasks. Worst-Case Sum is the sum of the lowest
+disturbed mean for each task; Variance Sum is the sum of the reported task-level disturbance vari-
+ances.
+Policy Worst-Case Sum↑Variance Sum↓
+Model-based SAC547.0 393.11
+CQL605.4 320.75
+MOPO611.6 407.00
+IQL574.6 474.06
+RAMBO648.9 199.05
+GIRO(V AE)714.2 137.77
+Mobile707.1 496.09
+GIRO(Diffusion)706.7 270.85
+together with each method&#x27;s worst case over the twelve disturbed conditions, and Table 9 </blockquote></details></li><li><strong>Contribution clarity — page 26</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>sums the
+worst case and the variance across the nine datasets.
+The original GIRO hyperparameters were tuned for small perturbations, so we also report GIRO
+(V AE, FT), which fine-tunes the GIRO (V AE) checkpoints for an additional200,000steps with
+a single setting shared by all datasets: a larger uncertainty budget (budget scale1.02), a larger
+adversarial step size (3×10 −6), and a doubled entropy coefficient. We report the checkpoint after
+these200,000steps for every dataset, without checkpoint selection. GIRO (V AE, FT) attains the
+highest sum of worst-case returns (603.4, against530.5for RAMBO and476.4for the original
+GIRO (V AE)) and the lowest sum of variances, and it improves the worst-case performance of the
+original checkpoints on seven of the nine datasets.
+To check whether this gain comes from fine-tuning itself, we fine-tune RAMBO and Mobile in the
+same way: starting from the </blockquote></details></li><li><strong>Contribution clarity — page 26</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>released OfflineRL-Kit checkpoints evaluated above, each is trained
+for an additional200,000steps with a single setting shared by all datasets. All other hyperparam-
+eters follow the released per-dataset configurations, and only the robustness hyperparameters are
+searched. For RAMBO, we search the adversarial weight over{3×10 −4,10 −3,3×10 −3}(re-
+leased:0or3×10 −4, depending on the dataset), also continue training with the released weights,
+and try a larger adversary learning rate of10 −3 (released:3×10 −4) with weight3×10 −4. For
+Mobile, we scale the released per-dataset penalty coefficients by×1,×2, and×4. Each setting is
+trained on three seeds for all nine datasets and screened with 10 episodes at body-mass and friction
+scales of×0.8,×0.9,×1.1, and×1.2. We select the setting with the highest sum of worst-case
+returns and exclude settings in which a run diverged. For RAMBO, the </blockquote></details></li><li><strong>Contribution clarity — pages 26–27</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>screening sums are468.8
+(released weights),481.8(3×10 −4),458.5(10 −3), and511.1(3×10 −3), and the larger adversary
+learning rate diverges on Hopper-ME; we therefore use3×10 −3, ten times the largest released
+value. For Mobile, the screening sums are502.4,425.3, and304.2for×1,×2, and×4, and the×4
+setting collapses on HalfCheetah-ME and Walker2d-ME; we therefore keep the original coefficients.
+Fine-tuning does not give the baselines a comparable gain: the sum of worst-case returns is515.2
+for RAMBO (FT) and499.7for Mobile (FT), compared with530.5and483.6before fine-tuning,
+and the worst case improves on only three and four of the nine datasets, respectively. Their sums of
+variances (1466.5and2241.9) also remain well above that of GIRO (V AE, FT).
+26
+Preprint
+Table 8: Body-mass and friction robustness on D4RL locomotion (normalized score, mean±std
+over three seeds, two for MOPO on </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +353,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

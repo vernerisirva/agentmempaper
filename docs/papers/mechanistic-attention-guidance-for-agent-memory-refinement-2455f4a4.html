@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>Mechanistic Attention Guidance for Agent Memory Refinement</h1>
           <p class="hero-copy">Yechao Hong, Haiquan Qiu, Yaqing Wang, Quanming Yao</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,429 @@
             <p>Self-evolving agent memory is usually updated from task outcomes, execution trajectories, and post-hoc textual reflections. These signals can guide memory writing, but they provide limited evidence about how retrieved memory was actually used in the decisions made during execution. Without such read-side evidence, i...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The work provides a thorough mechanistic grounding of attention traces as proxies for memory utilization, followed by carefully controlled ablations and multi-benchmark evaluations. The evidence clearly supports the scoped claims without circular evaluation artifacts.</p>
+      <p>The approach requires access to internal model attention weights (limiting its use to open-weight models), is primarily evaluated on trajectory-based memory architectures, and incurs API overhead during offline memory refinement.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-23T04:45:25.607009+00:00.</p>
+        <p>Coverage: 118304 of 118304 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Self-evolving agent memory is usually updated from task outcomes, execution tra-
+jectories, and post-hoc textual reflections. These signals can guide memory writing,
+but they provide limited evidence about how retrieved memory was actually used
+in the decisions made during execution. Without such read-side evidence, it is diffi-
+cult to distinguish among different causes of memory-related errors. We introduce
+execution-time memory utilizationas a complementary signal for persistent memory
+refinement. To estimate this utilization, we turn to attention as an indicator of mem-
+ory access. Because raw attention is distributed across layers and heads, remains
+at the token level, and is not aligned with semantic memory segments or agent
+decisions, we identify model-specific retrieval heads and aggregate their attention
+into a segment-by-decision memory-use trace. Intervention experiments </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>provide
+temporal and segment-level evidence that this trace reflects memory utilization.
+We then apply this signal in Attention-Guided Memory Refinement (AGMR), a
+simple refinement procedure that compares the utilization expected from reflection
+with the utilization observed in the trace to propose targeted edits. Across three
+interactive benchmarks and two models, AGMR improves task performance while
+generally reducing memory length.</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To addressRQ2, we first define what a segment-by-decision memory-use trace is and then describe
+how to compute it from attention.
+Definition 2.1(Execution-time memory-use trace).Given a retrieved memory M= [m 1, . . . , mK]
+and an execution trajectoryτ= (a 1, . . . , aT ), an execution-time memory-use trace is a matrix
+U= [u i,t]∈R K×T≥0 ,(1)
+where ui,t estimates how strongly memory segment mi is accessed immediately before the agent
+produces decision at. Row Ui,: tracks one segment throughout execution, while columnU:,t shows
+how strongly each segment is accessed at decisiona t.
+We estimate U from attention, using it as a proxy for segment-level memory access. Let A(ℓ,h)q,k
+denote attention from query token q to key token k at layer ℓ and head h. Raw attention is not directly
+suitable for this purpose: heads perform heterogeneous functions, while token-level scores must be
+aggregated </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>into memory segments and aligned with individual decisions. We therefore first identify
+retrieval-sensitive heads using a supervision set.
+To construct this set, we collect transition cases in which an execution fails without memory but
+succeeds with it. We then use an LLM to identify the first corrected decision and its supporting
+memory tokens, yielding Dret ={(P j, Sj)}Nj=1, where Pj is the prompt immediately before the
+decision and Sj is the supporting token set. Here, q(P) denotes the final token of the prompt P . We
+score each layer–head pair by
+sℓ,h =
+∑︂
+(P,S)∈D ret
+∑︂
+k∈S
+A(ℓ,h)q(P),k ,(2)
+and select the top Khead = 5 heads as H⋆b = TopK (ℓ,h) sℓ,h for backbone b. Retrieval-head
+identification is a one-time preprocessing step per backbone: once H⋆b is obtained, it remains fixed
+throughout any refinement. We suppress the backbone subscript onH ⋆ when it is unambiguous.
+3</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Preprint
+To assess the stability of head selection, we resample the supervision examples and recompute
+the top-five heads. Across 10,000 bootstrap resamples, the mean Jaccard overlap with the heads
+selected from the full dataset is 0.867 for Qwen and 0.811 for Llama. Selections from disjoint
+halves of the supervision set share an average of 4.22 and 4.01 out of five heads, respectively, further
+supporting selection stability (Appendix D.2). Dataset construction and selected-head details appear
+in Appendix C.1–D.1. Figure 6 visualizes thes ℓ,h distributions for Qwen and Llama.
+At execution step t, we extract attention from the final prompt token qt after applying the backbone&#x27;s
+chat template. Because the hidden state at this position predicts the first response token, its attention
+provides a view of memory access immediately before the decision begins. Let ¯Ti denote the
+non-observation </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>tokens of memory segmentm i. We estimate its utilization before decisiona t as
+ui,t = nt|H⋆| ∑︂(ℓ,h)∈H⋆ ∑︂k∈ ¯Ti A(ℓ,h)qt,k ,(3)
+where nt is the prompt token count. Excluding observation tokens limits the influence of verbose
+observations, while multiplying by nt partially compensates for attention dilution as the prompt
+grows. Stacking these scores over memory segments and decisions producesUin Equation (1).
+To assess whether the final prompt token provides a representative view of memory access, we
+compare the deployed ui,t with a variant that averages attention over the full Thought/Action
+generation. Across all tasks, the resulting segment rankings show strong agreement, with a median
+within-task Spearman correlation of 0.829 (Appendix E.5). We next test whether the resulting
+trace reflects memory utilization through group-level ablation, decision-level interventions, </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Attention is observational, so a high value cannot by itself establish that a segment affected a decision.
+We therefore ground U at three levels. First, we test whether the selected retrieval heads contribute
+to memory-assisted execution at all. We then use localized interventions to test two decision-level
+properties: whether the trace identifieswhenthe same segment matters and whether it identifieswhich
+segments matter at a fixed decision.
+The selected retrieval heads contribute to memory-assisted execution.For the group ablation in
+Figure 2, we mask the top 10 heads by retrieval score for Qwen2.5 and the top 5 for Llama. Here,
+ICL denotes an in-context learning baseline with a fixed demonstration, while trajectory memory
+provides a retrieved memory. Across all four model–environment settings, adding trajectory memory
+improves agent performance, masking the selected retrieval heads </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>removes much of that gain, and
+masking the same number of random heads has a substantially smaller effect. Thus, the selected
+heads are functionally relevant to memory-assisted execution.
+ICL Trajectory
+memory
+Mask
+retrieval
+Mask
+random
+0
+10
+20
+30
+40
+50
+60
+70
+80Reward score
+45.52
+70.90
+52.99
+68.67
+Qwen / ALFWorld
+-17.91
+-2.23
+ICL Trajectory
+memory
+Mask
+retrieval
+Mask
+random
+0
+10
+20
+30
+40
+50
+60
+70
+80Reward score
+29.38
+67.69
+41.31
+68.85
+Qwen / ScienceWorld
+-26.38
++1.16
+ICL Trajectory
+memory
+Mask
+retrieval
+Mask
+random
+0
+5
+10
+15
+20
+25
+30
+35
+40Reward score
+1.49
+26.12
+18.66
+26.87
+Llama / ALFWorld
+-7.46
++0.75
+ICL Trajectory
+memory
+Mask
+retrieval
+Mask
+random
+0
+10
+20
+30
+40
+50
+60
+70
+80
+90Reward score
+34.97
+75.63
+50.68
+73.40
+Llama / ScienceWorld
+-24.95
+-2.23
+Figure 2:Selected retrieval heads contribute to memory-assisted execution.Masking the highest-
+scoring heads (10 for Qwen2.5, 5 for Llama) </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We then mask mi in the selected retrieval heads
+separately at decisions atmaxi and atmini , and compare the resulting causal sensitivities. If the trace
+reflects utilization, the first intervention should produce a larger |∆L|, and this difference should
+grow with the utilization gap. Figure 3 shows the comparison and the random-head controls.
+Table 1:Same-segment temporal intervention.Ret.-selecteduses retrieval-head trace U to select
+each segment&#x27;s maximum- and minimum-utilization decisions, then masks random heads.Own-
+selectedinstead uses the random heads&#x27; own trace to select the two decisions and masks those same
+heads. Brackets show 95% confidence intervals.
+Statistic Retrieval heads Random, ret.-selected Random, own-selected
+Mean|∆L|at maximum 0.00697 0.00190 0.00206
+Mean|∆L|at minimum 0.00215 0.00191 0.00178
+Maximum/minimum ratio3.25 [2.81,3.77] 1.00 [0.92,1.08] 1.16 </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>[1.03,1.29]
+Maximum–minimum gap0.00482 [0.00391,0.00589]−0.000003 [−0.00016,0.00015] 0.00028 [0.00006,0.00049]
+Positive-gap tasks 94.4% 51.7% 61.8%
+Attention-gap/effect-gap rawρ0.406−0.0190.042
+Q1
+lowest</blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>0.00215 at its minimum-utilization decision: a 3.25× ratio (95% CI
+[2.81,3.77] ). The gap is positive for 94.4% of tasks, and the utilization max–min gap predicts the
+causal-effect gap (ρ= 0.406 ). Masking random heads at the same decisions yields essentially no
+effect gap (ratio 1.00; ρ=−0.019 ), while using random heads to select their own extrema yields
+5
+Preprint
+only a small effect (ratio 1.16; ρ= 0.042 ). Thus, the trace identifies when the same segment has
+greater influence specifically through the selected retrieval heads.
+Utilization identifies which memory segments matter.We evaluate every memory segment
+separately at the first decision of each task. For each segment mi, we record its utilization score ui,1,
+block attention to all tokens in mi through the selected retrieval heads and the corresponding heads
+in adjacent layers, and measure the resulting change |∆Li| in the </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>recorded decision. For comparison,
+we repeat the procedure with an equal-size set of random heads, using their own segment scores.
+Q1
+lowest
 
-        <ul></ul>
+Q2 Q3 Q4 Q5
+highest
+Utilization-score quintile
+0
+2
+4
+6
+8
+10
+12
+14
+Mean causal sensitivity | L|
+Q5 Q1 = 8.69
+Q5 Q1 = 0.08
+×10 3 NLL
+Retrieval heads
+Random heads
+Figure 4:Segment-level causal sensitivity
+across utilization-score quintiles.Lines show
+task-averaged means; bands are task-bootstrap
+95% CIs.
+Figure 4 shows that the association between uti-
+lization scores and intervention effects is concen-
+trated in the highest-scoring quintile rather than
+increasing smoothly across all segments. The task-
+averaged mean |∆L| remains between 0.00207
+and 0.00295 from Q1 through Q4, then rises to
+0.01075 in Q5. In contrast, the random-head
+effect remains nearly flat across quintiles ( ρ=
+0.009), producing a Q5–Q1 gap of only 0.00008,
+compared with 0.00869 </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>for the retrieval heads.
+Because the overall mean |∆L| differs by only
+1.63×, this separation of more than 100× cannot
+be explained by uniformly stronger retrieval-head
+interventions. And in 93.2% of tasks, a segment&#x27;s
+utilization score ui,1 correlates positively with its
+intervention effect |∆Li| (Appendix Table 9). The
+trace therefore identifies a small set of highly uti-
+lized segments with substantial causal influence.
+Together, the group-level ablation, same-segment temporal comparison, fixed-decision segment
+comparison, and random-head controls support interpreting U as a decision-local proxy for memory
+utilization through the selected retrieval heads. Appendices E.6 and E.5 provide complementary
+task-success interventions and checks of trace construction.</blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>M= logp(a correct)− logp(a wrong), where logp(·) is the
+6
+Preprint
+mean token-level log-likelihood of each response. We intervene on the five retrieval heads before
+softmax:boostingadds log 4 to the target segment&#x27;s attention logits, whilemaskingsets them to
+−∞. Figure 5(b) shows that, when relevant memory is missed, boosting the intended segment
+ms increases M by 0.0307, compared with 0.0004 for a different segment with a similar number
+of tokens and 0.0058 through random heads. In (c), for distraction, masking the action-conflict
+segment md increases M by 0.0774; combining this mask with boosting ms yields the largest
+increase (0.1161), while the two controls remain near zero. Panel (a) examines the more complex
+accessed-but-ineffective case. As discussed for case (i) in Section 2.1, the intended segment ms
+may support the correct action while also containing misleading expressions </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>that support the wrong
+action, requiring its content to be corrected rather than simply emphasized. Indeed, masking ms
+lowers both correct- and wrong-response probabilities in 13/34 cases, providing direct evidence that
+the same segment can sometimes support both responses when it contains misleading expressions.
+Appendix D.2 analyzes the robustness of the diagnoses to the high-attention threshold.
+−0.20 −0.15 −0.10 −0.05 0.00 0.05 0.10
+Change in correct-response log p
+−0.04
+−0.02
+0.00
+0.02
+0.04
+0.06
+Change in wrong-response log p
+Toward recorded error: 26/34
+Mask intended segment
+(a) Accessed but ineffective
+Correct ↓ , wrong ↑  (13)
+Both ↓  (13)
+Both ↑  (3)
+Correct ↑ , wrong ↓  (5)
+Intended Other
+segment
+Intended
+(random heads)
+0.00
+0.05
+0.10
+Mean preference change, Δ Boost segment
+0.0307
+0.0004 0.0058
+(b) Missed relevant memory
+Distractor
+mask
+Intended
+boost
+Both </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The previous section validated the memory-use trace as a proxy for memory utilization. Building on
+this signal, we now demonstrate its utility in a complete agentic system,Attention-Guided Memory
+Refinement (AGMR). As in Section 2.4, AGMR involves two LLM modules—theSemantic Reflector
+and theAttention-Guided Refiner—alongside the agent that executes the tasks.
+Algorithm 1 Attention-Guided Memory Refinement
+Require:Taskx, memory baseB
+1: RetrieveMand executexto obtain(τ, y,U)
+2:ifyis failurethen
+3: Reflect to obtain(r, t ⋆, It⋆ )
+4:d t⋆ ←ϕ(I t⋆ ,U :,t⋆ , y)
+5: ˜︂M←TextEdit(M, r, dt⋆ )
+6:else
+7: Identify redundant candidatesR
+8: ˜︂M←Simplify(M,R,U)
+9:end if
+10: Re-executexwith ˜︂M
+11: Commit ˜︂Mif verified; otherwise retainM
+AGMR operates on an existing flat
+trajectory-memory base B. For each
+task, it retrieves a memory entry, and
+the agent executes the task while U is
+recorded; the trace </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Preprint
+competing high-utilization segment md by removing ambiguous cues or clarifying when its guidance
+applies, and strengthens the intended segmentm s.
+AGMR also evolves memory on successful executions, through a conservative simplification branch:
+the Reflector proposes semantically redundant segments, and the Refiner filters them with U using
+their average and peak scores, compressing or removing only segments that are both semantically
+redundant and weakly utilized. This protects content whose use is concentrated at a particular decision
+while keeping the memory concise. Algorithm 1 summarizes the procedure.
+Every candidate update is verified by re-executing the same task: an edit for a failed execution is
+committed only if it corrects or improves the outcome y, and a simplification is committed only if it
+preserves success; otherwise, AGMR rolls back to the original memory M. In </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We evaluate AGMR on ALFWorld (Shridhar et al., 2020), ScienceWorld (Wang et al., 2022), and
+WebShop (Yao et al., 2022a), covering embodied household interaction, science-oriented multi-step
+reasoning, and web-based decision making. The agent backbones are Qwen2.5-7B-Instruct (Qwen
+et al., 2025) and Llama-3.1-8B-Instruct (Grattafiori et al., 2024). We report task performance on all
+benchmarks, average execution steps on ALFWorld and ScienceWorld, and the average token length
+of retrieved memory on all benchmarks. Average steps are omitted for WebShop because higher
+reward may legitimately require additional attribute inspection and clicks. Tables 2 and 3 report
+medians and standard deviations over three independent runs, each repeating memory construction
+before evaluation.
+Baselines include ReAct (Yao et al., 2022b), ICL with a fixed demonstration, AWM (Wang et al.,
+2024b), Dynamic </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Cheatsheet (DC) (Suzgun et al., 2026), ACE (Zhang et al., 2025a), Reasoning-
+Bank (Ouyang et al., 2025), and raw retrieved trajectory memory (Traj) from the ETO SFT data (Song
+et al., 2024). AGMR starts from Traj and refines it offline on the training set, so the comparison
+with Traj most directly measures the effect of memory refinement. All memory-construction LLM
+components in AGMR, AWM, DC, ACE, and ReasoningBank use Gemini-3.1-pro-preview. Re-
+trieval heads are selected once per backbone using only ALFWorld training transition cases. The
+resulting fixed top-five set is reused unchanged on ALFWorld, ScienceWorld, and WebShop, without
+target-benchmark reselection or adaptation. Thus, the ScienceWorld and WebShop evaluations test
+cross-benchmark and cross-prompt transfer from ALFWorld-selected heads. Further configurations,
+sensitivity analyses, online results, and cost statistics are </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 2 shows that AGMR achieves the best task performance across all three environments and
+both backbone models. It also obtains the fewest all-episode average execution steps on ALFWorld
+and ScienceWorld. The most informative comparison is with Traj: AGMR improves performance
+in every setting while generally shortening the retrieved memory. Thus, its gains do not arise from
+simply adding context; the update changes memory quality by strengthening useful information and
+simplifying low-value content with the guidance of memory use traces. AWM is more compact
+because it converts concrete trajectories into concise workflow abstractions, discarding much of
+their action-level detail. AGMR instead retains the trajectory-memory format, so Traj is the format-
+matched comparison for isolating refinement quality; the AWM comparison reflects a different
+performance–compression trade-off. A </blockquote></details></li><li><strong>Contribution clarity — pages 8–9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>sequential Qwen-ALFWorld run further improves offline
+AGMR from 81.34 to 84.33 success while reducing average steps from 16.08 to 15.66; Appendix E.9
+gives the protocol.
+8
+Preprint
+Table 2: Performance comparison. ALFWorld reports success (%); SciWorld/WebShop report average
+reward (×100). Superscripts denote standard deviations.
+Env Metric ReAct ICL A WM DC Traj ACE ReasoningBank AGMR
+Qwen2.5-7B-Instruct
+ALFWorld Perf.↑41.79 ±0 45.52±0 64.18±0.43 52.24±0.75 70.90±0 59.70±0.86 52.24±0.43 81.34±0.75
+Steps↓28.40 ±0 26.71±0 22.22±0.35 25.09±0.46 19.36±0 22.39±0.37 25.45±0.04 16.08±0.15
+Tokens↓– – 312.01 ±4.28 1013.73±8.12 852.36±0 15929.00±48.80 145.97±5.64 752.53±7.22
+SciWorld Perf.↑29.88 ±0 29.38±0 50.39±1.33 63.73±0.41 67.69±0 44.27±0.80 30.80±0.18 77.20±0.71
+Steps↓19.56 ±0 18.35±0 16.92±0.15 15.52±0.06 14.62±0 18.34±0.27 19.14±0.43 13.78±0.15
+Tokens↓– – 435.32 ±8.66 1478.85±39.51 </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>±7.82 658.96±25.11 1372.22±0 14293.16±58.72 163.32±7.90 567.57±34.99
+Table 3: Factor-matched controls: performance/steps (↑/↓).
+Backbone Refinement Attention ALFWorld SciWorld
+Qwen2.5
+7B-Instruct
+Two-call text-only None 76.13±0.43/17.36±0.0472.85±0.70/14.15±0.17
+Random-5-head Random 75.37±1.29/18.28±0.1370.91±1.28/14.38±0.23
+AGMR Retrieval81.34±0.75/16.08±0.1577.20±0.71/13.78±0.15
+Llama-3.1
+8B-Instruct
+Two-call text-only None 41.04±0.75/28.06±0.4779.72±0.73/12.53±0.13
+Random-5-head Random 38.81±1.72/29.81±0.2677.68±0.21/12.79±0.09
+AGMR Retrieval47.76±0.86/25.52±0.3983.74±0.45/12.04±0.11
+To isolate the attention signal more directly, we additionally construct two factor-matched controls
+(Table 3). The two-call text-only variant retains the two-stage refinement pipeline, LLM-call budget,
+retry policy, and re-execution verification, but withholds the utilization trace U from the second </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>call.
+The Random-5-head variant keeps the AGMR prompt and protocol unchanged while replacing the
+selected retrieval heads with five random heads to construct trace U. AGMR performs best in both
+settings while requiring the fewest execution steps. Because the controls retain the two-stage pipeline,
+call budget, retry policy, and verification procedure, these comparisons isolate the contribution of
+the retrieval-head utilization trace under the evaluated protocol. Additional Qwen3-8B results on
+ALFWorld and ScienceWorld are reported in Appendix E.12.
+A scenario-stratified analysis on Qwen–ALFWorld (Figure 10) shows that AGMR&#x27;s gains over
+AWM and DC are concentrated in missed-memory and distraction cases, rather than in accessed-but-
+ineffective cases involving misleading or insufficient memory content that can often be diagnosed
+semantically. Appendix F presents representative memory-use </blockquote></details></li><li><strong>Contribution clarity — pages 9–10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Existing self-evolving memory systems update persistent experience from trajectories, outcomes,
+and post-hoc reflection. We introduced execution-time memory utilization as read-side evidence,
+9
+Preprint
+extracted a memory-use trace from retrieval-sensitive attention, and used it to guide a memory updater.
+Interventions show that the trace predicts causal sensitivity through the identified retrieval pathway,
+and end-to-end evaluation shows that AGMR improves task performance while generally reducing
+memory length. More broadly, internal execution traces offer a promising way to ground agent
+self-evolution in how stored experience is accessed during decision making.
+LimitationsAGMR is currently instantiated for open-weight agents with accessible attention
+weights and trajectory memory. The intervention results ground U as a utilization measure through
+the identified retrieval pathway. </blockquote></details></li><li><strong>Contribution clarity — page 17</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We assess empirical stability with three complementary checks. For each backbone, a bootstrap
+replicate resamples the N supervision pairs with replacement, recomputes all head scores, and records
+the Jaccard overlap between its top-five set and the full-data set; we report the mean and 2.5/97.5
+percentiles over 10,000 replicates. We also form 1,000 random disjoint half-splits and report top-five
+overlap between halves. Finally, on every diagnosed failure, we independently perturb the two
+high-utilization multipliers (1.5 times the column mean and 0.5 times the global maximum) by±10%
+and report the fraction of labels unchanged. Table 4 reports all three analyses.
+Table 4: Empirical stability of retrieval-head selection and diagnosis thresholds.
+Object Statistic Result
+Qwen heads Bootstrap top-5 Jaccard, mean [95% interval] 0.867 [0.667, 1.000]
+Llama heads Bootstrap top-5 Jaccard, mean </blockquote></details></li><li><strong>Contribution clarity — page 18</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We further test whether retrieval-head selection depends on the labeling model or the particular
+supervision cases, complementing the bootstrap and disjoint-half analyses above. The original
+supervision sets contain 47 Qwen and 34 Llama cases and were manually reviewed by the authors;
+ambiguous or incorrect annotations were excluded or corrected before head selection.
+Changing the analyzer.We replace the supporting-segment analyzer with GPT-5.4 while fixing
+the original cases, execution prefixes, and decision positions. GPT-5.4 selects supporting memory
+segments without access to the original labels. We then recompute the head scores using the same
+model weights, token-span mapping, and top-five selection rule. For both Qwen2.5-7B-Instruct and
+Llama-3.1-8B-Instruct, the selected top-five heads and their score rankings remain unchanged.
+Changing the supervision set.For </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +495,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../../index.html">Research feed</a> <a href="../../most-cited.html">Most cited</a> <a href="../../trending.html">Trending AI &amp; LLM</a> <a href="../../leaderboard.html">Popularity leaderboard</a> <a href="../../coverage.html">Coverage</a> <a href="../../archive.html">Archive</a> <a href="../../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>Lost with a Map: Conversational State and Behavioral Reliability in Language Models</h1>
           <p class="hero-copy">Atahan Dokme, Larry Heck</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,283 @@
             <p>LLM agents can fail in multi-turn interaction even when relevant conversational information remains accessible. An agent may omit a user constraint from a search query, yet generate the correct value when prompted with only the missing field name. We characterize this state-action gap across eight language models fr...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The study demonstrates high scientific quality with clear conceptual framing, comprehensive causal and representational probes, transparent reporting of corrections, and rigorous evaluation of the proposed controller against strong baselines.</p>
+      <p>The authors clearly delineate the scope, noting that the controller relies on single-domain search and info-requests in MultiWOZ, depends on explicit user evidence rather than system turns, and trails full state-tracking models on multi-domain extensions.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-23T04:34:20.564642+00:00.</p>
+        <p>Coverage: 176589 of 176589 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>LLM agents can fail in multi-turn interaction even when relevant conversational
+information remains accessible. An agent may omit a user constraint from a search
+query, yet generate the correct value when prompted with only the missing field
+name. We characterize this state–action gap across eight language models from
+four families on two task-oriented dialogue benchmarks, MultiWOZ and SGD.
+Linear probes reveal a consistent separation between conversational structure and
+exact values. Before query generation, active domains, slots, and requests are
+decodable from the dialogue context, while exact values are substantially more
+accessible at their original mentions. Causal interventions show that updating a
+preference weakens the influence of its earlier mention, but outdated information
+can still drive subsequent errors. We introduce append–select–deploy, a framework
+that distinguishes </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>retaining information, determining what remains valid, and
+using it to guide actions. Building on these findings, we develop a State–Action
+Controller that selectively corrects model queries using linear probes and rule-
+based resolution of explicit user evidence. Across five models on single-domain
+MultiWOZ search and information-request tasks, it increases exact-query accuracy
+from 35.5% to 63.9% and task success from 27.2% to 37.1%, without additional
+language model generation. Our findings show that information accessibility
+alone does not guarantee behavioral reliability, motivating separate evaluation of
+information retention, validity, and action consistency in conversational agents.
+atahandokme/lost-with-a-map
+ datasets/atahandokme/lost-with-a-map
+Multi-Turn Conversation Lost with a Map State–Action Controller
+I need a four-star hotel
+with Wi-Fi.
+I found two options
+with </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>internally.
+We investigate three questions using eight instruction-tuned language models from four families on
+MultiWOZ (Zang et al., 2020) and Schema-Guided Dialogue (SGD) (Rastogi et al., 2020).
+First, we ask what conversational information remains accessible. Across all eight models, linear
+probes recover active domains, slots, and requests before query generation. Exact values are substan-
+tially easier to decode at the tokens where they were mentioned. Supplying the slot name makes its
+value easier to decode during query generation. These findings reveal distinct accessibility patterns
+for structural and value components of conversational belief state (Section 3).
+Second, we ask what information guides the agent&#x27;s actions. In matched dialogue pairs, we hold an
+earlier mention fixed and change only the final cue that determines whether its value still applies.
+Across all eight </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>models, the earlier mention has less influence on support for its value once that value
+is outdated. However, supersession does not necessarily eliminate causal influence. In replays of
+interactions where the agent used an outdated value, masking the earlier mention can make the agent
+switch to the current value. Conversely, agents can omit currently valid constraints despite supporting
+structural and conditional-value signals. Of 1,241 analyzed omission events across seven models,
+635 exhibit this deployment profile. Together, these observations show that conversational failures
+cannot be attributed to information loss alone (Sections 4–5).
+We finally examine whether these signals can be used to correct actions. OurState–Action Controller
+(SAC) uses a linear probe to identify which query fields to edit and fixed rules to recover values
+from the user&#x27;s messages. On single-domain </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>MultiWOZ search and information-request tasks, SAC
+improves exact-query accuracy and task success on all five evaluated models without an additional
+language model generation call. Under matched supervision, SAC and a T5 dialogue state tracker
+achieve similar mean task success and repair rates. SAC achieves higher mean exact-query accuracy
+and makes about one ninth as many destructive edits per goal (Section 6.2).
+Taken together, our findings distinguish the availability of conversational information from its reliable
+use in action. Thus, language models can getlosteven with amap.</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Slot activity.On MultiWOZ, full-dimensional linear probes recover conversational structure at the
+decision site across all eight models. Micro-F1 ranges from .926 to .976 for active domains, .752 to
+.808 for annotated slots, and .662 to .802 for requests. At rank 32, the supervised projection outper-
+forms both PCA and shuffled-label projections for every model and task (Figure 2a, Appendix B.1).
+For slot presence, this advantage holds across all eight models at every tested rank from 4 upward
+(Appendix B.1).
+Exact values.We compare linear probes at three positions on the same 3,255 held-out, non-default
+MultiWOZ instances, matched by dialogue, slot, and canonical value. Every valuestill appliesat the
+decision site, exactly three turns after its mention. To test whether naming the field helps, we supply
+the domain and slot name (e.g., domain: restaurant; pricerange: ). The last token </blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>of
+this prefix is theemission position, just before the model would generate the value.
+Position Representation Exact-value accuracy
+Mention site Mean over the value&#x27;s tokens.961–.993
+Decision site Last prompt token.182–.313
+Emission position Last token of the supplied prefix.618–.942
+Mention-site accuracy exceeds decision-site accuracy by .6725–.8083 across models. All paired 95%
+bootstrap intervals over dialogues exclude zero (Figure 2b, Appendix B.2). Supplying the prefix
+improves value decoding in every model. Thus, exact-value accessibility depends strongly on both
+token position and whether the relevant field has been specified. On Qwen-7B-IT, names and times
+4
+Published as a conference paper at ICLR 2027
+remain difficult to decode even at the emission position (Appendix B.2). The prefix supplies the field
+name, so this test leaves open whether the agent would generate that field </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We evaluate 304 SGD updates from 258 held-out dialogues. Each readout chooses between vold
+and vnew (chance accuracy .5). Probes identify the old and new values at their respective mentions
+with accuracies of .868–.898 and .885–.941 across models. Identifying which value now applies
+(current binding) is harder. Applied at the decision site, the same readout favors the new value on
+only.477–.576of events (Figure 2b).
+We construct 480 counterfactual pairs using MultiWOZ slots and values. Both dialogues in a pair
+contain the same two candidates. Only the final cue changes which candidate applies. Across the 960
+individual dialogues, frozen decision-site readouts identify the current value with accuracy.510–.591.
+On four checkpoints, nonlinear readouts yield similar accuracy ( .494–.559 versus .510–.557 for
+linear readouts, Appendix B.4).
+We count a pair as correct only if the unmodified </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>In the blocking experiment, we select values introduced at least three turns earlier with no intervening
+system restatement. We append a fixed confirmation line (for example, System: To confirm,
+the hotel day of the booking you asked for is ) and score the next token over
+the slot&#x27;s candidate values. Across all layers and heads, we prevent later positions from attending
+directly to the original value span. This intervention can alter downstream processing without
+eliminating all information about the value. Across eight models and 1,186–1,195 instances per
+model, value-selection accuracy falls from .473–.605 to .202–.239. Blocking equally long spans in
+the same user turn, in another user turn, or at a random position changes accuracy by at most .007
+(Table 16).
+Structural predictions change little. Agreement with the frozen probes&#x27; original predictions is .981–
+.987 for slot presence </blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>and above .98 for requests and domains. In the substitution experiment, we
+change only the value of one slot in a counterfactual dialogue, replacing va with a token-length-
+matched alternative vb. At a fixed early layer, we patch the hidden states from the vb span into the
+originalv a span.
+5
+Published as a conference paper at ICLR 2027
+The mean margin logP(v b |H)−logP(v a |H) shifts by +6.55 to +14.22 log-probability units
+and reverses sign in every model ( 678–839 instances per model). The share of instances whose
+top-scoring candidate is vb rises from .085–.123 to .575–.670 (Table 17). The mean margin still
+favors va when we patch a norm-matched random vector, an unrelated slot&#x27;s representation, or vb
+at a neighboring non-value span. Together, these interventions show that earlier mentions causally
+influence value selection under a confirmation prompt; Section 4.2 turns to generated </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We construct 214 matched dialogue pairs per model. Both dialogues contain the same two values, v1
+and v2, at the same positions. Only the final instruction differs. The user keeps v1 in the first dialogue
+and adoptsv 2 in the second. We mask the same mention ofv 1 in both dialogues.
+Relative support.We track support forv 1 in both conditions.
+z(H) = logP(v 1 |H)−logP(v 2 |H),∆ target(H) =z(H target mask)−z(H).
+Masking the only mention of v1 can reduce its support (∆target &lt;0 ) in either dialogue. We therefore
+compare the size of the reduction across conditions.
+Across all eight models, updates attenuate the average causal influence of earlier mentions without
+eliminating it. On average, masking the mention changes relative support for v1 by −14.66 log-
+probability units while v1 is current and by −6.31 after it is superseded. The 95% confidence interval
+for the paired difference </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>excludes zero in every model (Figure 3a, Table 18). The corresponding
+difference for a length-matched random non-value span is near zero. We report masking another
+slot&#x27;s value separately because it removes a valid constraint (Appendix C.2).
+Query correctness.Let Y(H) indicate that the greedy query selects the current value. For condition
+c∈ {cur,sup}, let Lca denote the mean decrease in Y under mask a. We compare the losses after
+adjusting for random masking.
+Dvalidity =
+(︁
+Lcurtarget −L currandom)︁ − (︁Lsuptarget −L suprandom)︁.(1)
+The adjusted accuracy loss is larger when v1 is current in all eight models (Table 19). A switch from
+v1 to v2 in both dialogues hurts accuracy in one and helps in the other. We therefore use the graded
+comparison above as our primary measure of source influence. Holding the outcome fixed at emission
+of v1 gives a positive contrast with a 95% interval </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>In one dialogue, the user switched fromcheaptomoderate, as in Section 4. Qwen-7B-IT issued a
+query with pricerange: cheap . Masking the earlier mention ofcheapchanged the field to
+pricerange: moderate . Masking the current mention, an unrelated value, or a random span
+left it atcheap(Appendix F.3).
+Across 6,000 goals per model, we identify queries that use a superseded value after an explicit update.
+We mask the outdated mention without supplying the current value. Oracle annotations serve only to
+locate the mention and score the replay. Among errors with all controls available, masking restores
+the current value in 17/28 cases (60.7%) for Qwen-7B-IT and 47/121 (38.8%) for Llama-8B-IT.
+Masking a random span or an unrelated value repairs only 7–11% of errors.
+For initially correct decisions, masking the current mention causes errors in 84–90% of cases,
+compared with 0.3–1.3% when masking </blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>missing margin, or inconclusive margin 348 (28.0%)
+BINDINGMargin decisively favors a competing value 66 (5.3%)
+DEPLOYMENTHigh slot activity probability, no competitor decisively favored 635 (51.2%)
+7
+Published as a conference paper at ICLR 2027
+Across seven models, 635 of 1,241 analyzed omissions (51.2%) fit the DEPLOYMENTprofile. It
+is the most common profile in five models (Figure 3c, Table 23). The hotel example in Section 1
+illustrates thestate–action gap. The probe identifies internet as active (p=.843 ). Given the key,
+Qwen-7B-IT favorsyes(margin+15.00), yet its original query omits the field.
+Slot forcing.We append only the missing key to the draft and let the model continue. For the hotel
+query, ; internet: elicits yes. Repair requires the missing slot in the executable query with a
+value that matches the current value or one of its listed wording variants (Appendix D.2). </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Let Kt be the executable slot keys in the Base LM&#x27;s draft qbase and Et the slots covered by the
+probe for the predicted domain. SAC keeps the domain fixed and skips editing if parsing fails or the
+domain is unsupported. At the decision site, a linear probe estimates the probability ps that slot s is
+active. We fit the probe on MultiWOZ, then select the layer and apply Platt calibration on simulator
+development turns (Section 3.1, Table 5).
+The proposed additionsA t and deletionsD t are
+At ={s∈E t \K t :p s &gt; τadd},D t ={s∈K t :p s &lt; τdel}.(2)
+Forτ del ≤p s ≤τ add, SAC preserves slot presence but can still update the value.
+SAC extracts values only from visible user messages using a database vocabulary and fixed rules for
+aliases, normalization, negation, and updates. SAC has no access to the simulator goal, reference
+state, or reference query. Three safeguards govern the edits (Appendix </blockquote></details></li><li><strong>Contribution clarity — pages 8–9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>E.1).
+1.Protect.Cancel a deletion if the latest explicit user evidence supports a concrete value.
+8
+Published as a conference paper at ICLR 2027
+Table 1:Closed-loop MultiWOZ results.Means give equal weight to Qwen-7B-IT, Llama-8B-IT,
+Mistral-7B-IT, OLMo-7B-IT, and OLMo-32B-IT (Table 36). TS denotes terminal task success. We
+average exact-query accuracy and database equivalence (DB-eq) over search turns within each goal,
+then over goals. Slot F1 pools slot–value pairs across turns. Preservation measures how often correct
+drafts stay correct. Repair measures how often incorrect drafts become correct. Destructive edits
+(Destr.) and extra generation calls are per goal.
+Method TS Exact DB-eq Slot F1 Preserv. Repair Destr.↓Extra calls↓
+Base LM .272 .355 .379 .646 1.000 .000 .000 0
+Prompted DST (0-shot) .328 .364 .445 .706 .506 .223 .752 5.02
+Prompted DST (k=5) .348 .394 .493 .733 .521 .252 </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>.792 5.04
+Prompted DST (k=10) .363 .404 .504 .736 .521 .266 .797 4.99
+T5-DST.372.559 .575 .804 .653 .416 .674 4.98
+SAC-C .349 .551 .569 .794.995.283 .011 0
+SAC-P .371.639 .640.842 .966 .424 .076 0
+SAC-B .360 .635 .635.846.919.441.154 0
+Oracle Query .423 .983 .907 – – – – 0</blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Each method starts from the same 1,000 held-out single-domain MultiWOZ goals per model. Goals
+cover search and information requests and exclude bookings. We keep the backbone frozen and share
+the database, response model, simulator, language understanding system, and evaluator. A query can
+change all subsequent turns, so we pair task success by initial goal (Appendix A.2).
+We compare against two state-tracking baselines and one reference.Prompted DSTuses the Base LM
+to generate the current slot–value state given the domain schema and k∈ {0,5,10} retrieved exam-
+ples (Appendix A.4).T5-DSTuses a separate T5-small tracker shared across models (Appendix A.4).
+T5-DST learns to generate the full state on the same 22,083 decision sites that SAC uses to learn slot
+presence. Both DST baselines compile queries deterministically.Oracle Queryuses the reference
+state but retains the model&#x27;s domain </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>and downstream policy, so its success rate need not be an upper
+bound.
+SAC-P improves exact-query accuracy and task success over the Base LM on all five models (Table 1).
+Mean exact-query accuracy rises from 35.5% to 63.9% and task success from 27.2% to 37.1% (gain
+9.9 points, 95% CI[8.9,11.1]). All five task-success gains survive Holm correction (Table 37).
+Against Prompted DST, SAC-P&#x27;s mean task-success advantage falls from 4.3 points with no examples
+to 0.8 points with ten (95% CI [−0.2,1.9] ), while its exact-query advantage remains 23.5 points
+(Tables 37–38).
+SAC-P and T5-DST achieve similar mean task success (37.1% vs. 37.2%) and repair rates (42.4%
+vs. 41.6%). Their task-success ranking varies by model (Appendix E.4). SAC-P leads by 8.0 points
+in mean exact-query accuracy and preserves 96.6% of correct drafts versus 65.3% for T5-DST. A
+destructive edit turns a correct draft into </blockquote></details></li><li><strong>Contribution clarity — pages 9–10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>an incorrect query on the same turn of a method&#x27;s own
+trajectory. SAC-P makes about one ninth as many such edits per goal as T5-DST ( .076 vs. .674,
+Appendix E.4).
+9
+Published as a conference paper at ICLR 2027</blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>On histories generated by Qwen-7B-IT and Llama-8B-IT, slot-presence micro-F1 is .845 and .851,
+respectively, compared with.922for both on MultiWOZ development turns (Appendix E.2).
+To isolate the probe&#x27;s contribution, we replay drafts from 500 development goals per model with the
+resolver and safeguards fixed. Exact-query accuracy reaches .772 and .695 with SAC-P, versus.575
+and .471 with the resolver alone. Selecting edits from explicit text matches, shuffled predictions, or
+rate-matched random choices achieves at most .648 and .555 (Appendix E.2). On logged test turns,
+the probe also outperforms trained TF–IDF and encoder classifiers in the same controller. Using T5-
+DST&#x27;s predicted slots gives similar accuracy on these turns and higher accuracy on human-authored
+dialogues, at the cost of a separate model call (Appendix E.2).
+We replay SAC-P on the logged drafts from the seven-model </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>SAC-P improves mean task success over the Base LM by 9.9 percentage points with template
+messages and 10.0 points (95% CI [8.7,11.1] ) with messages paraphrased by gpt-4o-mini
+(Appendix E.6). Across 4,490 turns from 911 human-authored MultiWOZ test dialogues, frozen
+SAC-P raises mean exact-query accuracy from 18.4% to 35.3% and database equivalence from 26.8%
+to 43.0%. It introduces errors into correct drafts on 1.07% of all turns. Fixed dialogue histories
+preclude measuring task success in this replay (Appendix E.5).</blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Conversational agents can act on outdated constraints and omit valid ones they can still recover.
+Across eight models, linear probes identify active domains, slots, and requests at the end of the
+dialogue. Exact values are substantially easier to decode at their original mentions. Conversational
+updates attenuate the average causal influence of earlier mentions, yet outdated information can still
+drive subsequent errors.
+The State–Action Controller tests whether a structural probe can guide selective edits to a frozen
+model&#x27;s queries. Across five models, SAC-P raises mean exact-query accuracy from 35.5% to 63.9%
+and improves task success on every model without an additional generation call. Under matched
+supervision, SAC-P and T5-DST achieve similar mean task success and repair rates. SAC-P preserves
+96.6% of correct drafts, compared with 65.3% for T5-DST (Section 6.2).
+Scope and </blockquote></details></li><li><strong>Contribution clarity — pages 10–11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>limitations.Our closed-loop evaluation covers single-domain search and information
+requests in three MultiWOZ domains. SAC retains the predicted domain and resolves values from
+explicit user evidence using a fixed vocabulary. Text classifiers recover much of the accuracy gain on
+two models (Appendix E.2). In multi-domain replay, our extension trails a tracker trained on full
+dialogue states (Appendix E.6).
+Append–select–deploymotivates separate evaluation of information retention, current-value resolution,
+and action consistency. An agent that can recover a user&#x27;s current constraints yet fails to act on them
+islost with a map.
+10
+Published as a conference paper at ICLR 2027
+REPRODUCIBILITYSTATEMENT
+Appendix A documents the checkpoints and frozen analysis layers (Table 2), dataset preprocessing and
+evaluation populations, the closed-loop protocol and exact prompts (Appendices A.3 and </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>F.1), readout
+fitting and calibration, every intervention definition, the exact controller procedure (Appendix E.1),
+and the statistical protocol with bootstrap seeds (Appendix A.6). Software versions and hardware
+appear in Appendix A.7. The accompanying reproducibility artifacts include the model registry,
+readout-fitting and intervention code, the controller implementation, frozen dataset and evaluation
+manifests with hashes, and the evaluation scripts needed to reproduce the reported analyses and
+results.
+Evaluation correction.In the earlier version, the exact-query scorer incorrectly required literal
+dontcare fields even when the user expressed no preference. We rescored saved outputs with
+no-preference fields treated as absent, corrected the omission population (2,876 to 1,241), and updated
+the corresponding tables and figures. The original Deployment–Structure repair contrast no </blockquote></details></li><li><strong>Contribution clarity — page 18</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>MultiWOZ.Representation analyses use MultiWOZ 2.2 (Zang et al., 2020) with the EmoWOZ
+overlay (Feng et al., 2022), materialized as one record per user turn. We keep the original dialogue-
+level split, use 35 belief-state slots across seven domains and 46 request keys, and canonicalize
+slot names, domains, and values with a frozen normalization map. Closed-loop experiments use
+the hotel, restaurant, and attraction domains with the ConvLab-3 (Zhu et al., 2023)
+agenda-based user policy, template user NLG, BERT-based system-side NLU, RuleDST for the
+reference state, the MultiWOZ database, and MultiWozEvaluator. Each arm interacts with the
+simulator independently. Once two arms produce different queries, their trajectories can diverge, so
+task success is paired by the initial goal and turn-level metrics can have different denominators across
+arms.
+Schema-Guided Dialogue.SGD (Rastogi et al., </blockquote></details></li><li><strong>Contribution clarity — pages 18–19</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>2020) tests whether the representation findings
+extend beyond MultiWOZ. Frozen preprocessing contains 345,464 turn records from 22,803 dialogues
+18
+Published as a conference paper at ICLR 2027
+(45 services, 46 intents, 248 slot keys, 156 request keys). An update event is a turn at which the
+annotated value of a slot changes and both values can be anchored to explicit mentions.
+Table 4 lists every population. All simulator goals come from one frozen enumeration of single-
+domain goals without a booking request. For the controller pool, 1,144 of the 3,144 single-domain
+goals drawn contained a booking and were excluded, so every goal consists of search constraints and
+information requests. The controller pool shares no goal with the profile, calibration, or replay goals.
+The profile and calibration goals are disjoint from each other, and both lie inside the replay goals. No
+selection used </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +349,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

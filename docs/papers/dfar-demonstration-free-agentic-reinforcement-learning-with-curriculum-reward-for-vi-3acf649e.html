@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>DFAR: Demonstration-Free Agentic Reinforcement Learning with Curriculum Reward for Visually-Rich Document Question Answering</h1>
           <p class="hero-copy">Wenxuan Zhao, Xin Wei, Zhiyu Lin, Rongkang Wang, Hongbo Sun, Han Fang, Jinglin Xu, Ye Yuan, Zhongjiang He, Hao Sun</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,474 @@
             <p>Visually rich document question answering requires fine-grained evidence from text, figures, tables, and cross-page structures in long documents, often requiring a model to compose page retrieval, region cropping, and OCR actions with explicit prerequisites. Because high-quality expert tool-use trajectories are cost...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The contribution is scoped, well-formalized, and thoroughly evaluated with comprehensive baseline comparisons and ablation diagnostics across multiple distinct benchmarks, providing complete reproduction details.</p>
+      <p>The authors document the increased latency and token usage relative to single-pass RAG pipelines and observe performance drops when initial retrieval candidate pools are overly noisy.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-23T04:51:14.009031+00:00.</p>
+        <p>Coverage: 75389 of 75389 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Visually rich document question answering requires fine-
+grained evidence from text, figures, tables, and cross-page
+structuresinlongdocuments,oftenrequiringamodeltocom-
+posepageretrieval,regioncropping,andOCRactionswithex-
+plicit prerequisites. Because high-quality expert tool-use tra-
+jectories are costly and non-unique, cold-start reinforcement
+learningdrivenonlybyfinal-answerrewardstendstoproduce
+invalidcallsandinefficientexploration.WeintroduceDFAR,a
+reinforcementlearningframeworkforvisuallyrichdocument
+question answering that requires no expert tool-use trajecto-
+ries. DFAR formulates the task as an evidence-constrained
+multi-step decision process in which local perception actions
+may operate only on pages exposed by prior interactions, en-
+suringbothexecutabilityandconsistentevidenceprovenance.
+DFAR further employs a curriculum reward that progresses
+from action executability to </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>evidence relevance and answer
+correctness, guiding the policy from valid interaction to ef-
+fective evidence acquisition and answering. Experiments on
+ViDoSeek, SlideVQA, and MMLongBench show that DFAR
+achieves the best compared results on all three benchmarks,
+improving over the Qwen3-VL-8B backbone by an average
+of16.72%andsurpassingthestrongestcomparedbaselineby
+2.17%.
+Code— https://github.com/Zenithwaltzxystus/DFAR</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Overview.DFAR learns a document evidence-acquisition
+policy from question–answer annotations, page-relevance
+signals, and observations returned by external tools. It
+uses neither task-specific expert action trajectories nor
+action-level supervised fine-tuning. The core challenge is
+dependency-induced cold start: local perception is useful
+only after retrieval exposes a valid page, but a final-answer
+reward alone cannot reveal whether failure arose from mal-
+formed interaction, missed retrieval, weak perception, or in-
+correctreasoning.AsillustratedinFigure3,DFARaddresses
+thisproblemthroughanevidence-gatedinteractionprotocol,
+decomposedtrajectoryrewards,andadependency-awarere-
+ward curriculum.
+Problem Setup and Supervision Boundary
+Each instance is(q, D, y∗, P∗), whereqis a question,
+D={I m}Mm=1 is anM-page document,y ∗ is the refer-
+ence answer, andP ∗ contains page-level relevance </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>labels.
+Thepolicyinteractswithanexternalenvironmentforatmost
+T= 12decisions; the full document is never placed in its
+context. At stept,
+st = (q,H t−1,E t−1),
+at = (ut, ηt), u t ∈ {search,crop,ocr,answer},
+(1)
+whereH t−1 stores previous action–observation pairs
+andE t−1 stores exposed evidence. A trajectoryτ=
+(s1, a1, o1, . . . , sL, aL, oL)ends atL≤Tonly after a valid
+answer(ˆy); otherwise it runs to the horizon.
+DFAR uses(y ∗, P∗)only to score policy-generated tra-
+jectories. It receives no reference action, tool order, query
+rewrite, crop region, OCR call, or stopping step. Thus, it re-
+moves expert trajectory supervision without claiming label-
+free training.
+Evidence-Gated Interaction Protocol
+Tool interface.The interface separates global retrieval
+from local perception.search(r)retrieves page images
+using a rewritten queryr(top-5 initially and top-1 there-
+after);crop(i, </blockquote></details></li><li><strong>Contribution clarity — pages 3–4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>b)preserves the visual content of normal-
+ized regionbon pagei;ocr(i, b)converts that region to
+text; andanswer(ˆy)terminates the trajectory. Each deci-
+sionisserializedasoneJSONobjectwiththink,action,
+arguments, andanswerfields.
+Evidence gating and execution.LetI t be the pages al-
+ready exposed inEt−1 andB(i)the admissible regions on
+pagei. Local actions are restricted to
+Apert ={u(i, b)|u∈ {crop,ocr}, i∈ It, b∈ B(i)}.
+(2)
+Algorithm 1Curriculum-guided DFAR optimization
+Require:DataD, policyπ θ, environmentF
+Require:Reward profiles{w j}2j=0, group sizeG, horizonT
+1:forupdateu= 1, . . . , Udo
+2:p←u/U; compute gatesg 1(p), g2(p)
+3:w(p)←(1−g 1)w0 + (g1 −g 2)w1 +g 2w2
+4: Sample(q, D, y ∗, P∗)∼ D
+5:forg= 1, . . . , Gdo
+6:τ (g) ←Rollout(π θ,F,Ψ;q, D, T)
+7: Evaluate(R fmt, Rret, Rper, Rans)
+8:R (g) ←w(p) ⊤[Rfmt, Rret, Rper, Rans]
+9:end for
+10: Group-normalize{R (g)}Gg=1 to obtain{A(g)}Gg=1
+11: </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Updateθwith clipped GRPO
+12:end for
+A validatorv t = Ψ(s t, at)checks serialization and argu-
+ments: search needs a nonempty query, local actions must
+reference an exposed page and valid box, and answer needs
+a parseable non-null answer. An invalid call consumes one
+decision and returns a corrective observation, but it is nei-
+ther resampled nor treated as terminal. A valid call returns
+ot =F(D, st, at)and updates
+Ht =H t−1 ⊕(a t, ot),E t =E t−1 ∪Γ(u t, ot),(3)
+whereΓrecords each returned page, crop, or OCR text with
+its provenance. Only acquired evidence enters the history,
+controlling context growth while preserving the option to
+reformulate a query or inspect another region.
+Trajectory-Level Reward Attribution
+To expose failures hidden by an answer-only signal, DFAR
+scoresexecutability,retrieval,localperception,andfinalcor-
+rectness for every self-explored </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>trajectory.
+Executability.The format reward requires all attempted
+actions to pass the validator:
+Rfmt(τ) =
+L∏︂
+t=1
+I[vt = 1].(4)
+Answer-relevant perception.LetE per(τ)contain suc-
+cessful crop and OCR observations, and define
+simϕ(e, y∗) = [1 + cos(ϕ(e), ϕ(y ∗))]/2. A frozen multi-
+modal encoderϕscores the most answer-relevant local evi-
+dence:
+Ruse(τ) =
+{︄ max
+e∈Eper(τ)
+simϕ(e, y∗),E per(τ)̸=∅,
+0,otherwise.
+(5)
+We use jina-embeddings-v4 (Günther et al. 2025), encoding
+cropswithitsimagebranchandOCR/referenceanswerswith
+itstextbranch.Thissignalevaluatesacquiredevidencewith-
+outprescribingareferenceregionortoolsequence.Topenal-
+ize indiscriminate calls, letc(search) = 3,c(crop) = 1,
+c(ocr) = 2,andc(answer) = 0.Theefficiencyfactorand
+adjusted perception reward are
+Reff (τ) = exp
+[︄
+− 1T
+L∑︂
+t=1
+c(ut)
+]︄
+,
+Rper(τ) =R use(τ)R eff (τ).
+(6)
+Retrieval and answer quality.For valid search </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>stepsTs,
+retrieval quality is the best page-level ranking score attained
+along the trajectory:
+Rret(τ) =
+{︄
+max
+t∈Ts
+nDCG@Kt(Pt, P∗),T s ̸=∅,
+0,otherwise,
+(7)
+whereP tisthereturnedranking,K t =|P t|,andrelevanceis
+binaryunderP ∗.Duplicatepagesarecountedonlyonfirstex-
+posure. After termination, Skywork-Reward-V2-Llama-3.2-
+3B scores semantic agreement:
+Rans(τ) =J(ˆy, y∗)∈[0,1],(8)
+using the question and reference answer as context andˆyas
+theassistantresponse.Thesigmoid-normalizedscalarisused
+directly. At normalized training progressp, the trajectory
+return is
+R(τ;p) =
+∑︂
+k∈{fmt,ret,per,ans}
+wk(p)Rk(τ).(9)
+Together, these components attribute credit without specify-
+ing one canonical tool path.
+Dependency-Aware Reward Curriculum
+The rewards reflect a prerequisite chain: an executable call
+enables retrieval, retrieval exposes inputs for local percep-
+tion, and grounded evidence supports a </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>correct answer. Ap-
+plying an answer-dominated mixture at the first update asks
+an uninitialized policy to solve all stages simultaneously.
+We instead define three reward profilesw0,w 1,w 2 and in-
+terpolate them with two sigmoid gates. The exact profile
+weights are reported in Table 1 of Appendix A. With two
+epochs,N train ≈6.9Kexamples,andglobalbatchsizeeight,
+the number of optimizer updates isU=⌈2N train/8⌉ ≈
+1.73×10 3. For updateu∈ {1, . . . , U}, letp=u/Uand
+gj(p) = [1 + exp{−k(p−τ j)}]−1 , j∈ {1,2},
+w(p) = (1−g 1)w0 + (g1 −g 2)w1 +g 2w2, (10)
+whereτ 1 = 0.25,τ 2 = 0.80,k= 12, andτ 1 &lt; τ2. The
+earlyprofileemphasizesvalidinteraction,themiddleprofile
+increases retrieval and answer-relevant perception, and the
+late profile shifts emphasis toward answer correctness and
+efficient termination. Smooth interpolation avoids abruptly
+replacing one learning objective with </blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>another.
+Group-Relative Policy Optimization
+For each(q, D), DFAR samplesG= 5trajectories and
+normalizes their curriculum-weighted returns:
+A(g) = R(τ (g);p)−µ R
+σR +ϵ adv
+,(11)
+whereµ Randσ Rarethegroupstatistics.Thisgroup-relative
+comparison favors the more effective self-explored path for
+the same document.
+Method Size RAG Vis. Tools Trace SFT RL Pol. ViDoSeek SlideVQA MMLongBench Overall
+General-Purpose Vision–Language Models without Explicit Evidence Acquisition
+Qwen3-VL (Bai et al. 2025) 8B 51.13 44.89 27.22 46.08
+InternVL3.5 (Wang et al. 2025c) 8B 52.54 40.29 18.32 42.05
+Qwen3.5-VL (Bai et al. 2025) 9B 51.01 45.14 28.20 46.45
+Step3-VL (Huang et al. 2026) 10B 49.30 45.10 24.77 44.72
+Specialized Retrieval-Augmented and Tool-Using Models for Document Reasoning
+Q-RAG (Sorokin et al. 2025) 8B✓63.66 62.84 27.81 56.44
+MetaEmbed (Xiao et al. 2025) 7B✓66.39 58.26 28.57 56.07
+MMSearch-R1 (Wu </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>et al. 2025) 7B✓ ✓67.51 62.31 29.92 58.25
+Pixel-Reasoner (Su et al. 2025a) 7B✓ ✓ ✓67.34 65.10 27.63 59.08
+VRAG-RL (Wang et al. 2025b) 7B✓ ✓ ✓ ✓67.51 62.38 25.34 57.12
+AgenticOCR (Wang et al. 2026) 8B✓ ✓ ✓ ✓67.89 63.61 30.32 60.63
+DFAR (Ours)8B✓ ✓ ✓71.45 65.89 32.17 62.80
+Table 2: QA accuracy (%) on three benchmarks.RAG: retrieval/search;Vis. Tools: agent-controlled visual operations (e.g.,
+crop/OCR);Trace SFT: supervised warm-up on expert/distilled tool trajectories;RL Pol.: RL-trained tool-use policy.Overall
+follows the experimental setup. Bold and underlined values indicate the best and second-best results.
+Method ViDoSeek SlideVQA MMLongBench
+Single Multi Single Multi TXT TAB CHA FIG LAY
+Qwen3-VL (Bai et al. 2025) 40.62 64.78 49.79 31.27 32.13 33.94 20.78 21.71 26.05
+Q-RAG (Sorokin et al. 2025) 58.91 69.82 67.2155.9629.68 23.29 23.07 24.44 21.36
+MMSearch-R1 (Wu et al. 2025) 60.97 </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Datasets and evaluation.We evaluate DFAR on Vi-
+DoSeek (Wang et al. 2025a), SlideVQA (Tanaka et al.
+2023), and MMLongBench (Ma et al. 2024), which cover
+single-/multi-hopquestionsandheterogeneousdocumentev-
+idence. Policy training uses only the SlideVQA training
+split; ViDoSeek and MMLongBench remain unseen and
+measure cross-benchmark transfer. We compare general-
+purpose VLMs, retrieval-augmented methods, and tool-
+learning agents under the same protocol. Skywork-Reward-
+V2-Llama-3.2-3B(Liuetal.2026)suppliessemanticanswer
+scores only for constructing the training reward and is not
+used to compute the reported evaluation metrics. The re-
+portedOverallscore is obtained from a single merged eval-
+uation run across the three benchmarks. The ablation ex-
+periments use the same sample subset as this run. Dataset
+statistics,baselineconfigurations,andpromptsappearinAp-
+pendices B.1, B.3, and </blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>B.7.
+Implementation.We optimize Qwen3-VL-8B (Bai et al.
+2025) with GRPO (Shao et al. 2024) in VERL (Sheng et al.
+2025), sampling five trajectories per instance over approxi-
+mately 6.9K filtered SlideVQA examples. Search uses jina-
+embeddings-v4(Güntheretal.2025):theinitialcallexposes
+thetop-5pagesandeachlatercallreturnsthetop-1page.Lo-
+caltextextractionusesPaddleOCR(Cuietal.2025)onlyon
+policy-selected regions. Appendices B.2–B.3 and B.7 detail
+filtering,training,andtoolschemas.Table8reportsinference
+efficiency.
+Tool Suite Reward Inv.↓Page Rec.↑QA Acc.↑∆Acc.
+Search-onlyFixed – 72.15 45.98 –
+Search-onlyCurr. – 86.49 58.21 –
+Full toolsFixed 33.12 71.39 46.56 +0.58
+Full toolsCurr.27.21 87.74 62.80 +4.59
+Table4:Effectoftool-suiteexpansionandrewardscheduling
+on page recall, QA accuracy, and invalid calls.
+InitialKPage Rec.↑ViDo Slide MMLong Overall
+1 71.58 59.98 43.27 27.54 43.52
+3 86.22 </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>68.83 61.63 28.74 59.03
+5 87.74 71.45 65.89 32.17 62.80
+789.1069.70 62.97 30.59 60.17
+Table 5: Effect of the initial retrieval scaleKon page recall
+and QA accuracy.
+10 50 90
+Golden-page Recall (%)
+30
+50
+70QA Acc. (%)
+0 10 20
+Gain vs. Vanilla (%)
+Text
+Layout
+Figure
+Chart
+Table
++13.9
++3.7
++6.4
++2.6
++2.3
++20.9
++17.1
++21.4
++16.5
++19.7
+Search Crop OCR Invalid
+Tool Type
+0
+200
+400
+600
+800
+1000Avg. tool calls
+ViDo Slide MMLong
+Benchmark
+0.0
+0.2
+0.4
+0.6
+0.8
+1.0Accuracy
+(a) (b) (c) (d)
+DFAR Vanilla Perfect Search Full (Ours) Fixed Curriculum Fixed Curriculum
+Figure4:MechanisticevidenceforDFAR.(a)QAaccuracyversusgolden-pagerecall.(b)GainsoverVanillabyMMLongBench
+evidence type. (c) Tool calls under fixed and curriculum rewards. (d) Benchmark accuracy under the two reward schedules.
+Main Results
+Overallperformancewithouttrajectorywarm-up.DFAR
+achieves the highestOverallscore in Table 2 (62.80), </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>ex-
+ceedingAgenticOCRby2.17%anditsQwen3-VL-8Bback-
+bone by 16.72%. It ranks first on ViDoSeek (71.45), Slide-
+VQA (65.89), and MMLongBench (32.17), with margins of
+3.56%, 0.79%, and 1.85% over the respective runners-up.
+Pixel-Reasoner, VRAG-RL, and AgenticOCR use expert or
+distilled trajectory SFT, whereas DFAR attains the strongest
+result without this warm-up. Its first-place results on the
+unseen ViDoSeek and MMLongBench, which differ in doc-
+umentlength,layoutdensity,andevidencecomposition,sup-
+port transfer beyond the SlideVQA training distribution.
+Fine-grained grounding.Table 3 shows that DFAR leads
+thesingle-hopsplitsofViDoSeekandSlideVQA.Itexceeds
+Pixel-Reasonerby5.74%onViDoSeek(69.77versus64.03)
+andVRAG-RLby1.21%onSlideVQA(70.52versus69.31).
+These gains are consistent with evidence-gatedcropand
+ocr:afterretrievingarelevantpage,thepolicycanisolatea
+compact answer-bearing region. </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The larger ViDoSeek mar-
+gin further indicates that page recall alone is insufficient on
+visuallydensepages,whereirrelevanttextblocksandgraph-
+ical elements can obscure small but decisive evidence.
+Cross-pageandheterogeneousevidence.OntheViDoSeek
+multi-hop split, DFAR reaches 73.64 and outperforms
+MMSearch-R1 by 1.62%, showing that its gains are not
+confined to single-page localization. The advantage is not
+uniform: on SlideVQA multi-hop, DFAR obtains 53.00, be-
+low Q-RAG&#x27;s 55.96. On MMLongBench, however, DFAR
+ranks first for all five evidence types, with margins ranging
+from 0.40% on charts to 0.90% on figures. Taken together,
+theresultssupporttransferacrosstext,tables,charts,figures,
+Setting Acc. EM Inv.↓Tools/q↓
+w/oR use 60.9 56.3 29.1 4.7
+w/oR eff 61.5 56.8 28.6 5.9
+w/o curriculum 60.4 55.9 33.1 5.0
+DFAR(Ours) 62.8 58.2 27.2 4.3
+Table 6: Reward-component diagnostics. Acc. is </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>semantic
+judgeaccuracy;EMisexactmatch;Inv.istheinvalid-action
+rate; Tools/q is average tool calls per query.
+and layouts while avoiding a claim of universal dominance
+on every reasoning split.
+Ablation and Robustness Analysis
+Tools require a learned coordination policy.Table 4
+separates adding standard tools from learning to coor-
+dinate them. Under a fixed reward, extendingsearch
+withcropandocrimproves accuracy by only 0.58%
+(45.98to46.56).Thus,assemblingaconventionalRetrieve–
+Perception–Answer pipeline is not sufficient. With the same
+fullactionspace,curriculumrewardraisesaccuracyto62.80
+andreducesinvalidcallsfrom33.12%to27.21%.Compared
+withsearch-onlycurriculumtraining,fullDFARgains4.59%
+inaccuracyforonly1.25%inadditionalpagerecall,locating
+the benefit in evidence use rather than recall alone.
+In Figure 4(a), DFAR&#x27;s advantage grows to 6.2% at
+90% golden-page recall, showing that </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Method ViDo Slide MMLong Overall
+Q-RAG 59.08 57.91 23.91 51.63
+MMSearch-R1 62.24 58.83 25.47 53.51
+Pixel-Reasoner 62.71 59.44 24.63 54.93
+VRAG-RL 62.93 57.06 22.79 52.26
+AgenticOCR 63.41 58.27 26.78 55.49
+DFAR(Ours) 67.68 61.93 28.91 58.17
+Table7:Judge-independentexact-matchaccuracy(%).Over-
+allusesthedataset-sizeweightingdefinedintheexperimental
+setup.
+Method Latency Tokens Tools/q
+Sec.↓∆↓K↓∆↓ ↓
+Vanilla47.52–11.3– –
+Q-RAG 56.15 +18.2% 13.0 +15.0% –
+MMSearch-R1 62.64 +31.8% 14.5 +28.3% 1.6
+Pixel-Reasoner 104.21 +119.3% 23.1 +104.4% 5.2
+AgenticOCR 121.73 +156.2% 26.6 +135.4% 6.1
+VRAG-RL 143.85 +202.7% 29.2 +158.4% 6.8
+DFAR 96.45 +103.0% 20.5 +81.4% 4.3
+Table 8: Per-query efficiency on ViDoSeek.∆: relative in-
+crease over Vanilla (lower is better).
+21.39%. The additional local tools are especially beneficial
+for tables and figures, adding 17.38% and 15.03% beyond
+search, </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>yet accuracy falls on every benchmark and drops to
+60.17overall.Additionalcandidatescanthusdistractdespite
+improving coverage, supporting a bounded evidence pool.
+DFAR usesK= 5with evidence-gated perception rather
+thanfull-documentcontextexpansion.Thisexperimenteval-
+uates candidate-set noise, not arbitrary OCR corruption.
+Reward decomposition.Table 6 separates the roles of
+answer-relevant perception, interaction cost, and curriculum
+scheduling. RemovingR use lowers accuracy from 62.8 to
+60.9 and EM from 58.2 to 56.3, showing that final-answer
+supervisionalonedoesnotfullyidentifyusefulintermediate
+observations. RemovingReff increases tool use from 4.3 to
+5.9 calls per query while providing no accuracy gain, so the
+cost term suppresses redundant interaction rather than trad-
+ingawaytaskperformance.Removingthecurriculumcauses
+the largest rise in invalid actions, from 27.2% to 33.1%, </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>to-
+getherwiththelowestaccuracyamongthesevariants.These
+effects are complementary:R use shapes where the policy
+inspects,R eff controls how much it inspects, and the cur-
+riculum determines when these objectives become reliable
+during cold-start optimization.
+Judge-independent accuracy.Table 7 applies strict exact
+match to normalized model responses. DFAR remains best
+onallthreebenchmarksandexceedsAgenticOCRby2.68%
+overall. Agreement between semantic and string-level eval-
+uation indicates that the ranking is not an artifact of judge
+tolerance or preferred surface forms.
+Efficiency boundary.Table 8 shows that DFAR is slower
+than single-pass Vanilla and Q-RAG, but is faster and uses
+fewer tokens and tool calls than Pixel-Reasoner, Agentic-
+OCR, and VRAG-RL. Compared with Pixel-Reasoner, it
+saves7.76seconds,2.6Ktokens,and0.9callsperquerywhile
+achieving higher accuracy. DFAR improves the </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Tocomplementthejudge-basedresultsinTable2ofthemain
+paper, we further report automatic exact-match (EM)results
+in Table 12. The two tables use different but internally con-
+sistentevaluationprotocols.Table2reportssemanticanswer
+quality under an LLM-as-judge protocol, which is more tol-
+erant to semantically equivalent surface forms in free-form
+documentquestionanswering.Table12reportsastricterau-
+tomaticmetricthatcountsapredictionascorrectonlywhenit
+exactlymatchesthereferenceanswerafterthenormalization
+used in our evaluation script.
+All methods within Table 2 are evaluated under the same
+judge-based protocol, and all methods within Table 12 are
+evaluated under the same EM protocol. We therefore use
+Table2asthemaincomparisonforsemanticcorrectnessand
+Table 12 as a robustness check under a stricter string-level
+criterion. As shown in Table 12, the overall ranking trend
+remains broadly </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>consistent with Table 2, indicating that the
+gains of DFAR are not tied to a single evaluator.</blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>22.57 24.62 42.28
+Step3-VL (Huang et al. 2026) 10B 35.44 58.76 46.08 45.69 25.31 40.08 22.53 26.88 16.91 18.37 22.61 21.46 40.21
+Multimodal Retrieval-Augmented Generation Methods (MRAGs)
+Q-RAG (Sorokin et al. 2025) 8B 54.62 65.11 59.08 62.48 50.63 57.91 25.44 19.83 19.46 20.88 17.94 23.91 51.63
+MetaEmbed (Xiao et al. 2025) 7B 56.31 66.48 61.02 60.54 47.33 53.88 26.77 21.24 22.18 21.96 18.67 24.16 52.35
+MMSearch-R1 (Wu et al. 2025) 7B 55.87 68.07 62.24 63.7551.4258.83 27.49 22.81 23.74 22.56 19.95 25.47 53.51
+Tool-Enhanced VLMs
+Pixel-Reasoner (Su et al. 2025a) 7B 58.86 67.54 62.71 64.28 49.83 59.44 26.88 21.46 23.17 22.94 22.71 24.63 54.93
+VRAG-RL (Wang et al. 2025b) 7B 57.74 68.42 62.93 64.91 39.22 57.06 22.91 22.74 21.11 23.68 18.52 22.79 52.26
+AgenticOCR (Wang et al. 2026) 8B 59.37 67.98 63.41 63.72 48.16 58.27 29.64 23.17 24.95 23.92 23.48 26.78 55.49
+DFAR (Ours)8B65.31 70.44 67.68 </blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We compare policies under a shared environment and
+then ablate individual reward components. Unless other-
+wise stated, all variants use the same Qwen3-VL-8B back-
+bone, document images, jina-embeddings-v4 retriever, Pad-
+dleOCR engine, initial top-5 retrieval, subsequent top-1 re-
+trieval, maximum of 12 decisions, decoding configuration,
+and evaluation scripts.
+Policy Attribution under a Shared EnvironmentThis
+experiment isolates the value of learning the tool-use policy
+from the value of the surrounding retrieval and OCR infras-
+tructure. The fixed pipeline, prompted agent, and learned
+policies receive the same evidence and inference budget.
+Therefore, differences in Table 14 can be attributed more
+directly to policy learning and reward design.
+Reward Component and Credit-Assignment </blockquote></details></li><li><strong>Contribution clarity — pages 12–13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Ablation
+Thefinalexperimenttestswhethereachintermediatereward
+isnecessaryandwhetherthemaximumaggregationusedfor
+perception and retrieval provides better credit than a simple
+mean. All variants use the same training budget and overall
+reward scale. Evidence F1 measures agreement between the
+acquired evidence and annotated answer-bearing evidence
+(Table 15).
+Table14:Controlledcomparisonunderanidenticalbackbone,retriever,OCRengine,pagebudget,actionhorizon,andevaluator.
+Acc. is judge-based accuracy, EM is exact match, and Macro Avg. is the unweighted mean over the three benchmarks.
+Policy variant ViDoSeek SlideVQA MMLongBench Macro Avg. Tools/q
+Acc. EM Acc. EM Acc. EM
+Fixed retrieve–crop/OCR–answer 55.80 51.40 53.20 49.20 24.60 21.30 44.53 3.0
+Prompted ReAct-style agent 59.40 54.90 56.80 52.40 26.10 22.70 47.43 5.8
+Answer-only GRPO 62.70 58.00 59.30 54.60 27.80 24.10 49.93 5.2
+Fixed </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +540,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

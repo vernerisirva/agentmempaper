@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>Filesystems for AI Agents: A Survey of Architectural Patterns and Open Design Questions</h1>
           <p class="hero-copy">Rohan Puri</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,160 @@
             <p>Agents built on large language models keep their working state in files: plans, notes, intermediate results, and memory that has to outlast a session. In roughly two years this habit has produced a range of storage designs that the storage literature has only begun to record. They include filesystems backed by SQLit...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The manuscript delivers a rigorous, well-structured, and timely systems survey that organizes an emergent subfield into clear architectural categories and identifies fundamental open research problems with appropriate scholarly caveats.</p>
+      <p>The manuscript explicitly discusses its boundaries, noting reliance on unverified vendor documentation for commercial systems, the absence of independent benchmark reproduction, the fast evolution of the field, and the lack of empirical workload characterizations.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-23T04:57:36.933784+00:00.</p>
+        <p>Coverage: 85803 of 85803 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Agents built on large language models keep their working state in
+files: plans, notes, intermediate results, and memory that has to out-
+last a session. In roughly two years this habit has produced a range
+of storage designs that the storage literature has only begun to
+record. They include filesystems backed by SQLite and PostgreSQL,
+stackable kernel filesystems, copy-on-write layers in userspace,
+namespaces generated on demand from other stores, and managed
+services that synchronize into a sandbox. We survey seventeen
+such systems and three research prototypes from a storage-systems
+point of view. We group them into six families according to what
+stands between an agent&#x27;s file operation and stable storage, and
+compare them on substrate, interface, isolation, consistency, history,
+and the location of the authoritative copy. Most of the mechanisms
+are familiar; what has changed is the </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>caller, which is unreliable,
+runs in short-lived sandboxes in very large numbers, and is itself
+a model that can be asked to make decisions. We describe six pat-
+terns in how the designs respond. Copy-on-write is rebuilt at every
+layer, control operations move into the namespace, history is kept
+where a conventional system would roll back (an argument that
+self-securing storage made in 2000), working copies are local while
+authority is remote, the writer is denied the right to commit, and
+reclamation and conflict repair are handed to a model. We then take
+up eight questions that the designs leave open, on atomicity, crash
+consistency, provenance, copy-on-write granularity, cache coher-
+ence, concurrency, state mobility, and workload characterization.
+We consider the last the most pressing: the mix of file operations
+an agent issues has not been published, and several of the </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the rollback may
+itself be wrong. Self-securing storage made the same argument in
+2000 for a host that might be compromised [19], and §5.3 sets the
+two side by side.
+The paper makes three contributions. The first is a classification
+of agent filesystem designs into six families, by what stands be-
+tween a file operation and stable storage, with a comparison on six
+1
+arXiv:2612.31379v1  [cs.OS]  18 Dec 2026</blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Scope.We cover systems that give an agent built on a large lan-
+guage model (LLM) a filesystem, or a namespace that behaves like
+one, as the place to keep state. That takes in filesystems written
+for agents, general-purpose storage offered to them, and managed
+memory services that appear in the sandbox as a directory. Vector
+and graph memory systems with no file interface are out of scope,
+as is the infrastructure that serves the models. Runtimes that check-
+point or fork a whole container or virtual machine are a borderline
+case. They capture files as one part of a larger state, so we discuss
+their file mechanisms where they bear on the argument and do not
+classify them.
+Sources.We found the material through keyword searches of
+arXiv and the web, through vendor announcements and release
+notes for the systems those searches turned up, and by following the
+references of the papers. We </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>read material published through mid-
+December 2026. The sources are of uneven standing: peer-reviewed
+papers, preprints, product documentation, source repositories, re-
+lease notes, and engineering blog posts. For a deployed system the
+vendor&#x27;s own documentation is often the only description there is,
+and we say so in the text when a claim rests on a vendor&#x27;s account.
+Selection.Table 1 lists systems that sit in the path of an agent&#x27;s
+file operations and are described publicly in enough detail to com-
+pare. Where a description is silent on one dimension, the table says
+so. Systems whose public description is too thin to compare appear
+only in the text.
+Verification.Each factual statement and each number about
+a system was checked against the cited source. Where a preprint
+and a published version differ we follow the published one. This
+matters for YoloFS, whose SOSP version differs from </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>its preprints in
+details that we point out, and for DeltaBox, whose published version
+reports different figures from its preprint. Where a source says
+nothing about a property, we report that we found no statement
+and do not infer one. Product documentation changes, and our
+descriptions of documented behavior are as of December 2026.
+What we did not do.We ran none of these systems. Every
+performance figure is the one reported by the cited authors on
+their own workload, and figures from different systems are not
+comparable.</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Rohan Puri
+Table 1: Agent filesystem designs by family. &quot;Isolation&quot; is whatever bounds the reach of an agent&#x27;s file operations: an OS
+sandbox, permissions enforced by the store, or a private copy. It does not mean transactional isolation. &quot;Backend-dep. &quot; means
+the property is that of whichever backend a path resolves to. &quot;Authority&quot; is where the authoritative copy lives. Box Mount was
+in developer preview and Claude memory stores in beta at the time of writing.
+System Substrate Interface Isolation Consistency History Authority
+Passthrough
+MCP FS Server [7] Host FS MCP tools Directory allowlist Host FS None Local
+Claude Code [21] Host FS File tools, shell Shell sandbox Host FS Transcript, edit checkpoints Local
+In-kernel layer
+YoloFS [13] Base FS + flat store POSIX (stackable) Per-path policies Journal; user commits Snapshot per command, travel Local
+DeltaFS [15] Base FS + overlay layers </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>why so many of these systems
+keep history that they could discard.
+The last column of the table records where the authoritative
+copy lives, which decides what is left when the agent&#x27;s sandbox is
+destroyed. For the kernel and userspace layers and for AgentFS it is
+the machine on which the agent runs. For TigerFS and JuiceFS it is
+a server or cluster that the machine mounts. For the other remote
+stores it is a service, and the agent often works on a local copy that
+is reconciled later (§5.4).</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Each of the six patterns below appears in several systems that share
+no storage code. Their independence should not be overstated, since
+overlayfs and Git are common knowledge among the people who
+build such systems. Some of the recurrence is common ancestry,
+and some is the workload making the same demand of each design.
+Where a design gives its reasons, we report them.</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The questions in this section do not depend on a particular substrate.
+For each one we say what the surveyed systems settle and what
+they leave open.</blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The surveys nearest to this one concern agent memory. &quot;Memory in
+the Age of AI Agents&quot; organizes that field by the forms, functions,
+and dynamics of memory [54], and a survey of always-on agents
+reviews 435 works on persistent memory, state, and governance [55].
+Both are organized around memory mechanisms, and neither takes
+storage architecture as its subject. We found no earlier survey that
+classifies agent filesystems as storage systems.
+Two empirical studies underlie much of what we report. The
+YoloFS study is, to our knowledge, the first systematic body of
+evidence on how agents misuse filesystems [13], and the growth
+study of filesystem-based memory supplies evidence of a second
+kind, on how such stores change over time [17]. Each goes deep
+on one setting where this paper goes wide. PromptCrash, which
+appeared as we were completing this survey, crash-tests coding
+agents </blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Much of what we report about deployed systems comes from their
+vendors, in documentation, release notes, and engineering blog
+posts. Such sources describe intended behavior, are not peer re-
+viewed, and are sometimes promotional. We have attributed these
+claims and could not test them.
+We ran nothing ourselves. The numbers we quote were obtained
+by different authors on different workloads. They support state-
+ments about one system at a time and do not support comparisons
+between systems.
+Silence in a source is not absence in a system. Where we write
+that a property is undocumented, such as when a transcript is
+flushed or what state follows a crash, the system may well do
+something sensible. We are reporting what is written down.
+The area moves quickly. Several of the systems are in preview
+or beta. The YoloFS design changed between its preprints and its
+published version, as did the </blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>figures DeltaBox reports, and the way
+Mirage and Box Mount describe themselves changed while we were
+writing. Twenty-two of our 55 references are preprints that have
+not been peer reviewed. The classification describes each system
+as of December 2026.</blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Agents took up the filesystem because their models already knew it.
+The storage systems that followed are for the most part assembled
+from mechanisms the field has had for decades: copy-on-write
+layers, journals, version stores, namespaces used for control, and
+synchronization. In one case, history kept against an untrustworthy
+caller, the storage literature had made the argument a quarter-
+century earlier.
+The differences trace to the caller. An agent&#x27;s writes cannot be
+taken on trust, so several designs stage them and give the commit to
+someone else, and recent security work shows that even a faithful
+restore can resume a state that never existed. Agent compute is
+short-lived and plentiful, so state is packaged to be cheap to create,
+fork, and move, and authority migrates to remote services. And the
+caller is a model, so decisions that a filesystem would make by rule
+are handed to it, </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +226,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>
@@ -98,7 +242,7 @@
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Provenance</p>
-            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-12-18</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-22 04:10:16</li><li>Last seen by Paper Scout: 2026-12-22 04:11:59</li></ul>
+            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-12-18</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-22 04:10:16</li><li>Last seen by Paper Scout: 2026-12-23 04:17:14</li></ul>
             <ul><li>arXiv: 2612.31379</li><li>arXiv IDs: 2612.31379</li></ul>
           </section>
           <section class="detail-panel">

@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>Learning to Scale at Test Time: RL from LLM Feedback Loops</h1>
           <p class="hero-copy">Hong Lu, Tinghong Chen, Jiazheng Li, Shusheng Xu, Tongkai Yang, Hongzhou Lin, Jingzhao Zhang</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,352 @@
             <p>Test-time scaling improves large language model reasoning by allowing models to explore, revise, and aggregate multiple attempts. Reinforcement learning (RL) offers a way to develop these capabilities, but training on extensive interaction trajectories can be costly, and the value of different training data remains...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The manuscript presents a rigorous, well-controlled experimental exploration of how offline multi-loop feedback data shapes RL reasoning capabilities, backed by comprehensive ablations, compute cost modeling, and reproducible artifacts.</p>
+      <p>The work notes that its analysis is focused on mathematical problem solving with verifiable final answers and specific 4B base model backbones, leaving wider model scales and non-verifiable tasks to future work.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-23T04:52:32.799242+00:00.</p>
+        <p>Coverage: 68577 of 68577 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Test-time scaling improves large language model reasoning by allowing mod-
+els to explore, revise, and aggregate multiple attempts. Reinforcement learning
+(RL) offers a way to develop these capabilities, but training on extensive inter-
+action trajectories can be costly, and the value of different training data remains
+poorly understood. In this work, we investigate how to select useful RL contexts
+and learn from offline solution attempts and feedback. We construct a dataset
+of 200K offline trajectories by iteratively generating solutions and feedback for
+6K mathematics problems. Through extensive post-training experiments on this
+dataset, we identify how solution diversity and loop count affect the usefulness
+of RL contexts, and show that training on a single solution-feedback pair trans-
+fers effectively to multi-branch aggregation at inference. To put these findings
+into practice, we </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>select trajectories from the latest revision round that satisfy ac-
+curacy and diversity constraints for each problem. Using these selected data, we
+train Qwen3.5-4B without additional supervised fine-tuning, achieving 82.5% ac-
+curacy on IMO-AnswerBench with test-time scaling, surpassing DeepSeek-Math-
+V2 (75.8%) and Gemini Deep Think (IMO Gold, 80.0%). Our trained Qwen3-4B
+model also matches QED-Nano&#x27;s accuracy (Qu et al., 2026) with approximately
+half the inference compute.</blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>provider critiques them to guide the next loop. We use the recorded solution attempts
+and feedback as RL contexts. Therefore, we can rearrange them into contexts for revision and aggre-
+gation, without collecting a corresponding supervised response for every arrangement. This enables
+simulating multiple orchestration topologies, and allowing us to systematically study the principles
+for efficient RL training over looped data with different connections.
+Our main contribution is the systematic empirical study in Section 3. Through over 100 RL runs,
+we ablate over how trajectory accuracy, diversity, topology, and loop count can change post-training
+performance. Our experiments with Qwen3-4B-Thinking-2507 establish three findings:
+•Answer diversity helps identify useful RL contexts.Among all-incorrect prompts, ones that
+generate multiple answers are better than ones that have a single wrong </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>answer.
+•Later-loop trajectories provide more useful training data.After matching the rollout accuracy
+distribution and answer diversity distribution, training on later-loop trajectories improves accuracy.
+•Training on single-loop data can transfer to aggregation inference.Training on one later-loop
+solution–feedback pair outperforms the aggregated contexts, so matching the inference topology
+is not necessary.
+We put these findings into practice in Section 4 with a simple data selection method called LOOPRL:
+choose the latest loop trajectory for each problem subject to bounds on accuracy and answer diver-
+sity. With test-time scaling, LOOPRL-Qwen3.5-4B achieves82.5%on IMO-AnswerBench (Fig-
+ure 1), exceeding the reported scores of much larger models, including Gemini Deep Think (IMO
+Gold) (80.0%) and the 685B DeepSeek-Math-V2 (75.8%), and approaches Gemini 3 Pro (83.2%).
+Moreover, </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>At inference time, a solver can refine its solutions through multiple feedback loops, producing a
+range of intermediate contexts. To identify which of these contexts are most beneficial for RL
+training, we construct a dataset from a shared collection of offline interactions to systematically
+study various data selection choices.
+We start by selecting 6K verifiable problems in Nemotron-Math-v2. For every problem, we gen-
+erate a branching interaction trajectory (Figure 2a). Qwen3-4B-Thinking-2507 samplesK= 8
+candidate solutions at each loop, starting with only the original problem as input. Qwen3-235B-
+A22B-Thinking-2507 then provides feedback on each candidate given the problem and that solu-
+tion. We score each feedback using a feedback-quality evaluatorJand select the branch with the
+highest feedback-quality score for further expansion:
+u(k)t =J (︁q, s(k)t , f(k)t )︁, k ⋆t ∈arg </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We use the problem together with recorded solution attempts and feedback as RL contexts. The
+stored interactions serve as conditioning information, not supervised targets to imitate: the context
+is collected offline, while the response used for optimization is sampled on-policy. This separation
+allows us to provide contexts to the model under different orchestration topologies.
+Following our experimental convention, LOOP-0 uses only the problem; LOOP-1 through LOOP-
+4 each add one complete stored solution and its associated feedback, using the pair selected by
+feedback quality at the indicated collection loop, as shown in Figure 2b. For example, LOOP-2
+contains the solution and feedback generated at collection loop 2.
+We also construct inputs containing multiple pairs. LOOP-t×3 concatenates three distinct candidate
+pairs from collection looptof the same problem, giving the model </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>parallel alternatives to com-
+bine (Figure 2b). Furthermore, trajectories can also be combined across depths, as LOOP-1+2+3
+concatenates one pair from each of loops 1, 2, and 3 as RL context.
+During RL, the stored context is fixed and the current policy samples fresh solutions from it. A
+final-answer verifier checks each new solution against the reference answer and assigns reward 1
+if correct and 0 otherwise; policy optimization uses these newly generated solutions and rewards.
+The stored attempts and feedback serve as conditioning information. Consequently, we can train on
+rearranged contexts without first collecting a supervised target for each arrangement.</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Training.We initialize every policy from Qwen3-4B-Thinking-2507 and optimize it with GRPO
+(Shao et al., 2024). Each prompt generates a group of 8 rollouts, and each rollout contains only one
+solution. We use a learning rate of3×10 −6, a rollout temperature of1.0, and a maximum response
+length of 40,000 tokens. The compared runs use the same optimization settings and differ in the
+offline contexts supplied to the policy. The eight rollouts in a GRPO group are generated during
+training; they are separate from the stored candidates used to assemble the input.
+Two evaluation topologies.We usesequential refinementon HMMT Nov 2025, HMMT Feb
+2026, and AIME 2026, with a maximum response length of 60,000 tokens, andmulti-branch aggre-
+gationon the 400 problems in IMO-AnswerBench (Luong et al., 2025), with a maximum response
+length of 100,000 tokens. In both, the evaluated model generates </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>solutions and its own feedback:
+each feedback call receives only the problem and the solution being critiqued. The reference answer
+is used only for scoring and is not supplied to solution or feedback calls.
+Sequential refinement: one preceding pair per new solution.Each sampled chain begins with
+a solution generated from the problem alone. The model then critiques that solution and receives
+the original problem, its latest solution, and the corresponding feedback as input for a new solution.
+Each subsequent round repeats this process using only the immediately preceding pair, and separate
+chains advance independently. At inference loop 3, a chain has produced an initial solution followed
+by three revisions.
+Multi-branch aggregation: three preceding pairs per new solution.At loop 0, the model in-
+dependently samples eight solutions from the problem and critiques each one, producing a </blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>pool of
+eight solution–feedback pairs. To generate the next loop, we construct eight new inputs, each con-
+taining the original problem and three pairs randomly sampled from the preceding pool. The three
+pairs within an input are distinct, and the subset is sampled independently for each new input, so
+different inputs can share pairs. The model generates one new solution from each input, then cri-
+tiques the eight new solutions to form the next pool. Thus the pool retains eight branches at every
+loop, and the inputs for a new loop are assembled entirely from the preceding loop. This feedback-
+based aggregation procedure follows the recursive aggregation structure of RSA (Venkatraman et al.,
+2025).
+4
+Figure 3:Effects of answer diversity and loop count on RL performance.Answer diversity
+counts distinct canonicalized final answers among eight stored solutions per prompt. (a) Training </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>on
+prompts with the same accuracy distributions and different mean answer diversities. (b) Training on
+LOOP-0 through LOOP-4 with matched offline rollout accuracy and answer diversity distributions.
+LOOP-0 uses problem-only prompts for training, while LOOP-1 through LOOP-4 concatenate each
+problem with a solution–feedback pair from the indicated collection loop, following Section 2.2.
+Each curve reports accuracy (%) for HMMT Nov 2025, HMMT Feb 2026, AIME 2026, and their
+average, at inference loop 3.
+Scores and reporting conventions.Accuracy is the percentage of evaluated solution candidates
+whose final answers are correct at the reported inference loop. For IMO-AnswerBench, this averages
+candidate correctness across eight solutions per problem; it does not require choosing one solution
+from the pool. In this section, all controlled comparisons report inference loop 3.
+Avoid data </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Since prompts with zero rollout accuracy may still become useful for training as the policy improves
+(Zheng et al., 2026; Wu et al., 2026b), we conduct a fine-grained study of their answer diversity. We
+measure diversity as the number of distinct final answers among eight sampled solutions. For a
+promptp t, let{s (k)t+1}Kk=1 be its candidate solutions sampled by the offline rollout policy. We define
+its accuracy as
+A(pt) = 1K
+K∑︂
+k=1
+V
+(︂
+q, s(k)t+1
+)︂
+,(2)
+whereVis a final-answer verifier, returning1if the answer is correct and0otherwise, and its answer
+diversity as
+D(pt) =
+⃓⃓⃓{︂canon(︁Ans(s(k)t+1))︁ :k∈[K] }︂⃓⃓⃓ .(3)
+Both statistics are computed from the eight offline continuations generated conditioned on the given
+context. Here, diversity is computed over canonicalized final answers rather than raw response
+strings, so that superficial formatting or wording differences are not </blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>counted as distinct answers. For
+example,0.5and1/2are treated as the same answer.
+Among prompts with zero accuracy, a diversity of one means that all eight sampled solutions repeat
+the same wrong answer, suggesting collapse to a single erroneous answer mode and limited explo-
+ration of alternative answers. We hypothesize that prompts with multiple answers (i.e.,D &gt;1),
+even when all are incorrect, provide more useful contexts for RL.
+Answer diversity identifies useful failure trajectories.To test this hypothesis, we construct two
+subsets from the stored interaction records with zero accuracy and answer diversities of1and2.
+5
+Training on the first obtains75.0%mean accuracy across HMMT Nov 2025, HMMT Feb 2026
+and AIME 2026. Training on the second reaches79.8%, a gain of4.8percentage points. Thus,
+diversity distinguishes the subsequent training value of prompts that accuracy alone cannot </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>separate,
+supporting the retention of some zero accuracy prompts. These results suggest keeping all incorrect
+prompts with multiple answers and removing those that repeat a single wrong answer.
+The effect of diversity at the same accuracy distribution.Having established that diversity mat-
+ters among all incorrect prompts, we next examine its effect when the training subsets contain a
+range of prompt accuracies. We match their prompt accuracy distributions and vary their mean an-
+swer diversity (details can be found in Appendix D.5). The values1.7,2.0,2.8, and3.7denote the
+average of diversity across prompts in each subset. As shown in Figure 3a, the four subsets obtain
+mean accuracies of75.9%,78.8%,77.6%, and76.1%, respectively. Mean accuracy across the three
+benchmarks improves as diversity rises from1.7to2.0, but declines with further increases. Higher
+diversity therefore does not </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Beyond accuracy and answer diversity, feedback loops offer a natural ladder of training contexts,
+from early solution attempts to later revisions informed by repeated feedback. This ordering allows
+us to study whether later loops are better contexts for RL. PrefixRL (Setlur et al., 2026) and QuestA
+(Li et al., 2026) show that conditioning on prefixes of successful traces can adjust problem difficulty
+and strengthen the learning signal in RL. Since data from different loops may also differ in accuracy
+and diversity, we match the loop-specific training subsets on rollout accuracy distribution and answer
+diversity distribution before comparing loop count. Detailed accuracy and diversity distributions can
+be found in Appendix D.6.
+Figure 3b shows a consistent improvement as training data are drawn from later loops. Problem-only
+training (LOOP-0) achieves72.8%mean accuracy across the three </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>main benchmarks. Accuracy rises
+to75.8%,76.8%,77.1%, and81.1%for LOOP-1 through LOOP-4, respectively. The best result,
+obtained with LOOP-4, exceeds problem-only training by8.3percentage points.
+The advantage of later-loop trajectories persists after matching rollout accuracy and answer diversity,
+suggesting that these aggregate statistics do not fully capture a state&#x27;s training value. One possible
+explanation is that later-loop trajectories contain more instances of reflection on earlier reasoning,
+providing useful context for learning further revisions. These results support considering loop count
+alongside accuracy and diversity when selecting offline training data.</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The preceding experiments show that later-loop trajectories provide more useful training signals. We
+next study how to organize these contexts into training prompts. RSA includes aggregation prompts
+during training to match the form of its inference inputs (Venkatraman et al., 2025). We examine
+whether such topology alignment is necessary.
+We group the four configurations in Table 1 into two categories, following Section 2.2.Single-pair
+contextscombine the problem with one solution–feedback pair from collection loop 2 (LOOP-2) or
+loop 4 (LOOP-4).Aggregation contextscombine the problem with three pairs: parallel candidates
+from loop 2 (LOOP-2×3), or successive pairs from loops 1, 2, and 3 (LOOP-1+2+3). We evaluate
+every trained policy under two inference topologies (Section 3.1):sequential refinementon the three
+HMMT/AIME benchmarks andmulti-branch aggregationon IMO-AnswerBench.
+6</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 1:Training context and performance across different inference topologies.All training
+contexts include the original problem. Single-pair contexts (LOOP-2 and LOOP-4) add one solution–
+feedback pair from the indicated collection loop; Aggregation contexts add three pairs, drawn either
+from loop 2 (LOOP-2×3) or one each from loops 1, 2, and 3 of the same problem (LOOP-1+2+3).
+Scores are accuracies (%) at inference loop 3. At inference, HMMT Nov 2025, HMMT Feb 2026,
+and AIME 2026 apply sequential refinement, where each new solution is revised from one preceding
+pair per loop; IMO-AnswerBench applies aggregation, which uses eight candidate solutions per loop
+and three preceding pairs to generate each new candidate. Average is the mean of all four benchmark
+scores.
+Sequential refinement Aggregation
+Training context HMMT25Nov HMMT26Feb AIME26 IMO-AnswerBench Avg.
+Single-pair </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>contexts
+LOOP-278.7 66.7 85.0 71.1 75.4
+LOOP-484.6 70.1 88.8 72.0 78.9
+Aggregation contexts
+LOOP-2×374.2 65.2 85.4 70.5 73.8
+LOOP-1+2+378.3 65.9 84.2 71.9 75.1
+Table 1 shows that aggregating more pairs does not consistently improve performance on either
+evaluation. At a fixed loop count, adding two parallel pairs reduces the four-benchmark average from
+75.4%to73.8%. On IMO-AnswerBench, whose inference inputs contain three pairs, LOOP-2×3
+reaches70.5%, compared with71.1%for single-pair LOOP-2. Using successive pairs in LOOP-
+1+2+3 yields71.9%on IMO-AnswerBench and a75.1%four-benchmark average. Single-pair
+LOOP-4 achieves the highest reported score on each benchmark and the highest average,78.9%; its
+IMO-AnswerBench score of72.0%is close to that of LOOP-1+2+3.
+These comparisons show that matching the topologies in training and inference is not necessary for
+effective aggregation. A single </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Our controlled experiments show that later-loop trajectories provide more useful RL contexts. We
+combine this preference with selection based on both statistics: a context is eligible if its rollout
+accuracy satisfiesA≤0.5motivated by previous works (Li et al., 2026; Toshniwal et al., 2026) and
+its answer diversity satisfies1&lt; D≤4, further restricting the prompt pool in Equation 4. Applying
+these criteria only at the latest loop would exclude an entire problem whenever its final-loop context
+fails the filters, even if an earlier context meets them. Our goal is to retain as many distinct problems
+as these criteria allow, while preferring later-loop contexts.
+Therefore, we first retain prompts that satisfy these criteria from loop 4, then consider loop 3 only
+for problems not yet retained, and repeat this process for loops 2 and 1. Each problem contributes
+at most one prompt, drawn from </blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>its latest eligible loop; problems with no eligible context in any of
+the four loops are excluded.
+Formally, letp t(q)denote the LOOP-tcontext for problemq. Its eligible loop indices are
+T(q) ={t∈ {1,2,3,4}:A(p t(q))≤0.5,1&lt; D(p t(q))≤4}.(5)
+7
+Figure 4:Training dynamics of selected offline data, problem only prompts, and random con-
+text.Starting from Qwen3-4B-Thinking-2507, we compare GRPO on selected contexts (LOOPRL-
+Qwen3-4B, dark blue), problem only prompts (problem only, teal), and random contexts (random
+context, blue gray), using a batch size of 64. All three setups use the same problem set, and random
+context augments each problem with a solution–feedback pair from a randomly chosen collection
+loop. Panel (a) presents∆reward, defined as the mean reward at each step minus the initial reward.
+Panel (b) presents policy entropy. These curves are smoothed by a centered five-point </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>moving aver-
+age.
+For every problem with at least one eligible state, we select
+t⋆(q) = maxT(q),P selected = {︁pt⋆(q)(q) :T(q)̸=∅ }︁ .(6)
+This procedure favors later interaction contexts while retaining earlier ones when the later ones fail
+the selection criteria. The resulting dataset contains only 5.2K prompts, and combines the benefits
+of loop count with remaining accuracy headroom and a bounded range of answer diversity.</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To ablate over the effect of curated dataset, we run three parallel training starting from Qwen3-
+4B-Thinking-2507 with exactly the same underlying problem set (Figure 4). &quot;Problem only&quot; uses
+the problem statement alone. &quot;Random context&quot; adds a stored solution–feedback pair by randomly
+choosing one collection loop for each problem. LOOPRL-Qwen3-4B is trained onP selected, with
+the context for each problem chosen according to the selection rule above.
+The training curves show a progression from problem only to random context and then to LOOPRL.
+In Figure 4a, problem-only training yields modest improvements over its initial reward. Adding a
+randomly chosen solution–feedback pair increases these reward gains, while selecting the pair with
+LOOPRL yields the largest overall gains. This progression suggests that providing offline interaction
+context helps learning, and that choosing which </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>context to provide brings a further benefit.
+Figure 4b shows an overall increase in policy entropy under LOOPRL-Qwen3-4B, while entropy
+under problem only and random context training trends downward. Higher policy entropy reflects
+a less concentrated distribution over next-token choices, leaving more room to sample alternative
+continuations during optimization. At step 100, LOOPRL-Qwen3-4B also achieves a higher mean
+evaluation accuracy of81.4%across HMMT Nov 2025, HMMT Feb 2026 and AIME 2026, while
+problem only and random context yield78.1%and79.9%, respectively.
+We then continue our training run until step 160. Our RL stage takes 68 hours on 24 H200 GPUs,
+totaling 1,632 GPU hours. For comparison, QED-Nano reports four days of RL training on 96
+H100 GPUs, totaling 9,216 GPU hours. Full training curves of LOOPRL-Qwen3-4B can be found
+in Appendix B.3.</blockquote></details></li><li><strong>Contribution clarity — pages 8–9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We evaluate our model on the IMO-AnswerBench using the multi-branch inference procedure de-
+scribed in Section 3.1, while QED-Nano uses its summary-based test-time scaling configuration.
+8
+Figure 5:Inference accuracy versus compute on IMO-AnswerBench.Each point represents an
+evaluated inference loop; labels L0, L1, etc. denote loops 0, 1, and so on. LOOPRL-Qwen3-4B and
+LOOPRL-Qwen3.5-4B are trained from Qwen3-4B-Thinking-2507 and Qwen3.5-4B, respectively,
+with GRPO on the selected offline data. LOOPRL-Qwen3.5-4B achieves the highest accuracy of
+82.5% with a relatively low total computational cost of 42.8 PFLOP.
+We extend inference beyond the three loops used in the controlled comparisons and plot accuracy
+against cumulative inference compute (Figure 5).
+Efficient RL on Qwen3-4B-Thinking-2507.Both our trained model LOOPRL-Qwen3-4B and
+the base model improve with additional inference </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>loops, with our model achieving higher accuracy
+at every inference loop. At inference loop 3, LOOPRL-Qwen3-4B reaches74.3%, compared with
+64.1%for the base model. Extending inference to loop 6 raises our model&#x27;s accuracy to76.4%
+at33.2PFLOP. QED-Nano reaches the same accuracy at64.6PFLOP, so our model uses48.6%
+less compute. Furthermore, these gains are achieved by applying GRPO directly to Qwen3-4B-
+Thinking-2507, without an additional SFT stage.
+Transfer to Qwen3.5-4B.To test whether the selected data can benefit a different model, we also
+train Qwen3.5-4B with GRPO on the sameP selected. These data were constructed from Qwen3-4B-
+Thinking-2507 solution attempts and Qwen3-235B-A22B-Thinking-2507 feedback, and are reused
+for Qwen3.5-4B training without regenerating the offline interactions. The trained model LOOPRL-
+Qwen3.5-4B outperforms its base checkpoint at every inference loop </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>while maintaining a compara-
+ble compute budget. It reaches82.5%accuracy at42.8PFLOP in loop 11, compared with77.3%
+for the base model at the same loop. These results show that the selected offline data remain useful
+for training a model different from the one that generated the solution attempts.</blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>use multi-branch aggregation
+(Section 3.1), and QED-Nano uses its summary-based scaling Qu et al. (2026). Dashes denote un-
+available values.
+Model Params. (B) Compute (PFLOP) Accuracy (%)
+Qwen3-4B-Thinking-2507 4 0.41 51.8
+Qwen3.5-4B 4 0.86 64.4
+QED-Nano 4 3.19 64.3
+LOOPRL-Qwen3-4B4 1.14 63.8
+LOOPRL-Qwen3.5-4B4 0.64 69.0
+QED-Nano + TTS 4 64.64 76.4
+LOOPRL-Qwen3-4B + TTS4 33.21 76.4
+LOOPRL-Qwen3.5-4B + TTS4 42.81 82.5
+GPT-OSS-20B 21 — 61.5
+Qwen3-30B-A3B 30.5 — 67.0
+GPT-OSS-120B 117 — 70.5
+Qwen3-235B-A22B 235 — 70.5
+DeepSeek-Math-V2 685 — 75.8
+GPT-5 — — 65.6
+Gemini 2.5 Pro — — 68.2
+Grok 4 — — 73.1
+Gemini Deep Think (IMO Gold) — — 80.0
+Gemini 3 Pro — — 83.2</blockquote></details></li><li><strong>Contribution clarity — page 18</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We construct the loop dataset from Nemotron-Math-v2 (Du et al., 2025). We retain problems with
+simple final-answer formats for which Math-Verify2 is able to judge the correctness of a generated
+answer against the reference answer. For example, a numerical answer of0.5can be verified as
+equivalent to a reference answer of1/2. This allows us to use Math-Verify for automatic reward
+computation during RL. This procedure retains approximately 6,000 problems. Moreover, after
+building the multi-loop dataset, eight offline continuations are generated conditioned on LOOP-4
+contexts, to provide statisticsAandDfor LOOP-4 contexts.
+2https://github.com/huggingface/Math-Verify
+18</blockquote></details></li><li><strong>Contribution clarity — page 19</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We use GPT-5 to evaluate the feedback. This evaluator receives the reference answer along with the
+problem, solution, and feedback. It gives a score that assesses how specifically and constructively
+the feedback addresses the solution&#x27;s reasoning. The score supplies the feedback-quality value in
+Equation 1. Figure 18 gives the rubric.</blockquote></details></li><li><strong>Contribution clarity — page 19</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>RL training.We employ the GRPO algorithm (Shao et al., 2024) and eliminate the KL divergence
+term. Letxbe a fixed training context, and sampleGfresh responsesy i ∼π old(· |x)from the
+rollout policy. The stored solutions and feedback are part ofxand are excluded from the policy loss.
+The clipped GRPO surrogate uses the token probability ratio
+ρi,j(θ) = πθ(yi,j |x, yi,&lt;j)πold(yi,j |x, yi,&lt;j) .(18)
+The training objective is
+ℓi,j(θ) = min{ρ i,j(θ)ˆ︁ai,clip(ρ i,j(θ),1−ϵ,1 +ϵ)ˆ︁a i},
+Jclip(θ) =E x,{yi}Gi=1
+⎡
+⎣ 1
+G
+G∑︂
+i=1
+1
+|yi|
+|yi|∑︂
+j=1
+ℓi,j(θ)
+⎤
+⎦ . (19)
+Hereˆ︁ai is the outcome advantage shared by response tokens:
+ˆ︁ai = Ri −mean({R i :i∈[G]})std({Ri :i∈[G]}) +δ ,(20)
+whereδis a numerical stabilizer.
+Task reward, truncation, and answer format.Generated answers are judged with Math-Verify.
+Correct and incorrect answers receive task rewards of 1 and 0. For a rollout that hits the </blockquote></details></li><li><strong>Contribution clarity — page 20</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>tokens 56,000 tokens
+Group size,G(Section 3) 8 —
+Group size,G(Section 4) 16 16
+Batch size (Section 3) 128 —
+Batch size (Section 4) 64 64
+Table 10: Inference hyperparameters for the controlled studies (Section 3) and extended scaling
+(Section 4). Controlled studies use only Qwen3-4B. In both settings, values before and after the
+slash correspond to HMMT/AIME and IMO-AnswerBench, respectively.
+Controlled studies Extended scaling
+Setting Qwen3-4B LOOPRL-Qwen3-4B LOOPRL-Qwen3.5-4B
+Solution token budget 60,000 / 100,000 80,000 / 100,000 80,000 / 100,000
+Feedback token budget 40,000 / 80,000 60,000 / 80,000 60,000 / 80,000
+Temperature 1.0 1.0 0.8
+Top-p1.0 1.0 1.0
+Final-answer verification.At evaluation, we use DeepSeek-V4-Flash-0731 as a final-answer
+judge, motivated by the complex reference answers in IMO-AnswerBench and HMMT Feb 2026.
+The judge receives the problem, generated answer, and </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +418,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

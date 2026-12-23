@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Assessment inconclusive</p>
           <h1>Diffusion Policy with Behavioral Advantage Correction for Offline Reinforcement Learning</h1>
           <p class="hero-copy">Botao Dong, Longyang Huang, Ning Pang, Hongtian Chen</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,289 @@
             <p>In offline reinforcement learning (RL), the distribution shift between behavioral data and the learned policy can lead to erroneous \emph{Q}-value estimation, thereby misguiding the direction of policy optimization. To address this issue, we develop a behavioral advantage corrected policy evaluation (BAC-PE) approac...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Assessment inconclusive</h2>
+      <p>While the theoretical derivations and algorithm design are well articulated, the empirical validation suffers from broken cross-references where the primary baseline comparison table (&#x27;Table??&#x27;) is missing from the manuscript body, leaving the headline empirical claims uncorroborated in full numerical detail.</p>
+      <p>The text does not adequately address limitations such as inference latency of multi-step diffusion sampling in real-time control, sensitivity to the correction hyperparameter η, or the missing baseline numerical data.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-23T04:56:14.669277+00:00.</p>
+        <p>Coverage: 66369 of 66369 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>behavior policy, and (3) constructing an expressive
+policy representation capable of accurately modeling complex
+behavior distributions while supporting value-guided policy
+improvement. To address these challenges, this work develops
+a behavioral advantage corrected policy evaluation (BAC-PE)
+mechanism, which leverages theQ-function of the behavior
+policy as an adaptive reference for correcting the learned
+policy&#x27;sQ-function. Moreover, diffusion models are employed
+to represent both the behavior policy and the learned policy,
+enabling high-fidelity behavior-policy modeling andQ-guided
+diffusion policy improvement. The key contributions of this
+work are outlined as follows:
+1) A behavioral advantage corrected policy evaluation
+mechanism, termed BAC-PE, is proposed for offline
+RL. Rather than broadly penalizing unsupported actions,
+BAC-PE uses the behavior-policyQ-value as an </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>adaptive
+reference to correct the learned critic, thereby mitigating
+both OOD overestimation and excessive pessimism.
+2) The convergence of BAC-PE is rigorously established
+via the corrected Bellman operator. An explicit upper
+bound on the discrepancy between the corrected and true
+Q-functions is further derived, showing its dependence
+on transition estimation bias and the distributional dis-
+crepancy between the learned and behavior policies.
+3) BAC-PE is integrated with diffusion-based behavior-
+policy modeling andQ-guided policy improvement to
+construct DPBAC. This design combines adaptive critic
+correction with an expressive diffusion policy class, en-
+abling accurate policy regularization and reward-driven
+improvement beyond behavior imitation.
+4) Comprehensive experiments are conducted on multiple
+domains of the D4RL benchmark to compare DPBAC
+with SOTA offline RL algorithms. </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>givenQ-function,Q(s,a),
+for the corresponding state-action pair. Such overestimation
+may propagate through the successive policy iteration process,
+potentially compounding errors and leading to a significant
+deterioration in overall policy performance.
+To address the challenges of pessimistic bias and erroneous
+overestimation in the learnedQ-function, the classic Bellman
+operatorB π in (1) is refined by incorporating the behavioral
+advantageA µQ in (5). The formulation of the corrected Bellman
+operatorT π is presented as follows:
+(︁
+T πQ)︁(s,a) = (︁BπQ)︁(s,a) +ηA µQ(s,a),(6)
+whereηdenotes the correction coefficient. In offline settings,
+where the state transition probabilityP(·|s,a)is unavailable,
+the estimated form of the corrected Bellman operator, denoted
+by ˆ︁T π, is formulated as:
+(︂
+ˆ︁T πQ)︂(s,a) = (︂ ˆ︁BπQ)︂(s,a) +η ˆ︁AµQ(s,a),(7)</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>4
+where the estimated behavioral advantage is described as
+ˆ︁AµQ(s,a) = ˆ︁Qµ(s,a)−Q(s,a), and ˆ︁Qµ(s,a)denotes the
+estimatedQ-function of the behavior policy. Motivated by the
+corrected Bellman operator ˆ︁T π in (7), a novel iterative rule
+for policy evaluation is developed:
+˜︁Qk+1(s,a) =
+(︂
+ˆ︁T π ˜︁Qk
+)︂
+(s,a), k= 0,1,2· · ·,(8)
+where ˜︁Qk+1(s,a)denotes the value at each iteration step,
+starting from the initial iteration value ˜︁Q0(s,a).
+The vectorized form of theQ-function is denoted by the
+bold symbolQ, whose dimensions correspond to the product
+of the state space and action space dimensions. Each compo-
+nent ofQrepresents theQ-value associated with a specific
+(s,a)pair. Accordingly, the vectorized representation of (8)
+is given by ˜︁Qk+1 = ˆ︁T π ˜︁Qk. Then, the fixed point of ˆ︁T π,
+along with the convergence analysis of the iterative rule (8),
+is subsequently established in </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Theorem 1.
+Theorem 1:Given a policyπand an initial iterative value
+˜︁Q0, the sequence of iterative values will converge to ˜︁Qπ,
+which satisfies the fixed-point equation ˜︁Qπ = ˆ︁T π ˜︁Qπ, pro-
+vided that the iterative rule (8) is employed.
+Proof:See Appendix A.
+Following this, when the estimation bias in the state tran-
+sition probability ˆ︁P(·|s,a)is eliminated, ˆ︁T π degenerates into
+T π. The contraction mapping property ofT π, along with its
+fixed point Q
+π
+, is presented in the subsequent corollary.
+Corollary 1:The corrected Bellman operatorT π is a
+contraction mapping, with its fixed-point equation formulated
+as Q
+π
+=T πQπ.
+Proof:The proof of Corollary 1 can be readily derived
+from that of Theorem 1 by substituting ˆ︁T π withT π.
+Theorem 1 presents the convergence and fixed-point proper-
+ties of the iterative rule (8). However, the relationship between
+the fixed points, ˜︁Qπ andQ </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the requisite preliminary results as follows.
+Lemma 2:Considering the estimation bias in ˆ︁P(·|s,a),
+the difference betweenQ π and the estimatedQ-function of
+behavior policy, ˆ︁Qµ, is characterized by:
+⃦⃦⃦Qπ − ˆ︁Qµ⃦⃦⃦
+∞
+≤ 2γr(1−γ) 2 maxs ΥT V[︁π(·|s)∥µ(·|s)]︁
++ 2γr1−γ ⃦⃦⃦(︁I−γ ˆ︁Pµ)︁−1⃦⃦⃦∞ maxs,a ΥT V[︂ˆ︁P(·|s,a) ⃦⃦P(·|s,a) ]︂.
+(12)
+Proof:See Appendix D.
+Drawing from Lemma 2, Theorem 4 establishes the result
+concerning the difference between ˜︁Qπ andQ π.
+Theorem 4:Under an arbitrary policyπ, the difference
+between ˜︁Qπ andQ π is bounded as follows:
+⃦⃦⃦ ˜︁Qπ −Q π⃦⃦⃦
+∞
+≤2ηγ r· maxs ΥT V
+[︁
+π(·|s)∥µ(·|s)
+]︁
+(1−˜︁γ)(1−γ) 2
++ 2γr
+(︂
+1 +η
+⃦⃦⃦(︁I−γ ˆ︁Pµ)︁−1⃦⃦⃦
+∞
+)︂ maxs,a ΥT V[︁ˆ︁P⃦⃦P]︁
+(1−γ)(1−˜︁γ) ,(13)
+whereΥ T V
+[︁ˆ︁P⃦⃦P]︁ represents the abbreviated notation for</blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Advantage Corrected Critic Learning
+To implement the BAC-PE rule (8), the following loss func-
+tion is derived from (7) for training theQ-function networks
+corresponding to the learned policy, each parameterized byθ j:
+LπQ(θj) =E (s,a,r,s′)∼D
+[︂(︁
+zπ −Q θj (s,a)
+)︁2]︂,(22)
+6
+Algorithm 1DPBAC
+Initialize:Q-function networks parametersθ 1,θ 2, diffusion policy network
+parameterϕ, behavior critic network parameterθ µ, pre-collected dataset
+D, target networks parameters forQ-function ¯θ1 ←θ 1, ¯θ2 ←θ 2, target
+network parameters for diffusion policy ¯ϕ←ϕ, target policy update
+periodicityδ, target network smoothing factorσ, behavior policy training
+stepsn max, policy training stepsN max.
+1:# Pre-training: diffusion-based behavior policy training
+2:forbehavior policy training stepn= 1,2,· · ·, n max do
+3: Randomly extract a mini-batch from the pre-collected datasetD.
+4: Optimize the diffusion </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>policy parameterϕvia minimizing (19).
+5:end for
+6: Record the current diffusion policy parameterϕasϕ µ, and set ¯ϕ=ϕ.
+7:# Diffusion-based learned policy training
+8:forpolicy training stepn= 1,2,· · ·, N max do
+9: Randomly extract a mini-batch from the pre-collected datasetD.
+10: Optimize the behavior critic parameterθ µ via minimizing (21).
+11: OptimizeQ-function networks parametersθ j via minimizing (22).
+12:ifδ|nthen
+13: Optimize the diffusion policy parameterϕvia minimizing (23).
+14: Update the corresponding target network parameters with
+¯θj ←(1−σ) ¯θj +σθ j ,
+¯ϕ←(1−σ) ¯ϕ+σϕ.
+15:end if
+16:end for
+Output:The diffusion-based learned policy network parametersϕ.
+where the TD targetz π incorporates the reward signal, the
+discounted estimate of future returns, and the behavioral ad-
+vantage correction term:z π =r+γmin j=1,2{Q¯θj (s′, ˆa′)}+
+η(Qθµ (s,a)−Q ¯θj (s,a)), with ˆa′ ∼π </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>¯ϕ(·|s′).
+D. Diffusion Actor Improvement
+To achieve the optimal policy described in (3), the diffusion-
+based policy network presented in Section IV-A is further
+enhanced usingQ-function guidance. This guidance optimizes
+the pre-trained diffusion-based policy network parameters by
+directing the learned policy to prioritize actions with higher
+Q-values, thereby enabling the generation of a learned policy
+capable of surpassing the performance of the behavior policy.
+To this end, the loss function for the learned policy is formu-
+lated as a weighted combination of the diffusion policy loss,
+Lµ(ϕ), and the performance improvement loss,L g(ϕ), defined
+as follows:
+Lπ(ϕ) =L µ(ϕ) + ¯ςLg(ϕ),(23)
+where¯ς=ς/E (s,a)∼D
+⃓⃓Qθ1 (s,a) ⃓⃓ serves as a normalized scal-
+ing coefficient, andL g(ϕ) =−E s∼D,a∼πϕ(·|s)
+[︁
+Qθ1 (s,a)
+]︁
+.
+Remark 3:In order to improve performance on the bench-
+mark task and fully </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>HYPERPARAMETERS OFDPBACIN OUR EXPERIMENTS
+Hyperparameter Value
+Target network smoothing parameterσ5×10 −3
+Q-function network learning rate3×10 −4
+Policy network learning rate3×10 −4
+Behavior policy training stepsn max 2×10 5
+Policy training stepsN max 1×10 6
+Diffusion noise schedule cosine
+Parameters optimizer Adam
+Activation functions in all networks Mish
+Correction coefficientη0.35
+Mini-batch size256
+Hidden layer neuron count 256
+Target policy update periodicityδ5
+Hidden layer count across all networks 2
+B. Score Comparison with SOTA RL Algorithms
+We evaluate the performance of DPBAC across four task
+domains and compare it against a set of baseline algorithms.
+To ensure a fair comparison, we normalize the scores using the
+protocol provided in [42], where a score of 100 corresponds
+to expert-level performance. The performance comparisons are
+presented in Table??. Table??reports the </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>mean and standard
+deviation of the normalized scores over the last ten evaluation
+steps. Bolded values denote the highest scores for each task,
+while underlined values indicate the second-best results. Fig.
+2 presents a comprehensive comparison of the performance of
+all baseline methods over the entire suite of tasks. A detailed
+analysis of the results for each task domain is provided below.
+1) Results in Gym-MuJoCo Domain:As shown in Table
+??, DPBAC achieves the best performance on the majority
+of locomotion control tasks. Most baseline methods perform
+well on the medium-expert datasets, which contain a subset of
+high-quality trajectories. DPBAC not only matches but further
+improves upon these results. However, in the medium and
+medium-replay datasets, where high-quality data is scarce,
+baseline methods often experience significant </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>D-QL SRPO DOGE BCQ DPBAC
+Fig. 2. Radar chart visualization of the averaged normalized scores of various
+comparative algorithms across all evaluation tasks.
+degradation. In contrast, DPBAC consistently delivers superior
+results, owing to the high expressiveness of its diffusion-based
+policy and the effectiveness of the behavioral advantage cor-
+rection mechanism. These findings demonstrate the robustness
+and efficacy of the proposed approach.
+2) Results in AntMaze Domain:The AntMaze domain
+presents a significant challenge due to its sparse reward signals
+and the absence of optimal trajectories. Consequently, accurate
+Q-value estimation is crucial for achieving satisfactory perfor-
+mance. In addition, algorithms must be capable of compos-
+ing near-optimal trajectories by stitching together suboptimal
+segments to accomplish goal-directed navigation. As shown
+in Table??, traditional </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>maze2d-umaze-v1
+maze2d-medium-v1 maze2d-large-v1 (b) Sparse reward setting
+Fig. 6. Test results of algorithm performance on sparse-reward tasks.
+Evaluations are conducted on Maze2D tasks under both dense and sparse
+reward settings, with results averaged over eight random seeds.
+medium-v2 and walker2d-medium-expert-v2 datasets. For a
+given initial state-action pair(s 0,a 0), theQ-value bias is
+computed as the absolute difference between the learnedQ-
+valueQ θ1 (s0,a 0)and the corresponding ground-truthQ-
+value. Following [13], the ground-truthQ-value is estimated
+using the Monte Carlo method and serves as a reference for
+assessing the estimation bias of the learnedQ-values.
+As shown in Fig. 7, whenη= 0, no correction is applied to
+the learnedQ-values, resulting in a large absolute estimation
+error. Asηincreases, this error gradually decreases, indicating
+that the proposedQ-value </blockquote></details></li><li><strong>Contribution clarity — pages 9–10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>correction mechanism effectively
+alleviates overestimation bias. However, whenηbecomes
+10
+η = 0 η = 0.15 η = 0.35 η = 0.55 η = 0.75
+0.6
+0.7
+0.8
+0.9
+1.0
+Q-value bias
+×102
+(a) walker2d-medium-v2
+η = 0 η = 0.15 η = 0.35 η = 0.55 η = 0.75
+0.8
+1.0
+1.2
+1.4
+Q-value bias
+×102 (b) walker2d-medium-expert-v2
+Fig. 7. Statistics ofQ-value bias for DPBAC under different correction coef-
+ficientsηon walker2d-medium-v2 and walker2d-medium-expert-v2 datasets.
+excessively large, the bias increases again, suggesting that
+overly strong correction may lead to underestimation of the
+Q-values. These results highlight the importance of selecting
+an appropriate correction strengthηto balance the mitigation
+of overestimation bias and the risk of underestimation, thereby
+enabling more accurateQ-value estimation and more effective
+policy learning.
+VI. CONCLUSION
+To address the pessimistic bias andQ-function </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -94,7 +367,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

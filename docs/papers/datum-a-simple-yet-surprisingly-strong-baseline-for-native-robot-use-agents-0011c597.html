@@ -1,0 +1,476 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Datum: A Simple yet Surprisingly Strong Baseline for Native Robot-Use Agents</title>
+  <meta name="description" content="Daily Paper Scout briefing for agentic memory, deep research agents, and memory mechanisms.">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <main class="page" id="main-content">
+
+        <header class="archive-hero paper-detail-hero">
+          <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
+          <h1>Datum: A Simple yet Surprisingly Strong Baseline for Native Robot-Use Agents</h1>
+          <p class="hero-copy">Chubin Zhang, Zhibin Wang, He Zhu, Xingrui Yu, Yikai Zhao, Yuhan Chen, Bo An, Lingkai Kong</p>
+          <div class="paper-detail-actions">
+            <a class="paper-link" href="https://arxiv.org/abs/2612.35146">Open paper</a>
+            <a class="paper-detail-link" href="datum-a-simple-yet-surprisingly-strong-baseline-for-native-robot-use-agents-0011c597.json">Download paper JSON</a>
+          </div>
+        </header>
+        <section class="paper-detail-layout">
+          <section class="detail-panel">
+            <p class="section-kicker">Authors</p>
+            <p>Chubin Zhang, Zhibin Wang, He Zhu, Xingrui Yu, Yikai Zhao, Yuhan Chen, Bo An, Lingkai Kong</p>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Publication/date metadata</p>
+            <dl class="detail-metadata">
+              <div><dt>Display date</dt><dd>Published 2026-12-21</dd></div>
+              <div><dt>Publication date</dt><dd>2026-12-21</dd></div>
+              <div><dt>Publication year</dt><dd>2026</dd></div>
+              <div><dt>Publication date source</dt><dd>huggingface</dd></div>
+              <div><dt>Publication date precision</dt><dd>day</dd></div>
+              <div><dt>Publication date confidence</dt><dd>medium</dd></div>
+            </dl>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Sources</p>
+            <ul><li>Hugging Face Daily Papers</li><li>arXiv</li></ul>
+            <p class="muted">No alternate source links recorded.</p>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Why included</p>
+            <p>Research topics: Agentic AI, Self-improving AI</p>
+          </section>
+
+          <section class="detail-panel wide">
+            <p class="section-kicker">Abstract / summary</p>
+            <p>We study how to post-train open-weight vision-language models as native robot-use agents (RUAs) that generate text commands directly from images, robot state, and instructions. PEAR trained a 27B vision-language model using online reinforcement learning (RL) in simulation and demonstrated zero-shot transfer to real...</p>
+          </section>
+          <section class="detail-panel wide quality-detail-panel">
+      <h2>Passed AI screen</h2>
+      <p>The manuscript offers a clean, reproducible, and rigorous empirical study of cold-start post-training for native robot-use agents. The experimental comparisons are well controlled, baselines and ablations are appropriately matched, and evaluation benchmarks rely on objective environment success metrics.</p>
+      <p>The authors identify explicit limitations, including binary task-reward sparse feedback during RL, potential need for staggered demonstration curricula across skills of varying difficulty, and limited physical real-robot validation spanning only short-horizon pick-and-place variants.</p>
+      <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
+      <details><summary>Quality evidence and provenance</summary>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-23T04:38:26.806038+00:00.</p>
+        <p>Coverage: 81240 of 81240 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We study how to post-train open-weight vision–language models as native robot-use agents (RUAs) that
+generate text commands directly from images, robot state, and instructions. PEAR trained a 27B vision–
+languagemodelusingonlinereinforcementlearning(RL)insimulationanddemonstratedzero-shottransferto
+real robots. However, when we applied the same approach to Qwen3.5-4B on LIBERO, the model succeeded
+inonly4of1,952attempts,toofewforasinglepolicyupdate. Toaddressthiscold-startproblem,weintroduce
+Datum, a simple approach to supervised fine-tuning (SFT) that requires neither human demonstrations
+nor a stronger teacher model. Datum uses simulator state to generate scripted demonstrations that provide
+supervision for both reasoning and actions. We augment these demonstrations to help the agent generalize
+across action representations and recover from execution errors. Surprisingly,SFT </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>aloneenabled Datum-4B
+to match PEAR-27B on LIBERO (74.3% vs. 74.4% success) using about1/880of PEAR&#x27;s estimated training
+compute on this benchmark. Datum-4B also transferred zero-shot to a real robot while largely retaining its
+generalcapabilities. FurtheronlineRLraisedLIBEROsuccessto80.6%,withthelargestgainsonmulti-stage
+tasks that combined familiar skills. Our findings suggest that online RL can improve the reliability of skills
+learned from demonstrations, while acquiring new skills from task rewards alone remains challenging.
+a Learning from simulator-generated demonstrations
+Reasoning
+The gripper is 23.3 cm above the grasp
+point and should stop 12 cm above it.
+23.3 12 11.3 cm
+Action Lower the gripper by 11.3 cm
+Qwen3.5-4B
+Supervised fine-tuning
+37.5 GPU-hours
+Datum-4B-SFT
+No human demonstrations or distillation from a teacher model
+b LIBERO success and training cost
+2,000 trials </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>for native robot control that requires neither human demonstrations
+nor distillation from a stronger model (Figure 1a). The key idea is to use the simulator state to generate supervision
+forbothreasoningandactions. Ateachstep,atask-specificscriptselectsthenextphysicalmovement. Forexample,
+when approaching a box, the script uses the positions of the gripper and the box to compute how far the gripper
+should move to stop just above the grasp point. It fills in a reasoning template with these measurements to explain
+the calculation and encodes the movement as a text command. We train the VLM to generate both the explanation
+and the command from the camera images, robot state, and instructions available to the agent.
+These scripts provide supervision at every step, but repeated runs may expose the model to only a narrow range
+of situations. We use two forms of data augmentation in simulation </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>to broaden this coverage (Figure 3). For
+each variation, the script generates the corresponding reasoning and commands. First, a model trained in a single
+coordinateframemaylearnafixedmappingfromimagestocommandsthatfailswhentheaxesrotate. Wetherefore
+encode the same physical trajectory using different action representations and adjust both the reasoning and the
+commands accordingly. Second, successful demonstrations rarely show how to recover from mistakes. We perturb
+scripted actions to induce errors such as missed grasps. The script then uses the resulting simulator state to explain
+what went wrong and generate a corrective command. To help preserve the VLM&#x27;s general capabilities during
+SFT [1], we also includereplayexamples [11] that pair general questions with the pretrained model&#x27;s own </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Datum uses task-specific scripts to choose and explain each movement in a demonstration. We obtain the initial
+state 𝑠0 byrandomizingobjectlayoutsinLIBEROandexcludingthosethatmatchorcloselyresembleanevaluation
+layout (Appendix B.1). At step𝑡, the script for task𝑔 uses object poses and contacts in the simulator state𝑠𝑡 to
+select a physical action𝑎★𝑡 =𝑓 𝑔(𝑠 𝑡). The simulator executes this action to produce the next state𝑠𝑡+1.
+For each step of a demonstration, we construct an SFT target that explains how the robot should move and provides
+the corresponding text command. The observation𝑜𝑡 includes only the external and wrist camera images, the
+gripper pose𝑝𝑟𝑡 in the frame specified by𝑟, and the distance between the fingers. To explain the movement, the
+script inserts simulator measurements into a template written for that phase of the task. It then encodes𝑎★𝑡 as the
+command𝑦 ★𝑡 =Enc 𝑟(𝑎★𝑡 , </blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Our first augmentation varies the action representation to help the VLM learn which physical movement a task
+requires. A fixed representation lets the VLM map images directly to commands [25]. For example, the VLM may
+4
+DatumA Simple yet Surprisingly Strong Baseline for Native Robot-Use Agents
+a Base demonstration
+Approach
+ Lift
+ Release
+Template The offset to the grasp point is({gx}, {gy}, {gz})cm.
+I move the open gripper to{height}cm above it.
+Reasoning The offset to the grasp point is(9.8,−1.6,−23.3)cm.
+I move the open gripper to12cm above it.
+Command x=9.8 y=−1.6 z=−11.3 width=0
+b Augmentation 1
+Varying the action representation
++𝑦
++𝑥
++𝑥+𝑦
+Default axes Axes rotated90◦
+Template The original+𝑥maps to{axis1}and+𝑦to{axis2}.
+The horizontal displacement is({value1}, {value2})cm.
+Reasoning The original+𝑥maps to−𝑦and+𝑦to+𝑥.
+The horizontal displacement is(−1.6,−9.8)cm.
+Command x=−1.6 y=−9.8 </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>When the VLM controls the robot, small errors can lead to states that rarely occur in scripted demonstrations [26].
+Our second augmentation shows the VLM how to recover from such errors.
+Inspired by DART [28], we perturb scripted actions during data collection. We add small random errors or
+deliberatelyclosethegripperearly,interruptalift,orputanobjectbackdown. Thesimulatorexecutestheperturbed
+action˜𝑎𝑡, and the script selects a correction𝑎★𝑡+1 =𝑓 𝑔(𝑠 𝑡+1)from the resulting state𝑠𝑡+1.
+We construct each recovery example by pairing the observation after the error,𝑜𝑡+1, with the script&#x27;s explanation of
+what went wrong and the corresponding corrective command. In Figure 3c, the fingers close 3cm off target. The
+script explains that the gripper is empty and directs it to reopen and rise 5cm.
+We test each correction by letting the script continue from𝑠𝑡+1 with all perturbations disabled. We </blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Fine-tuning exclusively on robot demonstrations may weaken the VLM&#x27;s general language and vision–language
+capabilities. To help preserve these capabilities, we mix robot demonstrations with general question–answer
+pairs during SFT, a form ofreplay[11]. We first screen text-only and image-based questions for overlap with the
+evaluation benchmarks (Appendix B.3). We use the pretrained VLM itself to answer the remaining questions so
+that the targets reflect how it responded before robot training.
+We fine-tune Qwen3.5-4B on a mixture of 70% robot examples and 30% replay examples (Table 7). For robot
+examples, we compute the loss over both the scripted reasoning and the final text command. For replay examples,
+5
+DatumA Simple yet Surprisingly Strong Baseline for Native Robot-Use Agents
+Table 2. Task success, training cost, and inference cost on LIBERO.We average success rates across four </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>suites. Medium
+and max denote GPT reasoning effort. Training costs are cumulative H100-equivalent GPU-hours, with fractions relative to
+PEAR-27B&#x27;s estimated training cost. Inference cost is the mean GPU time per episode. Baseline success rates come from
+Tang et al. [1, Table 2].
+Agent Success (%) Training cost(GPU-h)Inference cost(GPU-s/episode)
+𝜋0.5 (VLA) 96.9 — —
+GPT-6.1 Sol (medium) 48.1 — —
+GPT-6.1 Sol (max) 76.2 — —
+GPT-6 Astra (medium) 49.3 — —
+GPT-6 Astra (max) 80.6 — —
+PEAR-27B (RL) 74.4 ≈33,000 (ref.) 948
+Datum-4B-SFT74.3 37.5(1/880)86
+Datum-4B-SFT+RL80.6 130.1(1/254)84
+we compute the loss over the pretrained VLM&#x27;s response. We apply LoRA [37] to both the vision encoder and the
+language model.</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Training.We train Datum-4B on 40 LIBERO tasks [6], 10 each from Spatial, Object, Goal, and LIBERO-10.
+After excluding near-duplicates of evaluation layouts, we use six scripted skills to generate demonstrations across
+2,543 layouts (Appendix B.1). We fine-tune Qwen3.5-4B [8] for 13,383 steps on the mixture in Section 3.5 to
+obtain Datum-4B-SFT. We then apply 40 updates of group relative policy optimization [38] with a binary reward
+for task completion to obtain Datum-4B-SFT+RL (Appendix C).
+Baselines.Our main baseline is PEAR-27B [1], which learns robot control through online RL without demon-
+strations. For a fair comparison, we use itsLIBERO-onlycheckpoint so that both methods train on the same 40
+robot tasks. We also compare with GPT-6.1 Sol and GPT-6 Astra at two levels of reasoning effort and with𝜋0.5, a
+vision–language–action (VLA) model fine-tuned on LIBERO.
+Evaluation.On </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>standard LIBERO, we evaluate both Datum agents on 2,000 episodes (50 initial states per task)
+usingPEAR&#x27;scodeandsamplingattemperature1.0. WeusethebaselinescoresreportedbyTangetal.[ 1,Table2].
+Since online RL samples from these initial states, we test held-out layouts separately (Section 4.4).
+To assess generalization, we evaluate PEAR-27B and both Datum agents on two additional benchmarks (Ap-
+pendix D.2). LIBERO-Plus [39] varies conditions such as viewpoint and lighting, while LIBERO-Pro [23] changes
+the task, object positions, instruction wording, or object appearance.</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Performance and efficiency.We compared PEAR-27B with Datum-4B before and after online RL in terms of
+LIBERO success rate, total GPU time for training, and mean GPU time per episode (Table 2). Datum-4B-SFT
+achieved 74.3% success, compared with 74.4% for PEAR-27B. Our scripts generated the demonstrations in
+about 415 CPU core-hours. Generating replay responses and fine-tuning the model took 37.5 H100-equivalent
+GPU-hours, about1/880of PEAR-27B&#x27;s estimated training cost (Appendix C). Datum-4B-SFT also used 91% less
+GPU time per episode (86 vs. 948 GPU-seconds). After 40 online RL updates, success rose by 6.3 percentage
+points to 80.6%, matching GPT-6 Astra at maximum reasoning effort (Table 10). With the same additional training
+budget, 10 RL updates yielded 1,555 successes in 2,000 trials, compared with 1,529 for continued SFT on the
+original demonstrations (Appendix C, Table 9).
+6</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>DatumA Simple yet Surprisingly Strong Baseline for Native Robot-Use Agents
+Success rate (%)
+(a) Overall success (b) Unseen task (c) Unseen layout
+40
+60
+80
+100
+0
+50
+100
+LIBERO LIBERO-Plus LIBERO-Pro
+𝜋0.5 (VLA)
+96.9
+85.7
+53.3
+PEAR-27B
+74.4
+60.3 61.8
+Datum-4B-SFT
+74.3 63.6 63.4
+Datum-4B-SFT+RL
+80.6 73.2
+68.3
+𝜋0.5
+96.9
+0.75
+−96.2
+PEAR
+74.4
+53.6
+−20.8
+SFT
+74.3
+65.2
+−9.1
+SFT+RL
+80.6
+61.6
+−19.0
+𝜋0.5
+96.9
+20.8
+−76.1
+PEAR
+74.4
+60.7
+−13.7
+SFT
+74.3 67.9
+−6.4
+SFT+RL
+80.6 74.1
+−6.5
+Figure 4. Generalization after training on LIBERO. (a)Lines show success rates on standard LIBERO, LIBERO-Plus
+(seven perturbations), and LIBERO-Pro (four perturbations, excluding unmodified trials). SFT and SFT+RL denote Datum-4B
+after supervised fine-tuning alone and after additional reinforcement learning, respectively.(b)The agent must achieve a new
+goal in the original layout.(c)The agent must achieve the original </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>goal after two objects swap positions. In both panels, light
+bars show success rates on standard LIBERO and dark bars show success rates on the corresponding LIBERO-Pro test. The
+number above each arrow gives the change in percentage points. We evaluated both Datum agents on all three benchmarks and
+PEAR-27B&#x27;s public LIBERO-only checkpoint on LIBERO-Plus and LIBERO-Pro. All other scores come from Tang et al. [1,
+Fig. 4].
+Generalization in simulation.Since our scripts cover all 40 tasks, we use LIBERO-Plus and LIBERO-Pro to
+test how well Datum adapts to changes in familiar scenes. Each Datum agent outperformed PEAR-27B on both
+benchmarks (Figure 4a). Relative to standard LIBERO, changing the goal or swapping two objects in LIBERO-Pro
+reduced success by 9.1 and 6.4 percentage points for Datum-4B-SFT and by 96.2 and 76.1 for𝜋0.5 (Figure 4b–c).
+Zero-shot transfer to a real robot.We tested </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>whether skills learned with a simulated Franka transfer to a real arm
+of a different design without further training. InPick-and-Place, the robot had to place a named object in a basket
+(Figure 5a). The pretrained model failed all 20 trials, whereas each Datum agent succeeded in15 of 20 trials. SFT
+alone was therefore sufficient for zero-shot transfer on this task.
+We usedColor-Matched Pick-and-Placeto test whether the agents could match a block to a basket without being
+toldthetargetcolor(Figure5b). Inall threeconditions, therobothadtoplacethe yellowblockinthe yellowbasket.
+When the instruction named the yellow block or the yellow basket, the robot had to find the other object by color.
+Both Datum agents succeeded in all five trials per instruction. In theNeithercondition, the agents had to infer the
+target color by finding the only matching pair among four blocks and two baskets. </blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(a) InPick-and-Place, the robot must place a named object in a basket. (b) In
+Color-Matched Pick-and-Place, all three conditions require placing the yellow block in the yellow basket within 40 steps. The
+instruction names one target or asks the robot to find the only matching pair without naming a color (Neither). Each scene
+contains four blocks and a yellow basket. TheYellow blockandNeitherconditions also include a pink basket. Both image
+sequences show Datum-4B-SFT.
+7
+DatumA Simple yet Surprisingly Strong Baseline for Native Robot-Use Agents
+Preservation of general capabilities.To assess whether training for robot control affected other abilities, we
+evaluated the pretrained model and both Datum agents on four general benchmarks (Table 3, Appendix D.4). Mean
+accuracystayedclosetothepretrainedmodel&#x27;sscoreafterSFT(69.5%vs.70.4%)andfellto67.9%afteronlineRL.
+Table 3. Accuracy (%) on </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>general benchmarks.We compare the pretrainedQwen3.5-4Bmodel (Base),Datum-4B-SFT,
+and Datum-4B-SFT+RL.
+Model ERQA [40] GPQA Diamond [41] MMMU [42] RealWorldQA [43]Mean
+Qwen3.5-4B (Base) 50.0 77.4 73.2 81.070.4
+Datum-4B-SFT 48.8 76.5 71.7 81.069.5
+Datum-4B-SFT+RL 46.5 78.2 71.0 76.067.9</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To understand how the design of Datum&#x27;s SFT data contributed to the results in Section 4.2, we conducted three
+ablation studies. We first tested whether varying the action representation helps the agent adapt to new ways of
+specifying the same physical movement. We then examined whether recovery examples help the agent correct
+execution errors and whether replay helps preserve the pretrained model&#x27;s general capabilities.
+a Success after SFT b Generalization to reversed gripper commands
+Fixed representation Varied representations Fixed representation Varied representations
+0% 0%
+25% 25%
+50% 50%
+75% 75%
+100% 100%
+73.1 74.4
+11
+86
+1
+94
+Standard
+representation
+Shifted
+origin
+Reversed
+gripper commands
+61
+54
+25%
+3
+75
+50%
+1
+86
+75%
+1
+94
+100%
+Fraction of SFT completed
+Figure 6. Varying how arm movements are encoded during training improves generalization to reversed gripper
+commands.Both agents </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>saw the same physical trajectories and used the same gripper commands throughout supervised
+fine-tuning (SFT). Only Datum-4B-SFT saw multiple action representations for the arm. (a) We report task success on 800
+standard LIBERO trials and 100 trials each with a shifted origin or reversed gripper commands. The system prompt described
+each change. (b) At four SFT checkpoints, we evaluated both agents on the same 100 trials with the gripper commands
+reversed. Neither agent had seen this reversal during training.
+Generalization across action representations.Varying the action representation during SFT had little effect on
+standard LIBERO but substantially improved success when we shifted the coordinate origin. To isolate the effect
+of this variation, we trained two agents on the same physical trajectories. One used a fixed representation for arm
+movements, while Datum-4B-SFT used several </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(Section 3.3). We held the replay data, LoRA settings, and training
+schedule fixed. With the standard representation, the agents solved 585 and 595 of 800 trials, respectively. When
+we shifted the coordinate origin, the agent trained with a fixed representation solved just 11 of 100 trials, while
+Datum solved 86 (Figure 6a).
+Varying how arm movements were encoded during SFT also helped Datum generalize to a new mapping between
+gripper commands and actions. Datum had seen other shifts in the coordinate origin during training, but both
+agents had always used the same commands to open and close the gripper. We reversed these commands only
+at evaluation and described the change in the system prompt. To see how this ability developed during SFT, we
+evaluated both agents on the same 100 LIBERO-Spatial and LIBERO-Object trials at four checkpoints (Figure 6b).
+From the first quarter of training </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>adjust the magnitude of its gripper commands. We restored the original signs and required+5 or
+above to open the gripper and−5 or below to close it. With the threshold rule alone, Datum-4B-SFT failed all
+100 trials. We then added a seven-step example to the system prompt showing how to close the gripper with−5,
+maintain the grasp with0, and release the object with+5. With this example, Datum-4B-SFT succeeded in 91 of
+the same 100 trials (Appendix E.1).
+Learningfromrecoveryexamples.Wenexttestedwhetherthe
+agentbenefitsfromseeinghowtorecoverfromerrorsthatrarely
+occur in scripted demonstrations. For comparison, we trained a
+second agent on demonstrations generated without perturbing
+the scripted actions (Section 3.4). We kept the number of
+examples and SFT updates fixed.
+Table 4. Task success after SFT.Both agents
+learn from corrections to naturally occurring errors.
+Datum also learns from </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>corrections to errors we
+inject during data collection.
+Benchmark No injected errors Datum
+LIBERO 72.8% 74.3%
+LIBERO-Plus 59.6% 63.6%
+Adding corrections for injected errors improved success on both benchmarks, with a larger gain on LIBERO-Plus
+(Table 4). On this benchmark, Datum solved 32 additional episodes out of 784.
+To test whether these gains reflected better recovery, we evaluated each agent twice from the same initial states,
+once with and once without a disturbance. We offset an arm movement, caused the gripper to drop an object, or
+moved an object during execution. Across 550 trials, disturbances reduced success by 2.2 percentage points for
+Datum and 4.4 points for the agent trained without injected errors (Appendix E.2). It remains unclear how much of
+the gain on LIBERO-Plus can be attributed to better recovery.
+Preserving general capabilities through replay.Replay
+improved </blockquote></details></li><li><strong>Contribution clarity — pages 9–10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Section 4.2 showed that online RL improved Datum-4B&#x27;s overall success rate on LIBERO. To understand what the
+agent learned from further interaction, we ask two questions. Does online RL help the agent execute skills learned
+during SFT more reliably? Can it also teach the agent skills that were absent from its demonstrations?
+9
+DatumA Simple yet Surprisingly Strong Baseline for Native Robot-Use Agents
+Which familiar tasks benefit most from RL?During SFT, Datum-4B saw demonstrations of all 40 tasks in our
+evaluation. WefirstexaminedhowthegainsfromonlineRLvariedacrossthefoursuites. After40updates,success
+rates rose in every suite (Figure 7a). The largest gain was on LIBERO-10, where success rose by 13 percentage
+points, compared with 2.4 to 5 points on the other three suites. The multi-stage tasks in LIBERO-10 require the
+agent to combine skills it practiced during SFT, such as turning on a </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>More
+reliable execution of individual skills could thus explain part of the improvement on multi-stage tasks.
+Can RL teach a skill missing from the demonstrations?We used the same stove task to compare improving an
+existing skill with learning it from interaction alone. We removed all 5,157 knob-turning examples from the SFT
+data and trained a second agent. Both agents could practice all 40 tasks, including the two stove tasks, during 20
+RL updates.
+Without knob-turning demonstrations, the agent failed to turn on the stove in all 20 held-out trials both before and
+after RL (Figure 7b). On the 38 tasks that did not require knob turning, both agents improved. After RL, the agent
+trained with knob-turning examples completed 606 of 760 trials, and the agent trained without them completed 605
+(Figure 7c). The second agent could still benefit from RL on other tasks, but we found no evidence </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Balancing SFT and online RL.We used the same two-stage training schedule for all tasks and tested the effect
+of withholding demonstrations for a single skill. In practice, an agent may be ready to refine one skill through
+interaction while still needing demonstrations to acquire another. How should we balance SFT and online RL as an
+agent&#x27;s skills develop at different rates?
+Improving the sample efficiency of online RL.In our online RL experiments, the agent received a binary reward
+based on whether it completed the entire task, with no credit for partial progress. In a pick-and-place task, an agent
+that grasps the object but fails to place it receives the same reward as one that misses the grasp entirely. Could
+intermediate rewards for completing individual steps help agents acquire new skills with fewer interactions and
+reduce their reliance on demonstrations?
+Sim-to-real transfer </blockquote></details></li><li><strong>Contribution clarity — pages 15–16</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We use six scripted skills to generate demonstrations for the 40 LIBERO tasks in our evaluation. These demonstrations
+cover 2,543 training layouts. The scripts can pick and place objects, open and close drawers, close doors, turn knobs,
+and push objects. Some tasks require two skills in sequence.
+15
+DatumA Simple yet Surprisingly Strong Baseline for Native Robot-Use Agents
+Separating training and evaluation layouts.We exclude layouts that closely resemble any evaluation layout in the
+same scene. For each object, we find the nearest object of the same class in the evaluation layout. We reject the
+proposed layout if all distances are below 2cm for any one evaluation layout. For every retained layout, at least one
+distance was 2.19cm or more in each comparison.
+Checking the scripts.We verify each proposed correction by letting the script continue the task (Section 3.4). A
+script can fail if </blockquote></details></li><li><strong>Contribution clarity — page 18</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Supervised fine-tuning.We train Qwen3.5-4B on the mixture in Table 7 for 13,383 steps (1.52 epochs). We use
+LoRA (𝑟=64 , 𝛼=128 ) on the vision encoder and language model, a global batch of 16 across eight A800s, and a
+learning rate of5×10−5.
+Online RL.We train on all 40 tasks with a binary reward for completion. Following PEAR [1], we sample from the
+2,000 standard evaluation states and make eight attempts per state. After collecting 16 groups that each contain both
+successes and failures, we update all parameters using group relative policy optimization [38]. Appendix F describes a
+separate test on held-out states.
+We merge the LoRA adapters before RL. Two A800s update the model at a learning rate of10−6 and six collect
+rollouts. We chose update 40 as the final checkpoint in advance (Table 8).</blockquote></details></li><li><strong>Contribution clarity — page 18</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>GPU time.We convert GPU time to H100-equivalent hours using peak dense BF16 throughput. One A800-hour
+countsas0.3155H100-hoursandoneH200-hourasoneH100-hour. ActualruntimesonH100smaydiffer. Weexclude
+script development, evaluation, and exploratory runs. Generating robot examples took about 415 CPU core-hours,
+reported separately.
+Datum training cost.Replay generation (4.33 H200-hours) and SFT (about 105.3 A800-hours) cost 37.5 H100-
+equivalent GPU-hours. The 40 RL updates added 293.4 A800-hours (92.6 H100-equivalent GPU-hours), bringing the
+total to 130.1.
+PEAR training cost.PEAR [1] reports about 50,000 H100-equivalent GPU-hours for LIBERO and RoboDojo
+together and estimates 30,000 with updated software. We use the reported cost of the original run. Of 340 updates,
+225 ran on LIBERO and 115 on RoboDojo. Assuming equal cost per update, we estimate50,000×225/340≈33,000
+H100-equivalent </blockquote></details></li><li><strong>Contribution clarity — page 22</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>skip the first step.
+Table 13. Effect of withholding knob-turning demonstrations.Entries count successes on the same 800 held-out trials
+before and after 20 online RL updates. Both agents practiced all 40 tasks during RL.
+Without examples With examples
+Task (episodes) SFT SFT+RL SFT SFT+RL
+Turn on the stove (20) 0 0 8 16
+Turn on the stove and place the pot (20) 0 0 10 20
+Remaining 38 tasks (760) 580 605 577 606
+All tasks (800) 580 605 595 642
+Effect of prior demonstrations.On the single-skill task, the agent that saw demonstrations improved from 8 to 16
+successes in 20 trials. The agent without those demonstrations had no successes before or after RL. On the 38 tasks
+that did not require knob turning, it improved from 580 to 605 successes, finishing one success behind the agent that
+saw all demonstrations. The agent could therefore improve on other tasks even though we found no evidence </blockquote></details></li></ul>
+      </details>
+      <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
+    </section>
+          <section class="detail-panel wide structured-card-panel">
+            <p class="section-kicker">Structured research card</p>
+            <dl class="detail-metadata structured-card-fields">
+            <div>
+              <dt>Research categories</dt>
+              <dd>Agentic AI, Self-improving AI</dd>
+              <dd class="structured-provenance">Provenance: topic classifier</dd>
+            </div>
+
+            <div>
+              <dt>Research relevance</dt>
+              <dd>Research topics: Agentic AI, Self-improving AI</dd>
+              <dd class="structured-provenance">Confidence: medium · Provenance: rule</dd>
+            </div>
+
+            <div>
+              <dt>Limitations / uncertainty</dt>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
+              <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
+            </div>
+            </dl>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Review metadata</p>
+            <ul>
+              <li>Decision: Highly relevant</li>
+              <li>Internal screening score: 96/100</li>
+              <li>Screening category: Agentic AI, Self-improving AI</li>
+              <li>Tags: Agentic AI, Self-improving AI</li>
+            </ul>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Provenance</p>
+            <ul><li>Metadata sources: huggingface, arxiv</li><li>Latest revision / source update: unknown</li><li>Publication date source: huggingface</li><li>Publication date precision: day</li><li>Publication date confidence: medium</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-23 04:10:02</li><li>Last seen by Paper Scout: 2026-12-23 04:15:34</li></ul>
+            <ul><li>arXiv: 2612.35146</li><li>Hugging Face Daily Papers IDs: 2612.35146</li><li>arXiv IDs: 2612.35146</li></ul>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Exports</p>
+            <p><a href="datum-a-simple-yet-surprisingly-strong-baseline-for-native-robot-use-agents-0011c597.json">Download paper JSON</a></p>
+            <details class="paper-more">
+              <summary>Citation text</summary>
+              <p>Datum: A Simple yet Surprisingly Strong Baseline for Native Robot-Use Agents. Chubin Zhang, Zhibin Wang, He Zhu, Xingrui Yu, Yikai Zhao, Yuhan Chen, Bo An, Lingkai Kong. 2026-12-21. https://arxiv.org/abs/2612.35146</p>
+            </details>
+          </section>
+        </section>
+
+  </main>
+</body>
+</html>

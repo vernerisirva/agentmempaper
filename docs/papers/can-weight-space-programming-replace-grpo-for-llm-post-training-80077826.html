@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment · Awaiting second AI review</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>Can Weight-Space Programming Replace GRPO for LLM Post-Training?</h1>
           <p class="hero-copy">Kuiye Ding, Zhen Huang, Han Chen, Ying Zhang, Lu Qin, Hanchen Wang</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,606 @@
             <p>Weight-space programming (WSP) has recently gained rapid traction for enabling frontier LLM agents to directly edit models&#x27; weights without gradients, raising the question of whether it can replace reinforcement learning for post-training. To investigate this, we evaluate WSP against GRPO under a matched protocol ac...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>The first scientific assessment is complete; the independent second assessment is pending, so no promotion decision exists yet.</p>
-      <p>No promotion without an independent second assessment.</p>
+      <h2>Passed AI screen</h2>
+      <p>The manuscript addresses an important emerging question in model weight editing with exemplary experimental hygiene, formal decomposition, sound baselines, and multiple sensitivity and ablation analyses. Its claims are conservative, well-supported, and directly reproducible via provided deterministic weight-reconstruction scripts.</p>
+      <p>The authors transparently document limitations, noting that the study evaluates models between 0.27B and 4B parameters, uses a single proprietary agent model (Codex CLI with gpt-6-astra) under a 50-call budget, and employs one LoRA training recipe per benchmark [E492d78352509b3aa-B0062].</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: full_text.</p>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
         <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
-        <p>Assessed: 2026-12-21T11:36:14.443462+00:00.</p>
+        <p>Assessed: 2026-12-23T04:34:40.692369+00:00.</p>
         <p>Coverage: 95938 of 95938 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
-        <ul></ul>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Weight-space programming (WSP) has re-
+cently gained rapid traction for enabling fron-
+tier LLM agents to directly edit models&#x27;
+weights without gradients, raising the question
+of whether it can replace reinforcement learn-
+ing for post-training. To investigate this, we
+evaluate WSP against GRPO under a matched
+protocol across language models and four rea-
+soning benchmarks, introducing the Format-
+Content Split (FCS) to disentangle recovering
+unparsed correct answers from genuine content
+improvements. Experiments show that WSP
+functions as a format and termination repair
+rather than a substitute for GRPO. Specifically,
+WSP gains stem from questions whose base
+answer is unparsed or truncated; on questions
+with a parsed base answer, WSP improves only
+one of 20 settings, whereas GRPO improves
+12. Ablations explain this pattern: WSP gains
+come mostly from rescaling the embeddings
+of one or </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>GRPO: reinforcement learning WSP: an agent edits the weights
+Embedding Attention MLP LM head
+LoRA LoRA 0.8–1.8% of weights
+Embedding Attention MLP LM head
+e.g. the end-of-turn row ×0.7 other weights unchanged
+(i) Trains adapters in every layer (i) Edits a few rows of the embedding
+Training split G samples Reward 2 / 0 Gradient step Practice set
+ Codex agent 50 forward calls Edit + script
+(ii) Learns from rewarded samples one epoch (ii) Runs the model, then edits no gradients
+#140  20 cars: 12 automatic, 4 manual. Percent semi-automatic?
+Base 20 − 4 = 16 cars, so 80%
+GRPO 20 − 12 − 4 = 4 cars, so 20%
+#253  Bill rides from floor 3 up to floor 4 × 3 + 6. Which floor?
+Base … 18th floor. &lt;answer&gt; 18 (turn ends)
+WSP … 18th floor. &lt;answer&gt; 18 &lt;/answer&gt;
+(iii) Changes the content of answers GSM8K (iii) Changes how answers end GSM8K
+Format-content split of the strict gain  Qwen3-0.6B · GSM8K · </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>pp
+GRPO +21.15 = 10.01 → lenient + 11.14 → recovered WSP +10.08 = 0.68 → lenient + 9.40 → recovered
+Figure 1: GRPO trains LoRA adapters by policy gradient, whereas a WSP agent edits a few embedding rows
+without gradients. Nearly all of the WSP gain (bottom) comes from recovered answers.
+sions, one per model and benchmark, we observe
+that the effective edits are narrow; that is, they
+mainly target unfinished or malformed answers and
+overlong reasoning, and each changes less than 1%
+of the model&#x27;s weights. Of the 12 edits that signifi-
+cantly raise accuracy, nine change only the embed-
+dings of one to seven tokens (rows of the shared
+input and output embedding matrix), most often
+the end-of-turn token (Appendix D). In each of the
+six edits we ablate, one or two tokens account for
+most of the gain (57% to 99%). These observations
+suggest a hypothesis: WSP mainly repairs how a
+model </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>finishes and formats its answers, not how it
+reasons.
+To test this hypothesis, we conduct a matched
+comparison of WSP and GRPO and introduce the
+Format-Content Split (FCS), which separates gains
+in answer format from gains in answer content.
+FCS grades each response twice, with a strict and a
+lenient grader. The strict grader looks for a single
+final answer in a recognized form, such as inside
+closed answer tags. If it finds one, the response is
+parsed and this answer is compared with the ref-
+erence; otherwise, the response is unparsed and
+counts as wrong. The lenient grader agrees with
+the strict grader on parsed responses, but for an
+unparsed response, it checks the last answer that
+the response mentions. On question 253, for ex-
+ample, the base model&#x27;s unclosed &lt;answer&gt; 18
+is unparsed, so the strict grader rejects it, whereas
+the lenient grader finds the 18 and marks it correct.
+Any </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>gain in strict accuracy therefore splits exactly
+into two parts (Figure 1, bottom). One is recovered
+answers, which were already correct but unparsed,
+as on question 253. The other is the gain in le-
+nient accuracy, which reflects a change in answer
+content, as when GRPO corrects question 140.
+Our experiments support this hypothesis: WSP
+helps a model finish answers that it can already pro-
+duce, whereas GRPO also improves the answers
+themselves. First, WSP falls short of GRPO in
+most settings. Its strict accuracy matches or ex-
+ceeds that of GRPO on ARC-Challenge, where up
+to 19.8% of base answers are correct but unparsed,
+yet is significantly lower in 13 of the 20 settings,
+by up to 13.5 points. WSP also has no consistent
+cost advantage. Second, FCS explains this gap.
+When the base answer is already parsed, there is
+nothing to recover, so any gain must come from
+answer content. On </blockquote></details></li><li><strong>Contribution clarity — pages 2–3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>these questions, GRPO sig-
+nificantly improves strict accuracy in 12 settings,
+compared to only one for WSP. Third, a simpler
+method achieves the same: the gains from con-
+strained decoding, which needs no training and
+modifies no weights, match those of WSP. Fourth,
+WSP edits transfer poorly across benchmarks: they
+raise strict accuracy in 5 of 21 transfers and lower
+it in 6, whereas GRPO adapters raise it in 17 of 36
+and lower it in only 3. Finally, the main findings
+hold across repeated WSP sessions and shuffled
+question orders. Overall, FCS shows that WSP
+gains come almost entirely from questions whose
+base answer is unparsed, whereas GRPO also im-
+proves answers that were already parsed. WSP thus
+2
+acts as a format and termination repair rather than
+a substitute for GRPO.
+Our main contributions are as follows:
+➊ Matched evaluation.We benchmark WSP
+against GRPO across five LLMs and </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>four rea-
+soning datasets, controlling for repeated WSP
+sessions and question ordering.
+➋ Format-Content Split (FCS) analysis.We in-
+troduce FCS to separate gains in answer for-
+mat from gains in answer content, and use it
+to show that WSP gains come almost entirely
+from questions whose base answer is unparsed,
+whereas GRPO also improves answers that
+were already parsed.
+➌ Mechanistic and practical limits.Through
+targeted ablations and constrained-decoding
+baselines, we show that WSP&#x27;s effective edits
+reduce to lightweight output-termination fixes
+that transfer poorly across benchmarks and of-
+fer no consistent cost advantage over GRPO.</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Figure 2 summarizes the comparison. Both post-
+training methods start from the same base model,
+see the same training split, and receive feedback
+from the same grader; all models are evaluated
+under a unified protocol on the official held-out
+sets (main results in Table 1).</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>GRPO.For each training question, the model sam-
+ples G answers. Each answer receives the reward
+ri = 2 if the strict grader (Section 3.2) marks it cor-
+rect and ri = 0 otherwise, with no separate format
+reward. The advantage of answer i is its reward
+minus the group mean,
+Ai =r i − 1G ∑︁Gj=1 rj,(1)
+and the clipped policy-gradient loss of
+Dr. GRPO (Liu et al., 2025) with a KL penalty
+to the base model updates LoRA adapters (Hu
+et al., 2022) of rank 16 on all attention and MLP
+projections. Each model trains for one epoch
+3</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Shared Start Two Ways to Post-Train One Evaluation Protocol
+Base model θ0
+weights as released
+Qwen2.5-0.5B-Instruct
+Qwen3-0.6B · Qwen3.5-0.8B
+Qwen3.5-4B · Gemma-3-270M
+Training split
+official, per task</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>GSM8K · MATH
+BoolQ · ARC-Challenge
+GRPO  gradient updates from rewarded samples
+WSP  an LLM agent edits the weights
+G samples
+per question
+r = 2 / 0
+Reward
+strict grader
+Ai = ri − mean
+group baseline
++
+LoRA update
+one epoch
+Codex agent
+reads weights
+Forward calls
+budget of 50
+Edit a few rows
+no gradients
+Edit + script
+or empty edit
+sandbox
+1) Same prompt, greedy, held-out sets
+… floor.
+&lt;answer&gt;
+18
+strict
+no final answer
+lenient
+last answer: 18
+2) Format-content split (FCS)
+θ0
+S
+U
+θ
+S
+L = S + U
+ΔS = ΔL + (U0 − U)
+→ →
+lenient gain recovered
+Figure 2: GRPO and WSP post-train the same base model on the same training split, and one protocol evaluates all
+three models.
+on the training split, and the adapter of the last
+step is evaluated. We use this recipe because it
+is the standard reinforcement learning baseline
+for reasoning in small models and because it
+draws on the same training split </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>as the WSP agent.
+Appendix A lists all settings.
+WSP.We follow the language-model experiment
+of the original WSP study (Takehi et al., 2026) but
+decode greedily in non-thinking mode with per-task
+token limits; in its sampled thinking-mode setting,
+93% of base Qwen3.5-0.8B answers on MATH-
+500 ran to the 32,768-token limit. An agent, Codex
+CLI (OpenAI, 2025) with the gpt-6-astra model
+at high reasoning effort, runs in a sandbox with a
+CPU Python environment and read access to the
+base weights, the official training split as a practice
+set, and the evaluation protocol and grader code.
+Following prior WSP work (Takehi et al., 2026; Hu
+et al., 2026), the agent can run the model through
+at most 50 forward calls. Ageneratecall answers
+up to 512 practice questions under the evaluation
+protocol and returns the answers with their grades;
+areadcall returns activations and next-token </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>prob-
+abilities for up to 1,024 texts. The agent is not al-
+lowed to compute gradients, fit parameters to data,
+run the network itself, or automate a search over
+candidate edits. It delivers an edit file, a script that
+rebuilds the edit from the base weights, and notes
+with its evidence. In five of the 20 primary sessions,
+no candidate edit passes the decision rule that the
+agent fixed before its final test on unused prac-
+tice questions; in these cases, it delivers an empty
+edit, which leaves the base model unchanged (Ap-
+pendix D). The operator sends only two predefined
+messages: one starts the session, and the other asks
+System prompt (template)
+{task requirement} Show your reasoning, then
+use this format:
+&lt;reasoning&gt;
+Your reasoning
+&lt;/reasoning&gt;
+&lt;answer&gt;
+Your final answer only
+&lt;/answer&gt;
+Figure 3: All benchmarks share this system prompt
+except for the {task requirement} (Appendix </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Every model answers every held-out question once,
+zero-shot, with greedy decoding in bf16, batches of
+64 left-padded prompts, and a per-task token limit.
+The system prompt asks for reasoning followed by
+a final answer in tags (Figure 3).
+Graders.Thestrictgrader extracts a single fi-
+nal answer from each response. Inside the answer
+tags, it accepts only the bare answer that the system
+prompt requires, such as one option letter for ARC-
+Challenge (Figure 3). If it finds no final answer, or
+only a contradictory or hedged one, the response
+counts as unparsed and wrong. Thelenientgrader
+keeps the strict verdict for parsed responses and
+grades an unparsed one on the last answer it men-
+tions. Theparse rateis the share of responses from
+which the strict grader extracts an answer. Ap-
+pendix C lists the accepted answer forms and the
+matching rules of each benchmark. Two models
+are compared with </blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the exact McNemar test (Mc-
+4
+Strict accuracy Lenient accuracy Parse rate
+Benchmark Base GRPO WSP Base GRPO WSP Base GRPO WSP
+Qwen2.5-0.5B-Instruct
+GSM8K 36.6945.4136.69 ◦ 38.8245.6438.82 ◦ 83.6295.9183.62 ◦
+MATH 25.0431.9225.04 ◦ 26.2832.1626.28 ◦ 91.9094.7891.90 ◦
+BoolQ 25.3270.4656.97 41.0170.4657.37 47.8099.9798.90
+ARC-Challenge 32.76 36.2641.8140.36 44.2846.2578.24 81.5788.57
+Qwen3-0.6B
+GSM8K 42.3063.4652.39 53.6863.6854.36 75.2898.4194.01
+MATH 40.2851.7045.62 46.4452.1046.74 80.8294.6293.68
+BoolQ 46.6776.3070.06 61.1376.3071.47 67.1399.9798.17
+ARC-Challenge 39.1661.4360.92 58.9661.6061.26 67.0699.4097.27
+Qwen3.5-0.8B
+GSM8K 57.0962.4757.09 ◦ 57.6263.8457.62 ◦ 90.3086.0590.30 ◦
+MATH 40.8447.5840.84 ◦ 41.7248.6441.72 ◦ 68.6066.4668.60 ◦
+BoolQ 76.3381.0776.33 ◦ 76.3681.2876.36 ◦ 99.6699.2499.66 ◦
+ARC-Challenge 59.90 70.9072.9573.21 72.7074.6677.73 92.1592.92
+Qwen3.5-4B
+GSM8K </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>91.4392.1991.96 91.9692.4292.27 96.6697.1997.04
+MATH 77.8882.0881.24 78.4082.6281.74 85.0688.5287.72
+BoolQ 86.6189.3386.97 87.3489.6387.77 98.2998.7898.29
+ARC-Challenge 91.81 91.3892.1593.09 92.7593.1795.14 94.8095.99
+Gemma-3-270M
+GSM8K 4.7813.346.60 6.5214.409.93 70.3679.6864.29
+MATH 3.306.584.64 7.789.587.52 37.1046.7644.48
+BoolQ 14.3762.1761.74 34.2862.1761.80 34.22100.0099.30
+ARC-Challenge 8.5325.3423.98 11.6025.5124.91 34.0494.8888.99
+Table 1: GRPO significantly raises held-out strict accuracy (%) in 18 of the 20 settings and WSP in 12. Bold marks
+the best model and ◦ an empty WSP edit.
+Nemar, 1947) on the questions that exactly one of
+them answers correctly.</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Strict accuracy can rise for two reasons: the model
+answers more questions correctly, or more of its
+correct answers can be parsed. The Format-Content
+Split (FCS) separates the two by splitting any strict
+accuracy gain exactly into a lenient gain, which
+reflects answer content, and recovered answers,
+which reflect answer format.
+Formally, for question i and model θ, let
+pi, si, li ∈ {0,1}indicate that the answer is parsed,
+strictly correct, and leniently correct. The lenient
+grader agrees with the strict grader on parsed an-
+swers and the strict grader marks every unparsed
+answer wrong, so si =p i li. Write S(θ) and L(θ)
+for the strict and lenient accuracy on n questions
+and
+U(θ) = 1n ∑︁ni=1(1−p i)l i (2)
+for the share of correct but unparsed answers.
+Proposition 1(Format-content split).For every
+model, S(θ) =L(θ)−U(θ) . For a post-trained
+modelθand its base modelθ 0,
+S(θ)−S(θ 0) </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>=L(θ)−L(θ 0)⏞ ⏟⏟ ⏞
+lenient gain
++U(θ 0)−U(θ)⏞ ⏟⏟ ⏞
+recovered answers
+,
+(3)
+henceS(θ)−S(θ 0)≤L(θ)−L(θ 0) +U(θ 0).
+Proof. From si =p ili we get li −s i = (1−p i)l i;
+averaging over the n questions gives L−S=U .
+Subtracting this identity for θ0 from that for θ gives
+Equation (3);U(θ)≥0gives the bound.
+The recovered-answers term captures the net
+gain in correct answers that become gradable,
+whereas the lenient gain reflects changes in an-
+swer content. If an edit leaves lenient accuracy
+unchanged, its strict gain cannot exceedU(θ 0). We
+also restrict the held-out set to questions with a
+parsed base answer. On this subset, strict and le-
+nient grading agree for the base model, so any strict
+gain requires changing an answer rather than recov-
+ering an unparsed one.
+5</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Benchmarks.To evaluate reasoning across di-
+verse domains and answer formats, we use four
+standard benchmarks: GSM8K for grade-school
+math word problems (Cobbe et al., 2021), MATH
+for competition-level mathematics (Hendrycks
+et al., 2021), BoolQ for yes/no reading compre-
+hension (Clark et al., 2019), and ARC-Challenge
+for multiple-choice science reasoning (Clark et al.,
+2018). We evaluate on the full test sets of
+GSM8K (1,319 questions), MATH (5,000), and
+ARC-Challenge (1,172), as well as the full BoolQ
+validation set (3,270), as its test labels are hidden.
+Models and methods.We use five base
+models: Qwen2.5-0.5B-Instruct (Qwen et al.,
+2024), Qwen3-0.6B (Yang et al., 2025), Qwen3.5-
+0.8B (Qwen Team, 2026a), Qwen3.5-4B (Qwen
+Team, 2026b), and the instruction-tuned Gemma-
+3-270M (Gemma Team, 2025); we write Qwen2.5,
+Qwen3, and Qwen3.5 for the three small Qwen
+models. Qwen3 and both </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Qwen3.5 models run
+in non-thinking mode. Our GRPO baseline uses
+TRL (von Werra et al., 2020) to train rank-16 LoRA
+adapters with one seed and fixed per-benchmark hy-
+perparameters across all models; full settings and
+seed stability are detailed in Appendix A. For WSP,
+we run one primary session per model and bench-
+mark, with repeated sessions analyzed in RQ5.
+Evaluation.We report strict accuracy, lenient ac-
+curacy, and parse rate (Section 3.2) on the full
+held-out sets, along with paired exact McNemar p-
+values (p &lt;0.05 for significance) and paired 95%
+confidence intervals. Within each setting, the base,
+GRPO, and WSP models share identical prompts,
+decoding, batch composition, and graders, making
+all comparisons paired by question.</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We report the held-out performance of GRPO and
+WSP for all 20 settings in Table 1 (paired tests in
+Table 7), with the corresponding compute costs
+detailed in Table 6 (Appendix B). ❶ GRPO sig-
+nificantly improves 18 of 20 settings versus 12
+5
+10
+15
+20
+0 5 10
+0
+5
+10
+empty edit
+U(θ0)
+GSM8K
+4
+8
+12
+0 4 8
+0
+4
+8
+MATH
+10
+20
+30 40
+0 10 20 30
+0
+10
+20
+30
+BoolQ
+10 20
+0 10 20
+0
+10
+20
+ARC-Challenge
+Lenient gain (pp)
+Recovered answers (pp)
+Qwen2.5 Qwen3 Qwen3.5 GRPO WSP equal ΔS
+Figure 4: On the small Qwen models, WSP delivers
+a non-empty edit only where many base answers are
+correct but unparsed. Each arrow splits a strict gain into
+a lenient gain and recovered answers; dashed lines mark
+equal strict gains∆S(pp).
+for WSP, and WSP outperforms GRPO in only
+one.GRPO significantly raises strict accuracy over
+the base model by 2.7 to 47.8 points; the two
+exceptions are GSM8K and ARC-Challenge </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>on
+Qwen3.5-4B, where the base model already an-
+swers more than 91% correctly. The WSP agent
+delivers an empty edit for GSM8K and MATH on
+Qwen2.5 and for GSM8K, MATH, and BoolQ on
+Qwen3.5, as its candidate edits do not significantly
+beat the base model on fresh practice questions (Ap-
+pendix D). GRPO is significantly ahead of WSP in
+13 settings, including all nine small-Qwen settings
+outside ARC-Challenge, where it leads by 4.7 to
+13.5 points. WSP is significantly ahead only on
+Qwen2.5 ARC-Challenge (41.8% vs. 36.3%), and
+the remaining six comparisons are not significant.
+❷ WSP offers no consistent cost advantage
+over GRPO.Summed across the four benchmarks
+for each small Qwen model, GRPO uses 26.2 to</blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>WSP forward calls (4.3 to 11.8 GPU hours). The
+agent, however, reads 78.4M to 152.2M tokens
+per base model, over 99% of them cached. At list
+prices, GRPO costs $70 to $236 per base model
+and WSP costs $111 to $217; WSP is cheaper only
+on Qwen3.5, whose GRPO runs take the longest.
+6
+−5 0 5 10 15
+Strict accuracy change (pp)
+Qwen2.5 GSM8K
+Qwen2.5 MATH
+Qwen2.5 BoolQ
+Qwen2.5 ARC-Challenge
+Qwen3 GSM8K
+Qwen3 MATH
+Qwen3 BoolQ
+Qwen3 ARC-Challenge
+Qwen3.5 GSM8K
+Qwen3.5 MATH
+Qwen3.5 BoolQ
+Qwen3.5 ARC-Challenge
+empty edit
+empty edit
+empty edit
+empty edit
+empty edit GRPO
+WSP
+Figure 5: On questions with a parsed base answer,
+GRPO significantly improves all nine small-Qwen set-
+tings outside ARC-Challenge, and WSP none.</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Figure 4 decomposes the strict accuracy gains of
+the small Qwen models using FCS, and Figure 5
+isolates questions with a parsed base answer (all
+models in Table 8, examples in Figure 10). In
+Figure 4, each arrow starts at the base model; its
+horizontal component is the lenient gain, and its
+vertical component is the recovered answers. The
+two sum to the strict gain ∆S=S(θ)−S(θ 0), so
+all points on the same dashed diagonal have the
+same strict gain.
+❶ WSP gains come from questions with an
+unparsed base answer, whereas GRPO also im-
+proves answer content.In Figure 4, the WSP
+arrows for Qwen3 GSM8K, MATH, and ARC-
+Challenge, as well as Qwen3.5 ARC-Challenge,
+point almost straight up: lenient gains are at most
+2.3 points and not significant, while recovered an-
+swers account for 5.0 to 19.5 points. On BoolQ
+and Qwen2.5 ARC-Challenge, WSP also raises
+lenient accuracy by 5.9 to 16.4 points, </blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Component ablation.One or two embedding
+rows carry most of each WSP gain. For each
+of the six non-empty small-Qwen edits that com-
+bine multiple components (Table 11), we evaluate
+partial variants computed directly from the base
+weights (Table 2; Appendix E). In every edit, a
+single component scaling one or two embedding
+rows retains 57% to 99% of the full strict gain;
+for example, the end-of-turn row alone accounts
+for 23.06 of the 23.39 points on Qwen3 BoolQ.
+The number of changed weights does not predict
+7
+Component Strict gain (pp)
+Setting Rows Weights Full Comp. Share
+Qwen2.5 BoolQ&lt;,&lt;/1,792+31.65 +29.8594%
+Qwen2.5 ARC-CTo896+9.04 +8.1190%
+Qwen3 MATH&lt;1,024+5.34 +3.6468%
+Qwen3 BoolQ End-of-turn 1,024+23.39 +23.0699%
+Qwen3 ARC-C&lt;/1,024+21.76 +18.6085%
+Qwen3.5 ARC-C End-of-turn 1,024+13.05 +7.4257%
+Table 2: A single component of one or two embedding
+rows keeps 57%–99% (Share) of the </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>mainly through recovered
+answers, changing lenient accuracy by −1.19 to
++2.82 points while raising strict accuracy by up to
+20.65 points.
+Training-free baselines.Constrained decoding re-
+produces WSP&#x27;s gains without modifying weights.
+Under the same protocol, we evaluate four training-
+free baselines on each small Qwen model (Figure 6;
+Appendix F): shifting the end-of-turn logit by +1
+or −1, adding format instructions to the system
+prompt, and applying constrained decoding, which
+lets the model reason freely before restricting its fi-
+nal answer to valid labels, a number, or the required
+answer structure. Across the seven settings with
+many correct but unparsed answers, constrained de-
+coding lies within −1.22 to +2.73 points of WSP,
+exceeds WSP in five of them, and never differs sig-
+nificantly from it. The other three baselines trail
+WSP in all seven settings.</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We compare practice and held-out gains within
+each task (Appendix D) and evaluate every small-
+Qwen GRPO adapter and non-empty WSP edit on
+the other three benchmarks (Figure 7).
+❶ WSP edits generalize within their task but
+transfer across tasks less reliably than GRPO
+adapters.For the seven non-empty small-Qwen
+edits, the agent&#x27;s measurements on practice ques-
+tions predict held-out gains within a few points; for
+example, the Qwen3 GSM8K edit gains 11.1 points
+on 2,560 practice questions and 10.1 points on the
+test set. Across benchmarks, GRPO adapters sig-
+nificantly raise strict accuracy in 17 of 36 transfers
+and lower it in 3 (all when Qwen2.5 adapters are
+evaluated on BoolQ), whereas WSP edits raise it
+in 5 of 21 transfers and lower it in 6. Under the
+lenient grader, GRPO achieves 13 significant gains
+and 1 loss, versus 3 gains and 5 losses for WSP.
+❷ WSP edits transfer through the </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The main conclusions hold across repeated WSP
+sessions and do not depend on how the held-
+out questions are batched. Adding two more
+sessions to each of the 12 small-Qwen settings
+yields 36 independent WSP sessions in total (Fig-
+ure 8; Appendix F). In the seven settings with
+U(θ 0)≥6.16% , 20 of 21 sessions significantly
+raise strict accuracy; in the other five, 11 of 15
+sessions deliver an empty edit. All 27 sessions
+outside ARC-Challenge trail GRPO.
+Because bf16 greedy decoding can vary with
+which prompts share a batch, we also re-evaluate
+the small-Qwen base, GRPO, and non-empty WSP
+models after shuffling the held-out questions (Ap-
+pendix E). Strict accuracy shifts by at most 1.88
+points, and only one of the 31 models differs sig-
+8</blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The comparison covers base models with 0.27B to
+4B parameters and four benchmarks whose answers
+can be graded automatically. WSP is represented
+by one agent (Codex CLI with gpt-6-astra) at
+the 50-call budget of prior WSP studies (Takehi
+et al., 2026; Hu et al., 2026), and GRPO by one
+LoRA recipe per benchmark. The agent model is
+proprietary, so a session cannot be replayed token
+for token; every delivered edit, however, comes
+with a script that rebuilds it byte-identically from
+the public base weights. We release our code and
+prompts.</blockquote></details></li><li><strong>Contribution clarity — page 15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>from the base, GRPO, and non-empty
+WSP models: ten per setting, five of which the lenient grader marks correct. An LLM judge (Claude Opus
+5.5), shown only the question, the gold answer, and the response, identified the answer each response
+settles on while ignoring the required format; values from intermediate steps or checks do not count, and
+a response without a conclusion counts as wrong. The judge agrees with the lenient verdict on 158 of the
+200 answers (Cohen&#x27;s κ= 0.58 ): 39 of 40 on Qwen3, 37 of 40 on Qwen2.5, 34 of 40 on Gemma-3-270M,
+27 of 40 on Qwen3.5, and 21 of 40 on Qwen3.5-4B. Of the 42 disagreements, 34 are answers cut off at the
+token limit, where the last value mentioned need not be the model&#x27;s conclusion, and 28 are answers that
+the lenient grader credits and the judge does not. The strict-accuracy comparisons and the parsed-subset
+test do not use the lenient grader.
+15</blockquote></details></li><li><strong>Contribution clarity — page 24</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>76.33 ◦ 76.33◦ 76.33◦ 0 / 0 / 0
+ARC-Challenge 13.31 59.90 70.90 72.95 ∗ 68.86∗ 70.48∗ 3,671,402 / 29,371,392 / 5,886
+Table 17: Repeated WSP sessions confirm the main results in strict accuracy (%). Session 1 is the primary session;
+◦ marks an empty edit and ∗ marksp &lt;0.05against the base model.
+Benchmark Base End-of-turn−1End-of-turn+1Prompt Constrained WSP GRPOpvs. WSP
+Qwen2.5-0.5B-Instruct
+GSM8K 36.69 37.38 ∗ 36.01∗ 37.76 31.92 ∗ 36.69 45.41 –
+MATH 25.04 25.12 24.70 ∗ 25.60 20.20 ∗ 25.04 31.92 –
+BoolQ 25.32 27.16 ∗ 24.13∗ 45.99∗ 57.34∗ 56.97 70.46 0.57
+ARC-Challenge 32.76 32.34 33.28 34.22 44.54 ∗ 41.81 36.26 0.066
+Qwen3-0.6B
+GSM8K 42.30 42.99 ∗ 41.85∗ 2.58∗ 52.54∗ 52.39 63.46 0.95
+MATH 40.28 39.72 ∗ 40.60∗ 9.88∗ 44.40∗ 45.62 51.70 0.052
+BoolQ 46.67 46.97 ∗ 46.42∗ 46.91 69.88 ∗ 70.06 76.30 0.77
+ARC-Challenge 39.16 39.16 39.08 56.74 ∗ 62.03∗ 60.92 61.43 0.34
+Qwen3.5-0.8B
+GSM8K 57.09 </blockquote></details></li><li><strong>Contribution clarity — page 24</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>57.24 53.90 ∗ 57.09 58.45 57.09 62.47 –
+MATH 40.84 40.84 40.30 ∗ 41.44 37.38 ∗ 40.84 47.58 –
+BoolQ 76.33 76.33 76.27 76.18 76.97 76.33 81.07 –
+ARC-Challenge 59.90 66.13 ∗ 41.21∗ 66.13∗ 74.83∗ 72.95 70.90 0.13
+Table 18: Training-free baselines are evaluated in strict accuracy (%); ∗ marks p &lt;0.05 against the base model, and
+the last column tests constrained decoding against non-empty WSP edits.
+24</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -98,7 +688,7 @@
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Provenance</p>
-            <ul><li>Metadata sources: arxiv, huggingface</li><li>Latest revision / source update: 2026-12-16</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-17 10:53:55</li><li>Last seen by Paper Scout: 2026-12-22 04:10:52</li></ul>
+            <ul><li>Metadata sources: arxiv, huggingface</li><li>Latest revision / source update: 2026-12-16</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-17 10:53:55</li><li>Last seen by Paper Scout: 2026-12-23 04:10:08</li></ul>
             <ul><li>arXiv: 2612.25872</li><li>arXiv IDs: 2612.25872</li><li>Hugging Face Daily Papers IDs: 2612.25872</li></ul>
           </section>
           <section class="detail-panel">

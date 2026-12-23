@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Assessment inconclusive</p>
           <h1>PeerCoT: Structured Multi-Agent Chain-of-Thought Collaboration for Error Localization in LLM Reasoning</h1>
           <p class="hero-copy">Isha Chaturvedi, Rhys Llewellyn-Jones, Sage Rain Schaffer</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,140 @@
             <p>Large Language Model (LLM) agents exhibit emergent reasoning abilities through debate, critique, and self-reflection. However, most multi-agent systems only exchange final outputs between agents, which limits transparency and hinders the ability to diagnose and improve reasoning processes. PeerCoT introduces a struc...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Assessment inconclusive</h2>
+      <p>PeerCoT provides an interesting framework for investigating process-level critiques in multi-agent reasoning; however, the empirical results consistently show degraded or flat task accuracy relative to single-agent and uncoordinated baselines, very low error localization rates (7-11%), and reliance on an unspecified future model (&#x27;GPT-5&#x27;) for transparency evaluation without human calibration or complete prompt specifications. Given the negative-to-neutral utility across primary benchmarks and evaluation uncertainties, the evidence is insufficient to justify promotion.</p>
+      <p>The authors acknowledge high computational costs due to multiple prompting stages and the lack of human evaluation for reasoning clarity. They also present stage-wise error tracking showing the merger agent corrupts correct chains.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-23T04:48:37.745822+00:00.</p>
+        <p>Coverage: 33694 of 33694 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Large Language Model (LLM) agents exhibit emergent reasoning abilities through
+debate, critique, and self-reflection. However, most multi-agent systems only ex-
+change final outputs between agents, which limits transparency and hinders the
+ability to diagnose and improve reasoning processes. PeerCoT introduces a struc-
+tured and symmetric Chain-of-Thought (CoT) exchange protocol. In this system,
+peer agents transparently share reasoning traces, provide labeled critiques, and
+perform minimal-edit revisions before aggregation. This structure enables explicit
+measurement of process-level error-type identification, called Error Localization
+Success (ELS), within an agent&#x27;s reasoning.
+We introduce and releaseAQUA-RAT-Corrupted1 andGSM8K-Corrupted 2, struc-
+tured benchmarks synthetically designed to evaluate error localization and correc-
+tion in multi-agent reasoning. PeerCoT achieves 64.1% </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>fine-tuning), which collectively enhance the flexibility and interpretability of the reasoning
+process. PeerCoT instantiates three personas: an Expert Agent (low temperature, 0.3) who emphasizes
+precision and step-by-step logic; a Curious Student (high temperature, 0.9) who explores hypothesis
+diversity; and a Merger Agent (low temperature, 0.3) who consolidates revised traces. Revised
+traces are consolidated here, balancing rigor and exploration to enable transparency while countering
+single-agent bias.
+PeerCoT critiques are step-level, with minimal edits, and labeled by error type. To maintain stability
+and interpretability, critiques are limited to minimal edits. The merging model preserves full CoT
+visibility, allowing reviewers to trace how evidence flows through critique, revision, and synthesis.
+PeerCoT targets reasoning tasks where intermediate steps matter (arithmetic, </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Implementation.We implement PeerCoT via prompting with GPT-3.5-Turbo. Each agent: (i)
+independently generates a CoT; (ii) critiques the peer&#x27;s CoT with four labeled errors (E1-E4) and
+brief justification, with redundant or conflicting critiques filtered to reduce noise; (iii) revises its CoT
+using actionable points and revalidates the reasoning chain to ensure coherence; (iv) and normalizes
+the revised output to participate in aggregation, yielding the final answerA∗, with all the intermediate
+traces logged. These implementation steps are designed to reduce noise and maintain consistency.</blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We use the following four metrics to evaluate a response from PeerCoT and the baselines.
+•Accuracy
+The percentage of final correct answers within each 2000-question benchmark.
+5
+ICLR 2026 Workshop on Logical Reasoning of Large Language Models
+•Improvement Rate (IR)
+The percentage of cases where both initial agents fA and fB are incorrect, but the merged
+outputA ∗ is correct.
+IR= #(fAandfB wrong, andA ∗ correct)#(fAandfB wrong) ×100
+•Error Localization Success (ELS)
+The percentage of critiques on incorrect CoTs where the peer critique correctly identifies
+the error.
+ELS= #(critiques correctly identifying the error)#(critiques on incorrect CoTs) ×100
+•Transparency Score (TS)
+GPT-5 OpenAI (2025) rates the clarity and traceability of the model&#x27;s Chain-of-Thought
+(CoT) on a 1–5 Likert scale (Likert (1932)). A higher score indicates more explicit, inter-
+pretable reasoning with well-structured </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>All methods are implemented using ChatGPT-3.5-Turbo and evaluated across the four metrics
+applicable to each configuration. Performance summaries for PeerCoT, its baselines, and ablation
+variants on the AQUA-RAT benchmark are presented in Table 2, while results on the GSM8K
+benchmark are reported in Table 3. For the purpose of this study, we consider Improvement Rate (IR)
+and Error Localization Success (ELS) as secondary metrics.
+Accuracy.PeerCoT demonstrates competitive accuracy across both the AQUA-RAT-Corrupted
+and GSM8K-Corrupted benchmarks (Table 2, Table 3). On AQUA-RAT-Corrupted, PeerCoT attains
+64.10%, surpassing Solo CoT (62.45%) but slightly below Multi-Agent Debate (64.85%) and One-
+Way Reflection (65.20%). Among the ablations, PeerCoT exceeds the Single-Turn No History variant
+(62.70%) but is marginally outperformed by No CoT Sharing (67.10%), One-Way Sharing (65.50%),
+and </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Shared
+One-way reflection 65.20±1.07 – – 2.40/5.0 1.05±0.23 One-way sharing Partial
+A1: No CoT Sharing 67.10±1.05 3.17±0.39 – 2.66/5.0 0.2±0.10 None (agents independent) None
+A2: One-Way Sharing 65.50±1.06 26.15±0.98 – 2.72/5.0 0.65±0.18 Asymmetric (one shares, other observes) Partial
+A3: No Critique (Just CoT Visibility) 64.10±1.07 30.84±1.03 – 2.76/5.0 0.30±0.12 None (no feedback, visibility only) Shared
+A4: Single-Turn (No History) 62.70±1.08 25.54±0.98 9.07±0.64 2.00/5.0 0.45±0.15 One-round exchange, no iteration Symmetric
+PeerCoT 64.10±1.07 30.43±1.03 11.18±0.70 3.54/5.0 0.3±0.12 Bidirectional with critique Full
+Table 3: Results across baselines and the full PEERCOT model on a 2000-question benchmark for the
+GSM8K-Corrupted. IR = Improvement Rate. ELS = Error Localization Success. TS = Transparency
+Score. MS = Misread Percentage
+Model Accuracy(%) IR(%) ELS(%) TS MS% Sharing </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Mechanism Visibility
+Solo CoT 57.25±1.11 – – 4.24/5.0 9.40±0.65 None None
+Multi-agent debate 56.00±1.11 7.76±0.60 – 4.11/5.0 1.45±0.27 Bidirectional (no critique) Shared
+One-way reflection 51.20±1.12 – – 3.98/5.0 0.95±0.22 One-way sharing Partial
+A1: No CoT Sharing 52.30±1.12 4.35±0.46 – 3.98/5.0 0.95±0.22 None (agents independent) None
+A2: One-Way Sharing 54.95±1.11 8.76±0.63 – 4.13/5.0 3.80±0.43 Asymmetric (one shares, other observes) Partial
+A3: No Critique (Just CoT Visibility) 57.90±1.10 8.79±0.63 – 4.17/5.0 1.40±0.26 None (no feedback, visibility only) Shared
+A4: Single-Turn (No History) 48.55±1.12 6.30±0.54 6.45±0.55 4.11/5.0 3.65±0.42 One-round exchange, no iteration Symmetric
+PeerCoT 53.15±1.12 10.49±0.69 7.41±0.59 4.21/5.0 1.50±0.27 Bidirectional with critique Full
+Secondary metrics.Secondary metrics provide a more detailed view of PeerCoT&#x27;s reasoning
+performance beyond </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Discussion.While PeerCoT does not always exceed baseline models in raw accuracy, this outcome
+reflects a design trade-off rather than a limitation. The PeerCoT framework naturally integrates
+both corrective and disruptive peer interventions, where agents can make wrong answers right
+and right answers wrong. This is PeerCoT&#x27;s central strength: it enables us to observe the process
+and identify how and why errors arise. PeerCoT transforms LLM logic chains into traceable and
+interpretable reasoning steps, revealing why models succeed or fail. For instance, Table 4 shows that
+PeerCoT&#x27;s merger agent introduces more corruptions than improvements, illustrating the inherent
+tension between aggregation and reasoning precision.
+Conclusion.This paper introduces PeerCoT, a structured collaborative reasoning protocol for
+large language models (LLMs) in which two agents independently generate </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>revision B: 5,
+merger: 13
+Base 3: One-Way Reflectionrevision A: 110, merger: 1 revision A: 112
+A1: No CoT Sharingmerger: 149 merger: 3
+A2: One-Way Sharingrevision B: 48, merger: 222 revision B: 37, merger: 10
+A3: No Critiquerevision A: 46, revision B: 71,
+merger: 137
+revision A: 29, revision B: 30,
+merger: 3
+A4: Single-Turnrevision A: 71, revision B: 37,
+merger: 214
+revision A: 11, revision B: 14,
+merger: 9
+PeerCoTrevision A: 79, revision B: 31,
+merger: 203
+revision A: 33, revision B: 33,
+merger: 12
+PeerCoT achieves competitive accuracy while maintaining strong and competitive interpretability. On
+AQUA-RAT-Corrupted, PeerCoT attains 64.1% accuracy—higher than Solo CoT (62.5%) but slightly
+below Multi-Agent Debate and One-Way Reflection. This demonstrates that structured bidirectional
+critique can achieve comparable performance to debate frameworks, without unconstrained multi-
+turn </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>While PeerCoT demonstrates strong performance and interpretability benefits, several limitations
+remain. First, the multi-agent structure inherently increases computational cost. Each task requires
+multiple model invocations, distinct prompting stages, and aggregation, resulting in longer processing
+times compared to single-agent reasoning. Second, the transparency scores are evaluated using a
+GPT-5 as a proxy for human judgment. Although this provides a consistent and scalable metric, it
+cannot fully capture human nuances in assessing reasoning clarity. Achieving the most accurate
+interpretability assessments would require human evaluation of all responses, which is currently
+impractical at scale.
+In future work, we plan to expand evaluation using a larger portion of our synthetic error datasets,
+allowing a more comprehensive analysis of PeerCoT&#x27;s robustness across reasoning error </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>for the measurement of attitudes.Archives of Psychology, 22(140), 1–55,
+1932.
+Wang Ling, Dani Yogatama, Chris Dyer, and Phil Blunsom. Program induction by rationale genera-
+tion: Learning to solve and explain algebraic word problems. InProceedings of the 55th Annual
+Meeting of the Association for Computational Linguistics (Volume 1: Long Papers), pp. 158–167,
+2017.
+Ryan Lowe, Yi Wu, Aviv Tamar, Jean Harb, Pieter Abbeel, and Igor Mordatch. Multi-agent actor-critic
+for mixed cooperative-competitive environments. InAdvances in Neural Information Processing
+Systems 30 (NeurIPS), 2017.
+Aman Madaan, Niket Tandon, et al. Self-refine: Iterative refinement with self-feedback.arXiv
+preprint arXiv:2303.17651, 2023.
+OpenAI. Gpt-4o. https://openai.com/, 2024. Large language model accessed via OpenAI
+API.
+OpenAI. Gpt-5 technical overview. https://openai.com/research/gpt-5, 2025. Model
+used for </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +206,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>
@@ -98,7 +222,7 @@
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Provenance</p>
-            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-12-20</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-22 04:09:21</li><li>Last seen by Paper Scout: 2026-12-22 04:12:22</li></ul>
+            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-12-20</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-22 04:09:21</li><li>Last seen by Paper Scout: 2026-12-23 04:19:38</li></ul>
             <ul><li>arXiv: 2612.32906</li><li>arXiv IDs: 2612.32906</li></ul>
           </section>
           <section class="detail-panel">

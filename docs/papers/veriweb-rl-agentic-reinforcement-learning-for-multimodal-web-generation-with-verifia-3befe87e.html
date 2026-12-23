@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>VeriWeb-RL: Agentic Reinforcement Learning for Multimodal Web Generation with Verifiable Rewards</h1>
           <p class="hero-copy">Xingjian Tao, Yifan Song, Yiwei Wang, Yujun Cai, Xinghua Qu, Jing Tang</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,302 @@
             <p>Multimodal web generation is inherently an agentic task that requires models to coordinate structure, visual design, and diverse media elements. While reinforcement learning offers a promising way to improve such agents beyond supervised imitation, its effectiveness depends on the quality of the reward signals. Exis...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The paper presents a clear, well-formulated RL framework addressing the inefficiency and variance of VLM-as-a-judge approaches in web design. The experiments clearly demonstrate empirical gains on established public benchmarks without degrading baseline code capabilities, supported by complete ablations and reproducible formulations.</p>
+      <p>The verifiable reward functions focus strictly on structural geometry and pixel-level balance rather than semantic harmony or rich media generation fidelity, relying on external asset generation models (Wan) during post-hoc evaluation.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-23T04:50:20.032986+00:00.</p>
+        <p>Coverage: 54405 of 54405 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Multimodal web generation is inherently an agentic task that requires models to coordinate
+structure, visual design, and diverse media elements. While reinforcement learning offers
+a promising way to improve such agents beyond supervised imitation, its effectiveness
+depends on the quality of the reward signals. Existing approaches often rely on costly
+VLM-based judgments, which can be noisy, difficult to reproduce, and inefficient for large-
+scale online optimization. Simple handcrafted rules, in turn, provide only limited feedback
+on visual quality. We proposeVeriWeb-RL, an agentic reinforcement learning framework
+for multimodal web generation with verifiable rewards.VeriWeb-RLcombines browser-
+grounded geometry with screenshot-level visual structure to compute deterministic rewards
+for a fixed rendered page and scoring configuration, without a VLM reward judge. A shared
+final-page </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>reward jointly optimizes planning and HTML generation through GRPO. Experi-
+ments on MM-WebGen-Bench show improvements over the Qwen3.5-9B base model across
+all six evaluated dimensions, with reward ablations supporting the complementary roles of
+geometry and screenshot feedback. Supplementary evaluation on WebGen-Bench shows
+no observed degradation in the base model&#x27;s general webpage-generation capabilities.
+Keywords:Multimedia authoring, multimodal webpage generation, reinforcement learning, verifiable
+rewards.</blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>extend
+over long scrolling surfaces, and combine text, interactive components, images, videos, and charts whose
+visual relationships are not fully described by source code alone. Designing effective verifiable rewards
+for agentic web generation therefore requires connecting structured browser information with the visual
+organization of the rendered page.
+We introduceVeriWeb-RL, an agentic reinforcement learning framework that trains a multimodal webpage
+generator from design briefs without reference plans or webpages. Given a brief, the Planner specifies
+the layout and required media. The Writer uses both the brief and the plan to produce HTML/CSS, with
+placeholders for images, videos, and charts during training. We render the page in a browser and use
+element geometry to detect unintended overlaps, overflow, and insufficient clearance from page edges. We
+also measure how far the </blockquote></details></li><li><strong>Contribution clarity — pages 2–3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>elements&#x27; weighted centroid lies from the center of the page. Even when the
+centroid is near the center, however, a broad area of similar color can occupy much of one side. To capture
+this distinction, we group neighboring screenshot patches of similar color and compare how much of the
+largest connected region falls in the left and right halves of the page. Both the geometry and screenshot
+rewards can be recomputed from the same rendering under fixed scoring rules, without invoking a VLM
+judge.
+Preprint : Under Review
+We train the Planner and Writer as two stages of a shared policy using Group Relative Policy Optimization
+(GRPO). For each brief, we sample several plans and their corresponding implementations. We score each
+final page once by combining the two rewards, then compare its score with those of the other pages
+generated for the same brief. The resulting advantage applies to the </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>generated tokens of both the plan and
+its HTML/CSS implementation. We weight the stages equally so that the longer Writer response does not
+dominate the update. The Planner thus learns from the page its plan leads to, without a separate score for
+the plan itself. To test whether this feedback improves completed webpages, we replace the placeholders
+with generated assets and evaluate on MM-WebGen-Bench.VeriWeb-RLimproves on Qwen3.5-9B (Qwen
+Team, 2026) across all six benchmark metrics, and removing either reward lowers the average score. A
+supplementary evaluation on WebGen-Bench shows no decline in functionality, aesthetic alignment, or
+rendering reliability relative to the base model.
+Our contributions are summarized as follows:</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>3.1VeriWeb-RLOverview
+Limitations of VLM Judges.VLM judges can assess overall webpage quality, but using them in online
+agentic RL has two limitations. First, their scores rely on model-based judgments rather than explicit checks
+of observable defects, making the feedback difficult to verify independently or trace to specific layout
+errors. Second, scoring every sampled trajectory requires repeated VLM inference on rendered screenshots,
+adding computational cost and latency to the training loop. These limitations motivateVeriWeb-RL, which
+computes rewards from browser geometry and screenshot-level visual structure using explicit geometric
+calculations and pixel operations. Given the same rendered page and scoring configuration, each score
+can be recomputed and traced to measurable properties without invoking an external VLM judge. This
+provides low-cost, verifiable feedback for policy </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>optimization, while broader semantic and aesthetic quality
+is assessed separately through benchmark evaluation.
+Method Overview.Given a multimodal webpage-generation instruction x, our goal is to optimize a
+web-generation agentπθ to produce an executable, content-complete, and visually well-structured webpage.
+The agent generates a sequence of actionsτ= (a 1,...,a T ), resulting in an executable webpageHτ with
+its HTML/CSS structure and associated multimodal assets. Because many visual defects become apparent
+only after rendering, source-code evaluation alone cannot provide sufficient feedback on visual quality.
+In our implementation, a trajectory consists of a Planner stage that generates a JSON plan describing the
+page layout and required assets, followed by a Writer stage that generates HTML/CSS conditioned on the
+instruction and the plan. Both stages use the same policy. During RL, </blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>image, video, and chart regions are
+represented by placeholders, so the training loop optimizes their placement and surrounding structure
+without invoking asset-generation models. These placeholders are replaced with generated assets for
+multimodal evaluation.
+To evaluate the visual outcome of each trajectory,VeriWeb-RLderives verifiable feedback directly from the
+rendered webpage, as shown in Figure 2. Each generated webpage is rendered in a browser environment,
+from which we obtain browser-grounded structural information Bτ and the corresponding full-page
+screenshotIτ :
+Preprint : Under Review
+E(Hτ)→(B τ,Iτ).(1)
+These two observations provide complementary feedback at different levels. The browser state captures
+element-level geometric properties, while the rendered screenshot reflects the global visual organization of
+the page. Accordingly, we define the overall verifiable reward </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>as
+Rveri(τ) =λ bRbrowser(Bτ) +λ vRvisual(Iτ),(2)
+where Rbrowser evaluates browser-grounded layout structure and Rvisual captures complementary
+screenshot-level visual structure. Both signals are computed from observable properties of the rendered
+webpage without requiring an external VLM judge during training.
+We integrate Rveri into Group Relative Policy Optimization (GRPO). For each instruction, we sample
+multiple generation trajectories from the current policy and render the resulting webpages in the browser
+environment. Their verifiable rewards are then used to compute group-relative advantages and update the
+web-generation agent. In this way,VeriWeb-RLoptimizes generation behavior according to the visual
+outcomes of the generated webpages.</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Inspired by AeSlides (Pan et al., 2026), we capture element-level layout quality by extracting visually
+meaningful DOM elements from the rendered webpage together with their bounding boxes, semantic
+categories, and hierarchical relations. The extracted elements are flattened and deduplicated, and their
+coordinates are normalized by the width and full height of the rendered page. This representation captures
+the browser&#x27;s actual spatial arrangement, including content below the initial viewport, rather than relying
+on HTML nesting alone. We derive three complementary rewards from this representation.
+Collision Reward.We distinguish three types of geometric failure: unintended pairwise overlap, child
+elements escaping their parent containers, and content overflowing the page. Pairwise overlap is assessed
+using DOM relationships, element categories, and text glyph boxes, so legitimate </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>containment or background
+layering need not be treated as a collision. The overlap penalty is normalized by the total area of the scored
+elements, while the escape term accounts for all eligible children, not only those that violate containment.
+The three penalties are combined and mapped to a bounded reward through a decreasing smooth function,
+giving lower scores to more severe collisions.
+Boundary Reward.This term measures whether foreground content, such as text, controls, and cards,
+maintains sufficient clearance from page edges. We compare horizontal and vertical clearances with safety
+margins defined relative to the page dimensions, average the resulting shortfalls, and weight them by
+element category. Intentional full-bleed regions are excluded by the boundary rules. Unlike the overflow
+term, which detects content extending beyond the page, this reward also discourages content </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>that remains
+inside the page but is placed too close to an edge.
+Balance Reward.We summarize the spatial distribution of DOM elements using an area- and category-
+weighted centroid. For elementj with normalized center cj, areaaj, and category weightωj, the centroid
+is
+C=
+∑︁
+jajωjcj∑︁
+jajωj
+.(3)
+An elliptical distance from the page center measures horizontal and vertical imbalance with different
+tolerances. Small offsets are tolerated, while larger displacements reduce the reward smoothly. We combine
+scores from the original element-weighting scheme and a media-aware variant that treats image, video, and
+chart placeholders as visual assets and ignores their explanatory text. This allows planned media regions to
+contribute to geometric balance before their contents are generated.
+When all three components are available, the browser-grounded reward is</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The browser-grounded rewards above detect overlap and boundary violations and assess balance through an
+area- and category-weighted centroid. However, this geometric summary does not capture the connectivity
+of similarly colored regions in the rendered page. A page can satisfy the geometric checks and have a
+centered centroid while its largest connected visual region is concentrated on one side. Bounding boxes
+and element categories alone do not describe this appearance-level asymmetry. We therefore introduce
+a screenshot-level reward that measures the spatial imbalance of the dominant connected visual region,
+complementing the DOM-based checks with directly verifiable feedback from rendered pixels.
+Our design is inspired by the UI connected graph introduced in ShowUI (Lin et al., 2024), which groups
+visually similar neighboring regions in a screenshot to identify redundant visual </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>tokens. We adapt and
+extend this idea for webpage layout optimization. Instead of using the graph for token selection, we treat
+its connected components as a structural representation of the rendered webpage and derive a verifiable
+reward from their spatial distribution.
+Given the rendered screenshotIτ , we construct a UI graph by partitioning the image into local visual nodes
+and connecting neighboring nodes with similar visual features. These features are normalized RGB patch
+vectors, so graph construction uses pixel operations rather than a learned visual encoder. We then identify
+the largest connected component, which represents the dominant continuous visual region of the page. Let
+N be the total number of graph nodes, and letNL andNR count the nodes of this component in the left
+and right halves of the screenshot. Its whole-image coverage fractions arefL =N L/N andfR =N R/N.
+We </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>measure its structural asymmetry as
+Pvisual =|f L−f R|.(5)
+Unlike the original UI graph formulation, which identifies redundant visual regions for efficient token
+processing, our formulation explicitly models thespatial distributionof the dominant visual structure.
+Moreover, coverage is normalized with respect to the entire screenshot rather than the connected component
+itself, jointly accounting for the dominant region&#x27;s size and asymmetry. We defineRvisual =−P visual and
+useλb = 1 andλv = 0.5, yieldingRveri =R browser−0.5P visual for successfully evaluated pages. Invalid
+plans, empty HTML, or rendering and scoring failures receive a reward of−1.
+Together, the browser-grounded and screenshot-level rewards provide complementary geometric and
+appearance-based feedback, allowingVeriWeb-RLto capture structural asymmetries that DOM geometry
+alone does not fully characterize.</blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We use the proposed verifiable rewards as the optimization signal for agentic reinforcement learning. Given
+an instructionx, we sample a group of complete generation trajectories{τi}Gi=1 from the current policy,
+whereτi = (pi,hi) pairs a Planner response with its Writer response. The final HTML is rendered and
+scored once per trajectory to obtainRveri(τi). The rewards are normalized within each group to obtain the
+relative advantage
+Preprint : Under Review
+Ai = Rveri(τi)−µ RσR +ϵ ,(6)
+whereµR andσR denote the mean and sample standard deviation of theG trajectory rewards, andϵ&gt;0
+ensures numerical stability. The same reward and advantage are assigned to both stages of a trajectory;
+representing the two stages as separate training rows does not create additional samples for computing
+group statistics.
+For stages∈{P,W} , letrsi,t be the ratio of the current policy&#x27;s probability to the old </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>policy&#x27;s probability
+for generated tokent, conditioned on the stage input and preceding tokens. The Writer input includes the
+sampled plan, but only generated response tokens contribute to the policy loss. The clipped token loss is
+ℓsi,t =−min (︂rsi,tAi,clip(rsi,t,1−ϵ low,1 +ϵ high)Ai)︂.(7)
+We useϵlow = 0.2 andϵhigh = 0.3. For negative advantages, dual clipping replaces this token loss by
+min(ℓsi,t,−3Ai). We average the resulting losses within each response before averaging across trajectories.
+WithT si denoting the number of generated tokens, the stage losses and overall objective are
+Ls = 1G G∑︂i=1 1Tsi T si∑︂t=1ℓsi,t,
+LGRPO = 0.5LP + 0.5LW +βL KL.
+(8)
+HereLKL is the response-normalized KL penalty against the frozen base policy. Equal stage weights
+prevent the longer Writer response from dominating solely through its token count. KL regularization is
+added to the loss rather than </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>subtracted from the shared trajectory reward. Thus, both planning and HTML
+generation are updated using the quality of the same final page.
+Unlike approaches that rely on VLM-based aesthetic judgments during training,VeriWeb-RLobtains its
+optimization signal directly from observable properties of the rendered environment. With fixed rendering
+and scoring settings, this provides reproducible layout feedback without repeated inference by an external
+reward judge.</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Benchmarks.We use a primary benchmark for multimodal quality and a supplementary benchmark for
+capability preservation.MM-WebGen-Bench(Li et al., 2026) 1 is our primary benchmark for multimodal
+webpage generation. Its released test split contains 120 curated design prompts spanning 11 scene categories
+and 11 visual styles, with multimodal compositions covering 8 image types, 4 video types, and 17 chart
+types. The benchmark evaluates both complete webpages and individual assets, making it suitable for
+examining whether improved layout quality is accompanied by coherent images, videos, and charts.
+WebGen-Bench(Lu et al., 2025b) 2 evaluates the generation of interactive and functional websites from
+scratch. Its test split contains 101 website-generation instructions and 647 associated UI test cases, spanning
+categories such as content presentation, user interaction, and data management. We </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>0.00 0.23 0.23
+Qwen2.5-Coder-32B-Instruct 0.08 0.02 0.85 0.48 0.02 0.31 0.29
+Qwen3-Coder-30B-A3B-Instruct 0.12 0.07 0.71 0.15 0.00 0.32 0.23
+Qwen2.5-72B-Instruct 0.07 0.03 0.83 0.31 0.05 0.30 0.26
+Multimodal Web Agents
+Qwen2.5-Coder-7B-Instruct 0.00 0.00 0.75 0.30 0.31 0.21 0.26
+Qwen2.5-72B-Instruct 0.15 0.08 0.86 0.48 0.54 0.36 0.41
+Qwen3-8B 0.03 0.02 0.81 0.25 0.34 0.25 0.28
+Qwen3-32B 0.13 0.04 0.89 0.52 0.65 0.40 0.44
+Qwen3-30B-A3B-Thinking-2507 0.13 0.08 0.90 0.460.73 0.410.45
+Qwen3-Coder-30B-A3B-Instruct 0.24 0.10 0.89 0.45 0.44 0.35 0.41
+Qwen3.5-9B 0.24 0.08 0.92 0.57 0.52 0.34 0.45
+VeriWeb-RL 0.32+32.59% 0.16+100.00% 0.93+0.65% 0.59+3.11% 0.55+4.51% 0.39+13.55% 0.49+9.35%
+evaluation to check whetherVeriWeb-RLpreserves the base model&#x27;s webpage functionality, aesthetic
+alignment, and rendering reliability after RL training.
+Training Data.Our training data consist of web-generation </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>scenarios synthesized by GPT-5.6-Terra.
+Each example contains only a scenario description, which serves as the agent&#x27;s input instruction; no
+reference answers, solution plans, or reference webpage implementations are included. During RL training,
+the policy generates its own trajectories and webpage implementations conditioned on these scenarios
+and receives verifiable rewards from the rendered outputs. Thus, the scenarios define the tasks, while the
+rendering environment provides feedback for policy optimization.
+Policy and Training Configuration.The Planner and Writer share a policy initialized from Qwen3.5-
+9B (Qwen Team, 2026). We train LoRA adapters with rank 64 and scaling parameter 128 using AdamW at a
+learning rate of 10−6. Each instruction yieldsG= 4 complete trajectories, sampled with temperature 0.9
+and top-p= 0.95 . The KL coefficient isβ= 0.01 . The full method and both </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>reward ablations are evaluated
+after 1,100 optimizer steps. To compute rewards, we render the generated HTML with media placeholders
+in Chromium using a 1440×900 viewport and score the full page. External resource requests are blocked
+and animations are frozen to reduce rendering variability.
+Multimodal Asset Generation.For multimodal evaluation, we complete the webpages using image
+assets from Wan2.1-T2V-14B and video assets from Wan2.2-T2V-A14B, conditioned on the agent&#x27;s asset
+descriptions. Wan2.2-T2V-A14B (Wan et al., 2025) uses noise-specialized experts for text-to-video generation.
+These external asset generators remain fixed during GRPO training. Asset synthesis is separate from the
+online training loop, which computes rewards from rendered pages containing placeholders without
+invoking either Wan model or an external reward judge.
+Evaluation Metrics.On MM-WebGen-Bench, we report </blockquote></details></li><li><strong>Contribution clarity — pages 8–9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the normalized layout, style, aesthetics, image,
+video, and chart scores, together with their arithmetic mean (Li et al., 2026). On WebGen-Bench, we report
+Preprint : Under Review
+Functional Success Rate (FSR), Aesthetic Alignment Score (AAS), and Valid Render Ratio (VRR) (Jiang
+et al., 2026a). FSR and VRR are expressed as percentages. Higher values indicate better performance for all
+reported metrics. These benchmark metrics are used for final evaluation, not as training rewards. Green
+subscripts in Table 1 show relative improvements over Qwen3.5-9B, calculated from the unrounded scores.</blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 2:Supplementary evaluation of base-model capability preser-
+vation on WebGen-Bench. FSR and VRR are percentages. Higher is
+better for all metrics, and bold marks the best displayed value in
+each column.
+Model FSR (%) AAS VRR (%)
+Proprietary models
+GPT-5 46.53 3.34 90.43
+GPT-4.1 43.91 3.78 82.09
+o3 42.86 3.55 81.08
+o4-mini 27.29 3.31 56.52
+GPT-4o 21.60 3.31 85.71
+Claude-Sonnet-4 46.13 3.86 86.05
+Claude-3.7-Sonnet57.723.90 84.00
+Gemini-2.5-Pro 36.31 3.89 83.33
+Open-source models
+DeepSeek-R1 30.25 3.67 42.86
+Qwen2.5-Coder-7B-Instruct 1.59 2.73 30.56
+Qwen2.5-72B-Instruct 2.54 3.14 8.86
+Qwen3-8B 3.72 2.57 12.50
+Qwen3-32B 18.69 3.39 59.42
+Qwen3-30B-A3B-Thinking-2507 9.30 2.60 23.81
+Qwen3-Coder-30B-A3B-Instruct 6.06 2.90 32.81
+WebGen-R1-7B 29.21 3.94 95.89
+Our evaluations
+Qwen3.5-9B 25.04 3.84 99.01
+VeriWeb-RL 25.50 4.09 100.00
+Main Results on MM-WebGen-Bench.
+Table 1 </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>comparesVeriWeb-RLwith open-source
+models in code-only and multimodal agent
+settings. The code-only results are taken from
+Li et al. (2026). All models in the Multimodal Web
+Agents group invoke tools and follow the same
+evaluation protocol asVeriWeb-RL.VeriWeb-RL
+achieves the highest average score of 0.49 and
+leads in layout, style, aesthetics, and image quality.
+It improves all six metrics over Qwen3.5-9B,
+with the largest gains in layout and style. Although
+Qwen3-30B-A3B-Thinking-2507 obtains higher
+video and chart scores,VeriWeb-RLachieves
+a higher average across the six dimensions.
+Capability Preservation
+on WebGen-Bench.Table 2 examines whether
+the multimodal improvements come at the expense
+of the base model&#x27;s general webpage-generation
+capabilities. Results reported by Jiang
+et al. (2026a) provide additional context, while the
+key comparison is betweenVeriWeb-RLand its
+base </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 3 compares three training runs: DOM geometry alone, screenshot feedback alone, and both rewards
+together. None uses a VLM judge during training; the scores come from evaluating completed webpages on
+MM-WebGen-Bench. With geometry alone, layout (0.24) and style (0.08) match Qwen3.5-9B without RL to
+two decimal places. Even when the weighted centroid of the elements lies at the page center, the largest
+connected region of similar color can lie mostly on one side. Adding the screenshot reward, which
+measures this left–right imbalance, raises layout to 0.32 and style to 0.16.
+With screenshot feedback alone, style improves over the base model, but layout does not. Even if the
+dominant region is evenly distributed, text can still overflow its card or two controls can overlap. The DOM
+term checks both defects directly. With both rewards,VeriWeb-RLaverages 0.49 across the six </blockquote></details></li><li><strong>Contribution clarity — pages 9–10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>metrics,
+compared with 0.45 for geometry alone and 0.46 for screenshot feedback alone. Image, video, and chart
+scores are also highest with both rewards. The clearest gains are in layout and style; the aesthetics scores
+of all three trained models round to 0.93.
+Preprint : Under Review
+Table 3:Reward ablations on MM-WebGen-Bench, including Qwen3.5-9B without RL. The screenshot and geometry terms
+denote the visual imbalance penalty and DOM-based layout reward, respectively. A vg. is the mean of the six metrics,
+computed before rounding. Higher is better; bold marks the best displayed value in each column, including ties.
+Model / variantLayout Style Aesthetics Image Video ChartAvg.
+Qwen3.5-9B 0.24 0.08 0.92 0.57 0.52 0.34 0.45
+VeriWeb-RLw/o screenshot term 0.24 0.08 0.93 0.56 0.53 0.38 0.45
+VeriWeb-RLw/o geometry term 0.23 0.13 0.93 0.58 0.54 0.38 0.46
+VeriWeb-RL 0.32 0.16 0.93 0.59 0.55 </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +368,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

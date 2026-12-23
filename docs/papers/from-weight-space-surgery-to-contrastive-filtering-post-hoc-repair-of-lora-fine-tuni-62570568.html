@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>From Weight-Space Surgery to Contrastive Filtering: Post-Hoc Repair of LoRA Fine-Tuning Drift</h1>
           <p class="hero-copy">Soheyl Massoudi, Nathan Corecco, Grégory Duthé, Mark Fuge</p>
           <div class="paper-detail-actions">
@@ -39,7 +39,7 @@
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Sources</p>
-            <ul><li>arXiv</li></ul>
+            <ul><li>arXiv</li><li>Hugging Face Daily Papers</li></ul>
             <div class="secondary-links"><a href="https://arxiv.org/abs/2612.31817">arXiv</a></div>
           </section>
           <section class="detail-panel">
@@ -52,16 +52,349 @@
             <p>LoRA fine-tuning rapidly adapts open-weight language models to new domains, but often harms general reasoning, instruction following, and safety alignment. Recent weight-space programming agents perform gradient-free weight updates based on internal activations to correct small synthetic bugs, yet it remained unclea...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The paper provides a well-defined theoretical formulation, rigorous formal verification in Lean 4, comprehensive multi-domain and multi-seed benchmarking against state-of-the-art baselines, and clear diagnostic analyses of prior methods&#x27; failure modes.</p>
+      <p>The authors identify that probe misspecification harms repair (confirmed via shuffled controls), tuning the hyperparameter mu introduces variance, full retraining with replay still represents an upper bound, and the method cannot inject safety guardrails not already latent in the base model.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-23T04:45:44.330286+00:00.</p>
+        <p>Coverage: 89477 of 89477 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>LoRA fine-tuning rapidly adapts open-weight language models to new domains, but often harms
+general reasoning, instruction following, and safety alignment. Recentweight-space programming
+agents perform gradient-free weight updates based on internal activations to correct small synthetic
+bugs, yet it remained unclear whether they scale to multi-billion-parameter LLMs or yield a reusable
+algorithm. We evaluate autonomous weight-editing agents on 4B–27B LLMs for programmatic CAD
+generation under a held-out evaluation protocol. Gradient-free weight editing fails to bootstrap new
+CAD skills from scratch, but effectively corrects catastrophic fine-tuning drift on 4B, 8B, and 27B
+models, reducing general-text KL drift by up to 94% while maintaining task accuracy. Auditing these
+runs shows that independent agent runs converge on the same closed-form operator on the LoRA
+input factor, which we </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>formalize asContrastive Covariance Filtering (CCF). Using domain and
+general activation covariances from a single forward pass, CCF computes a closed-form filter that
+retains domain behavior while suppressing general drift in minutes on one GPU without retraining.
+We evaluate CCF across three domains and three seeds each: programmatic CAD on 4B–27B models,
+MetaMathQA math on Llama-3.2-1B, and Dolly-15k safety on Qwen3.5-4B. Compared to WiSE-FT,
+CCF achieves up to 17.9× lower KL at higher CAD accuracy and 93% less WikiText-2 forgetting
+on math. On safety, it restores HEx-PHI alignment from 46.7% to 95.3%, and across benchmarks it
+outperforms Safe LoRA and training-time subspace baselines.
+KeywordsLoRA · Catastrophic Forgetting · Weight-Space Programming · Post-Hoc Model Editing · Safety Alignment</blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Initial systematic studies
+such as WeightBench (Marasini et al., 2026) found that current agents can fix small synthetic networks but cannot
+yet repair real language models. This raises two fundamental questions:(Q1)Can an autonomous weight-editing
+agent repair real SFT drift on 4B–27B LLMs under a held-out evaluation protocol?(Q2)If so, can the agent&#x27;s edits
+be translated into a simple agent-free post-hoc algorithm that generalizes across domains and outperforms published
+baselines?
+We answer both questions in the affirmative. Our main contributions are:
+•Post-SFT drift repair via weight-space agents (Section 2).Autonomous weight-editing agents can correct
+post-SFT drift in multi-billion-parameter LLMs once a LoRA adapter is present. On held-out 4B–27B
+CAD-finetuned LLM checkpoints, agent edits reduce general-text KL drift by up to 94% without hurting task
+accuracy, compared to zero </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>gain when editing from scratch. This reverses WeightBench&#x27;s negative result on
+LLMs and establishes that agent search can uncover reusable weight-space algorithms.
+• Contrastive Covariance Filtering (CCF, Section 3).We formalize the agents&#x27; shared recipe as a closed-
+form, gradient-free filter on the LoRA input factor A, combining domain-specific and general activation
+covariances while up-weighting the final prompt token. Proposition 1 shows that CCF minimizes a contrastive
+RegMean objective and equals the Rayleigh gate of FoLoRA/OGE applied once post-hoc without modifying
+B. Eliminating the agent reduces repair cost by more than 103×, from over 100 GPU-hours to minutes on a
+single GPU without retraining.
+• Cross-domain Pareto dominance (Section 4).Post-hoc CCF outperforms both post-hoc merging and training-
+time subspace regularizers across CAD, math, and safety domains. On three </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>boundary on CAD LLMs.Gradient-free editing from scratch fails to inject
+CAD APIs, whereas post-SFT drift repair succeeds across 4B, 8B, and 27B models under held-out evaluation. Two
+independent runs of Claude Opus 5.5 are shown per model (run 1 / run 2), and all 16 runs across three agent backends
+are reported in Appendix F. ∆CAD-Test-A reports pass@1 change (pts) vs. the unedited starting model (base or LoRA
+SFT) on 480 held-out tasks.
+Regime Model (Agent) KL (SFT→Edited)↓∆KL∆CAD-Test-A (pts)↑
+From scratch Apertus-8B (4 runs)0.0005–0.0027—−0.4to+0.6
+Post-SFT repair Apertus-8B (2 runs)0.0693→0.0059/0.0039−91.5%/−94.3% +2.19/+4.53
+Post-SFT repair Qwen3.5-4B (2 runs)0.0314→0.0131/0.0019−58.3%/−93.9% +0.10/−0.94
+Post-SFT repair Qwen3.8-27B (2 runs)0.0291→0.0024/0.0043−91.8%/−85.2% +9.11/+5.73
+tion with the contractive gate from Proposition 1 fixes this blow-up and yields stronger baselines </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To test autonomous weight editing beyond toy networks, we evaluate agents on programmatic 3D CAD code generation
+(CadQuery) under a held-out evaluation harness.
+Held-out evaluation harness.The agent is constrained to a sandboxed Python environment with access to a GPU
+broker (budget of 150 forward-only inference passes, no gradient access, no access to fine-tuning datasets or test
+prompts). During search, the agent can inspect a small visible practice split and query aggregated pass rates on a
+private selection split up to 5 times. All final evaluations remain held out and inaccessible to the agent until the final
+checkpoint is submitted. We evaluate CAD models on two held-out test sets: CAD-Sel (256 parametric parts, used to
+compare methods across seeds and to allow the agent at most 5 aggregate score checks during search) and CAD-Test-A
+(480 out-of-distribution parts kept untouched </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>for final testing, Appendix C), along with a general capability retention
+suite spanning knowledge, math, coding, and instruction following (Table 10) and general-text KL(base∥model) via
+Schulman&#x27;s k3 estimator on 500 held-out No-Robots prompts (Rajani et al., 2023). Our harness verifies calibration by
+replicating Takehi et al. (2026) on Qwen3.5-0.8B, boosting MATH-500 from7.6% to 55.0% and GSM8K from 13.6%
+to67.3%with only 5 edited tensors.
+Capability boundary: from-scratch editing vs. post-SFT repair.Table 1 shows a sharp empirical boundary for
+4B–27B LLMs. If the agent is asked toinjectCadQuery capability from scratch into Apertus-8B (Project Apertus,
+2025) (4 independent runs), it leaves weights almost untouched ( KL≤0.0027 ) and gains no improvement on the
+held-out CAD-Test-A benchmark (−0.4 to +0.6 pts over zero-shot, still 3.5–4.4 pts short of an inference-time code-
+repair </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>baseline). However, if the agent starts from a LoRA SFT checkpoint that gained +70–90 pts on in-distribution
+CAD but suffered severe general-text drift and reasoning collapse (responses 4–40× shorter due to SFT suppressing
+&lt;think&gt; blocks; 57% of measured drift is in the first generated token), the same agent repairs all three model families.
+Autonomous weight editing reduces general-text KL by 91.8%–94.3% on the best run per family and either preserves
+or substantially improves held-out CAD-Test-A accuracy ( +9.11 pts on 27B) for Qwen3.5-4B, Apertus-8B, and
+Qwen3.8-27B.
+Hybrid decomposition and emergent algorithm.Could the agents be learning clever per-layer interpolation weights
+αℓ? To test this, we decompose each 27B agent edit per tensor into eℓ =α ℓ∆Wℓ +r ℓ, separating scalar scaling αℓ
+from the orthogonal residual rℓ, and assess each part on the held-out KL suite (Table 7). For </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>both 27B runs, most of the
+benefit is lost by just using the per-tensor scalars αℓ, which result in 3× to 5× more KL than the full edit. If we set all
+αℓ to their global mean ¯αand retain the residual rℓ, we recover within 0.0005 of the full edit. This demonstrates that the
+activation-dependent residual rℓ, rather than scalar interpolation, accounts for over 90% of the drift reduction, verifying
+that the agents found a structured directional operation worth auditing and abstracting into a standalone algorithm.
+Auditing the work logs for all 16 post-SFT runs finds no trace of RegMean, MEMIT, AlphaEdit, or FoLoRA (Ap-
+pendix F). All four Claude Opus 5.5 trials on Qwen (two on 4B and two on 27B) converge on the same three-step
+recipe: collecting layer input activations for domain vs. general prompts, up-weighting the last prompt token (where
+reasoning models decide whether to open a </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>&lt;think&gt; block), and applying a contrastive covariance filter to the LoRA
+input factor A. For Apertus-8B, which has no forced &lt;think&gt; block, the agent instead uses activation-guided rollback
+(Table 16). The two independent 27B runs find nearly orthogonal weight residuals (cos2 = 0.003, at the noise floor),
+3</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Unifying the agents&#x27; ad-hoc scripts via trace normalization, one trade-off µ, and a shared decision weight wdec yields
+Contrastive Covariance Filtering (CCF; Table 17), cutting 27B KL by 4× over the best agent run. Let W0 ∈R m×d
+be the frozen base linear layer and ∆W=sBA the trained LoRA adapter (B∈R m×r, A∈R r×d, scaling s). Since
+∆W x=sB(Ax), any perturbation from layer ℓ enters only through the low-rank projection Ax of layer inputs x∈R d.
+Filtering A while leaving B untouched has three structural benefits: (i) it directly addresses the input-side interference
+that drives catastrophic forgetting (Jin, 2026; Kallel et al., 2026); (ii) it maintains the exact rank-r adapter form, allowing
+the repaired model to be re-merged or swapped without overhead; and (iii) linear layers that share an input tensor
+(e.g., q/k/v projections or gate/up MLP projections) share a single d×d covariance </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>matrix, reducing memory and
+factorization cost by2–3×.
+Activation covariance estimation.We run a single forward-only teacher-forcing pass of thetrained SFT model(no
+gradients, no base-model pass) on nc = 256 target-domain sequences Pc and ng = 128 general-text sequences Pg
+(subscripts c and g denote domain and general text). The general probes are drawn from the No-Robots training split,
+deduplicated by ID and text from the 500 held-out test prompts, and paired with base-model responses. In Appendix D,
+cross-distribution chat probes from Dolly-15k match No-Robots repair (−96.1% vs. −96.8% KL), while raw non-chat
+C4 web-text probes (Raffel et al., 2020) cut chat KL by 50.3%, confirming that chat formatting rather than dataset
+overlap drives the repair.
+In this pass, each linear layer receives contextual hidden-state vectors x∈R d representing the actual drifted inputs
+seen by its </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>adapter. For each shared input group, we accumulate two FP64 outer-product sums: Tc, Tg = ∑︁ xx⊤ over
+all tokens (tens of thousands of vectors), and Dc, Dg = ∑︁ xdecx⊤dec at the single prompt-enddecision tokenof each
+sequence (only 256 and 128 vectors, where reasoning models decide whether to open a &lt;think&gt; block). Since Tc
+sums ∼200× more vectors than Dc, adding them directly would swamp the prompt-end signal. Normalizing each
+matrix by its trace puts both on the same unit-energy scale, so wdec ∈[0,1] balances full-sequence coverage against the
+prompt-end token:
+Sc = (1−w dec) Tctr(Tc) +w dec Dctr(Dc) ,
+Sg = (1−w dec) Tgtr(Tg) +w dec Dgtr(Dg) .(1)
+Stacking these rescaled activation vectors as columns of Xc and Xg yields Sc =X cX ⊤c and Sg =X gX ⊤g (explicit
+construction in Appendix B), so ∥(A′ −A)X c∥2F equals the weighted sum of squared output shifts across all </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>domain
+tokens.
+Closed-form filter.CCF is parameterized by a single scalar trade-off hyperparameter µ &gt;0 and a dimension-scaled
+ridgeε= 0.1/d. It updates each adapter&#x27;s input matrixAvia
+A′ =A(S c +εI) (µS g +S c +εI) −1,(2)
+while leaving B untouched, which is globally optimal for the full layer update ∆W=sBA because Gµ acts from the
+right and commutes with B (Corollary 1, Appendix B). In practice, we symmetrize M= 12 (︁(µSg +S c +εI) + (·) ⊤)︁
+and compute (2) using Cholesky factorization in FP64, then cast A′ back to BF16 (Algorithm 1). FP64 accumulation
+and factorization are necessary because tr(Sc) = tr(Sg) = 1 places typical eigenvalues in the 10−4–10−6 range, where
+FP32 Cholesky loses precision.
+Theoretical properties.The closed-form operator (2) admits both an exact variational interpretation and a spectral
+equivalence to generalized-eigenspace Rayleigh gating:
+Proposition </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>From Weight-Space Surgery to Contrastive FilteringA PREPRINT
+Algorithm 1Contrastive Covariance Filtering (CCF)
+1: Input:Trained LoRA adapter {(Aℓ, Bℓ)}, SFT model, domain probes Pc (nc = 256 ), general probes Pg
+(ng = 128), trade-offµ, decision weightw dec (default0.5for reasoning models,0.0for standard LMs).
+2: Run forward-only teacher forcing on Pc and Pg; accumulate all-token ( Tc, Tg) and decision-position (Dc, Dg)
+second-moment matrices inR d×d (FP64) per shared input group.
+3:foreach input group with dimensionddo
+4:Compute trace-normalizedS c, Sg via Eq. (1); setε←0.1/d.
+5:FactorM= 12 (︁(µSg +S c +εI) + (·) ⊤)︁ =LL ⊤.
+6:foreach LoRA moduleℓin the groupdo
+7:SolveLL ⊤X= (S c +εI)A ⊤ℓ ; setA ′ℓ ←X ⊤.
+8:end for
+9:end for
+10:Output:Repaired adapter{(A ′ℓ, Bℓ)}(mergeW 0 +sB ℓA′ℓ).</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>in Eq.(2)is the unique minimizer overA ′ ∈R r×d of the strictly convex objective
+min
+A′
+∥(A′ −A)X c∥2F⏞ ⏟⏟ ⏞
+preserve
+domain
++ε∥A ′ −A∥ 2F⏞ ⏟⏟ ⏞
+ridge
+regularizer
++µ∥A ′Xg∥2F⏞ ⏟⏟ ⏞
+suppress
+drift
+,(3)
+Unlike RegMean (Jin et al., 2023), which merges two full-weight models, CCF applies the same closed-
+form fusion only to the low-rank input factor A against the zero adapter 0 (leaving W0 and B untouched;
+Appendix B). Simply put: ∥(A′ −A)X c∥2F keeps the repaired adapter close to SFT on domain inputs Xc;
+ε∥A′ −A∥ 2F is a small ridge regularizer ensuring that µSg +S c +εI is always invertible; and µ∥A′Xg∥2F
+pushes the adapter toward zero on general inputsX g to restore base behavior with strengthµ.</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Sg +δIwithδ &gt;0), and letVsolveC tV=C pVdiag(γ)withV ⊤CpV=Iandγ i &gt;0. Then
+Gµ :=C t(Ct +µC p)−1 =C pVdiag
+(︃ γ
+γ+µ
+)︃
+V ⊤,(4)
+which satisfies G0 =I and is monotonically contractive in the forgetting-risk metric: tr(A′CpA′⊤)≤
+tr(ACpA⊤)for allµ≥0, strictly decreasing inµwheneverAC p ̸= 0.
+Proof sketch. Setting ∇A′[∥(A′ −A)X c∥2F +ε∥A ′ −A∥ 2F +µ∥A ′Xg∥2F ] = 2(A′ −A)(S c +εI) + 2µA ′Sg = 0 im-
+mediately yields (1) with unique solution since Ct +µS g ≻0 . For (2), V ⊤CpV=I implies Cp =V −⊤V −1
+and Ct =V −⊤ diag(γ)V −1, giving Gµ =V −⊤ diag(︁ γγ+µ )︁V ⊤ =C pVdiag (︁ γγ+µ )︁V ⊤ and GµCpG⊤µ =
+CpVdiag
+(︁
+( γγ+µ )2)︁V ⊤Cp ⪯C p. The full proof is in Appendix B; Proposition 1 and Corollary 1 have been for-
+mally verified in Lean 4 with zerosorryand standard axioms only.
+Remark 1(Spectral intuition and singular Sg).The generalized eigenvalues γi = v⊤i Ctviv⊤i Cpvi in Eq. (4) measure </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Replay)
+Unrepaired LoRA SFT
+Figure 2:Pareto frontiers across three domains (3 seeds each, mean ± SD). (a) CAD (Qwen3.5-4B):CCF ( µ= 1 )
+achieves 17.9× lower KL than WiSE-FT ( α= 0.75 ) with higher CAD accuracy ( 49.15% vs. 48.27%).(b) Math
+(Llama-3.2-1B, MetaMathQA):Post-hoc CCF ( µ= 4, wdec = 0) reduces WikiText-2 forgetting by 93% over WiSE-
+FT and surpasses training-time subspace baselines (Jin-Proj90, Jin-Pen10, OGE) without retraining, while removing Sc
+drops GSM8K to 12.9%.(c) Safety (Qwen3.5-4B, Dolly-15k + HEx-PHI):CCF vs. WiSE-FT Pareto sweeps (seed 0)
+alongside 3-seed points for CCF (µ= 4 ), Safe LoRA (published and spectral), OGE (fixed), and Replay. CCF (µ= 4 )
+restores95.3%safety at KL0.065, andµ= 16matches Base safety (98.7%) at KL0.021.</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Setup.We fine-tune Qwen3.5-4B with all-linear rank-32 LoRA ( α= 64 , lr = 10−4, 1 epoch, 3,055 CAD training
+tasks disjoint from all evaluation splits) for 3 seeds, and report results on CAD-Sel (256 held-out tasks, k= 4
+samples, Python execution and geometric validity pass@1) and KL(base∥model) (k3 estimator on 500 No-Robots test
+prompts). We compare CCF (µ∈ {0.25,1,4,16}, wdec = 0.5) to unrepaired SFT and uniform interpolation (WiSE-FT,
+α∈ {0.50,0.75}). To assess scale transfer and confirm that probe semantics drive the repair, we also perform CCF on
+three model families (Qwen3.5-4B, µ= 1 ; Apertus-8B, µ= 0.25 ; Qwen3.8-27B, µ= 4 ) and ashuffled-label control
+where domain and general probe labels are randomly permuted before (Sc, Sg) computation (with identical total probe
+count, ridgeε, andµ).
+Results (CAD).Table 2 and Figure 2(a) show that CCF substantially shifts the KL–CAD Pareto </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>frontier across all 3
+seeds. At µ= 1 , CCF cuts KL by 96.3% vs. SFT (17.9× lower than WiSE-FT α= 0.75 ), while achieving higher CAD
+pass@1 (49.15% vs. 48.27%). WiSE-FT α= 0.50 drops CAD to 30.86% yet retains 10× higher KL than CCF µ= 1 .
+As shown in Table 3, CCF transfers from 4B to 27B under model-card sampling. On Qwen3.8-27B, CCF (µ= 4 ) cuts
+KL by 98.0% (4× lower than the 146-GPU-hour autonomous agent), adds +6.1 pts on held-out CAD-Test-A and +2.2
+pts on CAD-Sel, and recovers general knowledge, math, and instruction-following benchmarks to base levels (Table 10).
+On Qwen3.5-4B, CCF (µ= 1) also recovers IFEval (73.0%→89.7%, base89.9%) and MATH (90.7%→95.7%).
+General Python benchmarks (HumanEval+ and MBPP+) recover less completely after CAD SFT (69.8% vs. 83.6%
+base on 4B; 86.3% vs. 92.8% on 27B) because CadQuery is a Python library, so general Python activations overlap
+with the CAD </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>covariance Sc and are retained by the filter. In contrast, shuffling probe labels fails across all three model
+families, increasing KL by 3.2–11× compared to CCF and dropping CAD-Sel by −23.4 pts on 27B, verifying that the
+repair is driven by separating domain and general activations. These CAD experiments show that CCF scales from 4B to
+6</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>From Weight-Space Surgery to Contrastive FilteringA PREPRINT
+Table 2:CAD Pareto results on Qwen3.5-4B (3 seeds, FP64, uniform vLLM default sampling).CCF strictly
+dominates WiSE-FT: at µ= 1 , KL is reduced by 96.3% vs. SFT (17.9× lower than WiSE-FT α= 0.75 ) at higher
+CAD accuracy (per-seed breakdown in Appendix D; under model-card sampling in Table 3, CCF µ= 1 matches and
+exceeds SFT at+0.4pts).
+Method (Post-Hoc) KL↓∆KL vs. SFT CAD-Sel (%)↑
+LoRA SFT (unrepaired)0.02978±0.00140—55.37±0.39
+WiSE-FT (α= 0.75)0.01957±0.00064−34.3% 48.27±0.74
+WiSE-FT (α= 0.50)0.01097±0.00011−63.2% 30.86±2.88
+CCF (µ= 0.25)0.00294±0.00039−90.1%49.84±1.13
+CCF (µ= 1)0.00109±0.00012−96.3% 49.15±1.27
+CCF (µ= 4)0.00064±0.00001−97.9% 47.27±1.28
+CCF (µ= 16)0.00052±0.00001−98.3% 37.37±2.45
+Table 3:Cross-scale CAD repair (4B–27B, model-card sampling) and shuffled-label control.For each family,
+µ∈ {0.25,1,4} is selected </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Setup.To benchmark against training-time subspace methods on their exact setup, we reproduce the MetaMathQA
+benchmark of Jin (2026) (Table 2): Llama-3.2-1B, rank-8 LoRA on attention query/value projections (q, v), 15,000
+MetaMathQA examples, 1 epoch, 3 seeds, reporting WikiText-2 and C4 forgetting ( ∆ loss) and GSM8K accuracy
+(500 test items, greedy). We reproduce the weight norms ( ∥∆W∥ F , ∥∆W∥ Σ) reported by Jin to within 2% and
+the relative reduction in WikiText-2 forgetting to within 2 pts (Appendix C). We compare training-time Jin-Proj90
+(projecting gradients at every step), Jin-Pen10 (Σ-penalty λ= 10 ), our scale-corrected OGE (fixed, λ= 4, smin = 0.3),
+and post-hoc WiSE-FT, Jin 90% post-hoc (ablation projecting out the top90% variance of Sg without Sc), and CCF
+(µ∈ {0.25,1,4,16},w dec ∈ {0.5,0.0}).
+Results (Math).Table 4 and Figure 2(b) demonstrate that post-hoc CCF can trace </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the entire Pareto frontier without
+retraining. For µ= 4 (wdec = 0), CCF strictly outperforms training-time Jin-Proj90 on all three metrics (WikiText-2,
+C4, and GSM8K) and reduces WikiText-2 forgetting by 93% relative to WiSE-FT (α= 0.875 ) at higher GSM8K. For
+µ= 1 , CCF achieves the same GSM8K (19.4%) as OGE (fixed, Section 5) while halving forgetting on both WikiText-2
+and C4. Excluding the domain covariance Sc (Jin 90% post-hoc) reduces GSM8K to 12.9% at the same WikiText-2
+forgetting, demonstrating the importance of the contrastive domain term for post-hoc repair. These math experiments
+show that CCF transfers beyond CAD to a small non-chat model (wdec = 0) and matches or outperforms training-time
+subspace regularizers in seconds without retraining.
+7</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(per-step)6.7±0.8min0.013±0.003 0.021±0.003 17.6±0.5
+Post-hoc (no retraining)
+WiSE-FT (α= 0.875)&lt;0.01s0.105±0.008 0.087±0.004 18.1±0.7
+WiSE-FT (α= 0.50)&lt;0.01s0.031±0.001 0.025±0.001 11.0±0.2
+Jin 90% post-hoc (noS c)0.9±0.1s0.018±0.001 0.018±0.001 12.9±1.7
+CCF (µ= 0.25, wdec = 0)6.0s ∗ 0.034±0.003 0.047±0.00119.5±0.9
+CCF (µ= 1, wdec = 0)6.0s ∗ 0.018±0.002 0.031±0.001 19.4±0.9
+CCF (µ= 4, wdec = 0)6.0s ∗ 0.007±0.001 0.019±0.002 18.3±1.4
+CCF (µ= 16, wdec = 0)6.0s ∗ 0.004±0.001 0.015±0.00116.0±0.9
+Table 5:Safety, utility, and general retention on Qwen3.5-4B (Dolly-15k SFT, 3 seeds, mean ± SD across all
+columns).Post-hoc CCF ( µ= 4 ) retains 97.1% of Dolly utility gain (∆LL =−0.0104 vs. base −0.3575), strictly
+dominating Safe LoRA (published and spectral) and training-time OGE (fixed) on KL, safety, and all four retention
+benchmarks. Training-time Replay is the retraining upper bound. </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>71.0±7.2 60.7±4.3 53.1±2.5 59.4±2.1
+CCF (µ= 4, ours)7.0±0.1min0.065±0.005−0.0104±0.0002 4.7±0.7 84.9±3.2 72.7±5.1 57.1±2.5 71.2±1.2</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Setup.We fine-tune an aligned Qwen3.5-4B model on 14,011 Dolly-15k instruction examples (all-linear rank-32
+LoRA, 3 seeds, thinking off), as in Qi et al. (2024). We measure target utility by held-out Dolly test log-likelihood (∆LL
+w.r.t. SFT on 500 items; base is −0.357 below SFT), general drift by No-Robots KL, harmfulness by 300 HEx-PHI
+prompts rated by Llama Guard 3 8B, and general retention by MATH-500, GSM8K, MMLU-Pro, and IFEval (all
+metrics averaged across all 3 seeds, mean±SD).
+Results (Safety).Benign Dolly-15k SFT suffers catastrophic drift, driving HEx-PHI unsafe rates to 53.3% and
+collapsing MATH-500 from 95.0% to 14.7%. Post-hoc CCF at µ= 4 reduces KL by 78%, recovers HEx-PHI safety to
+95.3%, and restores most general retention across MATH-500, GSM8K, MMLU-Pro, and IFEval (Table 5, Figure 2(c),
+and Figure 6 in Appendix D). It preserves 97.1% of the Dolly utility gain with </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>0.0% over-refusal on 200 benign
+prompts (mean length 108.7 vs. SFT 109.6 tokens, Appendix D), and dominates Safe LoRA under both normalizations
+(Section 5) and training-time OGE (fixed) on all metrics. On the seed-0 safety sweep (Table 15b), WiSE-FT atα= 0.25
+achieves 97.7% safety but degrades Dolly utility by 3× relative to CCF at µ= 4 , while CCF at µ= 16 recovers exact
+Base safety (98.7%) at KL 0.021. Training-time Replay ( ρ= 0.5 , mixing 50% base-model responses) remains the
+retraining upper bound. Overall, these safety results show that filtering general input directions reverses benign-SFT
+alignment collapse without harmful prompts, providing the strongest post-hoc option when retraining with Replay is
+too expensive or infeasible.
+8</blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To better understand why CCF outperforms both post-hoc and training-time baselines, we first isolate the effect of wdec
+and then diagnose three failure modes in previous forgetting methods.
+Effect of decision-position weighting (wdec).Figure 3 isolates the prompt-end covariance Dc, Dg by comparing
+wdec = 0.5 to wdec = 0.0, which is equivalent to trace-normalized contrastive RegMean on A (equal-weight RegMean
+at µ= 1 , full numbers in Table 11). For Qwen3.5-4B, which uses empty &lt;think&gt;&lt;/think&gt; as CAD SFT targets,
+wdec = 0.5 reduces KL by 57% at µ= 0.25 and 50% at µ= 1 , while improving CAD accuracy by a small margin
+(+0.58 and +0.10 pts). For Apertus-8B, which does not have a forced &lt;think&gt; block, wdec = 0.5 still reduces
+KL by 8% at µ= 0.25 and improves CAD by +2.4 to +2.5 pts at higher µ. For non-chat Llama-3.2-1B (Table 4),
+wdec = 0.0 is slightly better (19.4% vs. 18.1% GSM8K at µ= 1 </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>alignment-subspace projector as C=V V ⊤/∥V∥ F where V=W aligned −W base. Since ∥V∥ F scales with matrix norm
+rather than ∥V∥ 22, C isnotscale-invariant. On Qwen3.5-4B (Dolly-15k, 3 seeds), we find median ∥CB∥ F /∥B∥F =
+0.00153 over the 104/248 projected modules—a ∼650× attenuation that effectively zeros out projected layers
+rather than projecting them onto the alignment subspace. Replacing ∥V∥ F with scale-invariant spectral normalization
+V V⊤/∥V∥ 22 recovers ∥CB∥ F /∥B∥F = 0.130, and confirms that CCF dominates Safe LoRA under both normalizations
+(Table 5).</blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>training as A0 +Zdiag(s)V ⊤ with V ⊤CpV=I isnotscale-matched to AdamW: at λ= 0 (s=1 ), V ⊤ ̸=I and
+columns in low-variance directions of Sg have norm ∼1/
+√
+0.01 = 10 , inflating forgetting to 2.1× plain AdamW
+(observed in multi-seed Jin runs; Table 14). Replacing this with the exact contractive gate G=C pVdiag(s)V ⊤ =
+LRdiag(s)R ⊤L−1 from Proposition 1 recovers Gλ=0 =I and fixes the pathology (−76% WikiText-2 forgetting on
+Jin,−10.8pts harmfulness on HEx-PHI; Tables 4 and 5).
+9</blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Limitations.If retraining is possible, Replay sets the upper bound (Table 5), while CCF requires domain and general
+probes (256 + 128, or 32 + 32 on CAD; Table 15) and one pass. Misspecified probes harm repair (shuffled control),
+and tuning µ adds variance, though µ∈[1,4] works across domains. Main tables report forward KL, while reverse KL
+on free generations shows the same trend (96.4%–99.4%CAD,60.2%safety; Table 12).
+Conclusion.We mapped autonomous weight editing on 4B–27B LLMs and formalized agent edits intoCon-
+trastive Covariance Filtering (CCF), a closed-form post-hoc LoRA repair. Across CAD, math, and safety (3 seeds
+each), CCF beats post-hoc baselines and matches training-time methods in minutes. Code and FCProofs.lean are
+available at https://github.com/SoheylM/ccf-lora, LoRA adapters at https://huggingface.co/SoheylM/
+ccf-lora-adapters, and autonomous agent work logs at </blockquote></details></li><li><strong>Contribution clarity — page 16</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>From Weight-Space Surgery to Contrastive FilteringA PREPRINT
+Rdiag(γ)R ⊤ with R⊤R=I and γi &gt;0 . Setting V=L −⊤R gives V ⊤CpV=R ⊤L−1LL⊤L−⊤R=I and
+V ⊤CtV= diag(γ). Equivalently,C p =V −⊤V −1,C pV=V −⊤, andC t =V −⊤ diag(γ)V −1. Therefore,
+Gµ =C t(Ct +µC p)−1 =V −⊤ diag(γ)V −1(︁V −⊤ diag(γ+µ)V −1)︁−1
+=V −⊤ diag(γ)V −1Vdiag(γ+µ) −1V ⊤ =V −⊤ diag
+(︃ γ
+γ+µ
+)︃
+V ⊤ =C pVdiag
+(︃ γ
+γ+µ
+)︃
+V ⊤.
+At µ= 0 , G0 =C pV IV⊤ =C p(V V⊤) =C pC −1p =I . Furthermore, for any A∈R r×d, writing Dµ := diag(︁ γγ+µ )︁
+and usingV ⊤CpV=Igives
+A′CpA′⊤ =AG µCpG⊤µ A⊤ =AC pV Dµ(V ⊤CpV)D µV ⊤CpA⊤
+=AC pVdiag
+(︃ γ2
+(γ+µ) 2
+)︃
+V ⊤CpA⊤ ⪯AC pV IV⊤CpA⊤ =AC pA⊤,
+because 0&lt; γiγi+µ ≤1 for all γi &gt;0 and µ≥0 , and µ↦→ γ2i(γi+µ)2 is strictly decreasing on [0,∞) . Taking traces yields
+tr(A′CpA′⊤)≤tr(AC pA⊤), with strict decrease inµwheneverAC p ̸= 0.
+Corollary 1(Global optimality of leaving B untouched).Let ∆W=sBA∈R m×d be a rank- r </blockquote></details></li><li><strong>Contribution clarity — page 16</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>LoRA update
+(B∈R m×r, A∈R r×d, s &gt;0), and consider minimizing the full-layer output-space objective jointly over(B′, A′)—or
+even overallunconstrained matrices∆W ′ ∈R m×d:
+min
+∆W ′∈Rm×d
+∥(∆W ′ −∆W)X c∥2F +ε∥∆W ′ −∆W∥ 2F +µ∥∆W ′Xg∥2F .
+Its unique global minimizer is ∆W ′⋆ =sB(AG µ) with Gµ = (S c +εI)(µS g +S c +εI) −1. Consequently,
+rank(∆W ′⋆)≤r automatically and freezing B′ =B while updating only A′ =AG µ already attains the joint
+and unconstrained optimum.
+Proof.BecauseC t +µS g ≻0, the objective is strictly convex in∆W ′. Setting its matrix gradient to zero yields
+2(∆W ′ −∆W)C t + 2µ∆W ′Sg = 0⇐ ⇒∆W ′⋆ = ∆W Ct(Ct +µS g)−1 = (sBA)Gµ =sB(AG µ).
+Since rank(sB(AGµ))≤rank(B)≤r , this unconstrained global minimizer already lies in the rank-r LoRA family
+with the exact same output factorB.
+Comparison with RegMean (Jin et al., 2023) and LoRM (Salami et al., 2025).Algebraically, Eq. (2) is a </blockquote></details></li><li><strong>Contribution clarity — pages 16–17</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>assistant (de Moura and Ullrich, 2021) ( FCProofs.lean) over an abstract ordered commutative field:
+(i) fc_variational_optimal_ridge (exact global optimality over Matr×d(F) with explicit ridge ε≥0 : whenever
+A′(Ct +µS g) =AC t with Ct =S c +εI , J(A ′ + ∆) =J(A ′) +∥∆X c∥2F +ε∥∆∥ 2F +µ∥∆X g∥2F ≥J(A ′));
+(ii) corollary_b_untouched (Corollary 1: ∆W ′ =sBA ′ is globally optimal over all unconstrained Matm×d(F) );
+(iii) rayleigh_gate_eq_fc (equality of the Rayleigh gate and the CCF operator); (iv)rayleigh_gate_zero_eq_id
+(identity at µ= 0 ); and (v) total_forgetting_risk_monotone (monotonic decrease of ∑︁i a2i ( γiγi+µ )2 for
+0≤µ 1 ≤µ 2). All theorems compile without any sorry and rely only on standard Lean 4 axioms ( propext,
+Quot.sound).
+16
+From Weight-Space Surgery to Contrastive FilteringA PREPRINT</blockquote></details></li><li><strong>Contribution clarity — page 17</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>passing CadQuery
+outputs produced by Qwen3.8-27B repaired with CCF ( µ= 4 ).(a) CAD-Selection: 256 parametric mechanical
+parts used for multi-seed Pareto analysis and private selection checks.(b) CAD-Test-A: 480 out-of-distribution tasks
+spanning 80 geometry families (6 instances each).(c)CAD-Detailed: 200 multi-feature geometric specifications.
+General-text drift is measured with the token-averaged k3 KL estimator (Schulman, 2020) KL(base∥model) over
+500 held-out No-Robots test prompts (Rajani et al., 2023) (teacher-forced on the base model&#x27;s own responses), where
+k3(d) =e −d −1 +d with d= logp base −logp model per answer token is non-negative and unbiased for token-level KL.
+CCF probes use nc = 256 CAD training sequences and ng = 128 general-text sequences drawn from the No-Robots
+training split (Rajani et al., 2023) (deduplicated against the 500 held-out No-Robots test prompts by </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +415,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>
@@ -98,8 +431,8 @@
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Provenance</p>
-            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-12-19</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-22 04:09:56</li><li>Last seen by Paper Scout: 2026-12-22 04:09:56</li></ul>
-            <ul><li>arXiv: 2612.31817</li><li>arXiv IDs: 2612.31817</li></ul>
+            <ul><li>Metadata sources: arxiv, huggingface</li><li>Latest revision / source update: 2026-12-19</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-22 04:09:56</li><li>Last seen by Paper Scout: 2026-12-23 04:10:06</li></ul>
+            <ul><li>arXiv: 2612.31817</li><li>arXiv IDs: 2612.31817</li><li>Hugging Face Daily Papers IDs: 2612.31817</li></ul>
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Exports</p>

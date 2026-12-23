@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../../index.html">Research feed</a> <a href="../../most-cited.html">Most cited</a> <a href="../../trending.html">Trending AI &amp; LLM</a> <a href="../../leaderboard.html">Popularity leaderboard</a> <a href="../../coverage.html">Coverage</a> <a href="../../archive.html">Archive</a> <a href="../../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>Think Twice: The Metis-1.6 Technical Report</h1>
           <p class="hero-copy">Giulianno Vollmer</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,314 @@
             <p>Metis is a bet that better data, better training methods and new architectures can buy what a bigger parameter count cannot, at a fraction of the cost. Metis-1.6 is its latest step: two language models built from scratch by a single researcher, Praxis (2.94B parameters, 0.46B active per pass) and Logos (10.23B param...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>This technical report demonstrates exceptional scientific honesty and empirical rigor. Rather than selectively presenting positive results, it documents failures (unintended optimizer routing, gated memory deactivation, verifier imbalance, and mathematical flaws in length-penalty reward schemes) accompanied by controlled ablations and open artifacts.</p>
+      <p>The author transparently documents pretraining data leakage risks regarding recent 2025-2026 mathematics competitions, harness-specific variance relative to external reports, and optimizer confounding during initial scaling.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-23T04:44:21.368565+00:00.</p>
+        <p>Coverage: 111944 of 111944 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Metis is a bet that better data, better training methods and new architectures can buy what
+a bigger parameter count cannot, at a fraction of the cost. Metis-1.6 is its latest step: two
+language models built from scratch by a single researcher, Praxis (2.94B parameters, 0.46B active
+per pass) and Logos (10.23B parameters, 1.18B active per pass). Both run a hybrid Mamba-2
+and attention mixture-of-experts stack twice for every token, so each token gets a second look.
+Each was trained on 1.02T tokens in total: 804.76B of pretraining, 18B of context extension
+to 131,072 tokens, and 200B of supervised fine-tuning. Metis-1.6 was never meant to challenge
+frontier models, and across 40 post-trained benchmarks it mostly does not: Logos averages 52.93,
+seventh of 17 models in its comparison set and within a point of Qwen3-4B. But it gets there on
+roughly a twelfth of the median training data of </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the comparators that disclose it, and with fewer
+active parameters per token than any model that beats it, which puts it on the Pareto frontier
+for both. In mathematics it ranks second of 30 models, with 67.50% on AIME 2025 and 63.64%
+on HMMT February 2026. It is weak at code, instruction following and long context. The rest
+of the report is the part I found most valuable: what went wrong. The optimizer I configured
+never ran, and attention trained with AdamW for all of pretraining. A 1.77B-parameter n-gram
+memory learned to switch itself off. Five fine-tuning choices cost capability. And a length reward
+under group-mean normalization punished correct solutions for being long once a group&#x27;s pass
+rate passed 2/3, a sign inversion I prove and fix with a one-line clamp. I close with the 10B-token
+ablations behind MoRE (Mixture of Recursive Experts), the looped architecture of </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>accounting (Sections 3 to 8), evaluated with one harness against open models of similar size:
+27 at the base stage and 28 after post-training (Section 9 and Appendices A and B).
+2. An audit of the pretraining optimizer. The declared AdaMuon optimizer was never instantiated,
+and because of a parameter-routing mismatch every attention matrix trained with AdamW
+(Section 4.2).
+3. A negative result on hashed n-gram memory. In both models the learned injection gates closed,
+and deleting the 1.77B-parameter table from Logos changed held-out loss by less than10−3
+nats (Section 5).</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>shortened reasoning on unseen science questions; and a sign inversion of length rewards under
+group-mean normalization, proved and observed, with a one-line fix (Sections 6 and 7).</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>of Metis-1.7 (Section 10).
+Results in brief.Figure 1 is the picture I would put on the fridge. Across 40 post-trained
+benchmarks, Logos averages 52.93: seventh of 17 models in its comparison set and 0.75 points
+behind Qwen3-4B. That is not a frontier result, and the open models from large labs beat it more
+often than not. But Logos was trained on 1.02T tokens, against a median of 12T for the comparators
+that disclose a count, and every model above it that discloses its data was trained on at least 28T. It
+is also a mixture-of-experts model running against mostly dense ones: it activates 2.36B parameters
+per token, while every model that beats it activates between 1.5 and 4.6 times as many. On both
+axes, Logos sits on the Pareto frontier, and in the shaded corner of each plot: a higher score than
+the median model, on far less data and compute than it.
+Where it shines, it shines properly. </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>In mathematics Logos ranks second of 30 models, behind
+only Gemma 4 12B, with the highest score in its set on HMMT February 2025 (62.92), HMMT
+February 2026 (63.64) and IMO-AnswerBench (57.00). Where it struggles, it struggles properly
+too: code, instruction following, long context and factual recall all trail models trained on a small
+fraction of the data that the large labs use (Figure 3). Praxis averages 36.62 and, like Logos, sits
+on the compute frontier. As base models, both trail open models of similar size, which I attribute
+mainly to training on one to two orders of magnitude fewer tokens (Appendix A).
+Availability.The four models, Metis-1.6-Logos, Metis-1.6-Praxis and their -Base coun-
+terparts, are published athttps://huggingface.co/Lernex. All four ship without the n-gram
+memory (Section 5). Each repository includes its benchmark data, from which the comparison
+tables and </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Praxis and Logos are the same architecture at two sizes (Figure 2 and Table 1). Instead of stacking
+more layers, Metis-1.6 runs its hybrid trunk twice for every token. Each token passes through 40
+sequence-mixing and expert stages in Logos (20 layers, two passes) and 24 in Praxis (12 layers, two
+passes), while only half as many are stored. Parameter counts in this section are read directly from
+the tensor shapes of the released checkpoints.
+Hybrid trunk.Logos has 20 layers of width 2,560: grouped-query attention [3] at layers 5, 10 and
+15, and Mamba-2 everywhere else. Praxis has 12 layers of width 2,048, with attention at layers 4 and
+8. The Mamba-2 blocks use expansion 2 (dinner = 5,120in Logos), state size 128, head dimension 64,
+a width-4 causal convolution, chunk size 256, and 10 (Logos) or 8 (Praxis) B/C groups. Attention
+has head dimension 64, with 40 query and 10 key-value heads </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>in Logos and 32 and 8 in Praxis, and
+uses no positional encoding at all. The Mamba-2 layers already know where each token sits, which
+is what lets the models stretch from 4,096 to 131,072 tokens without touching position handling
+(Section 4.3). It also means only 3 of Logos&#x27;s 20 layers (2 of Praxis&#x27;s 12) keep a key-value cache, so
+memory grows slowly with context. To let attention behave differently on the second pass without
+storing a second copy, each attention layer adds a pass-indexed rank-8 low-rank update to its fused
+query-key-value projection.
+Latent mixture-of-experts.Every layer ends in a mixture-of-experts block whose experts work
+in a shared 1,024-dimensional latent space. Withz=Wdownx,
+FFN(x) =W up
+(
+S(z) +
+∑
+e∈TopK(r(x),4)
+ˆge(x)Ee(z)
+)
+,(1)
+where S is one always-active shared SwiGLU expert andEe are routed SwiGLU experts: 192 of
+width 768 in Logos and 128 of width 512 in </blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Praxis. The weightsˆge are the router probabilities
+renormalized over the four selected experts. Load is balanced by auxiliary-loss-free bias updates
+(rate10−3) with a routerz-loss (coefficient10−3). This is where the efficiency comes from: Logos
+stores 10.23B parameters but touches only 2.36B of them per token, across both passes.
+Residual streams.The model keeps four residual streams of model width. At every sub-layer
+boundary, a controller conditioned on a 64-dimensional pass embedding reads from, writes to and
+mixes the streams. The4× 4mixing matrix is projected toward the doubly stochastic matrices
+with 8 Sinkhorn–Knopp iterations [40].
+6
+(a) One stack, run twice
+every weight is shared between the two passes
+Token embedding
+fanned out to 4 residual streams
+Mamba-2×5 MoE
+Attention MoE
+Mamba-2×4 MoE
+Attention MoE
+Mamba-2×4 MoE
+Attention MoE
+Mamba-2×4 MoE
+Final norm, LM head
+tied to </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>depth memory carries what the first pass wrote down into the second. The n-gram memory
+that fed layers 2 and 5 during pretraining is drawn as a ghost: the models closed its gates on their
+own, and I removed it before release (Section 5). (b) Inside a layer, each sub-layer reads from
+and writes to four residual streams, which are then mixed by a doubly stochastic4× 4matrix; a
+controller that knows the current pass sets all three. (c) The mixture-of-experts block works in a
+1,024-dimensional latent space: one shared expert and four of 192 routed experts run there before
+the result is projected back to model width. Praxis is the same design with 12 layers (attention at
+layers 4 and 8), width 2,048 and 128 routed experts.
+Loop and depth memory.The whole stack runs twice per token, sharing every weight except
+the attention low-rank updates and the pass embeddings. A cross-pass depth memory </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>and the depth
+memory, as on the model cards.
+Logos Praxis
+Width / layers per pass 2,560 / 20 2,048 / 12
+Mamba-2 / attention layers 17 / 3 (at 5, 10, 15) 10 / 2 (at 4, 8)
+Attention heads (query / key-value) 40 / 10 32 / 8
+Latent width; routed experts (width); active 1,024; 192 (768); 4 1,024; 128 (512); 4
+Residual streams; passes per token 4; 2 4; 2
+Token embedding (tied) 167,772,160 134,217,728
+Sequence mixers (Mamba-2, attention, pass LoRA) 833,409,535 316,315,530
+Latent down and up projections 104,857,600 50,331,648
+Routed experts 9,059,696,640 2,415,919,104
+Shared experts 47,185,920 18,874,368
+Routers 6,110,900 2,485,356
+Residual-stream controllers 176,320 95,680
+Depth memory and unused halting head 6,244,102 5,061,638
+Final norm 2,560 2,048
+Total 10,225,455,737 2,943,303,100
+N-gram memory, removed at release (Section 5) 1,774,549,800 602,180,520
+Active per pass 1,180,486,515 </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Both models were pretrained on the sealedmetis-1.6-data-r2 release: 806 provenance-hashed
+shards totalling 804,755,808,835 tokens (SHA-25665ef27f6...), served in three curriculum phases:</blockquote></details></li><li><strong>Contribution clarity — pages 8–9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The run configuration said optimizer.name: adamuon . I meant to carry over the AdaMuon
+implementation of Metis-1.5 [36], which keeps an elementwise second-moment buffer on the orthog-
+onalized direction. Partway through the campaign I audited the PyTorch trainer and the 100B-
+8
+and 600B-token Logos checkpoints, and found that the optimizer that actually ran was a different
+animal in four ways, all present for the whole of pretraining:</blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>with plain Muon and no second-moment state: Nesterov momentum 0.95; five Newton–
+Schulz steps with coefficients(3.4445,− 4.7750, 2.0315)in BF16; update RMS matched by a
+0.2
+√
+max(r,c) scale; constant decoupled weight decay 0.1; and an unswept learning rate of
+1.2×10 −4 (Logos) or1.8×10 −4 (Praxis).</blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>by matching names containing.mixer.impl., but the attention module was mounted directly
+at layers.N.mixer. Every attention projection, including the pass-specific low-rank updates,
+quietly fell through to the default group and trained with AdamW (β = (0.9, 0.95), ϵ = 10−8,
+weight decay 0.1) for all 804.76B tokens.</blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>From the 4,096-token checkpoints, both models continued pretraining on 18B tokens of long
+documents packed to at most 163,840 tokens. Logos took 1,968 optimizer steps (17,937,499,304
+tokens) and Praxis 3,456 steps (18,000,000,000 tokens). Table 2 reports the extension gate on 384
+held-out documents of 131,072 tokens, short-context retention on seven zero-shot tasks, and the
+13-task RULER suite [20].
+On Logos, top-1 retrieval of a planted needle at 131,072 tokens rose from 19.53% to 68.75% at
+the 12B-token gate and 66.93% at 18B, while loss on the tail of full-length documents fell from
+5.689 to 1.495 nats. RULER reached 84.48% at 4K, 73.25% at 32K and 60.14% at 128K, 1.32 points
+above the 12B-token gate at 128K, and the seven-task short-context mean barely moved (62.65 to
+62.24). On Praxis, needle accuracy rose from 17.97% to 67.71% at the 6B-token gate, 66.15% at
+12B and 65.63% at 18B; </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Following the Engram line of work [9], both models carried a hashed n-gram conditional memory. For
+each position, the canonicalized preceding 2-grams and 3-grams are hashed into eight prime-modulus
+tables per order. In Logos the 2-gram tables have 1,723,303 to 1,730,101 rows and the 3-gram
+tables 1,730,507 to 1,737,161, each holding 64-dimensional values. The 16 retrieved vectors are
+concatenated, projected to model width, and the resultmt is added to each residual streams at
+two layers of each pass (layers 2 and 5 in Logos, 2 and 4 in Praxis) through a learned gate:
+g(ℓ,p)t,s =σ
+
+⟨h(ℓ,p)t,s , v(ℓ,p)s ⟩√dmodel +b (ℓ,p)s , ˜h(ℓ,p)t,s =h (ℓ,p)t,s +g (ℓ,p)t,s mt.(2)
+The tables hold 1,774,549,800 parameters in Logos and 602,180,520 in Praxis, and were trained with
+sparse Adam at twice the base learning rate.
+The models had other plans. Both drove the gate biases negative and closed the </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>hashing aliases frequent and rare n-grams into the same rows. Injected into four residual
+streams that are refined over two passes, the noisy lookup costs more than it adds, and the
+gate bias receives a steady gradient toward closing.
+So removing the memory is close to free. Deleting the 20ngram_memory.* tensors moved bits per
+byte on pretraining prose from 0.733898 to 0.733894 on Logos and from 0.78110 to 0.78123 on Praxis.
+On 44,684 tokens of post-training text it changed the loss of released Logos by−0.000647nats
+(1.184412 to 1.183764, 97.65% top-1 agreement), of Logos after reinforcement learning by+0.000112
+nats (1.404278 to 1.404390, 96.70%), and of released Praxis by−0.001559nats (1.281273 to 1.279714,
+97.72%). For released Logos, the model is very slightly better without it. The released checkpoints
+ship without the memory: in BF16, Logos is 20.80GB instead of 24.35GB </blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Both models were fine-tuned with a response-only cross-entropy loss under themetis-chat/v1
+template, which has two modes: inthink mode the response opens with a reasoning block, and in
+directmode it answers straight away.
+Stage 1: cold-start fine-tuningused 120.01B tokens of long reasoning traces in mathematics,
+science and code. On Logos it took 8,182 steps and ended at6958ef5907eb, with gates at 60B and
+120B tokens. The 120B gate reached a held-out response loss of 0.4612 (final training loss 0.2868)
+and, in think mode, 59.58% on pooled AIME, 50.82% on GPQA Diamond, 42.61% on HMMT
+February 2026 and 62.86% on MMLU. It was a capable reasoner and a poor assistant: 32.76% on
+IFEval and 12.40% on BFCL v4.
+Stage 2: overall fine-tuningused 80.00B tokens across every domain, including instruction
+following, tool calling and conversation. On Logos it took 2,735 steps and ended </blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>at44b8e759242f,
+with gates at 40B (4538f48d884d) and 80B tokens. The 80B checkpoint kept the reasoning (60.00%
+on AIME, 52.02% on GPQA Diamond, 68.00% on MMLU and 56.14% on MMLU-Pro in think mode)
+and became an assistant: 71.07% on IFEval and 58.60% on BFCL v4. The reinforcement-learning
+stages of Section 7 traded breadth for shorter reasoning, so for both models I released the end of
+Stage 2.</blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(strip.py) deleted the reasoning block from 15–25% of reasoning traces. Those traces define
+variables, helper functions and intermediate equations inside the reasoning block, so the
+remaining answer often refers to work the model never sees. That teaches direct mode to
+guess. At the cold-start gate, direct-mode IFEval trailed think mode by 10.92 points (21.84%
+against 32.76%).Fix:the deletion script is retired in favour of 12.0B tokens of direct-mode
+answers generated natively without reasoning and verified against ground-truth answers and
+unit tests.</blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>think-mode lengths on the gate suite were 23,400 tokens on AIME (21.67% truncated at
+64K), 42,377 on HMMT February 2026 (36.36% truncated) and 13,857 on GPQA Diamond.
+QwQ-32B and DeepSeek-R1-0528 traces in the fine-tuning pool recount or double-check four
+to seven times after the boxed answer is already derived, and Logos learned the habit faithfully.
+Fix:a filter rejects traces with more than two post-solution verification passes, or more than
+4,096 thinking tokens on prompts of difficulty at most 2/5, while keeping genuine 16K to
+64K-token derivations in software engineering and olympiad mathematics.</blockquote></details></li><li><strong>Contribution clarity — pages 12–13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(74.2%) came from early-2025 teachers: DeepSeek-R1-0528 (3.89M), Qwen2.5-72B (2.09M) and
+12
+QwQ-32B (740K).Fix:all 6.93M rows (about 18B tokens) are removed, and only late-2026
+teachers are kept (Qwen3.8-Flash-Next, DeepSeek-V4.1-Flash-1017 and GLM-5.3-Flash).</blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>open conversation (0.04% of 80B) entered training, and in open-ended chat Logos sounds like
+the average of its teachers.Fix:2.5B tokens of writing in a defined house voice (no trailing
+hook questions, sparing punctuation, no therapeutic clichés) and 600M epoch-weighted tokens
+of multi-turn identity data.</blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>unbounded−logπ θ(y∗t|x,y ∗&lt;t)gradients to low-probability stylistic tokens, which collapses
+generation entropy before reinforcement learning even starts.Fix:Stage 2 moves to a
+reference-anchored sampling objective,
+L(x,y∗) =− 1|y∗|
+|y∗|∑
+t=1
+clip
+
+
+(
+πθ(y∗t|x,y ∗&lt;t)
+πref(y∗t|x,y ∗&lt;t)
+)0.25
+,0.2,2.5
+
+ logπθ(y∗t|x,y ∗&lt;t),(3)
+mixed with 10% standard cross-entropy. The reference log-probabilities are precomputed
+offline in FP16, so the reference model costs no accelerator memory during training.</blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The specialists used a gated length reward withλ = 0.5. Within a prompt group that passes the
+gate, a correct sample receives reward 1 if its length is at most the median length of the group&#x27;s
+correct samples, and1−λ if longer; an incorrect sample receives 0. Advantages are group-mean
+centred,A i = (ri−¯r)/σ, withσ &gt;0a batch-level scale. That sounds harmless. It is not.
+Proposition 1.Consider a group ofG samples of which a fractionp is correct. Let a fractionq of
+the correct samples be short (reward 1) and1−q long (reward1−λ,0 &lt;λ&lt; 1). Then every long
+correct sample has negative advantage if and only if
+p&gt; 1−λ1−λ(1−q) .
+With the median split (q = 1/2) andλ = 1/2, the threshold isp&gt; 2/3, that is, at least 11 correct
+samples out of 16.
+Proof. The group mean is¯r=p [q + (1−q )(1−λ ) ] =p [1−λ (1−q )]. A long correct sample has
+A= (1−λ−¯r)/σ, which is negative exactly when1−λ&lt;p[1−λ(1−q)].
+In </blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>words: once a prompt becomes easy, the policy gradient lowers the probability of every
+correct solution longer than the group median, however valid its reasoning. The reward punishes the
+model for showing its work. The reasoning specialist, trained on mathematics and science verifiers
+(INTELLECT-3-RL mathematics and science,UltraData-RL-2609 mathematics), followed the script
+almost exactly:
+• Step 40( 389c7007). The first 40 steps won back what late GSPO had lost. Think-mode
+GPQA Diamond rose 8.08 points, from 35.86% to 43.94%, at a median of 1,122 tokens, 12.3
+times shorter than the released model. The rest of GPQA Main reached 38.40%, 2.80 points
+above the released model at 16.2 times fewer tokens. MMLU-Pro reached 57.29% at 843
+tokens, against the released model&#x27;s 56.14% at 5,590. HMMT February 2026 tripled, from
+12.12% to 36.36%.
+14</blockquote></details></li><li><strong>Contribution clarity — page 15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>• Step 50( 9c708434). HMMT February 2026 rose to 42.42%, 3.03 points above the released
+model at a median of 7,964 tokens against 42,377. Pooled AIME reached 35.00%, direct-mode
+IFEval 84.29% and direct-mode MMLU-Pro 47.29%.
+• Step 78( c640b106). The mean group pass rate had crossed 56.7%, and high-pass groups
+now exceededp&gt; 2/3. With the length budget at 1,240 tokens, the inversion pushed down
+every correct derivation longer than that. GPQA Diamond fell back to 34.34% (median 676
+tokens) and HMMT February 2026 to 24.24%.
+Step 40 is the tell. Short reasoning was never the problem: the decline came from negative advantages
+on valid 1,200- to 3,000-token derivations, not from the response cap.
+The fix is one line. Clamp the advantage of correct samples at zero,
+Ai←max(0,A i)for every correct samplei,(4)
+which keeps the positive signal for short correct samples, removes the negative one </blockquote></details></li><li><strong>Contribution clarity — page 15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>for long correct
+samples, and still pushes down incorrect ones. The code, knowledge and agentic specialists trained
+with the clamp. The knowledge specialist raised HMMT February 2026 by 21.21 points over the
+GSPO checkpoint, to 33.33%, and reached 84.10% on direct-mode IFEval. The reasoning specialist
+had already finished before the clamp existed and was not rerun with it.</blockquote></details></li><li><strong>Contribution clarity — page 17</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Base models.The context-extended base checkpoints were evaluated on 50 benchmarks with
+one harness. Multiple-choice tasks use likelihood scoring and the rest greedy generation, with each
+model&#x27;s own tokenizer and identical prompts and scorers. No model is run past its context window.
+Appendix C gives the protocol of every benchmark. I report the mean of the 44 short-context
+benchmarks and, for models that can run every length, the mean of all 50.
+Post-trained models.The post-trained releases of Metis and of the comparison models were
+run on one harness with identical prompts, scorers and verifiers. The suite covers competition
+mathematics, MATH-500 [19], GSM8K [10], GPQA [33], MMLU [18], MMLU-Pro [39], Humanity&#x27;s
+Last Exam [32], LiveCodeBench [21], HumanEval and HumanEval+ [8, 26], BFCL [31], IFEval [43],
+RULER [20], LongBench v2 [7] and more. Metis is reported in think and direct </blockquote></details></li><li><strong>Contribution clarity — pages 18–19</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>It has the highest score in its set on HMMT February 2025 (62.92),
+HMMT February 2026 (63.64) and IMO-AnswerBench (57.00), is second only to Gemma 4 12B on
+18
+Table 8: Released Metis-1.6 models (think mode) against open post-trained models on selected
+benchmarks. The last row is the mean over the 40 benchmarks of Appendix B. Bold marks the best
+score in each row. Training tokens are as published.
+(a) Logos
+Logos Qwen3 Qwen3.5 Gemma 4 Qwen3 Qwen3.5 Gemma 4 Granite 4.1 Olmo 3 LFM2.5 Granite 4.0
+Benchmark 4B 4B E4B 8B 9B 12B 8B 7B 8B-A1B H Tiny
+Active params per pass 1.18B 3.63B 3.57B 4.03B 6.95B 6.92B 10.94B 7.97B 6.48B 1.42B 1.31B
+Training tokens 1.02T 36T undisclosed undisclosed 36T undisclosed undisclosed 14.9T 6.08T 38T 22.5T
+AIME 2025 67.50 53.75 64.17 41.25 52.08 71.2579.1716.67 24.58 20.83 7.92
+AIME 2026 67.50 63.75 73.33 46.67 61.25 78.7579.5813.33 29.17 23.33 3.75
+HMMT Feb </blockquote></details></li><li><strong>Contribution clarity — page 22</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>cross-pass highway 2.5735 13.112−0.0258(−33.9σ)
+f2_smart_vo_layerpartial value/output untying + highway + first-pass loss 2.5702 13.068−0.0291(−36.4σ)
+f2_smart_untiepass-wide count + full untying + highway + first-pass loss 2.5634 12.980−0.0359(−44.9σ)
+f2_loom_boottied attention + highway + first-pass loss 2.5607 12.945−0.0386(−48.3σ)
+f2_smart_untie_layerfull untying + per-layer count + highway + first-pass loss 2.5529 12.845−0.0464±0.0008(−58.0σ)
+Table 10: Optimizer campaign onf2_smart_untie_layer (10B tokens, 9,535 steps, 256 paired
+windows).
+Arm Optimizer CE PPL∆vs AdamW (z)
+fd2_adamwtuned AdamW,β= (0.9,0.95)2.55293 12.845 0
+opt3_normuon_hyperballNorMuon + hard Frobenius-sphere projection rejected (+0.134nats at 500 steps;+0.0384at 4K)
+opt1_muon_split_swsplit Muon + scheduled weight decay 2.37445 10.745−0.17848±0.00294(−60.6σ)
+opt2_normuon_sw opt1+ NorMuon 2.37105 </blockquote></details></li><li><strong>Contribution clarity — pages 22–23</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Recent contests.The decontamination manifest predates several of the contests reported here:
+AIME 2025 and 2026, HMMT 2025 and 2026, Brumo 2025, IMO-AnswerBench and Apex 2025 are
+22
+not on it. Logos is strongest relative to its comparators on exactly these benchmarks, so a dedicated
+overlap check against them is the first thing I will add.
+Harness.All comparisons use the Lernex harness, prompts and scorers. Comparators may do
+better under their developers&#x27; recommended settings.
+Confoundedarchitectureconclusions.Metis-1.6trainedattentionwithAdamWandeverything
+else with plain Muon (Section 4.2), so its results do not isolate the architecture. The 10B-token
+ablations use a corrected optimizer, but on a smaller proxy with one run per arm, so their standard
+errors reflect evaluation noise rather than run-to-run variance.
+Reinforcement learning.The advantage clamp was used in the code, </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +380,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

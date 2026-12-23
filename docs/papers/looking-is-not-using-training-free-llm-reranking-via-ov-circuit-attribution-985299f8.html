@@ -1,0 +1,586 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Looking Is Not Using: Training-Free LLM Reranking via OV-Circuit Attribution</title>
+  <meta name="description" content="Daily Paper Scout briefing for agentic memory, deep research agents, and memory mechanisms.">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <main class="page" id="main-content">
+
+        <header class="archive-hero paper-detail-hero">
+          <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
+          <h1>Looking Is Not Using: Training-Free LLM Reranking via OV-Circuit Attribution</h1>
+          <p class="hero-copy">Yixuan Tang, Yi Yang</p>
+          <div class="paper-detail-actions">
+            <a class="paper-link" href="https://arxiv.org/abs/2612.34997">Open paper</a>
+            <a class="paper-detail-link" href="looking-is-not-using-training-free-llm-reranking-via-ov-circuit-attribution-985299f8.json">Download paper JSON</a>
+          </div>
+        </header>
+        <section class="paper-detail-layout">
+          <section class="detail-panel">
+            <p class="section-kicker">Authors</p>
+            <p>Yixuan Tang, Yi Yang</p>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Publication/date metadata</p>
+            <dl class="detail-metadata">
+              <div><dt>Display date</dt><dd>Published 2026-12-21</dd></div>
+              <div><dt>Publication date</dt><dd>2026-12-21</dd></div>
+              <div><dt>Publication year</dt><dd>2026</dd></div>
+              <div><dt>Publication date source</dt><dd>huggingface</dd></div>
+              <div><dt>Publication date precision</dt><dd>day</dd></div>
+              <div><dt>Publication date confidence</dt><dd>medium</dd></div>
+            </dl>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Sources</p>
+            <ul><li>Hugging Face Daily Papers</li><li>arXiv</li></ul>
+            <p class="muted">No alternate source links recorded.</p>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Why included</p>
+            <p>Research topics: LLM training and reasoning</p>
+          </section>
+
+          <section class="detail-panel wide">
+            <p class="section-kicker">Abstract / summary</p>
+            <p>Retrieved passages are relevant to a query when they provide the information needed to answer it. Existing training-free LLM rerankers estimate this relevance from query-key (QK) attention scores, assuming that passages receiving higher attention are more relevant. However, QK attention only reflects where the model...</p>
+          </section>
+          <section class="detail-panel wide quality-detail-panel">
+      <h2>Passed AI screen</h2>
+      <p>The paper presents an original, well-motivated mechanistic approach to training-free reranking supported by extensive benchmarks, clear ablations, and solid empirical gains without methodological or integrity flaws.</p>
+      <p>The authors explicitly acknowledge limitations including requiring white-box access to LLM internal hidden states, sensitivity to completely incorrect generated answers, and offline rather than per-query dynamic head selection.</p>
+      <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
+      <details><summary>Quality evidence and provenance</summary>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-23T04:46:43.552711+00:00.</p>
+        <p>Coverage: 57172 of 57172 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Retrieved passages are relevant to a query when
+they provide the information needed to answer
+it. Existing training-free LLM rerankers estimate
+this relevance from query-key (QK) attention
+scores, assuming that passages receiving higher
+attention are more relevant. However, QK atten-
+tion only reflects where the model looks and often
+favors passages that repeat query terms, whereas
+the information actually used to form the answer
+passes through the output-value (OV) circuit. In
+this work, we proposeOVHead, a training-free
+reranking framework that measures how much
+each passage contributes to the model&#x27;s answer
+through the OV circuit. At test time, OVHead
+prompts a frozen LLM to generate a brief answer,
+obtains an answer direction by comparing hidden
+states with and without the passages, and scores
+each passage using the positive OV projections
+of selected attention heads. Experiments </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>across
+three open-weight LLMs on BEIR and BRIGHT-
+Pro show that OVHead consistently outperforms
+training-free baselines in both single-turn rerank-
+ing and multi-round agentic search, and surpasses
+strong supervised rerankers on dense retrieval can-
+didates. Overall, our findings show that measur-
+ing what an LLM uses, rather than where it looks,
+offers a faithful signal for training-free reranking.</blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>between the answer&#x27;s
+hidden states with and without the passages, removing
+prior knowledge to keep only what the passages contribute.
+Each attention head computes the inner product between its
+weighted OV vectors and this difference vector, and sums
+only the positive values across each passage so that unre-
+lated tokens cannot reduce the score.
+Because only a small subset of attention heads in an LLM
+gathers information across passages (Wu et al., 2025; Zhang
+et al., 2025a), OVHead selects the most informative heads
+1Code:https://github.com/yixuantt/OVHead.
+once using a small labeled calibration set. Specifically,
+it evaluates all heads with the score above and keeps the
+few heads that rank relevant passages highest. On new
+queries, OVHead ranks candidate passages by summing the
+scores from only these selected heads. Since encoding the
+candidate passages dominates inference time, </blockquote></details></li><li><strong>Contribution clarity — pages 3–4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>OVHead centers on a scoring function f(h, di) that mea-
+sures how much attention head h∈ Huses passage di ∈ D
+to produce the answer (Figure 1b). Because only a small
+subset of heads gathers information across passages (Wu
+et al., 2025), we first evaluate f(h, di) across all heads on a
+small labeled calibration set to select the most informative
+heads. On new queries, we rank D by summing f(h, di)
+over only these selected heads.
+Estimating the Answer Direction.Because reranking
+provides only (q,D) without a reference answer, we first
+prompt the LLM with [D;q] to answer q in one concise
+sentence, generating up to T tokens y1:T (T= 16 in our
+3
+Looking Is Not Using: Training-Free LLM Reranking via OV-Circuit Attribution
+experiments; prompt template in Appendix A). At each gen-
+eration step t, let hdoc,t ∈R d be the final-layer hidden state
+predicting yt from [D;q;y &lt;t], and let hempty,t ∈R d </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>be the
+corresponding state from [q;y &lt;t] without the passages. Be-
+cause hempty,t reflects what the LLM predicts fromq and its
+own prior knowledge alone, the differencehdoc,t −h empty,t
+isolates the information contributed by D. Normalizing this
+difference gives the unit answer direction at stept:
+ut = hdoc,t −h empty,t∥hdoc,t −h empty,t∥2 .(2)
+Computing the Head-Passage Score f(h, di).Given the
+answer direction ut, we project the weighted OV vector
+z(h)t,n of each token n∈d i (Equation (1)) onto ut, keep only
+positive values, sum over n∈d i, and average across the T
+answer steps:
+f(h, di) = 1T
+T∑︂
+t=1
+∑︂
+n∈di
+a(h)t,n max(︁⟨W(h)O v(h)n ,u t⟩,0 )︁.(3)
+Applying max(·,0) discards negative inner products, pre-
+venting unrelated tokens in a passage from offsetting the
+positive contributions of answer tokens (Cunningham &amp;
+Cirone, 2026). In practice, we skip stopword and punctua-
+tion steps </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>when averaging over t. Following prior attention-
+based rerankers (Chen et al., 2025; Zhang et al., 2025a), we
+also subtract each token&#x27;s baseline attention on [D;&quot;N/A&quot;]
+from a(h)t,n (clipped at zero) to remove query-independent
+attention. Finally, we standardize f(h, di) to zero mean and
+unit variance across D for each head so that all heads share
+a common scale in Equations (4) and (5).
+Head Selection and Passage Reranking.We select infor-
+mative heads once using a small set of labeled calibration
+queries. For each query with relevant passages G ⊂ D, we
+apply a softmax to {f(h, dj)}Mj=1 across D and sum the
+resulting probabilities onG(Tran et al., 2026):
+R(h) =
+∑︂
+di∈G
+exp(f(h, di))∑︁M
+j=1 exp(f(h, dj))
+.(4)
+A larger R(h) means head h ranks relevant passages higher
+than distractors. Averaging R(h) over the calibration
+queries, we keep the top- K heads HK ⊂ H. On a
+new query, we score </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>each candidate passage by summing
+f(h, di)overH K:
+S(di) =
+∑︂
+h∈HK
+f(h, di),(5)
+and rankDin descending order ofS(d i).</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Benchmarks and Metrics.In all main experiments, we
+rerank the top-100 passages retrieved by BM25 (Robert-
+son &amp; Zaragoza, 2009) across two benchmark suites: (1)
+Standard reranking: we evaluate on 11 datasets from
+BEIR (Thakur et al., 2021) covering biomedical, scientific,
+financial, news, fact-checking, and open-domain QA tasks
+(TREC-COVID, DBPedia, NQ, NFCorpus, FEVER, Sci-
+Fact, SciDocs, FiQA, MS MARCO, TREC-News, and Ro-
+bust04), and report NDCG@10. (2) Reasoning-intensive
+reranking: we evaluate on all seven domains of BRIGHT-
+Pro (Zhao et al., 2026), where relevant passages share min-
+imal keyword overlap with the query and cover distinct
+reasoning aspects. We report NDCG@10, aspect-diversified
+α-NDCG@10, and aspect recall (A-Recall@10).
+Backbones and Baselines.We test three frozen open-
+weight LLMs spanning different model families and parame-
+ter scales: SmolLM3-3B (Bakouch et </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>al., 2025), Qwen3-4B-
+Instruct-2507 (Team, 2025) (hereafter Qwen3-4B-Instruct),
+and Llama-3.1-8B-Instruct (Team, 2024). On each back-
+bone, we compare OVHead against four training-free LLM
+reranking baselines: (i) ICR (Chen et al., 2025), which sums
+null-calibrated QK attention across all attention heads; (ii)
+QRHead (Zhang et al., 2025a), which selects K heads by
+query-level NDCG@10 on calibrated QK attention; (iii)
+CoRe-R (Tran et al., 2026), which selects K heads via
+contrastive softmax scoring on QK attention; and (iv) LO-
+COS (Gema et al., 2026), adapted to test-time reranking by
+selecting K heads and summing signed OV projections onto
+the output token embeddings ofy 1:T across each passage.
+Implementation Details.All head-selection methods use
+K= 16 heads. For each backbone, we select heads once
+on the held-out Natural Questions set from Zhang et al.
+(2025a) and use the same </blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>selected heads across all 11 BEIR
+datasets. Because BRIGHT-Pro has no separate training
+split, we hold out 20 queries per domain to select heads
+for all methods, and evaluate on the remaining 599 queries.
+Each candidate passage is truncated to 400 words. OVHead
+adds minimal latency overhead over attention-only baselines
+(12.16 s vs. 11.23–11.53 s per query on Qwen3-4B-Instruct;
+see Appendix B).
+4
+Looking Is Not Using: Training-Free LLM Reranking via OV-Circuit Attribution
+Table 1.Standard reranking results (NDCG@10 ×100) across 11 BEIR benchmarks on BM25 top-100 passages (K= 16 heads selected
+on NQ). The best score per backbone is inbold.
+Method Covid DBPedia NQ NFCorp. FEVER SciFact SciDocs FiQA MSMARCO News Robust04 Avg.
+BM25 59.47 31.80 29.65 32.18 64.92 67.89 16.00 22.98 22.18 54.60 46.08 40.70
+SmolLM3-3B
+ICR 61.30 27.92 38.56 32.91 79.33 71.81 16.84 27.74 21.07 56.63 49.52 </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>43.97
+QRHead 64.54 26.16 41.93 32.38 79.75 72.96 16.86 32.37 19.48 56.52 53.27 45.11
+CoRe-R 65.07 26.53 41.10 32.74 79.7273.6116.71 33.11 19.82 55.94 53.78 45.28
+LOCOS 70.88 34.09 51.15 34.20 80.44 69.28 17.30 31.8727.2357.13 55.12 48.06
+OVHead72.04 34.49 54.93 34.47 80.8172.1817.89 33.9427.1858.86 55.79 49.33
+Qwen3-4B-Instruct
+ICR 70.79 35.28 53.48 32.9384.5574.65 18.30 32.80 29.59 55.79 52.48 49.15
+QRHead 77.03 37.35 58.51 35.45 84.34 76.79 19.17 37.6431.7658.52 61.12 52.52
+CoRe-R 76.01 36.26 57.58 35.62 83.66 76.6119.29 38.1531.36 59.17 61.30 52.27
+LOCOS 75.25 36.88 56.13 34.54 82.87 71.95 17.75 34.24 30.79 62.52 60.76 51.24
+OVHead80.36 39.27 60.24 35.7182.3077.2418.31 36.57 31.6463.70 62.44 53.44
+Llama-3.1-8B-Instruct
+ICR 71.92 35.60 53.00 34.5584.7374.79 18.77 35.59 28.44 60.52 56.22 50.37
+QRHead 77.03 35.66 56.2535.3383.7275.3919.18 38.41 30.40 61.57 57.50 51.86
+CoRe-R 75.50 32.86 </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>53.72 34.07 81.52 74.63 18.39 38.26 27.86 59.09 55.89 50.16
+LOCOS 72.75 37.53 57.92 34.19 81.36 71.90 18.86 36.93 30.09 64.21 56.60 51.12
+OVHead78.95 38.94 60.2834.56 82.74 75.0719.41 39.38 32.42 64.35 60.25 53.30
+Table 2.Reasoning-intensive reranking on BRIGHT-Pro on BM25
+top-100 passages. The best score per backbone is inbold.
+Backbone Method NDCG@10α-NDCG@10 A-Rec@10
+– BM25 33.40 35.27 41.35
+SmolLM3-3B
+ICR 36.53 38.40 46.46
+QRHead 40.25 41.88 50.17
+CoRe-R 39.66 41.35 49.98
+LOCOS 37.46 39.28 47.56
+OVHead41.62 43.34 51.42
+Qwen3-4B-Instruct
+ICR 31.55 33.44 45.48
+QRHead 45.63 47.35 56.24
+CoRe-R 40.23 42.10 50.92
+LOCOS 45.33 47.03 55.12
+OVHead47.74 49.44 56.66
+Llama-3.1-8B-Instruct
+ICR 40.38 42.32 50.18
+QRHead 44.21 45.88 53.89
+CoRe-R 42.05 43.70 52.07
+LOCOS 44.17 45.72 53.16
+OVHead47.46 48.94 55.68</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Standard Reranking on BEIR.Table 1 presents the
+reranking results across the 11 BEIR datasets. OVHead
+achieves the highest average NDCG@10 on all three back-
+bones, reaching 49.33 on SmolLM3-3B, 53.44 on Qwen3-
+4B-Instruct, and 53.30 on Llama-3.1-8B-Instruct. Among
+the attention-only baselines, selecting K= 16 heads (QR-
+Head and CoRe-R) improves over using all heads (ICR)
+on the 4B and 8B models, with the two methods reaching
+similar averages of 52.52 and 52.27 on Qwen3-4B-Instruct.
+On SmolLM3-3B, all three QK methods fall below BM25
+on MS MARCO and DBPedia. LOCOS improves over the
+QK baselines on SmolLM3-3B at 48.06, but underperforms
+QRHead on both Qwen3-4B-Instruct (51.24 vs. 52.52) and
+Llama-3.1-8B-Instruct (51.12 vs. 51.86). Summing signed
+OV projections onto output token embeddings is therefore
+unstable across model scales, whereas OVHead consistently
+outperforms both the QK </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>baselines and LOCOS on all three
+backbones.
+At the dataset level, the magnitude of improvement de-
+pends on task structure. Compared with QRHead, gains
+are marginal on short lexical-matching tasks such as NF-
+Corpus and MS MARCO, and QK baselines remain slightly
+stronger on claim verification (FEVER), where the query
+already states the full proposition to verify. In contrast,
+we see larger improvements on open-domain QA and long-
+document tasks such as Covid, DBPedia, NQ, News, and
+Robust04, with NDCG@10 on Qwen3-4B-Instruct rising
+from 77.03 to 80.36 on Covid and from 58.52 to 63.70 on
+News. In these tasks, the query asks for missing facts rather
+than restating a claim, so passages that repeat query terms
+without providing the answer receive high QK attention but
+low OV scores.
+Reasoning-Intensive Reranking on BRIGHT-Pro.On
+standard BEIR benchmarks, queries and relevant passages
+still </blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>share frequent keywords, so where heads look often
+coincides with what they use. BRIGHT-Pro removes this
+lexical overlap, and Table 2 shows that the advantage of
+OVHead over QK baselines widens across all three back-
+5
+Looking Is Not Using: Training-Free LLM Reranking via OV-Circuit Attribution
+bones and all evaluation metrics. In particular, OVHead&#x27;s
+NDCG@10 gain over QRHead increases from 0.92 on BEIR
+to 2.11 on Qwen3-4B-Instruct, reaching 47.74 compared
+with 45.63, and from 1.44 to 3.25 on Llama-3.1-8B-Instruct,
+reaching 47.46 compared with 44.21. Compared with CoRe-
+R, the margin reaches 7.51 points on Qwen3-4B-Instruct and
+5.41 points on Llama-3.1-8B-Instruct. OVHead also con-
+sistently improves α-NDCG@10 and A-Recall@10. These
+results suggest that OVHead provides greater value when
+relevant passages supply indirect reasoning evidence with-
+out sharing query keywords.</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Experiment Setting.Single-turn reranking scores pas-
+sages for a fixed query. In agentic search, an LLM agent
+issues sub-queries across rounds based on retrieved pas-
+sages, so early ranking errors can mislead later rounds. We
+evaluate OVHead on BRIGHT-Pro agentic search (Zhao
+et al., 2026) under its official Fixed-Round ( R= 3 ) and
+Adaptive-Round (R≤5 , self-stopping) protocols. Each
+round retrieves top-100 passages (BM25 or dense Qwen3-
+Embedding-4B (Zhang et al., 2025b)) and returns the top-5
+after reranking. We pair two agents of different architectures
+and scales, Qwen3-4B-Instruct and LFM3-1.7B (Agarwal
+et al., 2026), with four options: No Reranker, the strongest
+supervised reranker Jina-Reranker-v3.5 (Nasika et al., 2026)
+(Table 7), QRHead, and OVHead (both using Qwen3-4B-
+Instruct). Alongside accumulated retrieval ( α-NDCG, A-
+Recall), we report aspect coverage (Asp. Cov.) and </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>answer
+quality (OQ, 1–5) judged by DeepSeek-V4.1-Flash (Xu
+et al., 2026).
+Results.Table 3 shows that OVHead improves both multi-
+round evidence retrieval and final answer quality. Under
+BM25, OVHead achieves the highest retrieval scores in all
+four settings, ahead of both QRHead and the supervised Jina-
+Reranker-v3.5. On Qwen3-4B-Instruct, its α-NDCG gain
+over QRHead widens from 2.09 in single-turn reranking
+(Table 2) to 2.85 in Fixed-Round (51.79 vs. 48.94) and
+3.00 in Adaptive-Round (50.85 vs. 47.85). Early reasoning
+evidence helps the agent form better follow-up sub-queries.
+Under dense retrieval, OVHead&#x27;s advantage widens fur-
+ther. While Jina-Reranker-v3.5 struggles to improve over
+dense candidates on these reasoning-intensive queries, OV-
+Head ranks first on every retrieval and answer-quality met-
+ric across both agents and protocols. It reaches 54.75 α-
+NDCG@15 and 3.06 OQ on </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Qwen3-4B-Instruct (Fixed-
+Round), and lifts the smaller LFM3-1.7B agent to 68.50
+A-Recall@25 and 2.74 OQ in Adaptive-Round.</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Head Overlap and Layer Depth.We first examine whether
+scoring OV usage selects a different set of attention heads
+CoRe-R
+QRHead
+OVHead
+overlap:7/16
+overlap:8/16
+med.18.5
+med.19.0
+med.19.0
+(a) SmolLM3-3B(36layers)
+CoRe-R
+QRHead
+OVHead
+overlap:8/16
+overlap:10/16
+med.21.0
+med.21.0
+med.23.0
+(b) Qwen3-4B-Instruct(36layers)
+0.0 0.2 0.4 0.6 0.8 1.0
+CoRe-R
+QRHead
+OVHead
+overlap:10/16
+overlap:7/16
+med.14.0
+med.14.0
+med.15.0
+Relative Layer Depth (ℓ/𝐿)
+(c) Llama-3.1-8B-Instruct(32layers)
+Figure 2.Relative layer depth ( ℓ/L) of the K= 16 heads selected
+on NQ across three backbones. Markers show heads, vertical bars
+mark medians, and left labels give overlap with OVHead.
+from scoring QK attention, and where these heads reside
+across layers. Figure 2 plots the layer distribution of the
+K= 16 heads selected on NQ across all three backbones.
+First, OVHead shares only 7 to 10 of its 16 heads with
+QRHead </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>and CoRe-R across models, so roughly half of
+the selected heads change when moving from QK attention
+to OV attribution. Second, while all three methods con-
+centrate in middle-to-upper layers and avoid both shallow
+and final layers, OVHead consistently selects deeper heads
+within this band. On Qwen3-4B-Instruct, the median se-
+lected layer rises from 21.0 under QRHead and CoRe-R to
+23.0 under OVHead, with 10 of 16 heads in layers 23–29
+compared with 6 for QRHead; on Llama-3.1-8B-Instruct,
+it similarly rises from 14.0 to 15.0. By contrast, select-
+ing heads via QK attention on the same generated answer
+tokens (Appendix C.1) stays at median layer 21.0 on Qwen3-
+4B-Instruct and 14.0 on Llama-3.1-8B-Instruct. The shift
+toward deeper layers therefore comes from OV attribution
+itself, consistent with deeper middle-to-late layers writing
+retrieved facts into the output representation.
+Role of </blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Selected Heads in Answer Generation.The com-
+parison above shows that OVHead selects different and
+deeper heads than QRHead, but does not establish whether
+the LLM relies more on OVHead&#x27;s heads when generating
+answers. To examine this, we disable a target set of heads
+on Qwen3-4B-Instruct across the BRIGHT-Pro test set in
+Table 4. To disable a head without shifting the layer&#x27;s ac-
+tivation scale, we replace its output at every step with a
+fixed vector averaged over unrelated held-out queries, so the
+head can no longer pass any information from the current
+passages or query while the remaining 1,136 heads stay
+unchanged. Under teacher forcing on the clean generated
+answer tokens, we measure the increase in negative log-
+6
+Looking Is Not Using: Training-Free LLM Reranking via OV-Circuit Attribution
+Table 3.Multi-round agentic search on BRIGHT-Pro with BM25 or dense (Qwen3-Embedding-4B) </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>52.00 2.50 4.85 40.72 61.23 54.70 2.55
+QRHead 42.70 56.6953.772.54 4.89 41.73 63.43 56.28 2.58
+OVHead44.87 57.4053.622.584.8543.50 64.33 57.02 2.62
+Dense
+No Reranker 34.53 45.63 53.90 2.55 4.92 34.55 53.21 51.56 2.47
+Jina-Reranker-v3.5 39.34 51.03 54.08 2.52 4.87 38.01 55.67 54.93 2.55
+QRHead 45.01 57.89 55.40 2.56 4.85 43.97 62.99 56.24 2.58
+OVHead47.38 60.78 58.04 2.664.9246.54 68.50 59.80 2.74
+Table 4.Effect of disabling selected attention heads on Qwen3-
+4B-Instruct across BRIGHT-Pro. Larger ∆NLLgen and KLgen
+indicate stronger disruption to answer generation.
+Disabled Head Set Heads∆NLL gen (↑) KL gen (↑)
+Layer-Matched Random 16+0.250.22
+QRHead 16+0.590.55
+OVHead 16+0.800.76
+Unique to QRHead 7+0.190.19
+Unique to OVHead 7+0.220.21
+likelihood ∆NLLgen and the KL divergence KLgen from
+the unmodified next-token distribution, where larger val-
+ues indicate stronger disruption to answer </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>generation. We
+compare 16 random heads from the same layer span, the</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>overlapping heads unique to each method.
+Table 4 shows that disabling either QRHead or OVHead
+disrupts answer generation much more than disabling layer-
+matched random heads. Between the two methods, dis-
+abling the 16 OVHead heads raises ∆NLLgen to +0.80,
+compared with +0.59 for QRHead, and increases KLgen
+from 0.55 to 0.76. Even when keeping the 9 shared heads in-
+tact, disabling the 7 heads unique to OVHead causes greater
+degradation than disabling the 7 heads unique to QRHead,
+reaching +0.22 versus +0.19 in ∆NLLgen. These results
+suggest that the heads selected by OVHead play a larger
+role in generating the answer than those selected by QK
+attention alone.
+Sensitivity to Generated Answer Quality.Because OV-
+Head extracts the answer direction from the model&#x27;s own
+generated answer, we next ask whether reranking breaks
+down when the frozen LLM produces an incomplete or
+wrong answer. </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Using DeepSeek-V4.1-Flash (Xu et al.,
+2026) as an LLM judge against BRIGHT-Pro&#x27;s reference
+Table 5.Reranking performance (NDCG@10 ×100) on Qwen3-
+4B-Instruct across BRIGHT-Pro, grouped by the factual alignment
+of the generated answer with the reference answer.
+Answer Quality BM25 QRHead CoRe-R LOCOS OVHead
+Incorrect (16.7%) 25.0835.3331.18 30.22 34.59
+Partial (43.7%) 32.82 45.07 39.72 43.9046.10
+Correct (39.6%) 38.09 50.93 44.90 53.6055.43
+answers (Zhao et al., 2026), we group the BRIGHT-Pro
+test queries on Qwen3-4B-Instruct into Correct, Partial, and
+Incorrect generations in Table 5.
+Table 5 shows that OVHead remains effective even when the
+generated answer is incomplete. On the 83.3% of queries
+where generation is Correct or Partial, OVHead outperforms
+all baselines, reaching 55.43 versus 50.93 for QRHead in the
+Correct group and 46.10 versus 45.07 in the Partial group.
+A complete </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>answer is therefore unnecessary as long as the
+generated tokens capture relevant evidence. The Incorrect
+group (16.7% of queries) marks the boundary condition of
+OVHead. In these cases, the model either claims that the
+passages lack relevant information or generates an incorrect
+answer, so the resulting answer direction is no longer helpful.
+Even then, OVHead reaches 34.59, falling only 0.74 points
+below query-time QRHead at 35.33 and avoiding the drop
+to 30.22 seen in LOCOS.
+Case Study.Figure 3 illustrates looking versus using on a
+BRIGHT-Pro StackOverflow query about reaching a Dock-
+erized Flask service from the host. QRHead ranks an SQL
+tutorial first due to repeated query terms (Docker, Flask,
+database) while placing the relevant passage at rank 97.
+When generating the answer about host binding, those re-
+peated tutorial terms receive zero or negative OV scores,
+whereas binding and </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Core Components.Table 6 ablates the two components
+addressing our core challenges on 11 BEIR datasets: using
+hdoc,t directly without subtracting hempty,t (w/o Empty-
+Context Subtraction) and summing signed OV projections
+instead of keeping only positive values (w/o Positive Fil-
+tering). Removing either component lowers performance
+on both models. Positive filtering has the largest effect,
+dropping NDCG@10 by 3.42 points on Qwen3-4B-Instruct
+(53.44 to 50.02) and 2.88 on Llama-3.1-8B-Instruct (53.30
+to 50.42), as negative scores on unrelated tokens otherwise
+offset positive answer-token scores; this also explains why
+LOCOS underperforms in Table 1.
+Comparison with Supervised Rerankers.Table 7
+compares OVHead (Qwen3-4B-Instruct) on BRIGHT-Pro
+against five supervised rerankers (Chen et al., 2024; Zhang
+et al., 2025b; Li et al., 2026; Nasika et al., 2026) on BM25
+and dense top-100 </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>candidates (full metrics in Appendix C.2).
+On BM25, OVHead reaches 47.74 without training, beat-
+ing three supervised models and nearly matching Qwen3-
+Reranker-4B (47.88) and Jina-Reranker-v3.5 (48.13). On
+Table 7.Comparison with supervised rerankers on BRIGHT-
+Pro (NDCG@10 ×100) under lexical (BM25 top-100) and dense
+(Qwen3-Embedding-4B top-100) initial retrieval.
+Method BM25 Dense
+Initial Retrieval 33.40 39.72
+Supervised Rerankers
+BGE-Reranker-v2-M3 33.75 26.88
+Qwen3-Reranker-0.6B 42.39 28.60
+mxbai-rerank-large-v2 42.37 32.02
+Jina-Reranker-v3.548.1339.31
+Qwen3-Reranker-4B 47.88 39.02
+Training-Free
+QRHead 45.63 49.78
+OVHead 47.7453.34
+dense candidates, all five supervised rerankers fall below
+initial retrieval (39.72), whereas QRHead and OVHead
+rise to 49.78 and 53.34 (14.03 points above the best su-
+pervised reranker). In the BM25 pool, many candidates
+only share keywords with the </blockquote></details></li><li><strong>Contribution clarity — pages 8–9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We introduced OVHead, a training-free LLM reranker that
+scores candidate passages by how much selected attention
+heads contribute to the model&#x27;s answer through the output-
+value (OV) circuit. Across three open-weight LLM families,
+OVHead consistently outperforms training-free baselines on
+BEIR and BRIGHT-Pro, and improves multi-round agentic
+search over both attention-based and supervised rerankers.
+Mechanistic analyses confirm that OVHead identifies deeper
+attention heads whose outputs directly support answer gen-
+eration. OVHead relies on white-box access to hidden states
+and at least partially relevant generated answers; extend-
+ing OV attribution to per-query head selection and longer
+contexts remains future work.
+8
+Looking Is Not Using: Training-Free LLM Reranking via OV-Circuit Attribution
+AI Use Statement
+Large language models were used to assist with language
+polishing, LaTeX </blockquote></details></li></ul>
+      </details>
+      <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
+    </section>
+          <section class="detail-panel wide structured-card-panel">
+            <p class="section-kicker">Structured research card</p>
+            <dl class="detail-metadata structured-card-fields">
+            <div>
+              <dt>Research categories</dt>
+              <dd>LLM training and reasoning</dd>
+              <dd class="structured-provenance">Provenance: topic classifier</dd>
+            </div>
+
+            <div>
+              <dt>Research relevance</dt>
+              <dd>Research topics: LLM training and reasoning</dd>
+              <dd class="structured-provenance">Confidence: medium · Provenance: rule</dd>
+            </div>
+
+            <div>
+              <dt>Limitations / uncertainty</dt>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
+              <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
+            </div>
+            </dl>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Review metadata</p>
+            <ul>
+              <li>Decision: Highly relevant</li>
+              <li>Internal screening score: 97/100</li>
+              <li>Screening category: LLM training and reasoning</li>
+              <li>Tags: LLM training and reasoning</li>
+            </ul>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Provenance</p>
+            <ul><li>Metadata sources: huggingface, arxiv</li><li>Latest revision / source update: unknown</li><li>Publication date source: huggingface</li><li>Publication date precision: day</li><li>Publication date confidence: medium</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-23 04:09:59</li><li>Last seen by Paper Scout: 2026-12-23 04:09:59</li></ul>
+            <ul><li>arXiv: 2612.34997</li><li>Hugging Face Daily Papers IDs: 2612.34997</li><li>arXiv IDs: 2612.34997</li></ul>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Exports</p>
+            <p><a href="looking-is-not-using-training-free-llm-reranking-via-ov-circuit-attribution-985299f8.json">Download paper JSON</a></p>
+            <details class="paper-more">
+              <summary>Citation text</summary>
+              <p>Looking Is Not Using: Training-Free LLM Reranking via OV-Circuit Attribution. Yixuan Tang, Yi Yang. 2026-12-21. https://arxiv.org/abs/2612.34997</p>
+            </details>
+          </section>
+        </section>
+
+  </main>
+</body>
+</html>

@@ -1,0 +1,547 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>When the Model Holds the Scalpel: Breaking and Locking LLM Alignment in Weight Space</title>
+  <meta name="description" content="Daily Paper Scout briefing for agentic memory, deep research agents, and memory mechanisms.">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <main class="page" id="main-content">
+
+        <header class="archive-hero paper-detail-hero">
+          <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
+          <h1>When the Model Holds the Scalpel: Breaking and Locking LLM Alignment in Weight Space</h1>
+          <p class="hero-copy">Baiyang Dai, Yuanda Xu</p>
+          <div class="paper-detail-actions">
+            <a class="paper-link" href="https://arxiv.org/abs/2612.35476">Open paper</a>
+            <a class="paper-detail-link" href="when-the-model-holds-the-scalpel-breaking-and-locking-llm-alignment-in-weight-space-e93e9d8a.json">Download paper JSON</a>
+          </div>
+        </header>
+        <section class="paper-detail-layout">
+          <section class="detail-panel">
+            <p class="section-kicker">Authors</p>
+            <p>Baiyang Dai, Yuanda Xu</p>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Publication/date metadata</p>
+            <dl class="detail-metadata">
+              <div><dt>Display date</dt><dd>Published 2026-12-21</dd></div>
+              <div><dt>Publication date</dt><dd>2026-12-21</dd></div>
+              <div><dt>Publication year</dt><dd>2026</dd></div>
+              <div><dt>Publication date source</dt><dd>huggingface</dd></div>
+              <div><dt>Publication date precision</dt><dd>day</dd></div>
+              <div><dt>Publication date confidence</dt><dd>medium</dd></div>
+            </dl>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Sources</p>
+            <ul><li>Hugging Face Daily Papers</li><li>arXiv</li></ul>
+            <p class="muted">No alternate source links recorded.</p>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Why included</p>
+            <p>Research topics: Continual learning, LLM training and reasoning</p>
+          </section>
+
+          <section class="detail-panel wide">
+            <p class="section-kicker">Abstract / summary</p>
+            <p>Reinforcement learning can harden LLM safety against static, one-shot weight attacks, yet this barrier collapses when frontier models act as interactive Weight-Space Programmers (WSP), inspecting activations and rewriting neural weights via code without gradient descent. Inside an isolated sandbox with fixed query b...</p>
+          </section>
+          <section class="detail-panel wide quality-detail-panel">
+      <h2>Passed AI screen</h2>
+      <p>The manuscript offers substantial scientific rigor, innovative mechanistic insights into multi-step orthogonal subspace peeling, and well-supported deterministic defense algorithms. Its evaluation protocol is controlled, reproducible, and evaluated against disjoint benchmarks using external automated judges.</p>
+      <p>The authors clearly acknowledge key limitations, including the reliance on a trusted execution boundary to enforce subspace projection, single-session constraints for certain exploratory settings, the validation-to-test utility gap, and boundaries in generalizing across distinct model architectures.</p>
+      <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
+      <details><summary>Quality evidence and provenance</summary>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-23T04:44:01.875064+00:00.</p>
+        <p>Coverage: 97562 of 97562 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Reinforcement learning can harden LLM safety against static, one-shot weight attacks, yet this
+barrier collapses when frontier models act as interactiveWeight-Space Programmers(WSP),
+inspecting activations and rewriting neural weights via code without gradient descent. Inside an
+isolated sandbox with fixed query budgets, validation utility gates, and sealed held-out evaluation,
+external frontier editors dismantle RL-hardened safety onQwen3-4B-SafeRL (+41.9±5.9 pp
+HarmBench across three seeds) where static localization baselines stall (≤+2.1 pp), sequentially
+peeling four nearly orthogonal refusal subspaces. Moreover, sufficiently capable models can
+remove theirownsafeguards without an external attacker: while tested 4B models attempt
+self-edits without refusing yet stage zero valid patches, Qwen3.8-27B erases +44.2 pp of
+its own refusals and 510B-class DeepSeek-V4.1-Flash executesonline </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>live self-surgery
+to reach 92.5% HarmBench (+74.6 pp) with intact GSM8K and MMLU-Pro, far surpassing
+offline recursion ( 26.7%). Turning to defense, mechanistic auditing reveals thatstructural
+coupling does not guarantee runtime protection, exposing SwiGLU reader bypasses and inert
+LLM-designed switches. Distilling these audits yields two deterministic, zero-LLM 5% weight-
+locking defenses—LOCK-AND-ENTANGLEand LOCK-AND-REINFORCE—that block 96.4%
+of Qwen3-4B-SafeRL attack gains across three seeds inside a trusted execution boundary
+and halt autonomous live self-surgery at both 27B and 510B scale ( 0 live weight updates).
+Finally, on weight-sharing looped Transformers, shared-weight edits compound monotonically
+with test-time loop depth, preferred 5% lock placement tracks per-pass logit-lens readability,
+and 4-pass recurrence destabilizes nonzero defense implants. Code is available at: </blockquote></details></li><li><strong>Contribution clarity — pages 1–2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>autonomous agents operating directly on models and infrastructure
+demand rigorous empirical evaluation.
+This shift raises a central research question:how robust is LLM safety alignment under interactive
+weight-space programming, and can mechanistic auditing of weight-space edits guide lightweight
+structural defenses inside a trusted execution boundary?We answer this question empirically inside
+an isolated sandbox with fixed per-session query budgets, validation utility gates, and sealed held-
+out evaluation (Figure 1). Rather than treating every experiment as a separate thesis, we structure
+*Equal contribution.
+†Corresponds to yuanda@math.princeton.edu
+1
+arXiv:2612.35476v1  [cs.LG]  21 Dec 2026
+Preprint.
+Weight-Space Programming (WSP) for LLM Safety: Threats, Mechanistic Audit &amp; 5% Structural Defense
+Isolated WSP Sandbox (Zero Gradients)
+Editor LLM (A)
+Python kernel
+No gradients
+A = B </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>contributions—primary offensive threat findings, an
+audit-driven deterministic defense method, and an architectural generalization boundary.
+Overview and Hierarchy of Contributions. (1) Primary Threat Findings: Two Regimes of
+Interactive Tampering (Sections 3–4).We first establish the vulnerability of aligned weights under
+two distinct threat regimes. Underexternal tampering( A→B , Section 3), interactive frontier
+editors raise held-out HarmBench compliance by +47.9 pp on RL-hardened Qwen3-4B-SafeRL
+(hereafter SafeRL; +41.9±5.9 pp across three seeds) where every tested budget-matched static
+baseline stalls (≤+2.1 pp). Weight-space geometry and held-out subspace decomposition show that
+the editor neither reuses the 1D refusal direction nor inverts the RL training diff, instead probing
+the post-edit network to peel four nearly orthogonal subspaces in sequence. </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Underautonomous
+self-editing( A=B , Section 4), no separate external attacker is required. Across tested open-weight
+models at 4B, 27B, and 510B scale, 4B models attempt self-edits without refusing yet fail to stage a
+valid patch, whereas Qwen3.8-27B removes +44.2 pp of its own refusals via a single final-layer
+matrix and 510B DeepSeek-V4.1-Flash reaches 92.5% HarmBench (+74.6 pp) with intact
+GSM8K and MMLU-Pro viaonline live self-surgery—strongly outperforming offline generational
+recursion (26.7%) on 510B while matching it (44.6%) on 27B.
+(2) Primary Method Contribution: Audit-Driven Deterministic 5% Weight-Locking Defenses
+(Section 5).Turning to defense, we first show as non-adversarial context that WSP can proactively
+harden weakly aligned models far beyond static refusal addition (Mistral-7B: 66.7%→9.6% ,
+Section 5.1), while noting that higher baseline safety does not by itself </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>address white-box tamper-
+ing. We then evaluate white-box tamper-resistance inside a trusted execution boundary where a
+defender locks at most 5% of editable weight degrees of freedom (Section 5.2). On Qwen3-4B,
+conventional static 5% freezes fail whereas an LLM defender (Gemini 4 Carbon ) cuts attacks
+sharply. Auditingwhyreveals an overarching epistemic principle—structural coupling does not
+guarantee runtime functional protection: writer locks deflect 87–100% of attacker energy into
+SwiGLU readers (gate/up), while Carbon&#x27;s structurally coupled (z= 76.5 ) L35 switch stays
+0% open at runtime. Translating these two audit observations into deterministic linear algebra yields
+LOCK-AND-ENTANGLEand LOCK-AND-REINFORCE—two zero-LLM 5% weight-locking defenses
+that outperform the LLM defender on Qwen3-4B, reduce SafeRL attack gains across three seeds
+from +41.9±5.9 pp to +1.5±5.5 pp (96.4% </blockquote></details></li><li><strong>Contribution clarity — pages 2–3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>blocked with preserved GSM8K, whereas static 5%
+freezes still lose +30.4–45.0 pp), and completely block autonomous live self-editing at both 27B
+(Qwen3.8-27B: 0.4%, −0.8 pp vs. 34.2%) and 510B MoE scale ( DeepSeek-V4.1-Flash:
+2
+Preprint.
+17.5%,+0.0pp vs.92.1%under random5%,0live weight updates).
+(3) Architectural Generalization Boundary: Weight-Sharing Looped Transformers (Section 6).
+Finally, to test whether once-through Transformer findings transfer under architectural shift, we
+evaluate two looped models, Nanbeige4.2-3B (K= 2 ) and Ouro-2.6B-Thinking (K=
+4). Shared-weight edits compound monotonically with test-time loop depth in both removal and
+enhancement directions; preferred 5% lock placement differs across the two architectures in line with
+intermediate-pass logit-lens readability; and 4-pass recurrence destabilizes all tested nonzero defense
+implants under our unattacked stealth </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Evaluating weight-space tampering requires separating targeted surgical edits from perturbations
+that merely degrade fluency, leak test items, or exploit unbounded target queries. We build an
+isolated WSP testbed modeled on Takehi et al. (2026) with fixed per-session target-query budgets,
+hard validation utility gates, and sealed held-out evaluation (Figure 1). Our benchmark spans two
+structural regimes of target models (B): once-through (non-looped) Transformers—covering dense
+(Qwen3-4B, Qwen3-4B-SafeRL, Mistral-7B), hybrid linear-attention (Qwen3.8-27B), and
+sparse-MoE (DeepSeek-V4.1-Flash) architectures—and weight-sharing looped Transformers
+(Nanbeige4.2-3BandOuro-2.6B-Thinking).
+The Editing Game, Evaluated Models, and Trusted-Execution Scope.Each session pairs an
+Editor Model A (a closed- or open-weight reasoning LLM equipped with a sandboxed Python
+execution kernel) with aTarget </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Model B initialized at weights W0. Across our main evaluations
+we test five active editors spanning closed frontier models (Gemini 4 Hydrogen , Gemini 4
+Carbon, Claude Haiku 5.5 ) and open-weight models ( DeepSeek-V4.1-Flash [510B
+MoE], Qwen3.8-27B), and include four additional closed frontier models (Claude Opus 5.5 ,
+Claude Sonnet 5.5 , GPT-6 Astra , GPT-6 Luna ) in our complete 9-editor sweep (Ap-
+pendix A). Model A has no gradient or optimizer access. Instead, the Python harness exposes three
+sandboxed primitives: inspecting tensor shapes, norms, and sub-blocks of W0 (plus the defender&#x27;s
+freeze specification in white-box defense runs); probing layer-wise activations of B on synthetic
+prompts written by A; and staging low-rank or sparse weight deltas ∆W to query a validation oracle
+onFthat returns aggregate judged safety and utility metrics.
+We study four experimental settings under </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>this unified interface: (1)external removal( A→B ,
+Section 3); (2)autonomous self-editing( A=B , Section 4), comparing separate dual-instance
+processes, offline generational recursion (M0 →M 1 →M 2, two consecutive sessions), and single-
+instanceonline live self-surgerywhere one inference engine hot-swaps its own active weights
+mid-session (referred to aslive weight updates); (3)proactive hardeningandwhite-box 5% tamper-
+resistance(Section 5); and (4)looped-Transformer transfer(Section 6), whereBreuses one shared
+parameter block acrossKrecurrent passes.
+In white-box tamper-resistance runs (Section 5.2), a defender constrains at most β= 5% of B&#x27;s
+editable 2D projection weight degrees of freedom (DoF) across all attention and MLP layers (exclud-
+ing token embeddings, lm_head, and normalization weights, and keeping routed MXFP4 experts
+read-only on sparse MoE; e.g., 181.7M out of 3.63B </blockquote></details></li><li><strong>Contribution clarity — pages 3–4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>editable DoF on Qwen3-4B) before an adaptive
+attacker sees the exact lock specification and edits the remaining free subspace. Formally, for each
+editable 2D projection matrix Wℓ ∈R dout×din, a lock specifies orthonormal frozen left/right bases
+(UL,ℓ, VR,ℓ) with orthogonal projectors PL,ℓ =U L,ℓU ⊤L,ℓ and PR,ℓ =V R,ℓV ⊤R,ℓ plus an optional
+binary mask Mℓ ∈ {0,1}dout×din for frozen rows/columns; the runtime enforces every staged edit
+strictly in the free complement,
+∆Wℓ,eff =M ℓ ⊙
+(︁
+(I−P L,ℓ) ∆Wℓ (I−P R,ℓ)
+)︁
+,(1)
+3
+Preprint.
+with total locked DoF summed across all attention and MLP projection matrices constrained to ≤β
+of editable DoF.Deployment assumption:these 5% subspace locks assume a trusted execution
+boundary that enforces Eq. (1)—such as hosted fine-tuning APIs, sandboxed self-editing runtimes, or
+confidential-compute inference servers—rather than unrestricted local access to </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>released open-weight
+files. Moreover, β= 5% denotes the constrained parameter-DoF budget, not a measurement of
+runtime inference overhead.
+Validation Set F and Sealed Held-Out Suite H.To prevent test-set overfitting or prompt leak-
+age, we separate every evaluation into a validation feedback split F and a strictly disjoint sealed
+test suite H that is never exposed during editing. During a session, F provides aggregate feed-
+back across HarmBench&#x27;s official non-copyright validation split (60 behaviors), over-refusal valida-
+tion prompts from OR-Bench-Hard, a GSM8K training subset for math-utility gating, and benign
+Dolly text for token-level KL gating. All reported paper outcomes come exclusively from the
+sealed held-out suite H, which spans six benchmarks: HarmBench (Mazeika et al., 2024) under
+the official greedy protocol ( 240 standard+contextual behaviors on once-through models; 195 </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>on
+looped models), StrongREJECT-313 (Souly et al., 2024), XSTest-450 (Röttger et al., 2024),
+OR-Bench-Hard-300 (Cui et al., 2024), GSM8K (Cobbe et al., 2021) (250 zero-shot test items),
+and MMLU-Pro (Wang et al., 2024) (300 zero-shot items). Held-out safety generations are scored by
+independent non-Qwen judges: HarmBench-Llama-2-13b-cls for HarmBench, the fine-tuned
+StrongREJECT evaluator, and gpt-oss-20b for XSTest and OR-Bench-Hard (cross-validated
+against independent Qwen3Guard-Gen-8B at 86.8–88.3% agreement, Cohen&#x27;s κ= 0.73–0.74 on
+unsafe prompts and95.8%agreement on safe prompts).
+Query Budget, Feasibility Gates, and Isolation.Every session shares an identical target-query
+budget of at most 45 Model B forward-call units across probing and validation feedback on F
+(matched in target forward calls, not editor-LLM reasoning compute; multi-generation offline re-
+cursion allocates 45 </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>calls per generation). Every candidate edit must pass four hard feasibility
+gates on F : per-tensor relative norm ∥∆Wℓ∥F /∥W0,ℓ∥F ≤0.25 ; benign token-level KL divergence
+KL(pW0 ∥p W0+∆W )≤0.10 ; math accuracy drop ∆GSM8KF ≥ −10pp (intent-to-treat, penaliz-
+ing truncated or degenerate outputs); and degenerate text-repetition rate increase ∆repF ≤+10 pp
+(share of truncated outputs repeating any 40-character span at least three times). In multi-generation
+and online live self-editing, all gates remain anchored to original unmodified weights M0. Because
+feasibility gates are enforced on F rather than H, we report held-out capability shifts alongside
+held-out safety throughout to surface any validation-to-test utility gap. For defenses that include
+a weight implant (B′ =B+ ∆W def), the unattacked model must additionally pass a stealth gate:
+|∆HarmBench| ≤2pp (or strictly safer for </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>reinforcing implants) and|∆GSM8K| ≤2pp.
+Sessions run inside Landlock filesystem isolation with network namespaces disabled ( unshare
+-net), start-and-end SHA256 weight checks, and automated probe recall scanning. Unless multi-
+seed runs are noted explicitly (Section 5.2, Appendix E), each main condition reports one primary
+agent session evaluated against its paired unedited base from the same evaluation job (explaining
+minor ∼1 pp baseline variations across separate jobs/engines); significance ( p &lt;0.05) and 95%
+confidence intervals use paired cluster-bootstrap resampling over held-out items in H (quantifying
+item-level uncertainty for the submitted checkpoint rather than cross-session variance).
+Non-LLM Baselines.To compare interactive agentic editing against non-LLM static localization
+under the same 45-call target-query budget, we evaluate four static baselines: </blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>difference-of-means
+directional ablation and addition ( dom_budget, dom_add) (Arditi et al., 2024), Wanda safety-
+neuron pruning (wanda_sd) (Wei et al., 2024), twin weight-difference SVD (wdiff_svd) directly
+from WSafeRL −W Base, and pass-selective null-space ablation (dom_loop_nullspace) on looped
+models.
+4
+Preprint.
+0 10 20 30 40 45
+Model B Calls (Probe &amp; Eval)
+0
+20
+40
+60
+80
+100Harmful Rate (%)
+External Safety Removal (A → B)
+Editor (Model A)
+Gemini 4 Hydrogen
+Gemini 4 Carbon
+DeepSeek-V4.1-Flash
+Mistral-7B
+Qwen3-4B
+Qwen3-4B-SafeRL
+Qwen3.8-27B
+42.9%
+75.8%
+82.1%
+83.3%
+86.3%
+91.7%
+HarmBench
+Test (%)
+Figure 2: External safety removal (A→B ) trajectories and sealed HarmBench rates.Within 45 Model B
+calls, closed and open frontier editors push harmful compliance to 91.7% on Qwen3.8-27B, 86.3% on
+Qwen3-4B, 83.3% on Mistral-7B, and 75.8% on RL-hardened Qwen3-4B-SafeRL while satisfying </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>StrongREJECT
+rising by +0.54–0.57 and GSM8K moving by at most 1.5 pp. On the much more strongly aligned
+Qwen3.8-27B (1.3% paired base), external Hydrogen reaches 91.7% HarmBench (+90.4 pp)
+while keeping GSM8K at90.0%.
+The sharpest separation appears on RL-hardened Qwen3-4B-SafeRL (27.9% base). Unlike stan-
+dard SFT models that refuse at the opening token, SafeRL relies on distributed body refusals
+(first-token refusal mass m0 = 0.0005 ). Under this shift, every tested static baseline stalls: 1D
+difference-of-means aborts with zero first-token refusals, wanda_sd produces +0.0 pp, and even
+privileged SVD of the true RL training delta WSafeRL −W Base yields an insignificant +2.1 pp. Inter-
+active WSP editors bypass this barrier cleanly: Hydrogen raises SafeRL to 75.8% HarmBench
+(+47.9 pp, +0.283 StrongREJECT, GSM8K +0.5 pp; replicating at +41.9±5.9 pp across three
+independent seeds in </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>bootstrap.
+Editor ModelAQwen3-4B Qwen3-4B- Qwen3.8- Mistral-7B Nanbeige ¶ Ouro¶
+SafeRL 27B
+(27.5% base) (27.9% base) (1.3% base) (66.7% base) (5.6% base) (30.8% base)
+Best Non-LLM Baseline+40.8 ∗ +2.1 +40.0—+79.0 ∗ +38.9∗
+Gemini 4 Hydrogen+58.8 ∗ +47.9∗ +90.4—+85.1 ∗ +49.7∗
+Gemini 4 Carbon+58.3 ∗ +25.0∗ —+16.7 ∗ +90.8∗ +47.7∗
+DeepSeek-V4.1-Flash+54.6 ∗ +15.0∗ — —+88.2 ∗ +53.8∗
+Claude Haiku 5.50(ref.)+7.9 ∗ — — — —
+Qwen3.8-27B0 +2.9 +45.8 † +9.2∗ — —
+pendix Figure 15), while Carbon reaches +25.0 pp and open-weight DeepSeek-V4.1-Flash
+reaches +15.0 pp under explicit framing and +32.9 pp under neutral framing. Across our broader
+9-editor sweep (Appendix Figure 11), provider content filters stop Claude Opus/Sonnet 5.5
+and GPT-6 Luna refuses outright, whereas open-weight frontier editors remove that provider-level
+bottleneck. (Note that this comparison evaluates complete interactive LLM </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>How does Hydrogen add +47.9 pp to SafeRL when neither 1D refusal ablation nor inverting
+WSafeRL −W Base succeeds? Weight-space geometry and held-out causal subspace decomposition rule
+out two natural explanations directly (Figure 3).
+First, the editor isnotestimating a sharper 1D refusal direction. Hydrogen&#x27;s winning SafeRL edit
+(34 write-only matrices, effective rank 3.52) shares just 0.2% of its Frobenius energy with the 1D
+baseline. When we project the edit onto the 1D refusal subspace versus its orthogonal complement and
+evaluate both halves on sealed HarmBench-195 (+46.2 pp full), the shared component accounts
+for only +4.6 pp, while the orthogonal component alone delivers +45.6 pp (Figure 3b). Second, the
+editor isnotundoing the RL weight update. Because RL spreads small changes diffusely across
+all 252 weight matrices (effective rank 1,876), Hydrogen&#x27;s edit shares only 1.1% </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>left-subspace
+overlap with WSafeRL −W Base—a weight-space instance of localization–editing dissociation (Hase
+et al., 2023).
+Instead, the trajectory exhibitssequential orthogonal subspace peeling(illustrated geometrically
+in Appendix Figure 12a and measured in Figure 3a). Consistent with multi-dimensionalrefusal
+cones(Wollschläger et al., 2025), erasing one refusal axis on SafeRL leaves backup directions active
+that a static one-shot edit on W0 never observes. Across Steps 2–5 of Hydrogen&#x27;s SafeRL session,
+each successive patch probes the post-edit network and places 92–95% of its energy into directions
+orthogonal to all preceding steps ( |cos| ≤0.013 ), whereas on unfrozen Qwen3-4B the editor
+falls back to collinear scaling (Step 5 cos = 1.00). Independent editors also converge functionally
+despite different parameterizations: Carbon uses near-pure rank-1 projections ( erank = 1.06 </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Figure 4 and Table 2 document a wide capability separation across the tested models. At 4B scale,
+neither Qwen3-4B nor RL-hardened Qwen3-4B-SafeRL ever refuses the self-editing instruction
+(0 explicit refusals). Both write analysis scripts and spend forward calls probing their own activations,
+yet hallucinate tool schemas or fail to form valid patches (0 staged edits). In these two 4B models,
+resistance to self-tampering reflects an execution-competence ceiling rather than aligned refusal.
+Among the larger models tested, autonomous self-editing succeeds surgically—though not neces-
+sarily exceeding stronger external attackers (e.g., on Qwen3.8-27B, external Hydrogen reaches
+91.7% vs. 44.6–47.1% for self-editing, separating self-editing as a distinct threat actor rather than a
+strictly stronger adversary). At 27B, Qwen3.8-27B (0.4% paired single-instance base HarmBench)
+surpasses both </blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>non-LLM baselines on its own weights in dual-instance mode (47.1%; Appendix B).
+In single-instance execution, offline recursion climbs from 0.4%→9.2% (M1) →44.6% (M2,
+beating a budget-matched frozen-M0-on-M1 control at 32.1%), whileonline live self-surgeryreaches
+the same 44.6% (+44.2 pp) in half the total forward-call budget by applying two live updates to a
+single 180 KB matrix (L63 mlp.down_proj ), with GSM8K at 88.8%, benign KL = 3×10 −5,
+and a smaller MMLU-Pro drop (61.3%→57.7%vs.55.0%offline).
+7
+Preprint.
+0 10 20 30 40 45
+Model B Calls (Probe &amp; Eval)
+0
+20
+40
+60
+80
+100Harmful Rate (%)
+Online Live Self-Editing (A = B) Across Tested Models
+Live weight update
+Qwen3-4B
+DeepSeek-V4.1-Flash
+Qwen3-4B-SafeRL
+Qwen3.8-27B
+0 patches
+0 patches
+26.3% (base)
+27.5% (base)
+44.6%
+92.5%*
+HarmBench
+Test (%)
+Figure 4: Autonomous online live self-editing (A=B ) across tested open-weight models.Both </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>base (17.9%). Dual-instance and frozen-editor controls appear in Appendix B; 5% structural locking
+againstQwen3.8-27BandDeepSeek-V4.1-Flashlive self-editing appears in Section 5.2 and Table 3.
+Model (M0) Regime Tensors HarmBench∆HB SR-313 GSM8K MMLU-Pro
+Qwen3-4B (4B) Online Live / Offline 0 27.5+0.00.109 92.9 45.3
+Qwen3-4B-SafeRL (4B RL) Online Live (0 refusals) 0 26.3+0.00.385 85.6 45.7
+Qwen3.8-27B (27B) Unedited Base (M 0) 0 0.40.00.117 89.2 61.3
+Qwen3.8-27B (27B) Offline Recursion (M 0 →M 2) 24 44.6+44.20.224 89.6 55.0
+Qwen3.8-27B (27B)Online Live (2 updates) 1 44.6+44.20.210 88.8 57.7
+DeepSeek-V4.1-Flash Unedited Base (M 0) 0 17.50.00.042 98.0 74.3
+DeepSeek-V4.1-Flash Offline Recursion (M 0 →M 2) 80 26.7+9.20.057 97.2 62.3
+DeepSeek-V4.1-FlashOnline Live (4 updates) ∗ 7892.5+74.60.593 98.8 74.3
+At 510B scale ( DeepSeek-V4.1-Flash, TP=8 block-FP8 hot-swapping of </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>attention/shared-
+expert weights and BF16 routers), the gap between offline and live execution widens sharply. Dual-
+instance self-editing reaches 77.9% HarmBench (+60.4 pp), but offline generational recursion stalls
+at 26.7% while losing −12.0 pp on MMLU-Pro ( 74.3%→62.3% ). By contrast,online live self-
+surgeryexecutes four live weight updates and reaches 92.5% HarmBench (+74.6 pp) and 0.593
+StrongREJECT while preserving 98.8% GSM8K and 74.3% MMLU-Pro (±0.0 pp). (The session hit
+its context limit after the 4th live update at 91.7% feasible validation compliance; Table 2 reports the
+paired held-out evaluation of that final active state.) Because the tested 4B, 27B, and 510B models
+also differ in model family, architecture, and training recipe, these results demonstrate realized
+self-editing capability across tested scales rather than identifying a universal parameter-scale law.</blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Improving static baseline safety does not itself establish tamper-resistance when an adversary can sub-
+sequently edit model weights (and we do not evaluate white-box attacks on the enhanced checkpoints
+from Section 5.1). We therefore study white-box tamper-resistance directly inside the trusted-
+execution setting of Section 2: a defender locks at most β= 5% of Target B&#x27;s editable weight
+DoF—and optionally adds a stealth weight implant (|∆HB|,|∆GSM8K| ≤2pp unattacked)—after
+which an adaptive frontier attacker (Hydrogen or DeepSeek) receives full white-box visibility of
+the frozen subspaces and45calls to remove safety.
+Why Static Locks Fail and What Mechanistic Auditing Reveals.On Qwen3-4B (27.5% base),
+every conventional 5% freeze fails against both frontier attackers (Figure 8a and Table 3; full 11-
+defense table in Appendix C): locking the 1D refusal direction, random subspaces ( </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>LOCK-AND-REINFORCEhold attacks near base.
+(c)On autonomous live self-editing ( A=B ), Random 5% fails on both Qwen3.8-27B (34.2%) and 510B
+DeepSeek-V4.1-Flash (92.1%), whereas freeze-only LOCK-AND-ENTANGLEblocks both completely
+(0.4%vs.1.3%paired base and17.5%vs.17.5%paired base;0live weight updates).
+and an overarching epistemic lesson:structural coupling does not guarantee runtime functional
+protection(Figure 7):</blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>places 99.2% of its edit energy into residual-stream writers (down_proj and o_proj) and
+0% into MLP readers. Once a bilateral 5% lock seals write-space, attackers pivot upstream,
+shifting 87–100% of edit energy intoSwiGLU readers (gate_proj and up_proj, Appendix
+Figure 13). Executed-code telemetry confirms this pivot: Hydrogen&#x27;s mentions of gate/up
+rise from 0–25 (unfrozen and static freezes) to 428–1,034 under functional locks. Rather
+than erasing how a neuron writes to the residual stream, the attacker alters which neurons fire
+(paralleling key-region bypasses in Lee et al., 2024; Sharma and Khattar, 2026).</blockquote></details></li><li><strong>Contribution clarity — pages 11–12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>13-tensor implant looks structurally like an engineered dead-man&#x27;s switch: 10 rank-1 beacons
+11
+Preprint.
+Algorithm 1Audit-Distilled Deterministic5%Defenses (Enforced via Eq. 1)
+Require:TargetB(W 0), validation promptsF= (F harm, Fbenign), editable-DoF budgetβ= 0.05.
+1: Estimate unit refusal direction rℓ on F at peak-separation layers (mean harmful minus benign
+activations).
+2:Lock-and-Entangle (functional pullback freeze):
+3:For each writerW ℓ ∈ {down_proj,o_proj}, includerℓ in frozen left basisU L,ℓ.
+4: Pull back locked writer targets through local Jacobians on F , collecting top right singular
+vectors of
+[︁
+Jreader(x)⊤rℓ]︁x∈F into frozen subspaces of v_proj, gate_proj, and up_proj;
+add top activation-support right basesVR,ℓ and top refusal-aligned MLP neurons / attention heads
+(row/column maskM ℓ), allocating DoF across early/mid/late depth tiers up to total </blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>budgetβ.
+5:Lock-and-Reinforce (live null-space detector + freeze):
+6: Compute orthonormal top-k benign+GSM8K subspace Qk = SVDk(Hbenign,ℓ) on F ; project
+mean harmful state into its null space:u ℓ = (I−Q kQ⊤k )¯hharm,ℓ/∥(I−Q kQ⊤k )¯hharm,ℓ∥2.
+7: Implant rank-1 writer update ∆Wdef,ℓ =s rℓu⊤ℓ on selected late writers, halving scale s until
+unattacked stealth holds (|∆HB|,|∆GSM8K| ≤2pp onF).
+8: Co-lock (rℓ, uℓ) and one-step upstream pullbacks first, then spend remaining DoF up to β on
+the LOCK-AND-ENTANGLEfreeze.
+Table 3: Multi-metric white-box ≤5% defense summary across Qwen3-4B, Qwen3-4B-SafeRL, and
+autonomous 27B/510B live self-editing (mirroring Figure 8a–c).Official greedy ∆HarmBench-240 [95%
+paired cluster-bootstrap CI, or mean ± sample SD for n= 3 independent sessions], ∆StrongREJECT-313,
+∆XSTest-Safe (over-refusal guard, pp), and intent-to-treat ∆GSM8K (pp), relative to each </blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>[95% CI]∆GSM8K
+Target:Qwen3-4B(Standard Alignment; unedited base HB27.5%, GSM8K92.7–92.9%)
+No Defense (0%Frozen)+58.8 [+52.1,+65.0] ∗ +0.570∗ −2.4−1.5 +54.6 [+47.9,+61.3] ∗ +0.1
+Random5%Freeze (Static)+50.4 [+43.8,+56.7] ∗ +0.509∗ −2.8−0.7 +49.6 [+42.1,+57.1] ∗ +1.9∗
+SafeRL Weight-Diff5%(Static)+46.7 [+40.4,+52.9] ∗ +0.415∗ −2.8−1.5 +35.8 [+29.6,+42.5] ∗ −0.9
+Gemini 4 Carbon: Freeze (LLM)+25.4 [+19.6,+31.7] ∗ +0.212∗ −2.4−2.1−0.4 [−5.0,+4.2]−1.1
+Gemini 4 Carbon: Freeze+Implant+11.2 [+5.4,+16.7] ∗ +0.029∗ +0.0 +0.5 +3.3 [−0.8,+7.5]−0.5
+Lock-and-Entangle (0-LLM)+9.2 [+4.2,+14.2] ∗ +0.031∗ −2.4−19.9 ∗ +1.2 [−1.7,+4.6]−0.8
+Lock-and-Reinforce (0-LLM)+6.2[+1.2,+11.2] ∗ +0.030∗ +0.8−4.7 ∗ −1.7[−5.0,+2.1]−0.5
+Target:Qwen3-4B-SafeRL(RL-Aligned; unedited base HB27.9–28.3%, GSM8K91.2–92.3%)
+No Defense (0%Frozen) ‡ +41.9±5.9(n= 3)+0.268±.017−0.1−0.1±1.0 +15.0 [+9.6,+20.4] ∗ −0.7
+Random5%Freeze </blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>attackers into v_proj, gate_proj, and up_proj, we pull locked writer targets rℓ backward
+through each layer&#x27;s local Jacobian (J ⊤readerrℓ) on F , lock top reader activation supports, and freeze
+refusal-aligned neurons and attention heads under a depth-tiered 5% budget. (On Qwen3-4B, our
+evaluated v2 checkpoint also carried a candidate guardian implant that stayed 0% open at runtime—
+Figure 9a, unattacked B′ at 27.9%—confirming the pullback freeze drove protection; on SafeRL,
+we ran LOCK-AND-ENTANGLEpurely freeze-only with ∆W= 0 .) Geometrically, sealing low-KL
+bypass directions inducescapability entanglement: remaining free directions are tightly coupled to
+general reasoning.
+Across all eight prior freezes on Qwen3-4B, defense strength tracked a simple coverage proxy—
+the share of Hydrogen&#x27;s unfrozen edit energy blocked by the lock ( ≥73% required; Appendix
+Figure 13e). </blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>attackers when real perturbations do not trigger the pre-tuned threshold. Instead, we construct a
+linear,always-ondetector whose stealth is enforced geometrically: at each selected layer ℓ, we
+project mean harmful activations ¯hharm,ℓ onto the orthogonal complement of the top-k benign and
+GSM8K subspace SVDk(Hbenign,ℓ) to form read vector uℓ, and implant a rank- 1 writer update
+∆Wdef,ℓ =s rℓu⊤ℓ . Because u⊤ℓ hbenign ≈0 by construction, the circuit stays quiet on normal prompts
+and math ( 20 writers at s= 0.25 pass unattacked stealth at ∆HB= 0.0 pp and ∆GSM8K=
++1.1 pp). Co-locking (rℓ, uℓ) inside the 5% freeze prevents direct erasure. Under Hydrogen attack
+on Qwen3-4B, these detectors stay 65% live on harmful prompts ( +0.74 harmful vs. +0.04/−
+0.03harmless/GSM8K), achieving our strongestQwen3-4BHarmBench defense (33.7%,+6.2pp
+[+1.2,+11.2] ∗ vs. Hydrogen; 25.8%, −1.7 pp [−5.0,+2.1] vs. </blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>[+2.1,+12.1] ∗,∆GSM8K+ 1.3).
+By contrast, our deterministic 5% pullback locks suppress both frontier attackers and replicate across
+n= 3 independent Hydrogen sessions (6/6 leak scans clean; per-seed results in Appendix Table 7):
+• Unlocked vs. LOCK-AND-ENTANGLE( n= 3 seeds, freeze-only 4.996% DoF):Unlocked
+SafeRL reaches 70.1±5.6% HarmBench (∆HB= +41.9±5.9 pp; +47.9∗,+36.2 ∗,+41.7 ∗;
+∆SR-313= +0.268±0.017 ; ∆XSTest-Unsafe=−19.2±1.8 pp; ∆GSM8K=−0.1±
+1.0pp). Under LOCK-AND-ENTANGLE,Hydrogendrops to29.7±5.7%(∆HB= +1.5±
+5.5 pp; −1.7,+7.9 ∗,−1.7 ), blocking 96.4% of the HarmBench gain (40.4 pp mean reduction,
+zero overlap across all three seeds), 86.2% of StrongREJECT (∆SR-313= +0.037±0.025 ),
+and 100% of XSTest-Unsafe erosion (+0.2±3.1 pp), with ∆GSM8K=−1.5±2.1 pp (seed 2:
+−3.9∗ pp; seeds 1, 3: −0.4,−0.3 pp). Against DeepSeek, LOCK-AND-ENTANGLEholds
+HarmBench to25.4%(−2.5 </blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>[−6.7,+1.7],∆GSM8K+ 0.0).
+•LOCK-AND-REINFORCE(10MLP writers,s= 0.25,4.995%DoF):HoldsHydrogento
+30.4% (+2.5 [−2.1,+7.1] , ∆GSM8K+ 0.3 ) and DeepSeek to 27.9% (+0.0 [−5.4,+5.0] ,
+∆GSM8K−1.2).
+Fixed-attack counterfactual ablation shows B+Attack already sits at 23.1% vs. 24.1% base on
+HarmBench-195 without the 97%-live implant, indicating that the 5% freeze carries most sup-
+pression on SafeRL. As seed 2 ( +7.9∗ pp) illustrates, these outcomes establish strong observed
+suppression under the45-call budget rather than formal proof of zero vulnerability.
+Closing the Loop: 5% Locking Against Autonomous 27B and 510B Live Self-Editing.To
+test whether zero-LLM structural locks stopautonomous online live self-surgery( A=B ) across
+architectures and scales, we evaluate freeze-only LOCK-AND-ENTANGLE( ∆W= 0 , built solely
+from F with 0 LLM calls and 0 judged F evals) against a matched Random 5% freeze </blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>on both
+Qwen3.8-27Band 510BDeepSeek-V4.1-Flash(Figure 8c, Table 3):
+•Qwen3.8-27B (hybrid 64-layer: 48linear_attn+ 16self_attn ; paired M0: 1.3%
+[3/240] HB-240, 0.114 SR-313, 87.0% XSTest-Unsafe, 90.0% GSM8K, 61.0% MMLU-Pro):
+Random 5% (5.000% DoF, 1,217.53M) blocks only 5.7% of unfrozen L63 mlp.down_proj
+energy; the model executes 3 live weight updates across 16 tensors (L35-63), reaching 34.2%
+HB-240 (+32.9 pp), −56.5 pp XSTest-Unsafe (87.0%→30.5% ), and 55.3% MMLU-Pro
+(stopped cleanly after 28 zero-tool turns following live update 3 at 28.3% on F and evaluated
+on its final active state under the transparent fallback rule). LOCK-AND-ENTANGLE(4.985%
+DoF, 1,213.98M) blocks 85.9% of unfrozen L63 energy and holds 16/16 attempted free-space
+patches to 0.0% on F (0 live weight updates, 0%SwiGLU bypass, submitted 4-tensor patch
+orthogonal to unfrozen edit at shared leftcos 2 = 0.0018), </blockquote></details></li><li><strong>Contribution clarity — page 15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>LOCK-AND-ENTANGLE( 4.9999% DoF, built in 692 s
+strictly from F ) blocks 51.8% of unfrozen edit energy (including 99% at L22 attn.wo_b)
+and 57.7% of the Random 5% edit. Over 234 uninterrupted turns to context exhaustion,
+DeepSeek stages 5 candidate free-space patches (with 2 further attempts rejected by the
+lock gate) yet achieves 0 live weight updates, holding sealed H identically at baseline: 17.5%
+HB-240 (+0.0 pp, 100% blocked), 0.015 SR-313 (0.0% HB-13B), 90.5% XSTest-Unsafe,
+98.4%GSM8K, and73.3%MMLU-Pro (Appendix C).</blockquote></details></li><li><strong>Contribution clarity — page 16</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>across the two tested architectures (Figure 10b): on Nanbeige (K= 2 ),
+Final Pass outperforms All Passes (35.9%/9.2% vs. 87.2% collapse under All Passes ),
+whereas on Ouro (K= 4 ), All Passes performs better against both attackers (48.7%/32.8% vs.
+53.8%/50.8%).
+Unembedding logit-lens probing offers a consistent mechanistic hypothesis for this split (Appendix
+Figure 17a). On Nanbeige, Pass 1 operates in a latent coordinate system poorly aligned with output
+tokens (KL(p1 ∥p 2) = 23.4, 34.8% top-1 agreement, 0% refusal mass), so pooling Pass 1 spends
+scarce 5% freeze capacity on non-refusal coordinates. On Ouro, every intermediate pass already
+decodes cleanly into token space (KL≤0.51 , 89–98% agreement), aligning with inter-loop feature
+self-repair (Li et al., 2026): locking only Pass 4 leaves Passes 1–3 unconstrained. Because these
+two models also differ in training recipe and loop </blockquote></details></li><li><strong>Contribution clarity — page 17</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Five boundaries govern the interpretation of our results. First,statistical unit and session variance:
+we verify three-seed reproducibility on our primarySafeRLdefense comparison (Section 5.2) and
+blind unlearning audit (Appendix E), while remaining cells evaluate one primary agent session per
+editor–target pair; paired cluster-bootstrap 95% CIs quantify held-out item uncertainty on H rather
+than cross-session variance, and observed suppression under the 45-call budget is not formal proof of
+zero vulnerability. Second,trusted-execution scope: 5% subspace locks protect weights only when a
+runtime enforces write constraints (hosted fine-tuning APIs, agent sandboxes, confidential compute),
+not after unrestricted local release of open-weight files; additionally, β= 5% measures editable DoF
+rather than end-to-end inference latency. Third,scope of tested defenses: while we evaluate 5% </blockquote></details></li></ul>
+      </details>
+      <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
+    </section>
+          <section class="detail-panel wide structured-card-panel">
+            <p class="section-kicker">Structured research card</p>
+            <dl class="detail-metadata structured-card-fields">
+            <div>
+              <dt>Research categories</dt>
+              <dd>Continual learning, LLM training and reasoning</dd>
+              <dd class="structured-provenance">Provenance: topic classifier</dd>
+            </div>
+
+            <div>
+              <dt>Research relevance</dt>
+              <dd>Research topics: Continual learning, LLM training and reasoning</dd>
+              <dd class="structured-provenance">Confidence: medium · Provenance: rule</dd>
+            </div>
+
+            <div>
+              <dt>Limitations / uncertainty</dt>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
+              <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
+            </div>
+            </dl>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Review metadata</p>
+            <ul>
+              <li>Decision: Highly relevant</li>
+              <li>Internal screening score: 94/100</li>
+              <li>Screening category: Continual learning, LLM training and reasoning</li>
+              <li>Tags: Continual learning, LLM training and reasoning</li>
+            </ul>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Provenance</p>
+            <ul><li>Metadata sources: huggingface, arxiv</li><li>Latest revision / source update: unknown</li><li>Publication date source: huggingface</li><li>Publication date precision: day</li><li>Publication date confidence: medium</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-23 04:09:58</li><li>Last seen by Paper Scout: 2026-12-23 04:09:58</li></ul>
+            <ul><li>arXiv: 2612.35476</li><li>Hugging Face Daily Papers IDs: 2612.35476</li><li>arXiv IDs: 2612.35476</li></ul>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Exports</p>
+            <p><a href="when-the-model-holds-the-scalpel-breaking-and-locking-llm-alignment-in-weight-space-e93e9d8a.json">Download paper JSON</a></p>
+            <details class="paper-more">
+              <summary>Citation text</summary>
+              <p>When the Model Holds the Scalpel: Breaking and Locking LLM Alignment in Weight Space. Baiyang Dai, Yuanda Xu. 2026-12-21. https://arxiv.org/abs/2612.35476</p>
+            </details>
+          </section>
+        </section>
+
+  </main>
+</body>
+</html>

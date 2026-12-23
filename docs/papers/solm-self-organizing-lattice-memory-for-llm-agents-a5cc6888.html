@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SOLM: Self-Organizing Lattice Memory for LLM Agents</title>
+  <meta name="description" content="Daily Paper Scout briefing for agentic memory, deep research agents, and memory mechanisms.">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <main class="page" id="main-content">
+
+        <header class="archive-hero paper-detail-hero">
+          <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
+          <h1>SOLM: Self-Organizing Lattice Memory for LLM Agents</h1>
+          <p class="hero-copy">Asrith Dasari</p>
+          <div class="paper-detail-actions">
+            <a class="paper-link" href="https://arxiv.org/abs/2612.34169v1">Open paper</a>
+            <a class="paper-detail-link" href="solm-self-organizing-lattice-memory-for-llm-agents-a5cc6888.json">Download paper JSON</a>
+          </div>
+        </header>
+        <section class="paper-detail-layout">
+          <section class="detail-panel">
+            <p class="section-kicker">Authors</p>
+            <p>Asrith Dasari</p>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Publication/date metadata</p>
+            <dl class="detail-metadata">
+              <div><dt>Display date</dt><dd>Published 2026-12-21</dd></div>
+              <div><dt>Publication date</dt><dd>2026-12-21</dd></div>
+              <div><dt>Publication year</dt><dd>2026</dd></div>
+              <div><dt>Publication date source</dt><dd>arxiv</dd></div>
+              <div><dt>Publication date precision</dt><dd>day</dd></div>
+              <div><dt>Publication date confidence</dt><dd>high</dd></div>
+            </dl>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Sources</p>
+            <ul><li>arXiv</li></ul>
+            <div class="secondary-links"><a href="https://arxiv.org/abs/2612.34169">arXiv</a></div>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Why included</p>
+            <p>Focuses on persistent or long-term memory for agent behavior.</p>
+          </section>
+
+          <section class="detail-panel wide">
+            <p class="section-kicker">Abstract / summary</p>
+            <p>Long-term memory for LLM agents requires imposing structure on an ever-growing history, but several recent memory architectures pay for that structure with per-message LLM calls: A-Mem generates a structured note and re-evaluates neighboring memories on every insertion, MemTree re-aggregates content across multiple...</p>
+          </section>
+          <section class="detail-panel wide quality-detail-panel">
+      <h2>Passed AI screen</h2>
+      <p>The manuscript presents a clear, technically rigorous, and reproducible architectural contribution to long-term memory for LLM agents. The study includes formal derivations of aggregation dilution, thorough ablations isolating proposed components from baselines at matched budgets, and explicit discussion of constraints.</p>
+      <p>The comparison with published external baselines conflates architecture with different generation LLM backbones. Furthermore, splitting is not ablated independently on LongMemEval-S due to message count constraints, and performance drops on preference questions due to generation-side synthesis difficulties.</p>
+      <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
+      <details><summary>Quality evidence and provenance</summary>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-23T04:44:39.177580+00:00.</p>
+        <p>Coverage: 44844 of 44844 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Long-term memory for LLM agents requires imposing structure on an ever-growing history, but
+several recent memory architectures pay for that structure with real, per-message LLM calls: A-Mem
+generates a structured note and re-evaluates evolution for a set of neighboring memories on every inser-
+tion, MemTree re-aggregates content across an average of over three ancestor nodes per insertion, and
+Zep extracts entities, relations, and deduplicates edges via multiple LLM calls per episode. This con-
+struction cost scales with memory volume, tying a deployment&#x27;s throughput directly to model inference
+capacity.
+SOLM&#x27;s structure-building (bottom-up placement, quantization-error-driven splitting, cross-branch
+weak links) needs zero LLM calls, computed from embeddings alone. Its only LLM usage: one fixed
+call per query for generation, and one cheap small-model call per message for importance </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>scoring; this
+is the sole cost scaling with volume, far lighter than A-Mem, MemTree, or Zep&#x27;s per-insertion costs.
+Weak links directly address what we callaggregation dilution: a cluster&#x27;s centroid can fail to resemble a
+query even when a member buried inside it would match well, causing that whole branch to be wrongly
+discarded. (A non-generative reranking step narrows and reorders an already-retrieved pool at query
+time and is not counted here; see Section 3.5.)
+On LongMemEval-S, a controlled ablation (mean over 3 independent runs) shows weak links yield
+a relative accuracy improvement of 7.7% (68.6% to 74.0%) at matched settings; at nearly identical
+retrieved-context size, SOLM outperforms a flat similarity-retrieval baseline by a relative 13.8% (mean
+over 3 runs: 76.0% vs. 66.7%); and accuracy scales predictably with the retrieved-context budget: 76.0%,
+83.0%, and 86.0% when the </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>nor give up recoverability once a branch has been pruned by centroid similarity alone.
+SOLM addresses aggregation dilution from both directions, via embedding-only computation: a cluster
+whose members have grown disproportionately heterogeneous proactively splits into two more internally
+coherent siblings (Section 3.3), keeping each centroid a faithful aggregate of a narrower group and reducing
+how often a poorly representative centroid arises in the first place; andweak links(cross-branch, same-
+layer associative connections) give a pruned branch a second, associative path back into contention when a
+mismatch still occurs despite that.
+This paper contributes:
+• A self-organizing hierarchical memory lattice combining bottom-up placement, quantization-error-driven
+growth and splitting, and asymmetric depth-scaled top-down beam search, with minimal LLM usage: one
+fixed call per query plus </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>a per-message small-model call, far cheaper than prior systems&#x27; per-insertion
+calls.
+• A characterization of aggregation dilution as a structural risk in centroid-based hierarchical retrieval, and
+weak links as a zero-LLM-call mitigation.
+• A controlled ablation on LongMemEval-S, run 3 times independently per condition: isolating weak links&#x27;
+effect (7.7% relative mean accuracy improvement, non-overlapping ranges), a matched-context compar-
+ison against flat similarity retrieval (13.8% relative improvement, likewise non-overlapping), and how
+accuracy scales with retrieved-context budget.
+• As a secondary, less controlled comparison (six of seven published systems share a GPT-4o-mini back-
+bone; SOLM uses Gemini Flash 3.5, without thinking or reasoning) against seven published memory
+systems on the same split, plus a per-category analysis: SOLM&#x27;s accuracy matches the strongest of </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>SOLM represents every unit of memory, a raw ingested message and every cluster above it, as a single node
+type spanning layers0throughn. A layer-0 node holds one raw memory: its text content and embedding
+centroid are fixed forever at creation, and it is never merged, split, or otherwise touched again. A layer-≥1
+node is a cluster: its centroid is the weighted mean of its children&#x27;s centroids, and its child list points at
+layer-0 memories, other clusters, or a mix of both. The depth capnis a configuration parameter fixed in
+advance by the operator, not learned or adjusted by the algorithm itself; in practice, every branch grows to
+reach exactly this ceiling regardless of how few memories it ends up containing. Section 4.3 discusses a
+simple heuristic motivating our choice ofn.</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>A new memory is always created as a fresh layer-0 node. Placement then proceeds recursively one layer
+up, starting from layer 1: at each layer, the new node&#x27;s centroid is compared by cosine similarity against
+existing clusters at that layer, and it joins the most similar one if that similarity clears a join threshold, or
+becomes a brand-new standalone cluster node otherwise.
+If it joins an existing cluster, that cluster&#x27;s centroid is recomputed as a count-weighted average incorpo-
+rating the new member:c← nc·c+vnewnc+1 , wheren c is the cluster&#x27;s member count before the update. Because
+the parent&#x27;s own centroid has now shifted, the same join-or-create decision repeats one layer further up using
+this updated centroid. This propagation continues layer by layer until it either creates a new top-level cluster
+or reaches layernitself, so a single insertion can touch every layer of its branch </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Each cluster maintains a decayed quantization-error accumulatorqe, updated on every new member as
+qe←λ·qe+ (v new −c old)2, wherec old is the cluster&#x27;s centroid before the new member is folded in andλ
+is a decay rate. A cluster is only checked for splitting once it has accumulated at least a minimum number
+of membersµ; below that size, a small sample&#x27;sqeis not yet a meaningful signal of heterogeneity, and
+the check is skipped regardless of the cluster&#x27;s currentqe. Once a cluster has reachedµmembers, it splits
+onceqe node &gt; τ·qe parent, i.e., once it has become disproportionately more heterogeneous than its own
+parent. A split partitions the cluster&#x27;s members into two count-weighted-coherent groups via a distance-
+seeded 2-means procedure; the original node keeps one group and its identity, and a new sibling node, at the
+same layer under the same parent, takes the other. Top-level </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Weak links are formed in an explicit batch pass rather than inline during insertion, since forming links against
+a still-changing lattice couples linking decisions to structure that has not yet stabilized. In a continuously-
+running production deployment, this same batch pass would be invoked on a periodic or as-needed basis, for
+example as a maintenance-window job triggered against whatever has accumulated so far. In our evaluation
+setting, by contrast, each haystack is a bounded batch of messages known in advance, so we invoke this pass
+exactly once, after every message in that haystack has been ingested, rather than on a recurring schedule.
+Within this pass, nodes at each layer are processed in descending order of their ownqe: this prioritizes the
+clusters most likely to be hiding a buried member that centroid-based descent would prune past, letting the
+nodes with the most to gain </blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>from a weak link claim their candidates first, before the scarce per-layer slots
+run out.
+For each node, candidates are drawn from the same-layer nearest neighbors of its centroid, filtered to
+cross-branch pairs (confirmed by walking parent pointers to the root) exceeding a thresholdτweak, intention-
+ally looser than the join threshold since a weak link is an associative hint rather than a placement decision.
+Among qualifying candidates, order is refined via Reciprocal Rank Fusion (RRF) [9] across two axes: sim-
+ilarity rank and a heterogeneity rank given by the candidate&#x27;s ownqe, descending. For a candidatec,
+RRF(c) = 1krrf +rank sim(c) + 1krrf +rank qe(c) ,
+4
+where rank sim(c)isc&#x27;s rank among the qualifying candidates by cosine similarity to the node&#x27;s centroid
+(rank 1 being most similar), rankqe(c)isc&#x27;s rank by its ownqe(rank 1 being highest), andk rrf is a damping
+constant. </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Retrieval descends the lattice top-down, re-shortlisting at each level by cosine similarity to the query. A
+beam-width parameterksets the shortlist size at the top layer; the shortlist widens quadratically toward
+layer 0, with width(n−ℓ+ 1) 2 ·kat layerℓ(kat the top layer,ℓ=n; largest just above the raw memories,
+ℓ= 1), since pruning mistakes near the top, where a whole branch can be discarded on one centroid
+comparison, are costlier than mistakes near the bottom, where each node covers far fewer memories. At
+each layer, surviving nodes pull in weak-linked neighbors via bounded breadth-first traversal, controlled by
+a hop limith(h= 1adds only directly weak-linked neighbors; largerhchains further before children are
+collected), bounded because weak links are an escape hatch, not a graph to explore exhaustively.
+Child expansion checks each child&#x27;s actual layer rather than assuming it sits </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We evaluate on LongMemEval-S [4] (Section 2): 500 questions spanning six types, 30 of which are ab-
+stention variants requiring the system to recognize insufficient information; we report the 470 regular and
+30 abstention questions&#x27; accuracy separately. Each question has its own independent haystack, so we build
+a fresh SOLM instance per question: every message is ingested, weak links are built once ingestion com-
+pletes (Section 3), the question is retrieved against, an answer generated, and judged against ground truth
+via LongMemEval&#x27;s official judge prompt (a separate branch handles the 30 abstention questions).
+Five models fill five non-overlapping roles: Qwen2.5-7B (local, via Ollama) scores each ingested mes-
+sage&#x27;s importance (Section 3.1); Gemini Flash 3.5 (without thinking / reasoning), run at temperature 0,
+generates the answer; a BAAI/bge-reranker-base cross-encoder performs </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>reranking (Section 3); a Claude
+Sonnet 4.5 model, likewise run at temperature 0 via an internal inference gateway, judges generated answers
+against ground truth using LongMemEval&#x27;s official prompt verbatim; and a sentence-transformer model
+embeds messages and queries for both SOLM and the vanilla-RAG baseline.
+Although the generation and judge models are both run at temperature 0, hosted LLM APIs do not
+guarantee bitwise-deterministic output at this setting, due to non-deterministic GPU kernel execution order
+and provider-side batching; this is the source of the run-to-run variance reported in Sections 5.1 and 5.3, not
+any non-determinism in lattice construction or retrieval, which is deterministic vector arithmetic (Section 3).</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We compare against a vanilla-RAG baseline sharing every SOLM component except the memory structure
+itself: the same embedding model embeds every haystack message once, the top-mby flat cosine similarity
+to the query are retrieved (no lattice, clusters, weak links, importance scoring, or reranking), and the same
+generation model produces the answer. Holding embeddings and generation fixed isolates the retrieval
+mechanism, hierarchical lattice versus flat similarity search, as the only variable tested.</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Hyperparameter values in Table 6 were primarily set through domain intuition and informal estimation
+prior to systematic evaluation, rather than through iterative tuning or grid search against this benchmark.
+Within that informal process, some values were intelligent guesses backed by some domain reasoning,
+while others were closer to arbitrary choices with no particular justification beyond needing some value to
+run experiments with. We did not conduct a systematic search process against the evaluation set, though
+we cannot rule out minor adjustments to individual values during early development. We report this plainly
+rather than implying a fully controlled selection process; these values should be treated as unvalidated
+defaults, and a practitioner deploying SOLM on a different workload should expect to retune them against
+representative data.
+Every Table 6 value besides the depth </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 1 isolates the effect of weak links with every other setting held fixed (k= 5,m= 5), reporting the
+Overall column as the mean (and range) across 3 independent runs to characterize run-to-run variance. Re-
+moving weak links from retrieval costs a mean 5.3 accuracy points on regular questions (68.6% vs. 74.0%), a
+relative improvement of 7.7% when weak links are present; critically, the two configurations&#x27; ranges across
+all 3 runs (68.3–68.9% off vs. 73.8–74.3% on) never overlap, so this gap is not an artifact of a single lucky
+run.(variance arises from generation/judge non-determinism at temperature 0; see Section 4.1) As a com-
+plementary paired test, taking a majority vote across the 3 runs per question (denoising each condition to
+one correctness label per question) and running McNemar&#x27;s test on the resulting agreement/disagreement
+pattern rejects the null of no difference (χ2 = </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>8.80,p= 0.0030,n= 470). Appendix A.4 breaks this down
+further at the retrieval level with session-level Recall@k.
+Configuration SS-User SS-Asst SS-Pref Multi-S Know-Upd Temp-Reas Overall Abst.
+Weak links off 88.5% 94.6% 52.2% 49.0% 89.4% 58.0% 68.6% (68.3–68.9) 83.3%
+Weak links on 92.2% 97.6% 51.1% 57.0% 93.1% 65.1%74.0% (73.8–74.3)83.3%
+Table 1: Effect of weak links on LongMemEval-S atk= 5,m= 5, every other setting held fixed. Every
+column reports the mean across 3 independent runs; Overall additionally shows the range. Abst. = abstention
+accuracy; other column abbreviations as in Table 4.</blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 3 compares SOLM against vanilla RAG (Section 4) atm= 5for both, with nearly identical context
+sizes (1,381 vs. 1,168 tokens): our most controlled comparison, since the gap is then attributable to retrieval
+itself, not a larger generation context. As with Table 1, the Overall column&#x27;s 3-run ranges never overlap
+7
+mCtx(tok) SS-User SS-Asst SS-Pref Multi-S Know-Upd Temp-Reas Overall Abst.
+5 1,381 94.3% 94.6% 46.7% 63.2% 89.7% 69.9% 76.0% 83.3%
+10 2,948 91.4% 96.4% 46.7% 77.4% 92.3% 77.4%83.0%66.7%
+15 4,594 95.7% 98.2% 53.3% 82.0% 92.3% 82.0% 86.0% 80.0%
+Table 2: Accuracy versus retrieved-context budget on LongMemEval-S,k= 20, weak links on. Them= 5
+row uses the same hyperparameters as Table 3&#x27;s SOLM row but is an independently run batch of 3 runs, not
+the same runs reported twice; its Overall and Abstention accuracy happen to round to the same values as
+Table 3&#x27;s SOLM row, but the </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>per-category breakdown differs between the two batches, consistent with the
+run-to-run variance discussed in Section 4.1. Them= 10/m= 15rows are single runs. Ctx(tok) = average
+retrieved-context size in tokens; Abst. = abstention accuracy; other column abbreviations as in Table 4. We
+treatm= 10as the more representative operating point given this tradeoff, rather than the single highest-
+accuracy configuration (m= 15).
+(SOLM 75.5–76.4%, vanilla RAG 66.4–67.0%; Section 4.1 gives the source of this variance), and the same
+McNemar&#x27;s test (Section 5.1) rejects the null here too (χ 2 = 15.86,p &lt;0.0001,n= 470). The win is not
+uniform, however: single-session-preference ties (52.2% each), while SOLM leads every other category.
+Method Ctx(tok) SS-User SS-Asst SS-Pref Multi-S Know-Upd Temp-Reas Overall Abst.
+Vanilla RAG (m= 5) 1,168 89.6% 94.0% 52.2% 46.8% 78.7% 58.8% 66.7% (66.4–67.0) </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>85.6%
+SOLM (k= 20,m= 5) 1,381 93.8% 95.8% 52.2% 62.0% 93.5% 67.2%76.0% (75.5–76.4)83.3%
+Table 3: SOLM versus flat similarity retrieval at nearly matched context size, weak links on. Every column
+reports the mean across 3 independent runs; Overall additionally shows the range. Relative improvement
+(mean): 13.8%. Ctx(tok) = average retrieved-context size in tokens; Abst. = abstention accuracy; other
+column abbreviations as in Table 4.</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 4 places SOLM&#x27;s own LongMemEval-S per-category results, generated using Gemini Flash 3.5 (with-
+out thinking / reasoning), alongside seven other systems&#x27; published numbers on the same benchmark split
+[1, 7, 2, 8, 3]. MIRIX, Zep, Mem0, Memobase, MemU, and MemOS were all run on a GPT-4o-mini back-
+bone [8]. Despite far fewer LLM calls during memory construction than these six systems (Section 2),
+SOLM&#x27;s overall accuracy (83.0%) matches the strongest of these seven systems (tied with EverMemOS);
+this is not a controlled comparison (Limitations, Section 6), and Table 3&#x27;s matched-backbone comparison
+isolates the retrieval mechanism instead. Accuracy is uneven across categories: single-session-preference
+is SOLM&#x27;s weak point (46.7%, lowest of all eight rows), versus near-top results on single-session-assistant
+(96.4%) and knowledge-update (92.3%).</blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>•Backbone-confounded published-system comparison.Six of the seven systems in Table 4 share a GPT-
+4o-mini backbone [8], EverMemOS uses another, and SOLM uses Gemini Flash 3.5 (without thinking /
+reasoning), conflating architecture with generation model. Only Table 3&#x27;s matched-backbone comparison
+isolates the retrieval mechanism.
+•Single-session-preference weakness is a generation, not a retrieval, failure.This is the one category
+where SOLM trails every other system in Table 4; at matched context size (Table 3), it ties vanilla RAG
+(52.2% each). Session-level Recall@kfor this category, i.e. considering only the top-kof them= 20
+memories retrieved per question, is 100% atk= 5,10,20, at or above the other single-session categories
+(Table 8, Appendix A.4). That measurement used retrieval beam width 10, not the beam width 20 used
+for the accuracy numbers above; since a wider beam only </blockquote></details></li><li><strong>Contribution clarity — pages 9–10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>enlarges the candidate pool considered at each
+layer (Section 3.5), a recall already at this 100% ceiling cannot be lower at beam width 20. So the correct
+content always reaches generation, yet accuracy is roughly half theirs. Unlike those categories&#x27; short,
+9
+verbatim facts, preference answers require synthesizing an inferred judgment across scattered details,
+including what the user wouldnotwant, which the ground truth always states explicitly. We attribute
+this to harder generation-side synthesis rather than retrieval; isolating which part fails (positive inference,
+negative inference, or rubric matching) is left to future work. We used the same generic answer-generation
+prompt across all six categories and did not attempt category-specific prompting or fine-tuning for this one.
+•LongMemEval-M results omit importance scoring.The importance-driven layer-nreference (Sec-
+tion 3.1) was </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>disabled for the LongMemEval-M run, driven by the compute cost of its linear call volume
+on the hardware available for that run (Section 5.5), not a controlled accuracy comparison. Table 5&#x27;s re-
+sults therefore characterize SOLM without this mechanism, not the full architecture; we have not run a
+controlled on-vs-off ablation to measure what it would have added at this scale, and leave this to future
+work.
+•No formal test for cluster multimodality.Cluster splitting is triggered purely by a quantization-error
+threshold (qenode &gt; τ·qeparent), without a formal statistical test confirming a cluster&#x27;s members are actually
+multimodal rather than just gradually more diffuse. A confirmatory multimodality test before committing
+to a split is a natural refinement left to future work.
+•No splitting ablation reported.Unlike weak links (Table 1), we report no controlled on-vs-off splitting</blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>LongMemEval-S&#x27;s haystacks average onlyN≈500messages (Section 4.3), too few to accumulate the
+heterogeneity splitting addresses under our default hyperparameters.</blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>As a retrieval-only diagnostic, separate from the accuracy-level ablation in Table 1, we measure session-level
+Recall@k: whether a retrieved memory&#x27;s source session matches one of a question&#x27;s goldanswersession ids,
+atk∈ {5,10,20}, with no generation or judging involved. Importance scoring is on at its default thresh-
+old (θ imp = 8, Table 6) throughout this section. Each row retrieves once atm= 20per question on
+LongMemEval-S; Recall@5/10 are read as prefixes of that same ranked list, so all three columns come from
+one retrieval call, not three. We report this at beam widths 5 and 10, weak links on and off; beam width 20
+is left to future work.
+Configuration Recall@5 Recall@10 Recall@20
+Beam width 5, weak links on 91.3% 95.3% 96.6%
+Beam width 5, weak links off 88.4% 92.1% 92.8%
+Beam width 10, weak links on 92.4% 96.0% 98.0%
+Beam width 10, weak links off 90.8% 94.2% 96.3%
+Table 7: </blockquote></details></li><li><strong>Contribution clarity — page 15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Aggregation dilution (Section 1) is stated informally above as a structural risk. Here we derive it exactly.
+Setup.Assume unit-normalized embeddings, so⟨a, b⟩= cos(a, b). A cluster has membersv 1, . . . , vn
+with centroidc n = 1n ∑︁i vi, normalized toˆcn =c n/∥cn∥. Letqbe a query, and supposev 1 is a true match
+withcos(q, v1) =sclose to 1, while the remainingn−1members are background content.
+Fact 1 (raw similarity is an exact average).By linearity,
+⟨q, cn⟩=
+⟨︂
+q, 1n ∑︂i vi⟩︂ = 1n ∑︂i ⟨q, vi⟩= 1n ∑︂i cos(q, vi).
+Fact 2 (centroid norm is governed by pairwise coherence).
+∥cn∥2 =⟨c n, cn⟩= 1n2 ∑︂i,j ⟨vi, vj⟩= 1n2 [︂ ∑︁i⟨vi, vi⟩⏞ ⏟⏟ ⏞=n + ∑︁i̸=j⟨vi, vj⟩⏞ ⏟⏟ ⏞=n(n−1) ¯ρn ]︂ = 1n + n−1n ¯ρn,
+where¯ρn is the average pairwise similarity between distinct members. Asn→ ∞, if¯ρ n →¯ρ, then
+∥cn∥ →√¯ρ.
+Theorem (dilution).Assume the background members&#x27; average similarity toqconverges, 1n−1 ∑︁i≥2 </blockquote></details></li></ul>
+      </details>
+      <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
+    </section>
+          <section class="detail-panel wide structured-card-panel">
+            <p class="section-kicker">Structured research card</p>
+            <dl class="detail-metadata structured-card-fields">
+            <div>
+              <dt>Research relevance</dt>
+              <dd>Directly relevant to agentic-memory research based on screening evidence.</dd>
+              <dd class="structured-provenance">Confidence: medium · Provenance: rule</dd>
+            </div>
+
+            <div>
+              <dt>Method / system type</dt>
+              <dd>Benchmark / evaluation</dd>
+              <dd class="structured-provenance">Confidence: medium · Provenance: metadata</dd>
+            </div>
+
+            <div>
+              <dt>Evidence / evaluation</dt>
+              <dd>Abstract-level signal: benchmark or evaluation evidence is mentioned in title, abstract, tags, or screening metadata.</dd>
+              <dd class="structured-provenance">Confidence: medium · Provenance: metadata</dd>
+            </div>
+
+            <div>
+              <dt>Relation to agentic memory</dt>
+              <dd>Evaluates memory behavior, safety, or retrieval in LLM agents</dd>
+              <dd class="structured-provenance">Confidence: medium · Provenance: metadata</dd>
+            </div>
+
+            <div>
+              <dt>Limitations / uncertainty</dt>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
+              <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
+            </div>
+            </dl>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Review metadata</p>
+            <ul>
+              <li>Decision: Highly relevant</li>
+              <li>Internal screening score: 100/100</li>
+              <li>Screening category: Memory benchmark/evaluation</li>
+              <li>Tags: agent-memory, llm-agents, long-term-memory, benchmark, memory-systems</li>
+            </ul>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Provenance</p>
+            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-12-21</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: deterministic screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-23 04:17:13</li><li>Last seen by Paper Scout: 2026-12-23 04:19:37</li></ul>
+            <ul><li>arXiv: 2612.34169</li><li>arXiv IDs: 2612.34169</li></ul>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Exports</p>
+            <p><a href="solm-self-organizing-lattice-memory-for-llm-agents-a5cc6888.json">Download paper JSON</a></p>
+            <details class="paper-more">
+              <summary>Citation text</summary>
+              <p>SOLM: Self-Organizing Lattice Memory for LLM Agents. Asrith Dasari. 2026-12-21. https://arxiv.org/abs/2612.34169v1</p>
+            </details>
+          </section>
+        </section>
+
+  </main>
+</body>
+</html>

@@ -1,0 +1,487 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OmegaLoop: Towards Scalable Deep Looping in Language Models</title>
+  <meta name="description" content="Daily Paper Scout briefing for agentic memory, deep research agents, and memory mechanisms.">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <main class="page" id="main-content">
+
+        <header class="archive-hero paper-detail-hero">
+          <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
+          <h1>OmegaLoop: Towards Scalable Deep Looping in Language Models</h1>
+          <p class="hero-copy">Jingbo Zhou, Huan Ma, Xinjiang Lu, Yihao Lv, Zhenghai Chen, Peixu Wang, Hua Wu, Haifeng Wang</p>
+          <div class="paper-detail-actions">
+            <a class="paper-link" href="https://arxiv.org/abs/2612.35519">Open paper</a>
+            <a class="paper-detail-link" href="omegaloop-towards-scalable-deep-looping-in-language-models-4c7aa552.json">Download paper JSON</a>
+          </div>
+        </header>
+        <section class="paper-detail-layout">
+          <section class="detail-panel">
+            <p class="section-kicker">Authors</p>
+            <p>Jingbo Zhou, Huan Ma, Xinjiang Lu, Yihao Lv, Zhenghai Chen, Peixu Wang, Hua Wu, Haifeng Wang</p>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Publication/date metadata</p>
+            <dl class="detail-metadata">
+              <div><dt>Display date</dt><dd>Published 2026-12-21</dd></div>
+              <div><dt>Publication date</dt><dd>2026-12-21</dd></div>
+              <div><dt>Publication year</dt><dd>2026</dd></div>
+              <div><dt>Publication date source</dt><dd>huggingface</dd></div>
+              <div><dt>Publication date precision</dt><dd>day</dd></div>
+              <div><dt>Publication date confidence</dt><dd>medium</dd></div>
+            </dl>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Sources</p>
+            <ul><li>Hugging Face Daily Papers</li><li>arXiv</li></ul>
+            <p class="muted">No alternate source links recorded.</p>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Why included</p>
+            <p>Research topics: Foundational advances, LLM training and reasoning</p>
+          </section>
+
+          <section class="detail-panel wide">
+            <p class="section-kicker">Abstract / summary</p>
+            <p>Looped Transformers increase the effective depth of large language models (LLMs) without adding parameters. Although prior work has shown promising results, loop depth (i.e., the number of iterations) has not yet proven to be a reliable and efficient scaling axis for LLMs. Controlled studies show that gains from add...</p>
+          </section>
+          <section class="detail-panel wide quality-detail-panel">
+      <h2>Passed AI screen</h2>
+      <p>The manuscript presents an exceptionally thorough, well-controlled, and transparent architectural and empirical investigation into looped language models, with clear FLOP-matched baselines and sound decoding techniques validated on standard benchmarks.</p>
+      <p>The authors acknowledge that sequential prefill bounds end-to-end SRP latency speedups, that training across multiple depths leaves a small performance gap compared to models specialized to a single fixed training depth, and that evaluations are limited to a 4.8B model trained on 100B tokens.</p>
+      <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
+      <details><summary>Quality evidence and provenance</summary>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-23T04:43:44.678228+00:00.</p>
+        <p>Coverage: 103097 of 103097 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Looped Transformers increase the effective depth of large language models (LLMs) without adding
+parameters. Although prior work has shown promising results, loop depth (i.e., the number of iterations)
+has not yet proven to be a reliable and efficient scaling axis for LLMs. Controlled studies show that gains
+from additional loops diminish rapidly, whereas decoding latency grows roughly linearly with loop depth.
+For looping to scale efficiently,each additional loop should reliably improve accuracy without incurring
+excessive latency. To address these challenges, we introduceOmegaLoop, a unified recipe for training
+looped LLMs. OmegaLoop is built on the insight that intermediate states across loops can not only
+lay the foundation for progressively accurate predictions, but also be reused to accelerate decoding. To
+support incremental refinement across loops while keeping cross-loop </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>transitions lightweight for decoding
+acceleration, we proposeCross-Loop Residual (CLR)updates, which extend standard pre-norm residuals
+across loops via an identity residual stream. We complement CLR with aStochastic Loop Training
+strategy that distributes supervision across all loop depths within each batch, encouraging monotonic
+accuracy gains as depth increases. Together, these techniques enable anAggressive Speculative Decoding
+(ASD)scheme in which shallow loops serve as early verifiers to guide subsequent drafting. To further
+reduce decoding latency, we introduceShift-Residual Parallel (SRP)decoding, which extends CLR with
+the token-shifting mechanism of the Parallel Loop Transformer. SRP preserves parallel efficiency while
+matching the prediction quality of sequential looping. We validate OmegaLoop on a mixture-of-experts
+(MoE) model with 4.8B total and 0.46B active parameters </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>pretrained on 100B tokens, and justify our
+design choices through extensive ablation studies.</blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Looped Transformers increase the effective depth of large language models (LLMs) by repeatedly applying a block
+of weight-shared layers to an evolving hidden state (Dehghani et al., 2019; Geiping et al., 2025; Zhu et al., 2025).
+This paradigm has recently been extended to mixture-of-experts (MoE) architectures, where prior studies report
+gains in accuracy or training efficiency over baselines (Gao et al., 2026; Wang et al., 2026; He et al., 2026).
+Despite these advances, loop depth has yet to be established as a scaling axis for LLMs. In controlled studies,
+accuracy gains from additional loops diminish rapidly, and validation loss stops improving as inference depth
+increases (Prairie et al., 2026). Several recent models use just two or three passes, although they differ in what they
+repeat. Loopie applies each layer twice (Gao et al., 2026), while SMELT (Wang et al., 2026) and GLM-5.4 </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(Z.ai,
+2026) run a block of layers twice. MiMiMo shares only the expert weights across its two passes (Zeng et al., 2026).
+Inkling 2 Mini runs its middle layers three times (Thinking Machines Lab, 2026). However, each additional pass
+increases per-token computation at generation time. Under standard autoregressive decoding, the loops for each
+token run sequentially, because each pass through the shared block depends on the output of the previous one. Every
+additional loop therefore adds a full pass through the shared block for each generated token, and decoding latency
+grows roughly linearly with loop depth (Wu et al., 2025). These observations raise a central question for scaling
+loop depth in LLMs:
+Can loop depth serve as a practical scaling axis for LLMs, allowing the LLM to improve with additional
+loops while maintaining low decoding latency?
+To answer this question, we </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>introduceOmegaLoop, a unified recipe for training looped LLMs. OmegaLoop builds
+on the prelude–core–coda architecture common in recent looped LLMs (Geiping et al., 2025; McLeish et al., 2025;
+Huang et al., 2026; Prairie et al., 2026; Wang et al., 2026): a prelude encodes the input once, a shared core iteratively
+refines the resulting hidden state across loops, and a single coda maps the state at any supported depth to a next-token
+prediction.Our key insight is that the intermediate representations of a looped LLM can serve both as a foundation
+for progressively accurate predictions and as a resource for accelerating decoding.Realizing this requires each
+loop to produce a hidden state that supports accurate prediction at its current depth while remaining amenable to
+further refinement by later loops. Guided by this insight, we jointly design the cross-loop state update and the
+training </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>strategy so that prediction quality improves progressively with loop depth. We further exploit the model&#x27;s
+recurrent structure to accelerate autoregressive generation through two techniques: speculative decoding guided by
+shallow-loop predictions and parallel execution across loops.
+Our first design choice concerns how the hidden state evolves across loops. Prior work shows that the recurrent state
+can collapse or diverge during training (Geiping et al., 2025; Prairie et al., 2026; Ladhak et al., 2026). Decoding
+acceleration adds a further consideration: when loops are executed in parallel, the state update sits directly on the path
+linking consecutive loops, so keeping it as simple as possible avoids introducing extra overhead. We therefore propose
+Cross-Loop Residual (CLR)updates, which extend pre-norm residual connections from individual Transformer
+sublayers to the entire shared </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>core. At each loop, the core reads an RMS-normalized copy of the incoming state
+and adds its output directly back to the unnormalized state with unit weight. The residual connection carries the
+incoming state forward unchanged so that each loop contributes an additive refinement, while normalization keeps
+the core&#x27;s inputs at a consistent scale regardless of depth. Because CLR introduces no loop-dependent parameters
+or conditioning and uses a unit-weight additive update, every loop applies the same operation, and the state after
+𝑘 loops is simply the prelude output plus the sum of the first 𝑘 core outputs. This simple additive form keeps
+cross-loop state transitions lightweight to facilitate decoding acceleration, while making the state after any loop both
+directly readable by the coda and directly refinable by later loops. Despite its simplicity, CLR achieves the lowest
+validation NLL </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>across two to four loops among the state update methods we compare (Section 5.3).
+A state that later loops build upon should also yield a useful prediction if the model stops at that depth. Supervising
+only the final loop, however, provides no direct supervision at intermediate depths. Meanwhile, sampling a single
+depth per batch leaves the remaining depths unsupervised in each update and prevents individual gradient steps from
+jointly aligning all depths (Geiping et al., 2025). We therefore proposeStochastic Loop Training, which randomly
+assigns depths at the sequence level according to a fixed per-batch distribution, ensuring that every supported depth
+is supervised in every step. In our setup, each global batch of 64 sequences is partitioned into 28, 16, 12, and 8
+sequences at depths one through four, respectively, with the sequence-to-depth assignments randomly permuted at
+every </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>step. This allocation covers all four depths in exactly 128 core passes (28×1+16×2+12×3+8×4=128 ),
+matching the training compute of a baseline trained at a fixed depth of two.
+Beyond improving accuracy, monotonic gains across loops also enable faster decoding. Building on CLR and
+Stochastic Loop Training, we develop anAggressive Speculative Decoding (ASD)scheme for lossless acceleration,
+following a framework similar to LoopMax (Lu et al., 2026). In this scheme, a lightweight drafter proposes multiple
+tokens in parallel, while shallow loops of the backbone serve as early verifiers to guide further drafting. We show
+that monotonic accuracy gains across loops play a key role in the effectiveness of this scheme. Maintaining high
+prediction accuracy at shallow depths promotes agreement between shallow and deeper loops, allowing the drafter
+2</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>OmegaLoop
+to propose longer token sequences before verification at the target depth. This leads to long acceptance lengths and
+substantial lossless decoding speedups.
+To further reduce decoding latency, we introduceShift-Residual Parallel (SRP) decoding, which combines the
+token-shifting mechanism of the Parallel Loop Transformer (PLT) (Wu et al., 2025) with Cross-Loop Residual
+updates. In sequential looping, each core pass must wait for the preceding pass to finish at the same token position.
+SRP removes this dependency from the core computation while retaining it in the residual stream. Specifically,
+at position 𝑡, each loop constructs its core input by separately normalizing the current prelude output and the
+preceding loop&#x27;s cached state at position𝑡−1, then applying a shared learnable RMSNorm to their sum. Since all
+core inputs are available simultaneously, each shared Transformer </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>layer processes all loops in a single batch. The
+resulting core outputs are then accumulated through same-position residual connections, so that only lightweight
+elementwise additions remain sequential across loops. This design keeps the number of serial Transformer layer
+calls per generated token constant as loop depth increases, while matching the prediction quality of sequential
+looping in our experiments.
+We pretrain a 4.8B-parameter MoE model on 100B tokens, with an average of 0.46B active parameters per token.
+OmegaLoop achieves a validation negative log-likelihood (NLL) of 1.4068 at depth one, close to the 1.4038 of a
+dedicated non-looped model.The same checkpoint consistently improves with each additional loop, reaching
+NLLs of 1.3627, 1.3527, and 1.3508 at depths two, three, and four, respectively. These gains extend to downstream
+tasks, where the average score across five </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>benchmarks increases from 18.91 to 19.63 and 20.06 over the same three
+depths. The predictive quality of shallow loops also enables efficient speculative decoding. As the target depth
+increases from two to four loops, ASD maintains a mean acceptance length of at least nine tokens per round, with
+end-to-end speedups increasing from 3.37× to 4.41× over decoding without ASD. In a separate evaluation with a
+4,096-token prompt and a batch size of 1,with SRP, doubling the loop depth from 2 to 4 increases the per-token
+decoding latency by less than 1%. At four loops, SRP achieves a2.84× per-step speedup over sequential CLR while
+attaining a matching validation NLL. These results represent a step toward establishing loop depth as a practical
+scaling axis for LLMs, one that improves prediction quality without a proportional increase in decoding latency.
+Our contributions are as follows:
+• </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Problem formulation.We identify two requirements for loop depth to serve as a viable scaling axis for
+LLMs: accuracy should improve monotonically with each additional loop, and per-token decoding latency
+must remain low.
+• Training.We propose Cross-Loop Residual (CLR) updates and Stochastic Loop Training, which together
+stabilize state propagation and yield consistently better predictions with each additional loop.
+• Decoding.We develop Aggressive Speculative Decoding (ASD), which leverages progressively more
+accurate predictions across loop depths to guide speculative drafting, and Shift-Residual Parallel (SRP)
+decoding, which keeps the number of serial layer calls per token constant as loops are added.
+• Evaluation.We evaluate OmegaLoop on an MoE model with 4.8B total and 0.46B active parameters
+pretrained on 100B tokens, and substantiate our training and decoding design choices </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Figure 3a illustrates how we partition the layers of OmegaLM into a prelude, a shared core, and a coda to form
+the OmegaLoop backbone. Layer 1 serves as the prelude𝑃𝜙 and processes the token embeddings of𝑥1:𝑇 once to
+produceℎin. The shared core 𝐹𝜃 comprises layers 2–9. Each pass traverses the same eight layers in order and reuses
+their attention and expert weights. After the selected number of core passes, layers 10 and 11 run once as the coda.
+A RMSNorm and a vocabulary projection tied to the embedding matrix convert the coda output to next-token logits.
+Figure 3b unrolls the computation to the maximum training depth𝐾. The initialization operator Init sets𝑠(0) =ℎ in.
+At pass𝑘, the input operator In constructs ˆ𝑠(𝑘) from the preceding state𝑠(𝑘−1) and, optionally, the prelude output
+(dashed blue path). The shared core maps ˆ𝑠(𝑘) to𝑟(𝑘) . The update operator𝑈 then produces𝑠(𝑘) , which can </blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>serve
+4
+OmegaLoop
+Table 1:Notations.
+Symbol Meaning
+𝑡,𝑘,𝐾Token position, loop depth, and maximum training depth
+𝑘𝑖,𝑘 fix Assigned training depth of sequence𝑖and fixed training depth of the baseline
+𝐵,𝑛 𝑘 Global batch size and number of sequences assigned to depth𝑘
+𝑘★,𝑑Selected target decoding depth and shallow verification depth
+𝐻,𝐷(𝑘)Residual width and number of Transformer layer applications at depth𝑘
+𝐿𝑝,𝐿 𝑐,𝐿 𝑜 Numbers of distinct layers in the prelude, core, and coda
+𝑠(𝑘−1) ,ˆ𝑠(𝑘) ,𝑟 (𝑘) Incoming loop state, core input, and complete core output
+𝑠(𝑘) ,𝑧 (𝑘) ,ℓ 𝑖,𝑘 Updated state, shared-readout logits, and loss for sequence𝑖at depth𝑘
+𝑁(𝑣),¯𝑣RMS normalization with learned per-dimension gains and unit gains, respectively
+as input to the next pass or to the shared readout. The forward pass is
+ℎin=𝑃 𝜙(Emb(𝑥 1:𝑇)),𝑠 (0) =Init(ℎ in),
+ˆ𝑠(𝑘) =In(𝑠 (𝑘−1) ,ℎ in),𝑟 (𝑘) =𝐹 𝜃(ˆ𝑠(𝑘)), (1)
+𝑠(𝑘) =𝑈(𝑠 </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(𝑘−1) ,𝑟(𝑘) ;ˆ𝑠(𝑘)),𝑧 (𝑘) =𝑂(𝑠 (𝑘)).
+For 1≤𝑘≤𝐾 , the basic decoder reads 𝑠(𝑘−1) at the same token position. The core output 𝑟(𝑘) includes the
+contributions of the residual connections around its attention and feed-forward layers. The three branches labeled𝑂
+in Figure 3b share the same coda, final RMSNorm, and vocabulary projection. At depth zero, the coda reads the
+prelude output directly, giving𝑧(0) =𝑂(𝑠 (0)). For decoding, we select a target depth 𝑘★∈{1,...,𝐾} and compute
+next-token logits as𝑧(𝑘★) =𝑂(𝑠 (𝑘★)).
+Residual Width and Effective Depth.Theresidual width 𝐻 is the number of dimensions in the residual stream at
+each token position. In OmegaLoop, 𝐻=1,024 at every layer and loop depth. Theeffective depth 𝐷(𝑘) counts
+Transformer layer applications per prediction, including repeated visits to the same layer. Let𝐿𝑝,𝐿𝑐, and𝐿𝑜 denote
+the numbers of layers in the prelude, core, and coda, </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>respectively. With𝑘core passes, the effective depth is
+𝐷(𝑘)=𝐿 𝑝+𝑘𝐿 𝑐+𝐿 𝑜=1+8𝑘+2. (2)
+Thus one, two, three, and four core passes yield 11, 19, 27, and 35 Transformer layer applications per prediction,
+respectively. With no core passes,𝐷(0)=3. Table 1 summarizes the notation.
+Attention Within the Shared Core.OmegaLoop retains the sparse attention layout of OmegaLM (Figures 2a
+and 4a). Layers 1, 5, 9, and 11 attend jointly to compressed entries and the most recent 128 tokens. The seven
+SWA-only layers use a 124-token window and 4 attention sinks. Figure 4b shows the core unrolled for two passes.
+Each pass starts at layer 2 and ends at layer 9, so it reaches the compressed history twice, at layers 5 and 9. The
+prelude and coda each contribute one further hybrid attention call, at layers 1 and 11, respectively. Altogether, six of
+the 19 layer visits use both local and compressed entries, and </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>This section introduces Cross-Loop Residual (CLR) updates, which define how the hidden state is carried forward
+and refined from one loop to the next. Section 2.2 leaves the input operator In and the update operator𝑈 unspecified.
+Their choice determines how the state evolves across passes, and it must serve two purposes. For prediction quality,
+the state should be refined stably from loop to loop, without collapsing or diverging as passes accumulate. For
+decoding, the update should apply the same lightweight operation at every loop, regardless of how many loops
+follow. Consequently, the state after any loop can be read out by the shared coda or passed to subsequent loops,
+while the remaining cross-loop computation stays minimal once the core outputs of multiple loops are available.
+CLR updates meet these requirements with the simplest choice that carries the state forward.
+Update </blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Rule.CLR applies the pre-norm residual pattern of each Transformer sublayer, 𝑥+𝑓(𝑁(𝑥)) , one level
+higher, to the entire shared core. As shown in Figure 5a, the residual connection bypasses both RMSNorm and the
+entire shared core. Starting from the prelude output𝑠 (0) =ℎ in, each pass𝑘=1,...,𝐾computes
+ˆ𝑠(𝑘) =𝑁 (︁𝑠(𝑘−1) )︁,𝑟 (𝑘) =𝐹 𝜃 (︁ ˆ𝑠(𝑘) )︁,𝑠 (𝑘) =𝑠 (𝑘−1)+𝑟(𝑘) . (3)
+In terms of Eq. (1), Init is the identity, In normalizes the incoming state without readingℎin again, and𝑈 adds the
+core output with unit weight. 𝑁 is a bias-free RMSNorm with one learned gain per dimension. The gains are shared
+across passes. Only the core input is normalized. The residual connection carries the unnormalized state unchanged.
+5
+OmegaLoop
+(a)  Physical stack (b)  Two-loop execution
+Embedding</blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>layer 9, and the outer sum
+nests a cross-loop residual around the per-sublayer residuals. CLR adds no gates, step sizes, or parameters that
+depend on the loop index or the total number of loops.
+6
+OmegaLoop
+Unrolled Form.Figure 5b unrolls two passes. The first pass forms 𝑠(1) =ℎ in+𝑟(1) . On the second pass, the core
+reads𝑁(𝑠 (1))and the residual connection adds𝑠 (1) back, giving𝑠(2) =ℎ in+𝑟(1)+𝑟(2) . In general,
+𝑠(𝑘) =ℎ in+
+𝑘∑︁
+𝑗=1
+𝑟(𝑗) , (4)
+so the prelude output enters every state directly, although the prelude runs only once, and each pass contributes an
+additive refinement on top of the preceding ones. During training, the Jacobian 𝜕𝑠(𝑘)/𝜕𝑠(𝑘−1) =𝐼+𝜕𝑟 (𝑘)/𝜕𝑠(𝑘−1)
+contains an identity term, so gradients from a readout at depth𝑘 reach the prelude and every earlier pass without
+passing through a gate.
+Implications for Decoding.Two properties of Eq. (3) are used in later sections. </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>First, because every pass
+applies the same operation,𝑠(𝑘) does not depend on the target depth. The shared readout 𝑂 can map it to logits
+𝑧(𝑘) =𝑂(𝑠 (𝑘)), and further passes can resume from the same 𝑠(𝑘) without recomputation. ASD relies on this when
+it checks drafts at a shallow depth and continues to the target depth (Section 3). Second, by Eq. (4), once the core
+outputs of several loops are available, the states at all depths follow by cumulative addition. SRP relies on this so
+that only elementwise additions remain sequential across loops (Section 4).
+Section 5.3 compares CLR with two alternatives at 100B training tokens, one that reinjects the normalized prelude
+output into the core input at every pass and one that takes a gated step toward the core output. CLR attains the
+lowest validation NLL at two to four loops, and Appendix C reports further comparisons with post-normalized </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>For each state to also produce a useful prediction, 𝑂 must be trained on states from every supported depth.
+Otherwise,𝑂 never sees these states. Therefore, how we distribute supervision across depths determines the model&#x27;s
+performance at every depth. If we supervise only a fixed final depth, intermediate states receive no direct prediction
+loss. If we sample one depth per batch, each update supervises only one depth and leaves the others for later updates.
+If we compute predictions at every depth for every sequence, all sequences must run to depth𝐾. This doubles the
+core computation of loop training. Instead, Stochastic Loop Training assigns one depth to each sequence. In every
+batch, it keeps a fixed number of sequences at each depth. As a result, every update supervises all supported depths
+at the same cost as a fixed-depth baseline.
+Training Objective.In a batch of 𝐵 sequences, we </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>assign each sequence𝑖 a training depth𝑘𝑖∈{1,...,𝐾} . We
+run the prelude once, run the shared core𝑘𝑖 times with CLR, and apply𝑂 once to the final state to produce𝑧(𝑘 𝑖).
+The lossℓ𝑖,𝑘 𝑖 is the average next-token cross-entropy computed from𝑧(𝑘 𝑖) for sequence𝑖. Gradients from this single
+loss flow back through all𝑘𝑖 core passes to the prelude. The fixed-depth baseline assigns the same depth𝑘𝑖 =𝑘 fix to
+every sequence (Figure 6a). Stochastic Loop Training uses different depths𝑘𝑖 across sequences (Figure 6b). The
+two training losses are
+Lfixed= 1𝐵 𝐵∑︁𝑖=1ℓ𝑖,𝑘fix,L sampled= 1𝐵 𝐵∑︁𝑖=1ℓ𝑖,𝑘 𝑖. (5)
+FLOPs-Aligned Stratified Depth Allocation.If we sample each 𝑘𝑖 independently, the computation changes from
+batch to batch. Some depths may also receive no sequences at all. Instead, we fix the number of sequences𝑛𝑘 at each
+depth𝑘. At every step, we randomly shuffle these depth assignments across the </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>batch. Each count𝑛𝑘 is a positive
+integer. Together, these counts sum to the batch size𝐵and match the average depth of the fixed-depth baseline:
+𝐾∑︁
+𝑘=1
+𝑛𝑘 =𝐵, 1𝐵 𝐾∑︁𝑘=1𝑘𝑛 𝑘 =𝑘 fix. (6)
+For𝐵=64 ,𝐾=4 , and𝑘fix=2 , we set(𝑛1,𝑛 2,𝑛 3,𝑛 4)=(28, 16, 12, 8) (Figure 6b). This allocation takes 128 core
+passes, the same as the 64×2 passes of the fixed-depth baseline (Figure 6a). Both methods also run the prelude
+and coda once per sequence. Therefore, for equal-length sequences, they use the same training FLOPs per token.
+Section 5.2 compares these two training losses at the same compute cost.</blockquote></details></li><li><strong>Contribution clarity — pages 9–10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>test. Let 𝑐∈{0,...,𝑀} be the number of consecutive draft tokens accepted. If 𝑐≥𝜂 and
+𝑏 &lt; 𝑛max, we continue drafting. We save 𝑠(𝑑) for the anchor and the𝑐 accepted tokens, and drop the remaining
+𝑀−𝑐 draft tokens. The shallow prediction from𝑧(𝑑)𝑡+𝑐 then becomes the provisional anchor at position𝑡+𝑐+1 for
+block𝑏+1 . This token is either the first correction or a bonus token when all 𝑀 tokens match. Otherwise (𝑐&lt;𝜂 or
+𝑏=𝑛 max), drafting stops. In this case, we save𝑠(𝑑) for the anchor andall 𝑀 draft tokens in the final block. We do
+this because depth𝑘★ may still accept tokens rejected at depth𝑑. Specifically, OmegaLoop sets𝑑=1 ,𝜂=4 , and
+𝑛max=4 (as shown in figure 7b).
+9
+OmegaLoop
+Joint Deep Verification.Once drafting stops after 𝑛∈{1,...,𝑛 max} blocks, we concatenate all saved states𝑠(𝑑)
+in sequence order. Because rejected tails were truncated after each intermediate block, these concatenated </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Figure 9a shows two paths. The upper path combines the cached state𝑏𝑘 =𝑠 (𝑘−1)𝑡−1 with the current prelude output
+ℎin𝑡 . The lower path carries𝑠 (𝑘−1)𝑡 unchanged to the residual addition.
+To prevent either input from dominating the sum, we normalizeℎin𝑡 and𝑏𝑘 separately before adding them. We then
+apply a shared RMSNorm to the sum,
+ˆ𝑠(𝑘)𝑡 =𝑁 in
+(︂
+¯ℎin𝑡 + ¯𝑏𝑘
+)︂
+=𝑁 in
+(︂
+¯ℎin𝑡 +¯𝑠(𝑘−1)𝑡−1
+)︂
+. (10)
+The overbar denotes parameter-free RMS normalization.𝑁in has a learnable scale for each dimension, shared across
+loops. Since 𝑠(0)𝑡 =ℎ in𝑡 , the first loop reads the previous prelude output𝑏1=ℎ in𝑡−1 . At the start of a sequence, we setall𝑏 𝑘 to zero.
+Because every𝑏𝑘 is already available when the prelude finishes, the shared core can compute𝑟(𝑘)𝑡 =[𝐹 𝜃(ˆ𝑠(𝑘)1:𝑡)]𝑡 forall loops in parallel. Following CLR, we add each output to the preceding loop&#x27;s state at the same position,
+𝑠(𝑘)𝑡 =𝑠 (𝑘−1)𝑡 </blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>update with 𝐾=4 and trains with Stochastic Loop Training, assigning
+28, 16, 12, and 8 of the 64 sequences in each batch to depths one through four (Section 2.4).
+Training.All models are pretrained from scratch on the same in-house text corpus for up to 100B tokens, using
+packed sequences of 32,768 tokens and a batch size of 64. We use AdamW with a peak learning rate of 2×10 −4,
+400 warm-up steps, and a cosine decay over the final step (Appendix D).
+Matched Training Compute.We fix the training compute to that of VanillaLoop on 100B tokens. CLR-loop2
+and OmegaLoop both run 128 core passes per batch and therefore also process 100B tokens. CLR-loop4 runs 256
+core passes per batch and processes 67.73B tokens within the same budget. NoLoop processes 100B tokens with
+0.76×the budget.
+Evaluation.At every depth 𝑘≤𝐾 , we report the mean next-token negative log-likelihood (NLL) on a held-out </blockquote></details></li><li><strong>Contribution clarity — pages 14–15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>2:Validation NLL by training regime and loop depth.FLOPs are relative to Vanilla Loop. Parentheses show effective
+depth𝐷(𝑘). In each row, the lowest NLL is bold and the second lowest is underlined. Dashes denote𝑘 &gt;𝐾.
+Model Training Validation NLL↓by loop depth
+Family Variant𝐾Tokens (B) FLOPs𝑘=1 (11)𝑘=2 (19)𝑘=3 (27)𝑘=4 (35)
+OmegaLMNoLoop 1 100 0.76×1.4038— — —
+VanillaLoop 2 100 1.00×1.9446 1.3509— —
+CLR-loop2 2 100 1.00×2.6672 1.3433— —
+CLR-loop4 4 67.73 1.00×7.4525 4.2586 1.9407 1.3567
+OmegaLoop4 100 1.00×1.4068 1.3627 1.3527 1.3508
+14
+OmegaLoop
+10 20 30 40 50 60 70 80 90 100
+Training tokens (billions)
+0.05
+0.1
+0.2
+0.5
+1
+2
+5
+NLL range (log scale)
+CLR-loop2 (k = 1, 2)
+OmegaLoop (k = 1, 2, 3, 4)
+1.3239
+0.0559
+6.4836
+0.0752
+1 2 3 4
+Loop depth k
+2
+4
+6
+8
+CLR-loop4
+OmegaLoop
+7.4525
+4.2586
+1.9407
+1.3567
+1 2 3 4
+OmegaLoop (zoom)
+1.4068
+1.3627
+1.3527
+1.3508
+(a)  NLL range across loop </blockquote></details></li><li><strong>Contribution clarity — page 16</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>items,
+including the 444 of 500 RepoBench items that fit in 32K tokens. Task scores are percentages (mean±standard deviation over
+three seeds).General averageis the macro average over the five tasks, excluding NLL. The best score per row is bold and the
+second best is underlined.
+OmegaLM OmegaLoop
+Model NoLoop VanillaLoop CLR-loop2 CLR-loop4𝑘=2𝑘=3𝑘=4
+(𝐾,𝑘) (1, 1) (2, 2) (2, 2) (4, 4) (4, 2) (4, 3) (4, 4)
+NLL↓1.4038 1.35091.34331.3567 1.3627 1.3527 1.3508
+Mathematics
+CMATH 20.13±0.42 26.13 ±1.0127.40±0.40 22.93±0.50 23.20±0.69 22.87±0.58 23.80±0.20
+Code
+MBPP+ 4.96±1.0711.52±0.93 9.57±0.27 11.26 ±0.77 8.69±1.07 9.49±0.41 9.93±0.81
+RepoBench 13.29±0.39 15.62±0.47 14.79±0.13 15.09±0.6016.67±0.23 15.99 ±0.23 15.62±0.34
+Reasoning and Reading
+HotpotQA (distractor) 20.80±0.20 22.67±0.61 24.47±0.5030.87±0.76 24.13±0.42 26.53±1.36 27.00 ±0.20
+HotpotQA (fullwiki) 18.00±0.40 18.00±0.00 </blockquote></details></li><li><strong>Contribution clarity — page 16</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>46.96±1.0044.63±0.25
+CLR-loop4(4, 4)55.79±0.64 51.43±1.21 44.12±0.27 39.57±1.42
+OmegaLoop𝑘=2(4, 2)55.48±0.96 54.15±0.75 45.59±0.67 38.72±0.29
+𝑘=3(4, 3)56.04 ±0.75 54.98 ±1.10 47.07 ±0.20 41.29±0.32
+𝑘=4(4, 4)56.17±0.9255.63±0.0848.41±0.41 41.86 ±0.68
+Table 5:Validation NLL by state update at 100B tokens.All three models use the ablation recipe described in the text. At
+each depth, the lowest NLL is bold and the second lowest is underlined.ΔNLL 1→4=NLL 4−NLL 1.
+State update𝑘=1𝑘=2𝑘=3𝑘=4ΔNLL 1→4
+CLR1.4271 1.3662 1.3507 1.3465−0.0806
+CLR +ℎ in reinjection1.42351.3681 1.3533 1.3492 −0.0743
+CLR + Gated-step update 1.4601 1.4004 1.3854 1.3808−0.0793
+Long-Context Performance.OmegaLoop&#x27;s mean RULER score rises with each additional loop at all four context
+lengths (Table 4). The gain from 𝑘=2 to𝑘=4 grows from 0.69 percentage points at 4K to 1.48 at 8K, 2.82 at
+16K, and 3.14 at 32K. At𝑘=4 , </blockquote></details></li><li><strong>Contribution clarity — page 18</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the
+mean number of accepted tokens per round, and speedup is the ratio of throughput with and without speculation. NLL is the
+validation NLL of the jointly trained target at depth𝑘★.
+Target Throughput (tokens/s) Decoding results
+Model and decoder𝑘 ★ Off On𝜏Speedup NLL↓
+CLR-loop2 + ASD 2 28.1 72.1 6.12 2.57×1.3435
+CLR-loop4 + ASD 2 28.1 77.6 5.58 2.76×4.2847
+3 20.2 55.0 4.65 2.73×1.9422
+4 15.7 40.7 4.06 2.60×1.3564
+OmegaLoop + ASD2 28.1 94.8 9.57 3.37×1.3626
+3 20.2 80.4 9.29 3.98×1.3527
+4 15.7 69.3 9.00 4.41×1.3508
+Table 7:Validation NLL across loop depths.All models are trained on 100B tokens. We compare sequential CLR, SRP, and a
+PLT-style input ablation that retains the same-position residual update. At each depth, the lowest NLL is bold and the second
+lowest is underlined. Differences reported in the text are computed before rounding.
+Model𝑘=1𝑘=2𝑘=3𝑘=4
+Sequential CLR 1.4271 1.3662 </blockquote></details></li><li><strong>Contribution clarity — page 19</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>2.837×
+1 8 16 32 64
+1.75×
+2.00×
+2.25×
+2.50×
+2.75×
+3.00×
+(a)  Batch size
+4,096 prompt tokens
+2.837×
+2.339×
+2.404×
+4,096 8,192 16,384 32,640
+(b)  Prompt length
+Batch size 1
+2.768×
+2.779×
+2.567×
+128 512 1,024 2,048 4,096
+(c)  Output length
+4,096 prompt tokens, batch size 1
+1.799×
+2.779×
+Decode step after prefill Full request including prefill
+Figure 12:SRP speedup over sequential CLR at four loops.(a) We vary the number of sequences decoded
+together. (b) For each prompt length, circles show decode-step speedup and squares show request speedup when the
+output is as long as the prompt. (c) We vary only the output length. (b) and (c) use logarithmic token axes and share
+the measurement with 4,096 input and 4,096 output tokens.</blockquote></details></li></ul>
+      </details>
+      <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
+    </section>
+          <section class="detail-panel wide structured-card-panel">
+            <p class="section-kicker">Structured research card</p>
+            <dl class="detail-metadata structured-card-fields">
+            <div>
+              <dt>Research categories</dt>
+              <dd>Foundational advances, LLM training and reasoning</dd>
+              <dd class="structured-provenance">Provenance: topic classifier</dd>
+            </div>
+
+            <div>
+              <dt>Research relevance</dt>
+              <dd>Research topics: Foundational advances, LLM training and reasoning</dd>
+              <dd class="structured-provenance">Confidence: medium · Provenance: rule</dd>
+            </div>
+
+            <div>
+              <dt>Limitations / uncertainty</dt>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
+              <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
+            </div>
+            </dl>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Review metadata</p>
+            <ul>
+              <li>Decision: Highly relevant</li>
+              <li>Internal screening score: 98/100</li>
+              <li>Screening category: Foundational advances, LLM training and reasoning</li>
+              <li>Tags: Foundational advances, LLM training and reasoning</li>
+            </ul>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Provenance</p>
+            <ul><li>Metadata sources: huggingface, arxiv</li><li>Latest revision / source update: unknown</li><li>Publication date source: huggingface</li><li>Publication date precision: day</li><li>Publication date confidence: medium</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-23 04:10:04</li><li>Last seen by Paper Scout: 2026-12-23 04:10:04</li></ul>
+            <ul><li>arXiv: 2612.35519</li><li>Hugging Face Daily Papers IDs: 2612.35519</li><li>arXiv IDs: 2612.35519</li></ul>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Exports</p>
+            <p><a href="omegaloop-towards-scalable-deep-looping-in-language-models-4c7aa552.json">Download paper JSON</a></p>
+            <details class="paper-more">
+              <summary>Citation text</summary>
+              <p>OmegaLoop: Towards Scalable Deep Looping in Language Models. Jingbo Zhou, Huan Ma, Xinjiang Lu, Yihao Lv, Zhenghai Chen, Peixu Wang, Hua Wu, Haifeng Wang. 2026-12-21. https://arxiv.org/abs/2612.35519</p>
+            </details>
+          </section>
+        </section>
+
+  </main>
+</body>
+</html>

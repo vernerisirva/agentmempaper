@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>Lucky Runs or Real Lessons? Evidence-Gated Memory for Self-Improving Multimodal Agents</h1>
           <p class="hero-copy">Munan Ning, Hao Li, Li Yuan</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,429 @@
             <p>Self-improving agents usually rely on validation scores to decide which changes to keep. The same agent, however, can score very differently across repeated runs. In three runs of one ReAct agent on the same 100 questions, accuracy spans 7.7 percentage points, which makes it difficult to tell real improvements from...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The paper tackles a critical and pervasive failure mode in automated agent search—stochastic validation noise causing false improvements—with strong theoretical framing, rigorous experimental controls across held-out benchmarks, and comprehensive ablations.</p>
+      <p>The authors explicitly discuss the heuristic nature of hand-tuned integer gate thresholds, the inability to verify whether textual explanations reflect causal ground truth, reliance on labelled validation sets, and the computational cost of re-evaluation.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-23T04:53:04.843308+00:00.</p>
+        <p>Coverage: 47732 of 47732 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Self-improving agents usually rely on validation
+scores to decide which changes to keep. The
+same agent, however, can score very differently
+across repeated runs. In three runs of one Re-
+Act agent on the same 100 questions, accuracy
+spans 7.7 percentage points, which makes it dif-
+ficult to tell real improvements from favorable
+random variation. We study how this uncertainty
+affects learning from experience in multimodal
+agents. We decompose learning from experience
+into execution, attribution, summarization, and se-
+lection, and examine how each stage contributes
+to improvement. Based on this framework, we in-
+troduce evidence-gated memory (EGM), a simple
+method that uses labelled execution traces to di-
+agnose failures and evaluates targeted changes re-
+peatedly before adding them to the agent. Across
+two multimodal tool-use benchmarks and two
+backbone models, EGM improves test </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>accuracy
+by 4.8 to 10.0 percentage points over the initial
+ReAct agent and by 5.7 to 9.4 points over ADAS-
+MM, a score-driven meta agent search. All 12
+EGM searches improve on ReAct, compared with
+4 of 12 for ADAS-MM. Ablations with DeepSeek
+show that failure diagnosis and repeated evalua-
+tion contribute more to these gains than the or-
+ganization of the search history. Evaluating each
+change only once increases validation accuracy
+but reduces test accuracy by up to 4.2 points.
+These results show that the evidence behind a
+proposed improvement matters, and they raise the
+further question of how individual lessons shape
+an agent&#x27;s decisions and its later performance.</blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>An agent that improves itself has to learn from its own runs.
+Meta agent search (Hu et al., 2025; Zhang et al., 2025b)
+Preprint.
+does this for multimodal large language model (MLLM)
+agents. A meta agent writes the code of a task agent, scores
+it on a validation set, and stores it in an archive, from which
+the next agent is written. Because the designer improves
+the system that solves the task, the loop is a practical form
+of recursive self-improvement (Schmidhuber, 2003; Zhang
+et al., 2026b).
+In this loop the validation score is the only feedback, and
+for multimodal tool use it is an unreliable one (Figure 1a).
+We study tool-based visual reasoning (Li et al., 2026) and
+instrument reading (Lin et al., 2026). Three runs of the
+same ReAct agent on the same 100 TIR-Bench validation
+questions score 66.6%, 63.9%, and 58.9%, and 40 questions
+change score between runs. On MeasureBench, </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>score-driven
+searches select agents that beat ReAct on validation but fall
+below it on test. Such variation makesselection, the decision
+of which change to keep, unreliable. Aggregate scores also
+say little about why a run failed. Our ReAct agent ran out of
+steps on all 11 maze questions, a recurring failure that was
+visible only in the execution traces. This kind of information
+is whatattribution, the step that explains failures, depends
+on.
+Work on self-improving agents has developed many ways to
+organize, abstract, store, and retrieve experience, but it has
+paid less attention to the evidence needed to decide whether
+a lesson should be kept. Section 2 formalizes this question.
+We define the value of a change as its expected gain on the
+task distribution and decompose learning from experience
+into execution, attribution, summarization, and selection.
+Recent refinements of meta agent </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>search mainly change
+summarization, that is, which part of the archive the meta
+agent sees, and they select the agent with the best single
+validation score. Evidence-gated memory (EGM, Figure 1b)
+keeps summarization simple and concentrates on attribution
+and selection. An MLLM analyst diagnoses failures from
+labelled traces, the meta agent makes a targeted change,
+and a gate keeps the change only if it passes on its first
+evaluation and again on the mean of two evaluations. The
+gate uses three hand-set integer thresholds, and we intend
+it as a simple probe of the problem. Passing it provides
+repeated validation evidence for a change. Whether the
+1
+arXiv:2612.32088v1  [cs.AI]  19 Dec 2026</blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Evidence-Gated Memory for Self-Improving Multimodal Agents
+(a)  One ReAct agent, three runs 40/100 questions flip
+One question
+Score (same 100) 66.6 63.9 58.9
+Hidden from the score: maze trace
+Tool calls
+Out of steps
+Guess B · key F
+Health check
+11/11 mazes
+(b)  Evidence-gated memory (EGM)
+Base agent Validation traces
+Health check
+MLLM analyst Evidence filter
+Health facts
+Findings
+Attempt history
+Pointers
+Step limit: 11/11 maze, 9/9 spot
+Blur hides spots
+6→10 steps
+Better agents
+Issue board
+LLM
+Meta agent
+Repair 1–2 issuesCandidateRun and rerun
+77.2
+73.5
+Mean 75.3
+Base mean 73.0
+G
+Evidence gate
+Accept: new base
+Reject: log attempt
+Figure 1.Overview. (a) One ReAct agent, run three times on the same 100 TIR-Bench validation questions, scores 66.6, 63.9, and 58.9.
+Forty questions change score across the runs, and the score does not reveal that the agent runs out of steps on all 11 maze </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>questions.
+(b) EGM. A health check and an MLLM analyst turn the base agent&#x27;s traces and images into an issue board, and the meta agent repairs
+one or two of the issues. A candidate that passes the gate is evaluated again and replaces the base only if the mean of both runs still passes.
+lesson behind the change is correct remains open, and we
+return to this question in Section 6.
+Our contributions are as follows.
+• A framework for learning from experience.We de-
+fine the value of a change and decompose learning from
+experience into four stages. ADAS, Top-k, KDLoop-
+lite, and EGM are instances of this loop that differ in
+which stages they invest in (Section 2).
+• A comparison of the stages.In ablations with
+DeepSeek, removing the analyst or the second eval-
+uation lowers test accuracy more than removing the
+search history. Curated archives and lesson memories
+do not clearly improve on the </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>plain archive of ADAS.
+Evaluating each change only once raises validation
+accuracy and lowers test accuracy.
+• A simple method with large and consistent gains.
+EGM uses three hand-set thresholds and one re-
+evaluation. On both benchmarks with both backbones,
+it improves test accuracy by 4.8 to 10.0 points over
+its initial ReAct agent and by 5.7 to 9.4 points over
+ADAS-MM. All 12 of its searches improve on ReAct,
+compared with 4 of 12 for ADAS-MM.</blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Setting.Each task agent is Python code, a function
+forward(task, images) built from a small API of
+model calls that accept images and a ReAct loop (Yao et al.,
+2023) whose tools crop image regions and run sandboxed
+Python (Zhao et al., 2025). Each question has an output bud-
+get of B tokens, including reasoning. The meta agent writes
+agents in this API with the prompt and debugging loop of
+ADAS. A search evaluates candidates on the validation set
+within a budget ofNevaluations.</blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Let D be the task distribution and R(H, q, ω)∈[0,1] the
+score of agent H on question q under run randomness ω
+(token sampling, tool latency, timeouts). The value of an
+agent, and the value of a changemto it, are
+V(H) =E q∼D, ω
+[︁
+R(H, q, ω)
+]︁
+,
+∆H (m) =V(H⊕m)−V(H). (1)
+We call m abeneficial changewhen ∆H (m)&gt;0 . The
+learner never observes ∆H (m). It estimates it from a finite
+validation set and a few runs,
+ˆ︁∆(r)H (m) = ∆H (m) +b val(m) +ε (r)m ,(2)
+where r indexes evaluation runs,ε(r)m is run randomness, and
+bval(m) is the gap between the gain on the fixed validation
+questions and the gain on D, shared by every run on those
+questions. Averaging K runs shrinks ε by 1/
+√
+K but leaves
+bval. On MeasureBench, for example, the validation set has
+25 questions per reading type, while 664 of the 1,080 test
+questions (61.5%) are dial readings. We call a candidate
+alucky runwhen its estimate is </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>positive only because of
+these error terms, that is, when ˆ︁∆(r)H (m)&gt;0 although
+∆H (m)≤0 . A positive ∆H (m) measures theutilityof the
+change on D. It does not show that the lesson behind the
+change is correct, or that the change would help on another
+task distribution.
+2</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Evidence-Gated Memory for Self-Improving Multimodal Agents</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>One round t of learning maps the current agent Ht to Ht+1
+in four stages:
+Zt ∼P(· |Ht,Q val)execution
+Et =A
+(︁
+Oκ(Zt)
+)︁
+attribution
+mt ∼S(· |Et, Mt, Ht)summarization
+Ht+1 = Π(Ht, mt, Yt)selection
+(3)
+Executionruns the agent on the validation questions Qval.
+Each run is one draw of ω, so every later stage inherits this
+noise.Attributionexplains the runs. The view Oκ fixes
+what the learner sees, from one accuracy per agent to the
+full trace with images and the correct answer, and A credits
+outcomes to causes. Information that Oκ discards cannot be
+recovered by later stages. An accuracy, for example, does
+not reveal that the agent ran out of steps on every maze
+question.Summarizationturns the explanations Et and the
+memory Mt into a change. Here S is the meta agent, and
+Mt is the memory it is shown, such as a scored archive, its
+best k agents, a list of lessons, or an issue board. The </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>change
+mt is either a new agent or an edit of Ht. Most prior work
+innovates in this stage.Selectiondecides from evaluation
+evidence Yt, the scores of Ht ⊕m t on Qval together with
+the recorded scores of Ht, whether Ht+1 =H t ⊕m t or
+Ht+1 =H t. Score-driven searches keep an archive of
+scored agents rather than one agent. For them, Ht denotes
+the archive member with the best score, the agent the search
+would return, and selection adds every Ht ⊕m t to the
+archive. In all cases,Vis applied to a single agent.</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>A round gains ∆Ht (mt) if selection accepts mt and nothing
+otherwise. Two stages can lose this gain. Summarization
+may propose no change with positive value, and most prior
+work tries to improve this stage. Selection may accept a
+change with ∆≤0 or reject one with ∆&gt;0 . These errors
+compound. A rejected change costs one evaluation, whereas
+an accepted change becomes part of Ht+1, and every later
+round builds on it. Score-driven search makes these errors
+systematic. It keeps every candidate and returns the one
+with the highest estimate. Among many candidates, the
+highest estimate tends to carry a large positive error, so the
+selected agent&#x27;s validation score overstates its value (Blum
+&amp; Hardt, 2015; Dwork et al., 2015). Section 4 measures this
+gap.
+Table 1 places four methods in the loop. The three score-
+driven searches share one selection rule and differ mainly
+in summarization. EGM </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>keeps summarization simple and
+invests in attribution and selection instead.</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>EGM keeps one base agent b, initially ReAct, together with
+all of its validation evaluations, and runs the loop of Equa-
+tion (3) (Figure 1b). Its design follows three principles.
+First, failures are diagnosed from evidence. A score cannot
+explain a failure, so the learner reads the runs themselves,
+and every diagnosis must cite questions that the agent ac-
+tually failed. Second, changes are targeted. Each change
+edits the current base to fix named issues, so its expected
+improvement is tied to known task families. Third, accep-
+tance requires repeated evidence. One validation score is a
+noisy draw, so a change that passes once is evaluated again
+and becomes part of the agent only if the mean of both runs
+still passes.
+EGM keeps two kinds of memory. The explicit memory
+consists of the issue board, the attempt history, and point-
+ers to archived agents. It is shown to the meta agent </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>and
+records every attempt, whether accepted or not. The implicit
+memory is the code of the base agent, into which accepted
+changes are written and which shapes all later behavior. The
+gate controls only this second kind.</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Whenever the base changes, EGM diagnoses it again, per
+task family, from two sources. Ahealth checkcounts failure
+modes that need no model call, such as empty answers or
+loops that ran out of steps. An MLLManalystreads the
+family&#x27;s validation questions with their images, correct an-
+swers, and the base&#x27;s traces, and returns findings that name
+a cause, the questions it explains, and a change. A program
+drops every cited question that the base answered correctly,
+so each finding rests on observed failures (Section A lists
+the fields).</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The health check and the findings form anissue board,
+organized by task family. Next to it, the meta agent sees the
+attempt historyof earlier candidates andpointersto archived
+agents that do better on a family than the base. It picks one
+or two issues astargets, edits the base to repair them, and
+returns their familiesT.</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Let af (x) be the summed score of agent x on the questions
+of family f in one evaluation, and ¯af (b) the base&#x27;s mean
+over its evaluations (three for the initial ReAct). A candidate
+3</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Evidence-Gated Memory for Self-Improving Multimodal Agents
+Table 1.Methods as instances of the four-stage loop. All execute candidate agents on the same validation set.
+Method AttributionA◦O κ SummarizationSSelectionΠ
+ADAS-MM none beyond the score full scored archive → new agent keep all; return best single score
+Top-knone beyond the score best 4 agents→new agent same
+KDLoop-lite one LLM lesson per candidate,
+from its code and score
+best 7 agents and lessons → new
+agent
+same
+EGM health check and MLLM analyst
+on labelled traces with images
+issue board→targeted repair of
+the base
+gateGon first run and two-run
+mean
+c gains, in questions, on its target families and on the others
+∆T = ∑︁f∈T (︁af (c)−¯af (b))︁,
+∆O = ∑︁f /∈T(︁af (c)−¯af (b))︁. (4)
+The gate admits two kinds of change, a change that fixes its
+targets at a bounded cost on the other families and a change
+with sufficient overall </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>gain,
+G(∆T ,∆ O) =1
+[︁
+(∆T ≥τ T ∧∆ O ≥ −λ)
+∨(∆ T + ∆O ≥τ G)
+]︁
+,
+(5)
+where τT is the minimum target gain, λ the tolerated loss
+on other families, and τG the minimum total gain. Only
+a candidate that passes once is evaluated again with fresh
+samples, and it replaces the base only if the gate also holds
+for the mean of the two runs:
+Accept(c) =G
+(︁
+∆(1))︁ ·G (︂ 12 (︁∆(1) + ∆(2))︁)︂,(6)
+with ∆(r) = (∆T ,∆ O) from run r. Both runs count toward
+N. The search returns the last accepted base instead of the
+candidate with the highest single score.
+Thresholds.We set τT = 1, λ= 2 , and τG = 2 by hand on
+early TIR-Bench validation runs and use them unchanged
+in every setting. Section 6 discusses their limitations.</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Benchmarks.TIR-Bench (Li et al., 2026) tests visual rea-
+soning with tools. We use 12 of its 13 tasks, with 100
+validation questions stratified by task and 883 test ques-
+tions. MeasureBench (Lin et al., 2026) asks for instrument
+readings. We use its real photographs, with 100 validation
+questions (25 per reading type) and 1,080 test questions, and
+score answers with its official interval scorer. All searches,
+including the analyst, see only validation data. Each selected
+agent is evaluated once on the test set after all searches have
+finished.
+Implementation.The meta agent, task agents, and analyst
+all use deepseek-v4.1-flash (DeepSeek-AI, 2026).
+We repeat the main comparison with qwen3.8-flash
+in all three roles. All methods share B= 49,152 tokens,
+the hand-designed initial agents, and N= 10 evaluations,
+Table 2.Accuracy (%). Searched methods use 10 validation
+evaluations and report </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the mean ± std over three seeds. Valid is
+the validation accuracy of the selected agent (for EGM, the mean
+of its evaluations).
+TIR-Bench MeasureBench
+Method Valid Test Valid Test
+DeepSeek-V4.1-Flash
+Direct 49.7 46.6 32.0 29.6
+CoT 43.6 44.7 31.0 28.4
+ReAct 63.1 66.9 42.7 42.8
+ReAct-12 – 70.9 – 45.1
+ADAS-MM 71.2 71.1±1.845.3 40.8±1.9
+Top-k70.9 69.1±0.947.0 41.0±0.4
+KDLoop-lite 68.2 68.0±2.149.0 41.4±1.6
+EGM (ours)75.476.9±0.555.749.2±2.8
+Qwen3.8-Flash(test only)
+ReAct 69.0 42.0
+ADAS-MM 65.4±1.539.5±3.0
+EGM (ours) 74.9±3.046.8±2.7
+with three seeds per method. Test questions on which a
+Python call hit the 30-second limit under machine load are
+re-run once, with the same rule for every agent. Three task-
+independent rules constrain the repairs of EGM (Section A).
+They were derived from failures in early TIR-Bench vali-
+dation runs, so the results on MeasureBench and with the
+second backbone </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>select an agent that beats ReAct on
+test, compared with 4 of 12 for ADAS-MM (Figure 2a, Ta-
+ble 6). In each setting, the worst seed of EGM beats the best
+Table 3.Ablations on DeepSeek (three new searches each, mean
+± std). The single-score gate judges a candidate once, against the
+base&#x27;s first evaluation.
+TIR-Bench MeasureBench
+Variant Valid Test Valid Test
+EGM 75.476.9±0.555.749.2±2.8
+−analyst 71.5 72.1±0.846.6 43.9±4.9
+−images 72.4 74.8±0.952.3 47.2±1.0
+−history, pointers 73.8 74.5±1.952.0 47.7±1.2
+single-score gate 75.8 72.7±1.657.7 45.9±1.1
+seed of ADAS-MM, with 76.4 versus 73.2 on TIR-Bench
+and 46.8 versus 42.5 on MeasureBench for DeepSeek, and
+71.7 versus 66.9 and 45.0 versus 42.9 for Qwen (Section C).
+On MeasureBench with DeepSeek, all three score-driven
+searches select agents that beat ReAct on validation (45.3
+to 49.0 versus 42.7) but fall below it on test (40.8 to 41.4
+versus </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We weaken one stage of EGM at a time, using DeepSeek
+only (Table 3). Every ablation lowers mean test accuracy.
+Weakening attribution (no analyst) or selection (each candi-
+date judged once) costs the most, 3.3 to 5.3 points, whereas
+removing images or the history costs 1.5 to 2.4 points. On
+TIR-Bench, all 12 ablation seeds fall below the worst seed
+of EGM. On MeasureBench, individual seeds overlap.
+Attribution.Without the analyst, the issue board contains
+only the health check, and test accuracy drops by 4.8 points
+on TIR-Bench and 5.3 points on MeasureBench. Without
+images, the analyst reads the traces as text only, and ac-
+curacy drops by 2.1 and 2.0 points. The citation filter of
+Section 3.2 is necessary. Before it was added, only 112 of
+the 212 questions cited by the analyst had been answered
+wrongly by the base. Even without the analyst, the gated
+search, which then relies only on </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Evidence-Gated Memory for Self-Improving Multimodal Agents
+points, and select agents with lower test accuracy, by 4.2
+and 3.3 points. The search thus overfits its own validation
+results. The next paragraph shows that part of this overfitting
+comes from selecting on run randomness, which differs from
+overfitting to the validation questions in the classical sense.
+Re-evaluation shows that a single score tends to overstate
+the candidate it selects (Figure 2c). Over the 12 searches of
+EGM, 34 candidates passed the gate on their first evaluation.
+When the same code was run again on the same questions,
+22 of them (64.7%) scored lower. Averaged over all 34
+candidates, the second score was 2.6 points below the first,
+with a largest drop of 11.0 points, and 7 candidates (20.6%)
+failed the gate on the mean of the two runs. Because code
+and questions are fixed, bval in Equation (2) cancels, and </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Learning from experience.Across two multimodal bench-
+marks and two backbone models, EGM improves test accu-
+racy by 4.8 to 10.0 percentage points over the initial ReAct
+agent and by 5.7 to 9.4 points over ADAS-MM. All 12 EGM
+searches improve on their initial agent. Our ablations with
+DeepSeek suggest that diagnosing failures and evaluating
+proposed changes repeatedly contribute more to these gains
+than further organizing the search history.
+The limits of heuristic selection.Most self-improving
+systems invest in how experience is organized, stored, and
+retrieved, and they decide what to keep by a single validation
+6</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Evidence-Gated Memory for Self-Improving Multimodal Agents
+score, which is itself a heuristic. EGM makes this decision
+with three hand-set thresholds and a single re-evaluation,
+and it outperforms the score-driven searches we compare
+against in every setting. That a rule this simple works so
+well suggests that the decision of which experiences to
+retain has received less principled treatment than it needs.
+EGM does not supply that treatment. Its heuristics neither
+account for the uncertainty of the observed gains nor provide
+a principled estimate of the value of a proposed change
+(Section A lists further limits of the thresholds). It also
+requires labelled validation data, and our experiments cover
+three search seeds per setting.
+Does a successful change validate the lesson?In one
+TIR-Bench search, the analyst attributed missed visual
+differences to excessive image blurring, and the </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +495,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>
@@ -98,7 +511,7 @@
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Provenance</p>
-            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-12-19</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-22 04:09:48</li><li>Last seen by Paper Scout: 2026-12-22 04:12:41</li></ul>
+            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-12-19</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-22 04:09:48</li><li>Last seen by Paper Scout: 2026-12-23 04:17:14</li></ul>
             <ul><li>arXiv: 2612.32088</li><li>arXiv IDs: 2612.32088</li></ul>
           </section>
           <section class="detail-panel">

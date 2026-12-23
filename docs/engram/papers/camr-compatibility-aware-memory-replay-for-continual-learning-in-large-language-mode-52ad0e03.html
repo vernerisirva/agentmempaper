@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../../index.html">Research feed</a> <a href="../../most-cited.html">Most cited</a> <a href="../../trending.html">Trending AI &amp; LLM</a> <a href="../../leaderboard.html">Popularity leaderboard</a> <a href="../../coverage.html">Coverage</a> <a href="../../archive.html">Archive</a> <a href="../../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment · <a href="../../papers/camr-compatibility-aware-memory-replay-for-continual-learning-in-large-language-mode-6c9c9635.html">Current research card and receipt</a></p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>CAMR: Compatibility-Aware Memory Replay for Continual Learning in Large Language Models</h1>
           <p class="hero-copy">Jingpu Yang, Tianhao Li, Fengxian Ji, Yufeng Wang, Shuxin Zheng, Xiaoqing Zhang</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,512 @@
             <p>Continual learning requires large language models to acquire new knowledge and capabilities while retaining what they have learned. Fine-tuning and replay support acquisition and retention, but deciding whether incoming examples need supervision and which historical examples to revisit remains a challenge. We propos...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The methodology is thoroughly detailed, mathematically formulated, and supported by extensive comparative benchmarks and ablations demonstrating strong retention without circular optimization leaks.</p>
+      <p>The authors explicitly disclose computational constraints that restricted the main evaluations to Qwen3-8B-Base, note that IGNORE was not triggered on datasets lacking duplicate facts, and clarify baseline parameter differences (e.g., LoRA vs Full FT).</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-23T04:53:51.209368+00:00.</p>
+        <p>Coverage: 59222 of 59222 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Continual learning requires large language
+models to acquire new knowledge and capa-
+bilities while retaining what they have learned.
+Fine-tuning and replay support acquisition and
+retention, but deciding whether incoming ex-
+amples need supervision and which historical
+examples to revisit remains a challenge. We
+propose Compatibility-Aware Memory Replay
+(CAMR), an adaptive framework that jointly
+controls current-example supervision and his-
+torical replay. CAMR combines compatibility
+checks with a learned memory gate to guide
+an online policy over three actions: learning
+incoming examples with general replay, jointly
+reinforcing compatible related examples, and
+skipping direct supervision of verified mastered
+duplicates. The policy learns from acquisition,
+retention, and training-cost feedback under a
+bounded per-arrival replay budget. We evalu-
+ate CAMR with Qwen3-8B-Base on </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>considerations motivate
+coordinating current-example supervision with the
+composition of historical replay.
+We proposeCompatibility-Aware Memory Re-
+play(CAMR), which jointly controls current-
+example supervision and historical replay under a
+bounded per-arrival replay budget (Figure 1). Com-
+patibility checks identify eligible history, and a
+learned memory gate summarizes retrieved candi-
+dates. The resulting memory representation and
+model mastery guide an online policy over three
+1
+arXiv:2610.36734v2  [cs.CL]  16 Nov 2026</blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>evaluation.(a)Schematic illustration of CAMR. It shows how
+ADD, MERGE, and IGNOREhandle incoming data during continual learning.(b)Example comparison of CAMR
+with Random Replay in the multi-task setting.(c)Results for single-task and cross-task settings, together with
+Replay-Count Scaling experiments.
+actions: ADDtrains on the incoming example with
+general replay; MERGEadditionally prioritizes
+compatible related history within the replay bud-
+get; and IGNOREskips direct supervision of a ver-
+ified mastered duplicate while allowing historical
+replay. The policy adapts online through feedback
+on acquisition, retention, and training cost. The lan-
+guage model undergoes full-parameter supervised
+fine-tuning, with retrieval and policy decisions con-
+fined to training.
+We evaluate CAMR with Qwen3-8B-Base on
+WikiBigEdit, WikiFactDiff, a four-task TRACE
+sequence, and a cross-domain sequence. On </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We consider a stream of supervised examples S=
+(x1, . . . , xT ), where xt = (qt, yt, mt) contains an
+input, a target output, and optional identity, task,
+or version metadata. At arrival t, the learner may
+use the current and previously observed examples,
+but has no access to future arrivals or held-out tar-
+gets. The objective is to acquire new knowledge
+and capabilities while retaining prior learning that
+remains valid. For factual updates, supervision is
+trusted: an authoritative replacement makes the
+new answer valid and retires the old one.
+Let pθt and Mt denote the model and external
+memory before arrivalt. The writer jointly controls
+current-example supervision and historical replay
+under a per-arrival replay cap K, which counts
+historical replay examples and excludes the cur-
+rent example: ADDtrains on the current example
+with general replay; MERGEadditionally priori-
+tizes </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>compatible related history within the same
+budget; and IGNOREskips direct supervision of a
+verified mastered duplicate while allowing history-
+only replay. All replay examples must satisfy the
+compatibility criteria. Training updates the model
+to pθt+1. Regardless of the action, the observed ex-
+ample is stored or linked to an equivalent record in
+Mt+1. Retired or conflicting records are archived
+but excluded from replay and retention evaluation.
+Evaluation is closed-book, with retrieval and writer
+decisions confined to training.</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Figure 2 summarizes CAMR. The writer combines
+model mastery with a gated representation of com-
+patible history to select ADD, MERGE, or IGNORE,
+jointly determining current-example supervision
+and historical replay. The resulting nonempty
+batches update the language model using answer-
+only loss. Pre- and post-event measurements pro-
+vide acquisition, retention, and training-cost feed-
+back for writer updates at rollout boundaries. The
+language model and writer use separate optimizers,
+while the sentence encoder remains frozen.</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Memory stores observed examples with their em-
+beddings, identity/version metadata, and replay
+statistics. For each incoming example xt, we distin-
+guish equivalent, conflicting, and retired historical
+records. With structured metadata, a slot is de-
+fined by (subject, relation, scope), and fact identity
+additionally includes object and target. Records
+with the same fact identity are equivalent; differ-
+ent values within the same slot are treated as con-
+flicts. Without structured metadata, input–output
+pairs that match after conservative Unicode and
+whitespace normalization are equivalent, while dif-
+ferent targets for the same normalized input are
+conflicting. A record is retired only by an explicit
+replacement reference or an authoritative update to
+a declared single-valued slot. Conflicting records
+are excluded from the current event&#x27;s replay but
+are not automatically retired. We </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>ADD MERGE IGNORE
+Actor Critic V
+Concat
+Mean
+Hybrid replay
+Bt
+General replay mix
+Sigmoid
+Candidates ei
+...
+Scaled Dot Product
+Compatibility
+filter
+Cosine rerank
+Excluded records:
+conflicting facts
+retired facts
+current-equivalent
+event&#x27;s probes
+LSH + exact keys
+RMSNorm RMSNorm
+ut ki
+Fact Memory Mt
+Linear WQ Linear WK
+Frozen MPNet
+Eligible history
+General history
+Training feedback rt
+Update
+Figure 2: Overview of CAMR. The writer retrieves and filters compatible history, then selects ADD, MERGE, or
+IGNOREto form the training batch; feedback from the updated language model trains the writer.
+Before action selection, we uniformly sample a
+probe set Pt from Ht without replacement, with
+|Pt|= min(P,⌊|H t|/2⌋). These probes measure
+historical loss changes across the event and are
+excluded from its training batch. The remaining
+records form the replay poolU t =H t \ Pt.
+As shown in Figure 2, </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>retrieval combines se-
+mantic search with exact lookups. A frozen MPNet
+encoder (Song et al., 2020) maps each input–output
+pair to a mean-pooled, L2-normalized embedding.
+Let et and ei denote current and historical embed-
+dings. Random-hyperplane locality-sensitive hash-
+ing (Charikar, 2002) retrieves semantically similar
+records, while exact indices retrieve records by fact
+identity and slot. The results are reranked by co-
+sine similarity to form a capped shortlist. We then
+apply the compatibility rules above and exclude
+probe records. The remaining records with sim-
+ilarity above τs form the candidate set Ct ⊆ Ut.
+These candidates feed the writer&#x27;s relevance gate,
+while Ut supplies general historical replay. After
+action selection, the action-specific replay rule se-
+lects Rt ⊆ Ut subject to |Rt| ≤K. After the
+event, new examples are stored in memory, while
+equivalent arrivals are </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Given the compatible candidates Ct, the writer sum-
+marizes related history, selects a supervision action,
+and constructs the training batch (Figure 2).
+We adapt the sigmoid query–key gating mech-
+anism of Engram (Cheng et al., 2026) to current
+and historical example embeddings. The frozen
+MPNet embeddings are projected into a shared
+dh-dimensional space and normalized using RM-
+SNorm (Zhang and Sennrich, 2019):
+ut = RMSNorm(WQet), k i = RMSNorm(WKei). (1)
+The gate assigns each candidate a relevance weight:
+gti =σ
+ u⊤t ki√dh  .(2)
+We aggregate the gated candidate representations
+and their mean gate value as
+vt = 1|Ct| Xi∈Ct gtiki,¯g t = 1|Ct| Xi∈Ct gti.(3)
+Both are set to zero when Ct is empty. The gate
+operates in the writer, outside the language model.
+The actor receives the concatenated state zt =
+[ft;u t;v t; ¯gt]. The eight features in ft encode
+top similarity, equivalence, </blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>current NLL, probe
+4
+NLL, ambiguity, candidate count, stream progress,
+and update frequency. Two actor heads produce
+masked probabilitiesρ It =b It σ(aI (zt))andρ Mt =
+bMt σ(aM (zt)), where bIt , bMt ∈ {0,1}indicate ac-
+tion eligibility. The action distribution is
+πϕ(IGNORE|z t) =ρ It , π ϕ(MERGE|z t) = (1−ρ It )ρMt ,
+πϕ(ADD|z t) = (1−ρ It )(1−ρ Mt ).
+(4)
+MERGEis eligible only when Ct is nonempty. IG-
+NORErequires an equivalent active record, current
+NLL ≤τ m, no retirement triggered by the current
+arrival, and a fresh greedy answer matching the full
+target after conservative Unicode and whitespace
+normalization. If neither action is eligible, the pol-
+icy selects ADD. The critic estimates the state value
+for online learning, as described in Section 4.3.
+The sampled action determines current-example
+supervision and the composition of historical re-
+play. ADDand IGNOREsample uniformly </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We optimize an answer-prediction objective for the
+language model and an actor–critic objective for
+the writer. Let ℓθ(x) denote the average answer-
+token NLL over a fact&#x27;s original question and op-
+tional same-answer training view, excluding eval-
+uation reformulations. The loss includes end-of-
+sequence tokens but excludes prompt tokens. When
+current-fact supervision is active and replay is
+nonempty, the language-model objective is
+LLMt =αℓ θ(xt) + 1−α|Rt| Xx∈Rt ℓθ(x),(5)
+where α balances current and historical supervi-
+sion. Current-only updates assign unit weight to the
+current loss; history-only updates average replay
+losses. An empty IGNOREbatch triggers no model
+update. We use AdamW (Loshchilov and Hutter,
+2019), retaining optimizer state across events.
+The writer receives feedback from NLL mea-
+surements before and after each event on the origi-
+nal current question and the same </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>probes Pt. Let
+∆curt and ∆histt denote current and mean historical
+loss reductions, with zero historical gain for empty
+probes. The reward balances acquisition, retention,
+and training cost:
+rt = ∆curt +λ h∆histt −λ c CtCref ,(6)
+where λh and λc weight retention and cost. Here
+Ct counts logical nonpadding training tokens, in-
+cluding views and repeated steps, and Cref is a
+dataset-specific cost-normalization hyperparame-
+ter. Probe and mastery-check forward passes are
+excluded fromC t.
+Writer parameters remain fixed within each con-
+figured rollout B and are updated at its end. The
+critic predicts Vt =V ψ(sg(zt)), where sg stops
+gradients. Discounted returns and advantages are
+Gt =r t +γG t+1, ¯At =G t −sg(V t). (7)
+At the rollout boundary, the recursion uses the next
+observed state&#x27;s detached value, or zero at stream
+termination. All returns are fixed targets.
+The actor adjusts action </blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We evaluate Qwen3-8B-Base in the closed-book
+setting, with Qwen3-14B-Base as an unmodified
+WikiBigEdit reference (Yang et al., 2025), on Wik-
+iBigEdit (Thede et al., 2025), WikiFactDiff (Am-
+mar Khodja et al., 2024), TRACE (C-STANCE,
+MeetingBank, Py150, and text-only ScienceQA)
+(Wang et al., 2023b; Zhao et al., 2023; Hu et al.,
+2023; Raychev et al., 2016; Lu et al., 2022),
+5
+Table 1: Long-stream match accuracy (%) and checkpoint change. All checkpoints belong to the same 100K
+continual stream. Parentheses at 100K report the change from 3K in percentage points. The light peach shading
+marks the highest value in each column, these values are also bold. The additional CAMR LoRA run uses K= 8
+and a learning rate of 2×10 −4 through 50K updates and 10−4 thereafter, continuing the same model and optimizer.
+Method 3K 10K 50K 100K (change vs. 3K)Original Rephrase Persona Locality Original </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Rephrase Persona Locality Original Rephrase Persona Locality Original Rephrase Persona Locality
+Unmodified base models
+Qwen3-8B-Base 14.67 13.71 11.20 5.88 13.16 12.51 9.33 9.62 12.04 11.90 8.76 10.55 12.88 (-1.79) 12.33 (-1.38) 9.08 (-2.12) 13.09 (+7.21)
+Qwen3-14B-Base 21.63 20.20 11.53 29.41 20.42 19.69 9.99 21.15 17.26 16.55 8.72 17.58 17.40 (-4.23) 16.76 (-3.44) 8.74 (-2.79) 18.75 (-10.66)
+Fine-tuning and parameter-space methods
+Fine-Tuning (LoRA) 51.40 47.83 38.57 21.97 56.83 52.34 44.61 21.95 48.27 43.10 34.70 24.62 41.08 (-10.32) 37.40 (-10.43) 28.23 (-10.34) 23.21 (+1.24)
+Sequential Fine-Tuning (Full FT) 60.73 56.00 47.63 18.44 62.30 57.64 51.16 21.18 52.79 48.03 38.98 21.42 45.83 (-14.90) 41.47 (-14.53) 34.36 (-13.27) 22.66 (+4.22)
+Joint Fine-Tuning (Full FT) 61.20 56.10 48.47 19.60 63.12 58.54 51.72 21.59 58.19 52.95 44.09 23.13 56.36 (-4.84) 51.08 (-5.02) 42.15 (-6.32) 24.32 </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(LoRA) 31.67 28.27 23.63 20.90 44.80 40.51 33.54 21.88 39.95 34.10 24.35 26.76 38.73 (+7.06) 33.37 (+5.10) 22.90 (-0.73) 26.37 (+5.47)
+Transfer Selective Replay (LoRA) 46.87 41.77 34.03 25.21 49.11 44.47 36.98 26.59 44.98 39.05 30.53 27.96 45.62 (-1.25) 40.01 (-1.76) 30.22 (-3.81) 28.98 (+3.77)
+CAMR (Full FT, ours) 93.66 84.38 69.26 30.47 93.86 83.84 68.38 33.08 91.43 81.45 61.08 30.47 92.94 (-0.72) 82.82 (-1.56) 62.61 (-6.65) 27.73 (-2.74)
+CAMR (LoRA, ours) 92.36 86.45 73.06 17.65 89.34 83.42 66.99 23.08 74.18 65.32 45.32 19.14 82.49 (-9.88) 71.06 (-15.39) 46.06 (-27.00) 24.41 (+6.77)
+and FinQA → GSM8K → APPS introductory →
+SAMSum (Chen et al., 2021; Cobbe et al., 2021;
+Hendrycks et al., 2021; Gliwa et al., 2019); abla-
+tions use FOMC, NumGLUE-cm/ds, and Py150
+(Shah et al., 2023; Mishra et al., 2022). Base-
+lines span unmodified models; fine-tuning and
+parameter-space methods (Hu et </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We process 100,000 WikiBigEdit facts (Thede
+et al., 2025) in their original eight-interval order.
+CAMR achieves the highest Original Match at 3K,
+10K, 50K, and 100K among evaluated methods,
+with little fluctuation (Table 1). At 150K, it im-
+proves and surpasses Full-history Replay (LoRA)
+on all four Match metrics, while the baseline&#x27;s
+Rephrase, Persona, and Locality scores decline
+(Appendix A). This suggests better generalization
+and less interference as the stream grows.
+On WikiFactDiff (Ammar Khodja et al., 2024),
+we process twelve stages of 2,700 new facts and
+300 replacements. CAMR maintains current-stage
+ES near 100% and consistently exceeds Random
+Replay (Full FT) on GS (Figure 3). At 36K, both
+reach 99.33% ES, while CAMR achieves 98.08%
+GS, a 1.25-point improvement. Positive mean ED
+and GD at every reported replacement checkpoint
+indicate higher average probability for updated </blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Performance
+On the TRACE sequence C-STANCE → Meeting-
+Bank → Py150 → text-only ScienceQA, CAMR
+achieves the highest final scores among evalu-
+ated methods on all four tasks: 56.75%, 69.84%,
+67.92%, and 95.40%, respectively (Table 2). The
+three earlier tasks lose only 0.75, 0.55, and 0.42
+points relative to their post-acquisition scores, indi-
+cating limited forgetting across successive tasks.
+On FinQA → GSM8K → APPS introductory
+→ SAMSum, all three earlier tasks retain or im-
+prove upon their post-acquisition scores (Table 3).
+Final scores reach 76.11%, 81.58%, 30.50%, and
+45.10%, exceeding Random Replay (Full FT) by
+6
+3k
+6k 9k 12k 15k 18k 21k 24k 27k 30k 33k 36k T
+raining count0
+20
+40
+60
+80
+100
+Accuracy (%)
+ES
+3k
+6k 9k 12k 15k 18k 21k 24k 27k 30k 33k 36k T
+raining count0
+20
+40
+60
+80
+100
+Accuracy (%)
+GS
+6k 9k 12k 15k 18k 21k 24k 27k 30k 33k 36k
+Training count
+0
+20
+40
+60
+80
+ED
+6k 9k 12k </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(+0.00) 85.30
+Replay-based continual-learning methods
+Random Replay (Full FT) 51.80 50.50 66.41 51.05 66.89 68.13 50.50 (-1.30) 66.45 (+0.04) 67.80 (-0.33) 95.35
+Random Replay (LoRA) 54.80 55.60 63.38 56.05 60.93 67.55 54.45 (-0.35) 52.33 (-11.05) 65.52 (-2.03) 91.75
+Semantic Replay (LoRA) 53.45 55.05 64.96 54.60 53.99 67.13 51.90 (-1.55) 52.34 (-12.62) 66.67 (-0.46) 92.70
+TiC-style Replay (LoRA) 55.75 53.75 64.54 52.15 58.13 67.43 55.45 (-0.30) 51.04 (-13.50) 67.12 (-0.31) 91.30
+Maximally Interfered Retrieval (LoRA) 53.75 52.90 63.29 52.05 49.21 68.3950.30 (-3.45) 35.10 (-28.19) 66.32 (-2.07) 91.05
+Transfer Selective Replay (LoRA) 56.60 55.85 62.83 55.95 23.75 62.22 55.35 (-1.25) 41.40 (-21.43) 58.21 (-4.01) 92.55
+CAMR (Full FT, ours) 57.50 55.65 70.39 56.75 69.22 68.34 56.75 (-0.75) 69.84 (-0.55) 67.92 (-0.42) 95.40
+CAMR (LoRA, ours) 54.60 56.70 64.30 54.75 65.38 66.49 55.00 (+0.40) </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 4 evaluates different replay counts. CAMR
+leads Original and Rephrase Match at every
+tested budget, showing that its advantage is not
+tied to a single K. Increasing K from 4 to
+16 improves these scores from 93.98%/86.56%
+to 98.10%/90.42%. At K= 8 , CAMR
+achieves its highest Persona and Locality scores
+(72.62%/19.86%) and leads all four metrics. We
+use K= 4 as the default to evaluate the method
+under a limited replay budget.</blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 5 compares the complete writer with five
+ablations. Specifically, w/o Action Selection uses
+ADD-only routing; w/o Online Feedback freezes
+the initialized writer; w/o Memory Gate weights
+all candidates equally; w/o IGNOREmasks that
+action; and w/o Replay on IGNOREskips historical
+replay for that action. The complete writer achieves
+the best performance on all four tasks, tying w/o
+7
+Table 3: Continual learning performance (%) and final checkpoint change on the four-task cross-domain stream. T4
+parentheses report changes from the stage when each task was first learned. The light peach shading marks the
+highest value in each column, these values are also bold.</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>44.86
+Semantic Replay (LoRA) 28.86 34.70 80.06 34.26 80.06 29.60 30.95 (+2.09) 77.94 (-2.12) 29.20 (-0.40) 43.75
+Relation Oracle Replay (Full FT) 27.72 33.83 82.56 33.83 82.18 29.30 29.64 (+1.92) 78.77 (-3.79) 27.70 (-1.60) 43.43
+TiC-style Replay (LoRA) 36.79 35.14 83.02 34.87 81.43 28.90 34.18 (-2.61) 81.20 (-1.82) 30.80 (+1.90) 44.94
+Maximally Interfered Retrieval (LoRA) 32.61 32.61 82.26 31.12 81.73 27.90 31.30 (-1.31) 82.26 (+0.00) 29.70 (+1.80) 43.61
+Transfer Selective Replay (LoRA) 36.97 36.09 83.24 35.22 82.03 30.80 34.52 (-2.45) 81.43 (-1.81) 29.60 (-1.20) 44.26
+CAMR (Full FT, ours) 75.24 75.85 81.58 75.94 82.18 30.10 76.11 (+0.87) 81.58 (+0.00) 30.50 (+0.40) 45.10
+CAMR (LoRA, ours) 76.10 76.36 83.47 77.15 85.75 32.80 77.24 (+1.14) 84.91 (+1.44) 31.80 (-1.00) 43.96
+Table 4: Replay strategies under different per-arrival
+replay caps K. All methods use full-parameter fine-
+tuning. </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>under full-parameter
+fine-tuning. The light peach shading marks the high-
+est score in each column, including ties.
+Variant FOMC NumGLUE-cm NumGLUE-ds Py150
+CAMR (ours) 72.38 76.54 77.54 67.75
+w/o Action Selection 71.25 74.07 74.57 66.89
+w/o Online Feedback 71.25 76.5475.69 67.58
+w/o Memory Gate 70.63 74.07 72.85 66.65
+w/o IGNORE71.88 74.07 76.63 66.63
+w/o Replay on IGNORE71.25 72.84 73.54 66.49</blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Due to computational constraints, our experiments
+focus on Qwen3-8B-Base; since CAMR is not tied
+to a specific architecture or scale, we plan to extend
+it to larger models and other model families. Some
+baselines use LoRA rather than full-parameter fine-
+tuning to limit cost, and a full-parameter compari-
+son of all baselines is left for future work. IGNORE
+is not triggered on WikiBigEdit, which contains
+few repeated facts, but it accounted for 19.14%
+of decisions under the gate defined in Section 4.2
+on the APPS stream with repeated examples (Ap-
+pendix C). Removing IGNORElowers performance
+on all four ablation tasks, showing its benefit on re-
+dundant data. We will further evaluate it on streams
+with naturally occurring repetitions.</blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We compare CAMR (Full FT) with Full-history
+Replay (LoRA) at 150K using the same Match def-
+initions as the 100K evaluation. CAMR exceeds
+Full-history Replay on Original, Rephrase, Persona,
+and Locality Match by 3.78, 9.06, 22.28, and 7.42
+percentage points, respectively (Table 6).
+Table 6: WikiBigEdit Match accuracy (%) after 150,000
+continual updates. The best result in each column is
+shown in bold.
+Method Original Rephrase Persona Locality
+Full-history Replay (LoRA) 93.75 78.71 45.31 22.66
+CAMR (Full FT, ours) 97.53 87.77 67.59 30.08
+B WikiBigEdit Replay Volume
+Table 7 reports cumulative fact presentations over
+100K WikiBigEdit facts. One fact presentation
+counts one selected fact once; total fact presenta-
+tions include the current facts and historical replay.
+CAMR and Random Replay use full-parameter
+updates, whereas Full-history Replay uses LoRA.
+Full-history Replay trains new </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>facts in blocks of
+up to 375; a block also ends at each native-interval
+boundary (every 12.5K facts) and at each evalu-
+ation checkpoint. At the start of every block, it
+replays all previously observed facts. Its cumula-
+tive historical replay count is Pb sb, where sb is
+the number of previously observed facts at the start
+of blockb.
+C Writer Action Utilization
+Table 8 reports a controlled action audit using the
+IGNOREgate defined in Section 4.2 from the origi-
+nal experiments. Under this gate, IGNORErequires
+an equivalent active record, current NLL ≤τ m,
+no retirement triggered by the arrival, and a fresh
+greedy answer matching the full target. No arrival
+in the 100K WikiBigEdit stream satisfied the du-
+plicate/equivalence prerequisite, so IGNOREwas
+never selected.
+For each task, we construct a 5K-arrival stream
+by randomly subsampling larger training sets or
+supplementing smaller ones </blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>21.92 19.14
+original single-pass stream of 2,639 examples, we
+appended 2,361 exact input–output duplicates of
+previously observed active examples, producing
+5,000 arrivals. Over this stream, the writer selected
+ADD2,947 times (58.94%), MERGE1,096 times
+(21.92%), and IGNORE957 times (19.14%). This
+diagnostic shows that, under repeated exposure,
+the writer selectively skips direct supervision of
+examples that satisfy the mastery criteria.
+D Complete CAMR Hyperparameter
+Specification
+Table 9 reports the complete set of hyperparameters
+introduced in the CAMR formulation, together
+with their values in the reference configuration.
+These values define the reference CAMR config-
+uration. The choices P= 4 and K= 4 bound the
+per-arrival probe and replay loads, while τs = 0.65
+and τm = 0.25 impose selective compatibility
+and mastery criteria. The 32-dimensional projec-
+12</blockquote></details></li><li><strong>Contribution clarity — pages 13–14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Replay is below
+the matched-budget expectation at 3K and reaches
+the upper range across the map from 50K onward
+as repeated full-history sweeps accumulate.
+The raw-count view in Figure 5 shows both se-
+13
+Table 9: Complete set of CAMR hyperparameters gov-
+erning memory, replay, the writer architecture, and the
+learning objectives.
+Hyperparameter Value
+Training and optimization
+Base language model Qwen3-8B-Base
+Language-model update Full-parameter SFT
+Language-model optimizer AdamW
+Language-model learning rate2×10 −6
+Writer optimizer Adam
+Writer learning rate3×10 −4
+Optimizer steps per arrival 1
+Logical batch size per arrival1 +|R t| ≤5facts
+Weight decay / gradient clip0/1.0
+Memory and replay
+Probe capP4
+Retrieved-candidate cap 64
+Candidate similarity threshold τs 0.65
+Mastery NLL thresholdτ m 0.25
+Per-arrival replay capK4
+MERGEuniform-replay quota 2 of 4 slots
+MERGEcandidate quota Up to </blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>diffusely, whereas Semantic Replay
+repeats a smaller set of nearest neighbors more of-
+ten. At 100K, the three strategies have replayed
+90.4%, 88.8%, and 83.9% of the arrived facts, re-
+spectively. Full-history Replay reaches 99.8% cov-
+erage but produces a broadly elevated count field as
+its cumulative replay volume grows. Together, the
+normalized and raw-count views show that CAMR
+combines broad semantic support with selective
+allocation of a bounded replay budget.
+F Core-knowledge replay under stream
+growth.
+Table 10 reports the share of replay slots assigned
+to a fixed high-frequency core-3K set at each Wik-
+iBigEdit checkpoint.
+Table 10: Share (%) of replay slots allocated to the fixed
+high-frequency core-3K set as the WikiBigEdit history
+grows.
+Method 3K 10K 50K 100K
+CAMR25.54 20.93 9.74 7.30
+Random Replay 19.49 13.56 5.94 3.02
+Both methods devote a smaller share of replay
+to the </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +578,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

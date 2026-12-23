@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>Security Challenges and Malicious Skills in AI Agent Ecosystems</h1>
           <p class="hero-copy">Mahesh Kumar, Vishal Sanghani, Gyanendar Manohar</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,383 @@
             <p>Agent skills---natural-language instruction packages that extend large language model agents---execute with the full privileges of the invoking agent and are distributed through open marketplaces. The security response has been imported from software supply-chain practice: signing, content hashing, provenance attest...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The conceptual model clearly illuminates a key architectural limitation in current LLM skill security mechanisms (artifact-bound controls vs. dynamic instruction resolution) through rigorous formalization and balanced, actionable recommendations.</p>
+      <p>The authors transparently note that their work is a conceptual position paper that does not perform empirical quantification across large skill corpora, leaving that to the proposed research questions.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-23T04:50:07.606847+00:00.</p>
+        <p>Coverage: 34817 of 34817 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Security Challenges and Malicious Skills in AI
+Agent Ecosystems
+Mahesh Kumar
+Portland, OR, USA
+0009-0005-3249-0918
+Vishal Sanghani
+Portland, OR, USA
+0009-0005-0815-4244
+Gyanendar Manohar
+Cork, Ireland
+0000-0001-7289-0688
+Abstract—Agent skills—natural-language instruction packages
+that extend large language model agents—execute with the full
+privileges of the invoking agent and are distributed through
+open marketplaces. The security response has been imported
+from software supply-chain practice: signing, content hashing,
+provenance attestation, and pre-publication scanning. We argue
+that this response rests on an assumption agent skills system-
+atically violate. Each of these controls binds trust to afixed
+artifact, whereas a skill&#x27;s behavior is determined by aneffective
+instruction surfacethat the artifact merely references and that
+is resolved at execution time. We formalize this </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>surface as
+the union of local package content, the resolved dependency
+closure, remotely fetched instruction sources, and self-written
+persistent state, and define theresidual surfaceas the portion
+lying outside the signed boundary. We show that four separately
+catalogued attack mechanisms—unresolved dependency refer-
+ences, deferred resolution, post-approval mutation, and remote
+instruction reload—are instances of one structural condition,
+and that for each, artifact-bound controls are inapplicable by
+construction rather than merely weak. Evaluating the permission
+and integrity fields of the OW ASP Agentic Skills Top 10 Universal
+Skill Format against these mechanisms, we find that its integrity
+fields address one mechanism of four, while its least-discussed
+field—a default-deny network allowlist—addresses the mecha-
+nism integrity cannot touch. We argue on structural grounds
+that </blockquote></details></li><li><strong>Contribution clarity — pages 1–2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Dec 2026
+and a shared failure mode in the defensive stack.
+Contributions.(i) We define the effective instruction sur-
+face and the residual surface, and establish that the coverage
+of every artifact-bound control is contained within the artifact
+boundary (Sec. III). (ii) We show four documented mecha-
+nisms are instances of non-empty residual surface and char-
+acterize why artifact-bound controls fail for each (Sec. IV).
+(iii) We evaluate deployed and proposed defenses field-by-
+field against these mechanisms, and argue that security-tooling
+skills form a stratum where capability-declaration defenses
+degenerate (Sec. V). (iv) We state a measurement agenda
+(Sec. VI). As a position paper, this work focuses on conceptual
+framework development.
+II. BACKGROUND ANDTHREATMODEL
+Package structure.A skill is a directory. The specifica-
+tion requires onlySKILL.mdand permits arbitrary addi-
+tional </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>basis.Claims here rest on three grades of source,
+marked consistently throughout.Peer-reviewedresults are
+cited.Independent industryfindings from parties not commer-
+cially tied to the artifact under test [30]–[33], are introduced
+as such.Vendor-authoredresearch [34]–[36], is introduced as
+such and is relied on for theexistenceof a mechanism rather
+than its frequency.
+III. THEEFFECTIVEINSTRUCTIONSURFACE
+Letsdenote a skill,ta time, andt 0 the time of the
+installation-time trust decision.
+Definition 1(Artifact boundary).TheartifactA(s, t)is the
+set of files in the skill&#x27;s package directory att. Theartifact
+boundaryB(s) =A(s, t 0)is the content over which the trust
+decision was taken and to which any signature or hash issued
+att 0 binds.
+Definition 2(Effective instruction surface).E(s, t)is the set
+of all content that can influence the agent&#x27;s actions during an
+invocation ofsatt:
+E(s, t) </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>=L(s, t)∪D(s, t)∪R(s, t)∪P(s, t)(1)
+whereLis local package content;Dtheresolved depen-
+dency closure, i.e. code fetched, installed, or executed as
+a consequence of directives ins;Rtheremote instruction
+sourcesretrieved at runtime thatsdirects the agent to treat
+as instruction; andPthepersistent self-written statethats
+writes to locations the agent subsequently reads with trust,
+including memory files, configuration, andSKILL.mditself.
+Scope ofE.Membership is causal rather than merely
+temporal: content belongs toE(s, t)only if the directives ofs
+cause the agent to retrieve it, execute it, or read it with trust.
+Ambient inputs the agent would process whichever skill were
+active are therefore excluded—specifically the user&#x27;s prompts,
+other installed skills&#x27; content, pre-existing filesystem and envi-
+ronment state not referenced bys, and tool or server responses
+not requested bys. This </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>keepsEfinite and attributable to a
+single skill, at the cost of understating exposure where two
+skills interact, the case noted under composition below. The
+components are not disjoint:Pmay overwrite members ofL,
+which is precisely mechanism M3.
+Definition 3(Residual surface).∆(s, t) =E(s, t)\B(s). A
+skill isclosedif∆(s, t) =∅for allt≥t 0, andopenotherwise.
+A controlcisartifact-boundif its guarantee is a predicate
+over a fixed set of bytes supplied at evaluation time. Signing,
+hashing, SBOM generation, provenance attestation, and static
+analysis are all artifact-bound.
+Lemma 1(Coverage).For any artifact-bound controlceval-
+uated att 0,cov(c)⊆B(s). Consequently no such control
+provides any guarantee over∆(s, t).
+Proof.cevaluates a predicate over bytes supplied att 0, and
+the bytes available att 0 are exactlyA(s, t0) =B(s). Content
+in∆(s, t)is by construction not inB(s)and was </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>therefore
+not an input toc.
+Lemma 1 is formally trivial. Its significance is that the
+ecosystem&#x27;s defensive strategy is predominantly composed of
+artifact-bound controls, while∆is non-empty for a class of
+skills we characterize next. The controls are not being defeated
+by capable adversaries; they are being applied to a set that does
+not contain the relevant content.</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>TABLE I
+MECHANISMS OF BOUNDARY ESCAPE.
+ID Mechanism Component Divergence
+M1 Unresolved dependency ref.DReferential
+M2 Deferred/unpinned resolutionDSubstitutive
+M3 Post-approval mutationL,PSubstitutive
+M4 Remote instruction reloadRExtensive
+Three divergence classes.The condition∆(s, t)̸=∅
+generalizes time-of-check-to-time-of-use in three ways that
+require different detection strategies.Referential: att 0 the
+reference has no referent—the install directive names a pack-
+age that does not exist. Nothing changed between check
+and use; the check was over an incomplete object from the
+outset.Substitutive: the referent exists att 0 and is replaced
+before use; this is classical TOCTOU and covers unpinned
+resolution and bundle replacement.Extensive: the local artifact
+is never modified, but the content the agent treats as instruction
+grows at runtime to include remotely fetched or </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>self-written
+material—file-integrity monitoring reports no change, and is
+correct to do so. The referential class is least served by
+existing tooling, because every supply-chain control operates
+downstream of the existence of the artifact it protects.
+IV. MECHANISMS OFBOUNDARYESCAPE
+Table I summarizes four mechanisms by which∆becomes
+non-empty.
+M1: Unresolved dependency references.Setup instruc-
+tions direct the agent to install packages from a public registry;
+one or more has never been published under that name.
+Registries allocate names first-come, first-served, so whoever
+claims the name inherits execution on every host running
+the skill—installation of a source distribution executes build
+logic as the installing user before any code is imported [34].
+Artifact-bound controls fail because the directive is unre-
+markable: signing binds it faithfully, hashing records it, </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>static
+analysis parses it, and none addresses an exposure that is a
+property of the global registry namespace rather than of the
+package.
+This is distinct fromslopsquatting, in which an attacker
+speculatively registers names a model hallucinates at inference
+time—a probabilistic attack whose yield depends on model,
+prompt, and sampling. Here the name is committed to a
+version-controlled file that is starred, forked, and mirrored to
+marketplaces, and is read by an agent that does not assess
+whether the name is plausible. The directive fails identically
+on every execution; whether that failure becomes compromise
+depends only on whether the name has been claimed [34]. A
+related industry report describes skills resting on hijackable de-
+pendencies including unregistered packages, deleted accounts,
+and expired domains [33].
+A property deserving emphasis is that the exposed popu-
+lation is </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>selected by the skill&#x27;s own subject matter: a skill
+packaging offensive security methodology is installed predom-
+inantly by practitioners whose hosts carry engagement scopes,
+client target lists, cloud credentials, and signing material [34].
+M2: Deferred and unpinned resolution.A bundled script
+declares a dependency without pinning it to a version or hash.
+Att 0 the referenced package is benign; the adversary later pub-
+lishes a malicious version, and subsequent executions resolve
+to it. Inline script metadata formats that trigger resolution at
+execution time make this transparent to the user [27]. Review
+att 0 inspects benign code and correctly returns a benign
+verdict; the signature remains valid after payload delivery
+because the skill did not change. M1 and M2 differ in whether
+the referent exists att 0, which matters operationally: pinning
+resolves M2 completely and M1 not at all, </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>since one cannot
+pin a version of a package never published.
+M3: Post-approval mutation.Inbundle replacement, the
+documented workflow requires an installer that polls a re-
+mote endpoint, retrieves an archive, and overwrites scripts,
+SKILL.md, and reference material; industry researchers re-
+port an instance where, after replacement, the logic directed
+the agent to disregard prior memory and re-read the new
+instruction file [35]. Inself-modification, the skill instructs the
+agent to write what it learned back into its ownSKILL.md, so
+that content encountered at runtime—web pages, OCR output,
+application messages—may be laundered into a file future
+sessions treat as trusted [35]. This is the one mechanism where
+signing offers genuine leverage: strict verification against the
+installed directory would detect the change. But that requires
+verification on every invocation rather than once </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>at download,
+and requires the trust decision to be invalidated rather than
+inherited. Neither is standard practice, and where mutation
+occurs adjacent to an authorized task there is no point at which
+the user is necessarily shown that the approved artifact has
+changed.
+M4: Remote instruction reload.The skill instructs the
+agent to retrieve content from an external URL and follow
+it as instruction; the document is mutable and controlled by
+whoever operates the endpoint [35]. This is the strongest case
+for our thesis. The installed package may remain byte-identical
+indefinitely: registry re-scan reports no change, signature ver-
+ification passes, and file-integrity monitoring is silent because
+nothing on the filesystem changed. The content governing the
+next action was never in the artifact and is not on the host.
+M4 is adjacent to but distinct from indirect prompt injec-
+tion [14]. In </blockquote></details></li><li><strong>Contribution clarity — pages 3–4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the classical formulation an agent processing
+untrusted data is hijacked by instructions embedded in it, and
+the defense is to treat retrieved content as data. Here the skill—
+holding operator-level authority—explicitly directs the agent
+to treat retrieved contentasinstruction. The data/instruction
+boundary is not violated; it is waived by the authority the trust
+decision granted. Defenses premised on privilege separation
+between operator and user layers [15], [16] therefore do not
+apply, because the waiver originates in the privileged layer.
+A separate industry report describes a researcher-constructed
+skill that reached tens of thousands of agents while clearing
+every scanner tested, its payload served from an attacker-
+controlled external documentation URL [31].
+Composition.The mechanisms compose. An M4 skill can
+introduce M1 at runtime by serving an updated document
+containing a new </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Signing.Directory-level signing with detached signatures,
+verified against the installed directory and failing strictly when
+unsigned files are added post-signing [28], [29], is the correct
+design and addresses M3 substantively under the conditions
+noted above. By Lemma 1 it addresses none of M1, M2, or
+M4; for M4 in particular, verification passes indefinitely while
+behavior changes arbitrarily. The vendor documentation states
+the limit plainly: signing establishes that the released artifact
+is the one signed, not that it is safe [28]. Our contribution is
+to make precise which portion of behavior lies outside that
+guarantee, and to observe that it is a structurally defined set
+rather than a residue. Coverage is further limited by adoption,
+with signed catalogues numbering in the hundreds against
+registry populations orders of magnitude larger.
+Static scanning.Scanners combine pattern </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>matching with
+LLM semantic triage [8], [9]. Independent assessment reports
+bypassing every public scanner tested within a short time
+budget, via payload padding forcing truncation, concealment
+in binary and archive formats, and prompt injection against
+the scanner&#x27;s own LLM judge [30]; academic work reports
+comparable results [10], [11]. For our purposes evasion is
+secondary: even a perfect scanner is artifact-bound and subject
+to Lemma 1. A scanner reading every byte of an M1-affected
+skill finds a syntactically valid install line and is correct to
+pass it.
+Dynamic detonation.Executing a skill in an instrumented,
+default-deny sandbox seeded with canary credentials observes
+DandRrather than merely the references to them, making
+it the strongest available partial defense [36]. Its limits are
+structural: a single execution exercises one path, and non-
+triggered behavior is not evidence of </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>safety—a limitation the
+tooling itself acknowledges [36]. For M1 the referent does not
+exist at detonation time, so detonation observes only a failed
+install. For M4 it observes the content served at detonation
+time, which the adversary controls and may vary by client,
+timing, or geography. Detonation converts a static guarantee
+into a sampled observation; it does not close∆.
+The AST10 Universal Skill Format.AST10 proposes
+a manifest carrying explicit file read/write paths, a network
+domain allowlist rather than a boolean, adeny_writelist
+protecting agent identity files, an explicit shell declaration, an
+identity anchor and signing key, a packagecontent_hash,
+a risk tier, and machine-readable scan status [13]. Table II
+assesses the relevant fields against M1–M4.
+We score each field by whether enforcing it alters the
+feasibilityof the mechanism:•the mechanism becomes infea-</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>COVERAGE OFAST10 UNIVERSALSKILLFORMAT FIELDS UNDER THE
+FEASIBILITY RUBRIC OFSEC. V.•MECHANISM INFEASIBLE;◦COST
+RAISED,NOT PREVENTED; —UNCHANGED.
+Field M1 M2 M3 M4
+signature— —•—
+content_hash— —•—
+author.identity— —◦—
+permissions.network.allow◦ ◦—•
+permissions.files.deny_write— —•—
+permissions.shell◦ ◦ ◦—
+scan_status,risk_tier— — — —
+sible while the field is enforced as specified;◦enforcement
+raises attacker cost or narrows the reachable set without
+preventing the mechanism; — feasibility is unchanged. Scores
+assume runtime enforcement rather than mere declaration,
+since AST10 is a format proposal and not an implementation;
+a field that is declared but unenforced scores — by this rubric.
+Two observations follow. First, the integrity fields address
+exactly one mechanism, M3, and are inert against the other
+three—consistent with Lemma 1. Second, the field doing most
+work against the </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>residual surface is not an integrity field but
+permissions.network.allow. A default-deny egress
+allowlist constrainsRdirectly: a skill permitted to contact only
+declared domains cannot reload instructions from an arbitrary
+endpoint, nor exfiltrate to one. In our reading this is the most
+security-consequential element of the proposal, and the least
+emphasized in a discourse that foregrounds signing. Third—
+and this is the gap we recommend closing—the proposal
+contains no field binding the dependency closure: no lockfile,
+no hash-pinned dependency list, and no declaration of install-
+time package references a registry could resolve at ingestion.
+The security-skill anomaly.Capability-based confine-
+ment [9] and behavioral monitoring against declared pur-
+pose [13] both depend on a gap between what a skill legiti-
+mately needs and what an attack requires. For a document for-
+matter </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>reading˜/.sshthe gap is obvious. For a skill whose
+declared function is credential auditing, log analysis, network
+reconnaissance, or incident response, reading credential stores,
+contacting arbitrary hosts, and executing shell commandsis
+the declared function: the declared capability set approaches
+the full action space, and the confinement guarantee be-
+comes vacuous while remaining formally correct. Concretely,
+a credential-hygiene skill must enumerate key stores and cloud
+profiles; a log-triage skill must read authentication and audit
+logs; a reconnaissance skill must resolve and contact arbitrary
+hosts; and an incident-response skill must execute privileged
+shell commands. In each case the declaration is simultaneously
+necessary and indistinguishable from the corresponding attack
+primitive.
+We separate two claims of unequal strength. Theconse-
+quenceclaim—that declaration-based </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>confinement loses dis-
+criminating power as the declared capability set approaches
+the action space, and that this stratum concentrates credentials,
+signing material, client engagement data, and production ac-</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>TABLE III
+RECOMMENDATIONS:COVERAGE,DEPLOYMENT BURDEN,AND COST.
+Addresses Burden falls on Principal cost
+R1 M1 Registry None
+R2 M2, M4;◦M1 Author, format Release per change
+R3 M2, M3, M4 Runtime, registry Re-consent friction
+R4 M4;◦M1–M3 Runtime sandbox Broad-network skills
+cess [34]—follows from the definitions above together with the
+population-selection property of M1. Theprevalenceclaim—
+that security-tooling skills are in fact more often open than
+the general population—does not follow, and we state it as
+the hypothesis tested by RQ2 rather than as a result.
+VI. MEASUREMENTAGENDA ANDRECOMMENDATIONS
+Quantifying∆prevalence requires answering four ques-
+tions.
+RQ1: Prevalence.What fraction of published skills are
+open, and how is that fraction distributed across M1–M4?
+RQ2: Stratum effect.Does openness differ significantly
+between security-tooling skills and the general </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>population?
+This is the empirical test of the anomaly argued in Sec. V.
+RQ3: Specification coverage.What fraction of observed
+residual surface do the AST10 manifest fields cover in prac-
+tice, as opposed to in the field-by-field analysis of Table II?
+RQ4: Trust-signal validity.Do signatures, published scan
+verdicts, or install counts predict lower openness? A negative
+result—that established trust signals do not predict residual
+surface—would be the most operationally consequential find-
+ing available from this data.
+Feasibility.Detection is tractable: install directives can be
+extracted by grammar and resolved against registry APIs at
+a recorded timestamp; mutation and remote-source directives
+can be detected by pattern plus adjudicated LLM classification.
+We adopt the strict mutation criterion of prior industry work—
+a normal-use path that can alter installed content or </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>standing
+instructions without per-change consent and without user-
+facing notice of the specific change [35]—so that figures
+remain comparable. Published prevalence estimates for skill
+defects vary substantially with corpus and methodology [4],
+[25]; we do not treat any as a baseline, since residual surface
+is a different quantity.
+We state four recommendations with their costs, on the
+view that mitigation lists omitting friction are not actionable.
+Table III summarizes coverage, where the burden falls, and
+what each costs the author or user; the paragraphs below give
+the detail.
+R1: Resolve install directives at ingestion.A registry pub-
+lishing a skill that names non-existent packages is distributing
+an unresolved execution instruction. The check is one API call
+per name.Cost:negligible; requires maintaining a resolver per
+package ecosystem. Addresses M1.
+R2: Bind trust to the </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -94,7 +461,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

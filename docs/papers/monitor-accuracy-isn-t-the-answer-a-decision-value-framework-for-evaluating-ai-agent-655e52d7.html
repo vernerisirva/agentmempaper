@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>Monitor Accuracy Isn&#x27;t the Answer: A Decision-Value Framework for Evaluating AI Agent Restart Monitors</h1>
           <p class="hero-copy">Siddharth Jain, Venkat N. Vedam</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,295 @@
             <p>Classification accuracy and true-positive and false-positive rates alone do not determine whether restarting an AI agent improves success. Using an exact alarm-to-action identity for an independent clean restart with zero monitoring overhead, we show analytically that a monitor with fixed 90% accuracy can swing from...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The manuscript presents rigorous theoretical framing and exceptionally transparent empirical methodology that addresses a widespread pitfall in agent monitoring evaluation. It adheres to meticulous experimental hygiene, including preregistered/frozen protocols across stages, reporting of negative results, and thorough statistical rigor.</p>
+      <p>The study thoroughly discusses limitations, noting the restriction to 19 selected SymPy issues, small sample sizes per task (5 attempts), lack of evaluation of rich learned prefix monitors, and reliance on independent provider draw assumptions.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-23T04:49:22.512396+00:00.</p>
+        <p>Coverage: 82622 of 82622 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Failure monitors for AI agents can be judged by classification accuracy and true-positive and
+false-positive rates on labeled failures. We show that these metrics alone do not determine what
+actually matters: whether a restart improves success. Using an exact alarm-to-action identity
+for an independent clean restart with zero monitoring overhead, we show analytically that a
+monitor with fixed 90% accuracy can swing from a five-percentage-point loss to a 35-point gain
+in success rate, depending solely on the replacement attempt&#x27;s residual-budget success proba-
+bility, a quantity accuracy never measures. Building on this, we introduce two techniques for
+evaluating monitors and progress signals directly in decision terms rather than classification
+terms. First, a decision-sufficiency criterion, a binary-action specialization of Blackwell&#x27;s com-
+parison of experiments, identifies exactly </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>which progress representations or context compressions
+preserve the information needed to choose optimally between the specified actions, independent
+of how faithfully they reconstruct the trace. Second, a finite-sample, model-free decision audit
+uses simultaneous binomial intervals over existing agent traces, without additional model calls,
+to certify a preference for &quot;restart&quot; or &quot;continue&quot; under stated sampling assumptions, or return
+an explicit &quot;abstain&quot; when evidence is insufficient, instead of reporting an unqualified point es-
+timate. Applied to a study of 194 externally evaluated model executions on 19 selected SymPy
+issues from SWE-bench Verified, with a retrospective audit of 130 of these traces, this approach
+exposes what accuracy-based evaluation alone cannot establish: a 2.29-point apparent restart
+gain traced to a single surviving failed attempt, a 42.29-point loss on a </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>second model, no positive
+replication of the initial gain on prospective task cohorts, and zero of 103 live comparisons meet-
+ing the specified certification bar. Together, these results motivate evaluating agent monitors
+through recovery opportunity, decision value, and statistical support, rather than classification
+performance alone.</blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>a separate outcome law.
+Under this definition, we derive an exact relation between alarm true-positive rate, false-positive
+rate, continuation success, and restartability. An analytical control keeps failure classification
+accuracy at90% while changing restart gain from−5 to +35 points solely by changing the success
+probability of the replacement. This is a controlled mathematical example, not a performance claim
+about an implemented detector.
+The information question follows naturally. Progress need not be a monotone scalar. It can
+be a representation that preserves distinctions relevant to the action. We give a binary-action
+specialization of classical information comparison [6]: compressing a history loses decision value
+when the compressed observation combines positive and negative continuation advantages. Exact
+decision sufficiency is an ideal benchmark; an imperfect representation </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>can still improve utility. We
+then implement a conservative audit that exposes the statistical support for each action, including
+an abstention when the evidence does not resolve the sign.
+The empirical evidence consists of 194 model-driven executions of mini-swe-agent on 19 selected
+SymPy issues in SWE-bench Verified [7, 8]. Each attempt begins from the benchmark-provided
+repository state. The reference patch and evaluator remain outside the sandbox, and external
+verification after each environment action records the first passing state. Earlier experiments com-
+prise restart replay, prospective task transfer, additional horizon, conversational recovery, and two
+bounded uses of failed branches. We retain the negative results and distinguish their design status:
+later collection stages used prospectively frozen protocols, while the decision audit introduced here
+is retrospective.
+The </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>audit sharpens the interpretation of the original results. Across 130 executions with a
+30-call horizon, the 16-call Luna gain comes from a single eligible failed trajectory on one task. On
+the second model, every task with a live attempt at that decision has an empirical advantage for
+continuation. Across six decision times, all 103 comparisons with live data remain unresolved by
+the simultaneous certificate. These findings distinguish visible effect size from evidence sufficient
+for individual deployment decisions. They do not demonstrate that every alternative statistical
+method must abstain.
+Contributions.</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the distinction between protocol recovery and verified task completion.
+The classical decision identities are attributed and used as foundations. The empirical and
+software contributions concern how those identities can discipline evaluation of current agent con-
+trollers. The study does not train a monitor, directly compare against learned recovery systems,
+or establish performance outside its selected tasks and runtime configurations.</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>SWE-bench evaluates repository-level issue resolution against executable tests [7]. SWE-agent es-
+tablished the effectiveness of purpose-built agent-computer interfaces for these tasks [8]. We use the
+compact mini-swe-agent implementation as a versioned, open-source harness. We do not compare
+agent architectures or report a leaderboard estimate. Selected SymPy tasks provide controlled,
+expensive trajectories with externally testable completion.
+Agent evaluation is sensitive to cost, holdout design, and reproducibility [29]. Test-suite weak-
+ness can also overstate issue resolution [30]. We therefore run the benchmark evaluator outside the
+agent workspace after each environment action, gate tasks by base-fail and reference-pass checks,
+audit every successful diff for verifier tampering, and select cutoffs with task-level holdout rather
+than attempt-level splitting.</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Fix a task, agent, model, provider policy, prompt, and tool interface. One attempt induces latent
+states X0,X 1,... and observationsO1,O 2,... . This is a partially observed control process [31].
+The controller&#x27;s information after callt is the filtration
+Ft =σ(O1,...,O t), (1)
+where observations may include actions, tool outputs, workspace summaries, external verifier re-
+sults, and explicit protocol failures. Let
+T = inf{t≥ 1 :V (Xt) = 1} (2)
+be the first call whose resulting state passes the external verifier, withT =∞ if no such state
+is reached. The belief state bt(dx) = P(Xt∈ dx|F t) is sufficient for optimal control when the
+generative process is known. A black-box harness does not know this process and must approximate
+decision value from its observations. A budget policyπ maps observable histories to continuation,
+restart, recovery, branch, or termination actions under total </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>call budgetB.
+We usesemantic progressfor a latent property of state that predicts future verified completion.
+This term does not presume that progress is monotone or one dimensional. LetQa(ht,b ) denote
+expected utility when actiona is selected after historyht with b calls remaining. For the binary
+continue-or-restart problem, define the continuation advantage
+∆(ht,b ) =Qcont(ht,b )−Qrestart(ht,b ). (3)
+The utility may combine externally verified success, calls, money, and latency, but it must be
+declared before evaluating the policy.
+Definition 3.1 (Decision-sufficient progress representation)An observable representation
+Gt = g(O1:t) is decision sufficient for a policy class and runtime population if the optimal action
+is measurable with respect to(Gt,b ). For binary control, this requires the sign of equation(3) to be
+determined by (Gt,b ) almost surely.
+5</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>continuation
+advantages, or look dissimilar while implying the same action.
+Proposition 3.2 (Progress error is advantage-weighted decision error)Let d(ht,b ) ∈
+{cont, restart} be any stopping rule and letd∗(ht,b ) select the action with larger conditional value.
+Its expected regret within the binary action class is
+R(d) = E[|∆(Ht,b )|I{d(Ht,b )̸=d∗(Ht,b )}]. (4)
+Proof. Conditioned on a history, choosing the inferior action loses exactly the absolute difference
+between the two action values; choosing the superior action loses zero. Taking expectation gives
+equation (4). □
+The identity shows why label accuracy is not the right primary metric for a progress detector.
+Errors matter in proportion to the value difference between continuing and restarting. A detector
+can achieve high accuracy on histories where the actions are nearly tied and still lose most of the
+attainable utility on the </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Fix one task and runtime, a live decision at callt, and residual budgetb =B−t. Let YC be the
+potential binary outcome of uninterrupted continuation to the deadline. Letq = P(YC = 1), and
+let p be the success probability of one independent clean restart with the same residual budget.
+We callp the restartability of this decision. An alarmA = 1 triggers the restart. Define its failure
+true-positive rateτ = P(A = 1|YC = 0) and false-positive rateϕ = P(A = 1|YC = 1).
+Proposition 4.1 (Alarm-to-action value identity)Assume the fresh outcome is independent
+of (A,YC) conditional on the fixed task and runtime, the restart restores the initial state, and the
+alarm consumes no budget. The success change relative to continuing every live attempt is
+G(q,p,τ,ϕ ) = (1−q)τp−qϕ(1−p). (8)
+If (1−q)τ +qϕ&gt; 0, a positive gain requires
+p&gt; qϕ(1−q)τ +qϕ. (9)
+8</blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Proof. On correctly alarmed failures, the restart changes success from zero top, contributing
+(1−q)τp. On falsely alarmed successes, it changes success from one top, contributing−qϕ(1−p).
+Unalarmed outcomes are unchanged. Rearrangement gives the threshold. □
+Forq = 1/2,τ = 0.9, andϕ = 0.1, the detector&#x27;s classification accuracy is90% for everyp, while
+G = 0.5p− 0.05. Thus identical alarm quality gives a five-point loss atp = 0, no change atp = 0.1,
+and a 35-point gain atp = 0.8. Even perfect failure prediction produces no additional successes
+when p = 0, although early termination can still save cost. These are analytical controls, not
+measured monitor performance. They motivate joint reporting of alarm discrimination, residual-
+budget restartability, and realized utility. A global accuracy or AUROC alone omits the second
+quantity.
+An edit-preserving restart changes the intervention and </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Let E denote explicit protocol termination. At a fixedt, a trace is eligible only if it is still live:
+Lt ={T &gt;t, E &gt;t}. (14)
+For taskj, the audited comparison is uninterrupted continuation throughB versus one clean restart
+with B−t calls:
+qj,t = P(T≤B|Lt,j ), p j,t = P(T≤B−t|j). (15)
+The first quantity is estimated from eligible attempts; the second from all fresh attempts on that
+task. A later protocol terminal counts as unsuccessful continuation. An earlier terminal is outside
+the live-decision population. Neither arm extrapolates beyond the observed horizon.
+For a fixed family ofM task-time comparisons, form two-sided Clopper-Pearson intervals [10]
+for everyqj,t and pj,t, each with error probabilityα/(2M). Write them as[LC,UC] and [LR,UR].
+An empty eligible sample receives[0, 1]. The decision audit returns
+Dj,t =
+
+
+
+restart, L R &gt;U C,
+continue, U R &lt;L C,
+abstain, </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>otherwise.
+(16)
+Proposition 4.4 (Simultaneous sign certification)For IID attempts within each fixed task
+and runtime, complete observation through B, and a comparison family fixed independently of
+the evaluated outcomes, every nonabstaining decision in equation(16) has the correct sign with
+probability at least1−α.
+Proof. Each binomial interval has its stated marginal coverage, including the continuation interval
+conditional on the number of eligible attempts. A union bound over the2M intervals gives simul-
+taneous coverage. On that event,pj,t−qj,t∈ [LR−UC,UR−LC], so either strict separation certifies
+the sign. Independence between the two estimated arms is unnecessary for the union bound; the
+samples may overlap. □
+This certificate implements a simple form of conservative policy improvement [11]. It is a
+sufficient evidence rule, not an optimal test or an impossibility bound for all </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We use a sequential falsification design. Each experiment was motivated by the preceding result,
+but its task rule, intervention, outcome, and stopping rule were frozen before new outcomes were
+observed. Earlier data are used only where stated. This structure does not make an adaptive
+research program equivalent to one preregistered confirmatory study. It does prevent within-stage
+changes to the tested intervention after seeing its result.</blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Each selected task passes two environment gates before collection: the benchmark-provided starting
+state fails the task evaluator and the reference patch passes it. The evaluator and test patch remain
+outside the agent sandbox. After every environment action, the controller transfers the candidate
+diff into a clean evaluator and runs the hidden fail-to-pass tests. Completion time is the first passing
+state. This prevents a later destructive action or an inaccurate self-declaration from changing the
+recorded time.
+Every successful model attempt was audited for changes to the verifier, test runner, or hidden
+tests. None modified those assets. Successful patches changed implementation files, with occasional
+scratch reproductions. The analysis never exposes hidden verifier output, the reference patch, or
+completion labels to the model.
+12</blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We reanalyze the 70 initial and 60 prospective 30-call attempts, without additional model calls.
+These 130 observations form 26 task-model cells with five attempts each. The audit evaluates
+t∈{ 4, 8, 12, 16, 20, 24} at total budgetB = 30, giving a family ofM = 156 comparisons. It uses
+the live eligibility rule and binomial intervals in section 4.3, withα = 0.05. Empty live populations
+are reported as not reached, not as successful abstentions. All attempt identities are deduplicated
+before analysis.
+The decision is a single clean restart using the residual budget, not the repeated-cutoff policy
+used in the earlier replay. We report conditional action values within each task, then weight the
+change by the observed fraction reaching the decision and average tasks equally. A task oracle
+chooses the better estimated action separately for each task; a perfect failure alarm </blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>additionally
+knowswhichlivecontinuationswillfail, asincorollary4.2. Bothareretrospectiveplug-inreferences,
+not deployed policies or validated opportunity bounds. In particular, zero observed restart success
+does not establish zero true restartability.
+This audit was designed after inspection of the collected experiments. Its comparison family
+and analysis are fully specified for reproduction, but the audit is exploratory, not preregistered or
+a prospective test of the coverage guarantee. It supplies no paired state-conditioned intervention
+outcomes and does not evaluate a learned prefix monitor.</blockquote></details></li><li><strong>Contribution clarity — pages 14–15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>For policy contrasts, percentile bootstrap samples tasks with replacement and then attempts within
+sampled task. Unless specified, intervals use 10,000 replicates and report the empirical2.5% and
+97.5% quantiles. We report bootstrap sign probabilities as descriptive quantities, not posterior
+probabilities or frequentistp values. Boundary outcomes are accompanied by an unclustered New-
+combe interval as a sensitivity check where useful. All success estimates are absolute percentage-
+point differences.
+14
+Table 4:Main empirical results. Intervals resample tasks and attempts unless noted.
+Comparison Observed result Interpretation
+Fixed 16 versus 30, Luna
+training tasks
++2.29 points [0.00, 6.86] Weak in-sample gain
+Luna-selected fixed 16 on
+DeepSeek
+−42.29 points
+[−69.14,−17.71]
+Selected scale does not transfer across
+models
+Fixed 16 versus 30, all 19
+Luna tasks
+−0.21 points [−4.21, 2.53] </blockquote></details></li><li><strong>Contribution clarity — page 15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The initial 70 attempts already contain two different completion-time regimes under the same tasks
+and harness. Luna solves 29 of 35 attempts, mostly early. DeepSeek solves 24 of 35, but many
+completions occur after call 16. Per-task outcomes appear in table 5; the empirical completion
+distributions and fixed-cutoff policy values appear in figure 3.
+The best Luna cutoff spans calls 16 through 20 and reaches85.14%, compared with82.86% for
+one 30-call attempt. At cutoff 16, the estimated change is+2.29 points with a task-hierarchical
+interval of[0.00, 6.86] and bootstrap positive fraction0.504. This is weak in-sample evidence.
+Applying the same 16-call scale to DeepSeek changes success from68.57% to 26.29%, a−42.29
+point effect with interval[−69.14,−17.71]. DeepSeek&#x27;s best cutoff is the full 30 calls. The direction
+15</blockquote></details></li><li><strong>Contribution clarity — page 17</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>35 100.00% 100.00% 0.00 [0.00, 0.00]
+Difficulty enriched 5 / 25 0.00% 4.00% −4.00 [−16.00, 0.00]
+Pooled 19 / 95 68.21% 68.42% −0.21 [−4.21, 2.53]</blockquote></details></li><li><strong>Contribution clarity — page 17</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The two prospective cohorts add 60 Luna attempts. All 35 attempts in the mechanically selected
+high-ID cohort pass by call 15, so both policies score100%. In the difficulty-enriched cohort, only
+one of 25 attempts passes, at call 23. Fixed 16 therefore scores zero while fixed 30 scores4%.
+Results are summarized in table 6.
+Across all 19 Luna tasks, fixed 16 scores68.21% and fixed 30 scores68.42%. The difference is
+−0.21 points with interval[−4.21, 2.53] and bootstrap positive fraction0.317. The pooled in-sample
+oracle is cutoff 24 at68.84%, only 0.42 points above fixed 30. Leave-one-task-out cutoff selection
+scores 67.37%, a−1.05 point difference from fixed 30.
+Under total budget 60, a conservative policy of 15, 15, then a reserved 30-call attempt
+scores 69.43%. Two 30-call attempts score70.11%, for a difference of−0.67 points with interval
+[−2.53, 0.84]. Reserving a full episode avoids </blockquote></details></li><li><strong>Contribution clarity — page 17</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The retrospective audit separates where a decision occurs, which action has higher estimated value,
+and whether the estimate resolves its sign. Of 156 task-time cells, 103 contain at least one live
+attempt; the other 53 are never reached. None of the 103 live comparisons is certified by the
+simultaneous interval rule. This is a finite-sample limitation of the specified conservative procedure,
+not evidence that all actions have equal value.
+At the previously selected cutoff of 16, only 13 task-model cells remain live. Table 7 summarizes
+the decision opportunities; figure 4 displays conditional advantages and uncertainty. Five initial
+Luna tasks have completed in every attempt. Task 23413 has one survivor among five. For that
+survivor, estimated continuation success is zero and fresh success within the remaining 14 calls is
+4/5. Its task-macro contribution is therefore
+1
+7· 15· 45 = </blockquote></details></li><li><strong>Contribution clarity — page 19</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The context intervention fires in 18 of 20 treated attempts. Baseline solves one of 20; treatment
+solves none. The task-clustered bootstrap difference is−5 points with empirical range [−20, 0].
+Since treatment has no successes, this range is boundary-degenerate and cannot represent a positive
+treatment event. An unclustered Newcombe sensitivity interval is[−23.6, 15.2] points.
+The treatment does eliminate the finalRepeatedFormatError label. Every triggered attempt
+instead consumes its remaining calls, and all 20 treated attempts end atLimitsExceeded. Mean
+dollar cost rises from $0.03786 to $0.05934, a56.7% increase. Mean wall time rises from 309.5 to
+512.8 seconds, a65.7% increase. Figure 5 displays the failure-mode substitution.
+Thefrozenexpansioncriterionisnotmet. Freshinferencecontextremovestheterminalinterface
+symptom but preserves the workspace, including potentially wrong edits. </blockquote></details></li><li><strong>Contribution clarity — page 20</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The 40-run context experiment yields 38 admissible failed sources and 37 unique patch contents.
+Of 162 unordered source pairs, 51 form clean, novel three-way composites. The frozen verifier-blind
+ranking selects 19. None passes. Task 17630 produces no clean novel composite because branches
+edit the same matrix-code region incompatibly.
+One bounded semantic resolver is then run per task. It receives every unique failed patch as
+an explicitly failed hypothesis and starts from a clean workspace. All four runs use the 12-call cap
+and fail verification. The patches are not copies: their maximum character-level diff similarity to
+any supplied parent is 0.563, 0.700, 0.645, and 0.802. The task-level relevant tests pass in counts
+76/79, 21/22, 99/100, and 47/52, but the protocol forbids extending the near miss after outcome
+inspection.
+The historical clean-context cohort also has no completion </blockquote></details></li><li><strong>Contribution clarity — page 21</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The contribution is an operational account of when progress information can improve a specified
+agent-control decision. Classical restart optimization already allows informative observations, and
+contemporary learned monitors demonstrate successful termination and recovery. Our results do
+not overturn those findings. They connect failure discrimination to residual-budget restartability,
+distinguish decision-preserving compression from trace reconstruction, and expose the sampling
+support of per-task action comparisons.
+Three levels of evidence must remain separate. The mathematical identities hold under stated
+assumptions and specialize established decision theory. The retrospective audit diagnoses the col-
+lected traces and supplies a reusable calculation, but does not demonstrate a deployed policy gain.
+The prospective intervention screens establish outcomes of particular controllers </blockquote></details></li><li><strong>Contribution clarity — pages 22–23</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>All 19 tasks are selected SymPy issues. The cohort construction deliberately mixes a pilot, a
+mechanical high-ID selection, and difficulty enrichment; pooled rates do not estimate performance
+over SWE-bench Verified or agent workloads generally. Later interventions use one model and one
+compact harness. Two models on seven shared tasks demonstrate heterogeneity, not broad model
+coverage.
+Five attempts per task leave substantial uncertainty, particularly after conditioning on live
+22
+survival. The zero-success treatment and reuse screens do not exclude modest benefits in other
+populations. The unclustered late-tail calculation is a sensitivity result, not a task-population
+confidence statement. The retrospective decision family was chosen after the original experiments
+and is not a prospective validation of the certification rule.
+The analysis assumes exchangeable independent provider </blockquote></details></li><li><strong>Contribution clarity — page 23</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>draws within each fixed task and
+runtime. Shared routing, temporal drift, or correlated restarts can invalidate that approximation.
+The binomial certificate does not transfer across arbitrary changes in the task distribution, prompt,
+harness, provider, or recovery action. It also provides no protection for uncorrected adaptive
+monitoring.
+The binary verifier measures a finite fail-to-pass specification, not every aspect of issue correct-
+ness. Base-fail/reference-pass gating and successful-patch audits reduce implementation threats
+but cannot eliminate specification gaps. Per-action external evaluation supplies completion la-
+bels unavailable to a typical production controller. Its computational overhead is not part of the
+model-call budget; reported model costs are not end-to-end deployment costs.
+Finally, we have no matched prefix-conditioned continuation and restart trials for a </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +361,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

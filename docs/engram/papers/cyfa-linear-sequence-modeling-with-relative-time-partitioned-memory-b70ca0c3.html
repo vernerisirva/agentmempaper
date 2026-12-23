@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../../index.html">Research feed</a> <a href="../../most-cited.html">Most cited</a> <a href="../../trending.html">Trending AI &amp; LLM</a> <a href="../../leaderboard.html">Popularity leaderboard</a> <a href="../../coverage.html">Coverage</a> <a href="../../archive.html">Archive</a> <a href="../../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>CyFA: Linear Sequence Modeling with Relative-Time-Partitioned Memory</h1>
           <p class="hero-copy">Yixiao Chen, Shuojin Yang, Shi-Min Hu</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,534 @@
             <p>Linear RNNs compress history into a fixed-size state, forcing the same finite memory to accommodate an ever-growing sequence of writes. Forget gates and Delta Rule updates reduce interference by discarding old information, yet earlier associations can still be difficult to retrieve. We introduce CyFA (Cyclic Flow At...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The manuscript presents a mathematically principled, clearly motivated, and thoroughly validated contribution to efficient linear sequence modeling. The comparisons are controlled, state sizes are carefully matched, and ablation analyses provide strong corroboration for the design choices.</p>
+      <p>The work candidly investigates head specialization, cyclic collisions, and capacity trade-offs under high distractor loads, showing that long-range retrieval relies primarily on input-dependent clock heads and suffers when total associative load saturates fixed-state capacity.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-23T04:36:56.455404+00:00.</p>
+        <p>Coverage: 91548 of 91548 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Linear RNNs compress history into a fixed-size state, forcing the same finite mem-
+ory to accommodate an ever-growing sequence of writes. Forget gates and Delta
+Rule updates reduce interference by discarding old information, yet earlier associa-
+tions can still be difficult to retrieve. We introduce CyFA (Cyclic Flow Attention),
+which instead partitions finite recurrent memory by relative time. At each step,
+a learned clock jointly applies cyclic transport to the key and value states while
+new key–value pairs enter at the age-zero slot, organizing historical associations
+across relative-time slots. An exact change to absolute-clock coordinates reduces
+this moving memory to two scalar-decay linear attention recurrences, enabling
+efficient chunk-wise training. Across 400M–1.4B pretraining experiments, CyFA
+consistently outperforms linear attention models on recall-intensive tasks </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>
+v
+t
+)
+0
+m
+2
+m
+3
+m
+older
+q
+t
++
+1
+softmax
+δ
+t
++
+1
+(
+k
+t
++
+1
+,
+v
+t
++
+1
+)
+(
+k
+i
+,
+v
+i
+)
+(
+k
+j
+,
+v
+j
+)
+(
+k
+t
+,
+v
+t
+)
+Figure 1:Cyclic transport in CyFA.CyFA advances the surviving history along a periodic trajectory
+while each new write enters at age zero. The learned clock controls the transport distance, and the
+resulting trajectory is projected onto relative-time slots for softmax readout. Lighter color denotes
+decay. We omitRandβ t.
+information remains near age zero, while earlier information is carried progressively farther around the
+cycle. A learned clock makes the transport data dependent, adapting the spacing between successive
+writes. Figure 1 shows the resulting memory evolution.
+An exact change to absolute-clock coordinates expresses CyFA as two scalar-decay recurrences
+with a token-wise slot readout, enabling efficient chunk-wise training. Experiments show that CyFA
+improves </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>recall and efficiency together under matched main recurrent state sizes: it gains 5.74–6.94
+percentage points in average recall accuracy over KDA across 400M–1.4B models (Table 2), while
+its 400M model achieves1.37×KDA&#x27;s training throughput at an 8K sequence length (Figure 5).</blockquote></details></li><li><strong>Contribution clarity — pages 3–4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>A fixed recurrent memory must repeatedly reuse the same finite set of coordinates. CyFA does so by
+advancing the existing memory before admitting the next write. The current key–value pair always
+enters at the age-zero slot, while earlier information is carried toward larger model ages by subsequent
+state transitions. Repeated transport therefore gives the state a relative-time organization.
+SW A provides the simplest discrete example of this update pattern. Each step shifts the existing rows
+by one position and writes the current pair at row zero. However, SW A spends one full slot per token
+and discards the oldest pair once the window is full. We retain its shift-and-insert structure while
+removing both restrictions.
+3
+Preprint
+Cyclic transport.We first remove the hard boundary of SW A by closing its one-way shift into a
+cyclic permutation matrix. For m active relative-time slots, let </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>group law makes successive transport distances additive, while orthogonality makes every shift
+reversible. Fractional steps therefore move the existing state without the boundary loss of SWA&#x27;s
+one-way shift.
+A fixed fractional step would still assign the same temporal spacing to every token. At step t, a
+learned clock increment δt ∈(0,1) adaptively sets the cyclic transport distance applied to both states
+before the current write—separating salient writes farther from history while keeping others closer.
+The cumulative clock satisfies λt =λ t−1 +δ t. A write inserted at step i has therefore traveled a total
+distance λt −λ i by step t, which we call its model age. Since cyclic transport wraps old content
+around the slots rather than truncating it, we also use a scalar forget gate αt ∈(0,1) (Dao &amp; Gu,
+2024; Yang et al., 2025) and a write strength βt ∈(0,1) . Let Kt ∈R m×dk and Vt ∈R m×dv </blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Directly evaluating Eq. (7) would mix all slot rows at every token through a dense m×m matrix
+multiplication. This sequential transition precludes the compact matrix-multiply form required for
+efficient chunk-wise computation (Yang et al., 2024a). We instead represent the same evolving
+1For even m, the real Fourier basis contains an additional unpaired Nyquist component. Odd m leaves one
+DC component and(m−1)/2cosine–sine pairs.
+2For simplicity, we omit the conventional dot-product scaling factor from the notation throughout.
+4
+Preprint
+memory in coordinates that account for the accumulated transport without repeatedly shifting the
+stored matrices. With ˆ︁Kt =Φ ⊤Kt, ˆ︁Vt =Φ ⊤Vt, andb=Φ ⊤e0, Eq. (7) becomes
+ˆ︁Kt =α tU(δ t) ˆ︁Kt−1 +β tbk⊤t , ˆ︁Vt =α tU(δ t) ˆ︁Vt−1 +β tbv⊤t .(10)
+The complex DFT basis diagonalizes the circulant transition, and U(δ t) is the equivalent real block-
+diagonal </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>representation with the 2×2 rotation blocks in Eq. (6). Equation (10) removes the dense
+matrix multiplication, but frequency-dependent rotations remain in the recurrence. We next express
+the state in absolute-clock coordinates. Let Kt =U(−λ t) ˆ︁Kt and Vt =U(−λ t) ˆ︁Vt. Because
+U(−λ t)U(δ t) =U(−λ t−1), the recurrences reduce to
+Kt =α tKt−1 +β tU(−λ t)bk⊤t , Vt =α tVt−1 +β tU(−λ t)bv⊤t .(11)
+The relation to the physical shift-and-insert update is explicit:
+ΦU(λ t)Kt−1 =P(δ t)Kt−1,ΦU(λ t)U(−λ t)b=e 0. (12)
+Here, the clock controls only the temporal write vector U(−λ t)b, while the stored states undergo
+only scalar decay αt. Reconstructing at the current clock maps the previous stored state to its shifted
+version and the new write vector to the age-zero slot e0, implementing Eq. (7) without explicitly
+shifting either stored matrix.
+At readout, the current clock value maps the </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Equation (11) now has exactly the scalar-decay, rank-one update used by the ScalarGatedLA
+interface in Table 1. This lets us realize the key and value states as two scalar-gated linear attention
+calls, connected only by the token-wise slot readout:
+{o′t}Tt=1 = ScalarGatedLA (︂{qt,k t, βtU(−λ t)b, αt}Tt=1)︂ ,
+o′′t =U(−λ t)Φ⊤R⊤ softmax(RΦU(λ t)o′t),
+{ot}Tt=1 = ScalarGatedLA (︂{o′′t , βtU(−λ t)b,v t, αt}Tt=1)︂ .
+(14)
+The first pass contracts the stored key state with qt. Reconstructing relative-time coordinates after
+this contraction gives exactly ΦU(λ t)o′t =K tqt, so the slot transform acts on an m-dimensional
+vector rather than the full key state. After learned slot mixing and softmax, the transpose readout
+map converts the weights for the second pass over the stored value state. Neither transported state
+needs to be materialized at each token.
+The shared clock sequence {λt}Tt=1 is </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>stop-gradient to the layer input of the
+clock-increment projection:
+δht =σ((W δ sg(xt) +b δ)h),(15)
+Gradients through the temporal write vectors and token-wise readout continue to train Wδ and bδ,
+while no gradient from the clock-increment branch flows into xt. Figure 3 shows that stop-gradient
+yields a smooth decrease in training loss and stable gradient norms, whereas removing it produces
+persistent loss oscillations and repeated gradient spikes after the initial descent. We further investigate
+the source of this instability in Section D.1.</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Experimental setup.We compare CyFA with a LLaMA-style Transformer baseline (Vaswani et al.,
+2017; Touvron et al., 2023) and representative linear architectures, including SWA (Beltagy et al.,
+2020), GSA (Zhang et al., 2024), Raven (Afzal et al., 2026), BLA (Laborieux et al., 2026), Mamba-2
+(Dao &amp; Gu, 2024), Mamba-3 (Lahoti et al., 2026), GDN (Yang et al., 2025), and KDA (Kimi Team,
+2025). We pretrain all models at approximately 400M parameters and extend selected comparisons
+to 800M and 1.4B. For CyFA, we use m= 127 active slots.3 At each scale, we adjust the number of
+heads and their state dimensions so that all recurrent models have the same total state size.4 At 1.4B,
+we additionally evaluate publicly released checkpoints from the FLA model collection on Hugging
+Face5 (Yang &amp; Zhang, 2024).
+We implement all models with the flash-linear-attention library (Yang &amp; Zhang, </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Tasks
+Wiki.
+ppl↓
+Lamb.
+ppl↓
+ARC-e
+acc↑
+ARC-c
+accn ↑
+Hella.
+accn ↑
+Lamb.
+acc↑
+PIQA
+acc↑
+Wino.
+acc↑
+Avg.
+acc↑
+FDA
+acc↑
+SWDE
+acc↑
+SQD
+acc↑
+NQ
+acc↑
+TQA
+acc↑
+DROP
+acc↑
+Avg.
+acc↑
+400M parameters with 15B training tokens,L= 24, andd= 1024
+Transformer 27.30 74.28 44.74 24.23 35.25 26.02 64.69 51.46 41.07 53.04 38.89 30.70 16.41 45.68 19.17 33.98
+SW A 33.29 89.22 46.13 22.61 34.52 25.05 63.71 49.33 40.23 15.62 8.72 21.46 5.29 31.52 16.20 16.47
+GSA 28.56 87.55 46.2525.0034.40 23.85 64.80 51.78 41.01 5.54 14.15 23.65 10.90 41.05 17.54 18.81
+Raven 32.14 91.49 43.81 23.21 32.58 24.22 64.42 50.91 39.86 19.80 25.77 25.73 9.76 40.17 15.86 22.85
+BLA (ρ= 2) 32.88 79.86 44.49 22.78 33.90 25.21 64.31 50.75 40.24 12.62 11.72 28.08 5.67 38.86 16.63 18.93
+BLA (ρ= 5) 33.87 173.33 43.52 23.98 32.18 19.02 63.71 51.30 38.95 5.99 16.40 23.55 6.72 39.63 14.37 17.78
+Mamba-2 28.25 89.36 45.75 22.61 34.95 22.34 63.98 </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>52.33 40.33 9.08 21.18 25.13 11.97 40.23 16.10 20.62
+Mamba-3 26.75 49.99 46.46 22.70 36.16 27.96 64.31 53.12 41.79 24.89 27.84 29.53 14.92 43.84 17.73 26.46
+GDN 27.10 62.92 43.94 23.21 35.25 25.91 64.42 51.78 40.75 17.35 23.81 27.31 15.11 42.36 18.78 24.12
+KDA 25.7651.17 47.1023.21 36.50 27.3665.5151.70 41.90 26.07 25.02 29.49 14.82 45.38 17.06 26.31
+CyFA 25.85 48.17 45.92 24.06 36.84 29.2665.29 53.43 42.47 42.60 35.61 34.63 17.33 48.70 20.65 33.25
+800M parameters with 30B training tokens,L= 24, andd= 1536
+Transformer 20.41 23.32 50.29 24.83 42.97 36.99 67.90 50.67 45.61 49.32 42.92 39.17 22.24 54.44 21.27 38.23
+GDN 20.44 25.42 52.0227.0542.87 36.06 68.50 53.75 46.71 34.15 28.58 32.65 18.37 52.61 19.26 30.94
+KDA 19.83 22.20 52.36 25.51 44.03 36.76 68.66 53.51 46.81 28.25 30.18 33.93 21.95 53.55 19.21 31.18
+CyFA 19.51 18.93 53.6226.11 44.65 39.74 70.13 54.70 48.16 43.69 40.58 39.03 24.17 </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>55.21 20.12 37.13
+1.4B parameters with 100B training tokens,L= 24, andd= 2048
+Transformer† 17.65 18.61 56.02 28.33 49.11 40.95 69.86 54.85 49.85 55.31 44.70 43.10 24.58 59.12 21.66 41.41
+RetNet† 18.23 23.19 57.11 26.88 48.08 37.36 68.88 54.22 48.76 20.98 27.18 33.79 15.55 53.44 19.65 28.43
+GLA† 17.68 19.72 55.18 27.30 48.80 40.33 70.02 52.96 49.10 27.25 31.12 34.73 22.27 55.45 19.26 31.68
+GSA† 16.81 15.69 58.75 28.33 50.96 41.98 71.93 52.72 50.78 23.89 29.99 35.98 23.15 57.46 20.89 31.89
+KDA 15.97 11.88 58.75 28.4153.85 47.7671.87 56.67 52.89 42.60 40.77 37.79 24.83 58.89 21.47 37.73
+CyFA 15.4712.77 60.9828.2454.3246.38 72.09 57.14 53.19 57.77 46.58 42.83 29.87 61.49 22.28 43.47
+tokenizer (Jiang et al., 2023). Initial pretraining uses a context length of 2,048 tokens. The 400M,
+800M, and 1.4B models receive 15B, 30B, and 100B training tokens, respectively. Corresponding
+global batches </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>For the evaluations in this section, we continue pretraining each model for 1,024 steps at an 8K context
+length to activate its long-context capabilities. We report pre-continuation results in Section E.1.
+Long-Context Understanding.We evaluate long-context understanding with LongBench (Bai
+et al., 2024). As shown in Table 3, CyFA achieves the best average score at both scales and leads
+most tasks, with particularly strong gains on Code. KDA leads the Few-Shot TREC (TRE) task,
+while CyFA&#x27;s broader advantage across categories demonstrates robust long-context understanding.
+Table 3: LongBench results after 1,024-step continuation at an 8K training context, with inputs
+truncated to 8K tokens.
+Scale Model Code Summarization SingleQA MultiQA Few-Shot Avg.
+LCC RBP GvR QMS MNs NQA QQA MQA HQA 2WM MSQ TRE TQA SAM
+800M
+Transformer 42.46 37.20 0.68 11.41 0.56 1.54 3.70 6.32 3.58 7.97 2.40 16.50 </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>26.21 5.50 11.86
+GDN 43.65 35.64 5.9310.95 2.14 3.32 1.67 11.58 5.028.79 2.62 31.00 26.0415.61 14.57
+KDA 41.47 39.06 5.39 11.54 2.22 2.72 5.29 10.88 3.90 8.12 2.42 47.5025.55 10.47 15.47
+CyFA 47.84 43.59 3.5415.43 5.57 3.50 6.17 14.03 4.63 10.27 2.87 32.50 37.7812.90 17.19
+1.4B KDA 46.34 42.56 4.26 13.75 7.68 1.97 1.55 7.93 6.408.66 3.54 57.5049.09 29.11 20.02CyFA 53.60 46.40 5.98 14.50 11.58 2.82 5.71 14.85 5.84 10.08 4.88 43.50 56.3726.91 21.64
+1K 2K 4K 8K0
+25
+50
+75
+100
+S-NIAH-1
+1K 2K 4K 8K0
+25
+50
+75
+100
+S-NIAH-2
+1K 2K 4K 8K0
+25
+50
+75
+100
+S-NIAH-3
+1K 2K 4K 8K0
+20
+40
+60
+80
+MK-NIAH-1
+Transformer
+GDN
+KDA
+CyFA
+Figure 4: RULER accuracy of 800M models after 1,024-step continuation at an 8K training context.
+Needle-In-A-Haystack (NIAH).We evaluate long-context retrieval with RULER (Hsieh et al.,
+2024). Figure 4 shows that the single-needle S-NIAH-1/2/3 tasks are comparatively favorable </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>to
+recurrent models. Moving to MK-NIAH-1 causes a large task-level drop for GDN and KDA even at
+1K–2K. CyFA incurs a substantially smaller drop at these lengths and remains clearly ahead through
+4K, demonstrating greater tolerance to multiple coexisting key–value associations.</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Figure 5 shows that CyFA&#x27;s efficient two-pass scalar-decay formulation delivers higher end-to-end
+training throughput than models with more complex recurrent updates. Among the recurrent baselines,
+it trails only Mamba-2, which uses a single-pass scalar recurrence. Section E.3 reports throughput at
+larger scales, while Table 13 isolates the forward and backward costs of the core operators at 400M.</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 4 presents the ablation results. For method design, we ablate forgetting ( αt = 1 ), data-
+dependent clocking by learning one token-independent δht ≡σ(b hδ )∈(0,1) per head, and the learned
+readout matrix (R=I ). Replacing the relative-time reconstruction ΦU(λ t) with the fixed basis Φ
+(w. R=I , abs. readout) degrades both perplexity and recall, supporting alignment of stored slots to
+the query&#x27;s time frame. We further analyze how this alignment affects clock gradients and present a
+step-by-step controlled comparison with BLA in Section E.2.
+For architecture, we assess ShortConv and QK normalization and test the SiLU feature map on q, k,
+and v commonly used in linear attention (Yang et al., 2025; Kimi Team, 2025). With the existing
+softmax nonlinearity, SiLU provides no clear benefit, so CyFA does not include this feature map.
+Varyingmfurther shows that recall depends strongly on </blockquote></details></li><li><strong>Contribution clarity — pages 8–9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the number of relative-time slots.
+8
+Preprint
+2K
+×32
+4K
+×16
+8K
+×8
+16K
+×4
+32K
+×2
+20
+40
+60
+80
+100
+Sequence length×batch size
+Throughput (K tokens/s)
+Transformer
+Mamba-2
+Mamba-3
+GSA
+GDN
+KDA
+CyFA
+Figure 5: End-to-end training throughput of 400M
+models. Raven and BLA are omitted because both
+reuse the GSA computation.
+Table 4: CyFA ablations at 400M scale.
+Variant Wiki.ppl↓ Lamb.ppl↓ CommonAvg.↑ RecallAvg.↑
+CyFA w.m= 12725.85 48.17 42.47 33.25</blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>w.α t = 130.93 115.89 39.61 28.05
+w.δ ht ≡σ(b hδ )26.40 51.98 42.15 30.32
+w.R=I26.26 58.75 41.89 31.79
+w.R=I, abs. readout 26.79 65.73 41.54 31.07</blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The clock increment δt controls how far history moves, and the forget gate αt controls how much
+persists. To examine how CyFA uses these controls, we record both on WikiText-2 (Merity et al.,
+2016). Across the 96 heads of the 400M CyFA model, 56 (58.3%) have δt concentrated near 1, while
+40 (41.7%) exhibit substantial input-dependent variation in δt across token positions. Section D.2
+details the measurement and head grouping protocol.
+0 0.25 0.5 0.75 1
+100
+102
+104
+106
+127 tokens
+Mean clock incrementδ ht
+Decay half-life (tokens)
+(a) Clock and decay
+Near-unit (56)
+Input-dependent (40)
+Original Truncate
+near-unit
+Truncate
+input-dependent
+0
+10
+20
+30
+40 36.62 36.94
+0.00
+MK-NIAH-1 recall (%)
+(b) Recall under history truncation
+Figure 6: Clock and decay specialization at 400M. (a) Mean clock increment versus decay half-life
+across all 96 heads. (b) Long-distance MK-NIAH-1 recall when </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>truncating one head group at a time
+to the latest 128 token writes.
+Figure 6a compares the two groups by clock speed and decay half-life. All near-unit-clock heads
+have decay half-lives shorter than a 127-token cycle, attenuating old writes before their slot addresses
+recur. The input-dependent heads advance more slowly on average and include heads with much
+longer decay half-lives. In Figure 6b, keeping only the latest 128 writes in the near-unit-clock heads
+preserves long-distance MK-NIAH-1 recall, whereas applying the same truncation to the input-
+dependent heads eliminates it. CyFA thus pairs near-unit clocks with rapid decay over short horizons
+and relies on the history retained by input-dependent heads for long-range retrieval. Section D.3
+provides further details on the truncation probes.</blockquote></details></li><li><strong>Contribution clarity — pages 22–23</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Backbone and mixer configurations.All models pretrained for our comparison use an L= 24
+pre-norm LLaMA-style backbone, with each layer comprising a sequence mixer followed by a
+SwiGLU feed-forward block.
+To isolate the recurrent update, we instantiate BLA with the same surrounding mixer design as CyFA,
+retaining ShortConv, RMSNorm-based QK normalization, head-wise RMSNorm, and the low-rank
+sigmoid output gate. We replace only the core recurrence with the decayed BLA variant described by
+Laborieux et al. (2026). At the time of our experiments, no official BLA code was publicly available,
+22
+Preprint
+so we implement this recurrence in its GSA-equivalent form: the Dirichlet interpolation profile ϕt
+provides the slot-wise write weights, while1−ϕ t decays the previous state. This parameterization
+allows us to use the Triton GSA chunk operator from flash-linear-attention (Zhang et al.,
+2024; </blockquote></details></li><li><strong>Contribution clarity — page 23</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Yang &amp; Zhang, 2024).
+Mamba-2 and Mamba-3 each use one Mamba mixer per backbone layer (Dao &amp; Gu, 2024; Lahoti
+et al., 2026), with an expansion factor of 2, dstate = 128, and dhead = 64. We use the rank-4 MIMO
+variant of Mamba-3.
+State-size accounting.In our state-size calculation, we count the scalar entries in the main recurrent
+state of each layer and omit the ShortConv cache.
+SWA, GSA, and Raven store key and value tensors with m slots per head, giving state shapes
+H×m×d k and H×m×d v. At 400M, we use H= 4 , m= 128 , and dk =d v = 256, for a total of
+Hm(d k +d v) = 4×128×(256 + 256) = 262,144
+scalar entries per layer.
+For hardware-efficient computation, we implement CyFA and BLA with m= 127 active slots stored
+inm ∗ =m+ 1 = 128physical rows. AtH= 4andd k =d v = 256, each has state size
+Hm ∗(dk +d v) = 4×128×(256 + 256) = 262,144.
+GDN and KDA maintain one dv ×d k state matrix per head. </blockquote></details></li><li><strong>Contribution clarity — page 23</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>With H= 4 and dk =d v = 256, their
+state size is
+Hd kdv = 4×256×256 = 262,144.
+Mamba-2 and Mamba-3 maintain a recurrent state of shape H×d head ×d state. At d= 1024 , the
+expansion factor of 2 and dhead = 64 give H= 2d/d head = 32 heads. Together with dstate = 128,
+this yields
+Hd headdstate = 32×64×128 = 262,144.
+All recurrent architectures therefore have the same per-layer main recurrent state size at 400M. At
+larger scales, we preserve each method&#x27;s per-head state shape and increase only its number of heads,
+maintaining the match across methods.
+Table 5 summarizes these model configurations. Public checkpoints use their released architectures,
+tokenizers, and context configurations and are reported as separate groups in the result tables.</blockquote></details></li><li><strong>Contribution clarity — page 25</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To characterize the learned clock in the pretrained 400M CyFA model (Table 5), we collectδt from 64
+consecutive 2,048-token WikiText-2 sequences, totaling 131,072 tokens and 12,582,912 head–token
+observations. The following 16 sequences, containing 32,768 tokens, are reserved for held-out
+interventions.
+We classify the post-sigmoid clock increments using their empirical quantiles. A head is near one
+when p05(δt)&gt;0.95 and input dependent when p95(δt)−p 05(δt)≥0.1 . All 96 heads fall into one
+of these two regimes: 56 are concentrated near one, with mean 0.9961 and standard deviation 0.0065,
+while 40 are input dependent, with mean 0.5118 and standard deviation 0.1627. Excluding the first
+layer, where the clock sees only the token embedding, current-token identity explains 49.4% of the
+variation in the input-dependent heads and context among occurrences of the same token explains </blockquote></details></li><li><strong>Contribution clarity — pages 25–26</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the
+remaining50.6%. Table 7 illustrates this context variation with two examples.
+Table 7: Case study onδ t.
+Head / Word Contextδ t
+L15H3
+about
+&quot;about 45 km&quot; 0.355
+&quot;thought about what causes&quot; 0.057
+L13H2
+single
+Musical noun 0.815
+Numerical modifier 0.297
+To test whether clock variation across token positions aids prediction, we intervene only on the
+40 input-dependent heads (Table 8). The baseline held-out NLL is 2.6105. Replacing each head&#x27;s
+25
+Preprint
+increments by its mean raises NLL by 0.0450, showing that their variation is used by the model.
+Cyclically shifting the original increments by 257 tokens preserves their values and marginal distribu-
+tion but breaks their alignment with the corresponding inputs, increasing NLL by 0.1238. Setting
+δt = 1 throughout produces the largest increase, 0.1381. Each intervention degrades all 16 held-out
+sequences. Shifting the increments hurts </blockquote></details></li><li><strong>Contribution clarity — page 26</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>more than replacing them with their means, showing that
+their alignment with the inputs matters for prediction.
+Table 8: Held-out clock interventions for the 400M CyFA model.
+Clock Configuration NLL∆NLL
+Originalδ t 2.6105 –
+Per-head mean 2.6555+0.0450
+Shifted by 257 tokens 2.7344+0.1238
+δt = 12.7486+0.1381
+D.3 FORGETTING, HEADSPECIALIZATION,ANDCYCLICCOLLISIONS
+Single-cycle attenuation and head specialization.We examine how the forget gate αt interacts
+with cyclic transport in the two head groups identified in Section D.2. Using the 64 calibration
+sequences, we estimate each head&#x27;s decay half-life as log(1/2)/E[logα ht ] (Figure 6a) and compute
+127-step cumulative decay products γht−127→t = ∏︁tu=t−126 αhu. Across the 56 near-unit-clock heads
+(δt ≈1 ), γht−127→t has a median amplitude retention of 5.86×10 −4 and a mean squared retention
+E[(γht−127→t)2] of 0.197%. Most of the previous </blockquote></details></li><li><strong>Contribution clarity — page 27</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Despite sharing the same fixed-clock Fourier–Dirichlet profile, CyFA substantially outperforms BLA.
+To isolate the sources of this gap, we transition from BLA to CyFA step-by-step at the 400M scale.
+All 400M variants use the mixer architecture in Section C and the evaluation protocol of Table 2.
+Readout-frame controls share the write and gate parameterizations and are trained separately.
+Fixed-clock temporal profile.If the learned clock is constrained to a constant increment δu ≡1/ρ ,
+thenλ t −λ i = (t−i)/ρ. WritingT=ρm, Proposition 2 gives
+[︁
+P((t−i)/ρ)e 0
+]︁
+r = 1m
+⎡
+⎣1 + 2
+(m−1)/2∑︂
+h=1
+cos
+(︃ 2πh(t−i−ρr)
+T
+)︃⎤
+⎦ .(74)
+This is the fixed-resolution Fourier–Dirichlet profile used by Blurry Window Attention (BLA;
+Laborieux et al., 2026). Under this constraint, every ρ token steps advance one relative-time slot and
+one cycle spans T token steps. CyFA retains the same cardinal frame </blockquote></details></li><li><strong>Contribution clarity — page 28</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>profile
+ϕt, whereas CyFA targets a general relative-time-partitioned memory via decoupled, data-dependent
+scalar gates αt, βt ∈(0,1) . For absolute-slot states ˜Kt ∈R m×dk (equal to ΦKt for CyFA) and
+write profileϕ t =ΦU(−λ t)b, the updates are
+BLA-style: ˜Kt = Diag(1−ϕ t) ˜Kt−1 +ϕ tk⊤t ,
+CyFA-style: ˜Kt =α t ˜Kt−1 +β tϕtk⊤t . (75)
+The same updates apply to ˜Vt, equal to ΦVt for CyFA. Table 12 shows a substantial improvement
+from replacing only BLA&#x27;s gates with CyFA-style scalar gates.
+Table 12: Controlled comparison of memory updates and readouts at 400M. BLA-style and CyFA-
+style denote complementary slot-wise gates and decoupled scalar gates, respectively. Abs. and Rel.
+denote fixed absolute-slot and relative-time readout. All rows omit the sequence-start mask.
+Gating Clock FrameR Wiki.ppl↓ Lamb.ppl↓ CommonAvg.↑ RecallAvg.↑
+BLA-styleρ= 1Abs.I33.48 76.63 40.67 15.54
+BLA-styleρ= </blockquote></details></li><li><strong>Contribution clarity — page 28</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>2Abs.I32.90 85.36 39.87 19.02
+CyFA-styleρ= 1Abs.I26.87 64.63 41.87 27.64
+CyFA-styleρ= 2Abs.I26.89 56.63 41.25 31.59
+CyFA-style Data-dependent Abs.I26.79 65.73 41.54 31.07
+CyFA-style Data-dependent Rel.I26.26 58.75 41.89 31.79
+CyFA-style Data-dependent Rel. Learned 25.85 48.17 42.47 33.25
+BLA&#x27;s complementary gating limits performance for two main reasons. First, at ρ= 1 , ϕt is one-hot,
+so each write completely overwrites its target slot and the single-layer memory reduces to anm-token
+sliding window. This is why ρ= 1 was omitted from our main comparison. Second, because
+retention is dictated by the positional write profile rather than token importance, salient long-range
+memories are difficult to preserve across cycles.
+Moreover, BLA requires two diagonal-gated GLA passes, whereas CyFA&#x27;s scalarαt reduces to two
+Mamba-2-styleScalarGatedLApasses with much higher throughput (Figure </blockquote></details></li><li><strong>Contribution clarity — pages 28–29</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>5).
+Clock dynamics and readout coordinate frame.With CyFA-style scalar gates fixed, the clock
+progression and readout frame still differ. BLA fixes the step size δ= 1/ρ , whereas CyFA learns a
+data-dependentδ t ∈(0,1).
+CyFA reconstructs the relative-time state Kt =P(λ t) ˜Kt (and likewise for Vt) before softmax,
+whereas BLA reads directly from absolute slots. WithR=I, BLA&#x27;s fixed-frame readout is
+ot = ( ˜Vt)⊤ softmax(︂ ˜Ktqt)︂ .(76)
+By orthogonality ofP, the two readouts agree for arbitrary key and value states if and only if
+softmax
+(︂
+P(λt) ˜Ktqt
+)︂
+=P(λ t) softmax
+(︂
+˜Ktqt
+)︂
+.(77)
+28
+Preprint
+Integer shifts satisfy this identity as permutations, whereas fractional shifts interpolate across slots
+and generally violate it (contrary to the permutation argument in Section 3.2 of Laborieux et al.,
+2026). Crucially, this non-invariance directly affects clock learning: under absolute </blockquote></details></li><li><strong>Contribution clarity — page 29</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We extend the benchmark in Figure 5 to the 800M and 1.4B configurations in Table 5, using BF16 on
+a single NVIDIA RTX PRO 6000 GPU. The batch budget is 32K tokens per update across sequence
+lengths, compared with 64K in the 400M benchmark.
+2K×16 4K×8 8K×4 16K×2 32K×120
+30
+40
+50
+60
+Sequence length×batch size
+Throughput (K tokens/s)
+800M
+2K×16 4K×8 8K×4 16K×2 32K×115
+20
+25
+30
+35
+40
+Sequence length×batch size
+1.4B
+Transformer
+GDN
+KDA
+CyFA
+Figure 8: End-to-end training throughput of 800M and 1.4B models.
+Figure 8 shows that at both scales CyFA retains over 97% of its 2K throughput at 32K, outperforms
+GDN and KDA at all tested lengths, and surpasses Transformer from 8K onward, reaching 1.75×–
+1.80×Transformer&#x27;s throughput at 32K.</blockquote></details></li><li><strong>Contribution clarity — page 29</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We benchmark the recurrent operators in isolation on a single NVIDIA RTX PRO 6000 GPU. Each
+batch contains 32 sequences of 2,048 tokens. We use the 400M configurations in Table 5 and match
+GLA&#x27;s tensor shapes to those of GDN and KDA.
+Table 13: Core operator latency in milliseconds per batch. Lower is better.
+Pass Mamba-2 GLA GSA GDN KDA CyFA
+Forward 1.557 2.966 3.305 2.743 4.365 2.039
+Backward 4.800 9.045 13.564 6.466 11.184 5.398
+As Table 13 shows, only Mamba-2 is faster than CyFA in both passes. CyFA&#x27;s core operator takes
+46.7%of KDA&#x27;s forward time and48.3%of its backward time.
+29</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +600,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>Learning Recurrent Dynamics with Training-Time Memory Kernel Attention</h1>
           <p class="hero-copy">Sungwoo Goo, Hwi-yeol Yun, Sangkeun Jung</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,308 @@
             <p>In a delta-rule memory, updating one key can erase information stored under another. We introduce memory kernel attention (MKA) to help recurrent networks learn to protect earlier writes during repeated edits. In the top recurrent layer of a Gated DeltaNet variant, MKA attends separately to past write keys and value...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The study is conceptually solid, tightly controlled, and carefully executed with extensive seed-matched comparisons and meaningful mechanistic ablations that support the scoped claims.</p>
+      <p>The authors clearly acknowledge that testing is confined to synthetic key-value recall tasks, that capacity limits cannot be fully decoupled from sequence length, and that performance across more complex natural language settings remains to be explored.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-23T04:52:14.867028+00:00.</p>
+        <p>Coverage: 34950 of 34950 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>In a delta-rule memory, updating one key can erase information stored under another.
+We introduce memory kernel attention (MKA) to help recurrent networks learn to protect
+earlier writes during repeated edits. In the top recurrent layer of a Gated DeltaNet variant,
+MKA attends separately to past write keys and values. The retrieved vectors make bounded
+corrections to the current write, changing both what the layer erases and what it stores. We
+anneal the correction strength to zero and train for the final 10k of 40k updates with the
+original recurrence alone. In a synthetic recall task, we sample the untouched key&#x27;s position
+uniformly from the first quarter of the initial writes and weight all queries equally during
+training. We evaluate retention after revising 47 of 48 keys 32 times each. Each test pair
+differs only in the untouched value. Success requires recalling that value </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>correctly in both
+streams. Across 30 matched seeds, training with MKA raises mean strict recall from 88.57% to
+92.92%, with gains on 28 seeds. After we restore the edited keys to their initial values, strict
+recall averages 89.44% for the baseline and 93.31% for the model trained with MKA. Blocking
+gradients from MKA to past writes preserves most of the gain after edits (4.08 percentage
+points compared with 4.35 under full backpropagation). These results show that access to
+past writes during training can improve retention even when inference relies entirely on the
+recurrent state.</blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>A memory can recall almost every recent edit while losing the one fact that nobody edited. In our
+main test, 47 of 48 keys receive repeated updates. A recurrent baseline answers 99.89% of queries
+about those keys correctly. The remaining key accounts for only one term in the training loss, yet
+it tests whether an old association survives about 1.5k subsequent edits. Hu et al. [ 1] traced this
+failure to interference in delta-rule updates and studied the capacity of alternative write rules.
+We keep the inference rule fixed and ask how much retention can improve through training
+alone. We intervene where a layer decides what to erase and what to write. A later write can
+consult earlier write vectors, but the network must still encode the result in its recurrent state. We
+anneal the correction to zero during training and omit the lookup and its parameters at evaluation.
+This separates the </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Recurrent backbone.Delta-rule memories store associations in a matrix of fast weights [ 2, 3, 4].
+We use a three-layer Gated DeltaNet variant, GDN±. We fix multiplicative decay α = 1 and set
+βt = 2σ(bt), allowing negative transition eigenvalues as in Grazzi et al. [ 11]. In each head, linear
+projections of the normalized layer input give unit query qt, unit key kt, value vt and gate logit bt.
+WithS 0 = 0, the unassisted write and read are
+St =S t−1 +β t(vt −S t−1kt)k⊤t , o t =S tqt.(1)
+How a value correction reaches a later read.For a single head, fix the projected sequence
+and perturb just vt by δvt. Put Aj = I−β jkjk⊤j . Iterating Eq. (1) gives the exact change in a
+later read atr &gt; t,
+δor =β t δvt
+(︁
+k⊤t At+1 · · ·Arqr)︁.(2)
+Every intervening write direction enters the scalar factor. A correction that is useful at time t can
+thus become invisible by time r. In the full network the </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>future keys, gates and queries may also
+change.
+Why the write direction matters.Consider two states that differ by Dt−1 before an identical
+write. Subtracting the two updates gives Dt = Dt−1(I−β tktk⊤t ). Expanding the squared Frobenius
+norm and usingk ⊤t kt = 1 yields
+∥Dt∥2F =∥D t−1∥2F −β t(2−β t)∥Dt−1kt∥22.(3)
+The transition has spectral norm one, yet a particular difference can shrink at every edit. A key
+orthogonal to the row space of Dt−1 preserves the difference exactly. This calculation motivates
+intervening in the write. It applies to matched projections in an isolated head. In a stack, changing
+one fact can also change later projections through lower layers.
+Two causal memory kernels.In the last layer, each head stores raw writes for Ht = {s :
+1 ≤s &lt; t, t−s≤W} . For channel c∈ {k, v}let xkt = kt, xvt = vt and uct = unit(xct ), where
+unit(x) = x/max (∥x∥2, 10−8). Each channel </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>searches its own history. We add a query-dependent
+rotary term to the cosine score, using rotationsR t with base 10 4 [12].
+zct =P cuct /max(1,∥P cuct ∥2),
+ℓcts = [︁(uct )⊤ucs +λ(R tzct )⊤Rsucs]︁/τ, m ct = ∑︂
+s∈Ht
+softmaxHt(ℓct·)s xcs.(4)
+We use W = 1600, λ = 0.30 and τ = 0.20. Only the current query has a learned map Pc, initialized
+to zero independently for each head and channel. Value similarity uses normalized vectors and
+returns raw values. An empty history leaves the write unchanged.
+Bounded corrections.Define cap(x, r) = xmin (1, r/max(∥x∥2, 10−8)). At training strength ρ
+we substitute
+˜︁kt = unit(kt +ρm kt ),˜︁v t =v t +ρcap(m vt ,∥v t∥2) (5)
+in Eq. (1), including both occurrences of the write key. The read query and gate are unchanged.
+Since mkt is a convex combination of unit keys, the key perturbation before normalization has
+norm at most ρ. The value perturbation has norm at </blockquote></details></li><li><strong>Contribution clarity — pages 3–4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>most ρ∥vt∥2. These are local bounds. They
+allow informative retrieval and do not bound the accumulated change in the learned trajectory.
+Removal.The two 64 × 64 maps per head add about 33k training parameters. Here the window
+covers every training prefix, so attention requires O(T 2d) work per head at length T and width d.
+Atρ= 0 we bypass Eq. (4) entirely.
+3
+MKA Learning recurrent dynamics Draft</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Streams of writes.We adapt the untouched-fact and rollback tests of Hu et al. [ 1]. We sample
+N distinct key IDs from 256 possibilities and independently assign each a uniform value from 32
+classes. We designate one key as protected and insert its initial write at a uniformly sampled
+position in 1 , . . . , N/4. Each of R revision passes visits every other key exactly once in a fresh
+random order, choosing uniformly among the 31 values different from its current value. A rollback
+appends a shuffled pass restoring those N− 1 keys to their initial values when R &gt;0. The model
+receives only the new key and value at each write. There is no protection flag, explicit old value,
+or signal marking pass boundaries.
+Stream Initial writes Revision 1 Revision 2 Rollback
+a B5A3C7D2· · ·C4D6B8B1D7C9D2B5C7
+b B5A9C7D2· · ·C4D6B8B1D7C9D2B5C7
+T able 2. Excerpt from a 48-key pair.We show four keys. The </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>sampled position of A is 2. Its correct
+answer remains 3 inaand 9 inb.
+Queries and supervision.A write sums learned key and value embeddings. After all writes,
+we query each key independently. Starting from its embedding, a query reads each layer&#x27;s final
+state using the usual query projection, output projection and feed-forward sublayer. Queries
+cannot modify the state or see each other. A classifier predicts the value. We minimize uniform
+cross-entropy over keys on single streams. Only evaluation uses counterfactual pairs.
+Strict paired recall.For each held-out stream a we construct b by changing only the protected
+value to a distinct random alternative. Let yji and ˆyji be the target and prediction for that key in
+streamjof pairi. We report
+C= 100M M∑︂i=1 1{ˆyai =y ai }1{ˆybi =y bi }.(6)
+A deterministic predictor that ignores the differing write scores zero. We measure C after </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>edits
+and after rollback. Updated recall is accuracy on the otherN−1 keys in streamaafter edits.
+Training protocol.We shuffle the Cartesian product of N∈ { 8, 16, 24, 32, 48}, R∈
+{0, 1, 2, 4, 8, 16, 32} and rollback on or off, taking one batch of 32 examples per cell before
+reshuffling. Our main condition (48 , 32) has about 1.55k writes, or 1.60k with rollback. Each
+model has width 128, four heads per layer with dk = dv = 64, pre-norm residual blocks and a
+width-512 SwiGLU. We initialize the gate with zero weights and bias −log 3, giving β = 0 .5.
+There is no sliding-window attention.
+The main arms use 40k AdamW updates with full backpropagation through time (BPTT),
+weight decay 0.01, gradient clipping at norm 1, a 1k-step warmup to 3 · 10−4 and cosine decay to
+3 · 10−5. MKA ramps ρ linearly to 0.30 over the warmup, holds it through 20k and anneals it to
+zero along a half cosine from </blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>20k to 30k. The last 10k updates use only the recurrence. We use
+BF16 mixed precision and a chunked delta-rule kernel [ 3] on an RTX 4090. Both arms have about
+1.03M parameters at inference.
+What the comparison holds fixed.We match 30 seeds (42–71) across the two training
+conditions. For each pair of runs we verify the hashes of the initial backbone, training stream,
+validation inputs and test inputs. We also check the learning rates and the counts of protected
+positions throughout training. We use the last checkpoint in every run. At evaluation we omit the
+two lookups and their query maps. Both models then perform the same inference computation.
+4
+MKA Learning recurrent dynamics Draft</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Both models train with a uniformly random protected position in the first 25% of initial writes.
+We evaluate 256 pairs at 48 keys and 32 revision passes. Each of the first 12 positions occurs 21
+or 22 times. Both models see the same pairs for all seeds. Training with MKA improves strict
+recall on 28 of 30 seeds after edits and 28 after rollback. Mean gains are 4.35 and 3.87 percentage
+points (pp), respectively. Appendix A reports individual results.
+Table 3. Final recall at 48 keys and 32 revision passes.Scores are percentages (mean ± SD).
+Changes are paired percentage points (pp). Wins count seeds with a strictly positive change.
+Outcome GDN ± MKA off Change [95% interval] Wins
+Strict recall 88.57±3.41 92.92±3.33 +4.35 [3.22,5.51] 28/30
+After rollback 89.44±3.79 93.31±3.64 +3.87 [2.81,4.96] 28/30
+Updated recall 99.89±0.06 99.91±0.04 +0.02 [0.01,0.04] 20/30
+0 10 20 30 40
+Optimizer </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>updates (k)
+0
+20
+40
+60
+80
+100Strict recall (%)
+Anneal ½ = 0
+(a)   Validation without MKA
+GDN±
+MKA
+80 85 90 95 100
+GDN± recall (%)
+80
+85
+90
+95
+100MKA recall (%)
+28 of 30 improved
+(b)   Final test by seed
+Figure 2. Both models are evaluated without MKA.(a) Mean and one sample SD across 30 seeds
+on 64 validation pairs. The shaded vertical band marks annealing during training. (b) Each point shows
+one matched seed on the final test. Points above the diagonal favor training with MKA.
+Learning curves.At the start of annealing (20k updates), mean validation recall without MKA
+is 60.21% for the MKA model and 42.24% for GDN±. When ρ reaches zero at 30k, the scores
+are 83.39% and 75.16%. Over the final 10k updates both models train without MKA and reach
+91.88% and 87.40%, respectively. Each comparison matches optimizer steps and training examples
+within each seed.
+In a separate experiment, </blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>holding ρ = 0.30 from the end of warmup through 40k and disabling
+MKA only at evaluation also improved strict recall over GDN ± (Appendix A, Table A1).
+Uncertainty.We compute one accuracy per training seed and report sample SDs. For each
+contrast we resample 30 seed pairs with replacement 50k times, recomputing the statistic in each
+draw. We report the 2.5th and 97.5th percentiles. These exploratory intervals condition on the
+shared test set and the selected design. They exclude variation from drawing new test cases or
+choosing a different training configuration.
+5
+MKA Learning recurrent dynamics Draft</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>A single protected write.At 48 keys and 32 passes, each edited key appears 33 times. The
+protected key appears once, accounting for 0.064% of writes. Its query receives the same weight
+as any other query, or 1 /48 of the loss. Thus the input event is rare even though every training
+example supplies a target for it. We examine two factors that affect whether this single event
+remains accessible at the end of the stream.
+0 1 2 4 8 16 32
+Revision passes
+75
+80
+85
+90
+95
+100Strict recall (%)
+(a)   Repeated edits
+GDN±
+MKA
+1 2 3 4 5 6 7 8 9 10 11 12
+Position in the initial pass
+75
+80
+85
+90
+95
+100
+(b)   Protected write
+Figure 3. Two tests at 48 keys.Lines show mean strict recall without MKA. Bands show one sample
+SD across seeds. (a) Each tick represents a tested pass count, with 256 pairs per count. (b) We vary
+position only at evaluation, reusing the same trained models and the same 32 passes </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>for each pair.
+Repeated edits.With no edits, both models score above 99.8%. At eight passes the gap
+remains below one point. The clearest separation appears between 16 and 32 passes. Over this
+range GDN± loses 8.97 pp of strict recall and MKA loses 5.69 pp. The pass counts use separately
+drawn streams, so these are comparisons of average difficulty across conditions.
+Table 4. Strict recall by revision count.All settings occur during training. We compute changes
+before rounding.
+Passes Edits GDN ± (%) MKA off (%) Change (pp)
+0 0 99.83±0.27 99.96±0.12 +0.13
+8 376 99.04±1.16 99.53±0.54 +0.49
+16 752 97.54±1.98 98.61±1.12 +1.07
+32 1,504 88.57±3.41 92.92±3.33 +4.35
+Position within the initial dictionary .For a given pair we preserve the order of the other
+keys and change only where the protected write enters the initial pass. Across positions 1–12,
+mean strict recall spans 81.80–94.47% for </blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>GDN± and 87.43–96.77% for MKA. Recall falls as the
+write moves later, even though the delay to the query shortens. Mean recall improves at all 12
+positions, with gains ranging from 2.30 to 5.64 pp. The position tests reuse the same examples
+and therefore provide correlated measurements.
+6
+MKA Learning recurrent dynamics Draft</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>A later loss can influence an earlier write through the recurrent state and through the attention
+lookup. We test whether the second route is necessary for the observed retention gain by
+interrupting it during training while keeping the forward correction intact.
+History-detach.In Eq. (4) we stop gradients through the historical search vectors ucs and
+the retrieved payloads xcs for s &lt; t. The current query, its projection and the value cap remain
+differentiable. Each past write still receives gradients through the recurrent updates. At identical
+weights the two models produce identical forward outputs. Training from scratch allows the
+weights to diverge.
+Matched training schedule.We reuse the full-gradient checkpoints from Table 3. For each
+seed we train one additional model with history detached. Both runs use the same initial weights,
+training stream, protected positions and </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>correction schedule. Once ρ reaches zero at 30k, both
+runs complete 10k updates without MKA. Any difference at 40k therefore reflects the training
+history of the two recurrent models.
+Table 5. History gradients at 48 keys and 32 passes.Mean strict recall ± seed SD (%) over 30
+matched seeds, without MKA. The first two rows are from Table 3.
+Training After edits After rollback
+GDN± 88.57±3.41 89.44±3.79
+MKA, full gradients 92.92±3.33 93.31±3.64
+MKA, history detached 92.64±4.17 93.20±4.05
+42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64 65 66 67 68 69 70 71
+Training seed
+−6
+−3
+0
+3
+6
+9
+Full minus detached (pp)
+After edits After rollback
+Figure 4. Effect of allowing gradients through history.Each marker shows full minus detached
+recall for one seed. Positive values favor full gradients. After edits each arm leads on 15 seeds.
+Paired results.With history detached, recall </blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>exceeds GDN± by 4 .08 pp after edits (95%
+interval [2.93, 5.18]) and 3.76 pp after rollback ([2.59, 4.95]). Full minus detached recall is +0 .27 pp
+[−0.83, 1.45] and +0 .10 pp [−0.78, 1.04], respectively. After edits the SD difference is −0.84 pp
+[−2.30,1.04]. The gain survives blocking this route under gradual withdrawal.
+7
+MKA Learning recurrent dynamics Draft</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>What information survived?In the main experiment, both models answer over 99.8% of
+queries about edited keys correctly. The clearest gain concerns the value written once. Out of 256
+pairs, MKA yields a net gain of 11.1 correct pairs after edits and 9.9 after rollback on average.
+A predictor using only the shared suffix must give the same answer for both streams. Once we
+remove MKA, any information that lets the model distinguish the two initial values must reach
+the query through the recurrent states.
+Rollback restores the original answers for all 48 keys but presents only 47 of them again. The
+remaining key is the one we test. The 3.87 pp gain on this key persists through an additional pass
+that rewrites every other entry in memory.
+When does the gain emerge during training?With MKA disabled at validation, mean
+strict recall first reaches 80% at the 27.2k checkpoint for MKA and at </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>32.4k for GDN± (Figure 2a).
+The baseline closes much of the gap as training proceeds, from 17.97 pp at 20k updates to 4.48 pp
+at 40k.
+W rite corrections change the transitions traversed by BPTT.Under gradual withdrawal,
+MKA improved strict recall after edits by 4.08 pp over GDN± with history detached and by
+4.35 pp with full gradients (Table 5). This supports the view that consulting past writes helps
+the recurrence learn to preserve information. Correcting the key changes the direction of erasure
+(Eq. (3)). Correcting the value changes the signal carried to a later read (Eq. (2)). Crucially, the
+same transition matrix that carries memory forward also propagates errors backward through its
+transpose. Past writes thus influence BPTT through the corrected key even with history detached.
+The relative contributions of this route and gradients through the current query remain open.
+What </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>survives annealing?The gain is visible before annealing begins, when validation already
+excludes the lookup. It persists after both models spend the final quarter of training with identical
+update rules. This separates the effect of earlier training from direct access to past writes at test
+time.
+When does the task distinguish retention performance?At 48 keys, the gap in strict recall
+widens from 0.49 pp after eight passes to 4.35 pp after 32. In a separate experiment trained on up
+to 64 keys, both models exceeded 99.5% at 32 and 48 keys, leaving little room for improvement.
+Testing the same checkpoints at 64 keys revealed a 4.31 pp advantage for MKA (Appendix B). A
+sufficiently demanding edit sequence can thus distinguish retention of an early write from recall of
+recent updates within the training distribution.
+T emporary memory kernels.Annealing reduces the influence of past writes </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>while allowing
+the recurrent weights to adapt. In the final phase, every improvement must come from parameters
+that remain at inference. The comparison in Appendix A also shows a gain after abrupt removal.
+The data therefore support the value of temporary access to write history while leaving open how
+best to schedule that access.
+Position and language modeling.Moving the protected write later shortens the delay to the
+query, yet recall falls for both models (Figure 3b). Later writes may face more competition from
+existing associations. The models could also learn to prioritize early positions. MKA improves
+recall at all 12 positions, but the trend persists. A key that occurs once also receives supervision
+on every example. In language, the model must infer which details will matter later. When local
+context predicts many tokens, average loss may obscure differences in retention. A </blockquote></details></li><li><strong>Contribution clarity — pages 8–9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>useful test
+would evaluate paired examples whose answers depend on a cue outside the effective reach of local
+attention.
+Conclusion.After 1.5k edits to other keys, the model trained with MKA outperformed GDN±
+on 28 of 30 seeds in strict recall of the untouched value. The gain persisted through the final 10k
+updates without MKA. Mean recall improved at all 12 initial positions. Temporary access to past
+writes during training can thus help a recurrent model learn to preserve an early association while
+updating others, with the same state size and update rule at inference.
+8
+MKA Learning recurrent dynamics Draft</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +374,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

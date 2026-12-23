@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>ORAS: Opportunistic Runahead for Memory-Constrained Agent Serving</h1>
           <p class="hero-copy">Eunyeong Cho, Jinha Chung, Jehyeon Bang, Minsoo Rhu</p>
           <div class="paper-detail-actions">
@@ -32,15 +32,15 @@
               <div><dt>Display date</dt><dd>Published 2026-12-19</dd></div>
               <div><dt>Publication date</dt><dd>2026-12-19</dd></div>
               <div><dt>Publication year</dt><dd>2026</dd></div>
-              <div><dt>Publication date source</dt><dd>arxiv</dd></div>
+              <div><dt>Publication date source</dt><dd>openalex</dd></div>
               <div><dt>Publication date precision</dt><dd>day</dd></div>
-              <div><dt>Publication date confidence</dt><dd>high</dd></div>
+              <div><dt>Publication date confidence</dt><dd>medium</dd></div>
             </dl>
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Sources</p>
-            <ul><li>arXiv</li></ul>
-            <div class="secondary-links"><a href="https://arxiv.org/abs/2612.31797">arXiv</a></div>
+            <ul><li>OpenAlex</li><li>arXiv</li></ul>
+            <div class="secondary-links"><a href="https://arxiv.org/abs/2612.31797">arXiv</a><a href="https://openalex.org/W7253927977">OpenAlex</a></div>
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Why included</p>
@@ -52,16 +52,398 @@
             <p>LLM agents solve a task over many turns, and each turn&#x27;s request must wait whenever GPU memory cannot hold the task&#x27;s large key-value (KV) cache. Yet while requests wait, first-come-first-served admission can leave a substantial part of GPU memory unused, and this memory often still holds the prefix KV cache that a...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The manuscript presents a scoped systems contribution with sound empirical methodology, clear system architecture, and rigorous evaluation using controlled trace replay.</p>
+      <p>The authors assess performance constraints when running on lower-bandwidth interconnects (PCIe 5.0) and in workloads with extremely long contexts where attention and transfer overheads attenuate runahead advantages.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-23T04:54:08.920201+00:00.</p>
+        <p>Coverage: 76573 of 76573 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>LLM agents solve a task over many turns, and each turn&#x27;s
+request must wait whenever GPU memory cannot hold the
+task&#x27;s large key-value (KV) cache. Yet while requests wait,
+first-come-first-served admission can leave a substantial part
+of GPU memory unused, and this memory often still holds
+the prefix KV cache that a waiting request needs. We present
+ORAS, an agent serving system that opportunistically exploits
+both resources to let requests make progress instead of waiting.
+ORAS lets a request bypass earlier requests when its prefix
+KV cache remains fully resident. Otherwise, the request can
+run ahead with speculative decoding while it waits, drafting
+tokens with a partial KV cache on the GPU and periodically
+verifying them against the full KV cache in CPU memory.
+ORAS keeps drafts accurate by preferentially retaining the
+KV cache on which attention concentrates, and verifies </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>draft
+tokens by fetching the missing KV cache layer by layer over
+a high-bandwidth CPU–GPU interconnect. On an NVIDIA
+GH200, ORAS reduces the average task completion time by
+up to 2.73× for Seed-OSS-36B on SWE-bench Lite and by up
+to 1.23× for K2-Horizon-7B on BrowseComp-Plus compared
+with vLLM with LMCache.</blockquote></details></li><li><strong>Contribution clarity — pages 1–2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>leaving a sub-
+stantial part of the memory unused.
+• Fully resident prefix KV caches.Released KV cache
+blocks retain their contents until overwritten [42], and the
+prefix KV cache from the preceding turn often remains
+fully resident when the next-turn request arrives. The re-
+quest then needs additional memory only for its new input
+1
+arXiv:2612.31797v1  [cs.DC]  19 Dec 2026
+tokens and could run in unused memory instead of waiting.
+• Partially resident prefix KV caches.A request whose
+prefix KV cache remains only partially resident can still
+make progress while it waits for its full KV cache to be
+restored. Speculative decoding enables this by drafting
+tokens with a partial KV cache and verifying them against
+the full KV cache [38, 41, 52].
+Building on these observations, we propose ORAS
+(OpportunisticRunahead forAgentServing), a system that
+lets requests make progress using their </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>makes the following contributions.
+• We characterize GPU resource underutilization in agent
+serving and identify how waiting requests can make
+progress using resident prefix KV caches (Section 3).
+• We design ORAS, which combines full-hit admission with
+opportunistic runahead through partial-KV speculative de-
+coding and schedules requests between NORMALand
+RUNAHEADmodes by KV cache residency, memory avail-
+ability, and execution cost (Section 4).
+• We implement ORAS on vLLM [19] and LMCache [24]
+and evaluate it on an NVIDIA GH200 with two models on
+coding and deep research benchmarks [8, 16] (Section 6).
+ORAS reduces average task completion time by up to
+2.73× and 1.23×, respectively, over vLLM with LMCache
+and by up to 2.52×and 1.29×over Continuum [22].</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To understand how batching affects decoding cost, we break
+down the decoding step latency of Seed-OSS-36B [5] and
+0
+10
+20
+30
+1 2 4 8 16
+0
+10
+20
+30
+1 2 4 8 16
+(a) Seed-OSS-36B, 6.4K tokens
+Latency (ms)
+Batch size Batch size
+(b) K2-Horizon-7B, 51.2K tokens
+OOM
+OOM
+FFN QKV/O projection Attention Misc
+Figure 2: Breakdown of decoding step latency across batch sizes for
+(a) Seed-OSS-36B with 6.4K-token contexts and (b) K2-Horizon-7B
+with 51.2K-token contexts. Seed-OSS-36B uses shorter contexts
+because its larger weights leave less GPU memory for KV caches.
+OOM: a batch of 16 requests exceeds the GPU KV cache capacity.
+(a) Seed-OSS-36B, SWE-bench Lite (b) K2-Horizon-7B, BrowseComp-Plus
+0
+20
+40
+60
+80
+100
+0 20 40 60 80 100
+Blocked step (CDF, %)
+Unused GPU KV cache blocks (%)
+0
+20
+40
+60
+80
+100
+0 20 40 60 80 100
+Blocked step (CDF, %)
+Unused GPU KV cache blocks (%)
+Figure 3: CDF of the fraction of </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The KV cache blocks that remain unused during blocked
+steps may hold the KV cache of completed requests, which
+prefix caching keeps reusable until other requests overwrite
+it [42]. A task&#x27;s next-turn request can reuse the KV cache of
+any matching prefix still on the GPU. If none of the task&#x27;s
+blocks has been overwritten when the request arrives, its prefix
+KV cache is still fully resident and can be reused without
+restoration, a case we call afull hit.
+To measure how often full hits occur under HoL block-
+ing, we serve SWE-bench Lite tasks with Seed-OSS-36B on
+vLLM and examine every next-turn request arriving while the
+HoL request is blocked. Of these 420 next-turn requests, 44%
+are full hits, but FCFS keeps them waiting behind the HoL
+request. Figure 4 breaks down this rate by (a) the interval
+between the preceding request&#x27;s completion and the next-turn
+request&#x27;s arrival and (b) the </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>A next-turn request can also have apartial hit, with only part
+of its prefix KV cache resident on the GPU. If the available
+GPU memory cannot hold both the rest of its prefix KV cache
+(themissing prefix KV cache) and the KV cache for the new
+input, the request must wait for restoration before it can de-
+code with its full KV cache. We ask whether it can make
+progress with its partially resident KV cache while waiting.
+Prior work has usedpartial-KV speculative decoding(Sec-
+tion 2.5) to accelerate decoding [38, 41, 52]. A partial-hit
+request can use this approach for a different purpose:to draft
+tokens while it waits.During drafting, the GPU needs to hold
+only part of the request&#x27;s prefix KV cache, together with the
+KV cache of its new input and of the tokens generated in
+the current turn. The waiting request can therefore join the
+running batch and draft alongside the requests that are </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Building on the observations in Section 3, ORAS executes
+each request in one of two modes (Figure 6). In NORMAL
+mode, a request runs standard decoding with its full KV cache
+on the GPU, whereas in RUNAHEADmode, it runs ahead
+through partial-KV speculative decoding with only part of its
+prefix KV cache. RUNAHEADmode operates opportunisti-
+cally on leftover GPU memory and yields to NORMALmode.
+Requests in either mode arerunning requestsand share one
+running batchin the same forward pass. A request that can en-
+ter NORMALmode on arrival joins it immediately. Otherwise,
+it joins arestore queue, which holds all requests awaiting
+restoration of their full KV caches, either running in RUNA-
+HEADmode orwaiting(i.e., in neither mode).
+When a request completes with a tool call, its task becomes
+idle, and ORAS backs up the request&#x27;s full KV cache in CPU
+memory ( 1 ). ORAS then releases the </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>running request. (c) As the running request
+grows, it receives unpinned blocks from both idle tasks, while the
+pinned regions remain intact.
+KV cache blocks to preferentially keep in GPU memory when
+a request completes with a tool call. Based on the attention pat-
+terns observed in Section 3.3, ORAS applies segment-based
+selection, choosing the KV cache blocks of the system prompt
+(SYS) and task (TASK) segments, theR most recent output
+(OUT) segments, and the B most recent observation (OBS)
+segments. To assess whether these segments provide enough
+KV cache for drafting, we compare segment-based selection
+with conventionaltop N% selection[41, 50, 52], which keeps
+the N% of the preceding turn&#x27;s KV cache blocks with the
+highest attention scores in that turn. Drafting uses the se-
+lected KV cache with the current-turn KV cache. In Figure 7,
+segment-based selection achieves acceptance rates </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To keep RUNAHEADmode opportunistic, ORAS prioritizes
+NORMALmode via three mechanisms:request admission,
+block allocationfor running requests, andrestoration.
+Request admission.When a request arrives, ORAS checks
+whether the restore queue is empty and how much of the re-
+quest&#x27;s prefix KV cache remains on the GPU (Algorithm 1). If
+the restore queue is empty, as it stays whenever GPU memory
+suffices for all requests, ORAS admits the request to NOR-
+MALmode when GPU memory can hold its missing prefix
+KV cache and new input tokens, restoring the missing pre-
+fix KV cache from CPU memory first (lines 2–4). When the
+queue is nonempty, only a full-hit request, which needs no
+restoration and requires new blocks only for its new input
+tokens (Section 3.2), can bypass it: ORAS admits the request
+to NORMALmode through full-hit admission when memory
+is available for these tokens (lines </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>In RUNAHEADmode, a request first prefills its new input
+tokens and then repeatsspeculation rounds, each consisting
+of m drafting steps followed by one verification (m is config-
+urable). ORAS batches prefill, drafting, and verification with
+NORMAL-mode decoding in the same forward pass.
+Drafting.A RUNAHEAD-mode request drafts one token per
+decoding step, attending only to its pinned region and current-
+turn KV cache. Its draft tokens join the tokens that NORMAL-
+mode requests decode in the same step, so drafting uses the
+linear-layer compute capacity that small batches leave unused
+while adding little attention work (Sections 3.3 and 6.3).
+Full-context attention.Prefill and verification in RUNA-
+HEADmode require the request&#x27;s full KV cache: new input
+tokens, such as the latest observation, must attend to the entire
+preceding context to compute their KV cache correctly, and
+7</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>buffer, a fetch
+kernel loads the next layer&#x27;s missing prefix KV cache into the
+other (Figure 9). Alternating the two buffers across layers, a
+form of double buffering, overlaps CPU–GPU transfers with
+computation and requires space for only two layers of missing
+prefix KV cache. If levels 1–2 cannot supply enough blocks,
+ORAS waits for other RUNAHEAD-mode requests to release
+their fetch buffers when these suffice, and otherwise preempts
+later-arriving RUNAHEAD-mode requests (level 3).
+Speculation gate.A speculation round lets a request in
+the restore queue run ahead, but it also lengthens the decod-
+ing steps that the request shares with other requests. ORAS
+therefore uses a heuristicspeculation gatethat admits a specu-
+lation round only if its expected benefit outweighs the latency
+it adds. The benefit comes from the draft tokens that verifica-
+tion accepts: each accepted token is an </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>earlier spec-
+ulation rounds and estimates the latencies of NORMAL-mode
+decoding, drafting, and verification with regression models
+fitted to step latencies profiled offline. For the wait saved by
+completing the turn, it combines the request&#x27;s position in the
+restore queue with a runtime estimate of the probability that
+the turn completes within the round. ORAS evaluates the gate
+before each speculation round, that is, when it first considers
+a request for RUNAHEADmode and after each verification. If
+the gate rejects the next speculation round, the request stops
+drafting, releases its KV cache blocks, and becomes a waiting
+request in the restore queue. With the high CPU–GPU band-
+width of NVLink-C2C, the gate admits nearly every round
+in our experiments, whereas under PCIe 5.0 x16 bandwidth,
+slower transfers lengthen verification and the gate rejects
+more rounds (Section 6.6).</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We implement ORAS on vLLM [19] v0.18 with LM-
+Cache [24] v0.4.2, assisted by AI coding agents [2, 36]. We
+extend vLLM&#x27;s scheduling loop to handle request admission,
+block allocation, and restoration. vLLM tracks block use with
+a reference count and returns a block to the free block pool
+when its count reaches zero. ORAS implements pinning by
+holding a reference to each block of a pinned region, so that
+vLLM does not allocate it along with unpinned free blocks,
+and releases these references when it unpins the region or
+reclaims it at level 2 (Section 4.3).
+ORAS runs NORMAL-mode and RUNAHEAD-mode re-
+quests in the same forward pass and controls which KV cache
+each request reads through its attention metadata. The atten-
+tion kernel reads the KV cache blocks listed in each request&#x27;s
+block table. For the drafting steps of a RUNAHEAD-mode
+request, ORAS therefore builds a block table that </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Hardware.We run our experiments on an NVIDIA
+GH200 [10] superchip, which connects an H100 GPU with</blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>memory over NVLink-C2C (up to 450 GB/s per direction).
+Systems.We compare ORAS with three baselines.
+• FCFSruns vLLM [19], a widely used open-source serv-
+ing engine, with its default FCFS admission and prefix
+caching. It uses LMCache [24] as its KV cache backend
+in CPU memory, from which a next-turn request restores
+its missing prefix KV cache.
+• FH-FCFS(full-hit-first FCFS) adds full-hit admission to
+FCFS, letting full-hit requests bypass waiting requests.
+• Continuum[22] retains a task&#x27;s full KV cache in GPU
+memory for a time-to-live (TTL) after each turn. We
+implement it on top of FCFS by porting the scheduling
+policy and TTL estimator from its open-source imple-
+mentation [21] and paper, and we additionally back up
+the KV cache in CPU memory for restoration.
+For segment-based selection, ORAS pins the system
+prompt and task segments along with theR most recent output
+segments and </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>two
+systems that generate different tokens for the same task end
+up serving different workloads. Even with fixed sampling
+seeds, generated tokens can differ across systems, because
+the systems form different batches and GPU kernels can sum
+floating-point values in a batch-size-dependent order [14]. We
+therefore record a trace of each task, containing the input and
+output tokens of each LLM request and the latency of the
+subsequent tool execution, and replay it on every system.
+For standard decoding, we replace the sampled token of
+each decoding step with the next recorded token. In RUNA-
+HEADmode, the generated tokens must likewise stay identical,
+yet the number of draft tokens that verification accepts must
+Table 2: Workload characteristics: final context length (Ctx.; includes
+the last turn&#x27;s output) and turns, averaged over tasks, and output
+tokens (Out.), averaged over turns. </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>speculative decoding [20]. All
+systems thus generate the same output tokens for each task
+and serve the same workload, enabling a fair comparison.</blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Figure 10 compares the mean, median, and 90th-percentile
+(P90) task completion time (TCT) of the four systems across
+task-arrival intervals, where a shorter interval corresponds to
+a heavier load. ORAS achieves the lowest mean TCT at every
+load for both models, reducing it by up to 2.73× on Seed-OSS-
+36B and 1.23 × on K2-Horizon-7B compared with FCFS,
+and by up to 2.52× and 1.29×, respectively, compared with
+Continuum. FH-FCFS also reduces the mean TCT relative
+to FCFS on Seed-OSS-36B, by up to 1.26 ×, but performs
+on par with FCFS on K2-Horizon-7B. Both ORAS and FH-
+FCFS improve less on K2-Horizon-7B, where batching is
+less effective: its longer contexts (Table 2) make attention
+account for a larger fraction of the decoding step latency
+and linear layers a smaller one, so the step latency grows
+faster with batch size (Figure 2). The longer contexts also
+make verification more expensive </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To explain the results in Section 6.2, we first classify the re-
+quests of each system by the admission decision upon their
+arrival (Figure 11). Under FCFS, a request is admitted upon
+arrival only if no earlier request awaits admission and free
+GPU memory can hold its missing prefix KV cache and
+new input tokens (No blocking); otherwise, it waits (Wait),
+as 89.3% and 68.1% of the requests do on Seed-OSS-36B
+and K2-Horizon-7B. FH-FCFS additionally lets full-hit re-
+quests bypass the HoL request, and Continuum admits re-
+0
+20
+40
+60
+1 2 3 4
+0
+100
+200
+300
+1 2 3 4
+0
+1
+2
+3
+1 2 3 4
+0
+1
+2
+1 2 3 4
+Normalized
+throughput Step latency (ms)
+(a) (b)
+(c) (d)
+# of partial-hit requests # of partial-hit requests
+NORMAL only ORAS Fetch at every step
+Figure 13: Decoding step latency (a, b) and throughput (c, d) as
+one to four partial-hit requests join a batch of two NORMAL-mode
+requests (NORMAL only) for </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>ORAS uses RUNAHEADmode only opportunistically, while
+a request awaits the restoration of its full KV cache, and it
+promotes the request to NORMALmode once enough GPU
+memory becomes available (Section 4.3). Prior work, in con-
+trast, uses partial-KV speculative decoding as the decoding
+method itself, to reduce KV cache reads [41, 52] or to decode
+with a compressed KV cache [46] (Section 2.5). To evaluate
+the benefit of prioritizing NORMALmode, we compare ORAS
+with ALWAYS-RUNAHEAD, a variant of ORAS that follows
+this alternative and runs every request in RUNAHEADmode
+with the same drafting and verification mechanisms, including
+pinned regions and layer-wise fetching of the missing prefix
+0
+20
+40
+60
+80
+100
+0 20 40 60 80 100
+0
+20
+40
+60
+80
+100
+0 20 40 60 80 100
+(a) (b)
+Unused GPU KV cache blocks (%) Unused GPU KV cache blocks (%)
+Blocked step (CDF, %)
+FCFS FH-FCFS Continuum ORAS
+Figure 15: </blockquote></details></li><li><strong>Contribution clarity — pages 11–12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We also evaluate ORAS with PCIe 5.0 x16 bandwidth, about
+one-seventh that of NVLink-C2C (Section 2.4), which we
+emulate by making every CPU–GPU KV cache transfer take
+7× longer. Verification then takes longer to fetch the missing
+11
+0 400 800 1,200 0 2,000 4,000 6,000
+FCFS
+Continuum
+ORAS (no gate)
+FH-FCFS
+ORAS
+Mean TCT (s) Mean TCT (s)
+(a) (b)
+Figure 16: Mean TCT under PCIe bandwidth for (a) Seed-OSS-36B
+and (b) K2-Horizon-7B at task-arrival intervals of 200 s and 500 s.
+prefix KV cache, so the speculation gate, which admits nearly
+every round over NVLink-C2C, starts to reject rounds. Fig-
+ure 16 compares ORAS with the baselines and with ORAS (no
+gate), which admits every round. On K2-Horizon-7B, where
+verification fetches a far larger missing prefix KV cache (Ta-
+ble 2), ORAS (no gate) increases the mean TCT by 91% over
+both FCFS and FH-FCFS, whereas the gate keeps ORAS
+within 0.8% of </blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Agent serving.Recent agent serving systems improve KV
+cache reuse and request scheduling across turns. Contin-
+uum [22] retains a task&#x27;s full KV cache in GPU memory for
+a TTL after each turn and schedules requests in task-arrival
+order. ThunderAgent [18] uses program-aware scheduling to
+reduce KV cache recomputation and GPU memory contention.
+InferCept [1] manages the KV caches of requests paused for
+external tool calls, and KVFlow [37] uses workflow infor-
+mation to guide KV cache eviction and prefetching. ORAS
+further improves GPU utilization through full-hit admission
+and partial-KV speculative decoding, which let requests make
+progress before full KV cache restoration.
+KV cache offloading.LLM serving systems offload KV
+caches to CPU memory or storage when GPU memory is
+insufficient [11, 19, 24, 40]. LMCache [24] and CachedAt-
+tention [11] preserve offloaded KV caches for reuse </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +464,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>
@@ -98,8 +480,8 @@
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Provenance</p>
-            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-12-19</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-22 04:09:57</li><li>Last seen by Paper Scout: 2026-12-22 04:11:58</li></ul>
-            <ul><li>arXiv: 2612.31797</li><li>arXiv IDs: 2612.31797</li></ul>
+            <ul><li>Metadata sources: openalex, arxiv</li><li>Latest revision / source update: 2026-12-19</li><li>Publication date source: openalex</li><li>Publication date precision: day</li><li>Publication date confidence: medium</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-22 04:09:57</li><li>Last seen by Paper Scout: 2026-12-23 04:20:25</li></ul>
+            <ul><li>arXiv: 2612.31797</li><li>OpenAlex: W7253927977</li><li>OpenAlex IDs: W7253927977</li><li>arXiv IDs: 2612.31797</li></ul>
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Exports</p>

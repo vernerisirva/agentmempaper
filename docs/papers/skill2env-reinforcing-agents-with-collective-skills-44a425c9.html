@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>Skill2Env: Reinforcing Agents with Collective Skills</h1>
           <p class="hero-copy">Binfeng Xu, Jian Hu, Hao Zhang, Shaokun Zhang, Yifan Zhang, Michael Demoret, Jan Kautz, Yi Dong</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,232 @@
             <p>We introduce Skill2Env, a human-aligned and scalable data recipe for modern agentic RL. The path to safe superintelligence requires behavioral alignment with collective human values and expertise. Public Agent Skills provide a promising source of this supervision---they represent a task distribution most relevant to...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The study provides a substantive, well-scoped contribution to agentic RL training data generation, backed by concrete implementation details, sound evaluation controls, and thorough ablations. The paper candidly reports nuanced results such as the failure of SFT teacher rollouts and the tension between rubric calibration and terminal outcome pass rates.</p>
+      <p>The authors identify key limitations, including the negative impact of cross-model teacher SFT distillation, the sub-optimal transfer of additive rubric rewards to purely outcome-based benchmark scores, and the resource constraints of scaling beyond 2.4k training tasks.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-23T04:56:24.757741+00:00.</p>
+        <p>Coverage: 61835 of 61835 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We introduceSkill2Env, a human-aligned and scalable data recipe for modern agentic RL. The path to
+safe superintelligence requires behavioral alignment with collective human values and expertise. Public
+Agent Skillsprovide a promising source of this supervision—they represent a task distribution most
+relevant to human society, linking to real-world artifacts, packaging domain expertise and reusable
+workflows, and often defining success metrics. We develop a pipeline to turn 3.4k web-crawled and
+filteredAgent Skillsinto 8k executable terminal environments with both programmatic tests and behav-
+ioral rubrics. Through extensive RL experiments, we observe promising improvements in general agentic
+abilities. With merely 150 steps of RL training using a FlashREINFORCE variant, Qwen-3.8 27B gains 9.0
+percentage points on Terminal-Bench 2.1, and 7.1 percentage points onS2EBench, our </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>2:Skill2Envdata pipeline.Public Agent Skills are crawled and filtered intoSkillHub. A Codex
+planner reads each Skill bundle, researches supporting public assets, and decomposes the Skill into distinct
+workflows. Each workflow is conditioned on sampled task axes (archetype, verifier pattern, complexity, persona,
+tone, expertise) and handed to a Codex creator, which builds the initial world, instruction, deterministic tests,
+behavioral rubric, and reference solution. The host accepts a task only if it passes Oracle, NOP, and static
+checks. The result is a Harbor task with an attached rubric, ready for RL.</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>as data, a public Skill corpus is therefore (i) a
+sample of the task distribution people want agents to handle, (ii) a set of pointers to real-world artifacts and
+tools, and (iii) a body of domain expertise and quality criteria that outcome tests alone cannot express. We
+compile each Skill&#x27;s own workflows into environments, carry its quality criteria forward as a per-task rubric,
+and validate the result with RL.
+We introduceSkill2Env, a pipeline that compiles any Skill bundle into executable terminal environments
+(Figure 2). A containerized Codex planner reads the bundle, researches related public assets, and decomposes
+the Skill into distinct workflows. Applied toSkillHub, our filtered collection of over 3k crawled Skills, the
+pipeline produced roughly 8k tasks in the Harbor format (Harbor Contributors, 2026) spanning thirteen
+domains, with software engineering accounting for under a </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>quarter of the corpus.
+We validate the data with agentic RL on Qwen3.8-27B using DPPO (Qi et al., 2026) and FlashREINFORCE (Hu
+et al., 2026b) recipes on our RL infrastructure over the Pi harness. We evaluate on Terminal-Bench 2.1 and
+S2EBench, a hand-verified held-out set on which we also report results for a panel of frontier models. We
+further analyze and ablate training scenarios, including the effect of rubric-guided LLM-as-Judge calibration.
+Our contributions are:
+• Skill2Env, a reproducible pipeline that turns Agent Skills into verified RL environments with both
+programmatic tests and behavioral rubrics.
+•SkillHub, a license-friendly (MIT or Apache 2.0) set of Agent Skills from web crawling.
+• An 8k dataset for agentic RL, spanning a broad domain distribution aligned to public interests (Figure 3).
+• RL experiments and findings.RL overSkill2Envimproves Qwen3.8-27B onS2EBenchand </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>An Agent Skill is a directory rooted at aSKILL.md file with YAML frontmatter (name, description, trigger con-
+ditions) followed by free-form instructions, optionally accompanied byscripts/, references/, andassets/.
+We initially web-crawled over 5k Skills from public GitHub repositories and filtered them for safety and licensing.
+A Skill is dropped if its workflow depends on an external account, API key, login, subscription, or SaaS service;
+on physical hardware or real-world side effects; if it is a persona, style, or copywriting-only prompt with no
+executable workflow; or if it targets harmful or policy-risky activity. Near-duplicate Skills, which are common
+because popular Skills are forked and lightly edited, are removed by N-gram coverage of theirSKILL.md files.
+The result isSkillHub, a snapshot of about 3.4k Agent Skills.
+4</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Skill2Envcompiles one Skill into several Harbor tasks in four stages (Figure 2): a planner decomposes the
+Skill into workflows, the host samples task axes for each workflow, a creator builds the task, and the host
+accepts or rejects it. The planner and creator are Codex CLI agents running inside Docker containers with
+outbound network access, so they can read documentation, clone repositories, and download public data while
+authoring.</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Each workflow is handed to a fresh creator Codex agent together with the Skill bundle, the meta plan, the asset
+recommendations, and the sampled axes. The creator is instructed to ground the task in real material where
+possible: a license-compatible repository checked out at a pre-change commit with an original or adapted issue,
+a real versioned document or dataset, an official API specification or SDK. Workflows that would normally
+touch a live service are adapted to local stand-ins that preserve the observable contract, such as a localhost
+stub server seeded with deterministic responses including error cases, record-and-replay fixtures, a fake CLI on
+PATH, or a seeded local database. The environment may therefore mix real assets with synthetic fixtures, but it
+never depends on the network at solve time.
+5</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Skill2Env: Reinforcing Agents with Collective Skills
+The creator authors the task in a fixed order: it builds the initial world underenvironment/, writes the
+instruction, implements the tests, writes the rubric, and only then writes the reference solution. Tests and
+rubric are frozen before the solution exists so that the solution has to satisfy the grading contract rather than
+the other way round; a failing reference solution is treated as a solution bug, not a reason to weaken the verifier.
+Programmatic tests. tests/test.sh is the authoritative outcome reward. It runs after the episode against
+the final container state and writes areward.json with up to six named metrics in[0,1], each an independent
+assertion group covering a distinct facet of the workflow. The training runtime averages the metrics into a
+scalar𝑟 𝑉 ∈[0,1], so most tasks carry partial credit rather than a binary </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>outcome.
+Behavioral rubric.Alongside the tests, the creator writestests/rubric.md with bullet points coveringMust-
+do,Must-avoid, andBest-practice, distilling the source Skill&#x27;s own methodology from different angles. The rubric
+may not introduce hidden hard requirements; it separates verifiable correctness from procedural quality, and
+Section 4.2 describes how the two are combined during RL.
+Like TMax (Ivison et al., 2026), we deliberately do not add a validation pass in which a teacher LLM attempts
+each task and discards those it fails to solve. Such a pass caps task difficulty at the validator&#x27;s ability and
+roughly doubles generation cost; with online dynamic filtering (Yu et al., 2025), group-based RL discards
+prompts whose rollouts carry no advantage, which filters unsolvable or trivial tasks online, as defined by the
+on-policy distribution.</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Every candidate passes through a host gate that does not involve a model. The host writestask.toml and
+records metadata. Static checks then validate the layout, require every symlink to resolve inside its own subtree,
+reject Dockerfiles whose build context reaches outsideenvironment/ or copies privileged files (instruction,
+rubric, tests, solution), and reject security leakage. Base images must come from an approved public registry,
+and the host resolves eachFROMto a content digest and pins it.
+The host then builds the image and runs two Harbor trials in fresh containers: the reference solution (Oracle)
+must earn the full reward on every metric, and a no-operation agent (NOP) must earn zero on every metric.
+Candidates that fail either trial are rejected.</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Considering public benchmark saturation, and to measure progress on the real-world task distribution of public
+interest, we generated a separate held-out set from Skills inSkillHuband reviewed every task by hand—the
+instruction must be unambiguous, the task must be faithful to its Skill and meaningfully difficult, and the
+programmatic tests must give a well-rounded, unbiased judgment. Tasks that fail to meet these standards are
+dropped. The result isS2EBench, a set of 79 tasks, whose distribution is shown in Figure 3.</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We compare two recipes that share the policy, harness, task subset, reward, and learning rate: GRPO advantages
+under DPPO&#x27;s token-level binary-KL mask (Qi et al., 2026), and Dr. GRPO advantages (Liu et al., 2025) under
+FlashREINFORCE&#x27;s trace-level test (Hu et al., 2026b). Both take the sampling-time probabilities recorded by
+vLLM, and neither uses a KL penalty or entropy bonus. Both recipes consume the same 2.4k randomly sampled
+training tasks for one epoch.
+DPPO.The objective is 𝐿=−
+(︀ ∑︀
+unmasked 𝜌𝑖𝐴𝑖
+)︀
+/𝑁, where 𝐴𝑖 = (𝑟 𝑖−¯𝑟)/(𝜎𝑟 +𝜖) is the group-normalized
+advantage of rollout𝑖, 𝜌=𝑞/𝑝 is the ratio between the current probability𝑞 and the sampling-time probability
+𝑝 of an action token, and𝑁 is the total number of action tokens in the batch. We use the token-level mask
+introduced by DPPO: a token is dropped from the sum whenever its binary KL divergence
+𝐷bin(𝑝‖𝑞) =𝑝log 𝑝𝑞 + (1−𝑝) log </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Skill2Env: Reinforcing Agents with Collective Skills
+exceeds a threshold𝛿 and the update would push𝜌 further in the direction the advantage favors (𝐴 &gt;0, 𝜌 &gt;1
+or 𝐴 &lt;0, 𝜌 &lt;1); since𝑝 is the log-probability vLLM recorded at sampling time, this needs no reference model
+or old-policy forward pass, and it doubles as a guard against training-inference mismatch. Our implementation
+uses 𝐺= 8 rollouts per group, 8 prompts per update, and𝛿= 0.05 , splits a rollout&#x27;s advantage across its
+merged training traces in proportion to action tokens when an episode is segmented, and takes one optimizer
+update per batch of 64 rollouts, with no importance-sampling correction. Groups with zero reward variance
+yield zero advantages; timed-out rollouts are excluded from the policy loss.
+FlashREINFORCE.This recipe changes both components. The advantage follows Dr. GRPO,𝐴𝑖 =𝑟 𝑖−¯𝑟,
+subtracting the group mean </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>without dividing by𝜎𝑟. The loss follows FlashREINFORCE, which moves the
+binary-KL test from the token to the whole trace and averages within each trace before averaging across the
+batch:
+𝐿=− 1𝐵
+𝐵∑︁
+𝑖=1
+𝑚𝑖𝐴𝑖
+𝑇𝑖
+𝑇𝑖∑︁
+𝑡=1
+𝜌𝑖,𝑡, 𝑚 𝑖 =1
+[︁ 1
+𝑇𝑖
+𝑇𝑖∑︁
+𝑡=1
+𝐷bin(𝑝𝑖,𝑡‖𝑞 𝑖,𝑡)≤𝛿
+]︁
+,(2)
+where 𝑇𝑖 is the number of action tokens in trace𝑖 and 𝐵 the number of traces in the batch. A trace whose
+mean binary KL exceeds𝛿 is dropped whole at sequence level, and the per-trace average keeps long failed
+rollouts from outweighing short ones, as they do under normalization by the batch token count𝑁. We use
+𝐺= 16, 16 prompts per update, and𝛿= 10−2.
+Rubric-calibrated reward.In the rubric condition, run with the DPPO recipe, the Polar evaluator additionally
+uses an LLM judge, providing it with trace-level context, a &quot;Constitution&quot; (that penalizes aimless loops, reward
+hacking, and unresponsive answers), and the </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>per-taskrubric.md. The judge returns an integer score𝑠∈[−5,5]
+per trace. The training reward is simply
+𝑟=𝑟 𝑉 +𝜆 𝑠5 , 𝜆= 0.2,(3)
+so the judge moves the programmatic reward𝑟𝑉 ∈[0,1] by at most±0.2. We use GPT-6 Astra with xHigh
+reasoning as the Judge LLM. The full judge prompt template is in Section B.</blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>All evaluations run through Harbor@0.22.0 with the native Pi agent and default configuration. We evaluate
+Terminal-Bench 2.1 (Terminal-Bench Contributors, 2026) andS2EBenchand report pass@1 across 5 trials.
+Exact commands are in Section D for reproduction.</blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 1 reports held-out performance of outcome-only RL on Qwen3.8-27B under both recipes of Section 4.2:
+the DPPO checkpoint after 300 updates and the FlashREINFORCE checkpoint after 150 updates. Both improve
+on every metric. OnS2EBench, pass@1 rises by 4.3 and 7.1 points (all-tests-pass) and mean score by 18.5
+and 21.9 points, respectively. The gain transfers to Terminal-Bench 2.1 by 4.7 and 9.0 points (sharing no task
+above 13-gram Jaccard similarity of 0.8 with the training corpus), moving the 27B model a significant step
+closer to cloud or frontier models of much greater size; onS2EBenchthe FlashREINFORCE checkpoint passes
+GLM-5.3 and Gemini 3.8 Flash (Figure 1). The training set was never tuned toward Terminal-Bench beyond
+the choice of a technical subset, so we read the transfer as a general gain in how the model plans, uses tools,
+and finishes rather than memorization of a task </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Skill2Env: Reinforcing Agents with Collective Skills
+0 50 100 150 200 250 300
+Training step
+0.0
+0.2
+0.4
+0.6
+0.8
+1.0Reward
+(a) Training reward
+DPPO, Outcome + Rubric
+DPPO, Outcome only
+FlashREINFORCE, Outcome only
+0 50 100 150 200 250 300
+Training step
+0.0
+0.2
+0.4
+0.6
+0.8
+1.0Reward
+(b) Reward Decomposition
+Outcome reward (Harbor)
+Rubric reward (LLM judge)
+Figure 5:Reward and its decomposition over 300 steps.(a) Programmatic Harbor outcome reward vs. addi-
+tional rubric calibration with LLM-as-Judge, both trained with DPPO; and the outcome-only FlashREINFORCE
+run with double batch size over the same data. (b) Reward decomposition of the rubric-calibrated run. Vanilla
+rubric calibration appears to slow the growth of the programmatic outcome-only reward.
+Table 1:RL overSkill2Envon Qwen3.8-27B.Pass@1 in percent over five trials per task with the Pi harness;
+S2EBenchalso lists the mean score. </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Outcome RL uses the programmatic reward𝑟𝑉 only; Rubric RL uses the
+calibrated reward of Equation (3).
+Qwen3.8-27B TB 2.1S2EBenchpassS2EBenchscore
+Base 49.4 33.4 56.6
+Outcome RL (DPPO) 54.1 37.7 75.1
+Outcome + Rubric RL (DPPO) 50.1 34.7 63.6
+Outcome RL (FlashREINFORCE)58.4 40.5 78.5</blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The rubric run differs from the DPPO outcome-only run only in the reward, using Equation (3) in place of𝑟𝑉.
+Figure 5(a) compares the total training reward of the two runs, and Figure 5(b) decomposes the rubric run&#x27;s
+reward into its programmatic and judge components.
+Adding the judge does not destabilize training: the DPPO mask rate (0.06%) and gradient norms (0.47 versus
+0.37) stay in the range of the outcome-only run. But the two rewards seem to pull in different directions on
+the training distribution. The rubric run&#x27;s programmatic reward sits between 0.5 and 0.6 for most of training,
+below the outcome-only run, while its judge term stays flat from the first update to the last. The policy gives
+up some test passes for behavior the rubric rewards, and the judge signal shows no trend it could be climbing.
+The held-out numbers in Table 1 follow the same pattern: the rubric checkpoint </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Skill2Env: Reinforcing Agents with Collective Skills
+Table 2:Skill-alignment preference over 200 paired trajectories.Percentage of tasks for which the judge,
+given the sourceSKILL.md as standard practice, prefers the compared checkpoints or rates them as equally
+aligned. The A/B order is randomized.
+Comparison Prefers base Prefers RL Equally aligned
+Base vs. Outcome RL 33.5 54.5 12.0
+Base vs. Outcome + Rubric RL 24.0 73.0 3.0
+Table 3:SFT on GLM-5.3 trajectories.Pass@1 over five trials per task with the Pi harness. SFT checkpoints
+are trained on the assistant tokens of the GLM-5.3 trajectories from Section 3.4.
+Model Training TB 2.1S2EBenchpassS2EBenchscore
+Qwen3.5-4B Base18.7 5.8 24.7
+GLM-5.3 SFT 3.4 0.0 9.8
+Qwen3.8-27B Base49.433.4 56.6
+GLM-5.3 SFT 45.833.9 59.1</blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Benchmark scores say whether a task was finished. The Skills say how it should be done, and the question that
+motivatedSkill2Envis whether RL over Skill-derived environments teaches that second part. We measure it
+directly with a pairwise preference test. We sample 200 tasks fromSkill2Envand roll out one trajectory per
+task from the base Qwen3.8-27B and from each DPPO RL checkpoint (outcome-only and outcome-plus-rubric).
+For each task, a judge model receives the originalSKILL.md of the source Skill together with two anonymized
+trajectories, A and B, and is asked which one follows the Skill description more closely, withequally aligned
+as a third option. We run two comparisons, base versus the outcome-only checkpoint and base versus the
+outcome-plus-rubric checkpoint, randomizing the A/B order, and use the same judge model as in Section 4.2.
+Table 2 shows the outcome. Outcome-only RL </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We fine-tuned both Qwen models on the GLM-5.3 trajectories of Section 3.4, training on assistant tokens
+only with tool observations and user turns masked, at a 128k sequence length. Table 3 reports the result.
+TMax (Ivison et al., 2026) reports that SFT mixtures degrade the already post-trained Qwen3.5, and we
+see the same pattern with a stronger teacher: SFT on Qwen3.8-27B slightly raisedS2EBenchbut lowered
+Terminal-Bench 2.1, and SFT on Qwen3.5-4B collapsed the model&#x27;s reasoning, producing repeated thinking
+and tool-call loops and near-zero scores on both benchmarks.
+Our assumption is that the teacher&#x27;s interleaved-thinking and tool-call style differs from the student&#x27;s own
+post-training, and imitating it overwrites patterns the student relies on without transferring the teacher&#x27;s
+competence. We did not pursue SFT further as a cold start; the RL results above start from the </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Skill2Envturns public Agent Skills into executable RL environments that keep what a Skill carries and a tax-
+onomy does not: the task distribution people actually want automated, and the practitioner&#x27;s criteria for doing it
+well. We release the pipeline, theSkillHubindex, an 8k-task corpus with programmatic tests and Skill-derived
+rubrics spanning 13 domains, andS2EBenchas a hand-verified held-out benchmark. RL over the corpus with
+11</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +298,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

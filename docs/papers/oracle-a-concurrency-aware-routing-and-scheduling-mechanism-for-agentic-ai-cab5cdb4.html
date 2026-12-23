@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Assessment inconclusive</p>
           <h1>ORACLE: A Concurrency-Aware Routing and Scheduling Mechanism for Agentic AI</h1>
           <p class="hero-copy">Ritik Raj, Souvik Kundu, Dheemanth Joshi, Tushar Krishna</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,641 @@
             <p>Modern enterprise agent deployments consist of a heterogeneous pool of large language models (LLMs) having diverse capabilities and cost. Existing model routing strategies optimize the quality-cost trade-off, while providing request-level static decisions. More recent solutions address agentic routing as a program-l...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Assessment inconclusive</h2>
+      <p>The study offers a well-scoped systems contribution addressing KV-cache contention and verification bottlenecks in agentic LLM routing, accompanied by convincing empirical comparisons against established systems like vLLM and ThunderAgent.</p>
+      <p>The authors identify that DISC incurs admission waiting overhead under low-concurrency settings where KV-cache contention is not the bottleneck.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-23T04:51:44.371676+00:00.</p>
+        <p>Coverage: 38460 of 38460 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>ORACLE: A Concurrency-Aware Routing and
+Scheduling Mechanism for Agentic AI
+Ritik Raj ∗, Souvik Kundu †, Dheemanth Joshi ‡, and Tushar Krishna ∗
+∗Georgia Institute of Technology †Intel ‡Texas A&amp;M University
+Abstract—Modern enterprise agent deployments consist of a
+heterogeneous pool of large language models (LLMs) having
+diverse capabilities and cost. Existing model routing strategies
+optimize the quality-cost trade-off, while providing request-level
+staticdecisions. More recent solutions address agentic routing
+as a program-level selection with a serial verifier based router
+feedback loop. However, their policy learning suitable for homo-
+geneous workloads may not generalize to heterogeneous batches
+of agentic tasks (example: coding, general conversational). Ad-
+ditionally, due to the verifier placement in the critical path
+of the loop, serving quality may be affected during </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>multiple
+concurrent requests routing. To mitigate these issues, we present
+ORACLE. It is a concurrency-aware online routing mechanism
+that aligns policy learning with task-type. ORACLE acts as
+atraining-freedrop-in &#x27;feedback loop&#x27; on top of any model-
+selection and verification policy to first classify the task type
+and then dynamically update the selection policy specific to each
+task type as per the verification feedback. Further, we develop a
+delayed feedbackstrategy for concurrent requests that largely
+removes verifier latency from the dispatch critical path. We
+then present a post-routing di spatch sc heduler, namely DISC.
+DISC reserves each task&#x27;s peak KV footprint at admission and
+dispatches to an alternate backend when the reward gain from
+reduced wait exceeds the reward loss from lower accuracy. Exten-
+sive evaluation on SWE-bench, BIRD, and Terminal-Bench 2.0
+agentic tasks </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>shows that ORACLE improves the accuracy–cost
+frontier by up to 7 percentage points, while ORACLE with DISC
+improves program throughput by up to1.8×over state-of-the-
+art scheduling baselines. To facilitate reproducibility and support
+future development, we open-source the code-base of ORACLE
+at https://github.com/ORACLE-org/ORACLE.
+Index Terms—model routing, adaptive verification, delayed
+feedback, post-route scheduling.</blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Modern enterprise agent deployment involves a pool of large
+language model (LLM) choices. For example, Datadog [1]
+reports that over 70% of the organizations use three or more
+models. In such deployments, larger models generally offer
+higher accuracy; however, they are costly and slow. Smaller
+models trade accuracy for lower cost and faster inference.
+Model serving APIs from different vendors may include mod-
+els of similar sizes that provide different accuracy–cost trade-
+offs, with relative performance varying across benchmarks.
+Efficient and effective routing has therefore become an integral
+part of the agent orchestration layer, for optimized serving of
+agentic multi-turn ReAct [2] style tasks. For example, LLM-
+RouterBench [3] reports that routing across heterogeneous
+Corresponding authors: Ritik Raj (ritik.raj@gatech.edu) and Sou-
+vik Kundu (souvikk.kundu@intel.com).
+1.0 1.5 2.0 </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>2.5
+cost per task (¢)
+30
+40
+50accuracy (%)
+9B
+27B
++7 pp
+Bandit + ORACLE
+Bandit
+Regex router
+single model
+Qwen
+pair
+Mistral
+pair
+0
+100
+200
+300
+throughput
+(programs/h)
+1.8×
+1.4×
+vLLM
+ThunderAgent
+ORACLE (with DISC)
+prefix hit rate
+0.0
+0.5
+1.0
+prefix hit rate
+(a) Accuracy vs. cost (b) Dispatch scheduler (DISC)
+Fig. 1. ORACLE comparison with routing and scheduling baselines using
+Qwen3.6-27B (FP8) and Qwen3.5-9B; panel (b) adds Devstral-Small-2-24B
+and Ministral-3-14B. (a) ORACLE adds task-adaptive policy learning to the
+same bandit selector as the baseline and achieves 7 pp higher accuracy at
+matched cost. (b) ORACLE with DISC achieves 1.4–1.8×higher throughput
+than ThunderAgent.
+models can reduce cost by up to 31.7% without sacrificing
+accuracy.
+The majority of routing works such as different variants
+of the semantic router [4], [5], [6] and learned query-level
+routers [7] make </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>model-selection decisions from request fea-
+tures without adapting to execution outcomes. This problem
+escalates in multi-turn agentic use cases, as the router&#x27;s ability
+to select can have a domino effect on both cost and efficacy
+of the agent-harness. We thus argue thatrouting principle
+needs to learn from the execution feedback. A recent work,
+ACRouter [8], is consistent with this principle, incorporat-
+ing execution-grounded feedback into subsequent decisions
+through asequentialcontext–action–feedback (CAF) loop.
+However, this work faces two key challenges. First, failing
+to distinguish task types can impair online learning, as hetero-
+geneous workloads such as enterprise tool use and software
+engineering demand different model capabilities. Second, its
+sequential CAF loop can place verification (Sec. II) on the
+critical path under concurrent request handling.
+Beyond selection </blockquote></details></li><li><strong>Contribution clarity — pages 1–2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>adaptation, heterogeneous routing also
+introduces a systems challenge:load imbalance. Routing de-
+cisions can concentrate requests on one backend (a serving
+instance hosting a particular model) while leaving another
+underutilized. The resulting increase in backend concurrency
+can degrade KV-cache efficiency and throughput: ThunderA-
+gent [9] reports that, even for homogeneous models, scaling
+from 24 to 96 concurrent agentic tasks reduces prefix-cache
+hit rate from roughly 98% to 32% and throughput from about
+220 to 140 steps/min.
+Our Contributions.We present ORACLE, a concurrency-
+arXiv:2607.22465v5  [cs.AI]  21 Dec 2026
+1.0 1.5 2.0 2.5
+Cost per task (¢)
+30
+40
+50
+60Accuracy (%)
+9B
+27B
+−1.1 pp
+No router
+Bandit
+ACRouter
+Regex router
+50
+75
+100
+Throughput
+(%)
+(i) Batch synchronization
+67%
+1 4 12 24 48 96
+Concurrent agentic tasks
+0
+20
+40
+60
+Accuracy
+(%)
+(ii) Independent learners
+100 tasks 800 </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>tasks
+0
+50
+100
+KV in use
+(%)
+GPU A (Qwen 27B)
+GPU B (Qwen 9B)
+0 5 10 15 20 25 30
+time (min)
+0.0
+0.5
+1.0prefix hit 0.00
+64 tasks
+(a) T ask-blind selection (b) Feedback under concurrency (c) Load imbalance
+Fig. 2. Challenges in feedback-aware routing for concurrent agentic workloads. (a) Task-blind routing: no accuracy gain over the no-routing baseline at
+matched cost. (b) Feedback under concurrency on SWE-bench Verified: batch-synchronous dispatch loses throughput and independent per-slot learners lose
+accuracy. (c) Load imbalance under routing of 64 concurrent SWE-bench Verified tasks on two GH200 GPUs.
+aware online routing mechanism that provides atraining-
+free, drop-in feedback loop over existing model-selection and
+verification policies. ORACLE first identifies each task&#x27;s type
+and updates the corresponding selection policy using feedback
+from tasks of that type. At each task&#x27;s </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>first request, ORACLE
+stores the task-type and selected model in a program-ID-
+indexed lookup table; subsequent requests reuse this binding.
+This abstraction decouples ORACLE&#x27;s feedback loop from
+the underlying routing policy (e.g., Agent router, complexity
+router) and verifiers (e.g., LLM-as-a-judge, unit tests), en-
+abling seamless integration.
+Building on this lookup-table abstraction, ORACLE sup-
+ports concurrent heterogeneous tasks through two mecha-
+nisms:task-adaptive policy learninganddelayed feedback.
+Task classification guides policy learning: ORACLE infers
+each task&#x27;s type from its initial request and learns model
+preferences separately for each type using execution feedback.
+With delayed feedback, ORACLE dispatches new tasks using
+the current routing policy without waiting for prior verifica-
+tion. Feedback from completed tasks asynchronously updates
+the corresponding policy </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>for subsequent decisions, removing
+verification from the dispatch critical path.
+We further present DISC, a post-route dispatch scheduler
+that mitigates load imbalance across heterogeneous backends.
+It reserves each task&#x27;s expected peak KV-cache footprint in
+a per-backend ledger, admitting tasks only when capacity
+permits. At task boundaries, DISC selects an alternate backend
+only when the predicted reward gain from reduced admission
+wait exceeds the estimated reward loss from lower accuracy.
+ORACLE includes DISC by default.
+We evaluate ORACLE in Fig. 1. On a heterogeneous
+stream of SWE-bench Verified [10], BIRD [11], and Terminal-
+Bench 2.0 [12], ORACLE&#x27;s task-adaptive bandit policy learn-
+ing achieves up to7 percentage points (pp)higher accuracy
+than task-blind bandit baseline at matched cost (Fig. 1a). With
+DISC, ORACLE achieves1.4–1.8×higher program through-
+put than ThunderAgent on </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>concurrent SWE-bench Verified
+tasks (Fig. 1b).
+II. BACKGROUND ANDRELATEDWORKS
+a) Feedback-aware routing.:Bandit-based routers such
+as MixLLM [13] and PILOT [14] adapt online, but from
+per-query feedback. SWE-Router [15] uses a partial execu-
+tion trajectory to decide whether to continue with a cheaper
+model or restart with a stronger model. ACRouter accumulates
+execution feedback across coding tasks through a sequential
+context–action–feedback loop, using task-dependent verifica-
+tion signals. ORACLE targets concurrent, heterogeneous task
+streams through atraining-freefeedback loop over existing
+model-selection policies. Its delayed feedback strategy incor-
+porates verified outcomes into subsequent routing decisions
+without blocking new task dispatch.
+b) Load-aware routing and scheduling.:ThunderA-
+gent [9] schedules agentic programs using their KV-cache
+footprints and tool-resource </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>lifecycles. Aragog [16] identifies
+workflow configurations predicted to preserve accuracy and
+adapts stage-level model assignments to serving capacity.
+DISC, the post-route scheduler in ORACLE, uses per-backend
+reservations of each task&#x27;s expected peak KV-cache footprint
+to control admission and predict waiting time.
+III. CHALLENGES INROUTINGCONCURRENTAGENTIC
+WORKLOADS
+We examine three challenges in feedback-aware concurrent
+agentic routing: task-blind routing, feedback handling under
+concurrency, and load imbalance across model backends. Our
+routing experiments use a LinUCB learner in the feedback
+loop of a released feedback-aware router [8], with replayed
+outcomes for Qwen3.5-9B and Qwen3.6-27B-FP8. We also
+profile a program KV-aware serving system [9] on two GH200
+GPUs with 64 concurrent SWE-bench Verified tasks.
+A. Task-Blindness Degrades Routing
+Feedback-aware routing uses the </blockquote></details></li><li><strong>Contribution clarity — pages 2–3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>outcomes of completed
+tasks to improve model selection. In our replay (Fig. 2a),
+however, the routing baselines perform similarly to random
+model mixing (&quot;No router&quot;) at matched cost. The benefit of
+additional model spending differs sharply across task types.
+Switching to the larger model yields an accuracy gain of 35.3
+percentage points (pp) per additional cent on BIRD, compared
+with only 2.8 pp on SWE-bench and 4.2 pp on Terminal-
+Bench—an approximately13×difference between BIRD and
+SWE-bench. A spending preference learned from BIRD can
+therefore be inefficient for the other task types. This mismatch
+can limit the benefit of online feedback when task types are
+not distinguished.
+B. Feedback Handling Under Concurrency
+We examine two implementations of concurrent feedback-
+aware routing.Batch-synchronous dispatchuses a shared
+learner but waits for every task in a batch to finish and </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>be
+verified before dispatching the next batch.Independent per-
+slot learnersallow each slot to proceed independently but
+divide the available feedback: withCslots and a fixed total
+task budget, each learner receives approximately1/Cof the
+stream.
+Fig. 2b evaluates both implementations on SWE-bench Ver-
+ified. We measure that batch-synchronous dispatch achieves
+67% of ideal throughput at 96 concurrent tasks. The ideal
+reference starts each slot&#x27;s next task as soon as execution
+finishes, without waiting for verification or other slots. With
+independent learners, increasing concurrency from 1 to 96
+concurrent tasks reduces task success by approximately 32 pp
+for a 100-task stream and 11 pp for an 800-task stream.
+C. Load Imbalance Across Heterogeneous Backends
+Agentic programs reuse most of their input tokens across
+turns and depend on long-lived KV-cache state [17], [18].
+Model-selection </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>decisions can concentrate concurrent tasks on
+one backend without accounting for its available KV-cache
+capacity. The preferred backend may then become memory-
+constrained while another retains spare capacity. Under high
+concurrency, this imbalance can disrupt prefix reuse and
+reduce serving efficiency.
+Fig. 2c shows this imbalance when 64 concurrent SWE-
+bench Verified tasks are routed across Qwen3.6-27B (FP8)
+and Qwen3.5-9B backends without accounting for backend
+load. The 27B backend approaches full KV-cache capacity
+after approximately 6.8 minutes, and its prefix-cache hit rate
+falls to near zero. Meanwhile, the 9B backend reaches at most
+33% KV-cache use and maintains a prefix-cache hit rate of
+roughly 98% while active.
+IV. ORACLE: METHODOLOGY
+To address the challenges described in Sec. III, we present
+ORACLE (Fig. 3), a concurrency-aware online routing mecha-
+nism for </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>heterogeneous agentic workloads. Sec. IV-A formal-
+izes the framework for routing and scheduling. Secs. IV-B1
+and IV-B2 describe its two routing mechanisms: task-adaptive
+policy learning and delayed feedback. Finally, Sec. IV-C
+presents DISC, a post-route dispatch scheduler that mitigates
+load imbalance across heterogeneous model backends.
+A. Routing Abstraction
+We abstract agentic routing using a lookup table that binds
+each program to a task type and a selected model. The
+program serves as the common unit of concurrency, routing,
+and feedback. For an agentic programP ID with identifierID,
+we define the routing abstraction as a tuple:
+R=⟨ID,P,T,M⟩,(1)
+whereM={1, . . . , K}andT={1, . . . , L}index the
+candidate models and task types, respectively.
+At a program&#x27;s first request, ORACLE assigns its unique
+identifierIDand records the bindingP ID ↦→(m, t)for the
+selected modelm∈ Mand </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>task-typet∈ T. Subsequent
+requests fromP ID use the same model, while the assigned
+task-type is used to update the corresponding selection policy
+using execution feedback.
+This abstraction decouples ORACLE&#x27;s feedback loop from
+the underlying routing policy and verifier implementation.
+Tool calls, host-side computation, retrieval, and environment
+interactions remain part of program execution but do not
+receive separate routing-table entries.
+B. Concurrency-Aware Routing Mechanism
+Building on this lookup-table abstraction, ORACLE sup-
+ports online model selection for concurrent heterogeneous
+agentic programs through two mechanisms:task-adaptive pol-
+icy Learninganddelayed feedback.
+1) Task-Adaptive Policy Learning:Different task types
+require different model capabilities. Software engineering and
+enterprise tool use may favor different models. Task-blind
+learning can even under-perform </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the no-router baseline at
+matched cost, as the bandit results in Fig. 2a demonstrate.
+ORACLE therefore infers each program&#x27;s task type from its
+initial request and learns model preferences separately for each
+type using execution feedback.
+Lete ID denote the embedding of the initial request of
+programP ID. For each task typet∈ T, we construct a task-
+type prototypeµ t by averaging the embeddings ofkexemplar
+requests of that type. We select the task type by matching the
+incoming request to these prototypes, as in nearest-prototype
+classification [19]:
+tPID = arg maxt∈T sim
+(︁
+eID, µt
+)︁
+,(2)
+wheret={1, . . . , L}indexes the task types andsimmeasures
+embedding similarity. This selection rule requires labeled ex-
+emplars but no additional model training. A new task type can
+be added by constructing its prototype from the corresponding
+exemplar requests.
+The selected task type is recorded </blockquote></details></li><li><strong>Contribution clarity — pages 3–4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>in the program&#x27;s lookup-
+table entry. Upon completion, the program&#x27;s outcome feedback
+guides subsequent routing decisions for that type. Incorrect
+task classification can associate feedback with the wrong type
+and mislead the learner.
+2) Delayed Feedback:ORACLE combines concurrent pro-
+gram dispatch with online adaptation throughdelayed feed-
+back. When a program finishes execution, ORACLE releases
+its slot for the next program and runs verification asyn-
+chronously. Incoming programs use the current routing policy
+Agent programsP</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>P1 P2 · · ·
+requests carry theID
+Router R=⟨ID,P,T,M⟩
+look-up table
+ID↦→(τ ID , mID )
+bound once, reused
+new
+ID?
+embed
+eID
+task-adaptive
+policy learning
+assign task typeτ ID
+nearest cluster ofe ID
+model selector(m ID )
+bandit, ACRouter,. . .
+one policy stateπ τ
+per task type
+1
+DISC scheduler 3
+reservation ledger
+per model: peak KV of
+every admitted program
+admission
+dispatch to backend B
+to reduce load imbalance
+reserve at start,
+release at end
+M: one model per GPU
+model A backend
+model B backend
+KV
+KV
+Two-level verifierV(off the critical path)
+level 1:runtime rule
+timeout / no output⇒0
+level 2:LLM judge
+graded score in[0,1]
+else
+request
+no
+yes τID
+last request returns:
+slot released, verifier runs
+2
+scorea ID , cost$ ID
+⇒r (α)ID updatesπ τID
+request path scheduler signal 1 task-adaptive policy learning 2 delayed feedback 3 dispatch scheduler
+Fig. 3.Overview of ORACLE.The routing </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>abstractionR=⟨ID,P,T,M⟩binds each program to a task type and model. Task-adaptive policy learning
+( 1 ) selects the task type from the initial request and uses feedback from prior executions of that type to guide model selection. Subsequent requests reuse
+the binding stored in the lookup table. When execution completes, the slot is released and verification runs asynchronously; delayed feedback updates the
+model-selection policy for the program&#x27;s task type ( 2 ). Before execution, DISC ( 3 ) controls admission through per-backend KV-cache reservations and
+selects an alternate backend only when the predicted reward gain from reduced admission wait exceeds the estimated reward loss from lower accuracy.
+for their task type, while verified outcomes update the corre-
+sponding policy as they become available.
+ORACLE uses a two-level verification hierarchy: rule-based
+checks first identify </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>obvious failures and assign a zero success
+score. Otherwise, an LLM-as-a-judge evaluates the program&#x27;s
+outcome, following prior works [20], [21], [8], [22].
+For each completed program, ORACLE computes a reward
+combining its verified success score and execution cost:
+r(α)PID = (1−α)a PID −α ˜︁$PID ,(3)
+whereα∈[0,1]controls the accuracy–cost trade-off,a PID ∈
+[0,1]is the score returned by the verifier, and ˜︁$PID =
+min ($PID /$0,1)is the final program cost normalized by a
+reference cost$ 0 &gt;0and clipped at one.
+Each reward is associated with the program&#x27;s original rout-
+ing context, task type, and selected model through its identifier.
+The shared routing policy for that task type incorporates
+feedback in arrival order, allowing programs to complete and
+be verified in a different order from their dispatch. Once the
+update is complete, ORACLE removes the program&#x27;s lookup-
+table entry.
+C. </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Dispatch Scheduler (DISC)
+Model quality varies across tasks. A router that learns
+such preferences can concentrate tasks on one model, filling
+its backend&#x27;s KV cache while another remains underutilized
+(Fig. 2c). Addressing this imbalance requires coordinating
+model selection with backend capacity. We therefore present
+DISC, a post-route dispatch scheduler that adjusts the backend
+assignment to reduce load imbalance.
+DISC maintains areservation ledgerfor each backend.
+When a programP ID is admitted to modelm, the ledger
+reserves its expected peak KV-cache footprint and releases the
+reservation when execution completes. A program is admitted
+only when sufficient unreserved capacity is available. The
+admission component uses these reservations to forecast the
+waitw m before backendmhas sufficient capacity and exposes
+this forecast to the router at the program boundary.
+Given the routing </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>policy&#x27;s proposed modelm ID and an
+alternativem ′ with a shorter forecast wait, DISC dispatches
+the program tom ′ only when the reward gain from reduced
+admission wait exceeds the estimated reward loss from lower
+accuracy:
+β wmID −w m′
+w0
+&gt;(1−β)
+(︁
+ˆamID −ˆam′
+)︁
+,(4)
+whereβ∈[0,1]controls the accuracy–wait trade-off,ˆa m is
+the routing policy&#x27;s current estimate of modelm&#x27;s accuracy,
+andw 0 &gt;0is a reference wait used for normalization. Eq. 4
+is the expected-reward-maximizing choice under a wait-priced
+reward.
+The dispatch decision is made once per program, before its
+first request, and the final assignment is recorded in the lookup
+table. Subsequent requests use the same backend, preserving
+the binding in Sec. IV-A without splitting the program&#x27;s prefix
+cache across backends.</blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Benchmarks and workflows.We evaluate mini-swe-
+agent [23] on SWE-bench Verified, Terminus-2 on Terminal-
+Bench 2.0 [12], and a SQL agent on BIRD Mini-Dev (SQLite).
+The accuracy–cost evaluation uses 89 tasks from each bench-
+mark, matching the size of Terminal-Bench 2.0; live experi-
+ments use 108 SWE-bench instances. SWE-bench and termi-
+nal tasks have 900 s execution budgets, and the SQL agent
+makes at most 10 tool calls per task. The two-level verifier
+with a Devstral-Small-2-24B judge separates successful from
+failed runs with an average AUROC of 0.87 across the three
+benchmarks [24].
+Models and deployments.We use Qwen3.6-27B (FP8) [25]
+and Qwen3.5-9B [26], one model per GPU across two GH200
+nodes. Additional experiments use a two-H200 node and
+a second pair, Devstral-Small-2-24B [27] and Ministral-3-
+14B [28]. We price input/output tokens at $0.32/$3.20 per
+million for the 27B model </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>and $0.10/$0.15 for the 9B model,
+using DeepInfra reference rates [29].
+Model selectors.We evaluate LinUCB [30] and the released
+memory-based selection rule of ACRouter [8]. LinUCB uses
+exploration coefficientα UCB = 0.6; its task-blind baseline
+learns one policy across the mixed stream. ACRouter organizes
+its memory by complexity tier. To obtain each accuracy–cost
+curve, we vary the trade-off parameterαin Eq. 3 across 11
+values. For each value, we evaluate 100 stream orders. Each
+run includes seven learning passes over one half of the tasks,
+followed by one evaluation pass over the unseen half. We
+swap the training and evaluation halves and average the results
+across both splits and all stream orders.
+1.0 1.5 2.0 2.5
+30
+40
+50accuracy (%)
+0.460.59vs
+area (APGR)
+9B
+27B
+(a) Bandit selector
+−19% cost
+1.0 1.5 2.0 2.5
+0.510.56vs
+area (APGR)
+9B
+27B
+(b) ACRouter selector
+−13% cost
+cost per </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>additional programs. Each
+limit is DISC&#x27;s mean admitted count on that backend while it
+had a queue, from a separate calibration run.
+B. Task-Adaptive Policy Learning Evaluation
+Accuracy–cost trade-off.Fig. 4 compares the bandit selec-
+tor (a) and ACRouter selector (b), each with and without OR-
+ACLE, on held-out tasks. At approximately 41.2% accuracy,
+halfway between the two single-model baselines, ORACLE
+reduces cost per task from 1.80 to 1.45 cents with the bandit
+(19%) and from 1.68 to 1.47 cents with ACRouter (13%).
+Average performance gap recovered (APGR) [32], computed
+here as the area under the normalized accuracy–cost curve,
+increases from 0.46 to 0.59 for the bandit and from 0.51 to
+0.56 for ACRouter.
+Effect of task-adaptive policy learning.ORACLE infers
+each task&#x27;s type from its initial request and learns separately
+from the feedback for each type. This allows the selector </blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>concurrent
+32 64
+0
+500
+1000
+1500output tokens / s
+(a) T oken throughput
+1.5×
+32 64
+0
+100
+200programs / h
+(b) Program throughput
+1.8×
+32 64
+0.0
+0.5
+1.027B prefix hit
+(c) 27B cache reuse
+0.73
+32 64
+0
+5
+10
+15
+20
+25call latency (s)
+(d) Call latency
+1.6×
+32 64
+0
+50
+100
+150programs / h
+(e) Mistral pair
+1.4×
+concurrent agentic tasks concurrent agentic tasks
+ORACLE ThunderAgent static cap regex router (request level) vLLM
+Fig. 6. DISC evaluation on 108 SWE-bench Verified programs on two GH200 GPUs. Panels (a)–(d) use the Qwen pair; panel (e) uses the Mistral pair.
+tasks. Panels (a)–(d) show the Qwen pair on two GH200
+GPUs, averaged over two fixed model-assignment plans. At
+64 concurrent tasks, ORACLE achieves1.8×the program
+throughput and1.5×the output-token throughput of Thun-
+derAgent. Its 27B prefix-cache hit rate remains approximately
+0.93, compared with 0.73 for ThunderAgent, 0.72 for </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>prefix-
+cache hit rate rises from 0.54 to 0.87. DISC&#x27;s program-level
+reservations maintain a hit rate of 0.99 at both concurrency lev-
+els. Panel (e) reports program throughput for the Mistral pair.
+At 64 concurrent tasks, ORACLE achieves 117 programs/h,
+compared with 84 for ThunderAgent, yielding approximately
+1.4×its program throughput.
+Admission overhead.Reservations introduce waiting at
+lower concurrency. At 32 concurrent tasks on the Qwen
+pair, ORACLE incurs approximately two minutes of mean
+admission wait. In the Mistral run at 32 concurrent tasks,
+its throughput is slightly below ThunderAgent&#x27;s (102 vs. 107
+programs/h), although it leads at 64 concurrent tasks. The
+benefits of reservation-based admission are therefore most
+pronounced under higher cache contention.
+E. Ablation Study
+DISC diversion weight.Fig. 7(a) variesβat 64 concurrent
+tasks on three 324-task learned-selector </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>streams. Resolved
+tasks must succeed within the 900 s budget. With admission
+only (β= 0), ORACLE resolves 61.4% of tasks at 163
+programs/h.β= 0.2/0.3give 55.1/50.6% resolved at 210/243
+programs/h. At our defaultβ= 0.5, backend reassignment
+80 160 240
+programs / h
+10
+20
+30
+40
+50
+60resolved (%)
+β = 0
+0.2
+0.3
+0.5
+regex router
+ACRouter (batch sync)
+ACRouter
+(independent)
+0
+50
+100
+programs / h 1.9×
+16 24 32
+concurrent agentic tasks
+40
+60
+resolved (%)
+(a) Resolved tasks vs. throughput (b) Mistral, 2×H200
+ORACLE (with delayed feedback)
+ORACLE (batch sync)
+ORACLE (independent learners)
+Fig. 7. Ablations on SWE-bench Verified. (a) Qwen pair on two GH200
+GPUs, three 324-task streams. (b) Mistral pair on two H200 GPUs using
+β= 0.
+increases throughput to 259 programs/h, with 52.1% resolved.
+ACRouter&#x27;s independent and batch-synchronous configura-
+tions achieve 153 and 63 programs/h, with 34.9% and </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +707,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

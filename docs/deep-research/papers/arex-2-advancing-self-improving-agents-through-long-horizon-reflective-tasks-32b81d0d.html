@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../../index.html">Research feed</a> <a href="../../most-cited.html">Most cited</a> <a href="../../trending.html">Trending AI &amp; LLM</a> <a href="../../leaderboard.html">Popularity leaderboard</a> <a href="../../coverage.html">Coverage</a> <a href="../../archive.html">Archive</a> <a href="../../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>AREX-2: Advancing Self-Improving Agents through Long-Horizon Reflective Tasks</h1>
           <p class="hero-copy">Hongjin Qian, Chaofan Li, Kun Luo, Wenqing Wei, Jianlyu Chen, Shuqi Lu, Yuyang Hu, Hongwang Xiao, Hui Wang, Chaozhuo Li, Qiwei Ye, Zhicheng Dou, Defu Lian, Zheng Liu</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,301 @@
             <p>We present AREX-2, an effort to advance the self-improving capability of LLM agents, which we define as the ability to iteratively refine a solution at test time. This ability rests on two complementary capabilities: reflection, which produces a solution better than the current one, and long-horizon execution, which...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The study articulates a clear conceptual framework, well-specified data synthesis and training pipelines, and thorough empirical validation across standardized third-party benchmarks with extensive comparative baselines and ablations.</p>
+      <p>The manuscript acknowledges persistent performance gaps relative to leading frontier models on BrowseComp and HLE, as well as dependence on context skills for peak performance on complex ML engineering workflows.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-23T04:39:11.595589+00:00.</p>
+        <p>Coverage: 37522 of 37522 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>AREX-2: Advancing Self-Improving Agents
+through Long-Horizon Reflective Tasks
+AREX Team
+Beijing Academy of Artificial Intelligence (BAAI)
+We presentAREX-2, an effort to advance the self-improving capability of LLM agents, which we define
+as the ability to iteratively refine a solution at test time. This ability rests on two complementary
+capabilities:reflection, which produces a solution better than the current one, andlong-horizon
+execution, which keeps the iteration effective over many rounds. We hypothesize that both capabilities
+are domain-agnostic, and can therefore be learned in scenarios that are well suited for supervision. Ac-
+cordingly, we synthesize long-horizon improvement trajectories from machine learning and algorithmic
+programming tasks, two domains that offer verifiable feedback and reward sustained iteration. Trained
+on this data, our agent, built on Qwen3.8-27B, </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>achieves strong results on MLE-bench Lite (81.8) and
+Frontier-CS (70.7), transfers to deep research with 84.0 on BrowseComp, 52.6 on HLE, 92.2 on GAIA,
+and 93.8 on DeepSearchQA, and keeps improving as its budget of rounds grows. These results show
+that long-horizon reflective data is an effective route toward self-improving agents.
+Homepage:https://github.com/VectorSpaceLab/AREX
+Models:https://huggingface.co/collections/BAAI/arex
+✉Correspondence:chienqhj@gmail.com, zhengliu1026@gmail.com
+AREX-2 benchmark results AREX-2 Closed Open
+BrowseComp
+AREX-2 84.0
+DeepSeek-Pro 83.4
+GPT-5.6 Luna 83.3
+AREX (122B) 82.5
+Iris-mini 82.2
+XYZ-Aquila-mini 78.8
+BigBang-v1 76.5
+HLE
+AREX-2 52.6
+AREX (122B) 52.4
+Iris-mini 52.3
+GPT-5.5 52.2
+BigBang-v1 50.3
+DeepSeek-Pro 48.2
+DeepSeek-Flash 45.1
+Frontier-CS
+GPT-5.6 Sol 76.4
+AREX-2 70.7
+Gemini-3.1-Pro 68.9
+Qwen3.7-Max 61.9
+Kimi-K2.7-Code 54.7
+GLM-5.3-Flash </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Parameters
+30
+40
+50
+60
+70
+80
+90
+MLE Score (%)
+(c) MLE Benchmark
+AREX-2 (81.8%)
+4B 8B 35B 100B 284B 1T 2.8T 10T
+Model Parameters
+20
+30
+40
+50
+60
+70
+80
+Frontier-CS Score (%)
+(d) Frontier-CS Benchmark
+AREX-2 (70.7%)
+Figure 2Model size versus performance on four benchmarks. AREX-2 (27B) matches or exceeds much larger models.
+asked mainly to produce one attempt at a time. This paper asks how to move the loop inside the model, and
+definesself-improvementaccordingly: the ability of an agent, given more rounds on a task, to turn them into
+a better solution by its own judgment of what to change. Self-improvement in this sense is test-time scaling
+within a single task: the more rounds the agent spends, the better its solution should become.
+Whether more rounds help depends on two capabilities.Reflectionis producing, from the current solution
+and what the feedback says about it, a better </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>one.Long-horizon executionis sustaining this process across
+rounds, retaining useful findings and recovering from setbacks. Letst be the best score the agent has reached
+after t rounds and rt = E[st −s t−1]the expected gain of roundt. From a fixed initial scores0 and a budget
+of T rounds, the expected total improvement is
+E[sT ]−s 0 =
+T∑︂
+t=1
+rt.(1)
+Let T ∗ ≤T be the number of rounds in whichrt remains non-negligible, and ¯rthe mean gain over those
+rounds, so that the total improvement is approximately¯r T∗. Reflection determines ¯r, how much a productive
+round is worth; long-horizon execution determinesT ∗, how many rounds stay productive before the agent
+stalls. The two capabilities are therefore complementary: when¯ris small, further rounds add little; when
+T ∗ is short, even sharp reflection has limited cumulative effect, and a larger budget helps only up toT ∗. A
+self-improving </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>solutions that pass immediately are the easiest to collect, long processes of
+improvement are the first to be lost. As a result, trajectories in which an agent works on one problem for hours,
+measuring and revising until it ends far above where it began, are almost absent from training data. Such
+trajectories have to be constructed, which raises two questions: in which domains to construct them, and how.
+For the first question, we start from a hypothesis:long-horizon reflection is a meta-skill that is not tied to any one
+domain.Judging where a solution falls short, deciding what to change, and continuing after a failed round are
+the same acts whether the solution is a training pipeline, a program, or a research report. If the hypothesis
+holds, the training domain need not resemble the target domain. It should instead be chosen for how well
+it allows the meta-skill to be supervised, and </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>what is learned there should transfer to other domains. By
+this criterion we choose two domains, machine learning engineering and algorithmic programming, for three
+reasons. First, their feedback is unambiguous: a validation score or a judge&#x27;s verdict shows directly whether
+a revision helped. Second, they leave room for sustained improvement: a solution can keep getting better
+over many rounds, from a baseline to a tuned ensemble or from a brute-force program to a near-optimal
+one, so long trajectories are rewarded (Chan et al., 2025; Mang et al., 2025). Third, their source material
+is abundant: GitHub and online judges offer a large supply of problems, code, and tests. Together, these
+properties make the two domains well suited to supervising self-improvement.
+For the second question, we construct the data in three steps. First, a teacher model turns source material
+from GitHub and </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>online judges into executable environments, each consisting of a task and a scoring function.
+Second, an agent works on each task over many rounds, revising its solution according to the feedback it
+receives. Third, we select trajectories as a whole: a trajectory is kept if its final score is high and its process
+satisfies the task&#x27;s requirements, and no individual round is required to succeed. This choice is deliberate.
+A trajectory selected by its final outcome still contains failed runs, regressions, and abandoned approaches,
+which filtering at the level of individual steps would remove. Keeping them teaches the model to continue
+iterating after a setback. Removing them would leave the model with only examples in which every step
+succeeded, and with nothing to learn from when a round fails.
+We trainAREX-2from Qwen3.8-27B (Qwen Team, 2026) on this data, together with the deep-research </blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We build environments from two kinds of source: GitHub repositories, which supply machine learning tasks,
+and online judges, which supply algorithmic programming tasks. A source is not yet an environment. A
+repository has code, data, and a way of measuring a model, but it does not state a task. A judge problem
+4
+has a statement and tests, but it has no sandbox in which an agent can iterate. A teacher model therefore
+turns each source into an environment( σ, S).
+For a repository, the teacher reads the code and identifies the metric the repository measures. It then writes a
+task that asks the agent to improve this metric, a scoring script that computes the metric on a held-out split
+the agent cannot access, and a sandbox with the repository installed and its data in place. For a judge problem,
+the task is the problem statement, the sandbox contains a compiler and the sample cases, andS is </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the score
+assigned by the hidden tests. Wherever the judge allows it, this score is graded, not binary: for example, the
+fraction of tests passed, or the quality of a heuristic solution relative to the best known one. A graded score
+makes each round informative, whereas a binary verdict says only that the agent has not succeeded.
+An environment is admitted if it satisfies two conditions, both checked by execution. First, the reference
+solution that comes with the source, which is the repository&#x27;s own model or the judge&#x27;s accepted submission,
+must run underS and obtain a score. This shows that the environment works. Second, a simple baseline,
+which is the repository as found or a straightforward first program, must score well below the reference. This
+shows that the environment leaves room for improvement. Environments that fail the second condition are
+dropped, because they cannot </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>A trajectory is produced by running a teacher agent in an environment, under three conditions designed
+to elicit long-horizon reflection.
+More rounds.The agent is given a budget of rounds and wall-clock time far larger than a single attempt
+needs, on the order of hours and hundreds of tool calls per task, and it is told what the budget is. Knowing
+the budget changes how the agent works. It can establish a baseline first, use early rounds to measure, and
+use later rounds for the revisions that the measurements suggest, instead of submitting its best guess at
+once. The trajectory thus demonstrates how to turn a larger round budget into cumulative improvement,
+and the round budget is the same resource that we scale at test time.
+Operational knowledge.To improve a solution, the agent has to know how the environment works:
+which API the repository exposes, what its data loader expects, which </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Trajectory selection.A trajectory is kept or discarded as a whole, according to two conditions. First, its
+final score must be high: the best submission must reach a threshold set relative to the reference, so that
+the trajectory demonstrates a real improvement. Second, its process must satisfy the task&#x27;s requirements:
+the transcript follows the user-assistant-tool format, every tool call has an observation, the run terminates
+in a well-formed state, and the agent has not violated the rules of the task, for example by reconstructing
+answers from the held-out split or exposing credentials. We place no condition on individual rounds. A
+kept trajectory may therefore contain failed runs, regressions, and abandoned approaches. We keep them
+deliberately, because they show the model how to continue after a setback.
+Supervision within a trajectory.The whole trajectory is kept as context, and </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the loss is applied to
+the decisions that move the solution forward. We group the agent&#x27;s outputs into steps, where a step is
+one decision together with the actions issued before the next observation. Failed attempts and regressions
+stay in the context, so that the model sees the state from which it has to recover. The loss is applied to
+the decisions that follow them and make progress: diagnosing the failure, repairing it, changing strategy,
+running the next experiment, and submitting an improved solution.
+Steps that make no progress receive no loss. These include repeated polling, calls that return no new
+observation, and near-duplicate turns. System messages, environment reports, and retrieved documents also
+receive no loss, since they condition the model but are not outputs to imitate. The model thus learns how to
+respond to a failure and turn it into a later improvement, while the </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>failure itself stays in the context.
+Data and model.We combine the selected trajectories with the deep-research data of theAREXrecipe (Lu
+et al., 2026), which we leave unchanged, and fine-tune Qwen3.8-27B (Qwen Team, 2026) on the mixture to
+obtain AREX-2. The new trajectories are the only difference from the previous recipe. The cross-domain
+results in Section 3 can therefore be read as transfer: any gain of AREX-2 on deep research over models
+trained with the previous recipe does not come from new deep-research data.</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Benchmarks.We evaluate AREX-2 on six benchmarks covering four capabilities: algorithmic programming,
+machine learning engineering, deep research, and general agentic reasoning.Frontier-CS(Mang et al., 2025)
+evaluates algorithmic programming on open-ended problems with graded scores, where an agent improves its
+solution through repeated implementation, testing, and submission.MLE-bench Lite(Chan et al., 2025) (MLE-
+Lite for short) measures machine learning engineering capabilities, where agents must complete end-to-end ML
+workflows involving data analysis, experimentation, implementation, and model evaluation. For deep research
+and agentic reasoning, we includeBrowseComp(Wei et al., 2025),HLE(Phan et al., 2025),GAIA(Mialon
+et al., 2023), andDeepSearchQA(Gupta et al., 2026). These benchmarks cover deep research, tool-augmented
+reasoning, information gathering, and multi-step task </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>completion. Following standard evaluation protocols,
+we report F1 forDeepSearchQA, Any Medal forMLE-Lite, and accuracy for the remaining benchmarks. Any
+Medal is the percentage of competitions in which the agent earns a medal, averaged over three seeds.
+Evaluation protocols.For non-coding benchmarks, we follow the evaluation protocol ofAREX(Lu et al.,
+2026), setting the maximum number of inner turns to 300 and the overall maximum number of turns to
+1500. For coding-related evaluations, we adopt the official agent-based evaluation settings of each benchmark.
+Specifically,Frontier-CSis evaluated under the Agent Track with a maximum execution budget of 5 hours per
+task, whileMLE-Litefollows the OpenMLE evaluation protocol (Yang et al., 2026) with a maximum budget of
+6</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Model Size Frontier-CS MLE-Lite
+Closed-Weight Models
+GPT-5.6 Sol – 76.4 72.7
+Claude Opus 4.8 – 74.5 63.6
+GPT-5.5 – 72.1 68.2
+Gemini-3.1-Pro – 68.9 –
+Qwen3.7-Max – 61.9 –
+Open-Weight Models
+Kimi-K3 2.8T – 72.7
+Naive-N0.5-Flash 309B – 73.7
+DeepSeek-V4-Pro 1.6T 44.7 ∗ 54.5
+DeepSeek-V4-Flash 284B 39.1 ∗ 51.5
+Kimi-K2.7-Code 1T 54.7 ∗ –
+GLM-5.3-Flash 320B 50.4 ∗ –
+Kimi-K2.6 1T 46.9 66.7
+Frontis-MA1-35B 35B – 71.2
+BigBang-V1 35B – 59.1
+Qwen3.6-35B-A3B 35B 23.4 ∗ 39.4
+AREX-2 27B 70.7 81.8
+Table 1Comparison on coding and machine learning engineering benchmarks. Model size refers to the total number
+of parameters. Frontier-CS results are reported on the 188-task Agent Track.∗ denotes results reproduced by us.
+MLE-Lite results are reproduced and reported by OpenMLE. MLE-Lite reports Any Medal (mean over three seeds) on
+MLE-bench Lite. AREX-2 is evaluated on MLE-Lite with skills in its context </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Learning to solve verifiable tasks.Table 1 evaluates performance in the domains used to construct the
+new training trajectories. AREX-2 reaches an Any Medal rate of 81.8 on MLE-bench Lite, the highest score
+in the table: 8.1 points above the strongest baseline, Naive-N0.5-Flash, and 9.1 points above the strongest
+closed-weight baseline, GPT-5.6 Sol. On Frontier-CS, it achieves 70.7, exceeding the strongest reported
+open-weight baseline by 16.0 points and placing within 5.7 points of the strongest closed-weight system. At
+27B parameters, AREX-2 therefore combines leading performance on machine learning engineering with
+competitive performance on algorithmic programming among the systems compared here.
+Extending capabilities without new research data.Table 2 evaluates cross-domain transfer: no newly
+constructed trajectory is a search task, while the deep-research training data remains </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>unchanged from the
+previousAREXrecipe. AREX-2 obtains 84.0 on BrowseComp, 52.6 on text-only HLE, 92.2 on GAIA,
+and 93.8 on DeepSearchQA. It leads the reported models with at most 40B parameters on BrowseComp,
+text-only HLE, and DeepSearchQA; on GAIA, it ranks behind XYZ-Aquila-mini and Agents-A1 but above the
+remaining small models with reported results. Its performance is also competitive with substantially larger
+systems: it exceeds DeepSeek-V4-Pro and Kimi-K2.6 on BrowseComp and ranks third on DeepSearchQA
+among the models in the table. Most importantly, AREX-2 surpasses both models trained with the previous
+recipe,AREX(4B) andAREX(122B), on all four benchmarks.
+Overall.AREX-2 combines strong performance in machine learning engineering and algorithmic program-
+ming with substantial gains in deep research over the previousAREXmodels, although it uses the same
+deep-research training </blockquote></details></li><li><strong>Contribution clarity — pages 8–9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Setup.We use the 188 problems of the Frontier-CS Agent Track, with a budget of five hours per problem,
+measured from the start of the agent session. The agent works on each problem in rounds. In a round, it
+8
+10 min 30 min 1 h 2 h 3 h 4 h 5 h
+Elapsed time (log scale)
+0
+15
+30
+45
+60
+75
+Mean best-so-far score
+AREX-2
+DeepSeek-V4-Pro
+Kimi-K2.7-Code
+DeepSeek-V4-Flash
+GLM-5.3-Flash
+Qwen3.8-27b
+Figure 4Test-time scaling for agentic coding tasks. Mean
+best-so-far score across 188 Frontier-CS Agent Track prob-
+lems. Elapsed time starts at each task&#x27;s agent session.
+50 100 150 200 250 300 350
+T urns
+60
+65
+70
+75
+80
+85
+90
+Accuracy (%)
+82.5%84.0%</blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>AREX (122B) AREX-2 (27B)
+Figure 5Test-time scaling for capability transfer on
+BrowseComp, showing accuracy versus average turns with
+no correctness feedback provided during evaluation.
+implements or revises a solution, compiles it, runs the provided sample cases, and writes additional randomized
+and edge-case tests of its own. It then submits the solution and receives a score with evaluation feedback,
+which it uses to decide what to change in the next round. AREX-2 runs with our optimized harness. Figure 4
+reports the mean best-so-far score over time.
+Results.AREX-2 improves throughout the five hours. It does not start with the highest score, but it
+takes the lead as the budget grows, reaching 54.4 after one hour, 65.9 after two hours, and 70.7 after five
+hours. In contrast, DeepSeek-V4-Pro stops improving at 44.7 after two hours, and DeepSeek-V4-Flash at 39.1
+after three hours. For </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Setup.We use BrowseComp, a deep-research benchmark for which no new trajectories were added in
+training. Unlike in the previous setting, the agent receives no score during a run, so it never learns whether
+its current answer is correct. AREX-2 follows a recursive research process with two loops. The inner loop
+gathers evidence and produces a provisional answer. The outer loop decides whether to accept the answer,
+refine it, or restart, based on the model&#x27;s own confidence and the state of the trajectory. We vary the budget,
+measured as the average number of turns per question, where a turn is one LLM call, and report accuracy in
+Figure 5. For comparison, we runAREX(122B), trained with the previous recipe, under the same process.
+Results.The accuracy of AREX-2 rises steadily with the budget, from 64.8 at 47 turns to 84.0 at 143 turns,
+with diminishing returns as the budget </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>grows.AREX(122B) also improves with more turns, but far less
+efficiently. At a similar budget of about 140 turns, AREX-2 is more than 12 points ahead. It also exceeds
+the final accuracy ofAREXwith less than half of the turns, and its gain per turn is about three times as
+large. AREX-2 achieves this with 27B parameters, less than a quarter of the size ofAREX.
+What it verifies.AREX-2 can improve its answer without an external correctness signal. The gains come
+from the model continuing to search, reassess, and refine by its own judgment, and not from correcting
+an answer after being told that it was wrong. Its gain per turn is also about three times that ofAREX,
+9</blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Setup.We measure how much each part of our approach contributes, in five stages that are all evaluated on
+MLE-bench Lite (Figure 6). The stages vary three factors: the model, the skills in its context, and the number
+of rounds. Stages M0 to M2 use the base model, Qwen3.8-27B. M0 has no skills, M1 adds general skills, and
+M2 adds task-specific skills and more rounds. Stages M3 and M4 use the trained model, AREX-2, with the
+same skills as M2. M3 uses the same number of rounds as M0 and M1, and M4 uses the same number as M2.
+General skills are prepared in advance from machine learning repositories and common practices. Task-specific
+skills are built by searching for information related to a task, and material about the task itself is excluded.
+Results.The base model scores 28.8. General skills raise the score to 41.2, and task-specific skills with
+more rounds raise it to 68.2. With the </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>same skills, AREX-2 reaches 75.8 with the base number of rounds
+and 81.8 with more rounds.
+What it verifies.The ablation supports three observations. First, operational knowledge matters: skills
+and more rounds raise the base model from 28.8 to 68.2 without any training. Second, training adds to
+what skills provide. M2 and M4 have the same skills and the same number of rounds and differ only in the
+model, and AREX-2 exceeds the base model by 13.6 points. AREX-2 is ahead even with fewer rounds: M3
+exceeds M2 by 7.6 points. Third, the trained model turns more rounds into further improvement, gaining
+6.0 points from M3 to M4, which is consistent with the scaling results above.</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +367,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

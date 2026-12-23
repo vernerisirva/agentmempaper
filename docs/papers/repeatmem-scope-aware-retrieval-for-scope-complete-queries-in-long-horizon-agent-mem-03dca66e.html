@@ -1,0 +1,602 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RepeatMem: Scope-Aware Retrieval for Scope-Complete Queries in Long-Horizon Agent Memory</title>
+  <meta name="description" content="Daily Paper Scout briefing for agentic memory, deep research agents, and memory mechanisms.">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <main class="page" id="main-content">
+
+        <header class="archive-hero paper-detail-hero">
+          <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
+          <h1>RepeatMem: Scope-Aware Retrieval for Scope-Complete Queries in Long-Horizon Agent Memory</h1>
+          <p class="hero-copy">Seonho An, Min-Soo Kim</p>
+          <div class="paper-detail-actions">
+            <a class="paper-link" href="https://arxiv.org/abs/2612.34253v1">Open paper</a>
+            <a class="paper-detail-link" href="repeatmem-scope-aware-retrieval-for-scope-complete-queries-in-long-horizon-agent-mem-03dca66e.json">Download paper JSON</a>
+          </div>
+        </header>
+        <section class="paper-detail-layout">
+          <section class="detail-panel">
+            <p class="section-kicker">Authors</p>
+            <p>Seonho An, Min-Soo Kim</p>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Publication/date metadata</p>
+            <dl class="detail-metadata">
+              <div><dt>Display date</dt><dd>Published 2026-12-21</dd></div>
+              <div><dt>Publication date</dt><dd>2026-12-21</dd></div>
+              <div><dt>Publication year</dt><dd>2026</dd></div>
+              <div><dt>Publication date source</dt><dd>huggingface</dd></div>
+              <div><dt>Publication date precision</dt><dd>day</dd></div>
+              <div><dt>Publication date confidence</dt><dd>medium</dd></div>
+            </dl>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Sources</p>
+            <ul><li>Hugging Face Daily Papers</li><li>arXiv</li></ul>
+            <div class="secondary-links"><a href="https://arxiv.org/abs/2612.34253">arXiv</a></div>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Why included</p>
+            <p>Research topics: Agentic AI, Agentic memory</p>
+          </section>
+
+          <section class="detail-panel wide">
+            <p class="section-kicker">Abstract / summary</p>
+            <p>Long-horizon LLM agents increasingly rely on external memory, yet scope-complete queries remain challenging because omitting evidence within a query-defined scope can change the valid answer. Existing approaches face a coverage--cost trade-off: full-scan retrieval avoids candidate omission but must repeatedly scan t...</p>
+          </section>
+          <section class="detail-panel wide quality-detail-panel">
+      <h2>Passed AI screen</h2>
+      <p>The paper tackles a well-defined retrieval failure mode in long-context agent memory with a sound algorithmic formulation and comprehensive empirical benchmarking against standard baselines.</p>
+      <p>The authors clearly acknowledge limitations, including the restriction of the query grammar to Boolean logic without temporal, ordering, or numerical relational predicates, as well as potential non-monotonic displacement of native evidence during rank fusion.</p>
+      <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
+      <details><summary>Quality evidence and provenance</summary>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-23T04:37:35.194590+00:00.</p>
+        <p>Coverage: 55735 of 55735 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Long-horizon LLM agents increasingly rely on
+external memory, yetscope-complete queries
+remain challenging because omitting evidence
+within a query-defined scope can change
+the valid answer. Existing approaches face
+a coverage–cost trade-off: full-scan retrieval
+avoids candidate omission but must repeat-
+edly scan the entire interaction history, whereas
+cascading retrieval reduces cost but risks ir-
+reversibly excluding relevant evidence. Itera-
+tive retrieval also cannot reliably detect omis-
+sions when the retrieved context provides no
+indication that relevant evidence is missing.
+We introduceRepeatMem, an attachable re-
+trieval module that materializes reusable, query-
+independent key-to-session access paths as ses-
+sions arrive. At inference time, RepeatMem
+generates a Boolean selection program based
+on the given query, derives scope conditions,
+expands candidates from constituent </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>are
+queries that require complete recall of all relevant
+information within aquery-defined scope, as com-
+monly encountered in aggregation and knowledge
+updates. In long-horizon agent settings, where new
+observations continuously arrive insessions, the ev-
+idence required by a query can be scattered across
+many sessions. Resolving them thus demands com-
+plete session-level recall.
+However, achieving such completeness creates
+two fundamental challenges for memory retrieval:
+(C1)omitting even a single relevant piece of infor-
+mation can lead to an incorrect answer, and (C2)
+the retrieved content alone cannot logically reveal
+whether additional relevant information has been
+omitted.Figure 1 illustrates both challenges: re-
+trieving sessions s1 and s2 while missing s4 yields
+an incorrect answer (i.e., C1), yet s1, s2 provide no
+evidence that sessions 4 was omitted (i.e., C2).
+Existing </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>necessary.
+This motivates a third design point:materializing
+reusable access paths for scope resolution before
+the query arrives. Instead of repeatedly scanning
+the full interaction history at query time, the system
+can analyze incoming sessions once and construct
+reusable access paths over recurring scope anchors,
+such as entities. At query time, the query-defined
+scope can then be resolved over these materialized
+access paths, providing an explicit scope signal
+without revisiting all sessions.
+Based on this idea, we proposeRepeatMem,
+an attachable module for cost-efficient SCQ re-
+trieval. RepeatMem maintains amaterialized scope
+index It and operates in two stages: (1)memory up-
+date, which constructs It, and (2)memory retrieval,
+which resolves the query-defined scope over It.
+Here, It maps scope anchors as keys to their cor-
+responding sessions. During memory update, Re-
+peatMem </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>extracts keys from each observed session
+si and stores key–session relationships in It. For
+example, in Figure 1 (c), RepeatMem extracts the
+keys {Exp,PB} from s5 and adds s5 to both entries.
+During memory retrieval, an LLM first com-
+piles the natural language query into Python-like
+code expressing the target scope constraints. Re-
+peatMem then parses this code via anabstract
+syntax tree(AST) into a Boolean selection pro-
+gram (Schütze et al., 2008) and evaluates it over
+It to rank candidate sessions by how closely they
+satisfy the program. For example, in Figure 1, be-
+cause the natural language query requires sessions
+matching both Exp and PA but not PB, the LLM
+compiles the query into key(Exp) and key(PA)
+and not key(PB) , and RepeatMem ranks s1, s4,
+and s2 from the index It. Finally, RepeatMem uses
+this scope-aware ranking to denoise the existing
+agent memory method&#x27;s </blockquote></details></li><li><strong>Contribution clarity — pages 2–3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>scope-independent results.
+We evaluate the retrieval process of RepeatMem
+across three agent memory benchmarks, Long-
+MemEval, BEAM and MemBench (Wu et al., 2025;
+Tavakoli et al., 2026; Tan et al., 2025) using three
+state-of-the-art agent memory systems, Mem0, A-
+Mem and LightMem (Chhikara et al., 2025; Xu
+et al., 2025; Fang et al., 2026). Across all nine
+benchmark–baseline combinations, augmenting the
+native system with RepeatMem consistently im-
+2
+proves both Recall@10 and nDCG@10. More im-
+portantly, the proportion of queries for whichall
+evidence sessions required to answer the query
+are retrievedincreases by 2.0–62.2 points in eight
+of the nine settings. These results show that Re-
+peatMem can effectively recover missing evidence
+in challenging settings where explicit information
+distributed across multiple sessions must be collec-
+tively retrieved and reconciled.</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Given observed sessions St ={s 1,· · ·, st} and a
+query q, let (q, St)⊢a denote that a is theunique
+valid answerto q over St. Let Sq ⊆S t denote the
+set of oracle sessions for a given q. We define a
+scope-complete query as follows:
+Definition 1 (Scope-Complete Query) A query q
+is ascope-complete queryon St iffthere exists a
+proper subsetS sub ⊊S q such that
+(q, Sq)⊢a,(q, S sub)⊢b, a̸=b
+That is, omitting sessions within the query-
+defined scope can result in a different valid an-
+swer. Typical examples of SCQs include aggrega-
+tion queries, such as the query in Figure 1, and
+knowledge-update queries (Maharana et al., 2024;
+Wu et al., 2025; Tavakoli et al., 2026; Tan et al.,
+2025). To distinguish retrieved sessions from ora-
+cle sessions, let ˆSq denote an AML&#x27;sestimate(i.e.,
+the retrieved session set) of Sq for a given query q.
+Our goal is to cost-efficiently retrieve ˆSq as close </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>RepeatMem aims to retrieve complete evidence for
+SCQs without scanning St at query time. To this
+end, RepeatMem shifts scope resolutionfrom query
+time to write time: it analyzes each session once as
+it arrives and materializes access paths, over which
+query-defined scopes are resolved. RepeatMem at-
+taches to an existing AML without modifying Mt,
+through two operations: (1)Memory Update(§3.1),
+which builds a materialized scope index It, and (2)
+Memory Retrieval(§3.2), which resolves the scope
+ofqoverI t and fuses it with ˆSq.</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>RepeatMem builds It by mapping each key e to
+itsposting list L(e), the sessions containing e.
+Each posting list serves as an access path: dur-
+ing retrieval, the query-defined scope is expressed
+as a composition of set operations over posting
+lists (§3.2). Thus, a session is reachable by any
+query referencing one of its keys, regardless of its
+similarity rank.
+Specifically, given a newly observed sessionst
+and the previous index It−1, a key generator G(st)
+extracts short phrases that may serve as retrieval
+anchors, including named entities, projects, objects,
+actions, preferences, dates, and technical concepts.
+RepeatMem then updates the corresponding ses-
+sion lists with st to produce It. Algorithm 1 sum-
+marizes this process.
+RepeatMem processes each session once on ar-
+rival, so constructing It grows linearly with the
+number of sessions. Because it depends only on st
+andI t−1, it </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>In this step, RepeatMem represents the scope of
+q as aBoolean selection program πq: a Boolean
+formula over index keys whose value is a set of
+sessions, computed by set operations over post-
+ing lists. Thus, every indexed session within the
+scope is reachable, including sessions that a cas-
+cading method might miss (e.g., s4 in Figure 1 (c)).
+LLMCompile(q,I t) generates πq by examining
+all keys in It. The abstract grammar of πq is de-
+fined as follows:
+π:= key(e)|π∧π|π∨π| ¬π| ∅(1)
+The operators ∧, ∨, and ¬ represent conjunction,
+disjunction, and negation, respectively. For exam-
+ple, πq = key(PA)∨key(PB) selects sessions that
+contain at least one of the keysPAandPB.
+Query Compilation and AST ParsingTo fa-
+cilitate code generation by the LLM and en-
+sure conformance to the grammar in Eq. 1,
+LLMCompile(q,I t) first generates a Python-like
+expression using a restricted surface syntax. </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>In this step, RepeatMem uses the Boolean selec-
+tion program πq to retrieve ˆSrep, sessions relevant
+to the query-defined scope. Specifically, posting
+inference consists of two stages. First,Solving πq
+identifies the conditions under which πq is satisfied
+and retrieves candidate sessions through the cor-
+responding posting lists. Second,Logic Ranking
+ranks these candidates by theirlogical distanceto
+the nearest satisfying condition, retaining partial
+matches since the evidence required by a query
+may be distributed across multiple sessions.
+Solving πq The grammar in Eq. 1 defines a fi-
+nite propositional formula over indexed keys. Thus,
+the satisfiability of a compiled program πq is de-
+cidable (Cook, 1971). RepeatMem represents such
+satisfying conditions of πq as a set oftruth cubes
+Tq. Each truth cube τj = (Aj, Fj) consists of a set
+of required keys Aj and a set of forbidden keys
+Fj. </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>For example, the query in Figure 1 yields the
+truth cube ({Exp,PA},{PB}) , indicating thatEx-
+perimentandProject Atlasmust be present while
+Project Borealismust be absent.
+Logic RankingLet Eq denote the keys inπq, and
+Kq(s) ={e∈E q |s∈L(e)} the keys observed
+in session s. Given Tq, we define the logical dis-
+tance as minimum Hamming distance (Dalal, 1988)
+fromsto any satisfying assignment ofπ q:
+d(s, q) = min
+(Aj ,Fj )∈Tq
+(|Aj \K q(s)|+|F j ∩K q(s)|)
+The distance d(s, q)measures the minimum
+number of required or forbidden key conditions
+violated by a session. Ties are resolved by the IDF
+sum of matched required keys:
+h(s, q) =
+∑︂
+e∈E+q ∩Kq(s)
+(︃
+log |St|+ 1|L(e)|+ 1 + 1)︃
+where E+q = ⋃︁(Aj ,Fj )∈Tq Aj. The score h(s, q)
+calculates the IDF score over required keys. For
+example, in Figure 1 (c), s1 and s4 are ranked first
+because they satisfy the truth cube and thus have
+d(si, q) = 0, </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The native AML ranking can be noisy with respect
+to the query-defined scope: semantically similar
+sessions may rank highly without contributing to
+scope coverage. RepeatMem therefore fuses its
+scope-aware ranking ˆSrep with the given native
+ranking ˆSq via rank fusion. Because fusion oper-
+ates over the union of both rankings, it promotes
+in-scope sessions and introduces sessions absent
+from the native result, reducing scope-level noise
+while retaining the native relevance signal. For ex-
+ample, s4, missing from the native result [s1, s2] in
+Figure 1 (b–c), enters the final result through ˆSrep.</blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We evaluate RepeatMem on three AMLs:Light-
+Mem(Fang et al., 2026),A-Mem(Xu et al., 2025),
+andMem0(Chhikara et al., 2025) using the Memo-
+ryData framework (Zhou et al., 2026); and full-scan
+retrieval method. For each memory, we compare its
+native retrieval against the same AML augmented
+with RepeatMem. We use each method&#x27;s native
+memory construction and retrieval pipeline, and
+map ˆMq back to their source sessions Pi before
+evaluation, as we discussed in Section 2.2. For Re-
+peatMem and full-scan, we only use user messages
+as observed sessions, and the native AMLs follow
+their input protocols. The compiled query program
+5
+is cached and reused across AMLs to ensure identi-
+cal RepeatMem retrieval signals. For downstream
+generation, we use the top five retrieved sessions.
+ModelsRepeatMem uses gpt-5-mini for both
+key generation G(st) and query compilation
+LLMCOMPILE(q,I t); full-scan uses </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We evaluate RepeatMem on three long-term mem-
+ory benchmarks, summarized in Table 1. For Long-
+MemEval (Wu et al., 2025), we use all 500 ques-
+tions from the cleaned LongMemEval-S split, treat-
+ing each original session as a retrieval document;
+each query has one to six oracle documents. For
+BEAM (Tavakoli et al., 2026), we use the 100K-
+scale benchmark containing 20 conversations and
+400 questions, where each adjacent user–assistant
+turn pair forms a retrieval document; 45 queries
+without predefined oracle sessions are excluded
+from retrieval evaluation. For further evaluation on
+SCQs, we use the aggregative slice of the FirstA-
+gent view in MemBench (Tan et al., 2025), cover-
+ing the roles and events branches (yielding 1,000
+questions). Each memory step is treated as a re-
+trieval document, and target steps are mapped to
+their source documents. For computation time ex-
+periments, we </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We evaluate retrieval using Recall@10 and
+nDCG@10. We additionally reportfull coverage,
+which measures whether all oracle documents are
+retrieved:FC@k(q) =1[S q ⊆Topk( ˆSq)].
+To avoid giving RepeatMem additional output
+slots when a native retriever returns fewer than
+ten sessions, the final budget for query q is deter-
+mined as Bq = min(10,|ˆSnativeq |). To distinguish
+each method&#x27;s output, we denote ˆSXq as the ses-
+sions retrieved forqby methodX.
+For the generation experiment, we employ LLM-
+as-a-Judge using OpenAI&#x27;s gpt-5-mini model.
+The detailed evaluation prompt is in Appendix A.7.
+To eliminate positional bias, we run the baseline
+and the RepeatMem-attached baseline twice by
+swapping their positions, and report the results.</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 2 reports retrieval performance when Repeat-
+Mem is attached to three agent memory systems
+across three benchmarks. We additionally report
+full-scan retrieval as a reference that removes can-
+didate omission by examining the entire sessions.
+We first evaluate FC@10, which measures
+whether all evidence required by a scope-complete
+query is retrieved. RepeatMem improves FC@10
+ineight of the nine benchmark–baseline combi-
+nations. Specifically, it improves FC@10 across
+LongMemEval, BEAM, and MemBench by an
+average of 13.4 percentage points. These results
+show that RepeatMem more frequently recov-
+ers the complete evidence set required by SCQs
+across different native AMLs. Notably, in terms of
+nDCG@10, RepeatMem-augmented A-Mem and
+LightMem outperform full-scan on all three bench-
+marks, showing that exhaustive access alone does
+not ensure accurate ranking.
+RepeatMem also improves </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Method LongMemEval BEAM MemBench
+R@10 nDCG@10 FC@10 R@10 nDCG@10 FC@10 R@10 nDCG@10 FC@10
+Full-scan
+Full-Scan 96.3 91.8 93.0 61.9 45.7 50.1 51.0 57.5 6.7
+Cascading
+Mem0 (Chhikara et al., 2025) 31.6 27.4 17.8 15.4 13.8 6.8 8.3 11.0 0.0
++ RepeatMem(ours) 90.3 71.6 80.0 45.6 32.3 28.7 31.6 34.10.0
+A-Mem (Xu et al., 2025) 87.7 78.2 80.2 55.4 45.1 40.6 45.2 48.8 5.4
++ RepeatMem(ours) 95.8 92.8 91.6 60.6 49.9 47.9 56.1 60.5 12.4
+LightMem (Fang et al., 2026) 96.4 91.0 93.4 62.7 50.9 50.1 62.0 65.0 21.7
++ RepeatMem(ours) 98.4 95.6 96.8 63.7 51.5 52.1 66.9 70.9 27.1
+Table 2: Retrieval performance (%) on three agent memory datasets. Bold indicates improvements over the
+corresponding baseline. R@k denotesRecall@k.
+Method Construction Time Inference Time
+Full-Scan 0.0 sec 13.1 sec
+Mem0 309.7 sec 0.12 sec
+A-Mem 155.7 sec 0.02 sec
+LightMem 4.4 sec 0.07 sec
+RepeatMem(ours)8.0 sec 1.2 sec
+Table 3: </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Efficiency comparison. Construction time is
+per corpus; inference time is per query. For measuring
+inference time, we exclude failed runs.
+putation time and (2) storage overhead.
+Computation TimeTable 3 reports the construc-
+tion and inference time of RepeatMem and the four
+baselines. Cascading methods are fastest at 0.02–
+0.12 seconds per query, but they operate over a
+restricted candidate set: once an in-scope memory
+is omitted, later stages cannot recover it, leaving
+many SCQs with incomplete evidence (Table 2).
+Full-scan removes this bottleneck by scanning all
+of St, but incurs a prohibitive time of 13.1 seconds
+per query.
+RepeatMem reduces this cost to 1.2 seconds per
+query, providing a10.9 × speedup over full-scan.
+It achieves this by paying a one-time construc-
+tion cost of 8.0 seconds per corpus to materialize
+reusable scope-access paths, instead of repeatedly
+performing </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>51.2%
+A-Mem 57.0% 56.9% 50.5%
+LightMem 53.7% 51.3% 50.4%
+Table 5: Win rate of RepeatMem attached to baselines
+across three benchmarks.
+StorageNext, we evaluate the storage overhead
+across memory approaches. Table 4 shows the av-
+erage per-corpus storage, measuring It for Repeat-
+Mem and Mt for the baselines. RepeatMem main-
+tains a remarkably compact storage (0.26–0.46 MB
+per corpus), achieving the lowest average storage
+across three benchmarks. This shows that material-
+izing key-to-session access paths yields substantial
+completeness gains without incurring prohibitive
+index storage overhead.</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 5 reports the downstream generation win
+rate when RepeatMem is attached to existing mem-
+ory systems. Across all evaluated settings, Repeat-
+Mem consistently outperforms the native base-
+lines, achieving win rate greater than 50% with
+an average of 54.8%. This demonstrates that our
+scope-complete retrieval improvements translate
+into more reliable downstream answering, confirm-
+ing that accurate scope resolution strengthens over-
+all agent memory capability.</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Methods LongMemEval BEAM MemBench
+Mem0 68.3 30.7 32.9
+A-Mem 90.0 47.5 59.1
+LightMem 93.9 49.2 68.0
+Table 6: The nDCG@10 (%) of AMLs with Index-only
+across three benchmarks. Underline indicates gains over
+native baseline, but below RepeatMem.
+Policies Recall@10 nDCG@10 FC@10
+Strict w/o IDF 50.0 51.1 28.1
+Strict w/ IDF 51.4 53.9 28.2
+Hamming w/o IDF 58.2 58.6 35.4
+Hamming w/ IDF (ours)59.4 61.4 35.4
+Table 7: Ablation of compiled-query execution. We re-
+port RepeatMem alone, averaged over queries and then
+over the three benchmarks.
+scope index and LLM-based key selection sepa-
+rately, we evaluate an additional baseline,Index-
+only. This baseline uses the same index as Repeat-
+Mem but selects the same number of keys using
+an embedding model and ranks sessions by IDF.
+Table 6 shows that Index-only improves native re-
+trieval in eight of the nine settings, although its
+gains remain smaller </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>than those of RepeatMem.
+These results suggest that the materialized scope
+index improves retrieval on its own, while Repeat-
+Mem&#x27;s query processing provides further gains.
+Effectiveness of Hamming DistanceWe next
+examine how the compiled query should be exe-
+cuted to retrieve evidence distributed across ses-
+sions. Strict execution retrieves only sessions sat-
+isfying a truth cube, while Hamming-based exe-
+cution also considers partial matches. As shown
+in Table 7, Hamming increases nDCG@10 from
+51.1% to 58.6% and FC@10 from 28.1% to 35.4%,
+even without IDF. Adding IDF further improves
+nDCG@10 to 61.4%. These results suggest that
+preserving partial matches helps recover evidence
+distributed across sessions, which strict execution
+may exclude.
+RepeatMem versus Lexical SearchHaving ex-
+amined these components, we further investigate
+whether similar improvements can be achieved us-
+ing </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>conventional lexical retrieval. We compare Re-
+peatMem with BM25 (Robertson and Zaragoza,
+2009) and fuse BM25 results with native mem-
+ory retrievers using the same RRF method. Ta-
+ble 8 shows that BM25 is competitive with Repeat-
+Mem on BEAM, but RepeatMem achieves higher
+nDCG@10 on LongMemEval and substantially
+higher performance on MemBench. Moreover,
+Methods LongMemEval BEAM MemBench
+BM25 84.3 47.1 31.2
+RepeatMem 86.2 39.5 58.5
+Mem0+BM25 50.1 30.4 23.3
+A-Mem+BM25 86.6 49.6 48.8
+LightMem+BM25 92.1 51.1 57.2
+RepeatMem+BM25 94.0 49.5 55.5
+Table 8: The average nDCG@10 (%) values across three
+benchmarks. +BM25 denotes RRF fusion with BM25.
+combining BM25 with RepeatMem further im-
+proves performance on BEAM and LongMemEval,
+suggesting that their retrieval signals are comple-
+mentary.
+To examine how effectively each method recov-
+ers missing evidence, we measure the new-gold
+ratiorfor </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>each queryq, defined as follows:
+r(q) := |( ˆSRepeatMemq \ ˆSnativeq )∩S q|
+|( ˆSRepeatMemq \ ˆSnativeq )|
+As shown in Table 9, RepeatMem achieves a 2.6–
+29.5× higher new-gold ratio than BM25 across all
+nine settings. Lexical retrieval may introduce ses-
+sions sharing surface terms with the query without
+satisfying its scope. RepeatMem instead derives
+candidates from the query-defined composition of
+indexed keys, recovering previously missed evi-
+dence more selectively. These results indicate that
+RepeatMem&#x27;s improvements cannot be explained
+solely by adding lexical retrieval.
+Methods LongMemEval BEAM MemBench
+BM25 R.M. BM25 R.M. BM25 R.M.
+Mem0 5.672.54.411.325.467.0
+A-Mem 0.411.81.44.015.758.0
+LightMem 0.11.21.33.610.641.8
+Table 9: The new-gold ratio (%) of BM25 and Repeat-
+Mem (R.M.) across three benchmarks.</blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>RepeatMem currently compiles queries into
+Boolean combinations of indexed keys. This rep-
+resentation captures many entity-, attribute-, and
+exclusion-based scopes, but does not directly ex-
+press richer predicates such as ordering, numerical
+comparison, or relational constraints. Extending
+the scope language could be a future work.
+Ethical Considerations
+RepeatMem is designed to improve retrieval from
+long-term agent contexts, which may contain per-
+sonal or sensitive information in real-world deploy-
+ments. Because RepeatMem materializes key-to-
+session associations and connects information dis-
+tributed across multiple sessions, it may make sen-
+sitive information easier to identify or infer by link-
+ing otherwise fragmented memory contents. This
+increased accessibility could amplify privacy risks
+if the underlying memory is not properly protected.
+Therefore, RepeatMem should inherit </blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>is distributed across differ-
+ent sessions; RepeatMem uses their composed post-
+ings to construct the retrieval scope collectively.
+Fusion Non-MonotonicityThe current denois-
+ing stage also does not guarantee monotonic
+preservation of native evidence. In one BEAM
+knowledge-update example, A-Mem retrieves both
+gold documents natively but retains only one af-
+ter fixed-budget RRF fusion, whereas LightMem
+preserves both. Thus, fusion can occasionally dis-
+place already retrieved evidence when the output
+budget is fixed. This limitation is orthogonal to
+scope inference and motivates retrieval aggregation
+mechanisms that preserve high-confidence native
+evidence.</blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>tle of the source content used for the answer.
+Append the citation in the format [Title] imme-
+diately after the relevant information.
+LLM-as-a-Judge prompt
+[System]
+You are an expert evaluator. Compare two answers to
+the same question using only the supplied reference
+answer. Do not use external knowledge. Judge factual
+correctness before style. An answer that contradicts
+or invents facts beyond the reference must not win.
+[User]
+— Goal —
+Evaluate Answer 1 and Answer 2 for the question
+below. The reference answer is the only factual au-
+thority.
+— Criteria —
+• Comprehensiveness:correct coverage of the
+aspects required by the question and reference.
+• Diversity:coverage of distinct relevant facts
+or perspectives from the reference, without re-
+dundancy or unsupported additions.
+• Empowerment:whether the answer gives the
+reader a correct, usable basis for an informed
+judgment.
+For each </blockquote></details></li></ul>
+      </details>
+      <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
+    </section>
+          <section class="detail-panel wide structured-card-panel">
+            <p class="section-kicker">Structured research card</p>
+            <dl class="detail-metadata structured-card-fields">
+            <div>
+              <dt>Research categories</dt>
+              <dd>Agentic AI, Agentic memory</dd>
+              <dd class="structured-provenance">Provenance: topic classifier</dd>
+            </div>
+
+            <div>
+              <dt>Research relevance</dt>
+              <dd>Research topics: Agentic AI, Agentic memory</dd>
+              <dd class="structured-provenance">Confidence: medium · Provenance: rule</dd>
+            </div>
+
+            <div>
+              <dt>Limitations / uncertainty</dt>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
+              <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
+            </div>
+            </dl>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Review metadata</p>
+            <ul>
+              <li>Decision: Highly relevant</li>
+              <li>Internal screening score: 100/100</li>
+              <li>Screening category: Agentic AI, Agentic memory</li>
+              <li>Tags: Agentic AI, Agentic memory, agent-memory, llm-agents, memory-systems, long-term-memory, memory-policy</li>
+            </ul>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Provenance</p>
+            <ul><li>Metadata sources: huggingface, arxiv</li><li>Latest revision / source update: unknown</li><li>Publication date source: huggingface</li><li>Publication date precision: day</li><li>Publication date confidence: medium</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-23 04:09:59</li><li>Last seen by Paper Scout: 2026-12-23 04:17:13</li></ul>
+            <ul><li>arXiv: 2612.34253</li><li>Hugging Face Daily Papers IDs: 2612.34253</li><li>arXiv IDs: 2612.34253</li></ul>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Exports</p>
+            <p><a href="repeatmem-scope-aware-retrieval-for-scope-complete-queries-in-long-horizon-agent-mem-03dca66e.json">Download paper JSON</a></p>
+            <details class="paper-more">
+              <summary>Citation text</summary>
+              <p>RepeatMem: Scope-Aware Retrieval for Scope-Complete Queries in Long-Horizon Agent Memory. Seonho An, Min-Soo Kim. 2026-12-21. https://arxiv.org/abs/2612.34253v1</p>
+            </details>
+          </section>
+        </section>
+
+  </main>
+</body>
+</html>

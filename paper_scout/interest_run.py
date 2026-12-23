@@ -109,6 +109,7 @@ def store(db, papers, origin, today):
 def share_listing(path, day, result, today):
     """The research monitor's own arXiv answer, so one request serves both. Its backfill asks for older dates too."""
     prepare(path)
+    day = date.fromisoformat(str(day))
     with connect(path) as db:
         asked = db.execute("SELECT 1 FROM interest_listings_v1 WHERE day=? AND origin=?", (str(day), CORE)).fetchone()
     return record_listing(path, day, result, today=today) if asked or (today - day).days < LISTING_DAYS else 0
@@ -446,6 +447,8 @@ def explain(client, paper, today):
             text = interest.parse_text(answer[1])
         except (KeyError, ValueError, TypeError):
             break
+        if attempts and all(text[k] == attempts[-1]["text"][k] for k in interest.STATEMENTS):
+            break  # The same text again. Asking again until a check agrees would be no check.
         problems = interest.mechanical(text, paper["title"], paper["abstract"])
         attempt = dict(write=answer[0], text=text, problems=problems)
         attempts.append(attempt)
@@ -493,7 +496,9 @@ def finished(root, today):
 
 
 def early(path, moment):
-    """Before the day's normal run has started. A late start of yesterday's schedule must not take today's list."""
+    """Whether a scheduled run ended before the day's normal run began.
+
+    GitHub can start yesterday's schedule hours late. That must not take today's list. The clock is never early."""
     return moment.hour < 6 and not daily_run.read(path, str(moment.date()))
 
 
@@ -594,7 +599,7 @@ def write_feed(path, today, feed, *, stopped=None):
                        place=paper["place"], topic=paper["item"]["topic"], second=paper["item"]["second"],
                        terms_only=paper["item"]["terms_only"], score=round(value(paper), 1),
                        ranks={k: round(v) for k, v in paper["ranks"].items()}, votes=paper["votes"],
-                       text=known.get(paper["paper"]), checked=paper["paper"] in known)
+                       text=known.get(paper["paper"]))
             if row["text"]:
                 row["text"] = {k: row["text"][k] for k in interest.STATEMENTS}
             else:
@@ -638,7 +643,7 @@ def main(argv=None):
     elif args.step == "open":
         reasons, owner = [], None
         try:
-            if os.environ.get("GITHUB_EVENT_NAME") == "workflow_run" and early(path, now()):
+            if os.environ.get("PAPER_SCOUT_STARTED_BY") == "schedule" and early(path, now()):
                 reasons.append("todays_normal_run_has_not_started")
             elif finished(args.root, now().date()):
                 reasons.append("todays_list_is_complete")

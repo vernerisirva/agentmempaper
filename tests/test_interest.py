@@ -131,6 +131,15 @@ class ExplanationTests(unittest.TestCase):
         rows[1] |= dict(verdict="contradicted", problem="It used BM25.")
         self.assertEqual(I.verdict_problems(json.dumps(dict(papers=rows)), ["what", "why", "idea"]), ["why: It used BM25."])
 
+    def test_a_round_number_is_not_covered_by_its_first_digit(self):
+        self.assertIn("20", " ".join(I.mechanical(GOOD | dict(why="It improves success by 20%."), TITLE, "We use 2 sets. " + ABSTRACT)))
+
+    def test_the_authors_words_keep_their_signs(self):
+        for source, shown in (("We find p < 0.05 and a gain > 10% on two tasks.",) * 2,
+                              (r"It costs \$0.12 per run, against $3 and $5 before.", "It costs $0.12 per run, against $3 and $5 before."),
+                              (r"With $x<y$ we <i>gain</i> 5\% on $N$ runs.", "With x<y we gain 5% on N runs.")):
+            self.assertEqual(I.opening(source), shown)
+
     def test_the_fallback_is_the_authors_own_opening(self):
         text = I.opening(ABSTRACT, 90)
         self.assertTrue(ABSTRACT.startswith(text))

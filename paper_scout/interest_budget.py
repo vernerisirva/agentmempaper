@@ -122,6 +122,8 @@ def open_run(path, *, reasons=None):
         _tables(db)
         if not _expire(db, moment):
             return refuse("interest_run_active")
+        if db.execute("SELECT 1 FROM operational_provider_calls WHERE provider=? AND basis='disputed'", (PROVIDER,)).fetchone():
+            return refuse("google_bill_disputed")
         hold = headroom(db, day)
         if hold < MINIMUM:
             return refuse("interest_share_unavailable")

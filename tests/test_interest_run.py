@@ -12,7 +12,7 @@ import unittest
 from unittest.mock import patch
 from urllib.error import HTTPError
 
-from paper_scout import daily_budget, daily_run, interest, interest_budget, interest_run as run, preliminary
+from paper_scout import daily_budget, daily_run, interest, interest_budget, interest_run as run, monitor, preliminary
 from paper_scout.operational_preflight import CostCeilingExceeded
 from paper_scout.models import PaperCandidate, SourceFetchResult
 from paper_scout.provider_budget import USD
@@ -192,6 +192,14 @@ class IntakeTests(FeedCase):
         run.share_listing(self.path, TODAY - timedelta(days=8), listing([month[8]]), TODAY)   # a date still owed
         self.assertEqual(len(self.rows("SELECT paper FROM interest_papers_v1")), run.LISTING_DAYS + 1)
 
+    def test_the_monitors_own_answer_arrives(self):
+        yesterday = str(TODAY - timedelta(days=1))   # the monitor names its routes in text
+        with redirect_stdout(io.StringIO()) as warnings:
+            monitor._share_listing(self.path, yesterday, listing([paper(1)]), TODAY)
+            monitor._share_listing(self.path, str(TODAY - timedelta(days=20)), listing([paper(2)]), TODAY)
+        self.assertEqual(warnings.getvalue(), "")
+        self.assertEqual(self.rows("SELECT paper FROM interest_papers_v1"), [("arxiv:2612.00001",)])
+
     def library(self, *rows):
         """The same rows in all three track databases, as when one paper fits several tracks."""
         for path in STATE_PATHS[:3]:
@@ -351,10 +359,37 @@ class RunTests(FeedCase):
         content, = [c for s, c in self.model.sent if s == "score" and "Obedient" in c]
         self.assertTrue(content.startswith("1 papers"))
 
+    def test_a_repeated_text_is_not_checked_until_it_passes(self):
+        efforts = []
+        class Lenient(FakeGemini):
+            def __call__(self, wire):
+                body = json.loads(wire)
+                if "check" in body["response_format"]["json_schema"]["name"]:
+                    efforts.append(body["reasoning_effort"])
+                return super().__call__(wire)
+            def check(self, content):
+                answer = super().check(content)
+                if efforts[-1] == "medium":
+                    answer["papers"][0].update(verdict="overstated", problem="Too broad.")
+                return answer
+        self.intake(paper(1))
+        self.assertEqual(self.score(Lenient())["explained"], 0)
+        self.assertEqual(efforts, ["medium"])
+
+    def test_a_check_that_ran_too_long_is_asked_once_more_with_less_thinking(self):
+        self.intake(paper(1))
+        class Long(FakeGemini):
+            def __call__(self, wire):
+                answer, body = json.loads(super().__call__(wire)), json.loads(wire)
+                if body["reasoning_effort"] == "medium":
+                    answer["choices"][0].update(finish_reason="length", message={})
+                return json.dumps(answer).encode()
+        self.assertEqual(self.score(Long())["explained"], 1)
+
     def test_a_check_that_never_happened_is_not_a_rejection(self):
         self.intake(paper(1))
         self.score(FakeGemini(check=lambda c: HTTPError("u", 503, "x", {}, io.BytesIO())))
-        self.assertEqual([p["checked"] for p in self.feed()], [False])
+        self.assertEqual([p["text"] for p in self.feed()], [None])
         self.assertFalse(run.finished(self.root, TODAY))
         self.score()
         self.assertTrue(self.feed()[0]["text"])
@@ -464,13 +499,27 @@ class CommandTests(FeedCase):
 
     def test_a_late_start_before_the_days_normal_run_waits(self):
         self.intake(paper(1))
-        with patch.dict("os.environ", GITHUB_EVENT_NAME="workflow_run"):
+        with patch.dict("os.environ", PAPER_SCOUT_STARTED_BY="schedule"):
             self.assertEqual(self.command("open"), "owner=")
             self.assertIn("todays_normal_run_has_not_started", self.warnings.getvalue())
             with closing(sqlite3.connect(self.path)) as db, db:
                 db.execute(daily_run.SCHEMA)
                 db.execute("INSERT INTO normal_daily_runs VALUES(?,'1','1','clock','x',NULL,0)", (str(TODAY),))
             self.assertRegex(self.command("open"), r"^owner=[0-9a-f]{32}$")
+
+    def test_a_clock_run_that_failed_early_does_not_cost_the_list(self):
+        self.intake(paper(1))
+        with patch.dict("os.environ", PAPER_SCOUT_STARTED_BY="workflow_dispatch"):
+            self.assertRegex(self.command("open"), r"^owner=[0-9a-f]{32}$")
+
+    def test_a_disputed_bill_ends_red(self):
+        self.intake(paper(1))
+        interest_budget.InterestLedger(self.path, interest_budget.open_run(self.path)).close()
+        with closing(sqlite3.connect(self.path)) as db, db:
+            db.execute("INSERT INTO operational_provider_calls VALUES('x','o','2026-12-20','google','m',1,1,0,'2026-12-20',1,'disputed')")
+        with self.assertRaises(SystemExit):
+            self.command("open")
+        self.assertIn("google_bill_disputed", self.warnings.getvalue())
 
     def test_an_unexpected_refusal_ends_red(self):
         self.intake(paper(1))

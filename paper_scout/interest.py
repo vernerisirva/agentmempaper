@@ -164,11 +164,14 @@ def payload(step, content):
                 "name": "interest_" + step, "strict": True, "schema": SCHEMAS[step]}}}
 
 
+def one_line(text):
+    """No line breaks, so that no abstract can imitate the next entry or a statement."""
+    return " ".join(text.split())
+
+
 def listing(papers):
-    # One line per title and abstract, so that no abstract can imitate the next entry.
     return f"{len(papers)} papers:\n\n" + "\n\n".join(
-        f"[{i}] {' '.join(p['title'].split())}\n{' '.join(p['abstract'].split())[:ABSTRACT]}"
-        for i, p in enumerate(papers, 1))
+        f"[{i}] {one_line(p['title'])}\n{one_line(p['abstract'])[:ABSTRACT]}" for i, p in enumerate(papers, 1))
 
 
 def clean(text):
@@ -348,7 +351,7 @@ def mechanical(text, title, abstract, *, quotes=True):
         if re.search(r"[<>\[\]{}]|https?:|www\.|\*\*", value):
             problems.append(f"{key} contains markup or a link")
         extra = {n.replace(",", "") for n in _NUMBER.findall(plain(value))}
-        extra = {n for n in extra if n not in known and re.sub(r"\.?0+$", "", n) not in known}
+        extra = {n for n in extra if n not in known and not ("." in n and re.sub(r"\.?0+$", "", n) in known)}
         if extra:
             problems.append(f"{key} gives {', '.join(sorted(extra))}, which the abstract does not")
     if quotes:
@@ -363,7 +366,7 @@ STATEMENTS = ("what", "why", "idea", "concern")
 
 
 def write_request(paper, *, consequence="", rejected=()):
-    content = f"{paper['title']}\n\n{paper['abstract'][:ABSTRACT]}"
+    content = f"{one_line(paper['title'])}\n\n{one_line(paper['abstract'])[:ABSTRACT]}"
     if consequence:
         content += ("\n\nThis paper is outside the reader's interests and was chosen for its wider consequence. In why, "
                     "say who outside its field would have to change what they do. A first reader's note, to be "
@@ -380,7 +383,7 @@ def check_request(paper, text, *, quick=False):
     strong = strong_words(text, paper["title"], paper["abstract"])
     hint = f"\n\nThe abstract does not use these words, so check them with care: {'; '.join(strong)}." if strong else ""
     lines = "\n".join(f"[{i}] {k.upper()}: {text.get(k, OVERALL)}" for i, k in enumerate(parts, 1))
-    body = payload("check", f"TITLE: {paper['title']}\nABSTRACT: {paper['abstract'][:ABSTRACT]}\n\n"
+    body = payload("check", f"TITLE: {one_line(paper['title'])}\nABSTRACT: {one_line(paper['abstract'])[:ABSTRACT]}\n\n"
                             f"{len(parts)} statements:\n{lines}{hint}")
     return body | dict(reasoning_effort="low") if quick else body, parts
 
@@ -408,7 +411,9 @@ _TAG = re.compile(r"</?(?:jats:)?(?:p|i|b|u|em|strong|sub|sup|br|span|div|italic
 def opening(abstract, limit=520):
     """The authors' own first sentences, shown when no explanation passed its checks."""
     text = re.sub(r"\\(?:text|mathrm|mathbf|mathcal|emph|textit|textbf|texttt)\b", "", _TAG.sub(" ", abstract))
-    for mark, shown in (("\\%", "%"), ("\\times", "×"), ("\\sim", "~"), ("\\approx", "≈"), ("$", ""), ("{", ""), ("}", "")):
+    # "$x$" is mathematics and loses its marks. "$3 and $5" and "\\$3" are money and keep them.
+    text = re.sub(r"(?<!\\)\$(?=\S)([^$]*[^$\s\\])\$(?!\d)", r"\1", text).replace("\\$", "$")
+    for mark, shown in (("\\%", "%"), ("\\times", "×"), ("\\sim", "~"), ("\\approx", "≈"), ("{", ""), ("}", "")):
         text = text.replace(mark, shown)
     text = " ".join(text.split())
     chosen = ""

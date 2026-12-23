@@ -59,7 +59,7 @@ def costs(path, day, reports):
         disputed = {p for p, in db.execute(
             "SELECT DISTINCT provider FROM operational_provider_calls WHERE basis='disputed'")}
         held = {p for p, in db.execute("""SELECT DISTINCT provider FROM operational_provider_calls
-             WHERE debit IS NULL OR (? BETWEEN day AND ended AND basis IN ('reserved','legacy_unknown'))""",
+             WHERE debit IS NULL OR (? BETWEEN day AND ended AND basis IN ('reserved','pending','legacy_unknown'))""",
                                         (str(day),))}
         report = next((r for r in reports if r["day"] == str(day)), None)
         router = report.get("openrouter_reported_usd") if report else None

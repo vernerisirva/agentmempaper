@@ -6,16 +6,21 @@ any of them. It writes to the same private ledger as every other Google request,
 scientific run always sees what the feed has used, and the feed sees what science used.
 
 One hold per run is taken before the private state is saved and before the first
-request, and it is recorded as already spent. Each request moves its maximum cost out
-of that hold and returns what it did not use. An interrupted run therefore counts as
-spending its whole hold, on the day it could have been billed and on no later day.
+request. The hold and every request are recorded as already spent, with the last day on
+which they could be billed. Each request moves its maximum cost out of the hold and
+returns what it did not use. An interrupted run therefore counts as spending its whole
+hold, on the day it could have been billed and on no later day, even if no later feed
+run ever tidies up.
 
 The hold is separate from the scientific reservation in ``operational_daily_budget``.
 An unsettled scientific run cannot stop the feed, and an interrupted feed cannot stop
-science. Both still count against the same provider limit.
+science. Both still count against the same provider limit. The one exception is a bill
+that cannot be trusted. As for scientific requests, it closes Google for everyone until
+a person reconciles it.
 """
 from contextlib import closing
 from datetime import UTC, date, datetime, timedelta
+import math
 import sqlite3
 from uuid import uuid4
 
@@ -37,8 +42,10 @@ RECOVERY = USD // 2
 BACKLOG = 0
 #: Below this a run could not even score one day's papers.
 MINIMUM = USD // 4
-#: A run has a shorter job timeout, so nothing can be billed after this.
+#: A run has a shorter job timeout and starts no request after this.
 LIFETIME = timedelta(hours=1)
+#: Longer than one request can take, so a late answer still falls on a charged day.
+GRACE = timedelta(minutes=10)
 
 
 def now():
@@ -61,14 +68,17 @@ def _hold(owner):
     return "interest-hold-" + owner
 
 
+def _last_day(expires):
+    return (expires + GRACE).date().isoformat()
+
+
 def _expire(db, moment):
     """End every interrupted run. Its hold and its unpriced requests stay charged in full."""
     for owner, expires in db.execute("SELECT owner,expires FROM interest_runs_v1 WHERE closed IS NULL").fetchall():
         if datetime.fromisoformat(expires) > moment:
             return False
-        db.execute("""UPDATE operational_provider_calls SET debit=maximum,ended=?,basis='reserved'
-                      WHERE owner=? AND benchmark=? AND debit IS NULL AND basis!='disputed'""",
-                   (datetime.fromisoformat(expires).date().isoformat(), owner, LANE))
+        db.execute("""UPDATE operational_provider_calls SET basis='reserved'
+                      WHERE owner=? AND benchmark=? AND basis='pending'""", (owner, LANE))
         db.execute("UPDATE interest_runs_v1 SET closed=?,outcome='interrupted' WHERE owner=?",
                    (moment.isoformat(), owner))
     return True
@@ -78,13 +88,16 @@ def headroom(db, day):
     """Nanodollars this lane may still commit today, whichever limit is the closest."""
     used = provider_budget._totals(db, day)
     lane, = db.execute("""SELECT COALESCE(SUM(COALESCE(debit,maximum)),0) FROM operational_provider_calls
-                          WHERE benchmark=? AND day=?""", (LANE, str(day))).fetchone()
+                          WHERE benchmark=? AND ? BETWEEN day AND ended""", (LANE, str(day))).fetchone()
     science, = db.execute("""SELECT COALESCE(SUM(COALESCE(debit,maximum)),0) FROM operational_provider_calls
                              WHERE benchmark=0 AND provider=? AND day=?""", (PROVIDER, str(day))).fetchone()
     google = used.get(PROVIDER, 0)
     # A provider's allowance is zero while the owner suspends it, which makes the
-    # combined limit $13. OpenRouter's $3 always belongs to the scientific walk.
-    combined = sum(map(provider_budget.allowance, LIMIT)) - LIMIT["openrouter"] - sum(used.values())
+    # combined limit $13. OpenRouter's $3 always belongs to the scientific walk, and
+    # the shared key can have used more than that.
+    row = db.execute("SELECT spent FROM operational_daily_budget WHERE day=?", (str(day),)).fetchone()
+    router = max(LIMIT["openrouter"], math.ceil((row[0] if row else 0) * USD))
+    combined = sum(map(provider_budget.allowance, LIMIT)) - router - sum(used.values())
     return max(0, min(FEED + BACKLOG - lane, combined,
                       provider_budget.allowance(PROVIDER) - google - max(0, SCIENCE - science) - RECOVERY))
 
@@ -101,6 +114,8 @@ def open_run(path, *, reasons=None):
         return refuse("google_suspended")
     with closing(sqlite3.connect(path, timeout=30)) as db, db:
         db.execute("BEGIN IMMEDIATE")
+        if not db.execute("PRAGMA table_info(operational_daily_budget)").fetchone():
+            return refuse("private_ledger_missing")  # A fresh or wrong database would hide today's spending.
         _tables(db)
         if not _expire(db, moment):
             return refuse("interest_run_active")
@@ -112,7 +127,7 @@ def open_run(path, *, reasons=None):
         db.execute("INSERT INTO interest_runs_v1 VALUES(?,?,?,?,NULL,NULL)",
                    (owner, str(day), moment.isoformat(), expires.isoformat()))
         db.execute("INSERT INTO operational_provider_calls VALUES(?,?,?,?,?,?,0,?,?,?,'reserved')",
-                   (_hold(owner), owner, str(day), PROVIDER, MODEL, hold, LANE, expires.date().isoformat(), hold))
+                   (_hold(owner), owner, str(day), PROVIDER, MODEL, hold, LANE, _last_day(expires), hold))
         return owner
 
 
@@ -166,18 +181,19 @@ class InterestLedger:
             if self._left(db) - keep < maximum:
                 raise CostCeilingExceeded("interest_share_exhausted")
             self._move(db, -maximum)
-            db.execute("INSERT INTO operational_provider_calls VALUES(?,?,?,?,?,?,?,?,NULL,NULL,'pending')",
-                       (reference, self.owner, str(self.day), PROVIDER, MODEL, maximum, output, LANE))
+            db.execute("INSERT INTO operational_provider_calls VALUES(?,?,?,?,?,?,?,?,?,?,'pending')",
+                       (reference, self.owner, str(self.day), PROVIDER, MODEL, maximum, output, LANE,
+                        _last_day(self.expires), maximum))
         return maximum
 
     def settle(self, reference, usage, *, unsent=False, wrong_model=False):
         """Price one request. An unknown cost stays at its maximum."""
         with self._write() as db:
-            self._run(db)
+            late = db.execute("SELECT closed FROM interest_runs_v1 WHERE owner=?", (self.owner,)).fetchone()[0]
             row = db.execute("""SELECT output_limit,maximum FROM operational_provider_calls
-                WHERE reference=? AND owner=? AND benchmark=? AND debit IS NULL AND basis='pending'""",
-                             (reference, self.owner, LANE)).fetchone()
-            if row is None:
+                WHERE reference=? AND owner=? AND benchmark=? AND basis=?""",
+                             (reference, self.owner, LANE, "reserved" if late else "pending")).fetchone()
+            if row is None or reference == _hold(self.owner):
                 raise ValueError("unknown or settled commitment")
             output, maximum = row
             try:
@@ -191,6 +207,8 @@ class InterestLedger:
                 db.execute("UPDATE operational_provider_calls SET basis='disputed' WHERE reference=?", (reference,))
                 db.commit()
                 raise
+            if late:  # The run was already closed. Its request stays charged in full.
+                return maximum
             db.execute("UPDATE operational_provider_calls SET debit=?,ended=?,basis=? WHERE reference=?",
                        (debit, str(daily_budget.utc_day()), basis, reference))
             self._move(db, maximum - debit)
@@ -201,9 +219,8 @@ class InterestLedger:
         with self._write() as db:
             self._run(db)
             today = str(daily_budget.utc_day())
-            db.execute("""UPDATE operational_provider_calls SET debit=maximum,ended=?,basis='reserved'
-                WHERE owner=? AND benchmark=? AND debit IS NULL AND basis='pending'""",
-                       (today, self.owner, LANE))
+            db.execute("""UPDATE operational_provider_calls SET basis='reserved'
+                WHERE owner=? AND benchmark=? AND basis='pending'""", (self.owner, LANE))
             db.execute("UPDATE operational_provider_calls SET debit=0,ended=?,basis='unsent' WHERE reference=?",
                        (today, _hold(self.owner)))
             db.execute("UPDATE interest_runs_v1 SET closed=?,outcome=? WHERE owner=?",

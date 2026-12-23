@@ -685,8 +685,13 @@ Each run takes one hold, recorded as spent, and saves it before the first reques
 Requests move their maximum out of the hold and return what they did not use. An
 interrupted run therefore costs its whole hold on its own day and leaves nothing open.
 The hold does not use the scientific day claim, so neither side can block the other.
-Both count against the same Google limit. These rows carry `benchmark=2`: they use no
-paper or experiment slot, and they do not count as scientific spending.
+Both count against the same Google limit. The one exception is a bill that cannot be
+trusted, such as an answer from another model. As for a scientific request, it closes
+Google for every use until someone reconciles it. These rows carry `benchmark=2`: they
+use no paper or experiment slot, and they do not count as scientific spending.
+The feed runs after the day's scientific run, so science spends first. Google's price
+doubles on 31 December 2026. If science then uses $8, at most $1.50 is left for the feed,
+and papers it cannot score wait for the next day.
 
 #### Preliminary notes and rollback
 

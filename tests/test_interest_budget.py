@@ -29,6 +29,9 @@ class LaneTests(unittest.TestCase):
         self.moment = MORNING
         self.enterContext(patch.object(lane, "now", lambda: self.moment))
         self.enterContext(patch.object(daily_budget, "utc_day", lambda: self.moment.date()))
+        daily_budget.reserve_day(self.path, DAY - timedelta(days=3), needs_router=False)
+        with closing(sqlite3.connect(self.path)) as db, db:
+            db.execute("DELETE FROM operational_daily_budget")
 
     def sql(self, query, *args):
         with closing(sqlite3.connect(self.path)) as db, db:
@@ -205,7 +208,57 @@ class LaneTests(unittest.TestCase):
         self.moment = datetime(2027, 2, 1, 7, tzinfo=UTC)
         with self.assertRaises(CostCeilingExceeded):
             lane.open_run(self.path)
-        self.assertFalse(self.path.exists())
+        self.assertFalse(self.sql("SELECT 1 FROM sqlite_master WHERE name='interest_runs_v1'"))
+
+    def test_a_missing_ledger_is_refused(self):
+        reasons = []
+        self.assertIsNone(lane.open_run(self.path.with_name("other.sqlite3"), reasons=reasons))
+        self.assertEqual(reasons, ["private_ledger_missing"])
+
+    def test_requests_in_flight_at_a_crash_never_reach_a_later_day(self):
+        """No later feed run is needed to release them."""
+        ledger = lane.InterestLedger(self.path, lane.open_run(self.path))
+        for i in range(4):
+            ledger.reserve(str(i), request(100000))
+        self.assertEqual(self.used(), lane.FEED)
+        for days in (1, 2, 30):
+            self.assertEqual(self.used(DAY + timedelta(days=days)), 0)
+        self.moment += timedelta(days=1)
+        lane.open_run(self.path)
+        self.assertEqual(self.used(), lane.FEED)
+
+    def test_a_request_sent_just_before_expiry_is_charged_on_both_possible_days(self):
+        self.moment = datetime(2026, 12, 24, 22, 59, tzinfo=UTC)
+        ledger = lane.InterestLedger(self.path, lane.open_run(self.path))
+        self.moment = datetime(2026, 12, 24, 23, 58, tzinfo=UTC)
+        ledger.reserve("late", request())
+        self.assertEqual(self.used(DAY + timedelta(days=1)), lane.FEED)
+
+    def test_a_hold_carried_past_midnight_uses_the_next_days_share(self):
+        self.moment = datetime(2026, 12, 24, 23, 30, tzinfo=UTC)
+        lane.open_run(self.path)
+        self.moment += timedelta(minutes=75)
+        self.assertIsNone(lane.open_run(self.path))
+        self.assertEqual(self.used(self.moment.date()), lane.FEED)
+
+    def test_openrouter_above_its_share_is_not_given_to_the_feed(self):
+        self.science(8 * USD)
+        owner = daily_budget.reserve_day(self.path, DAY, needs_router=False)
+        daily_budget.start_day(self.path, DAY, owner)
+        self.sql("UPDATE operational_daily_budget SET spent=3.75")
+        lane.open_run(self.path)
+        self.assertEqual(self.used() + 3.75 * USD, 13 * USD)
+
+    def test_a_late_dispute_still_closes_the_provider(self):
+        ledger = lane.InterestLedger(self.path, lane.open_run(self.path))
+        maximum = ledger.reserve("a", request())
+        ledger.reserve("b", request())
+        self.moment += timedelta(hours=2)
+        lane.open_run(self.path)
+        self.assertEqual(ledger.settle("b", USAGE), maximum)  # the closed run keeps the full charge
+        with self.assertRaises(CostCeilingExceeded):
+            ledger.settle("a", USAGE, wrong_model=True)
+        self.assertEqual(self.used(DAY + timedelta(days=5)), LIMIT["google"])
 
     def test_feed_requests_use_no_experiment_or_paper_slots(self):
         """Nor do they count as science, which would release the reserve for it."""

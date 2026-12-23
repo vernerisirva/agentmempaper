@@ -35,8 +35,13 @@ def readonly(path):
     return closing(sqlite3.connect(Path(path).resolve().as_uri() + "?mode=ro", uri=True))
 
 
-def exclusion_index(root):
-    """Transitive identity groups across active and archived tracks, without reading judgments."""
+def exclusion_index(root, *, claims=True):
+    """Transitive identity groups across active and archived tracks, without reading judgments.
+
+    ``claims`` also blocks papers of an unsettled scientific run and papers whose receipt
+    was lost, so that no full review is paid for twice. The interest feed reads abstracts
+    only and turns it off: an open scientific claim must not hide a day's papers from it.
+    """
     parents = {}
 
     def representative(key):
@@ -65,8 +70,9 @@ def exclusion_index(root):
                         OR NOT EXISTS (SELECT 1 FROM operational_provider_calls c WHERE c.reference=n.reference
                                        AND c.basis='unsent' AND c.debit=0 AND c.benchmark=0)"""):
                     assessed.update(identities(k))
-        blocked.update(daily_budget.missing_receipt_aliases(root / path))
-        blocked.update(daily_budget.assessment_claims(root / path, None)[0])
+        if claims:
+            blocked.update(daily_budget.missing_receipt_aliases(root / path))
+            blocked.update(daily_budget.assessment_claims(root / path, None)[0])
     return ({k: representative(k) for k in parents},
             {representative(k) for k in blocked}, {representative(k) for k in assessed})
 

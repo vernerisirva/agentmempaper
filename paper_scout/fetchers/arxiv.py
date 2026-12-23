@@ -34,9 +34,9 @@ class ArxivFetcher:
     def search_planned_with_diagnostics(self, query: PlannedQuery, days: int, max_results: int) -> SourceFetchResult:
         return self._search_query(query.provider_query, days, query.max_results or max_results)
 
-    def submission_day(self, day, page_size, max_pages):
+    def submission_day(self, day, page_size, max_pages, *, categories=CATEGORIES):
         """One union query counts cross-lists once; stable day bounds prevent page overlap across dates."""
-        query = (f"{CATEGORIES} AND "
+        query = (f"{categories} AND "
                  f"submittedDate:[{day:%Y%m%d}0000 TO {day:%Y%m%d}2359]")
         papers = {}
         raw = pages = 0

@@ -52,6 +52,15 @@ def expand_related(ids):
     return len(papers), papers
 
 
+def _share_listing(path, day, result, today):
+    """Give the interest feed the complete answer, rejected papers included. Never fail discovery."""
+    try:
+        from paper_scout.interest_run import share_listing
+        share_listing(path, day, result, today)
+    except Exception as exc:
+        print(f"::warning::Interest feed did not receive the listing for {day} ({type(exc).__name__}).")
+
+
 def run_monitor(path, days=None, *, routes=None, screen=None, audit_path=None, observed=None,
                 paper_id=None):
     config = settings()["discovery"]
@@ -116,6 +125,8 @@ def run_monitor(path, days=None, *, routes=None, screen=None, audit_path=None, o
                     entry.update(available=result.available, retrieved_unique=len(papers),
                                  capped=result.page_limit_reached, incomplete=result.incomplete,
                                  pages=result.page_count)
+                    if isinstance(route, str) and re.fullmatch(r"\d{4}-\d\d-\d\d", route):
+                        _share_listing(path, route, result, end)
                     if result.page_error:
                         entry["error"] = result.page_error
         except (HttpRequestError, ValueError, KeyError, TypeError, ParseError) as exc:

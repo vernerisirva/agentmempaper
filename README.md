@@ -683,7 +683,8 @@ backlog share is zero until the owner approves the next stage.
 
 Each run takes one hold, recorded as spent, and saves it before the first request.
 Requests move their maximum out of the hold and return what they did not use. An
-interrupted run therefore costs its whole hold on its own day and leaves nothing open.
+interrupted run therefore costs its whole hold and leaves nothing open. If it could have
+crossed midnight UTC, the hold counts on both days.
 The hold does not use the scientific day claim, so neither side can block the other.
 Both count against the same Google limit. The one exception is a bill that cannot be
 trusted, such as an answer from another model. As for a scientific request, it closes

@@ -323,7 +323,7 @@ class Workflows(unittest.TestCase):
         from paper_scout.workflow_history import CLOCK_TITLE
         workflow = self.load("paper-scout.yml")
         self.assertIn(f"'{CLOCK_TITLE}'", workflow["run-name"])
-        self.assertEqual(list(workflow["jobs"]), ["claim", "scout"])
+        self.assertEqual(list(workflow["jobs"]), ["claim", "scout", "reading-list"])
         self.assertEqual(workflow["on"]["workflow_dispatch"]["inputs"]["trigger"]["default"], "manual")
         claim, scout = workflow["jobs"]["claim"], workflow["jobs"]["scout"]
         self.assertEqual(scout["needs"], "claim")

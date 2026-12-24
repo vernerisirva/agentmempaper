@@ -301,9 +301,13 @@ class HistoryWorkflowTests(unittest.TestCase):
         self.assertLess(timedelta(seconds=history.ANSWER), interest_budget.GRACE)
 
     def test_it_follows_a_finished_reading_list(self):
-        self.assertEqual(self.flow[True]["workflow_run"]["workflows"],
-                         [yaml.safe_load((WORKFLOW.parent / "interest-feed.yml").read_text())["name"]])
-        self.assertIn("workflow_run.conclusion == 'success'", self.job["if"])
+        # Asked for by the list itself: GitHub sends no event after a run its own token dispatched.
+        self.assertEqual(set(self.flow[True]), {"workflow_dispatch", "schedule"})
+        job = yaml.safe_load((WORKFLOW.parent / "interest-feed.yml").read_text())["jobs"]["history"]
+        self.assertEqual((job["needs"], job["permissions"]), (["score", "deploy"], dict(actions="write")))
+        self.assertIn("needs.score.outputs.scored == 'success'", job["if"])
+        self.assertIn("needs.score.outputs.generation != ''", job["if"])
+        self.assertIn(f"workflows/{WORKFLOW.name}/dispatches", job["steps"][0]["run"])
 
 
 if __name__ == "__main__":

@@ -5,6 +5,8 @@ name: Paper Scout reading list
 # OpenAI. It never assesses, promotes or rejects a paper.
 
 on:
+  # The daily clock's run dispatches this workflow itself. GitHub sends no workflow_run event
+  # for it. The event does arrive after the fallback cron, which is a second try for the day.
   workflow_run:
     workflows: ["Paper Scout"]
     branches: [main]
@@ -22,8 +24,8 @@ concurrency:
 
 jobs:
   score:
-    # Only the normal daily run starts this, whether or not its scientific part succeeded.
-    # A deployment, recovery or manual run does not, so the deployment below cannot recurse.
+    # Only the normal daily run or its fallback starts this, whether or not the scientific part
+    # succeeded. A deployment or recovery run does not, so the deployment below cannot recurse.
     if: >-
       github.repository == 'vernerisirva/agentmempaper' && github.ref == 'refs/heads/main' &&
       github.run_attempt == 1 && (github.event_name == 'workflow_dispatch' ||
@@ -31,8 +33,7 @@ jobs:
       github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.run_attempt == 1 &&
       github.event.workflow_run.path == '.github/workflows/paper-scout.yml' &&
       github.event.workflow_run.conclusion != 'skipped' &&
-      (github.event.workflow_run.event == 'schedule' ||
-      github.event.workflow_run.display_title == 'Paper Scout · daily clock')))
+      github.event.workflow_run.event == 'schedule'))
     runs-on: ubuntu-latest
     # Shorter than interest_budget.LIFETIME, so nothing can be billed after a hold expires.
     timeout-minutes: 45

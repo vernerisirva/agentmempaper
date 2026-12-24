@@ -635,8 +635,8 @@ These checks reduce errors and do not exclude them.
 methodological limitations as three fields. The full-text review never moves a paper in
 this list, and doubts never remove one.
 
-The [workflow](.github/workflows/interest-feed.yml) starts after the normal daily run,
-whether or not that run succeeded, and spends only the
+The normal daily run starts the [workflow](.github/workflows/interest-feed.yml) at its
+end, whether or not it succeeded. The fallback cron is a second try. It spends only the
 [interest feed share](#interest-feed-share). Scores, texts and receipts stay in private
 `interest_*_v1` tables.
 

@@ -591,3 +591,28 @@ jobs:
         run: |
           echo "::error::Scientific assessment failed, degraded or unexpectedly skipped. See the assessment health summary before retrying."
           exit 1
+
+  # GitHub starts no follow-up workflow after a run that its own token dispatched, and the
+  # daily clock dispatches this one that way. So the clock's run asks for the reading list
+  # itself, also when a later step failed. The list waits for this run to release the lock.
+  reading-list:
+    needs: [claim, scout]
+    if: >-
+      ${{ !cancelled() && github.ref == 'refs/heads/main' && github.run_attempt == 1
+      && inputs.trigger == 'clock' && needs.claim.outputs.proceed == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: write
+    steps:
+      - name: Queue the day's reading list
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # A second list after an unclear answer is harmless: the day's share is held once.
+          for attempt in 1 2 3; do
+            if gh api "repos/$GITHUB_REPOSITORY/actions/workflows/interest-feed.yml/dispatches" --method POST --field ref=main; then exit 0; fi
+            sleep $((attempt * 15))
+          done
+          echo "::error::Could not queue the reading list. The fallback cron starts it later today."
+          exit 1

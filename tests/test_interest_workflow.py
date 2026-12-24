@@ -54,11 +54,20 @@ class WorkflowTests(unittest.TestCase):
         self.assertIn("inputs\":{\"deploy_only\":\"true\",\"run_assessment\":\"false\"", self.text)
 
     def test_only_the_normal_daily_run_starts_it(self):
-        condition = self.jobs["score"]["if"]
-        self.assertIn("display_title == 'Paper Scout · daily clock'", condition)
-        self.assertIn("workflow_run.event == 'schedule'", condition)
-        main = (PATH.parent / "paper-scout.yml").read_text()
-        self.assertIn("'Paper Scout · daily clock' || 'Paper Scout'", main)
+        self.assertIn("workflow_run.event == 'schedule'", self.jobs["score"]["if"])
+        self.assertNotIn("display_title", self.jobs["score"]["if"])
+        # GitHub sends no workflow_run event after a run that its own token dispatched (seen on
+        # 22, 23 and 24 December 2026), so the clock's run has to ask for the list itself.
+        main = yaml.safe_load((PATH.parent / "paper-scout.yml").read_text())["jobs"]
+        job = main["reading-list"]
+        self.assertEqual((job["needs"], job["permissions"]), (["claim", "scout"], dict(actions="write")))
+        for part in ("!cancelled()", "inputs.trigger == 'clock'", "needs.claim.outputs.proceed == 'true'",
+                     "github.run_attempt == 1"):
+            self.assertIn(part, job["if"])
+        self.assertEqual(len(job["steps"]), 1)
+        self.assertIn("workflows/interest-feed.yml/dispatches", job["steps"][0]["run"])
+        self.assertIn("for attempt in 1 2 3", job["steps"][0]["run"])
+        self.assertIn("workflow_dispatch", self.flow[True])
 
     def test_only_the_reading_list_is_committed(self):
         run = next(s["run"] for s in self.steps("publish") if s.get("id") == "commit")

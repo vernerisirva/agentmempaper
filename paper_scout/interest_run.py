@@ -452,16 +452,24 @@ def similarity(papers):
 # --- Explanations ---------------------------------------------------------------------
 
 def _checked(client, paper, text):
-    """The receipt and the problems of one check, or nothing if no answer came."""
-    body, parts = interest.check_request(paper, text)
-    verdict = client.call("check", body, [paper["paper"]]) or client.call(
-        "check", interest.check_request(paper, text, quick=True)[0], [paper["paper"]])
-    if not verdict:
-        return None
-    try:
-        return verdict[0], interest.verdict_problems(verdict[1], parts)
-    except (KeyError, ValueError, TypeError):
-        return verdict[0], ["overall: the check was unreadable"]
+    """The receipts and the problems of both checks, or nothing if one of them gave no answer.
+
+    The second is always asked too, so that one repair can correct everything that was found."""
+    source, receipts, problems = f"{paper['title']}. {paper['abstract']}", {}, []
+    for step, request, judge in (
+            ("check", interest.check_request, interest.verdict_problems),
+            ("origin", interest.origin_request, lambda answer, parts: interest.origin_problems(answer, parts, source))):
+        body, parts = request(paper, text)
+        answer = client.call(step, body, [paper["paper"]]) or client.call(
+            step, request(paper, text, quick=True)[0], [paper["paper"]])
+        if not answer:
+            return None
+        receipts[step] = answer[0]
+        try:
+            problems += judge(answer[1], parts)
+        except (AttributeError, KeyError, ValueError, TypeError):
+            problems.append("overall: the check was unreadable")
+    return receipts, problems
 
 
 def explain(client, paper, today):
@@ -490,7 +498,8 @@ def explain(client, paper, today):
                 return None
             # Words that one check rejected stay rejected, even if the next one lets them pass.
             before = interest.rejected([(a["text"], a["problems"]) for a in attempts if "check" in a])
-            attempt["check"], problems = verdict
+            receipts, problems = verdict
+            attempt.update(receipts)
             problems = problems + [f"{k}: the same words were rejected before" for k in interest.STATEMENTS
                                    if (k, text[k]) in before]
             attempt["problems"] = problems
@@ -502,7 +511,7 @@ def explain(client, paper, today):
         verdict = _checked(client, paper, rest)
         if not verdict:
             return None
-        attempts.append(dict(text=rest, check=verdict[0], problems=verdict[1], wording=interest.WORDING))
+        attempts.append(dict(text=rest, **verdict[0], problems=verdict[1], wording=interest.WORDING))
         final = None if verdict[1] else rest
     if attempts:
         with client.lock, connect(client.path) as db, db:

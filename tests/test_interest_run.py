@@ -104,6 +104,10 @@ class FakeGemini:
         count = int(re.search(r"(\d+) statements", content)[1])
         return dict(papers=[dict(n=i, risk="", evidence="", verdict="supported", problem="") for i in range(1, count + 1)])
 
+    def origin(self, content):
+        return dict(papers=[dict(n=1, finding="success rises by 12%", credited="the replay buffer", source="the replay buffer",
+                                 passage=GOOD["what_quote"], verdict="same", problem="")])
+
 
 def same_title(papers):
     return lambda a, b: 1.0 if a["title"] == b["title"] else 0.0
@@ -291,7 +295,7 @@ class RunTests(FeedCase):
         self.assertIsNone(row["text"])
         self.assertTrue(row["abstract"].startswith("We introduce a replay buffer"))
 
-    def explained(self, check, *, second=dict(why="You could set this beside your own way of learning.")):
+    def explained(self, check, *, second=dict(why="You could set this beside your own way of learning."), **steps):
         """Explain one paper on a fresh ledger. ``check`` names the statements that one check rejects."""
         self.path.unlink()
         self.setUpLedger()
@@ -303,7 +307,7 @@ class RunTests(FeedCase):
             bad = check(names, len(asked))
             return dict(papers=[dict(n=i, risk="", evidence="", problem="Too strong." if n in bad else "",
                                      verdict="overstated" if n in bad else "supported") for i, n in enumerate(names, 1)])
-        result = self.score(FakeGemini(check=answer, write=lambda c: next(texts)))
+        result = self.score(FakeGemini(check=answer, write=lambda c: next(texts), **steps))
         text = self.feed()[0]["text"]
         self.assertEqual((result["explained"], result["partly"]), (int(bool(text)), int(bool(text) and len(text) < 4)))
         return set(text) if text else None, asked
@@ -343,6 +347,30 @@ class RunTests(FeedCase):
         texts = iter([GOOD, GOOD | dict(why="You could set this beside your own way of learning.")])
         self.score(FakeGemini(check=check, write=lambda c: next(texts)))
         self.assertEqual(self.rows("SELECT COUNT(*) FROM interest_texts_v1"), [(0,)])
+
+    def test_a_finding_from_another_experiment_is_repaired_or_not_shown(self):
+        def wrong(content):
+            answer = FakeGemini.origin(None, content)
+            answer["papers"][0].update(verdict="other", problem="The buffer raised it, not the new optimizer.")
+            return answer
+        self.intake(paper(1))
+        self.assertEqual(self.score(FakeGemini(origin=wrong))["explained"], 0)
+        # The general check accepted the text each time, so only the second question stopped it.
+        self.assertEqual([s for s, _ in self.model.sent if s in ("write", "check", "origin")],
+                         ["write", "check", "origin", "write"])
+        self.assertIn("what: The buffer raised it, not the new optimizer.", self.model.sent[-1][1])
+        attempt, = json.loads(self.rows("SELECT attempts FROM interest_texts_v1")[0][0])[:1]
+        self.assertNotEqual(attempt["check"], attempt["origin"])
+        kept = {r[0] for r in self.rows("SELECT reference FROM interest_calls_v1")}
+        self.assertLessEqual({attempt["check"], attempt["origin"]}, kept)
+
+    def test_both_checks_must_answer(self):
+        self.intake(paper(1))
+        self.score(FakeGemini(origin=lambda c: HTTPError("u", 503, "x", {}, io.BytesIO())))
+        self.assertEqual(self.rows("SELECT COUNT(*) FROM interest_texts_v1"), [(0,)])
+        for unreadable in ("{", dict(papers=["text"]), dict(papers=[]), dict(papers=[dict(n=1)])):
+            self.explained(lambda names, n: set(), origin=lambda c: unreadable)
+            self.assertIsNone(self.feed()[0]["text"], unreadable)
 
     def test_a_missing_verdict_is_a_rejection(self):
         self.intake(paper(1))
@@ -491,7 +519,7 @@ class RunTests(FeedCase):
 
     def test_scoring_leaves_money_for_the_list(self):
         self.intake(*(paper(n) for n in range(400)))
-        with patch.object(interest_budget, "FEED", 60 * USD // 100), patch.object(run, "TAIL", 70):
+        with patch.object(interest_budget, "FEED", 90 * USD // 100), patch.object(run, "TAIL", 70):
             result = self.score()
         self.assertLess(result["scored"], 400)
         self.assertEqual(result["explained"], result["listed"])

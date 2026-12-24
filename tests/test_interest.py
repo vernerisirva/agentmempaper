@@ -71,7 +71,7 @@ class RequestTests(unittest.TestCase):
         paper = dict(title="T" * 200, abstract="x" * 9000)
         for body, count in ((I.payload("score", I.listing([paper] * 24)), 1), (I.payload("compare", I.listing([paper] * 12)), 1),
                             (I.payload("wildcard", I.listing([paper] * 20)), 1), (I.write_request(paper), 1),
-                            (I.check_request(paper, GOOD)[0], 1)):
+                            (I.check_request(paper, GOOD)[0], 1), (I.origin_request(paper, GOOD)[0], 1)):
             self.assertLess(bound("google", body, date(2027, 1, 5))[0], USD // 5)
 
     def test_malformed_repeated_and_out_of_range_entries_are_dropped(self):
@@ -130,6 +130,33 @@ class ExplanationTests(unittest.TestCase):
         self.assertEqual(I.verdict_problems(text, list(I.STATEMENTS)), ["concern was not checked"])
         rows[1] |= dict(verdict="contradicted", problem="It used BM25.")
         self.assertEqual(I.verdict_problems(json.dumps(dict(papers=rows)), ["what", "why", "idea"]), ["why: It used BM25."])
+
+    def test_every_finding_needs_its_own_passage_and_the_right_source(self):
+        source = ("Swapping whole thoughts moves the answer in 61.0% of cases. On GPT-2, however, swapping $k$ directions "
+                  "moves only the readout. Two larger models were not edited.")
+        parts = ["what", "concern"]
+        def found(*items):
+            base = dict(n=1, finding="", credited="", passage="Swapping whole thoughts moves the answer", source="",
+                        verdict="same", problem="")
+            return I.origin_problems(json.dumps(dict(papers=[base | i for i in items])), parts, source)
+        self.assertEqual(found({}), [])
+        self.assertEqual(found(dict(finding="moves 61% of answers", passage="moves the answer in 61.0% of cases")), [])
+        self.assertEqual(found(dict(passage="Swapping whole thoughts moves … swapping k directions moves only the readout.")), [])
+        self.assertEqual(found(dict(finding="2 models untested", passage="Two larger models were not edited")), [])
+        for item, fragment in ((dict(verdict="other", problem="Directions did this."), "what: Directions did this."),
+                               (dict(verdict="wider"), "what: it credits"), (dict(verdict="absent"), "what: it credits"),
+                               (dict(passage="", finding="answers move"), "what: no passage"),
+                               (dict(passage="On GPT-2, swapping whole thoughts moves only the readout"), "what: no passage"),
+                               (dict(finding="moves 61% of answers"), "what: 61 is not")):
+            with self.subTest(item):
+                self.assertIn(fragment, " ".join(found(item)))
+        self.assertEqual(found({}, dict(n=2, verdict="other", problem="Not edited.")), ["concern: Not edited."])
+        self.assertEqual(found(dict(n=2)), ["what: the source of its finding was not named"])
+        for broken in (dict(n=3), dict(n=0), dict(n=True), dict(verdict="fine"), dict(extra=1)):
+            with self.subTest(broken), self.assertRaises(ValueError):
+                found(broken)
+        _, asked = I.origin_request(dict(title=TITLE, abstract=ABSTRACT), {"what": "A.", "idea": "B."})
+        self.assertEqual(asked, ["what", "idea"])
 
     def test_a_round_number_is_not_covered_by_its_first_digit(self):
         self.assertIn("20", " ".join(I.mechanical(GOOD | dict(why="It improves success by 20%."), TITLE, "We use 2 sets. " + ABSTRACT)))

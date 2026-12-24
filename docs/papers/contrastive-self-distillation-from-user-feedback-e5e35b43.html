@@ -1,0 +1,512 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contrastive Self-Distillation from User Feedback</title>
+  <meta name="description" content="Daily Paper Scout briefing for agentic memory, deep research agents, and memory mechanisms.">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <main class="page" id="main-content">
+
+        <header class="archive-hero paper-detail-hero">
+          <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
+          <h1>Contrastive Self-Distillation from User Feedback</h1>
+          <p class="hero-copy">Changyue Wang, Qingyao Ai, Mo Yu, Blaze Chen, Weihang Su, Min Zhang, Yiqun Liu</p>
+          <div class="paper-detail-actions">
+            <a class="paper-link" href="https://arxiv.org/abs/2612.35151v1">Open paper</a>
+            <a class="paper-detail-link" href="contrastive-self-distillation-from-user-feedback-e5e35b43.json">Download paper JSON</a>
+          </div>
+        </header>
+        <section class="paper-detail-layout">
+          <section class="detail-panel">
+            <p class="section-kicker">Authors</p>
+            <p>Changyue Wang, Qingyao Ai, Mo Yu, Blaze Chen, Weihang Su, Min Zhang, Yiqun Liu</p>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Publication/date metadata</p>
+            <dl class="detail-metadata">
+              <div><dt>Display date</dt><dd>Published 2026-12-21</dd></div>
+              <div><dt>Publication date</dt><dd>2026-12-21</dd></div>
+              <div><dt>Publication year</dt><dd>2026</dd></div>
+              <div><dt>Publication date source</dt><dd>arxiv</dd></div>
+              <div><dt>Publication date precision</dt><dd>day</dd></div>
+              <div><dt>Publication date confidence</dt><dd>high</dd></div>
+            </dl>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Sources</p>
+            <ul><li>arXiv</li><li>Hugging Face Daily Papers</li><li>OpenAlex</li></ul>
+            <div class="secondary-links"><a href="https://doi.org/10.48550/arxiv.2612.35151">DOI</a><a href="https://arxiv.org/abs/2612.35151">arXiv</a><a href="https://openalex.org/W7253989048">OpenAlex</a></div>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Why included</p>
+            <p>Research topics: Self-improving AI</p>
+          </section>
+
+          <section class="detail-panel wide">
+            <p class="section-kicker">Abstract / summary</p>
+            <p>Large language models deployed in production generate a large volume of real user interactions. Users rarely provide explicit scores, but often correct errors, clarify requirements, or express dissatisfaction in follow-up messages, making subsequent user messages a cheap yet rich learning signal. Self-distillation m...</p>
+          </section>
+          <section class="detail-panel wide quality-detail-panel">
+      <h2>Passed AI screen</h2>
+      <p>The manuscript presents an elegant theoretical insight backed by comprehensive empirical validation, thorough ablation studies, multi-judge verification, and clear diagnostics of failure modes in existing methods. The study conforms to rigorous evaluation practices and provides strong evidence supporting all main claims.</p>
+      <p>The authors explicitly acknowledge limitations, including the inability of single follow-up messages to reliably pinpoint fine-grained token edits when user feedback directly quotes erroneous spans due to copying effects.</p>
+      <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
+      <details><summary>Quality evidence and provenance</summary>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-24T06:02:09.397944+00:00.</p>
+        <p>Coverage: 98654 of 98654 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Large language models deployed in production generate a large volume of real interactions with users.
+Users rarely provide explicit scores for responses, but they often correct errors, clarify requirements,
+or express dissatisfaction through follow-up messages, making subsequent user messages a cheap yet
+rich learning signal. A class of self-distillation methods, such as SDPO, uses the next user message
+as hindsight evidence. After reading it, the model re-scores the preceding response, and the resulting
+token-level score change is distilled back into the model. Although distilling this score change can
+yield strong empirical gains, we show that the change itself contains a systematic confound: even empty
+templates or unrelated messages induce sizable, response-dependent score shifts. Directly distilling
+the full score change therefore writes this component into the update as well, </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>which is unrelated to
+the current feedback. Theoretically, we show that this component is independent of the message and
+enters the score additively, so it cancels when the scores under the real message are contrasted with
+those under randomly sampled reference messages, without having to estimate it. Building on this
+result, we propose CoSD (Contrastive Self-Distillation), which distills how much more the real message
+shifts the model&#x27;s scores than a few reference messages sampled from other interactions, requiring no
+external reward model, preference annotations, or additional generation. Furthermore, CoSD allows
+cross-session user history to inform how the current message is interpreted. Since message-independent
+effects of the shared context cancel in the contrast, all branches can condition on the user&#x27;s history
+without distilling the user-dependent normalization it introduces. </blockquote></details></li><li><strong>Contribution clarity — pages 1–2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>empty feedback template produces a response-varying score shift, and that filling in unrelated
+messages from other interactions yields shifts of comparable magnitude to the real follow-up. After
+the empty-template shift is subtracted, each reply retains a residual shift. This residual is not noise,
+since two disjoint sets of reference messages reproduce it almost exactly reply by reply, and it varies
+across replies, so no single constant removes it. Directly distilling the full score therefore writes a
+message-independent part into the update alongside the actual feedback signal.
+∗This work was done during an internship at Tencent Hunyuan.
+†Corresponding author.
+1
+arXiv:2612.35151v1  [cs.CL]  21 Dec 2026
+Contrastive Self-Distillation from User FeedbackPublished as a conference paper at ICLR 2027
+Based on this observation, we propose CoSD ( Contrastive Self-Distillation), which replaces </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the
+comparison target. Instead of comparing the real-message score against the original policy, CoSD
+compares it against scores under several reference messages sampled from other interactions with
+length matching. Since both branches share the response and the template, any additive term that
+does not depend on the message content cancels exactly without having to be estimated, leaving only
+the difference introduced by the real message relative to the reference background. Like SDPO, this
+method still requires no reward model, preference annotation, or additional generation.
+The contrastive construction also enables safely incorporating the user&#x27;s cross-session history. In real
+deployments, the same user often has multiple sessions whose records are informative for interpreting
+the current feedback, but in SDPO the history simply becomes part of the message-independent
+background that </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>tokens with positive advantage up and those with negative advantage down. The
+training loss is a weighted log-likelihood L(θ) =−E D[(1/L) ∑︁t sg[Vt(o+)] logπ θ(yt |c, y&lt;t)],wheresg[·]denotes stop-gradient.
+The two conditions in Eq. 1 differ simultaneously in whether the model has entered the feedback-
+reading context and in what the message says. Since the baseline is the score without any message,
+theentirechange enters the training signal, including any component independent of message content.
+We measure this component with two probes. Fixing (c, y)and the template, we score y under the
+empty template T(∅) to isolate the template&#x27;s own effect, and under unrelated messages o− drawn
+from other interactions to reveal message-independent shifts beyond the template.</blockquote></details></li><li><strong>Contribution clarity — pages 3–4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Two models (Qwen3-4B and Qwen3-8B (Yang et al., 2025)) score the same 2,000 logged replies
+sampled from WildChat (Zhao et al., 2024) under three conditions: the real follow-up, the empty
+template, and the mean over 25 length-matched reference messages, each relative to the no-template
+baseline. We report the reply-level mean advantage(1/L) ∑︁t Vt(o)(average over tokens).
+3
+Contrastive Self-Distillation from User FeedbackPublished as a conference paper at ICLR 2027
+−2 0 2
+Reference set A
+−2
+0
+2
+Reference set B
+r = 0.88
+(a) Qwen3-4B
+−2 0 2
+Reference set A
+−2
+0
+2
+Reference set B
+r = 0.91
+(b) Qwen3-8B
+After empty-template subtraction (nats/token; 10 references per set)
+0.0 0.1 0.2
+Mean |shift| (nats/token)
+Qwen3-4B
+Qwen3-8B
+0.192
+0.120
+0.101
+0.089
+(a) Empty-template control
+0% 50% 100%
+Remaining mean square
+Qwen3-4B
+Qwen3-8B
+78%
+94%
+(b) Global-mean control
+Before empty subtraction After </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>reference background. The total shift tracks the background across deciles,
+and the shaded gap between them is the message-specific part. The message-independent component
+is thus not a fixed offset but varies systematically with the response.
+The residual is reproducible and not a constant.Subtracting the empty-template shift from the
+background leaves a residual whose mean absolute magnitude is of the same order as the background
+itself (Figure 2, right, panel a). This residual is reproducible: two disjoint blocks of ten reference
+messages yield per-reply Pearson correlations of 0.88 and 0.91 (Figure 2, left). In contrast, subtracting
+a single global mean from the background removes only 22% (4B) and 6% (8B) of its mean square
+(Figure 2, right, panel b). Most of the background therefore varies across replies, motivating a
+per-reply, message-level contrast (Section 4). Consistently, </blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>this choice (Appendix A).
+Ideal teacher.Since T(o) instructs the model to use the future user message to guide its answer,
+the ideal teacher infers the user&#x27;s intent fromT(o)and reweightsπ(y|c)accordingly:
+logπ(y|c, T(o)) = logπ(y|c) + logp(T(o)|c, y)−logp(T(o)|c),(3)
+wherep(T(o)|c) := ∑︁y′ π(y ′ |c)p(T(o)|c, y ′).
+4
+Contrastive Self-Distillation from User FeedbackPublished as a conference paper at ICLR 2027
+Three terms of the SDPO signal.The decomposition is stated at sequence level. Writing V(o) :=∑︁
+t Vt(o)andκ(c, o) :=−logp(T(o)|c), substituting Eq. 3 and expandinglogpvia Eq. 2 gives:
+V(o +) =r(o +;c, y)⏞ ⏟⏟ ⏞
+(i) depends ono + andy
+−logZ(c, y)⏞ ⏟⏟ ⏞
+(ii) depends only ony
++κ(c, o +)⏞ ⏟⏟ ⏞
+(iii) constant iny
+.(4)
+Term (i) captures how well the response aligns with the guidance in T(o +). Term (iii) depends only
+on o+ and is constant with respect to y. Term (ii) depends only on y, not </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>CoSD shares the same loss as SDPO but replaces the advantage. We define the reference distribution
+Q(· |c, ℓ)as the distribution of follow-up messages from other interactions in the training corpus,
+filtered to match the length ℓ=|o +| of the real message. The writers of these messages have not
+seen the current responsey. Samplingo −1 , . . . , o−k iid∼Q(· |c,|o+|), the CoSD advantage is:
+ˆ︁Ct :=s t(o+)−(1/k) ∑︁kj=1 st(o−j ).(6)
+The training loss is:
+L(θ) =−E (c,y,o+)∼D
+[︁
+(1/L) ∑︁Lt=1 sg[ ˆ︁Ct] logπ θ(yt |c, y&lt;t)]︁,(7)
+where L is the number of tokens in y and sg[·] denotes stop-gradient. The branch in Eq. 7 that
+receives gradients is theupdate branch. Thereal branch, which reads T(o +), and the k reference
+branches, which read T(o −j ), compute ˆ︁Ct without gradients; we refer to them collectively as the
+scoring branches.
+Cancellation identity.Adding and subtracting s∅t in Eq. 6 gives </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>ˆ︁Ct =V t(o+)−(1/k) ∑︁j Vt(o−j ),
+so the CoSD advantage is the SDPO advantage minus the mean SDPO advantage of the reference
+messages. More generally, ifs t(o) =a t(c, y) +et(o;c, y)wherea t does not vary witho, then
+ˆ︁Ct =e t(o+;c, y)−(1/k) ∑︁kj=1 et(o−j ;c, y).(8)
+Any message-independent additive term vanishes exactly for any k≥1 , without estimating at and
+without any model assumptions. This holds token by token.
+What is cancelled under the utterance model.Subtracting the reference decomposition (Eq. 5)
+from Eq. 4 for each reference and averaging gives the sequence-level advantage
+ˆ︁C=r(o +;c, y)−(1/k) ∑︁kj=1 r(o−j ;c, y) +κ(c, o+)−(1/k) ∑︁kj=1 κ(c, o−j )⏞ ⏟⏟ ⏞
+∆κ,does not depend ony
+.(9)
+The term −logZ(c, y) cancels exactly for every k, as does any further message-independent term
+such as a template-induced perturbation. Taking the expectation over Q replaces the averages by
+EQ[·]; </blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>so that the advantage and the
+updated distribution are defined on the same condition. This is consistent with the discipline that all
+branches differ only in the message. At deployment, H=∅ . Since parameters are shared across
+all users, the learned changes reside in shared parameters rather than user-specific ones. We further
+examine the performance gap when the update branch omitsH(Appendix F.3).
+6
+Contrastive Self-Distillation from User FeedbackPublished as a conference paper at ICLR 2027
+Table 1:Main results on real-world logs (WC = WildChat, WF = WildFeedback). Log-only methods (no
+additional generation). Bold = best within each backbone×corpus block and strictly above Base.
+Backbone Train data Method AlpacaEval LC Arena-Hard Arena Creative IFEval MMLU-Pro
+Qwen3-4B
+– Base 32.75 6.50 9.05 78.19 58.47
+WC
+SFT 15.75 3.61 4.81 76.34 52.85
+SDPO 42.88 6.07 11.63 74.31 60.53
+CoSD 45.41 7.17 </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>15.76 76.52 61.59
+WF
+SFT 9.62 2.52 2.57 76.34 50.28
+SDPO 33.85 5.52 9.5380.0458.24
+CoSD 44.56 6.73 11.40 79.48 60.76
+Qwen3-8B
+– Base 44.47 9.02 17.98 81.52 63.00
+WC
+SFT 21.21 5.44 7.29 80.59 59.67
+SDPO 42.08 7.56 8.96 80.04 61.85
+CoSD 57.22 9.20 23.39 82.62 64.31
+WF
+SFT 19.69 4.17 5.86 77.82 58.07
+SDPO 35.13 7.71 11.82 81.15 61.34
+CoSD 52.18 9.75 21.90 81.89 63.88
+Olmo-3-7B-Instruct
+– Base 43.70 5.39 15.91 81.15 53.57
+WC
+SFT 36.635.6313.5582.8152.44
+SDPO 46.88 5.36 17.76 82.2654.32
+CoSD 47.67 5.20 21.51 81.70 54.23
+WF
+SFT 38.80 3.78 14.10 82.99 45.10
+SDPO 45.37 5.31 18.19 80.78 53.95
+CoSD 47.33 5.87 18.22 83.55 54.17</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Real-world log experiments.We train on about 50,000 interaction triples from each of two public
+dialogue corpora, WildChat (Zhao et al., 2024) and WildFeedback (Shi et al., 2026), following the
+data scale of Buening et al. (2026). Three backbone models are evaluated: Qwen3-4B, Qwen3-8B,
+and Olmo-3-7B-Instruct (Olmo et al., 2026). All runs use the same recipe: effective batch size 128, 2
+epochs, learning rate2×10 −6, andk= 3length-matched reference messages per sample.
+Baselines.Log-only methods that require no additional generation: the initialBasemodel,SFT
+(supervised fine-tuning on the logged responses), andSDPO. Methods that additionally generate:
+self-revision SFT (SRSFT),DPO(Rafailov et al., 2023), andSimPO(Meng et al., 2024) all start
+from a self-revision step, in which the base model rewrites its logged response conditioned on the
+user&#x27;s follow-up message. SRSFT fine-tunes on the </blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>revision; DPO and SimPO use it as the preferred
+response and the logged response as the rejected one. All methods share the recipe above; Appendix H
+sweeps their main hyperparameters and adds common regularizers to SDPO.
+Evaluation.Five benchmarks are used: AlpacaEval length-controlled win rate (LC) (Dubois et al.,
+2025), Arena-Hard (AH) and Arena creative writing (AC) (Li et al., 2025), IFEval prompt-strict
+accuracy (IF-s) (Zhou et al., 2023), and MMLU-Pro 5-shot (Wang et al., 2024). LC, AH, and AC are
+7
+Contrastive Self-Distillation from User FeedbackPublished as a conference paper at ICLR 2027
+Table 2:Comparison with generation-requiring baselines on three open-ended win-rate metrics. Bold = best in
+each backbone×corpus block.
+WildChat WildFeedback
+Backbone Method AlpacaEval LC Arena-Hard Arena Creative AlpacaEval LC Arena-Hard Arena Creative
+Qwen3-4B
+SRSFT 17.90 3.43 3.14 14.46 3.14 </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>3.84
+DPO 36.75 6.79 8.12 37.40 6.04 9.91
+SimPO 40.357.1712.09 36.80 6.44 10.25
+CoSD 45.41 7.17 15.76 44.56 6.73 11.40
+Qwen3-8B
+SRSFT 26.54 5.22 8.64 26.01 4.88 7.32
+DPO 52.02 9.01 22.83 47.45 9.17 17.84
+SimPO 53.30 9.13 22.62 49.99 9.5222.72
+CoSD 57.22 9.20 23.39 52.18 9.75 21.90
+Olmo-3-7B-Instruct
+SRSFT 39.77 5.34 13.90 38.93 4.66 12.81
+DPO 46.46 4.71 18.28 45.32 5.02 17.44
+SimPO 44.725.8720.44 46.15 5.72 17.73
+CoSD 47.67 5.20 21.51 47.33 5.87 18.22
+LC AH AC IF-s MMLU-Pro
+0
+50
+WildChat
+LC AH AC IF-s MMLU-Pro
+0
+50
+WildFeedback
+Base SDPO CoSD
+Figure 4:Gemma3-12B results. SDPO degrades on all metrics. Values in Table 14.
+judge-based open-ended win rates, directly measuring the training objective. IF-s and MMLU-Pro
+are held-out capability tests. The judge for win-rate benchmarks is GPT-5-mini (Singh et al., 2026).
+On- and off-policy experiments.The logged responses above come from other </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>LLMs, so the
+log experiments are off-policy. To test CoSD when responses are generated on-policy, we use a
+simulated user who replies to each new response, and compare on-policy training with an off-policy
+counterpart under the same setup. The task is TL;DR summarization (Stiennon et al., 2022), with two
+user personas: &quot;more formatting,&quot; who prefers lists and markdown, and &quot;commit to one answer,&quot; who
+wants a single best answer rather than more options. We select two backbones from different families
+than the judge: Olmo-3-7B-Instruct and Gemma3-12B (Team et al., 2025), with 250 interactions per
+arm. The user simulator and judge are both Qwen3-8B, following the setup of Buening et al. (2026).
+In the off-policy setting, responses are pre-generated by DeepSeek-V4-Flash-0731 (DeepSeek-AI
+et al., 2026) and held fixed through training. Full configuration is in Appendix I.</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 1 reports results for three backbones on two corpora. CoSD improves over Base on AlpacaEval
+LC and Arena Creative in all six settings and on Arena-Hard in five. SDPO improves LC over Base
+on Qwen3-4B and Olmo-3-7B-Instruct but lowers Arena-Hard in every setting, and on Qwen3-8B
+it falls below Base on all three judge-based metrics (Appendix O evaluates an alternative hindsight
+template from the official repository on Qwen3-8B). SFT on the logged responses lowers LC on every
+backbone and most other metrics, confirming that the logged responses are not suitable as imitation
+targets. IF-s and MMLU-Pro are largely preserved by CoSD, so the gains on open-ended benchmarks
+do not come at the expense of instruction following or knowledge.
+Comparison with generation-requiring baselines.Table 2 compares CoSD against methods
+that additionally generate new responses (SRSFT, DPO, SimPO) on the </blockquote></details></li><li><strong>Contribution clarity — pages 8–9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>three judge-based win-rate
+metrics. CoSD leads on AlpacaEval LC in all six backbone ×corpus settings and leads on Arena
+Creative in five of six, despite using only the logged responses. On Qwen3-8B, DPO and SimPO are
+competitive on some metrics, but CoSD maintains the overall lead.
+8
+Contrastive Self-Distillation from User FeedbackPublished as a conference paper at ICLR 2027
+Table 3:Component ablation (Qwen3-4B×WildChat).
+Setting Contrast References History LC AH AC
+SDPO42.88 6.07 11.63
+SDPO, empty-template baseline39.86 5.71 7.34
+Contrastive only✓k=1random 43.76 6.50 13.35
+History only✓43.18 6.11 11.51
+Contrast + History (k=1)✓k=1random✓44.55 6.52 14.49
+Contrast + History (k=3)✓k=3random✓45.07 7.07 14.27
+CoSD (full) ✓ k=3matched ✓ 45.41 7.17 15.76
+50 150 250
+Interactions
+0
+50
+100
+Win rate vs. Base
+More formatting
+on-policy
+SDPO
+CoSD
+50 150 250
+Interactions
+More formatting
+off-policy
+50 </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>150 250
+Interactions
+Commit to one answer
+on-policy
+50 150 250
+Interactions
+Commit to one answer
+off-policy
+Figure 5:On-policy and off-policy experiments on Olmo-3-7B-Instruct. Win rate vs. Base over 250 interactions.
+Shading =±1 SE. Dashed line = 50%.
+Robustness on Gemma3-12B.We additionally train Gemma3-12B (Team et al., 2025) on both
+corpora with the same recipe. Figure 4 shows that SDPO degrades sharply on Gemma3-12B, including
+on IFEval and MMLU-Pro, which do not depend on a judge, while CoSD improves LC on both
+corpora and all five metrics on WildFeedback. We investigate the cause in Appendix J.</blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Figure 5 reports win rates against Base on Olmo-3-7B-Instruct; results on Gemma3-12B are in
+Appendix I. At the final checkpoint CoSD exceeds both SDPO and Base in all four cells, while SDPO
+ends below Base in three. On-policy, SDPO improves under &quot;more formatting&quot; (43.93 to 61.96) but
+declines under &quot;commit to one answer&quot; (50.00 to 33.33), while CoSD improves under both, to 90.35
+and 87.50. Off-policy the gap is larger: SDPO stays below Base throughout for both personas (at
+most 38.10), while CoSD rises to 96.99 and 69.57.</blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Unless noted otherwise, ablations use Qwen3-4B on WildChat with the main-experiment recipe. The
+appendix reports further ablations: removing or swapping the user history, filtering semantically
+related reference messages, conditioning the update branch without history, batch-mean centering
+of the SDPO advantage, and training with random messages (Appendix F), as well as varying the
+reference message distribution (Appendix N).
+Component ablation.Table 3 compares variants that differ in which components are active.
+Replacing SDPO&#x27;s no-message baseline with the empty-template score, which removes only the
+template&#x27;s own contribution to the shift, lowers all three metrics. The contrastive objective alone
+(k=1, no history) improves over SDPO on all three metrics. Adding user history to SDPO alone
+changes LC from 42.88 to 43.18; combined with the contrast it reaches 44.55. Increasingk and </blockquote></details></li><li><strong>Contribution clarity — page 17</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>repeated spans and more than half run to the generation cap, while CoSD&#x27;s repetition
+rate, cap rate, and length distribution stay at the Template 1 level. Appendix O further tests a second
+hindsight template present in the official SDPO repository on Qwen3-8B.
+Table 4:Template sensitivity. Three semantically equivalent injection formats.
+SDPO CoSD
+Backbone Format LC AH AC IF-s MMLU-Pro LC AH AC IF-s MMLU-Pro
+Qwen3-4B
+Template 1 42.88 6.07 11.63 74.31 60.53 45.41 7.17 15.76 76.52 61.59
+Template 2 12.03 3.13 1.59 31.79 15.58 44.17 5.81 14.14 75.60 60.74
+Template 3 6.61 2.62 1.01 22.74 10.74 44.84 6.80 14.01 74.49 60.73
+Olmo-3-7B-Instruct
+Template 1 46.88 5.36 17.76 82.26 54.32 47.67 5.20 21.51 81.70 54.23
+Template 2 45.79 4.95 15.13 82.81 54.17 47.00 5.54 19.55 83.36 54.03
+Template 3 46.04 5.02 17.62 83.18 54.40 46.73 5.13 19.62 83.36 53.75
+Table 5:Output-side statistics on the 805 </blockquote></details></li><li><strong>Contribution clarity — page 18</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Contrastive Self-Distillation from User FeedbackPublished as a conference paper at ICLR 2027
+D Seed Replication
+Table 6 reports results from an independent three-seed replication (seeds 42, 43, 44) for Qwen3-4B on
+WildChat, with all models re-evaluated in each run. Each cell shows the mean ± standard deviation
+across the three runs. ∆ is the difference in means (CoSD − SDPO), with a two-sample Welch&#x27;s
+95% confidence interval across the three runs. &quot;Sig.&quot; indicates whether the 95% CI excludes zero.
+CoSD improves over SDPO significantly on LC, MMLU-Pro, and AH. AC and IF-s do not reach
+significance with three seeds.
+Table 6:Seed replication (Qwen3-4B×WildChat, seeds 42/43/44).
+Metric Base SFT SDPO CoSD∆[95% CI] Sig.
+AlpacaEval LC 32.87±0.31 15.63±1.04 42.73±0.79 45.34±0.77 +2.61 [+0.84, +4.38] Yes
+MMLU-Pro 58.32±0.16 53.07±0.37 60.53±0.01 61.35±0.20 +0.82 [+0.32, +1.32] Yes
+Arena Creative </blockquote></details></li><li><strong>Contribution clarity — page 18</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>9.24±0.42 4.68±1.43 12.35±0.77 14.69±1.47 +2.34 [−0.71, +5.39] No
+Arena-Hard 6.43±0.26 3.76±0.58 6.32±0.41 7.36±0.46 +1.04 [+0.05, +2.03] Yes
+IFEval 77.76±0.28 76.09±0.11 75.29±0.87 75.72±0.83 +0.43 [−1.51, +2.37] No
+E Judge Independence
+To verify that the main results do not depend on the choice of judge, we re-evaluate the same four
+model outputs (Base, SFT, SDPO, CoSD on Qwen3-4B × WildChat) with three judges: GPT-5-mini
+(the main-text judge), Gemini-2.5-Flash (Comanici et al., 2025), and DeepSeek-V4-Flash-0731. All
+prompts, position swaps, and answer parsers are identical across judges. Table 7 reports AlpacaEval
+LC, Arena-Hard, and Arena Creative separately. The GPT-5-mini row uses the values from Table 1.
+On AlpacaEval LC the ranking CoSD &gt; SDPO &gt; Base &gt; SFT is identical under all three judges
+(pairwise Kendall τb = +1.00). On Arena-Hard the first two judges agree on CoSD &gt; Base &gt; </blockquote></details></li><li><strong>Contribution clarity — page 18</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>SDPO
+&gt; SFT, while DeepSeek ranks Base first and CoSD second. On Arena Creative, Gemini ranks SDPO
+above CoSD while the other two rank CoSD first. SFT is consistently last under all judges on all
+three metrics.
+Table 7:Judge independence (Qwen3-4B×WildChat). Same outputs, different judges.
+AlpacaEval LC Arena-Hard Arena Creative
+Judge Base SFT SDPO CoSD Base SFT SDPO CoSD Base SFT SDPO CoSD
+GPT-5-mini 32.75 15.75 42.8845.416.50 3.61 6.077.179.05 4.81 11.6315.76
+Gemini-2.5-Flash 37.33 16.41 41.8546.4910.42 5.22 10.2913.165.08 2.728.117.31
+DeepSeek-V4-Flash 33.81 16.84 37.6038.58 5.703.57 4.48 5.49 4.62 2.71 5.536.19
+F Further Ablation Studies
+All experiments in this appendix use the main-experiment recipe.</blockquote></details></li><li><strong>Contribution clarity — page 19</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 10 reports three controls. Batch-mean centering of the SDPO advantage lowers LC from 42.88
+to 41.81, consistent with Section 3.2: a single constant removes only a small part of the background,
+and centering the remainder introduces noise. SDPO trained with random messages collapses (LC
+23.87), since the full score change under an irrelevant message is distilled without correction. CoSD
+trained with the same random messages returns to the neighborhood of Base (LC 32.54), confirming
+that the contrastive form does not manufacture a learning direction from the reference distribution.
+G Computational Overhead
+Cost accounting.We count 2N FLOPs per token for a forward pass and 4N for a backward pass,
+with one forward recomputed under gradient checkpointing, so the update branch costs 8N per token
+and each scoring branch 2N. The scoring forwards are executed by the model being trained, </blockquote></details></li><li><strong>Contribution clarity — page 20</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>optimizer, learning rate, schedule, and batch geometry of the
+SDPO recipe. SimPO uses β= 2.0 and γ/β= 0.5 , the values recommended by Meng et al. (2024)
+for instruction-tuned backbones, and imports every component other than the loss from the DPO
+baseline, so that SimPO and DPO differ in the loss alone. We keep the learning rate at 2×10 −6
+for SimPO rather than adopting the lower value used in its paper, so that the DPO-versus-SimPO
+comparison does not also change the learning rate; the sweep below includes lower learning rates for
+both.
+Sweep design.Since all baselines share one recipe, a natural concern is that this recipe under-tunes
+them. We sweep the main hyperparameters of each baseline on Qwen3-4B × WildChat, keeping
+every other setting of the main recipe fixed. The main-experiment configurations are highlighted in
+bold, and all cells are evaluated with the same judge and </blockquote></details></li><li><strong>Contribution clarity — page 25</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>AH, and 8.49 AC, close to Base
+and below CoSD on all three metrics (Figure 9).
+L Token-Level Credit Assignment Diagnostics
+Figure 3 illustrates token-level advantages on an individual logged interaction. To evaluate token-level
+credit assignment quantitatively, we construct two datasets with known target spans to be edited and
+perform forward-only scoring with frozen Base weights on Qwen3-4B and Qwen3-8B.
+Evaluation sets and metrics.Thecontrolled set(500 examples) pairs logged WildChat responses
+with templated feedback across three categories: removing the conclusion paragraph (200 examples),
+avoiding bullet lists (200 examples), and corrupting a number in the response paired with feedback that
+quotes the wrong number (100 examples). Thereal set(914 examples) selects training interactions
+whose follow-up messages request explicit error corrections or formatting changes (filtered </blockquote></details></li><li><strong>Contribution clarity — page 25</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Qwen3-8B
+Unedited|A| ↓Gap↑Unedited|A| ↓Gap↑
+Feedback typenSDPO CoSD SDPO CoSD SDPO CoSD SDPO CoSD
+Remove conclusion 200 0.311 0.156−0.016 0.031 0.155 0.084−0.039−0.002
+No bullet list 200 0.419 0.321−0.113 0.012 0.276 0.213−0.096 0.030
+Wrong number (quoted) 100 0.364 0.284−5.293−5.862 0.212 0.172−4.789−5.037
+Real set 914 0.366 0.312 0.161 0.135 0.246 0.219 0.127 0.110
+Collateral shifts and structural update direction.Table 18 shows two consistent patterns across
+both models. First, on tokens not targeted by the feedback, CoSD yields a lower mean|A| than SDPO
+across all categories on both Qwen3-4B and Qwen3-8B. For instance, unedited-token |A| drops from
+0.311 to 0.156 on Qwen3-4B (0.155 to 0.084 on Qwen3-8B) for conclusion removal, and from 0.366
+to 0.312 on Qwen3-4B (0.246 to 0.219 on Qwen3-8B) on the real set. Second, on conclusion removal
+and bullet-list removal, SDPO assigns a higher </blockquote></details></li><li><strong>Contribution clarity — page 26</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>copying effect, causing both SDPO and CoSD to
+assign positive advantage to the corrupted number.
+M Feedback-Axis versus Input-Axis Contrast
+Comparison of contrastive axes.CREDIT (Shen et al., 2026) and CoSD construct contrastive
+baselines along different axes. CREDIT keeps the response y and feedback o+ fixed while replacing
+the input prompt with other prompts, whereas CoSD keeps the input x and response y fixed while
+replacing only the follow-up message. Consequently, the feedback axis removes the message-
+independent background bQ(c, y)associated with the specific (x, y)pair, whereas CREDIT retains
+the full SDPO log-ratio on (x, y)and can only remove the portion of the background averaged across
+inputs.
+Controlled training comparison.To isolate the effect of the contrastive axis under the ex-
+act same training data, user-history access, token-level loss, reference count ( k=3), and </blockquote></details></li></ul>
+      </details>
+      <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
+    </section>
+          <section class="detail-panel wide structured-card-panel">
+            <p class="section-kicker">Structured research card</p>
+            <dl class="detail-metadata structured-card-fields">
+            <div>
+              <dt>Research categories</dt>
+              <dd>Self-improving AI</dd>
+              <dd class="structured-provenance">Provenance: topic classifier</dd>
+            </div>
+
+            <div>
+              <dt>Research relevance</dt>
+              <dd>Research topics: Self-improving AI</dd>
+              <dd class="structured-provenance">Confidence: medium · Provenance: rule</dd>
+            </div>
+
+            <div>
+              <dt>Limitations / uncertainty</dt>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
+              <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
+            </div>
+            </dl>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Review metadata</p>
+            <ul>
+              <li>Decision: Highly relevant</li>
+              <li>Internal screening score: 97/100</li>
+              <li>Screening category: Self-improving AI</li>
+              <li>Tags: Self-improving AI</li>
+            </ul>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Provenance</p>
+            <ul><li>Metadata sources: arxiv, huggingface, openalex</li><li>Latest revision / source update: 2026-12-21</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-23 04:19:36</li><li>Last seen by Paper Scout: 2026-12-24 05:47:42</li></ul>
+            <ul><li>DOI: 10.48550/arxiv.2612.35151</li><li>arXiv: 2612.35151</li><li>OpenAlex: W7253989048</li><li>arXiv IDs: 2612.35151</li><li>OpenAlex IDs: W7253989048</li><li>Hugging Face Daily Papers IDs: 2612.35151</li></ul>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Exports</p>
+            <p><a href="contrastive-self-distillation-from-user-feedback-e5e35b43.json">Download paper JSON</a></p>
+            <details class="paper-more">
+              <summary>Citation text</summary>
+              <p>Contrastive Self-Distillation from User Feedback. Changyue Wang, Qingyao Ai, Mo Yu, Blaze Chen, Weihang Su, Min Zhang, Yiqun Liu. 2026-12-21. https://arxiv.org/abs/2612.35151v1</p>
+            </details>
+          </section>
+        </section>
+
+  </main>
+</body>
+</html>

@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>Change2Task: From Repository Changes to Executable Coding Agent Tasks and Environments</h1>
           <p class="hero-copy">Haomin Qi, Xingliang Wang, Xuanqi Gao, Baihui Sang, Xin Zhang, Minghua Ma, Pengfei Gao, Yu Kang, Qingwei Lin, Saravan Rajmohan, Dongmei Zhang, Qi Zhang</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,433 @@
             <p>Teams need a steady supply of executable tasks to train and evaluate coding agents. Past bug fixes and feature requests offer realistic tasks, but rebuilding old environments can be costly and brittle. Today&#x27;s code already contains the solutions. We present Change2Task, which turns merged pull requests into executab...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The study addresses an impactful problem in coding agent benchmarking with a methodologically sound, transparent, and reproducible design. The experimental validation combines objective test harness checks, cost profiling, multi-agent comparative evaluations across branches, and rigorous human and LLM semantic auditing.</p>
+      <p>The authors document key limitations, including error rates in synthetic intent recovery (4% error rate identified in joint acceptances during human audit), cases where single environments cannot be reused (e.g., API migrations requiring individual bases), sentinel fragility versus behavioral checks, and dependency on test suite runtimes during L3 retries.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-24T06:20:24.628496+00:00.</p>
+        <p>Coverage: 95386 of 95386 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Change2Task: From Repository Changes
+to Executable Coding Agent Tasks
+and Environments
+Haomin Qi†, Xingliang Wang, Xuanqi Gao, Baihui Sang, Xin Zhang, Minghua Ma,
+Pengfei Gao, Yu Kang†, Qingwei Lin, Saravan Rajmohan, Dongmei Zhang, Qi Zhang
+Microsoft Research
+Teams need a steady supply of executable tasks to train and evaluate coding agents. Past bug fixes
+and feature requests offer realistic tasks, but rebuilding old environments can be costly and brittle.
+Today&#x27;s code already contains the solutions. We presentChange2Task, which turns merged pull
+requests into executable tasks on a maintained revision of the same repository. It selectively
+undoes one change at a time so that multiple tasks can share one build. For example, it can
+reintroduce a bug while preserving features added since the fix. When the original patch cannot be
+reversed cleanly,Change2Taskmaps the edit to the current </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>code or uses an agent to reconstruct
+the earlier behavior. Target checks must pass before the edit, fail afterward, and pass again after
+restoration. Regression checks must pass throughout. We reconstructed 900 public benchmark
+tasks on 388 shared builds, reducing setup time by 38.9% and storage by 59.4% relative to cached
+per-task builds. Across four agents, solve rates averaged 41.1% on both original and reconstructed
+tasks. Outcomes matched in 89.7% of 3,600 paired evaluations. At Microsoft, we built 1,000 tasks
+from 11 private repositories and used 500 to compare four models and test for regressions across
+three releases.
+Code &amp; Database:github.com/microsoft/SWE-bench-Live/tree/main
+†Correspondence to Haomin Qi (h5qi@ucsd.edu) and Yu Kang (kangyu159@hotmail.com).</blockquote></details></li><li><strong>Contribution clarity — pages 1–2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>presentChange2Task, which turns merged PRs into executable tasks. The PR identifies
+the behavior to undo, while a maintained revision of the same repository provides a working build.
+Change2Task first tries Patch Reversal (Level 1, L1). Code Mapping (Level 2, L2) handles
+changes to the surrounding code. Agent Reconstruction (Level 3, L3) traces behavior across the
+current implementation. Each task includes a restoration patch. We check the healthy, task, and
+restored states for the requested behavior and unintended changes to neighboring code.
+1
+arXiv:2607.28591v4  [cs.SE]  22 Dec 2026
+Figure 1A Feature Addition task reconstructed from
+Towncrier PR 603. The task retains the later sub-issue
+option.
+Reusing a build raises two questions. First,
+does the task still capture what the developer
+requested? A narrow edit can miss an edge
+case, and a broad one can remove an unrelated
+feature. We </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Figure 2 shows howChange2Task turns a merged PR into a task on a maintained revision of
+the same repository. We call that revision and its working environment themodern base. Multiple
+tasks can share a base. Each task has its own request, two patches, and a set of checks.
+Vpre Ps−→Vpost, H D− →CG− →H′.
+The source patchPs takes the historical revision fromVpre to Vpost. On a healthy descendantH,
+Change2Taskapplies a task patchD to create the task stateC. A restoration patchG produces
+H ′, which must recover the relevant behavior ofH.
+Figure 2Overview of theChange2Taskworkflow.</blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Figure 3Task state construction inChange2Task.
+Change2Task seeks a patchD such thatC =
+apply(H,D )recreates the problem and preserves
+unrelated behavior. The three levels in Figure 3
+use the same healthy base. We record the first
+level that produces a valid candidate.
+Patch Reversal (L1).We apply the historical
+patch in reverse onH and run the validation pro-
+cedure in Section 3.4. A clean application gives
+a candidate. Later code can still implement the
+feature elsewhere, in which case a target check
+continues to pass and construction proceeds to the
+next level.
+Code Mapping (L2). Change2Task looks
+for the lines added by the PR in the current file.
+For each pair of added and removed blocks in a hunk, the algorithm first seeks an exact match for
+4
+the added block. If necessary, it normalizes indentation and tries again. If exactly one location
+matches, it substitutes the removed lines </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Change2Taskvalidates each candidate over three executable states. On healthy modern base
+H, target and regression checks pass. On task stateC, target checks expose the specified task
+condition while regression checks continue to pass. After applyingG, both check sets pass on
+restored stateH ′. We repeat the checks to detect unstable outcomes.
+We examine the reason for each target failure. For instance, a command that fails to start
+cannot tell us whether section selection works. A timeout is equally inconclusive. The same test
+that exposed the missing behavior must pass again onH′ without any change to the test itself.
+A behavioral check exercises the program and observes its output. Asentinelchecks the presence
+of a source expression. For instance, a sentinel can confirm that a patch removed and restored a
+particular condition. An agent could implement that condition in a different </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>way. We examine
+how the two kinds of checks score such solutions in the private deployment.
+The scope check rejects edits to protected files, including the evaluator&#x27;s tests and repository
+metadata. We call the similarity in edit size and scopeprofile fidelity. For public tasks, we compare
+Ps with G because both implement the change in the same direction. For each profile component,
+we divide the smaller count by the larger and assign a score of one if both counts are zero. The
+public score assigns 76% of the weight to the implementation (files 0.18, hunks 0.20, lines 0.28,
+symbols 0.10) and 12% each to target and regression check counts.
+A public candidate needs a weighted score of at least 0.65. It must retain at least half the
+original counts of files, hunks, and lines, and a quarter of the regression checks. The line count
+may grow by at most a factor of 2.5. The thresholds prevent </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Our five research questions (RQs) cover construction, fidelity, agent outcomes, build reuse, and
+deployment. Table 1 links each evaluation to its sample and scoring rule. Appendix A documents
+provenance and execution. Appendices B through F give the supporting results in RQ order.
+Private repositories Public benchmarks
+Task family Wave 1 Wave 2 All tasks Fixed set Eligible Tried Pairs
+Bug Fix 179 176 355 180 621 609 500
+Feature Addition 220 260 480 236 122 120 100
+Test Generation 39 4 43 24 126 123 100
+API Migration 29 17 46 25 131 129 100
+Security Repair 33 43 76 35 130 127 100
+Overall 500 500 1,000 500 1,130 1,108 900
+Study Sample Runs or attempts Evidence
+Deployment 1,000 tasks GPT-5.6 Sol, 3 runs per task Behavior (Wave 1) or sentinels (Wave 2)
+Model selection 500 fixed tasks 4 models, 3 runs each Wave-specific checks, 12 turns per run
+Public comparison 900 pairs 4 agents, 1 run per </blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>their
+order and recorded the hash of the list. We stopped at 500 Bug Fix pairs and 100 pairs per other
+family, leaving 22 eligible changes unattempted. Each pair links an official benchmark case (the
+original branch) to its reconstruction (theChange2Taskbranch).
+6
+Construction and evaluation.Claude Code with Opus 4.8 constructed L3 patches for the main
+public study. We evaluated the Codex command-line interface (CLI) with GPT-5.5, Claude Code
+with Sonnet 5, Gemini CLI with Gemini 3.1 Pro, and GitHub Copilot with GPT-5.6 Terra. Each
+agent ran once per task on each branch. We allowed 1,800 seconds for the agent and 300 seconds
+for verification. Within pairs, we matched the request, agent configuration, visible evidence,
+permissions, and scoring criteria. Prior exposure to public code may differ across revisions.
+Sol constructed the Wave 2 patches and later ran as a solver. We froze the </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>History?
+Feature Addition accounts for 480 of the 1,000 private tasks, and 64.5% of the requests fall outside
+Bug Fix. The public evaluation assigns 500 of its 900 pairs to Bug Fix by design (Table 1).
+Recovery on public benchmarks.Of the 1,108 changes we attempted, 912 passed executable
+and structural checks and 900 passed semantic review. The yield was 81.2% of attempted changes
+(Wilson 95% confidence interval (CI) of 78.8% to 83.4%) and 79.6% of eligible changes. Figure 4
+shows the first successful route for each task. Patch Reversal supplied 95, Code Mapping 190, and
+Agent Reconstruction 615. Lifecycle failures accounted for 50 of the 208 exclusions (Appendix B).
+0 25 50 75 100
+Recovery (%)
+Bug fix
+Feature
+Test gen.
+API migr.
+Security
+82.1
+83.3
+81.3
+77.5
+78.7
+(a) Task recovery
+0 25 50 75 100
+Share of tasks (%)
+21
+25
+17
+24
+18
+66
+74
+71
+66
+73
+(b) Construction route</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>[56.0, 63.7]
+Change2Task 509 82.0% [78.7, 84.8]
+Table 2Yield on the same 621 Bug Fix candidates. Intervals
+are Wilson 95% CIs.
+Matched construction yield.We ran
+the matched comparison on all 621 eligi-
+ble Bug Fix candidates. Each method had
+to reintroduce the failure detected by the
+same target tests. Nine of the 12 candi-
+dates beyond the quota qualified, bringing
+the Change2Task total to 509 (Table 2).
+PR Mirror [10] and Change2Taskused Opus 4.8 with the same evidence, bases, tools, checks,
+and acceptance criteria. Each had up to four attempts under the same time and token limits. PR
+Mirror generated independent candidates and used 4.4% of its time allowance. With feedback on
+retries,Change2Taskused 57% and finalized 137 more tasks (36.8%).</blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>pairs.Kimi K3 and DeepSeek V4 Pro independently reviewed
+912 anonymized pairs without seeing the construction model, route, or trace. Each judge
+compared the trigger, expected behavior, and invariants, traced the mapping across revisions, and
+checked whether tests distinguished the task and restored states. Exact matches and adaptations
+that preserved intent counted as acceptances. The four rejection labels distinguished weakened
+requirements, shifted intent, non-equivalence, and insufficient evidence.
+Both judges accepted 834 pairs. Engineers reviewed all 31 joint rejections and 47 disagreements,
+retaining 66 of the 78 for a total of 900. Kimi K3 accepted 94.2% and DeepSeek V4 Pro accepted
+93.9%. The judges agreed on 865 of 912 binary decisions (Cohen&#x27;sκ = 0.54) and reachedκ = 0.74
+across the six labels (Figure 5(c)).
+Independent audit.Two engineers independently applied the same six </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>labels to a random sample
+of 100 of the 834 jointly accepted pairs. They were blind to the judges&#x27; decisions. The engineers
+agreed on 92 acceptances and three rejections. Initial binary agreement was 95% (κ = 0.52).
+Discussion of the five split decisions identified one more error. The resulting estimate of erroneous
+acceptance in this stratum was 4.0% (Wilson 95% CI 1.6% to 9.8%). Two reconstructions omitted
+a boundary case and two removed a neighboring branch. The four pairs remain in the frozen
+evaluation. We will release their identifiers and labels. Table 11 distinguishes the three human
+reviews.
+For a boundary condition, a check should exercise inputs on both sides of the cutoff. A separate
+regression check can reach the neighboring branch while the target behavior is absent.
+Finding 2
+Engineers confirmed the intended change in 96 of 100 randomly sampled pairs that both
+judges </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>For the public pairs, we vary the revision and hold the request fixed. Private PRs lack a historical
+benchmark counterpart. We measure repeatability on both private and public tasks by holding
+the revision fixed.
+Paired outcomes.Across 3,600 comparisons (900 tasks and four agents), agents solved both
+versions in 1,292 cases and neither in 1,936. Outcomes agreed in 89.7% of comparisons (Cohen&#x27;s
+κ = 0.787). Among the 1,664 pairs with at least one success, agents solved both versions in 77.6%
+of cases. This overlap ranged from 73.5% to 80.0% across families (Table 3).
+Codex CLI Claude Code Gemini CLI GitHub Copilot
+GPT-5.5 Sonnet 5 Gemini 3.1 Pro GPT-5.6 Terra
+Task family O C O C O C O C Overlap
+Bug Fix 41.0 42.2 47.0 48.4 24.0 22.054.0 53.080.0%
+Feature Addition 46.0 44.0 66.0 68.0 20.0 19.0 50.0 54.0 74.8%
+Test Generation55.0 57.036.0 40.0 24.0 20.0 48.0 50.0 75.5%
+API Migration 60.0 </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Studyn0/3 1/3 2/3 3/3
+Wave 1 500 364 31 36 69
+Wave 2 500 490 4 1 5
+Private total 1,000 854 35 37 74
+Public 1,600 706 173 147 574
+Table 4Groups (n) by successes in three runs. Each group
+fixes task, agent, and revision. Private rows use Sol.
+We selected 200 public pairs (40 per family).
+Three agents changed models relative to Ta-
+ble 3. All four ran three times per branch,
+yielding 4,800 runs.
+We ran GPT-5.6 Terra in Codex CLI and
+GitHub Copilot, GPT-5.6 Sol in Claude Code,
+and Gemini 3.7 Flash in Gemini CLI. For
+each task and agent, we matched the first run
+on each branch, then the second and third.
+Outcomes differed in 319 of 2,400 comparisons (13.29%). Within a branch, three runs form three
+pairs. Each of the 320 groups with mixed outcomes contributes two disagreements. That gives
+640/4,800 disagreements (13.33%, Table 4). Using all nine cross-branch combinations gave </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Environments?
+Metric Uncached Cached Shared Saved
+Hours 3,081 2,207 1,34938.9%
+GB 5,365 3,962 1,60759.4%
+Cost ($) 2,683.43 2,324.22 1,924.27 17.2%
+Table 5Setup, storage and 30-day costs for 900 tasks. Savings
+are relative to cached builds.
+We compared three ways to prepare
+the same 900 public tasks. The cached
+baseline builds one image per task with
+Docker layer caching. The shared config-
+uration prepares each of 388 bases once.
+Comparing shared bases with uncached
+builds captures the combined benefit of
+caching and reuse. All configurations in-
+clude task setup and verification. We held revisions, hardware, prices, and storage duration fixed.
+We measured storage in gigabytes (GB).
+Sharing bases saved 858 hours of setup time and 2,355 GB of storage over cached builds (Table 5).
+For Bug Fix, 116 bases supported 500 tasks. Each of the 100 API Migration tasks required a
+distinct base. The </blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>In two selection reviews, the team compared four models on the same 500 tasks. Table 6 separates
+that comparison from three studies of scoring and turn limits with Sol.
+500 tasks1,500 runs per model
+Model Any All 3 At cap
+GPT-5.6 Sol 79 45 1,288 (85.9%)
+Grok 4.6 62 30 1,341 (89.4%)
+MAI-Code 1.1 Flash 13 3 1,482 (98.8%)
+Gemini 3.7 Flash 11 3 1,173 (78.2%)
+Sol follow-upTasks solved
+Study Tasks Initial Follow-up
+Wave 1 checks 468 126 (behavior) 118 (sentinels)
+Wave 2 review 500 10 (sentinels) 24 (review)
+Wave 2 budget 100 5 at 12 turns 11 at 30 turns
+The partial review retains 213 sentinel scores.
+Table 6The left panel counts tasks solved at least once (Any) and in every run (All 3), and runs reaching
+12 turns (At cap). Each row on the right holds the tasks fixed for Sol.
+From edits to working solutions.On 468 Wave 1 tasks, we could apply both scoring rules to
+the same submissions. Sol </blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Bug fix
+(180)
+Feature
+(236)
+Test gen.
+(24)
+API
+(25)
+Security
+(35)
+All
+(500)
+Sol
+Grok
+MAI
+Gemini
+15.0 11.0 66.7 20.0 14.3 15.8
+13.3 10.2 16.7 20.0 14.3 12.4
+5.0 1.3 0.0 4.0 0.0 2.6
+2.8 1.7 4.2 4.0 0.0 2.2
+0 2 5 10 20 40 70
+Pass@3 by task family (%)
+Figure 6Pass@3 at 12 turns on the 500 fixed tasks using
+wave-specific checks. Parentheses give task counts. The color
+scale uses square-root spacing.
+Each model had 12 turns and 1,800 seconds
+per run. All four used the same agent inter-
+face, prompt, and tools. We used behavioral
+checks on 250 Wave 1 tasks and sentinels
+on 250 Wave 2 tasks (Figure 6). Two MAI-
+Code 1.1 Flash runs ended in infrastructure
+errors and counted as unsuccessful. Ap-
+pendix F gives run costs.
+Sol solved 79 tasks and Grok 4.6 (Grok)
+solved 62. Sol passed the sentinels on ten
+tasks in all of Wave 2 (Table 4). At least 69
+of its 79 successes came from Wave 1. Even
+if all </blockquote></details></li><li><strong>Contribution clarity — pages 13–14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>With shared builds, engineers review each request and its checks. Of 1,000 tasks, 83 needed further
+work. Engineers rewrote 41 requests, repaired 27 checks, and fixed 15 environments.
+13
+When is a PR title enough?An engineer should be able to describe a failing example from
+the request alone. A title that names the trigger and the expected behavior often suffices. When
+it names only a component, the commit message and diff can reveal which input changes the
+result. In the IPv6 example, the agent needs to know which addresses the application should
+accept. Naming the helper that parses them would give away part of the solution.
+Test alternative implementations at the caller.In the Wave 2 review of Sol, expression
+checks missed 15 solutions and credited one incomplete fix. When callers share a helper, exercise
+the request through one caller and check that another retains its behavior. </blockquote></details></li><li><strong>Contribution clarity — page 15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>SWT-Bench evaluates tests that distinguish faulty and repaired states [35]. R2E-Gym and SWE-
+Synth generate tasks with executable feedback [36, 37]. FeatureBench removes tested feature
+units to create development tasks [38]. The closest method, SWE-smith&#x27;s PR Mirror, asks a
+model to undo a historical PR in a current repository and retains candidates that break target
+tests [10]. In Change2Task, later edits determine whether the original patch can be reversed,
+mapped to a new location, or reconstructed from behavior. Reapplying the restoration patch then
+checks that the target recovers while neighboring functionality still works. The two approaches
+also use the test results differently. In the matched comparison, PR Mirror proposes independent
+candidates. Change2Task feeds a failure back to the construction agent. A failing regression
+test can identify a caller that should remain intact, </blockquote></details></li><li><strong>Contribution clarity — page 20</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>or edit an isolated worktree to follow a call chain.
+For each attempt, we filter candidates by scope, syntax, applicability, and patch profile. We
+validate the highest-ranked remaining candidate on all three states. Feedback identifies the failed
+check or disallowed edit. The construction agent removes the preceding edit before trying again.
+Appendix H gives the exact prompt fields.
+Matched PR Mirror protocol.On all 621 Bug Fix candidates, PR Mirror andChange2Task
+used Claude Code with Opus 4.8, the same historical evidence and modern code, the same tool
+permissions, and a common verifier. Both had up to four attempts under the same total token and
+time limits. PR Mirror received a fresh prompt for each candidate. At L3,Change2Taskcould
+use feedback from the previous candidate. Appendix E.3 gives the separate timing comparison
+with Sol.
+Which patches enter the profile.The public </blockquote></details></li><li><strong>Contribution clarity — page 22</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 10 gives the binary decisions behind Figure 5(c). Exact matches and intent-preserving
+adaptations count as acceptance (Appendix H). Joint acceptances made up 834/912 candidates
+(91.4%) and 834/900 final pairs (92.7%).
+FamilynKD K D R Retainedκ 2 κ6
+Bug Fix 507 471 12 11 13 29 .51 .77
+Feature 101 92 4 2 3 8 .47 .73
+Test Gen. 102 94 3 3 2 6 .37 .76
+API Migr. 101 89 3 3 6 11 .63 .69
+Security 101 88 3 3 7 12 .67 .68
+Overall 912 834 25 22 31 66 .54 .74
+Table 10Joint acceptance (KD), Kimi K3 alone (K), DeepSeek V4 Pro alone (D), and joint rejection (R).
+Retained counts pairs accepted by engineers from K, D, and R.κ2 uses binary decisions andκ6 all six
+labels.
+The two engineers agreed on 92 acceptances and three rejections in the blind audit. They
+resolved five split decisions, rejecting one more pair. The resulting 4/100 estimate applies to
+the 834 joint acceptances (Wilson 95% CI 1.6% </blockquote></details></li><li><strong>Contribution clarity — pages 22–23</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>For each agent and task, we recorded whether both versions were solved, only the original, only
+the reconstruction, or neither. The totals were 1,292, 186, 186, and 1,936, respectively (Table 12).
+Positive and negative agreement were 87.4% and 91.2%. The paired solve-rate difference was 0.0
+percentage points (95% CI[−1.1, 1.1], exact McNemarp = 1.0). Each agent-task pair contributes
+one observation.
+22
+Task family Agent / Model O C∆pp Both O only C only Agree.κ
+Codex / GPT-5.5 41.0 42.2↑1.2 185 20 26 90.8 0.811
+Claude / Sonnet 5 47.0 48.4↑1.4 210 25 32 88.6 0.772
+Gemini / Gemini 3.1 Pro 24.0 22.0↓2.0 102 18 8 94.8 0.853Bug Fix
+Copilot / GPT-5.6 Terra54.0 53.0↓1.0 240 30 25 89.0 0.779
+Codex / GPT-5.5 46.0 44.0↓2.0 39 7 5 88.0 0.758
+Claude / Sonnet 566.0 68.0↑2.0 58 8 10 82.0 0.593
+Gemini / Gemini 3.1 Pro 20.0 19.0↓1.0 17 3 2 95.0 0.841Feature Addition
+Copilot / GPT-5.6 Terra 50.0 54.0↑4.0 </blockquote></details></li><li><strong>Contribution clarity — pages 23–24</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>For 200 public tasks, we paired runs by index across revisions. Each of the four agents ran
+three times per revision, giving 4,800 runs and 2,400 paired outcomes (Table 13). Of these, 935
+succeeded on both, 166 on the original alone, 153 on the reconstruction alone, and 1,146 on neither.
+Agreement was 86.7% (κ=.732).
+The original and reconstructed branches had 1,101 and 1,088 successes. Counting each matched
+run pair as one observation gives a difference of−0.54percentage points (95% CI[−2.00, 0.92],
+exact McNemarp =.502). Within each family, the observed agent ranking was the same on both
+revisions.
+23
+Task family Agent / Model O C Both O only C only Neither Agree.κ
+Codex / GPT-5.6 Terra 55 55 49 6 6 5990.0%.799
+Claude / GPT-5.6 Sol 71 64 60 11 4 45 87.5% .747
+Gemini / Gemini 3.7 Flash 35 31 26 9 5 80 88.3% .708Bug Fix
+Copilot / GPT-5.6 Terra 62 60 54 8 6 52 88.3% .767
+Codex / GPT-5.6 </blockquote></details></li><li><strong>Contribution clarity — pages 24–25</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 5 compares three configurations on the same 900 tasks. Enabling layer caching reduced
+the 30-day total from $2,683.43 to $2,324.22, a saving of $359.21. Sharing entire bases brought it
+to $1,924.27, saving another $399.95. Together the two steps saved $759.16 (28.3%) relative to
+uncached builds.
+24
+A. Resources per task
+h/task GB/task
+Family Tasks Bases Unc. Shared Unc. Shared
+Bug Fix 500 116 3.12 1.06 5.43 0.99
+Feature 100 39 3.85 1.41 6.85 1.62
+Test Gen. 100 49 3.40 1.63 6.10 2.02
+API Migr. 100 100 3.71 2.75 6.35 4.06
+Security 100 84 4.25 2.40 7.20 3.42
+Overall 900 388 3.42 1.50 5.96 1.79
+B. Cost of 900 tasks
+Component Uncached Shared
+Compute 1,026.90 449.62
+Storage 259.67 77.78
+Finalized tasks 1,182.57 1,182.57
+Failures and retries 214.30 214.30
+Total 2,683.43 1,924.27
+Table 14Uncached and shared builds. Panel A gives means per task. Panel B gives 30-day costs in US
+dollars </blockquote></details></li><li><strong>Contribution clarity — pages 26–27</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We evaluated Sol three times per task using behavioral checks in Wave 1 and sentinels in Wave 2.
+Table 17 groups the same tasks by family and by wave.
+Successful runs per group Repeatability
+Subset Tasks 0 1 2 3 Any All / Any
+By task family
+Bug Fix 355 304 9 13 29 51 (14.4%) 29/51 (56.9%)
+Feature Addition 480 428 14 10 28 52 (10.8%) 28/52 (53.8%)
+Test Generation 43 19 10 8 6 24 (55.8%) 6/24 (25.0%)
+API Migration 46 36 2 3 5 10 (21.7%) 5/10 (50.0%)
+Security Repair 76 67 0 3 6 9 (11.8%) 6/9 (66.7%)
+By wave
+Wave 1 500 364 31 36 69 136 (27.2%) 69/136 (50.7%)
+Wave 2 500 490 4 1 5 10 (2.0%) 5/10 (50.0%)
+All private tasks 1,000854 35 37 74146 (14.6%) 74/146 (50.7%)
+Table 17Sol on 1,000 private tasks. Any counts tasks solved at least once. All / Any gives the fraction of
+those tasks solved on all three runs.
+26
+Runs and tasks.Pass@1 averages the three outcomes for each task. Sol passed31 + 2(36) </blockquote></details></li><li><strong>Contribution clarity — page 30</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Coding-Agent Evaluation System Prompt
+Mission.Resolve the supplied repository task. Work directly in the visible checkout, inspect relevant
+implementation and tests, execute available commands, and leave a minimal solution in the worktree.
+Visible inputs.
+1. task statement:&lt;task_statement&gt;,
+2. repository checkout:&lt;branch_workspace&gt;,
+3. visible source code, tests, documentation, and repository tools, and
+4. task-family output contract:&lt;output_contract&gt;.
+Execution protocol.
+1. Reproduce or localize the requested behavior using repository evidence.
+2. Inspect the relevant call path before editing.
+3. Implement the smallest complete change that satisfies the task.
+4. Run focused checks, then broader repository checks when feasible.
+5. Review the final diff for scope, completeness, and accidental changes.
+Task-family contracts.
+1.Bug Fix:repair the described defect while preserving passing </blockquote></details></li><li><strong>Contribution clarity — page 30</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>security oracle.
+Acceptance condition.The final repository state must satisfy hidden target checks, protected regression
+checks, and the task-specific scope contract. Construction traces, task patches, restoration patches, and hidden
+checks are unavailable during the run.
+Final response.Summarize the implemented change and the checks run. The authoritative answer is the final
+worktree diff.
+Semantic-Alignment Judge Prompt
+Role.Act as an independent judge of whether a reconstructed modern task preserves the maintenance intent
+of its historical source task. Base the comparison on behavioral obligations. Ignore textual patch similarity and
+implementation style.
+Historical record.&lt;historical_request&gt;,&lt;historical_trigger&gt;,&lt;historical_expected_behavior&gt;,
+&lt;historical_invariant&gt;,&lt;historical_affected_api&gt;, and&lt;historical_checks&gt;.
+Modern </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +499,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

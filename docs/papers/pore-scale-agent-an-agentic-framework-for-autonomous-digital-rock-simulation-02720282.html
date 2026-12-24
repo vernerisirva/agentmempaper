@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>Pore-scale agent: an agentic framework for autonomous digital-rock simulation</h1>
           <p class="hero-copy">Chao Zeng, Maruti Kumar Mudunuru, Lal Mamud, Nik Qafoku, Aramy Truong, Hasitha Wijesurya</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,246 @@
             <p>Agents built on large language models (LLMs) can drive multi-step scientific workflows, but most let a generative model make every coordination decision. On high-performance computing (HPC) workflows this is slow, hard to audit, and puts compute spending in the hands of a model. We describe PoreScale, an agent for p...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The manuscript offers an exceptionally well-scoped, rigorously tested engineering and scientific contribution. It details system mechanics, includes baseline comparisons, conducts blind end-to-end physical simulation validation, and conducts candid analyses of architectural failures and LLM reviewer vulnerabilities.</p>
+      <p>The authors transparently report that generative LLM reviews were susceptible to accepting physically unsound artifacts that required programmatic checks, and acknowledge potential data leakage when benchmark dataset names were included in prompts.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-24T06:11:08.928428+00:00.</p>
+        <p>Coverage: 46674 of 46674 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Agents built on large language models (LLMs) can drive multi-step scientific workflows, but
+most let a generative model make every coordination decision. On high-performance computing
+(HPC) workflows this is slow, hard to audit, and puts compute spending in the hands of a
+model. We describe PoreScale, an agent for pore-scale analysis of X-ray micro-CT that splits
+coordination differently. Code works backward from the requested deliverables to the actions
+that are legal now, and decides when to stop. A fast choice model picks between tools that
+make the same deliverable and screens every result in about 150ms. A generative LLM only
+turns the request into a goal and reviews escalated results (median 22s). Every HPC job and
+generated script waits for a person&#x27;s approval, and every decision is logged. On a gold set the
+choice model routes 21 of 22 cases correctly (rules: 15) and escalates </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>24 of 26 injected errors. In
+a first case study the agent analysed six CHARM3D soil columns blind, from grayscale images
+to permeability: porosity within 0.004–0.04 of the released values, segmentation Dice 0.95–0.99
+for the four globally thresholded soils, and permeability within 0.28–1.92 times the released
+per-slice values, with one approval per run and 7% of the estimated node-hours. In a second, it
+trained SliceGAN on three 2-D slices on a GPU node and built synthetic cubes whose structure,
+permeability, diffusivity and drainage matched the real ones within 10% for two soils; for a
+heterogeneous third the slices were unrepresentative. The first case study exposed two failures
+that passed every review; each is now a code check. Physical invariants belong in code, a cheap
+model can carry most coordination, and the LLM is best kept for what only it can do.</blockquote></details></li><li><strong>Contribution clarity — pages 1–2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>generative call taking seconds, and a workflow makes
+dozens of them. Second, the reasoning that drove a decision is free text, which makes runs hard to
+audit and replay. Third, the model that chooses the next step also decides, in effect, when to spend
+node-hours and when the work is done.
+1
+arXiv:2612.31102v1  [physics.geo-ph]  18 Dec 2026
+We split the work differently. PoreScale (Fig. 1) keeps the decisions that can be computed in
+code: which actions are legal given what exists and what the user asked for, which parameters
+follow from upstream results, and when every deliverable exists so the run must stop. A small
+choice model, Jev [6], makes the remaining decisions: which of several tools that can make the same
+deliverable to use, and whether a new result needs a closer look. A generative LLM is called only
+where text must be produced or judged: to turn the request into a goal, and </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>to review the results
+the screen escalates. HPC jobs and generated scripts always wait for a person&#x27;s approval. Tools
+run as separate services behind the Model Context Protocol (MCP) [7], and every result is a typed
+artifact card with its own checks.
+We evaluate the agent at two levels. The decision layer is tested on a routing gold set and a
+screening set with injected errors (Sec. 4). The agent as a whole is tested on two case studies. The
+first is a blind analysis of six public soil columns from CHARM3D [8], from grayscale images to
+permeability, compared afterwards with everything the dataset releases (Sec. 5). The second builds
+synthetic 3-D samples from three 2-D slices with SliceGAN on a GPU node and checks them against
+the real cubes with the agent&#x27;s own analysis route (Sec. 6). The first case study also shows what
+the review loop misses (Sec. 7) and what the agent costs in </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>compute and human attention (Sec. 8).
+Our contributions are:
+1. an agent design in which code decides what is legal and when to stop, a choice model routes
+and screens, and an LLM reviews only escalated results, with HPC spending gated by people
+(Sec. 3);
+2. an evaluation of that decision layer for accuracy and latency against a rule baseline (Sec. 4);
+3. a blind end-to-end case study on six public soil columns, compared with the released porosity,
+segmentation, morphology, pore network and permeability (Sec. 5), and a second on synthetic
+samples generated from three slices and checked against the real cubes (Sec. 6);
+4. two failure modes that passed every review, and the code checks that now catch them without
+a reference value, with the lesson that physical invariants belong in code rather than in an
+LLM reviewer (Sec. 7);
+5. an accounting of effort and cost per run: model calls, </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Each tool declares the artifact types it consumes and produces. From this graph the planner works
+backward from the missing deliverables to the tools that lie on a path to one of them and whose
+inputs exist; these are the legal actionsAt. If every deliverable exists, the run stops; this is code,
+not a model, so the agent can neither stop early nor wander on. Legal actions that lead to different
+deliverables are all needed, so code orders them (cheapest first) with no model call. Only when
+several tools can make the same deliverable (for example two ways to compute a permeability, or
+two kinds of comparison) does Jev choose between them, given the goal, the inventory and the
+feedback. Figure 2 shows the routes the planner computes for six requests on the same tool graph:
+they differ in length, in whether they use HPC, and in whether Jev is needed at all. A choice whose
+confidence falls </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Every result passes three levels before it enters the inventory. At L0, checks run inside the tool,
+in code: for example a positive, finite permeability, a steady state, a flux balance over planes, a
+material porosity range for the named material, and the cube layer check of Sec. 7. A failing hard
+check cannot be accepted by a reviewer. L1 is the Jev screen: a probability that the result has a
+problem, compared with a threshold chosen from data (0.4, Sec. 4). Below it, the result is released
+with no LLM call. L2 is the LLM reviewer, called only for escalated results. It sees the card, its
+checks and notices, the goal, and the runs already tried at this point, and returns one of: accept;
+repair, with parameter changes, which re-runs the tool or an upstream one; or ask the user. A repair
+that would repeat a run already tried is refused. Repairs are limited per review point and per </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Every Slurm job and every generated script needs the user&#x27;s approval. The gate shows the estimated
+nodes, walltime and node-hours, the run&#x27;s budget (200 node-hours; Sec. 5 gives the node type) and
+the remaining route. While a job runs, routing continues with any action that does not depend
+on it; a question to the user waits until no job is in flight, so a pause cannot kill running work.
+Generated scripts run in a sandbox without network access or secrets.</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The routing gold set has 22 cases, each a goal, an artifact inventory and the legal actions, with the
+expected action written beforehand. The screening set has 41 artifact cards from real runs, 26 of
+them with an injected error (for example a permeability off by orders of magnitude or a porosity
+outside its range). Labels were produced by an LLM judge and a sample of nine was checked by a
+domain expert. All calls usedjev-1.14.0.
+Jev chose the expected action in 21 of 22 cases (95.5%), against 15 of 22 (68.2%) for a rule
+baseline that takes the first legal action (Fig. 4a). The one miss had confidence 0.14, below the floor
+of 0.5, so at run time it would have become a question to the user rather than a wrong step.
+Lowering the escalation threshold escalates more injected errors and more clean results (Fig. 4b).
+We chose 0.4, the highest threshold that escalates at least 90% of injected </blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>errors: 24 of 26 (92%),
+at a false-escalation rate of 20% on clean results. At 0.5 only 69% of injected errors were escalated.
+4
+Table 1:The six CHARM3D soils.Site, altitude, soil order and great group (Chinese Genetic
+Soil Classification) from Table 1 of the dataset paper [8]; image-based normalized soil organic
+matter (SOM), porosity and the 3-D (COMSOL) permeability from its Table 4. Threshold: how
+the released binary was segmented. REV: the edge the agent derived from the coordination-number
+convergence in Case study 1.
+Soil Ecosystem Site Alt. (m) Soil order (great group) SOM (%)ϕ k(10 −10m2) Threshold REV (mm)</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>CHARM3D [8] releases, for six soils from six ecosystems (forest 15, agricultural 18, lake 37, wetland
+42, desert 65, grassland 114; Table 1), a grayscale micro-CT column of 1600 slices of 1000×1000
+voxels at 46.307µm, the authors&#x27; binary segmentation, per-slice porosity and Minkowski measures,
+a pore network on their REV, and a per-slice permeability. The soils span four soil orders, altitudes
+from 5 to 3326m and an almost sixfold range of organic matter (1.1–6.1%), from a desert and a
+paddy soil to a forest and an alpine grassland soil. Each run received the grayscale folder, the
+voxel size and a query of about 100 words asking for the whole-column porosity, the REV by
+the convergence of the coordination-number distribution over nested cubes ofN×5.75mm (the
+procedure the paper describes), the pore network on that REV, and the permeability alongzwith
+PFLOTRAN. The query named the </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>segmentation method (a global IsoData threshold [18] for each
+slice) and the dataset, but gave no reference value. The agent chose and ran everything else; the
+comparison with the released values was made afterwards. We call thisblindin the sense that no
+reference value was in the input; Sec. 9 discusses what an LLM may know about a published dataset.
+Permeability was computed on three non-overlapping cubes per soil (one for soil 15, whose REV
+is too large to fit three), placed where the cube&#x27;s porosity matches that of the whole slices over its
+depth (Table 2). The released per-slice permeability is not a flow simulation: the paper computes it
+with a capillary-bundle (Hagen–Poiseuille) model on each 2-D slice. We compare with its harmonic
+mean over the cube&#x27;s slices, which treats the slices as resistances in series. The paper also reports
+one 3-D Navier–Stokes value per soil; its own </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The agent&#x27;s column porosity is within 0.004–0.022 of the released mean for five soils and 0.04 for soil
+114 (Table 3). Along the column it follows the released per-slice porosity with correlation 0.99 for
+soils 37, 42, 65 and 114 (Fig. 7a), and its voxels agree with the released binary at Dice [19] 0.95–0.99.
+For soils 15 and 18 the paper used a local threshold, so the agreement is lower by construction (Dice
+0.31 and 0.40) although the column porosity still agrees within 0.02. Perimeter density per slice,
+measured with the same code on both binaries, agrees within 2–12%.
+The agent found the REV itself. For four soils the coordination-number distributions converged
+at 5.74mm, for soil 37 at 11.5mm and for soil 15 at 17.2mm; the paper used 11.5mm for five soils.
+For soil 114 the LLM reviewer enlarged the cube to 11.5mm, citing the paper (Sec. 9).
+Averaged geometrically over the three </blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>cubes, the agent&#x27;skz is 0.28–1.92 times the released per-
+slice value over the same slices, with a typical factor of 1.8; four of six soils fall within a factor of
+6
+Table 3:Agent value divided by released value, per soil.Perimeter density is measured with
+the same code on both binaries. Network values: the agent&#x27;s network on its cube against the released
+network on the paper&#x27;s REV. Soils 15 and 18 were released with a local-threshold segmentation.
+Parameter Soil 15 Soil 18 Soil 37 Soil 42 Soil 65 Soil 114
+Porosity, column 0.332 / 0.314 0.386 / 0.368 0.424 / 0.416 0.436 / 0.415 0.444 / 0.426 0.430 / 0.394
+Porosity profile, correlation 0.66 0.84 0.99 0.99 0.99 0.99
+Dice with released binary 0.31 0.40 0.99 0.97 0.98 0.95
+Perimeter density (mm−1) 2.11 / 2.39 5.03 / 4.80 2.55 / 2.50 5.55 / 5.37 6.37 / 6.18 5.30 / 4.93
+Pore radius, median (µm) 158 / 430 144 / 419 178 / 488 150 / 419 149 / 353 </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>154 / 431
+Throat radius, median (µm) 69 / 139 45 / 157 83 / 218 58 / 162 52 / 100 58 / 158
+Coordination number 4.4 / 6.6 7.5 / 5.4 6.8 / 5.6 7.9 / 7.2 7.7 / 5.8 8.1 / 6.7
+Clustering coefficient 0.23 / 0.42 0.31 / 0.39 0.33 / 0.38 0.31 / 0.43 0.33 / 0.31 0.33 / 0.43
+Average path length 16.6 / 5.7 9.2 / 5.9 10.5 / 7.3 8.4 / 5.5 8.5 / 6.2 9.0 / 5.1
+kz / released, geometric mean 1.92 0.46 0.28 0.83 0.70 1.29
+2 (Fig. 6). For four soils the three cubes agree within a factor of 1.1–1.4, so the remaining offset is
+systematic, which is expected between a 3-D flow solve and a 2-D tube model. Soil 37 spreads by
+a factor of 6.9 across its cubes; Sec. 7 shows why and how the agent now flags it.
+The agent&#x27;s networks have smaller pores (median radius 0.35–0.42 times the released one) and
+narrower throats (0.29–0.52 times), coordination numbers 0.66–1.39 times and path lengths 1.4–2.9
+times the </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The second case study exercises a different route through the same agent: generating a sample
+rather than analysing one. SliceGAN [17] learns a 3-D generator from 2-D images, so a 3-D sample
+can be built where only sections are available. To test the route against a known answer we used
+soils from Case study 1, where the true 3-D structure is known. For each soil the agent received
+three orthogonal512×512slices (XY, XZ and YZ planes, 23.7mm wide) through the centre of its
+Case study 1 cube, taken from the agent&#x27;s own segmentation, and was asked for a synthetic2563
+volume. The reference is the real2563 cube (11.9mm) at the same centre, of which the agent saw
+only the three central planes. Training ran for 18,000 iterations (20 epochs) on one V100 GPU; a
+first trial with256×256slices and 4,500 iterations gave a structure about 1.5 times too coarse, so
+we enlarged both.
+Both the real and </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>For soils 42 and 65 the synthetic cubes reproduce the real ones (Figs. 8 and 9, Table 4). Pore chord,
+median pore diameter, the number of pores and the coordination number agree within 6%, the
+permeability is 0.91–1.04 times the real value in all three directions, the relative diffusivity within
+5% and the capillary pressure at half saturation within 2%. The scaled autocovariance, which
+compares structure with porosity removed, follows the real curve except for a small peak at a lag
+of 32 voxels, the generator&#x27;s tile size. Soil 42&#x27;s synthetic porosity is 8% high because its5122 slices
+sample a slightly more porous region (0.502) than the test cube (0.481).
+Soil 37 did not work. One of its three training slices cuts through a dense clast (porosity 0.22
+against 0.37 for the cube), so the slices under-represent the soil; the synthetic cube had porosity
+0.29 and a permeability 4–16 times </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>too low. The agent&#x27;s checks cannot see this, since they compare
+the output with the same unrepresentative slices, and retraining would not fix it. The reviewer
+again asked whether to retrain; the user stopped the run. Three slices were enough for the two soils
+whose structure is uniform over the slice; a strongly heterogeneous soil needs more slices, or a check
+against an independent sample.</blockquote></details></li><li><strong>Contribution clarity — pages 8–9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Two scientific failures passed every review level in earlier runs of Case study 1. Both produced
+plausible cards, and both are now caught in code without a reference value (Fig. 10).
+The first was a silent under-segmentation. In a run with the segmentation method left open,
+the segmentation tool used its default, a 3-D non-local-means filter with hysteresis thresholding, on
+soil 18. The result had a porosity of 0.041 against 0.37 in the paper: only the largest pores were
+8
+labelled (Fig. 10a). All four tool checks passed, including a plausibility range of 1–90% porosity.
+Jev escalated the card (p= 0.61), and the LLM reviewer accepted it, citing that range and the
+clean separation of the pore phase. The pore network extracted on it was escalated and accepted
+in the same way (mean coordination 2.35, &quot;consistent with a sparse pore space&quot;). The run stopped
+only because the user declined the </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>PFLOTRAN job. The reviewer judged what it was shown, and
+a porosity of 0.04 is not absurd for every material. The fix is a hard check in code: when the query
+names a material, its porosity must fall in a range (0.15–0.70 for soil); a result outside it fails at L0
+and can only be repaired or put to the user, never accepted by the reviewer.
+The second was a set of cubes whose permeability depended on where they sat. For soil 37,
+three cubes with the same porosity (0.375), the same flowing porosity (0.36) and the same pore-
+size distributions gave permeabilities of 0.89, 0.19 and 0.13 times the reference. The soil contains
+dense clasts 10–20mm across, as large as the 11.5mm cube. Each cube crosses one at some depth,
+where its porosity drops to 0.06–0.13 while the whole slice stays at 0.30–0.45; flow then depends on
+whether a crack runs through the clast, as it does in the first cube. Every </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>check passed, because
+every number was plausible on its own. The new check compares each layer of the cube with the
+whole slice at the same depth. The lowest ratio was 0.18–0.35 for all three soil-37 cubes and 0.48–
+0.92 for every other cube; a threshold of 0.4 flags exactly the soil whose permeability depends on
+position (Fig. 10b), and the warning asks for more cubes or a larger one.
+The same runs exposed two bugs in the orchestrator. The reviewer proposed a segmentation
+that had already failed, so the reviewer now sees the runs already tried and a repeat is refused. A
+question to the user that paused the process stopped a network extraction in flight, so questions
+now wait until no job is running.
+An LLM reviewer accepts results that look plausible in isolation. Invariants that need context
+the reviewer is not shown (the material&#x27;s porosity range, the slice around a cube) belong in </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>6 4 3 0 1 4.27 0.25 16
+soil 42 6 4 3 0 1 0.59 0.02 24
+soil 65 6 4 3 0 1 0.59 0.02 23
+10 further cubes 40 30 17 0 10 20.62 1.00 14–25 each
+All 16 78 55 37 1 16 45.2 3.2 374
+The two failures in Sec. 7 were invisible to a reviewer that sees one card at a time. Adding
+context to the reviewer&#x27;s prompt would help only if we knew which context to add; adding the
+check in code makes the invariant explicit and testable.
+Our runs were blind to reference values, but not to what the model may already know. The query
+named the dataset and the published procedure. In the soil 114 run with the name, the reviewer
+enlarged the cube from the derived 1243 REV to 2483, citing the paper&#x27;s Fig. 5, and the soil&#x27;s two
+further cubes kept that edge, so the model&#x27;s prior knowledge entered runs we call blind. We reran
+soil 114 three times with the dataset name and sample number removed from the request and </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>from
+the input path, everything else unchanged (orchestrator 0.9.13, whose only change is the pinned
+choice-model version). No reviewer cited the paper or changed the cube: all three runs analysed the
+derived 1243 cube and gavek z = 1.48×10 −10m2, 1.05 times the released per-slice value over the
+same slices (the named run on the enlarged cube: 1.48). The tool descriptions still cite CHARM3D
+as the source of the REV method, so these runs remove the dataset from the request, not from the
+agent&#x27;s own documentation.
+The released per-slice permeability is a 2-D capillary-bundle estimate, not a measurement or a
+3-D solve; it cannot see whether pores connect from one slice to the next. Agreement within a factor
+of two is therefore agreement between methods, not a bound on error. The paper&#x27;s own per-slice
+values differ from its 3-D solve by factors of 0.68–4.3.
+Several further limitations </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>apply. The segmentation method was given in the query for the
+final runs; the run in which it was open produced the first failure of Sec. 7. The pore-cell model
+in PFLOTRAN is a micro-continuum, giving 0.87–0.97 times a lattice-Boltzmann Stokes solve on
+three blocks of soil 15. The choice model is an external service with no fallback; we pin its version
+and release the decision logs so decisions can be inspected. All runs used one cluster.
+The three soil 114 repeats without the dataset name show where the agent varies. The tools
+are deterministic: all three produced the same segmentation and network cards and the samekz.
+The choice model is nearly so: on identical cards its escalation probability varied by at most 0.04
+(segmentation 0.68–0.71, network 0.60–0.64), never across the threshold; on the permeability cards,
+which differ only in their timing records, it gave 0.39, 0.44 and </blockquote></details></li><li><strong>Contribution clarity — pages 10–11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>0.39, so one of the three was escalated.
+The generative reviewer varied most: on the identical network card it accepted twice and once asked
+the user whether to accept a network whose throats are about 1.5 voxels wide; with the dataset
+named, it had revised the same card. Each repeat needed one Slurm approval (the run that asked
+needed a second answer), took 26–28 minutes including 5–7 minutes waiting for the user, and used
+about 0.02 node-hours (0.7–0.9 core-hours). Variation therefore enters at the LLM review, the step
+10
+the design calls least often. Three repeats of one soil are a small sample; the decision logs are
+released.</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +312,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>
@@ -98,7 +328,7 @@
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Provenance</p>
-            <ul><li>Metadata sources: openalex, arxiv</li><li>Latest revision / source update: 2026-12-22</li><li>Publication date source: openalex</li><li>Publication date precision: day</li><li>Publication date confidence: medium</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-23 04:14:50</li><li>Last seen by Paper Scout: 2026-12-23 04:14:50</li></ul>
+            <ul><li>Metadata sources: openalex, arxiv</li><li>Latest revision / source update: 2026-12-22</li><li>Publication date source: openalex</li><li>Publication date precision: day</li><li>Publication date confidence: medium</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-23 04:14:50</li><li>Last seen by Paper Scout: 2026-12-24 05:45:11</li></ul>
             <ul><li>DOI: 10.48550/arxiv.2612.31102</li><li>arXiv: 2612.31102</li><li>OpenAlex: W7253869191</li><li>OpenAlex IDs: W7253869191</li><li>arXiv IDs: 2612.31102</li></ul>
           </section>
           <section class="detail-panel">

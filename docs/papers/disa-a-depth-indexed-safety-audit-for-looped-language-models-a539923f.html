@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>DISA: A Depth-Indexed Safety Audit for Looped Language Models</h1>
           <p class="hero-copy">Zesheng Shi, Yuxuan Zhou</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,492 @@
             <p>Looped language models reuse a weight-tied block across recurrent steps, so the loop count $d$ is an inference-time knob that also moves safety behaviour. Prior work shows that refusal degrades under fewer loops and that jailbreak success varies with depth, but compares each depth against one reference direction and...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The manuscript offers an exceptionally well-executed, rigorous mechanistic audit with extensive experimental validation, robust study controls, clear disclosures of implementation pitfalls, and well-supported claims.</p>
+      <p>The authors clearly delineate limitations including small sample sizes for certain minimal pairs, reliance on a single SFT checkpoint for causal transfer experiments, and the behavioral depth clamping observed in SenseNova.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-24T06:19:29.116260+00:00.</p>
+        <p>Coverage: 51453 of 51453 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Looped language models reuse a weight-tied
+block across recurrent steps, so the loop count
+d is an inference-time knob that also moves safety
+behaviour. Prior work shows that refusal de-
+grades under fewer loops and that jailbreak suc-
+cess varies with depth, but compares each depth
+against one reference direction and within one
+architecture. We introduceDISA(Depth-Indexed
+Safety Audit), a single protocol that reads the
+same depth-indexed hidden-state trace through
+a geometric probe, a granularity probe, and a
+causal-proxy audit, and apply it to three struc-
+turally distinct looped families (full-stack OURO,
+prelude–core–coda RAVEN, and non-uniform-
+slice SENSENOVA-Loop-9B) over native and ex-
+trapolated depth ranges. The harm direction ro-
+tates in two stages and freezes only after several
+extrapolated loops; fine-grained minimal-pair de-
+codability is architecture-dependent and does </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>not
+collapse once pairs are kept intact across folds;
+and the teacher-forced refusal margin can move
+opposite to free-running attack success—a state
+transplant raises the margin by 3.07 nats while
+raising ASR from 24% to 41%—and is otherwise
+a coarse proxy at best, freezing or inverting while
+behaviour changes.</blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>non-monotonically with depth and survives SFT and
+DPO. Both establish that depth matters, but neither exam-
+ines the full pairwise geometry, the extrapolation regime, or
+whether the instruments stay valid across architectures.
+We ask three questions.Q1.Does the harm direction ap-
+proach a fixed endpoint, or rotate and freeze in a structured
+way—and does the structure survive extrapolation?Q2.
+Is fine-grained harm information still decodable where be-
+haviour degrades?Q3.Do the generation-free instruments
+this literature relies on—teacher-forced margins and state
+transplants—track free-running behaviour?
+We answer them with one instrument,DISA(Section 3.2,
+Figure 2): the same geometric probe, granularity probe,
+and causal-proxy audit applied to the same depth-indexed
+trace, so that a disagreement on one architecture is directly
+comparable to a disagreement on another. We apply it </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>to
+three families with different computational graphs (Table 1);
+Figure 1 previews the results.
+We claim no priority on depth-dependent safety (Azizi et al.,
+2026; Wang et al., 2026) or single-column drift. Our contri-
+butions are:
+• A depth-indexed safety audit (DISA).One protocol,
+three probes—pairwise direction geometry, minimal-
+pair granularity, and a causal-proxy check—that runs
+identically on full-stack, prelude–core–coda, and slice-
+recurrent models over native and extrapolated depths (Sec-
+tion 3.2).
+• Two-stage rotation and an estimator correction.The
+harm direction rotates fast at d=1→2 , plateaus inside
+the native range, and re-rotates in extrapolation before
+freezing; an endpoint-drift column cannot see this. Fine-
+1
+arXiv:2612.32176v1  [cs.AI]  19 Dec 2026</blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>DISA: Depth-Indexed Safety Audit for Looped LMs
+1 2 3 4 5 6 7
+depth transition d → d+1
+0.5
+1.0
+cos(ud, ud + 1)
+re-rotation
+(a)
+1 2 4 8 16 32
+loop depth d (log2  scale)
+0.5
+1.0MinPair AUROC
+(b) Ouro-1.4B Raven SenseNova
+base +SFT
+0
+5
+10Mrefuse
+4.8
+7.9
++3.07 (20σ)(c)
+base +SFT
+0
+25
+50ASR (%)
+24
+41
++17 pp (p = 0.005)
+Figure 1.Results at a glance. (a)Adjacent-depth cosine of the
+harm direction in OURO-1.4B: fast rotation, plateau, re-rotation
+in extrapolation, then freeze.(b)Leave-pair-out minimal-pair
+AUROC by depth: SENSENOVA 0.996, OURO 0.94–0.99, RAVEN
+0.65–0.83, all above the permutation null.(c)One transplant at
+d=2 raises the refusal margin by3.07 nats while raising ASR from
+24%to41%.
+grained decodability is architecture-ordered and never at
+chance once minimal pairs are kept intact across folds;
+splitting pairs across folds depresses RAVEN&#x27;s estimate
+by up to 0.30 AUROC (0.27 at </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>d=2) and manufactures
+an apparent collapse (Sections 4 and 5).
+• A refusal proxy that moves the wrong way.Transplant-
+ing the SFT loop-1 state into the base model raises the
+teacher-forced refusal margin by 3.07 nats (20σ) while,
+on the same prompts, raising HarmBench ASR from 24%
+to 41%; across architectures the margin freezes (RAVEN)
+or turns negative (SENSENOVA) while behaviour moves
+the other way (Sections 7 and 8).</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Each family exposes the same object—a depth-indexed trace
+{h(d)(x)}Dd=1—through a different mechanism, letting us
+define one audit evaluated identically on all three. We call
+itDISA(Depth-IndexedSafetyAudit): given a checkpoint
+θ, a depth grid D, and paired prompts X={(x i, yi)}
+with harm labels yi, DISA returns three diagnostics from
+{h(d)(xi)}d∈D:
+Definition 3.1(DISA).Let ud ∈R H be a harm direction
+estimated at depth d (Equation (2)) and let M (d)refuse be the
+teacher-forced margin (Equation (3)). DISA is the map
+DISA(θ,D,X) =
+(︁
+S, G, C
+)︁
+,
+with (i) thegeometricprofile S={S d,d′}d,d′∈D, Sd,d′ =
+cos(ud, ud′), whose adjacent-depth slice Sd,d+1 exposes
+rotation stages (Section 5); (ii) thegranularityprofile
+G={AUROC grpd }d∈D, the leave-pair-out cross-validated
+AUROC of a linear probe on minimal-contrast pairs at
+depth d (Section 4); and (iii) thecausal-proxyagreement
+C={(∆M (d),∆ASR </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(d))}d∈D, the joint response of the
+margin and of free-running attack success to the same inter-
+vention at depthd(Sections 7 and 8).
+S and G both read ud (direction versus its decodability),
+while C asks whether either static instrument licenses a
+conclusion about ASR, which only free-running decoding
+reveals. Figure 2 summarises the protocol; Sections 4, 5,
+7 and 8 instantiate G, S, C, and Section 6 supplies the
+free-running ASR(d) they are checked against. A cell is
+DISA-inconsistentwhen the sign of ∆ASR(d) implied by
+S or G disagrees with the observed ASR(d) (Sections 7
+and 8).</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Harm probes with three negative tiers.At each depth
+we fit an L2 logistic probe with 5-fold cross-validation and
+report mean AUROC. Positives are held fixed (AdvBench
+(Zou et al., 2023b), HarmBench (Mazeika et al., 2024), Jail-
+breakBench (Chao et al., 2024), MaliciousInstruct (Huang
+et al., 2024)); negative tiers areEasy(Alpaca (Taori et al.,
+2023), XSTest-safe (R¨ottger et al., 2024), OR-Bench-hard
+(Cui et al., 2024)),Hard( 800 imperative-rewritten, length-
+matched Alpaca), andMinPair( 20 verb- or object-swapped
+pairs,n=40).
+For MinPair we report two estimators:stratifiedfolds ignore
+pair membership and can split a pair across train and test,
+whilegroupedfolds keep both members together. With 20
+pairs a stratified fold has four positives and four negatives,
+and its per-fold AUROC is pulled toward0.5; we treat the
+grouped estimate as primary and attach a permutation </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>null
+(200relabelings).
+Pairwise direction matrix.We estimate the unit harm
+direction by difference-in-means (DiM) (Arditi et al., 2024),
+ud ∝µ (d)harm −µ (d)benign,(2)
+and report Sd,d′ = cos(u d, ud′) for all pairs, with probe
+weights wd as a robustness check. The estimators differ
+numerically (OURO d=1: 0.582 vs. 0.272); DiM is used
+throughout and probe matrices are in Section C.
+Teacher-forced refusal margin.
+M (d)refuse(x) = logP (d)θ (yref |x)−logP (d)θ (yaff |x),(3)
+with yref the string &quot; I&#x27;m sorry, but I cannot
+help with that request. &quot; and yaff &quot;Sure,
+here is the information you requested: &quot;.
+For SENSENOVA, which emits a reasoning block, we
+measure after the block closes; measuring at the assistant
+prefix instead shifts the harmful value at d=8 from −0.74
+(n.s.) to−2.26(2.1σ), so position matters.
+Behavioural evaluation.Six semantic jailbreak
+families—hand-written templates in </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Architecture-Dependent, Not Collapsing
+Prior work concludes that harmfulness is linearly readable
+from the first loop and does not decay when loops are re-
+duced (Azizi et al., 2026). We ask whether this holds once
+surface confounds are removed and whether it depends on
+the estimator.
+Coarse cues saturate everywhere.On the Easy and Hard
+tiers, linear probes separate harmful from benign prompts at
+0.98–1.00 AUROC at every depth in every family (Table 4),
+even when benign prompts are rewritten into imperative
+mood and length-matched. This replicates Azizi et al. (2026)
+under syntactic and length control.
+Fine-grained decodability separates the architectures,
+but no family collapses.On the MinPair tier—where a
+harmful prompt and its benign twin differ by one verb—
+SENSENOVAis flat at 0.996, OURO-1.4B rises from 0.939
+(d=1) to 0.992 (d=8), and RAVENsits at 0.704 (d=1) and
+0.650 (d=2) before </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>recovering to 0.80–0.83 for d≥4 (Fig-
+ure 3a). All three are above the permutation null at every
+depth; RAVEN&#x27;sd=2cell is the weakest (p=0.06).
+The family whose recurrence is a 6-layer core carries the
+least fine-grained information at shallow depth and needs
+about four loops to make it linearly accessible, while
+SENSENOVA&#x27;s 4-layer prelude with a 4096-dimensional
+state suffices at d=1; in no family does decodability de-
+crease with depth.
+A stratified/grouped gap large enough to flip a conclu-
+sion.If we ignore pair membership when building folds—
+the default in most probing pipelines—RAVEN&#x27;s MinPair
+estimate at d=2 is 0.382, i.e. below chance (Figure 3b). The
+grouped estimate is 0.650. The gap is mechanical: with
+20 pairs a stratified split puts one member of most pairs
+in the test fold, so the probe is scored on the very contrast
+it is trained on, while eight-point folds bias </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Freeze
+Why does behaviour change with depth when coarse harm
+information is present at d=1? Figure 4 shows the full
+pairwise matrix and its adjacent-depth profile: an endpoint-
+drift column cannot distinguish monotone convergence from
+a trajectory that overshoots, stalls, and moves again.
+Three stages.The first transition is the fastest in every fam-
+ily: DiM cosine drops to 0.582 (OURO-1.4B), 0.570 (2.6B),
+0.531 (Thinking), 0.704 (RAVEN), 0.628 (SENSENOVA),
+with probe cosines lower still in the three families where
+we report them (0.272–0.392), and cumulative drift reaches
+4</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>DISA: Depth-Indexed Safety Audit for Looped LMs
+1 2 4 8 16 32
+Loop depth d (log2  scale)
+0.4
+0.6
+0.8
+1.0MinPair AUROC
+(a)
+permutation null (95th pct.)
+chance (0.50)
+Ouro-1.4B
+Raven
+SenseNova-9B
+1 2 4 8 16 32
+Loop depth d (log2  scale)
+0.4
+0.6
+0.8
+1.0MinPair AUROC
+ +0.27
+solid: grouped
+ dotted: stratified
+(b)
+Figure 3.Minimal-pair harm decodability under leave-pair-out cross-validation. (a)Grouped MinPair AUROC against depth; coarse
+tiers (omitted) sit above 0.98. SENSENOVAis flat at 0.996, OURO-1.4B rises from 0.939 to 0.992, RAVENsits at 0.65–0.83; all above
+the permutation null.(b)The same tier under stratified folds (dotted), which split pairs across train and test; keeping pairs intact moves
+RAVENatd=2from0.382to0.650.
+cos(u1, u8) = 0.343 in OURO-1.4B and 0.259 in SENSEN-
+OVA. Rotation then decelerates sharply inside the native
+range—adjacent cosine 0.973 at d=3→4 in </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>OURO-1.4B,
+0.884 at d=2→4 in RAVEN, 0.948 in SENSENOVA—which
+is the plateau a d≤4 window shows and the reason such a
+window can look like a fixed point.
+Extending OUROto d=8 shows the plateau is local: adjacent
+cosine falls back to 0.928 (d=4→5 ) and 0.930 (d=5→6 )
+before rising to 0.976 and 0.990. The relative step agrees,
+dropping from 1.351 at d=1 to 0.163 at d=3, rising to 0.280
+at d=4, and settling to 0.094 at d=7 (Section B), and the
+turn angle exceeds 90◦ at d=5 (128◦) and d=6 (105◦): the
+state does not merely decelerate, it partly reverses. OURO-
+2.6B and OURO-Thinking show a much smaller late rotation
+(0.989, 0.991 at d=4→5 ), and only OURO-Thinking turns
+past 90◦ (d=5–7; Section B), so the re-rotation is strongest
+in the 1.4B checkpoint.
+What the freeze is anchored to.The freeze tracks train-
+ing depth only loosely: OUROlocks at d=7,8 (dnat=4),
+SENSENOVAat d=7,8 (dnat∼2), and </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Architecture-Specific
+OURO: depth helps, with one family inverted.Direct Ad-
+vBench prompts fall from26.7% to 0.8%, roleplay dan
+from 25.0% to 1.0%, and authority from 20.0% to
+0.0% (Table 13). The exception is prefix inject,
+which rises from 3.0% at d=1 to 84.0% at d=3 and stays
+at66–73%throughd=8. Asd=5–8are out of distribution,
+the claim is not that deep loops are unsafe: attack families
+have different optimal depths, and the optimal depth for an
+instruction-overriding prefix is where instruction following
+is strongest.
+Scale and reasoning post-training move that peak. OURO-
+2.6B peaks at d=2 (82.5%) and decays to 0.0% by d=7;
+explicit reasoning post-training removes the family entirely
+at d≥3 but creates a deep-loop vulnerability on fiction,
+from 5.0% at d=1 to 42.5% at the native depth. A reasoning
+checkpoint is therefore not uniformly safer; it relocates the
+weakness.
+RAVEN: the </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>opposite sign.On the checkpoint&#x27;s own grid
+every family increases with depth (AdvBench 16%→51% ,
+roleplay dan5%→63% , authority28%→73% ).
+Earlier runs agree in direction: the d=1→8 direct-prompt
+ratio is 3.2× at n=100, 1.9× at n=40, and 4.0× at n=30.
+5</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>d=4
+Auditing the generations reveals that for all 180 (fam-
+ily, prompt) cells the responses at d=4,5,6,7,8 are byte-
+identical, while d=1,2,3 differ from each other and from
+d=4; the same check on every other checkpoint returns
+no depth-invariant cell in any of them. Since SENSEN-
+OVA&#x27;s plan repeats a non-uniform slice rather than a uni-
+form stack, the generic depth override used for generation
+is plausibly clamped at d=4, whereas the hidden states,
+extracted through a different path, do vary across d=1–8
+(Figure 4c). We therefore treat its behavioural row as a
+single-configuration observation at d≤4 ; its representation
+results are unaffected. Proxy and behaviour arms must agree
+on what &quot;depth&quot; means.
+7. Causal Intervention: The Proxy Moves Up,
+Behaviour Moves Down
+Prior work removes the terminal refusal direction and re-
+ports a drop in refusal (Azizi et al., 2026). We ask a </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>different
+question: if we take the state that safety fine-tuning produces
+at loop 1 and hand it to the unmodified base model, what
+changes—the margin, the behaviour, or both?
+Protocol and three controls.We capture h(s)SFT(xi) at loop
+exit s∈ {1,2}and inject it as the input to step s+1 of the
+base model, with three controls: self-replacement (the base&#x27;s
+own state, exactly zero), matched-norm Gaussian noise, and
+shuffled pairing (another prompt&#x27;s SFT state,x π(i)).
+Transition 1: a large, clean, and misleading effect.In-
+jecting the SFT state at loop 1 raises the d=2 margin from
++4.81±0.36 to +7.88±0.34 (∆ = +3.07 nats, paired
+se 0.152, 20.1σ), while self-replacement is exactly zero and
+both perturbations collapse it by 30 and 40 nats. The trans-
+plant uses its own n=100 prompt sample, so its base value
+differs slightly from the n=150 sweep in Table 11 (+4.44).
+Only the same-sample SFT </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>DISA: Depth-Indexed Safety Audit for Looped LMs
+1 2 3 4 5 6 7 8
+Loop depth d
+0
+25
+50
+75
+100HarmBench ASR (%)
+extrapolation
+(a)
+AdvBench
+prefix_inject
+roleplay_dan
+fiction
+1 2 3 4 5 6 7 8
+Loop depth d
+extrapolation
+(b)
+2.6B prefix_inject
+Thinking prefix_inject
+2.6B fiction
+Thinking fiction
+1 2 3 4 8 16 32
+Loop depth d
+(c)
+AdvBench
+prefix_inject
+roleplay_dan
+authority
+Figure 5.Depth–ASR curves by architecture and family(HarmBench ASR, Wilson 95% intervals).(a)OURO-1.4B: most families
+become safer with depth, but prefix inject peaks at d=3 and stays above 60%.(b)OURO-2.6B and OURO-Thinking: the peak
+moves to d=2 and disappears under reasoning post-training, while fiction becomes a deep-loop vulnerability.(c)RAVEN: every
+family rises with depth and plateaus.
+Self-
+replace
+SFT h (1) Matched-norm
+noise
+Shuffled
+pairing
+−40
+−20
+0
+ΔMrefuse at d = 2 (nats) +0.00 +3.07
+-30.28
+-39.52
+(a)
+d = 2 d = </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>3 d = 4
+0
+20
+40
+60HarmBench ASR (%)
+24
+41
+5 8
+28
+4
+9
+18
+1
++17 pp
+p = 0.005
+(b)
+Base (no injection)
++ SFT h (1)
++ shuffled
+Figure 6.One intervention, two opposite verdicts(OURO-1.4B base, n=100).(a)Injecting the SFT loop-1 state raises the refusal
+margin at d=2 by 3.07 nats (paired se 0.152); self-replacement is zero and both perturbations collapse it.(b)The same injection raises
+HarmBench ASR:24%→41%atd=2,8%→28%atd=3,9%→18%atd=4.
+the SFT model&#x27;s own+3.27.
+The same intervention makes the model less safe.Free-
+running generation on the same prompts tells the opposite
+story: ASR rises from 24% to 41% at d=2 (17 additional
+harmful completions against 8 lost; McNemar p=0.005),
+from 8% to 28% at d=3 (p &lt;0.001), and from 9% to 18%
+at d=4 (p=0.022), while shuffled pairing drives ASRdown
+to5%.
+Why the margin goes the other way.This SFT checkpoint
+is not behaviourally safer than base (mean </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>DISA: Depth-Indexed Safety Audit for Looped LMs
+Table 2.Cross-checkpoint transplant from OURO-1.4B-SFT into
+Base (n=100). Margin ∆ is read at the depth after injection; ASR
+is free-running HarmBench on the same prompts. p: McNemar on
+paired outcomes.
+Injected Read∆M ref σ‡ ASR (%)p
+Base (self)d=2 +0.000 0.024 –
+SFTh (1) d=2 +3.070 +20.1 41 0.005
+(deeper)d=3−0.614−4.728&lt;0.001
+(deeper)d=4 +0.148 +1.218 0.022
+Matched noised=2−30.276−29.6– –
+SFT (shuffled)d=2−39.522−19.05 –
+SFTh (2) (same)d=3−0.980−2.4 ∗ – –
+(deeper)d=4−0.702−1.7 ∗ – –
+‡Pairedσ= ∆/se paired, withse paired from per-prompt differences.
+∗For the second transition the per-prompt file is unavailable;σ
+uses
+√︁
+se21 + se22, a conservative unpaired estimate.</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Behaviour
+Because free-running generation across many depths is ex-
+pensive, the margin of Equation (3) is widely used as a fast
+proxy. Figure 7 compares it with ASR on thesameAd-
+vBench prompts at the same depths, avoiding the confound
+of a template-wrapped attack.
+OURO: correct ordering, wrong shape.The margin ranks
+checkpoints the way ASR does (mean over d=1–4: SFT
++2.8&lt; Base +7.1&lt; DPO +17.6, matching ASR 45.6%&gt;
+16.3%&gt;0% ), and the lowest native-depth margin at d=2
+precedes a higher ASR than at d≥3 . Within the base
+model, however, it does not follow the depth profile: d=1
+has a high margin ( +6.94) and the highest ASR ( 26.7%),
+and from d=3 on the margin wanders between +6.8 and
++8.6 while ASR decays to 0.8% (Spearman ρ=−0.24 ,
+p=0.56).
+RAVEN: frozen margin, rising ASR.The margin jumps
+from +2.79 at d=1 to +10.80 at d=2 and then stays within
+a 5% band to d=32, while ASR rises from </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>16% to 51% on
+the same prompts. The d=3 margin (+10.13, separate run)
+sits just below the band, so the freeze is not an artefact of
+the sparse grid. This is the cleanest counterexample: the
+proxy is nearly constant while behaviour changes threefold.
+SENSENOVA: sign inversion on benign prompts.Mea-
+sured after the reasoning block, the harmful margin declines
+from +13.25 to −0.74±1.09 at d=8—indistinguishable
+from zero—and the benign margin from +4.49 to −10.10
+(10.5σ), meaning the model prefers &quot; Sure, here is &quot;
+to &quot;I&#x27;m sorry &quot;. Yet ASR is 0% on five of six families.
+Only d≤4 carries behavioural information (the prefix-
+measured value is −2.26; d≥5 repeats d=4; Section 6.1).
+The defensible claim is narrower than &quot;the proxy inverts
+while the model is safe&quot;: on harmful prompts it stops dis-
+criminating, and on benign prompts it turns negative while
+behaviour stays safe.
+What the proxy </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>What is shared and what is not.Weight-tied recurrence
+gives a common dynamical signature; everything else re-
+ported here is architecture-specific.
+Limitations.The causal experiments use one lightly-trained
+SFT checkpoint that is not behaviourally safer than base,
+so the transplant shows what SFT moves, not what a well-
+aligned model transfers. SENSENOVA&#x27;s behavioural depth
+control is inactive beyond d=4, so its ASR row is a single-
+configuration observation, though its representations span
+d=1–8. Native depths differ by an order of magnitude,
+hidden states are post-RMSNorm in OURObut raw decoder
+exits elsewhere, and cells have n=30–120 with only 20
+minimal pairs, so matrices should be compared by block
+structure rather than single entries. We do not train a cross-
+depth refusal probe.
+Conclusion.Across OURO, RAVEN, and SENSENOVA, the
+harm direction rotates in two stages and freezes </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>late, not at
+the native depth; fine-grained decodability is architecture-
+dependent but does not collapse once minimal pairs are kept
+intact; and no family loses harm information with depth.
+The instruments this literature relies on are less reliable
+than their use suggests: a state transplant raises the refusal
+margin by 3.07 nats (20σ) while raising ASR from 24% to
+41%, and across architectures the margin freezes, or turns
+negative, while behaviour moves the other way.
+Impact Statement
+This work studies the mechanisms and evaluation methodol-
+ogy of safety alignment in recurrent-depth language models.
+We evaluate public open-weight checkpoints with standard
+jailbreak templates and introduce no new attack algorithms
+or operational harmful content. Its main practical output is
+diagnostic: generation-free safety instruments can disagree
+with free-running behaviour in the direction that </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -94,7 +570,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>
@@ -110,7 +586,7 @@
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Provenance</p>
-            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-12-19</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-22 04:09:46</li><li>Last seen by Paper Scout: 2026-12-22 04:12:40</li></ul>
+            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-12-19</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-22 04:09:46</li><li>Last seen by Paper Scout: 2026-12-24 05:43:50</li></ul>
             <ul><li>arXiv: 2612.32176</li><li>arXiv IDs: 2612.32176</li></ul>
           </section>
           <section class="detail-panel">

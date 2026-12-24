@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>Scaling Up While Scaling Down: Enabling Coordination for Teams of Smaller Open-Weight Agents</h1>
           <p class="hero-copy">Liaoyaqi Wang, Yang Shen, Lihe Li, Joydeep Biswas, Peter Stone, Elias Stengel-Eskin</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,548 @@
             <p>Increasing the number of agents in a multi-agent team is a promising new axis for scaling, but most prior attempts have scaled only proprietary models, making teams costly to run and hard to analyze due to hidden reasoning. We instead ask how we can scale teams of smaller open-weight agents, and what kinds of proble...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The study provides a rigorous, transparent, and reproducible investigation of agent team scaling using self-hosted open-weight models, supported by systematic ablation experiments and objective benchmark grading suites.</p>
+      <p>The authors clearly document the limits of team scaling when tasks are already saturated, when parametric knowledge is missing from the base model, and when coordination token overhead increases with team size.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-24T06:16:04.664415+00:00.</p>
+        <p>Coverage: 138304 of 138304 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Increasing the number of agents in a multi-agent
+team is a promising new axis for scaling, but most
+prior attempts have scaled only proprietary mod-
+els, making teams costly to run and hard to an-
+alyze due to hidden reasoning. We instead ask
+how we can scale teams of smaller open-weight
+agents, and what kinds of problems can be tack-
+led by such teams. To study these questions, we
+build OPENTEAM, a harness for decentralized
+agent teams that works across model sizes and
+families. It first introduces two dimensions to
+scaling, running agents in parallel and sequen-
+tially replacing those that quit with fresh agents.
+It also manages each agent&#x27;s context, and lets
+agents coordinate through messages and artifacts
+left in the shared repository. These three contri-
+butions are critical: we evaluate on 8 tasks across
+6 domains, finding that baseline harnesses stag-
+nate while OPENTEAMimproves </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>on 6 tasks as we
+scale up the number of Qwen3.8-27B agents. On
+ProgramBench pandoc tasks, teams of 8 agents
+surpass Claude Opus 5.5 on its own, and a team of
+128 agents passes 53% of pandoc&#x27;s hidden tests,
+compared with 35% for a single Claude Opus 5.5
+in the Claude Code harness. Moreover, OPEN-
+TEAMworks for more capable models such as
+DeepSeek-V4.1-Flash. By analyzing agent logs,
+we find that small agents can organize themselves,
+setting their own coordination rules and taking on
+specialized roles.</blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>to
+ B:
+ &quot;I
+ finished
+the
+ date
+ parser
+&quot;
+knowledge
+dates
+ print
+ as
+YYYY-MM-DD
+work
+ in
+ progress
+B
+ sees
+ A
+ editing
+parser.py
+Board
+ skill:
 
-        <ul></ul>
+&quot;Claim
+ the
+ part
+ you
+ will
+deliver
+ next,
+ not
+ the
+ whole
+ task.&quot;
+Threads
+Time
+finish()
+Figure 2.Top:Three key issues that limit teams of small open-weight agents. (1) Early quitting: an agent calls finish() too early and
+stops while most of the budget remains. (2) Context overflow: an agent&#x27;s window fills with reasoning and tool output, and the agent stops
+early. (3) Coordination tax: without a coordinator, agents compete and overwrite each other&#x27;s work.Bottom:OPENTEAMis designed to
+address these limitations. (a) Two-dimensional agent scaling: N threads of sequential agents work in parallel. Each horizontal bar is
+one agent; when an agent callsfinish(), a fresh agent with an empty history takes over its thread. (b) Context management trims </blockquote></details></li><li><strong>Contribution clarity — pages 2–3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>built a C compiler took 16 Claude Opus 4.6 agents 2 weeks, nearly
+2,000 sessions and about $20,000 in API costs.
+2
+Scaling up the Agent Team Size while Scaling Down Model Parameters
+DeLM from 50.0% with 4 Claude Opus 5.5 agents to 20.3%
+with 8 Qwen agents, both dropping slightly below a single
+Qwen agent in OPENTEAM(21.7%).
+Thus, to unlock scalable, open-source, reproducible
+research on agent teams, we need harnesses built for
+smaller open-weight models,which differ in capabilities
+and behavior from frontier models. Examining the baseline
+runs, we find that small models struggle in three ways, il-
+lustrated in Figure 2 (top). Small agents quit tasks early,
+each agent&#x27;s context window fills long before the task is
+done, and decentralized teams pay a high coordination tax.
+To close this gap, we introduce OPENTEAM, a harness for
+agent teams that works across model families and </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>addresses
+each of these issues (Figure 2, bottom).
+First, motivated by the finding that small agents tend to
+end their tasks prematurely (Cemri et al., 2025), we intro-
+ducetwo-dimensional multi-agent scaling. Beyond the
+number of agents that work in parallel, we also scale sequen-
+tially over time, as each agent that declares its task done
+is replaced by a fresh agent in its thread, which resumes
+until a time budget is reached. Moreover, building on our
+preliminary study (Appendix A) showing that, without con-
+text management, a single agent on pandoc fills its context
+window and stops after about 12 minutes on average, OPEN-
+TEAMmanages context in two tiers, first trimming stale
+reasoning and tool outputs and then compacting history into
+notes. Finally, to mitigate the coordination tax – which is
+manifested by agents duplicating each other&#x27;s work, acting
+on stale views of the shared </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>state, and overwriting each
+other&#x27;s changes (Khatua et al., 2026; Mediratta et al., 2026)
+– OPENTEAMlets agents coordinate both explicitly and im-
+plicitly and furnishes them with coordination skills, which
+are loaded on-demand. Agents can send direct messages,
+post on a shared board of plans and claims, or communicate
+via stigmergy (Pal et al., 2026), i.e., signals left in the shared
+environment such as commits, work in progress and findings
+recorded in a knowledge base.
+We test OPENTEAMon 8 tasks across 6 domains: rebuild-
+ing 3 programs from ProgramBench (Yang et al., 2026) (the
+document converter pandoc, the Markdown linter rumdl
+and the static analyzer cppcheck); speeding up GPT-2 ker-
+nels (Ouyang et al., 2025); proving a Lean 4 library (De-
+genne &amp; Mathieu, 2024; Poiroux et al., 2025); reviewing the
+contracts and financial records of an oil-and-gas merger for
+due diligence </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(Harvey AI, 2026); answering deep-research
+questions over a fixed web corpus from BrowseComp-
+Plus (Chen et al., 2026b); and solving short crafting tasks
+from PlanCraft (Dagan et al., 2025). We test teams of 1,
+8 and 32 Qwen3.8-27B agents, each sharing one 4-GPU
+server and the same wall-clock budget, and on pandoc we
+scale further to 128 agents. Unlike in baseline harnesses,
+scaling from 1 to 8 agents in OPENTEAMhelps on 6/8
+tasks (Table 2), and scaling to 32 further improves on 5/6
+of those tasks. On pandoc, 32 agents pass 43.2% of the
+hidden tests, compared with 35.2% for Claude Code run-
+ning Claude Opus 5.5 alone, and 128 agents pass 53%. On
+rumdl, 32 agents pass 87.1%, compared with 76.9% for
+Claude Opus 5.5. The only task where 32 agents do not im-
+prove over 8 agents is the GPT-2 kernel, where both teams
+saturate and 32 agents end slightly below 8. The scaling
+trends carry over </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>to DeepSeek-V4.1-Flash (DeepSeek-AI,
+2026), whose team of 8 also beats Claude Opus 5.5 on
+pandoc, and whose team of 32 reaches 60%.
+We examine where these gains come from by removing parts
+of OPENTEAM(Section 4.4) and analyzing team traces (Sec-
+tion 5). We find context management to be the precondition
+for any agent to keep working for hours. Without context
+management, nearly all agents fill their context windows
+within 30 minutes and lose their uncommitted changes. Sim-
+ilarly, replacement keeps the team exploring late in the run,
+since the fresh agents often claim parts of the task that no
+one has started. The effects compound over time: with
+replacement off, the team&#x27;s performance gap to the full har-
+ness grows over time, from 2.2 points at 3 hours to 6.4 points
+at 6 hours. Coordination keeps agents from colliding on the
+same work: for example, with coordination off, the </blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We formulate LLM-agent collaboration as an asynchronous
+variant of a decentralized partially observable Markov deci-
+sion process (Dec-POMDP) (Bernstein et al., 2002). Given a
+task description d, N agent threads interact asynchronously
+with a shared environment under a wall-clock time budget
+T, and each thread hosts one agent at a time. An agent har-
+ness H defines the actions available to each agent, as listed
+4
+Scaling up the Agent Team Size while Scaling Down Model Parameters
+Algorithm 1One episode of OPENTEAM: N threads work
+asynchronously on taskduntil the time budgetTends.
+Require: task d, number of threads N, policy πθ, context limit
+B, time budgetT
+1:t←0,s 0 ←initial shared state▷main, board, knowledge
+2:for allthreadsi= 1, . . . , Nin parallel do
+3:k←0,c i0 ←(system prompt, d)▷initialize threadi
+4:whilet &lt; Tdo▷ tis the wall-clock time
+5:(τ ik, aik)∼π θ(· |cik)▷thought, </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the model returns it.H then returns
+the observation oik together with messages mik. The context
+evolves according to the following update rule
+cik+1 =f H(cik, τik, aik, oik, mik).(2)
+The harness H determines what each agent observes, what
+stays in its context, ensuring |cik| ≤Btokens and when an
+agent is replaced by a fresh one.
+Let sT denote the shared environment state at the end of the
+time budget. The team&#x27;s deliverable is the main branch of a
+shared git repository in sT , and Rd(sT ) the task-specific
+evaluation score of the resulting deliverable. The team
+performance is defined as
+J(N,H) =E πθ,H[Rd(sT )].(3)
+With θ, B, and T fixed, our goal is to design a harness H
+that enables effective scaling of J(N,H) with team size N.</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We scale a team along two dimensions, the number of agent
+threads N that work in parallel and the agents that follow
+one another in each thread over time. At step k, thread
+i hosts only one agent, which acts on its own context cik.
+The agent can stop long before the time budget T ends,
+for example by calling finish() as soon as it predicts the
+task is done (Cemri et al., 2025). When its action aik is
+finish(), the harness H starts a fresh agent in the same
+thread with cik+1 = (system prompt, d)and a fresh clone
+of main, so all N threads stay at work until T . Even our
+&quot;single agent&quot; (N= 1) setting features multiple sequential
+agents over time. Agents finish at different times, so a new
+agent often works alongside teammates in other threads that
+started long before it. The new agent picks up the team&#x27;s
+progress by inspecting the shared environment statest, such
+as the repository and the </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Each agent observes only its own part oik of the shared
+state st, which can miss what teammates have done or plan
+to do. OPENTEAMlets agents coordinate in two ways.
+They coordinate mostly through stigmergy, leaving traces
+in the shared environment that guide their teammates&#x27; later
+actions (Theraulaz &amp; Bonabeau, 1999). Some traces are the
+work itself, in the shared repository, and others are notes
+about the work, on a shared board and in a knowledge base.
+Agents also talk to each other through direct messages. The
+harness pushes only direct messages and short notices about
+an agent&#x27;s own files into its context, and the agent reads
+everything else on demand.
+Version control.We use git to manage artifacts, and co-
+ordinate agents in using shared repositories. Specifically,
+the main branch of the repository holds the team&#x27;s deliver-
+able, such as the program in ProgramBench or the report
+in </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Small models run out of context long before they finish the
+task, making context management key to keeping agents ac-
+tive for the whole time budget. In a preliminary experiment
+(Appendix A), we run a single agent and a team of 8 on
+pandoc for 30 minutes, with and without context manage-
+ment. Without it, each agent stops once its context window
+is full, a single agent after about 12 minutes on average,
+while with it both work for the whole 30 minutes. Based on
+this finding, we use two mechanisms to shrink each agent&#x27;s
+history as it grows.Trim:when the history passes a token
+threshold, the harness drops the reasoning and tool output of
+earlier replies, keeping the agent&#x27;s decisions and the latest
+steps intact, following the design of Yang et al. (2024).Com-
+pact:when trimming is not enough, the harness asks the
+agent to write notes on its progress and plans, which replace
+the old </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Coordination relies on conventions that the base model
+was not trained on. We keep model parameters θ fixed,
+instead teaching the model these conventions at inference
+time through skills. These are short guides, each written
+for one situation the agent will meet. Team skills teach the
+Table 1.Tasks we test OPENTEAMon. Budget shows the wall-
+clock time allowed per episode (per question for BrowseComp-
+Plus, per task for PlanCraft).
+Task Metric Budget
+pandoc% tests passed (out of 5,214) 6 h
+rumdl% tests passed (out of 3,322) 6 h
+cppcheck% tests passed (out of 2,126) 6 h
+GPT-2 kernel speedup over PyTorch eager 6 h
+TLB (Lean 4) % theorems proved (out of 1,010) 6 h
+Due Diligence % criteria passed (out of 438) 2 h
+BrowseComp-Plus % correct answers (out of 100) 0.5 h
+PlanCraft tasks completed (out of 117) 0.25 h
+coordination rules and give the team&#x27;s conventions, such
+as where each kind of </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Tasks and evaluation.We evaluate on 8 tasks from 6 do-
+mains, as listed in Table 1: rebuilding the programs pandoc,
+rumdl and cppcheck from their compiled binary and docu-
+mentation in ProgramBench (Yang et al., 2026), speeding
+up the GPT-2 forward pass in KernelBench (Ouyang et al.,
+2025), re-proving the theorems of a Lean 4 library (De-
+genne &amp; Mathieu, 2024; Poiroux et al., 2025), writing a
+due-diligence report from the contracts and financial records
+of an oil-and-gas merger (Harvey AI, 2026), answering a
+subset of BrowseComp-Plus questions from a fixed cor-
+pus (Chen et al., 2026b), and solving short crafting tasks
+from PlanCraft (Dagan et al., 2025). Teams deliver one
+artifact in a shared repository for grading, which we score
+with each task&#x27;s official grader. Each task comes with its
+own metric (Table 1), which we report over wall-clock time
+6</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Scaling up the Agent Team Size while Scaling Down Model Parameters
+0 1 2 3 4 5 6
+Wall-clock time (h)
+0.0
+0.2
+0.4
+0.6Pass rate
+ProgramBench
+pandoc
+0 1 2 3 4 5 6
+Wall-clock time (h)
+0.0
+0.2
+0.4
+0.6
+0.8
+1.0Pass rate
+ProgramBench
+rumdl
+0 1 2 3 4 5 6
+Wall-clock time (h)
+0.0
+2.5
+5.0
+7.5
+10.0Speedup over eager (×)
+KernelBench L4 (bf16)
+GPT-2 forward pass
+0 0.5 1 1.5 2
+Wall-clock time (h)
+0.0
+0.2
+0.4
+0.6Fraction of criteria met
+Harvey LAB
+Oil &amp; gas diligence
+0 5 10 15
+Wall-clock time, 100 questions (h)
+0
+20
+40
+60
+80
+100# correct (of 100)
+78
+88 9396
+100 questions
+BrowseComp-Plus
+0 1 2 3 4 5 6
+Wall-clock time (h)
+0.0
+0.2
+0.4
+0.6
+0.8
+1.0Fraction of theorems proved
+Lean 4 project rebuild (1010 theorems)
+Testing lower bounds
+1 agent 8 agents 32 agents 128 agents (pandoc) Opus 5.5 (1 agent) Unsmoothed
+Figure 3.Pass rate over wall-clock time for teams of 1, 8 and 32 Qwen3.8-27B agents, and 128 agents </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>on pandoc. Teams of up to 32
+agents share the same 4-GPU server; the 128-agent team is served by 5 such servers. For BrowseComp-Plus, the x-axis is the wall-clock
+time of the whole batch of 100 questions (32 at a time for 1 agent, 4 at a time for 8 and one at a time for 32, so every arm keeps about
+32 agents active on the server at a time), and each line ends when its batch ends. For the GPT-2 kernel, the y-axis is the speedup over
+PyTorch eager. Markers show the final value. In every panel, the dashed black line is Claude Code with Claude Opus 5.5 as a single agent.
+On Lean it ends where Opus ended its session. Faint lines are unsmoothed.
+and at the end of the time budget. Appendix B gives the
+details of each task and the grader.
+Model and serving.We compare teams of 1, 8 and 32
+agents on every task, and scalepandoc further to 128 agents.
+All agents run Qwen3.8-27B (Qwen Team, 2026) in </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>think-
+ing mode with the official sampling settings, a 262k-token
+context window and at most 32k output tokens per reply.
+Each run has one SGLang server (Zheng et al., 2024) on a
+single node with 4 NVIDIA GB200 GPUs with 185 GB of
+memory each; only the 128-agent run uses more (5 nodes).
+To test whether the trends carry over to a stronger model, we
+repeat pandoc with DeepSeek-V4.1-Flash (DeepSeek-AI,
+2026), whose 32-agent run uses 2 nodes. Teams of 1, 8 and
+32 agents thus get the same 4-GPU node for the same time
+budget. Appendix C gives the serving details of every run.</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>OPENTEAMimproves performance with more agents
+and matches or outperforms a solo frontier agent.
+Adding agents raises the score on 6 of the 8 tasks (Ta-
+ble 2 and Figure 3). On 5 of them, 8 agents beat 1 and
+32 agents beat 8; on the GPT-2 kernel, both teams approach
+the speedup the task allows and 32 agents end slightly below</blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>does not help (further analysis in Section 5.3). On pandoc,
+Claude Code running Claude Opus 5.5 alone in our sandbox
+passes 35.2% of the hidden tests, and 8 Qwen3.8-27B agents
+already pass 37.0%, 32 agents 43.2% and 128 agents 53.3%.
+On rumdl, Claude Opus 5.5 passes 76.9%, and 32 agents
+pass 87.1%. The trend carries over to DeepSeek-V4.1-
+Flash (Figure 4): 8 agents already pass Claude Opus 5.5 on
+pandoc (42.5%), and 32 agents reach 60.2%, more than 128
+Qwen3.8-27B agents. Notably, these two models coordi-
+nate differently: DeepSeek teams send more messages, and
+Qwen teams write more knowledge records (Appendix D.5).
+7
+Scaling up the Agent Team Size while Scaling Down Model Parameters
+Table 2.Final results by team size, in each task&#x27;s own metric:
+percentage of tests, theorems or rubric criteria passed; GPT-2
+kernel: speedup over PyTorch eager; BrowseComp-Plus: questions
+answered correctly </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>out of 100; PlanCraft: tasks solved out of 117.
+The best team size for each task is inbold. The last column is
+Claude Code with Claude Opus 5.5 as a single agent.
+Task 1 agent 8 agents 32 agents Opus 5.5
+Qwen3.8-27B
+pandoc21.7 37.043.2 35.2
+rumdl65.9 78.187.1 76.9
+cppcheck6.35.7 5.8 28.8
+GPT-2 kernel 6.8110.6510.11 7.33
+TLB (Lean) 16.8 59.573.2 100.0
+Diligence 34.9 44.756.4 43.4
+BrowseComp-Plus 78 8893 96
+PlanCraft107104 94 –
+DeepSeek-V4.1-Flash
+pandoc28.4 42.560.2 35.2
+Teams offer diverse benefits to different tasks.The size
+of the gain follows from how work can be divided. On
+Lean, each theorem can be proved and checked separately,
+and thus the team&#x27;s scaling curve is consistent and clean,
+with few fluctuations in the unsmoothed curve. The legal
+due diligence rubric can be split in much the same way,
+and here 32 agents add a further 11.7 points over 8 agents.
+On pandoc and rumdl, the </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We compare OPENTEAMon pandoc with three base-
+line multi-agent harnesses, DeLM (Mao et al., 2026),
+Agensh (Zhan et al., 2026) and Claude Code agent
+teams (Anthropic, 2026a), each running 8 Qwen3.8-27B
+agents for 6 hours on the same server and evaluated by
+the same grader. We also show mini-SWE-agent, the base
+of OPENTEAMand the single-agent harness that Program-
+Bench uses. Our single agent in OPENTEAMis shown for
+reference. With 8 agents, OPENTEAMpasses 37.0% of the
+hidden tests, against 27.7% for Claude Code agent teams,
+19.7% for Agensh, and 20.3% for DeLM (Figure 5).
+Examining the baseline performance more closely, we ob-
+serve that the baselines fall short because their agents cannot
+build on each other&#x27;s code while they work. In DeLM and
+Agensh, each agent writes code in isolation, in its own copy
+of the workspace or on its own branch, and the parts meet
+8</blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We ablate each part of OPENTEAMin turn, with 8 agents on
+pandoc (Figure 6). The ablation of skills is in Appendix D.2.
+Context management.In the preliminary study (Ap-
+pendix A), a single agent without trimming and compaction
+fills its context window after about 12 minutes on average.
+Figure 6a turns off context management for 8 agents but
+0
+20
+40pass rate (%)
+27.8
+full 37.0
+(a) context management off
+30.6
+full 37.0
+(b) replacement off
+0 2 4 6
+wall-clock time (h)
+0
+20
+40pass rate (%)
+31.3
+full 37.0
+best of 8 single
+agents 22.5
+(c) coordination off
+0 2 4 6
+wall-clock time (h)
+36.0
+full 37.0
+(d) messages off
+Figure 6.Ablations with 8 agents on pandoc: pass rate on the
+hidden tests over 6 hours. Each panel turns off one part of OPEN-
+TEAMand compares it with the full harness (gray): (a)context
+management, where a fresh agent replaces each agent whose con-
+text window is full; </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(b)replacement, where each thread keeps only
+its first agent; (c)all coordination, where agents share only the
+repository (the star is the best of 8 independent single agents); and
+(d)direct messages, where agents can only communicate through
+the harness.
+keeps replacement, so an agent whose window is full gives
+its thread to a fresh agent. Replacement keeps the team at
+work for the full 6 hours, but the team passes only 27.8% of
+the hidden tests, against 37.0% with the full harness. Each
+agent fills its context window quickly, so a context overflow
+often interrupts its current work and discards its uncommit-
+ted changes. Agents are replaced before they push any work.
+The team pushes to main 101 times, compared to 539 times
+with the full harness. Replacement thus cannot substitute
+for context management: for long-horizon tasks, each agent
+must finish work that needs a consistent </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>context.
+Replacement.With replacement off, agents that call
+finish() terminate their threads, so each of the 8 threads
+holds only its first agent. The team passes 30.6% of the tests
+after 6 hours (Figure 6b), 6.4 points below the full harness
+(37.0%). The two curves stay close for the first 3 hours,
+and the gap opens later. From 3 to 6 hours the full harness
+gains 6.1 points and the team without replacement 1.9. The
+first agent finishes after 2 hours, once all 94 of its own tests
+pass, and two more finish at 4 and 5.3 hours. The other
+five stop in the last 35 minutes, right after the reminder that
+less than 10% of the time is left. In the full harness, a fresh
+agent takes over each of these threads and continues from
+the currentmain.
+Coordination.The harness keeps the shared repository
+and turns off the other channels of Section 3.3. Agents
+9</blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Scaling up the Agent Team Size while Scaling Down Model Parameters
+receive the same task and the same instruction to split the
+work among themselves; they see a teammate&#x27;s work only
+once it is on main. After 6 hours they pass 31.3% of the
+tests (Figure 6c), 5.7 points below the full harness (37.0%)
+but well above 8 single agents that do not share a reposi-
+tory, whose best run passes 22.5% (the star in Figure 6c).
+The shared repository is responsible for most of the gain.
+Without the coordination channels, the agents can still coor-
+dinate on their own inside the repository: we observe that
+within the first minute, one agent commits a PLAN.md that
+assigns a component to each agent, and all 8 agents read the
+plan. However, this emergent communication channel is not
+stable. The team splits into two competing implementations.
+The pass rate dips at about 70 and 100 minutes occur when
+the </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>deliverable is switched to the other implementation.
+Messages.With only direct messages turned off, and the
+shared board, knowledge records, and notices kept on, 8
+agents pass 36.0% of the tests (Figure 6d), only 1.0 point be-
+low the full harness, indicating that these channels account
+for most of the 5.7 point gain from coordination. Without
+direct messages, the agents use the environment instead:
+they run 720 board commands against 443 with messages,
+and 273 knowledge commands against 175.</blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Adding agents does not always help. On PlanCraft and
+cppcheck, teams do no better than a single agent, and on
+the GPT-2 kernel the gains saturate at 8 agents. These cases
+fall into two categories: saturation, and lack of knowledge.
+Saturation.PlanCraft is largely saturated even by a single
+agent, which already solves 107 of the 117 short tasks,
+leaving little room for improvement for the team. Teams in
+fact perform worse, as they pay a coordination cost without
+any benefit; teams of 8 and 32 agents solve 104 and 94
+tasks. In PlanCraft, agents act on the same crafting table
+and inventory with a shared budget of 30 actions. With
+32 agents, the team runs out of this budget in 11 of the
+episodes, whereas the single agent never exceeds its budget.
+This accounts for most of the tasks where the team loses to
+the single agent.
+Less extreme saturation appears on the GPT-2 kernel task.
+8 agents </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>agent in the 8-
+agent team and in 31 in the team of 32 agents in the larger
+team. Every hidden test starts by running the step whose
+crash they copied, so their program fails nearly all of them.
+Adding agents cannot supply knowledge that is not in the
+parameters or context of any of the agents.</blockquote></details></li><li><strong>Contribution clarity — page 19</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>task that runs the forward pass
+of a pretrained GPT-2 in bfloat16. The team must make it as fast as possible. A solution counts only if its outputs match the
+reference within KernelBench&#x27;s 1% tolerance. Agents must write the speedups themselves, so automatic compilers such as
+torch.compile, CUDA graphs and precision below bfloat16 are not allowed. The score is the speedup over PyTorch eager,
+which takes 7.5 ms on one GB200 GPU, mostly in Python and launch overhead, so large speedups are possible. All agents
+of a team share one GPU for testing, and the grader runs on a second GPU.
+Formal proof (Lean).We take the Testing Lower Bounds (TLB) project (Poiroux et al., 2025), a Lean 4 formalization
+built on Mathlib (mathlib Community, 2020), and strip the proof of every theorem and lemma, keeping the statements
+and the project&#x27;s blueprint. Each of these statements is a target that the team </blockquote></details></li><li><strong>Contribution clarity — page 19</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>must prove again. Of 1,018 targets, 1,010
+are proved in the original project and form the task. A target counts as proved if its statement is unchanged and its proof
+type-checks using only the standard axioms. Its proof may use other targets even if they are not yet proved. Each target is
+therefore scored on its own, so one missing lemma does not cancel every proof that uses it.
+Professional knowledge work (diligence).In the oil and gas merger task of Harvey&#x27;s LAB (Harvey AI, 2026), agents
+review a 443 MB data room of contracts, filings and financial records, and write a red-flags report for the acquirer. The
+report is graded against 438 rubric criteria, each a pass/fail check that the report states a specific finding. Each criterion is
+judged by GPT-5.5 with Harvey&#x27;s rubric prompt.
+Deep research (BrowseComp-Plus).BrowseComp-Plus (Chen et al., 2026b) provides a fixed local corpus for </blockquote></details></li><li><strong>Contribution clarity — page 19</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>deep
+research, so that runs are reproducible. Following the setting of Tao et al. (2026), agents search and read through a local
+retriever and must agree on a single conclusion. We randomly sample 100 questions from the original 830 set, with 30
+minutes of wall-clock time for each. Answers are graded by the official judge Qwen3-32B.
+Planning (PlanCraft).PlanCraft (Dagan et al., 2025) asks agents to craft a target item in a Minecraft-style crafting
+interface, starting from a given inventory, or to declare the target impossible when it cannot be made. We use the 117 tasks
+of its small test split and keep its text observations, its actions and their syntax, its recipe search, and its limit of 30 actions
+per task. Each task is one episode with one environment, so all agents of a team act on the same crafting table and inventory
+and share the 30 actions; reading the state and searching </blockquote></details></li><li><strong>Contribution clarity — page 19</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>recipes cost no action. A task is solved if the target ends up in the
+inventory, or if it is declared impossible on a task that is. Each task has 15 minutes of wall-clock time.</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +614,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

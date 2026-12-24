@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>PATH-GRPO: Placement-Aware Teacher Hinting for Data-Scarce Multi-Turn Agents</h1>
           <p class="hero-copy">Shubhashis Roy Dipta, Xiaohu Xie, Daniel Bis, Lichao Wang, Benjamin Z. Yao</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,295 @@
             <p>Training a language-model agent with reinforcement learning (RL) is hard when training tasks are few and most attempts fail. With so few tasks, a supervised warm start before RL has little to learn from. Group-relative methods such as GRPO learn from reward differences within a group of attempts, so a group in which...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The work presents a clearly articulated method solving a concrete failure mode of group-relative RL in sparse reward domains. The experimental validation is rigorous, spanning multiple model scales, strong baseline comparisons, and exhaustive design ablations.</p>
+      <p>The authors transparently discuss the requirement for reference solutions and environment verifiers during training, reliance on external teacher queries (quantifying token and wall-clock overheads), and the single-run computational limitation across 8x H200 GPUs.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-24T06:21:30.155964+00:00.</p>
+        <p>Coverage: 124251 of 124251 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Training a language-model agent with reinforcement learning (RL) is hard when
+training tasks are few and most attempts fail. With so few tasks, a supervised
+warm start before RL has little to learn from. Group-relative methods such as
+GRPO learn from reward differences within a group of attempts, so a group in
+which every attempt fails gives no learning signal. Most existing hint methods for
+such groups study single-turn reasoning, where the hint can only go in the prompt.
+In a multi-turn agent, a hint can enter at any turn, so where it enters becomes a de-
+sign choice. We introduce PATH-GRPO (Placement-AwareTeacherHinting with
+GRPO). When every attempt fails, a teacher chooses a restart turn, reads the refer-
+ence solution, and writes aninsightthat explains how to find the answer. The pol-
+icy retries from that turn, and we remove the insight before the update (stripping),
+so that the </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>update sees the same inputs as evaluation, where the policy gets no
+help. With only90AppWorld tasks and45TravelPlanner queries, PATH-GRPO
+improves over GRPO at both4B and9B, on AppWorld Test-Challenge scenario
+goal completion (+13.2and+9.2points) and TravelPlanner leaderboard test suc-
+cess (+29.1and+4.5). Our extensive ablations show that placement matters: on
+the main metrics, placing the insight at a teacher-chosen restart turn scores higher
+than placing it in the prompt or at a random turn. For these turn-level retries, both
+stripping the insight and letting the insight-generator teacher read the reference
+solution also yield higher scores on these metrics.</blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>insight that explains how to find the correct result.
+The policy retries from the restart turn with the insight. Like LTE, we then remove the insight before
+the update, a step we callstripping, so that the update sees what the policy will see at evaluation. For
+example, if every attempt at a Venmo task requests money from all lunch attendees, including those
+who already paid, a turn-level insight at that step can say: &quot;Before sending requests, check which
+attendees have already paid you.&quot; It names no person, amount, or API. Appendix C shows real
+insights logged during training. Our central finding is that in a multi-turn agent, where the insight
+enters and whether it stays in the update strongly affect how much the policy learns.
+We train4B and9B models on both benchmarks. Our primary metrics are scenario goal completion
+(SGC) on AppWorld Test-Challenge and final success on </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>For each task, we reserve a total budget ofKtrajectories. We first sampleK/2of them fromπ θold,
+without guidance. We score these attempts with the binary verifierR. If at least one succeeds, we
+sample the other half without guidance as well. If all fail, we use teacher guidance for the remaining
+attempts. We keep allKtrajectories in the final groupG +(x), including failed retries. A successful
+retry can then receive a higher reward than the original failures. When a teacher call fails or provides
+no usable guidance, we sample a fresh attempt without an insight in place of that retry.
+For turn-level retries, the teacher makes two separate calls. In the first call, theselector, the teacher
+reads the task, the failed interaction, and the verifier feedback. We ask it to return the turn where the
+agent made the commitment that caused the failure: the action or decision that locked the agent </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>onto
+a path where the failed checks cannot be satisfied. The selector does not see the reference solution.
+In the second call, thewriter, the teacher also receives the reference solution. We ask it to explain
+how the policy should find the correct result at the restart turn. The resulting insight should identify
+the wrong subgoal and give a procedure for inspecting or comparing the policy&#x27;s own observations.
+The prompt forbids copying names, fields, or values from the solution. An insight that states the
+answer would let the policy copy it without learning how to find it, much as a student who is given
+the answer cannot solve the problem alone at test time. On TravelPlanner, both calls also receive the
+candidate pool: the benchmark&#x27;s searchable data for the trip, such as flights, hotels, restaurants, and
+attractions. We ablate both choices in Section 4.3: a selector that also reads the </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The final group contains attempts generated with and without guidance. We calculate their advan-
+tages together using Eq. 1, so they share the same reward baseline. However, they were sampled
+under different conditions. We train on both kinds of trajectories with mixed-policy optimization,
+following LUFFY (Yan et al., 2025) and LTE (Tang et al., 2026).
+Unguided attempts.For an unguided trajectory, letρ i,t =π θ(oi,t |H i,t)/πθold (oi,t |H i,t)be the
+probability ratio. Both probabilities use the full history (Section 2), including tool observations. We
+bound the log ratio before exponentiating,¯ρi,t = exp(clip(logρ i,t,−20,20)), and apply
+Ci,t = min(¯ρi,tAi,clip(¯ρi,t,1−ϵ lo,1 +ϵ hi)Ai),
+LGRPO,i,t =
+{︃−Ci,t, A i ≥0,
+−max(C i,t, cAi), A i &lt;0.
+(2)
+Hereϵ lo andϵ hi control clipping, and the dual-clip boundc= 3limits negative-advantage updates.
+Removing the insight.Since the policy receives </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>no insight at evaluation, we remove the inserted
+insight before computing the training loss for a guided retry. After stripping, the assistant text and
+the observations stay in the trajectory, and we score the same actions with the usual historyHi,t. We
+write ˆ︁Hi,t for the history that training actually uses, with or without the insight. After stripping, a
+check searches this history for remaining copies of the insight and logs them (Appendix K.2).
+Guided retries.Removing an insight changes the inputs used to calculate a token&#x27;s probability,
+but not how that token was sampled. We cannot treat the retry as if it had been generated without
+guidance. We therefore follow the mixed-policy approach of LTE (Tang et al., 2026) and use its
+shaping loss.
+pi,t =π θ(oi,t | ˆ︁Hi,t),¯p i,t = exp(clip(logp i,t,−20,20)),
+Lguide,i,t =−A i
+¯pi,t
+¯pi,t +β , β &gt;0. (3)
+Like LUFFY and LTE, this loss sets </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the probability of the sampling policy to one, so it uses the token
+probability directly instead of an importance ratio. The true sampling probability was computed
+with the insight in the context, so a ratio against it would compare two different inputs and could
+take extreme values. Without a ratio near one, PPO clipping would also be one-sided: it would
+remove the gradient of negative-advantage tokens whose probability is below1−ϵ lo, which is why
+LUFFY omits it. The shaping term instead keeps each token&#x27;s weight below one and shifts the
+gradient toward tokens that are unlikely without the insight. These are the actions that only the
+insight made possible, so the update focuses on the behavior the policy still has to learn. The clip on
+logp i,t prevents numerical underflow. A token whose log-probability falls below this range gets zero
+4</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Models and teachers.We train Qwen3-4B-Instruct-2507 and Qwen3.5-9B. Claude Sonnet 4.6
+supplies the insights, and we replace it with Claude Haiku 4.5 in the smaller-teacher ablation study.
+We call the teachers only for the dead groups. We send them only public benchmark material: the
+task, the failed interaction, and the verifier feedback, plus the reference solution when the teacher
+writes the insight. For TravelPlanner, we also send the benchmark&#x27;s candidate pool.
+Task pools and splits.AppWorld (Trivedi et al., 2024) requires the agent to write Python against
+9apps and457APIs. We use90training tasks from30scenarios and57development tasks. Test-
+Normal contains168tasks from56scenarios. Test-Challenge contains417tasks from139scenarios.
+Test-Challenge introduces unseen apps and uses up to six apps per task, rather than the three seen
+during training. We report task goal completion (TGC), </blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>which requires all tests for a task to pass,
+and scenario goal completion (SGC), which requires every task variant in the scenario to pass.
+TravelPlanner (Xie et al., 2024) instead asks the agent to construct a plan satisfying commonsense
+5
+Published as a conference paper at ICLR 2027
+and hard constraints. We use its45training queries,180validation queries, and1,000held-out test
+queries. We use the validation split for checkpoint selection and ablations. The official leaderboard
+scores our test submissions.
+Evaluation.During evaluation, every policy receives the task and interacts with the tools without
+a teacher or insights. On AppWorld and on TravelPlanner validation, we sample four attempts per
+task and report pass@4(Appendix H). Under the standard empirical pass@4, PATH-GRPO still has
+the highest AppWorld Test-Challenge SGC at both scales (Table 19). On TravelPlanner validation,
+we </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>also report three fractions: delivery, commonsense constraints, and hard constraints. Delivery
+checks that a plan is returned. Commonsense constraints are implicit rules of a valid trip, such as a
+reasonable route and no repeated restaurants. Hard constraints are the user&#x27;s explicit needs, such as
+budget and room type (Appendix H). Final success requires all constraints to be satisfied.
+For TravelPlanner test, we submit one plan per query and report the leaderboard&#x27;s final pass rate
+as pass@1. The leaderboard returns aggregate rates and grouped constraint summaries, but not
+the outcome of each query, which pass@4needs. Our test submissions use the same checkpoints,
+selected on development data, and the same decoding settings as the validation rows. Appendix H
+gives the scoring details.
+Training and selection.The4B policy is an instruct model, and the9B policy is a thinking model.
+Within </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>each model and domain, all methods share the same optimizer, task pool, verifier, context,
+decoding settings, and rollout budget (Table 18 in Appendix H lists the RL hyperparameters). We
+select checkpoints, prompts, and supervised training epochs on development data only: by pass@4
+task accuracy on AppWorld and by final success on TravelPlanner.
+Baselines.We compare against the untrained Base model and GRPO to measure the gain from
+training and the further gain from insights. We also adapt NuRL and LTE to the same mixed-policy
+framework. NuRL uses a global teacher insight and keeps it in the training inputs. LTE uses a de-
+terministic summary of the policy&#x27;s own failed attempts, places it globally, and strips it before the
+update. It makes no teacher call. These baselines are matched multi-turn adaptations, because both
+methods were designed for single-turn reasoning; Appendix H details </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 1 evaluates one guidance configuration of PATH-GRPO across both domains and scales. It
+uses turn-level placement and a selector that reads the failed trajectory and verifier feedback. Only
+the writer receives the reference solution, and we ask it to derive a procedure from it. Table 2 also
+ablates a reference-free writer.
+The trained policy improves without help at evaluation.PATH-GRPO improves held-out per-
+formance in both domains. At4B, AppWorld Test-Challenge SGC rises from31.2with GRPO to
+44.4with PATH-GRPO, a gain of13.2points. At9B, it rises from66.2to75.4, a gain of9.2points.
+TravelPlanner test pass@1rises from27.1to56.2at4B and from82.5to87.0at9B, gains of29.1
+and4.5points. TravelPlanner validation final success at pass@4also improves over GRPO, by32.1
+points at4B and2.1at9B. Validation and test scores use different splits and numbers of attempts.
+Appendix A compares with </blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>state-of-the-art AppWorld results (Chen et al., 2025).
+6
+Published as a conference paper at ICLR 2027
+Table 1: Results without teacher guidance (%). TravelPlanner test uses leaderboard pass@1; the
+other columns use pass@4. TGC and SGC mean Task and Scenario Goal Completion. TravelPlan-
+ner reports delivery, commonsense and hard-constraint fractions, and final success. Bold and un-
+derline mark best and second-best per model;∆compares with the best other arm. Dashes denote
+insufficient RFT data.
+AppWorld (pass@4) TravelPlanner
+Test-Normal Test-Challenge Validation (pass@4)
+Test
+pass@1
+Method TGC SGC TGC SGC Deliv. Comm. Hard Final Final
+Qwen3-4B-Instruct-2507
+Base21.2 7.7 10.4 2.6 97.4 54.0 13.8 0.0 0.4
+GRPO69.3 53.6 46.5 31.2100.094.7 69.1 34.2 27.1
+SFT0.0 0.0 0.1 0.0100.086.9 15.8 5.9 3.6
+SFT+GRPO0.0 0.0 0.1 0.0100.086.8 17.7 9.0 5.0
+RFT33.8 18.2 16.2 7.1− − − − −
+RFT+GRPO68.0 54.4 41.3 </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>29.7− − − − −
+RFT-hinted37.8 23.9 21.6 10.7 93.4 78.4 37.5 11.5 4.1
+RFT-hinted+GRPO77.6 66.1 54.3 41.2 99.7 96.2 66.6 41.6 40.3
+NuRL (Chen et al., 2026)78.1 66.4 55.1 40.2100.0 97.274.3 53.4 43.6
+LTE (Tang et al., 2026)67.6 54.5 45.3 30.5100.095.5 69.2 43.2 36.8
+Tree-GRPO (Ji et al., 2026a)72.8 61.2 45.9 29.5 98.2 94.1 64.1 45.7 39.8
+AT2PO (Zong et al., 2026)75.5 63.2 48.7 35.7100.096.7 70.4 47.1 41.0
+PATH-GRPO (ours) 81.4 69.6 59.0 44.4 100.0 97.0 84.6 66.3 56.2
+∆vs. best other +3.3 +3.2 +3.9 +3.2 0.0 −0.2 +10.3 +12.9 +12.6
+Qwen3.5-9B
+Base76.3 61.4 52.1 33.1 96.8 61.8 7.4 0.4 0.0
+GRPO92.1 88.5 80.1 66.2 98.2 97.996.3 93.9 82.5
+SFT0.0 0.0 0.3 0.0100.088.5 18.5 8.4 5.0
+SFT+GRPO0.0 0.0 0.4 0.0100.089.0 21.3 10.0 0.0
+RFT83.2 70.3 56.0 39.5− − − − −
+RFT+GRPO89.1 83.4 70.7 54.0− − − − −
+RFT-hinted83.5 76.2 66.3 48.8 78.0 62.1 37.0 9.2 3.1
+RFT-hinted+GRPO92.2 86.9 77.7 63.2 78.5 73.1 61.9 </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>39.3 21.0
+NuRL (Chen et al., 2026)92.8 88.9 83.6 73.3 93.8 93.1 89.9 86.5 70.9
+LTE (Tang et al., 2026)93.1 91.1 80.5 68.7 97.2 96.8 93.9 89.0 63.6
+PATH-GRPO (ours) 93.8 91.7 85.3 75.4 100.0 97.1 96.6 96.0 87.0
+∆vs. best other +0.7 +0.6 +1.7 +2.1 0.0 −0.8 +0.3 +2.1 +4.5
+Single-turn guidance methods do not transfer reliably.NuRL is competitive on AppWorld,
+where its Test-Challenge SGC reaches40.2at4B and73.3at9B, against44.4and75.4for
+PATH-GRPO. On TravelPlanner test, NuRL and LTE reach43.6and36.8at4B, above GRPO&#x27;s</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 2: Placement, update, and teacher choices at4B
+(pass@4, %). AppWorld shows Test-Challenge SGC,
+and TravelPlanner shows validation final success. The
+Global (NuRL variant) row repeats NuRL from Ta-
+ble 1. Bold marks the best value.
+Setting AppWorld TravelPlanner
+GRPO31.2 34.2
+PATH-GRPO 44.4 66.3
+Placement (with stripping)
+Global13.5 0.9
+Stacked23.3 63.3
+Restart turn
+Random turn43.1 0.4
+Midpoint turn42.9 53.6
+Insight kept in the update
+Global (NuRL variant)40.2 53.4
+Turn-level, kept41.7 36.4
+Reference solution
+Reference-free writer41.9 56.1
+Reference-informed selector35.6 61.7
+Teacher size
+Haiku teacher41.7 64.8
+The main results do not show where the in-
+sight should enter, whether it should stay
+in the update, or what the teacher should
+read. Table 2 compares these choices at
+4B, and Appendix B gives all metrics. The
+placement runs share the teacher, verifier,
+and rollout budget, </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>and the writer always
+reads the reference solution. The place-
+ment also changes what the writer diag-
+noses, so each comparison tests a place-
+ment together with the insight written for
+it. To separate the two, we replay200
+AppWorld dead groups and keep the in-
+sight text fixed (Appendix C, Table 10).
+The same teacher insight rescues27.5%of
+the groups when it enters at the teacher-
+chosen turn, and8.0%when it enters in
+the system prompt (global). A restart from
+the chosen turn without an insight rescues
+4.5%. So on AppWorld, the position mat-
+ters even when the content stays the same.
+Turn-level placement scores highest.
+With stripping in every run, turn-level
+placement scores above global and stacked placement in both domains. It also scores above the
+Global (NuRL variant) row, which keeps a global insight in the update. On TravelPlanner, the
+Global run never improved and then fell to </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>zero, and restarts with different seeds failed in the same
+way. This comparison therefore also reflects training stability (Appendix B.1, Table 4).
+A teacher-chosen restart turn scores highest.Within turn-level placement, the teacher-chosen
+turn scores above a random turn and the midpoint turn. The advantage is large on TravelPlanner
+(12.7points over the midpoint turn) and small on AppWorld (1.3and1.5points). On TravelPlanner,
+the Random turn run fell to zero across restarts with different seeds (Appendix B.1, Table 4). A
+random turn can come after the choice that caused the failure, so the replayed prefix keeps that error.
+This run rescues only2.4%of dead groups, against13.8%for PATH-GRPO (Appendix C, Table 9).
+On AppWorld, the teacher-chosen turn rescues more dead groups than a random or midpoint turn
+(53.3%against47.4%and47.3%). The final gap is smaller for two reasons. First, few </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>groups need
+help: about20%are dead at this stage of training, against55%to100%on TravelPlanner. Second,
+we hypothesize that AppWorld errors are easier to recover from: after a restart, the agent can query
+the apps again. In TravelPlanner, an early wrong city or transport choice fixes the rest of the plan.
+Stripping helps turn-level retries but not global ones.With turn-level placement, stripping
+scores higher than keeping the insight in both domains. With global placement, stripping lowers
+the scores, from40.2to13.5on AppWorld and from53.4to0.9on TravelPlanner. We hypothesize
+that a global insight shapes the whole retry, so after stripping, every token of the retry is trained
+without the insight that produced it. A turn-level insight shapes only the turns after the restart turn,
+which the teacher places71%and61%of the way through the trajectory on average (Appendix B.1).
+The reference </blockquote></details></li><li><strong>Contribution clarity — pages 8–9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>solution helps the writer but not the selector.The reference-informed writer
+scores higher than the reference-free writer, by2.5points on AppWorld and10.2points on Trav-
+elPlanner. The selector shows the opposite effect. The Reference-informed selector, which also
+reads the reference solution, scores8.8and4.6points lower. We hypothesize that this selector com-
+8
+Published as a conference paper at ICLR 2027
+pares the failed trajectory with the reference solution and picks the turn where they diverge. In a
+multi-turn task, however, the agent can reach the correct result along many paths, so the first di-
+vergence from the reference need not be the turn that caused the failure. PATH-GRPO therefore
+does not give the reference solution to the selector. It gives the reference solution only to the writer,
+which uses it as extra context to explain how to find the correct result from the chosen </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>turn. Both
+comparisons also change the prompt instructions (Appendix B.2, Tables 5 and 6).
+A smaller teacher keeps most of the gain.With the Haiku teacher, PATH-GRPO trails the Sonnet
+run by2.7and1.5points. It still keeps10.5of the13.2-point AppWorld gain over GRPO and30.6
+of the32.1-point TravelPlanner gain (Appendix B.3, Table 7). The gain also holds with four open-
+weight teachers. Every teacher in Table 7 scores at least7.3points above GRPO on AppWorld and
+20.8points on TravelPlanner. The small gpt-oss-20b reaches45.6on AppWorld, close to Sonnet.
+Rescue rates do not explain the placement gap.On AppWorld, global and turn-level insights
+rescue52.6%and53.3%of guided groups, yet the Global run scores30.9points lower. This fits the
+hypothesis above: after stripping, the policy trains on global rescues that depended on the insight
+throughout (Appendix C, Table 9). Retries without new </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>How to use a reference solution in a multi-turn agent.Our ablations suggest a simple recipe for
+turning a reference solution into a learning signal. First, the teacher locates the failing turn without
+the reference solution. Second, the teacher reads the reference solution and explains how to reach
+the correct result from that turn. Third, the insight enters the retry at that turn and is removed before
+the update. On both primary metrics, each of these choices scores higher than its alternative in
+Table 2. The choices also depend on each other. Stripping helps a turn-level insight but lowers the
+scores of a global one. The same insight text also rescues fewer dead groups in the prompt than at
+the chosen turn. Neither result follows from single-turn hint methods, where the hint can only enter
+the prompt. Our contribution is therefore to show how to use insights in multi-turn agents: </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>where
+the insight should enter, whether it should be stripped, and what the teacher should see.
+General capability.Training with insights changes general capability less than GRPO does. On
+5benchmarks, the PATH-GRPO policy changes the mean score from its base model by−0.3points
+at4B and+1.2points at9B, while GRPO changes it by−1.6and−2.1points (Appendix G).
+Limitations.PATH-GRPO needs a verifier and a reference solution for each training task, and
+it calls an external teacher. These needs match the data-scarce setting we target: both benchmarks
+provide a reference solution for each of their few training tasks, and the teacher is called only on dead
+groups. The same needs also limit where the method applies. A domain without reference solutions
+needs another source of guidance, and we test only two benchmarks. The teacher also costs training
+time: guidance adds up to33.3%to the </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>training-step time on TravelPlanner (Table 15). With the
+smaller Haiku teacher, PATH-GRPO keeps most of its gain (Section 4.3). Finally, each training run
+takes about48hours on eight H200 GPUs, so we report one run per setting.</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +361,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>
@@ -98,7 +377,7 @@
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Provenance</p>
-            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-12-19</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-22 04:09:34</li><li>Last seen by Paper Scout: 2026-12-22 04:12:33</li></ul>
+            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-12-19</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-22 04:09:34</li><li>Last seen by Paper Scout: 2026-12-24 05:43:50</li></ul>
             <ul><li>arXiv: 2612.32529</li><li>arXiv IDs: 2612.32529</li></ul>
           </section>
           <section class="detail-panel">

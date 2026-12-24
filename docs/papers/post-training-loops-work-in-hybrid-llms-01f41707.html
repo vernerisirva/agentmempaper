@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Post-Training Loops Work in Hybrid LLMs</title>
+  <meta name="description" content="Daily Paper Scout briefing for agentic memory, deep research agents, and memory mechanisms.">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <main class="page" id="main-content">
+
+        <header class="archive-hero paper-detail-hero">
+          <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
+          <h1>Post-Training Loops Work in Hybrid LLMs</h1>
+          <p class="hero-copy">Binghui Xie, Yangkai Wei, Peiran Dong, Tianyi Zhang, Haoxiang Yang, Qixiong Jiang, Yifan Chang, Zexi Li, Kaiwen Zhou, Yinchuan Li</p>
+          <div class="paper-detail-actions">
+            <a class="paper-link" href="https://arxiv.org/abs/2612.35102">Open paper</a>
+            <a class="paper-detail-link" href="post-training-loops-work-in-hybrid-llms-01f41707.json">Download paper JSON</a>
+          </div>
+        </header>
+        <section class="paper-detail-layout">
+          <section class="detail-panel">
+            <p class="section-kicker">Authors</p>
+            <p>Binghui Xie, Yangkai Wei, Peiran Dong, Tianyi Zhang, Haoxiang Yang, Qixiong Jiang, Yifan Chang, Zexi Li, Kaiwen Zhou, Yinchuan Li</p>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Publication/date metadata</p>
+            <dl class="detail-metadata">
+              <div><dt>Display date</dt><dd>Published 2026-12-21</dd></div>
+              <div><dt>Publication date</dt><dd>2026-12-21</dd></div>
+              <div><dt>Publication year</dt><dd>2026</dd></div>
+              <div><dt>Publication date source</dt><dd>openalex</dd></div>
+              <div><dt>Publication date precision</dt><dd>day</dd></div>
+              <div><dt>Publication date confidence</dt><dd>medium</dd></div>
+            </dl>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Sources</p>
+            <ul><li>OpenAlex</li><li>arXiv</li></ul>
+            <div class="secondary-links"><a href="https://doi.org/10.48550/arxiv.2612.35102">DOI</a><a href="https://openalex.org/W7253946666">OpenAlex</a></div>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Why included</p>
+            <p>Research topics: Foundational advances, LLM training and reasoning</p>
+          </section>
+
+          <section class="detail-panel wide">
+            <p class="section-kicker">Abstract / summary</p>
+            <p>Looped Transformers spend more compute per token by reusing layers. Can a pretrained model learn to reason better by running its middle layers twice? We show that post- training alone is enough on 9B and 27B hybrid models. We train the shared middle layers, freeze the surrounding layers, and use a small gate to cont...</p>
+          </section>
+          <section class="detail-panel wide quality-detail-panel">
+      <h2>Passed AI screen</h2>
+      <p>The manuscript presents a rigorous, scoped, and well-executed study on post-training recurrent loops in hybrid architectures. It uses clean matched controls, provides nuanced mechanistic explanations for failure modes (stopping shift in GDN recurrent states), and supports claims with thorough ablations and uncertainty quantification.</p>
+      <p>Limitations are clearly identified, including a ~25% increase in compute per token, lack of strict FLOP-matched single-pass controls, dependency of stopping behavior on training horizon lengths, sensitivity to training seeds on earlier evaluations, and restricting cache-sharing validation to specific hybrid layer ratios.</p>
+      <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
+      <details><summary>Quality evidence and provenance</summary>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-24T06:20:04.930643+00:00.</p>
+        <p>Coverage: 89621 of 89621 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Looped Transformers spend more compute per token by reusing layers. Can a pretrained
+model learn to reason better by running its middle layers twice? We show thatpost-
+training alone is enoughon 9B and 27B hybrid models. We train the shared middle
+layers, freeze the surrounding layers, and use a small gate to control what the first pass
+sends to the second.
+On math and science problems where both runs use exactly 1,024 thinking tokens,
+looping beats matched single-pass models by4.8 percentage points on 9B and 4.7 on
+27B. With a 65K generation budget, our 27B model scores 88.3% across math, science,
+and code, up from 86.0% for the pretrained model, with50% fewer thinking tokenson
+average.
+On 9B, keeping separate recurrent states but sharing one attention cache preserves
+91% of the second-pass gainat equal thinking length, with no retraining and no extra
+attention KV memory per token.
+8K </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>number of tokens?
+Yes, at both scales.We run the middle quarter of the layers twice inQwen3.5-9B and Qwen3.8-27B [29,
+30]. Each block learned to read the output of earlier layers. Feeding it its own output changes both
+the scale and the content of that input. Our InputGate starts the second pass from the original input
+and adds a small correction from the first pass. We train only the shared block and the gate, using
+supervised fine-tuning followed by reinforcement learning with verifiable rewards.
+On GPQA-Diamond, the looped 27B model gets 37 more answers right than its matched single-pass
+counterpart in 516 paired runs where both use exactly 1,024 thinking tokens. Against the same
+weights run once, it gains 4.7 percentage points in a separate set of 553 equal-length pairs (Table C.7).
+What happens when we give the models more time?At 65K, looped 27B scores 88.26%, ahead of
+the </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>For each token, we run the middle quarter of the model twice (Figure 2a). This shared block, the
+Core, spans 8 of 32 layers in Qwen3.5-9B and 16 of 64 in Qwen3.8-27B [29, 30]. The layers before
+it (thePrelude) and after it (theCoda) run once. We train only the Core and a small gate, leaving
+the Prelude, Coda, and output head frozen. We use only the language backbones. In both models,
+each block contains three Gated DeltaNet (GDN) layers and one full attention (FA) layer [42, 43].
+By default, each pass keeps its own recurrent states and attention KV cache.
+What should the Core see on the second pass?On 27B, layer 24 learned to read the output of
+layer 23. Simply looping the Core would feed it the output of layer 39. By then, both the scale and
+the content of the activations have changed. InputGate keeps the original input at and lets the first
+pass propose a correction (Figure 2b). We </blockquote></details></li><li><strong>Contribution clarity — pages 2–3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>rescale the first-pass output m(1)t to match the root mean
+square (RMS) ofa t, giving ˆst. The second pass takes
+x(2)t =a t +δ t ,δ t =clip η (gt ⊙(ˆst −a t );a t ),∥δ t ∥2 ≤0.40∥a t ∥2.(1)
+The gate gt weights each coordinate separately. If the correction exceeds the limit (η=0.40 ), we
+shrink it without changing its direction.
+The correction starts at zero.We normalize at and m(1)t , concatenate them, and apply a rank-136
+bottleneck and tanh. We set the output projection and bias to zero, following work on residual scaling
+2
+(a) Two passes through a shared hybrid core
+et
+Frozen
+Prelude
+First 3/8
+Frozen
+Coda + LM head
+Last 3/8
+Trainable
+Core  ·  Middle 1/4
+Pass 1
+3 × GDN FA
+Pass 2
+3 × GDN FA
+m
+(1)
+t
+InputGate
+FP32  ·  rank 136
+x
+(2)
+tat
+Forced1 or Core-Bypass for t ≥ Tcut
+Shared anchor xt(1) = at
+m
+(2)
+t
+Loop2
+ℓt
+(b) InputGate and the bounded correction Single-zero Initialization Wb = 0, </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>differences before rounding.
+Matched training.We use supervised fine-tuning (SFT), then reinforcement learning with verifiable
+rewards (RLVR) [33, 44], with no length penalty. Each pair shares the same trainable backbone layers,
+SFT data, RLVR prompts, rollout order, Core learning rate, and update count. Short-window 9B
+trains for 40 RLVR steps with 1K, 2K, or 4K thinking caps. A 20-step continuation uses 2K, 4K, or
+16K caps. Mixed-horizon 27B trains for 20 steps. Each batch has 51 prompts with short caps and 13
+with free generation up to 12K tokens (Table F.3).</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>At 8K on GPQA-Diamond, our 27B looped model trails Single by 3.16 points. In 79 paired runs,
+only Single finishes by the cutoff. Given more time, Loop2 solves 63 of those cases. By 65K, it leads
+by 3.28 points (Table C.6).
+We budget thinking and answering separately.In ourforced-answerevaluation, we cap thinking
+at B∈ {1,024,2,048,4,096}tokens. We insert &lt;/think&gt; if the model is still thinking. Every run gets
+up to 512 additional tokens to answer. We draw four samples for each of 455 problems. The math set
+combines AIME 2025 and 2026, HMMT February 2025 and 2026, and MATH-500 Level 5 [10, 18].
+The science set is GPQA-Diamond [31].
+Two runs with the same cap can still differ in length. We report accuracy over all runs and separately
+compare paired runs in which both models use exactlyB thinking tokens (E00). The latter comparison
+rules out an advantage from stopping sooner on those </blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>At exactly 1,024 thinking tokens, both models gain nearly five points.On 9B, Loop2 gets 80
+more answers right than Single in 1,659 pairs where both use the full thinking budget. On 27B, it
+gets 54 more right in 1,157 such pairs. The gains are 4.82 and 4.67 percentage points, respectively
+(Table C.7).
+4
+Table 1. How training choices affect accuracy and length.Panels C and D use separate runs on the earlier
+math set (Appendix B). Gains are in percentage points.
+(A) Which layers to train(9B)
+Trainable part Params Integer math (direct48)BFCL-800∆vs.Single(pp)
+Gate only (frozen backbone) 3.81M (LoRA-matched) 43.5 vs. 42.1 (Base)+0.25
+Gate+in-layer LoRA 3.96–23.9M 46.6 vs. 46.4 (Single)+1.94
+Unfrozen shared core 2.0B50.8vs. 47.1 (Single)+3.62(SFT),+3.12(RLVR)
+(B) Training the readout(27B, loop over layers 24–39)
+Forced-answer Open-generation Mean CoT at 65K
+Trainable layers Math Ans. limit 8K </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>vs.T=2
+Table 2. Accuracy (%) with a fixed thinking cap.We include early stops and allow up to 512 additional
+tokens to answer. The last two columns pool the three caps.
+1K cap 1K, 2K and 4K pooled
+Model Run Math GPQA Overall Math GPQA
+9BSingle28.02 52.15 38.52 40.89 61.87
+Forced124.71 50.76 36.04 39.66 60.65
+Loop231.71 58.08 43.19 43.84 64.35
+27BSingle49.61 61.87 54.95 61.74 70.41
+Forced149.61 63.76 55.77 62.35 71.46
+Loop251.85 66.92 58.41 63.85 73.53
+Loop2+kvlast50.8866.9257.86 63.00 73.32
+Including early stops at the 1K cap, Loop2 still leads Single by 4.67 points on 9B and 3.46 on 27B
+(Table 2). Switching off the second pass costs 7.14 and 2.64 points, respectively. The 27B checkpoint
+retains a small lead overSinglewhen run once. The 9B checkpoint falls behind.
+On 27B GPQA, the equal-length gain over Single narrows from 7.17 points at 1K to 0.44 at 4K. On
+math it grows from 2.65 to </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the budget grows.
+Table 3. 27B under open generation.Accuracy (%) at three budgets and mean thinking tokens per sample at
+65K. The shared-cache run keeps separate recurrent states.
+Overall accuracy Accuracy at 65K Thinking
+Run 8K 32K 65K Math GPQA LCB tokens
+Base39.26 70.87 86.04 91.0687.7580.57 19,508
+Single58.92 79.74 84.07 90.45 83.21 80.57 8,772
+Forced157.46 81.05 86.2992.2887.12 81.14 9,836
+Loop259.1282.26 88.2691.46 86.4988.009,756
+Loop2+kvlast59.1781.96 87.30 91.46 86.62 85.14 9,692
+Both post-trained models write shorter solutions.At 65K, Loop2 uses 50% fewer thinking tokens
+than the base model while raising accuracy from 86.04% to 88.26%. On the 1,220 pairs where both
+answer correctly, mean thinking length falls from 14,316 to 6,855 tokens. Single writes even less on
+average but scores 84.07% (Table 3).
+Code accounts for most of the lead.At 8K, Loop2 and Single are only 0.20 </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>points apart. At
+65K, the gap reaches 4.18 points, of which 2.62 come from code. On problems labeled Hard by
+LiveCodeBench, accuracy rises from 63.75% to 76.25% (Table C.8). On the full suite, the same
+looped weights run once score 86.29%. Running the second pass adds 1.97 points, with a 95%
+interval of[−0.05,4.03](Table F.1).
+Table 4. Train with a loop, then run once or twice.At 65K we average eight samples per coding problem.
+Math and science stay fixed. Pass 2 isLoop2minusForced1.
+27B accuracy (%)Single Forced1 Loop2 Loop2+kvlastPass 2 (pp)
+Contest math 90.4592.2891.46 91.46−0.81
+GPQA-Diamond 83.2187.1286.49 86.62−0.63
+LiveCodeBench 81.93 83.50 85.0085.07+1.50
+Overall 84.55 87.12 87.2087.27+0.08
+How sensitive is the result to sampling?Averaging eight draws per coding problem reduces the
+lead on code from 7.43 to 3.07 points and the overall lead from 4.18 to 2.65 points. On code, </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Both 9B models improve with more tokens. Single improves faster.On the same open-generation
+tasks, short-window Loop2 leads by 6.85 points at 8K and trails by 8.52 at 65K (Figure 4b). At 65K it
+falls behind in all three domains.
+Table 5. 9B under open generation.Longer training windows narrow the 65K gap. The two checkpoints in the
+last block received 20 additional RLVR updates.
+Overall accuracy (%) Accuracy at 65K (%)
+Training Run 8K 32K 65K Math GPQA LCB
+PretrainedBase17.34 56.80 72.98 77.03 80.43 61.71
+Short windowsSingle33.42 66.08 73.24 76.02 79.67 64.00
+Forced133.4766.43 73.4476.42 79.92 64.00
+Loop240.2762.45 64.72 60.57 77.02 53.71
+16K continuationSingle34.6868.40 72.6374.59 79.04 64.00
+Loop241.4864.82 67.69 59.15 79.80 60.00
+Continuing training with windows up to 16K reduces the 65K deficit to 4.94 points while retaining a
+6.80-point lead at 8K (Table 5). On the short-window </blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Which part of the Core changes the decision to stop? We replace the second-pass output of either
+Gated DeltaNet (GDN) or full attention (FA) with its first-pass output. We call these swapsreuse_gdn
+andreuse_fa. The other component still runs twice (Figure 5c, Table 6A).
+Replacing GDN outputs nearly eliminates the shift.On the 24 traces where only Forced1 was
+correct, the GDN swap removes 94.4% of the stopping shift at&lt;/think&gt;. The attention swap removes
+17.5%. On 27B, the final stop is already nearly certain, so we measure the preceding 64 tokens. The
+GDN swap moves the shift from −0.1070 to +0.0048 nats. This small sign reversal explains the
+104.5% in Figure 5c. The attention swap removes 13.8%.
+7
+0-2K 2-4K 4-8K8-16K16-32K32K+
+Position in trace
+0.00
+0.01
+0.02
+0.03
+0.04
+0.05nats
+(a) Regular-token KL
+9B (−46%)
+9B, fixed 10 traces
+27B (−62.5%)
+0-2K 2-4K 4-8K8-16K16-32K32K+
+Position in </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>00
+reuse_fa@0−reuse_gdn@0= +4.60Pass1-read-FA2−kvlast=−4.36
+What if we hold thinking length fixed?We run the 9B checkpoint six ways on the earlier 392-
+problem set (Table E.4). In 1,246 cases, all six use exactly 1,024 thinking tokens (shared E00). Here
+Loop2 gains 8.11 points over Forced1. Recomputing only GDN on the second pass preserves69.3%
+of this gain. Recomputing only attention preserves18.8%(Figure 5e, Table 6C).</blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The memory that matters most is cheap to keep.Separate GDN states cost the same at 1K and
+65K. The attention cache grows with every token. Separate caches for the middle quarter of the
+model (kvfull) add 25% to the KV memory per token.
+Run attention twice. Keep one KV cache.With kvlast, Pass 2 overwrites the keys and values that
+Pass 1 just wrote. The GDN states stay separate. On the same 1,246 cases, this preserves 7.38 of the
+8.11 points gained by Loop2 (91.1%). Can the cached history alone explain this gain? When Pass 1
+reads the history from Pass 2 but sends its own output to the Coda (Pass1-read-FA2), it retains only
+42.6% (Table 6C).
+Why does sharing change so little?In single-chunk prefill, Pass 1 reads the whole prompt before
+Pass 2 overwrites anything. The outputs match kvfull exactly under identical arithmetic. During
+decoding, Pass 1 reads earlier keys and values from Pass 2. </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>How much memory does sharing save?With separate caches, each token uses 1.25× the attention
+KV memory of a single pass. Sharing brings this back to1.00× while leaving the GDN states separate.
+In vLLM the same pool holds 24.5% more tokens on 9B and 24.3% more on 27B (Figure 6a). At
+65K this raises estimated capacity from 28 to our cap of 32 concurrent requests on 9B, and from 6 to
+7 on 27B (Table F.2).
+With shared KV , 27B stores as many bytes per token as the base model. Its shorter reasoning chains
+use 606 MiB on average at 65K, down from 1,219 MiB (Figure 6b).
+How much accuracy does sharing cost?On 27B, accuracy changes from 88.26% to 87.30% at 65K.
+The paired 95% interval for the difference is [−2.77,+0.81] points. Both beat Single (Table F.1).
+On LiveCodeBench with eight samples per problem, separate and shared caches score 85.00% and
+85.07%. On an additional math test, BeyondAIME, </blockquote></details></li><li><strong>Contribution clarity — pages 11–12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Training with a loop and running it at inference are separate decisions.A second pass helps both
+models under a 1K thinking cap (Table 2). At 65K, 27B retains its gains over Single on math and
+science even when run once. When we average eight samples per coding problem, the second pass
+adds an estimated 1.50 points on code but only 0.08 overall (Tables 4 and F.1).
+Why can studies disagree?Results depend on which layers we train and when we stop generation.
+Training the shared middle layers helps 9B. Extending training to the readout lowers 27B accuracy
+(Table 1).
+11
+Training can change how long a model thinks [1, 11, 19, 46]. The evaluation cutoff also matters. In a
+2K pilot, 4K extra answer tokens cut the two-pass lead from 6.01 to 0.79 points (Appendix B). At
+exactly 1,024 thinking tokens, both models beatSingleby nearly five points (Table C.7).
+Limitations.A second pass raises compute </blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>per token by about 25%. Our 27B replay favorsLoop2
+at the two longest time budgets (Figure C.1) but neither matches FLOPs [36] nor captures changes in
+serving load. Training windows differ across scales. We tested cache sharing only with three GDN
+layers per full attention layer. Our confidence intervals hold checkpoints fixed. In an earlier test, the
+27B gain at 65K changed sign across training seeds (Appendix F).
+How should we use the loop?As solutions lengthen, one- and two-pass runs of short-window 9B
+increasingly agree on what to write but disagree on when to stop (Figure 5). Switching to one pass at
+8K recovers much of the lost accuracy (Table 7).
+LPT and BeNice! train with shared KV [23, 28]. Like Koi-4B and Looped CED [15, 16], we introduce
+sharing at inference (Table A.1). When both passes run,keep the recurrent states separate and
+share one attention cache.At equal thinking </blockquote></details></li><li><strong>Contribution clarity — page 26</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>all six to use exactly 1,024
+thinking tokens.
+(A) All 1,568 runs per variantFour samples per problem. Closed means thinking ended naturally.
+Variant AIME24 AIME25 MATH-L5 All (%) Closed (%) PairwiseE 00 (pp)NNet wins
+Forced14.17 5.00 45.52 41.77 5.36 ref. — —
+Loop2(kvfull)16.67 11.67 57.28 49.948.80+8.54 1,381+118
+Loop2+kvlast12.50 10.00 54.10 49.11 9.50+7.59 1,371+104
+reuse_fa@0(GDN kept) 10.00 8.33 55.04 48.09 7.72+5.67 1,394+79
+Pass1-read-FA29.17 7.50 48.88 44.64 5.04+3.51 1,425+50
+reuse_gdn@0(FA kept) 6.67 8.33 49.25 43.69 4.53+1.60 1,439+23
+(B) Same 1,246 runs for all six variantsShares use theLoop2gain on these 358 problems.
+Variant Accuracy (%) Gain overForced1(pp) 95% CI Net wins Share
+Forced133.55 ref. — — —
+Loop2(kvfull)41.65+8.11[+5.38,+10.88]+101 100.0%
+Loop2+kvlast40.93+7.38 [+4.84,+9.86]+92 91.1%
+reuse_fa@0(GDN kept) 39.17+5.62 </blockquote></details></li><li><strong>Contribution clarity — page 26</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>[+3.22,+8.06]+7069.3%
+Pass1-read-FA237.00+3.45 [+1.52,+5.40]+43 42.6%
+reuse_gdn@0(FA kept) 35.07+1.52 [−0.32,+3.39]+1918.8%
+On pairwiseE 00,reuse_fa@0beatsreuse_gdn@0by 4.60 points (N=1,412), andPass1-read-FA2trailskvlastby 4.36 (N=1,376). Each
+comparison uses its own set of matched runs.
+F Evaluation, Serving, and Training Details
+Uncertainty.Table F.1 reports paired 95% bootstrap intervals at fixed checkpoints. For the open-
+generation curves, we draw whole problems within each task, keeping all samples and using the
+same draw at every budget. We report pointwise intervals from 10,000 draws. Equal-length gains in
+Table C.7 are point estimates on matched runs.
+Training seeds.On the earlier 567-problem set, the 27B gain over Single at 65K was +3.13 points
+for one training seed and −1.81 for another. Their mean was +0.66 points (paired 95% interval over
+problems [−0.64,+1.92]). Repeated </blockquote></details></li><li><strong>Contribution clarity — pages 26–27</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>sampling from one checkpoint measures a different source of
+variation.
+Matched controls.We rerun Loop2 for the 9B interventions. At 65K, short-window 9B scores
+64.72% in Table 5 and 65.93% in the matched rerun in Table 7. The 8K switch raises the latter to
+70.92%.
+26
+Table F.1. Paired 95% confidence intervals.Differences are in percentage points unless marked in tokens.
+BothkvfullandkvlastrunLoop2.
+(A) Main comparisonsOpen generation uses a 65K budget unless otherwise specified.
+Evaluation Comparison Difference 95% CI
+9B, 1K cap (Table 2)Loop2−Single+4.67[+2.69,+6.65]
+Loop2−Forced1+7.14[+5.16,+9.12]
+27B, 1K cap (Table 2)Loop2−Single+3.46[+1.76,+5.22]
+Loop2−Forced1+2.64[+1.10,+4.23]
+27B, 65K (Table </blockquote></details></li><li><strong>Contribution clarity — page 27</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>3)kvfull−Single+4.18[+2.07,+6.40]
+Forced1−Single+2.22[+0.20,+4.23]
+kvfull−Forced1+1.97[−0.05,+4.03]
+kvlast−Single+3.23[+1.31,+5.24]
+kvlast−kvfull−0.96[−2.77,+0.81]
+kvfull−Base+2.22[+0.10,+4.39]
+kvlast−Base+1.26[−0.91,+3.48]
+27B, BeyondAIME (Table C.2)kvfull−Single+1.50[−3.00,+6.25]
+kvlast−Single+5.50[+1.00,+10.25]
+27B, SuperGPQA-Hard (Table C.2)kvfull−Single+0.75[−2.00,+3.50]
+kvlast−Single−0.25[−3.50,+2.75]
+27B, LCB,k=8 (Table C.9)kvfull−Single+3.07[+1.14,+5.21]
+kvfull−Forced1+1.50[−0.29,+3.29]
+kvlast−Single+3.14[+1.07,+5.36]
+kvlast−kvfull+0.07[−1.43,+1.57]
+9B students, math (Table C.10) Three-pass vs. one-pass teacher+2.24[−0.19,+4.77]
+Thinking length (tokens)−728[−1,133,−323]
+BFCL-800 (Table D.1) 9B after RLVR,Loop2−Single+3.12[+0.38,+5.88]
+27B, four checkpoints,Loop2−Single−0.94[−2.75,+0.94]
+(B) 65K gains bySinglelengthLoop2−Single(Tables C.5B and C.9)
+At most 16K tokens More than </blockquote></details></li></ul>
+      </details>
+      <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
+    </section>
+          <section class="detail-panel wide structured-card-panel">
+            <p class="section-kicker">Structured research card</p>
+            <dl class="detail-metadata structured-card-fields">
+            <div>
+              <dt>Research categories</dt>
+              <dd>Foundational advances, LLM training and reasoning</dd>
+              <dd class="structured-provenance">Provenance: topic classifier</dd>
+            </div>
+
+            <div>
+              <dt>Research relevance</dt>
+              <dd>Research topics: Foundational advances, LLM training and reasoning</dd>
+              <dd class="structured-provenance">Confidence: medium · Provenance: rule</dd>
+            </div>
+
+            <div>
+              <dt>Limitations / uncertainty</dt>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
+              <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
+            </div>
+            </dl>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Review metadata</p>
+            <ul>
+              <li>Decision: Highly relevant</li>
+              <li>Internal screening score: 97/100</li>
+              <li>Screening category: Foundational advances, LLM training and reasoning</li>
+              <li>Tags: Foundational advances, LLM training and reasoning</li>
+            </ul>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Provenance</p>
+            <ul><li>Metadata sources: openalex, arxiv</li><li>Latest revision / source update: 2026-12-23</li><li>Publication date source: openalex</li><li>Publication date precision: day</li><li>Publication date confidence: medium</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-24 05:45:14</li><li>Last seen by Paper Scout: 2026-12-24 05:45:14</li></ul>
+            <ul><li>DOI: 10.48550/arxiv.2612.35102</li><li>arXiv: 2612.35102</li><li>OpenAlex: W7253946666</li><li>OpenAlex IDs: W7253946666</li><li>arXiv IDs: 2612.35102</li></ul>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Exports</p>
+            <p><a href="post-training-loops-work-in-hybrid-llms-01f41707.json">Download paper JSON</a></p>
+            <details class="paper-more">
+              <summary>Citation text</summary>
+              <p>Post-Training Loops Work in Hybrid LLMs. Binghui Xie, Yangkai Wei, Peiran Dong, Tianyi Zhang, Haoxiang Yang, Qixiong Jiang, Yifan Chang, Zexi Li, Kaiwen Zhou, Yinchuan Li. 2026-12-21. https://arxiv.org/abs/2612.35102</p>
+            </details>
+          </section>
+        </section>
+
+  </main>
+</body>
+</html>

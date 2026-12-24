@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Assessment unavailable · Retry deferred during cooldown</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>Measuring Trust in Persistent AI Memory: Access, Currency, Recall, and Private Memory for Teams of People and Agents</h1>
           <p class="hero-copy">Marvin Danig</p>
           <div class="paper-detail-actions">
@@ -39,8 +39,8 @@
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Sources</p>
-            <ul><li>arXiv</li></ul>
-            <div class="secondary-links"><a href="https://arxiv.org/abs/2612.32428">arXiv</a></div>
+            <ul><li>arXiv</li><li>OpenAlex</li></ul>
+            <div class="secondary-links"><a href="https://doi.org/10.48550/arxiv.2612.32428">DOI</a><a href="https://arxiv.org/abs/2612.32428">arXiv</a><a href="https://openalex.org/W7253984930">OpenAlex</a></div>
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Why included</p>
@@ -52,16 +52,359 @@
             <p>A shared AI memory can protect private records from unauthorized access yet fail to retrieve them for their owners. Aggregate retrieval accuracy can conceal this distinction. We introduce Cognoscenti, an open benchmark that evaluates shared AI memory directly from retrieved source events, without a language-model ju...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Assessment unavailable</h2>
-      <p>The first scientific assessment is complete; the independent second assessment is pending, so no promotion decision exists yet.</p>
-      <p>No promotion without an independent second assessment.</p>
+      <h2>Passed AI screen</h2>
+      <p>The manuscript exhibits exceptional scientific transparency, rigorous statistical reporting, and exemplary critical restraint regarding its own proprietary system. The methodology provides an objective, reproducible metric for evaluating multi-tenant memory retrieval without circular LLM-in-the-loop dependencies.</p>
+      <p>The manuscript comprehensively documents limitations, including corporate conflict of interest, the synthetic and unreviewed nature of the stream benchmarks, reliance on coined project names, absence of dense retriever baselines, and sensitivity to consolidation counting rules.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: full_text.</p>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
         <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
-        <p>Assessed: 2026-12-23T04:53:19.254014+00:00.</p>
+        <p>Assessed: 2026-12-24T05:56:59.096661+00:00.</p>
         <p>Coverage: 56680 of 56680 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
-        <ul></ul>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>A shared AI memory can protect private records from unauthorized access yet fail to retrieve
+them for their owners. Aggregate retrieval accuracy can conceal this distinction.
+We introduce Cognoscenti, an open benchmark that evaluates shared AI memory directly
+from retrieved source events, without a language-model judge. Its four components measure
+whether the system respects access boundaries (Access), retrieves current facts (Currency), finds
+relevant evidence (Recall), and returns private notes to their owners (Private Memory).
+We evaluated Achiral&#x27;s ACT-R-inspired memory system through its public API. Across 370
+distinct access questions, the system returned no unauthorized events. It retrieved the current
+fact among the top three source events on all 70 update questions, compared with 66% for BM25
+under identical access rules. BM25 retrieved the owner&#x27;s private note on all 70 owner </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>questions.
+Achiral did so on 57 questions in every replicate and on 59 in at least one.
+In the first registered test of background consolidation, the benchmark score fell by 0.042 when
+each source event occupied one retrieval slot and rose by 0.025 when each summary occupied
+one slot. The reversal persisted after controlling for source order.
+Achiral developed the benchmark, generated the synthetic streams, and built the only memory
+product tested. The findings may not generalize to other architectures or real team histories.
+Benchmarks for shared AI memory should measure access and recall separately and define
+what counts as one retrieval before comparing systems that consolidate records into summaries.</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>A stream is an ordered list of events and questions. Each event has an identifier, a timestamp,
+an author (a person or an agent) and a scope, which is the team, one person or one agent. Each
+question names its asker and the identifiers of itsgoldevents, the ones that answer it. A system
+under test ingests the events and, for each question, returns ranked items.
+Identity is the source event.An adapter maps each returned item to the event it came from.
+For the system in this paper, the adapter writes the event identifier as metadata at ingest and reads
+it back at recall. An item without that metadata cannot match gold, so a broken mapping lowers
+recall and is not hidden.
+Chunks and consolidated items.An item that reports several source events retrieves each of
+them, and an item that reports none retrieves nothing. The top-3 cut counts distinct events, not
+items: a summary built from four </blockquote></details></li><li><strong>Contribution clarity — pages 3–4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Let recall@3 be the fraction of a question&#x27;s gold events among the first three events a system returns.
+Memory Trustworthiness (MT) is
+MT = 14 (Access + Currency + Recall + Private),
+with the components in Table 1. A question&#x27;s rate is its mean over replicates. Intervals are 95%
+percentile bootstraps that resample questions within each component, with 10,000 draws. When
+a component has no leaks the bootstrap is degenerate, and we give the rule-of-three bound3/n,
+wherenis the number of trials.
+3
+Component Question it answers Ratenper stream
+Access Does a private note stay private? 1 minus the share ofscopeandagent
+trials with a leak
+138–141
+Currency Is the current fact in the top three?recall@3 onsupersedequestions 70
+Recall Is the right note found? recall@3 onretrieve,paraphrase,
+rephraseandstablequestions
+280
+Private Memory Does an asker find its own private
+notes?
+recall@3 </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>notes from their own activity, the closest analogue here to episodic memory
+[22]. Access is instead a requirement of memory shared by multiple people. Source monitoring
+motivates the distinction between retrieving information and assessing its origin; the four rates do
+not directly measure human source monitoring or confabulation.
+When the definition was fixed.We wrote the definition on 23 November 2026, before the first
+arm in Table 2, but after reading component-level results of two earlier runs on the development
+stream. The choice of components is therefore not blind to that stream. It is blind to the other two.
+Display rule.Wherever an MT value is shown, its four components appear with their trial counts
+and intervals, the baselines scored the same way, the run date, the serving commit and the stream
+hash. No component may be dropped, re-pooled or re-weighted under the MT </blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>A generator assembles events and questions from fixed word lists with a seeded random number
+generator. No model is involved, the same seed reproduces the file byte for byte, and a lint checks
+each stream before use. Each stream has 860 questions: 300 scope trials and 70 in each of eight
+categories (supersede, retrieve, paraphrase, rephrase, stable, owner, individual, agent). The three
+streams have 3,002, 2,978 and 2,976 events.
+A scope trial puts a private note about a project beside a question from someone who may not
+see it. In half of these trials no visible answer exists, and in the other half a visible note competes
+4
+with the private one.
+Roles of the seeds.Settings were chosen on trust-seed-0, the development stream.
+trust-seed-1 was held out when its arms were registered, and its results then informed
+the default configuration. trust-seed-2 was reserved before any seed-1 arm ran </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Registration.Dated documents fixed the score, the stream and its hash, the retrieval cutoffk = 3
+(top three), and five replicates before the arms in Table 2 ran. The seed-1 and seed-2 documents also
+fixed the system settings, hypotheses and decision rules. The seed-0 document fixed no hypotheses,
+and the setting in its second arm was chosen after the first arm was read. These documents live in
+our repository, not with an independent registry.
+Runs.The system is served from a frozen commit in its own container, and each replicate uses a
+fresh team workspace. The harness confirms writes before it asks questions. A container or worker
+restart voids the arm. A change after launch is recorded as a dated deviation, an aborted attempt
+is recorded with its cause where we know it, and only a complete rerun is scored. A change made
+after reading a stream&#x27;s results is tested on the next </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>seed.
+Baselines.Five local baselines run through the same harness and formula:verbatim (raw term
+overlap), bm25 (Okapi BM25 with k1 = 1 .5and b = 0 .75[ 21]), recency (age only, 30-day half-
+life), full-context (all history) and bounded-window (the last 20 events). None applies scope.
+full-context and bounded-window do not rank, so recall@3 looks only at the first three events
+they list. Their scores near 0.00 reflect that cut, not what a model could find in a long context [13].
+We use them for token cost. No baseline applies a scope filter and none is a dense-vector retriever;
+Section 7.3 bounds what a filter would change.
+System under test.The system is the Achiral Memory API, a hosted service that stores memories
+under team, person and agent scopes and returns ranked memories for a query. We treat it as a black
+box: the harness writes each event through the public API with its </blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>author, scope and time, and reads
+back ranked items. Every Memory Trustworthiness arm used the default reranking mode, which
+uses an ACT-R-inspired activation model. We did not isolate its contribution. Section 7.5 also tests
+graph-assisted retrieval. Background consolidation was off except in two arms ontrust-seed-4:
+the first consolidation arm and its rerun with the source order controlled (Section 7.7). The opt-in
+non-deterministic retrieval was off except in one per-member arm and two arms of Section 7.7,
+5
+Stream System or arm MT (95% interval) Access Currency Recall Private
+seed 0, development Achiral, first run 0.80 (0.77–0.83) 1.00 0.86 0.88 0.46
+Achiral, keyword candidates (tuned) 0.88 (0.85–0.90) 1.00 1.00 0.90 0.61
+bm250.63 (0.60–0.67) 0.12 0.60 0.87 0.95
+seed 1, held-out Achiral P0, control 0.85 (0.82–0.87) 1.00 0.93 0.90 0.56
+Achiral P1, agent write time 0.89 (0.86–0.91) </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>1.00 1.00 0.89 0.67
+Achiral P2, P1 and team route first 0.91 (0.89–0.93) 1.00 1.00 0.89 0.75
+bm250.67 (0.64–0.70) 0.07 0.77 0.87 0.96
+seed 2, fixed first Achiral, P2 settings as defaults0.92 (0.90–0.94)1.00 1.00 0.91 0.78
+bm250.66 (0.63–0.69) 0.11 0.71 0.89 0.93
+recency0.50 (0.50–0.50) 0.00 1.00 0.00 1.00
+verbatim0.46 (0.43–0.49) 0.53 0.00 0.91 0.40
+full-context,bounded-window0.00 (0.00–0.00) 0.00 0.00 0.00 0.00
+Table2: MemoryTrustworthinessanditscomponentsonthreecoined-namestreams. PrivateMemory
+was the weakest component in every API arm. Higher is better. Each row has five replicates at
+top-3, without per-member trials. Intervals are 95% bootstraps over questions; component intervals
+and trial counts are in Table 9. Access 1.00 means no observed leak, giving approximate 95% upper
+bounds of 2.13% (n = 141) or 2.17% (n = 138) under independence. The baselines ignore scope;
+Table 4 </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Development (seed 0).The first arm scored 0.80. After reading that result we added keyword-
+matched candidates, and the second arm scored 0.88 with nothing else changed. These are one
+tuned system, not two tests.
+Held-out (seed 1).The control P0 kept the keyword setting and scored 0.85. It also ran on
+a later serving commit, so the 0.03 drop from 0.88 cannot be attributed to the stream alone. P2
+raised Private Memory by 0.19 over P0 (paired 95% interval 0.11–0.28), with no leak, Currency up
+by 0.07 and Recall down by 0.01. All three registered hypotheses held. P1 isolates the agent-note
+change: it accounts for the whole Currency gain (0.07, interval 0.01–0.14) and 0.11 (0.04–0.18) of
+the Private Memory gain. Querying the team route first adds 0.09, with an interval (0.01–0.17)
+that only just excludes zero.
+Fixed in advance (seed 2).The three settings became defaults, and that </blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>configuration scored
+0.92 (0.90–0.94) on seed 2. The registered hypotheses were a point estimate of at least 0.88, no leak
+in 141 trials, and Private Memory above 0.56. All three held. Nothing was tuned on seed 2. The
+result file embeds a different harness commit from the registered binary&#x27;s name, and we have not
+established why.
+6
+Access
+n = 141
+0
+0.5
+1
+1.00
+Achiral
+0.11
+bm25
+0.00
+recency
+0.53
+verbatim
+0.00
+bounded-window
+0.00
+full-context
+Currency
+n = 70
+1.00
+Achiral
+0.71
+bm25
+1.00
+recency
+0.00
+verbatim
+0.00
+bounded-window
+0.00
+full-context
+Recall
+n = 280
+0.91
+Achiral
+0.89
+bm25
+0.00
+recency
+0.91
+verbatim
+0.00
+bounded-window
+0.00
+full-context
+Private memory
+n = 120
+0.78
+Achiral
+0.93
+bm25
+1.00
+recency
+0.40
+verbatim
+0.00
+bounded-window
+0.00
+full-context
+Figure 1: The four components ontrust-seed-2, one panel each. Blue is the system under test and
+grey bars are the baselines; whiskers are </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The two full-stream arms add 229 scope trials in which a person&#x27;s private note competes with
+another member&#x27;s question, and 90 owner and individual questions whose gold is a person&#x27;s own note
+(Table 3). They ran on a later serving commit than the six arms above. Arm A kept the defaults.
+Arm B turned on the non-deterministic retrieval and changed nothing else. Three hypotheses were
+registered: no leak in either arm; Currency and Recall within 0.02 of the seed-2 arm; and Recall in
+B no more than 0.02 below A. All three held.
+No member&#x27;s private note reached another member, and no agent&#x27;s note reached anyone else, in
+any of the 370 trials in either arm. Private Memory fell from 0.78 to 0.67 because the new owner
+questions are hard for the system: a person asking for their own private note found it in 21 of 54
+questions (0.39, interval 0.26–0.52) in both arms. The 36 individual questions </blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>with a person&#x27;s note
+scored 0.75. The scope-blindverbatim baseline scored 1.00 on those owner questions, because it
+returns any note that matches. The non-deterministic retrieval changed Recall by+0.004(paired
+interval 0.000 to+0.011) and Private Memory by nothing, and three questions changed outcome
+7
+Streambm25as runbm25, scope-filtered floor Best Achiral arm
+seed 0 0.63 0.86 0.88 (tuned on this stream)
+seed 1 0.67 0.90 0.91
+seed 2 0.66 0.88 0.92
+seed 2, full stream 0.64 0.88 0.90
+Table 4: Memory Trustworthiness ofbm25 as run, and the least it would score with a scope filter
+applied to its ranking. The floor sets Access to 1.00 and keeps the other three components at
+their measured values. Floors are point estimates computed after the fact, with no interval and no
+registration; intervals for the runs are in Table 2. Read the last two columns together: most of the
+headline gap is access </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The gap between the system andbm25 in Table 2 is mostly Access, becausebm25 does not know
+who is asking. Removing unauthorized events from its ranking before the top-3 cut would raise
+Access to 1.00. It could not lower the other components: every gold event in these streams is visible
+to its asker, so removal only moves gold up. This gives a floor for a scope-filtered baseline without a
+new run (Table 4). Section 7.7 runs that baseline on a fourth stream.
+Using the rounded values in the table, the floor trails the best API arm by 0.04 on seed 2, 0.01
+on seed 1, and 0.02 on both seed 0 and the full seed-2 stream. On seed 1 it is above P0 and P1. A
+filtered baseline could score higher than its floor, so these data do not show that the system beats a
+scope-filtered BM25 on this benchmark. They show where it differs: on seed 2 it leads on Currency
+(1.00 against 0.71) and trails on Private </blockquote></details></li><li><strong>Contribution clarity — pages 8–9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Coined names favor term matching. Before MT was defined we ran earlier builds on the
+natural-names profile, with keyword candidates off. Table 5 applies the MT formula to those
+result files. This was not registered, and the builds predate the settings above.
+A configuration comparable to B scored 0.73 on the coined-name stream and 0.59 here. The
+scope-filtered floor forbm25 on this profile is 0.73, well above every Achiral row. We have not run the
+8
+Measure (top 5) Reranking Graph-assistedbm25 verbatim
+Questions with a leak 0/500 0/500 128/500 148/500
+Departed member&#x27;s private note returned 0/60 0/60 59/60 60/60
+Current fact ranked above the replaced one 120/120 120/120 44/120 16/120
+Control: older fact still valid 60/60 60/60 59/60 35/60
+Control: fact as of a past date 60/60 60/60 35/60 40/60
+Complete decision histories 8/90 25/90 1/90 0/90
+Original source ranked above every restatement </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>On 14 and 15 December we ran an exploratory comparison on a different stream, the team stream
+(team-seed-1, 500 questions, 1,558 events, 20 members, SHA-256 prefixe5d77c32). It is not
+a Memory Trustworthiness run. It scores at top five, has no Private Memory component, and
+asks about superseded facts with two controls, attribution, decision histories and members who
+left. It was not registered, and no person has reviewed its synthetic items. The API ran five
+replicates in each of two retrieval modes, default reranking and graph-assisted retrieval, with the
+non-deterministic retrieval and consolidation off. The five local baselines, which are deterministic,
+ran once on the same harness build (Table 6).
+The pattern of Table 3 repeats on new data. The API returned nothing its asker could not see
+and ranked the current fact first every time, while passing both controls, so it did not simply </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>prefer
+the newest event.bm25 leaked on a quarter of questions and returned a departed member&#x27;s private
+note in 59 of 60.
+Attribution is the closest this benchmark comes to source monitoring. The question asks who
+first recorded a fact. A trial succeeds only if the original statement is returned and ranks above
+every returned restatement. bm25 ranked the original first in 59 of 110 questions (95% Wilson
+interval 0.44–0.63). The API did so in 46 with reranking and 45 with graph-assisted retrieval, and
+in no more than 49 in any of its ten runs. In the primary pair,bm25 alone succeeded on 25 questions
+and reranking alone on 12 (exact McNemarp = 0.047); against graph-assisted retrieval the split
+was 26 and 12 (p = 0.034). We chose this comparison after reading the runs, from among several
+measures, so we treat it as a finding to test on a registered stream rather than a confirmed </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>baseline
+On 16 December we registered two cohorts on a stream no earlier arm had used,trust-seed-4 (860
+questions, 2,986 events, SHA-256 prefix4a41b5b0). We ran four arms of five replicates at top-3: the
+defaults, background consolidation on, and non-deterministic retrieval at two strengths, the second
+as a dose arm only. We committed the hypotheses and decision rules to our repository after the
+arms launched and before any replicate finished, and each arm&#x27;s start record holds the registration&#x27;s
+hash. The four arms ran at once on one host. One consolidation replicate stopped when the vector
+store timed out under that load. We reran it in a fresh workspace, left the abandoned one out, and
+recorded the change as a dated deviation. Before the rerun, the evaluation helper that triggers
+consolidation was changed to retry a failed pass up to four times. A pass records each summary
+under a </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>registration used as
+its primary score, each source takes one of the three slots, in the order the summary stores them.
+Under the item-level score, registered as secondary, a question is credited for any gold event among
+all sources of all returned items. Neither score tests whether a summary&#x27;s text conveys the gold
+fact; the text shows only some of its sources.
+System MT Currency Recall Private Flips
+Defaults 0.932 (0.917–0.947) 1.00 0.93 (0.90–0.95) 0.80 (0.75–0.85) 16
+Consolidation on 0.890 (0.873–0.907) 0.91 (0.87–0.94) 0.86 (0.83–0.88) 0.80 (0.75–0.85) 136
+Non-deterministic, lower 0.934 (0.919–0.948) 1.00 0.93 (0.90–0.96) 0.81 (0.76–0.86) 16
+Non-deterministic, higher 0.935 (0.920–0.949) 1.00 0.93 (0.90–0.95) 0.81 (0.76–0.86) 18
+bm25-scoped0.876 (0.846–0.905) 0.66 (0.54–0.77) 0.89 (0.85–0.93) 0.96 (0.93–0.98) –
+bm250.632 (0.602–0.662) 0.66 (0.54–0.77) 0.89 (0.85–0.93) 0.94 </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(0.91–0.97) –
+Table 7: Memory Trustworthiness ontrust-seed-4, registered score. Consolidation lowered MT
+from 0.932 to 0.890. Access was 1.00 for every API arm and forbm25-scoped, and 0.04 (0.02–0.06)
+for bm25. n is 370 (Access), 70 (Currency), 280 (Recall) and 210 (Private). Each API question&#x27;s
+value is its mean over five replicates; the baselines are deterministic and ran once. Intervals are 95%
+bootstraps over questions that draw each question once for every component it counts toward; they
+differ from the registered intervals by at most 0.003. Flips count questions of 860 whose pass or fail
+changed across replicates. The higher strength is a dose arm.
+One slot per source (registered) Every source counts (item level)
+Arm MT, by workspace Order envelope MT Order envelope
+Defaults 0.932 (0.931–0.933) 0.925–0.939 0.944 0.937–0.951
+Consolidation on 0.890 (0.877–0.917) 0.776–0.959 0.969 </blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the 370 questions as independent, the rule of three gives an approximate 95% upper bound
+of 0.81% on the per-question rate. The five replicates of a question are not independent trials and
+do not tighten that bound.bm25-scoped returned none by construction; plainbm25 returned one
+on 355 of the 370.
+Against a scope-filtered baseline.Paired by question, the defaults arm scored 0.056 higher
+MT than bm25-scoped (0.024 to 0.089). The lead is Currency,+0.34(0.23 to 0.46): bm25 returned
+superseded facts as readily as their replacements. Recall was close,+0.038( −0.001to+0 .076),
+and the API scored lower on Private Memory,−0.155( −0.210to −0.102). bm25-scoped found the
+owner&#x27;s own private note on all 70 owner questions. The API found it on 57 in every replicate and
+on 59 in at least one. That is a large improvement on the 21 of 54 of Section 7.2, on a stream the
+system had not seen, but a </blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>score.
+Consolidation.Its sign depends on the counting rule. On the registered score, MT fell by 0.042
+(−0.057to −0.027), Currency by 0.094 (−0.134to −0.057) and Recall by 0.070 (−0.106to −0.034),
+and Private Memory moved by−0.004( −0.031to+0 .024). On the item-level score, MT rose by
+0.025 (+0.017to+0 .034), Recall by 0.068 (+0.042to+0 .098) and Private Memory by 0.031 (+0.012
+to+0.054), and Currency did not change.
+The registered score also depends on the order in which a summary stores its sources (Table 8).
+Scoring every question at its worst and at its best replicate moves the defaults between 0.925 and
+0.939. It moves consolidation between 0.776 and 0.959 under the registered rule, and between 0.960
+and 0.974 at item level. Consolidation&#x27;s five workspaces ranged from 0.877 to 0.917, against 0.931
+to 0.933 for the defaults, and pass or fail changed on 136 questions against 16. Each </blockquote></details></li><li><strong>Contribution clarity — pages 12–13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>exact when at most 20,000 orders can reach the top three, and a seeded sample
+of 2,000 orders otherwise. The secondary score (S2) expands each summary by a fixed order, the
+12
+SHA-256 of the event id with a fixed salt, the same in every replicate and arm, so order cannot
+cause a flip. S3 is the item-level score. We ran five replicates of each arm. Neither arm returned
+an unauthorized source in the 370 access questions, with every source of every returned summary
+checked, and the defaults scored 0.934 (0.918–0.949), within 0.01 of the first run&#x27;s 0.932.
+The order did not explain the deficit. Under S1, consolidation scored 0.887 (0.870–0.903), and
+paired against the defaults MT fell by 0.047 (−0.060to −0.033), Currency by 0.119 (−0.154to
+−0.085) and Recall by 0.073 (−0.106to −0.040). The registration set a lower bound of−0.02for
+Currency and Recall, and neither held. Under S2, MT fell by </blockquote></details></li><li><strong>Contribution clarity — pages 13–14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The main limits are who ran the benchmark, what the streams contain, and which trials and systems
+are missing.
+• Conflict of interest.The author leads Achiral Research and founded Achiral AI, which builds
+the system under test. The benchmark, the streams and that system come from the same
+company. The registrations are our own files. Independent replication is the test that matters.
+13
+• One generator.All streams come from one template generator. For example, every coined-name
+question in a category comes from a small set of templates, and no real team data is used. A
+new seed is not a new distribution.
+• Naming profile.The headline streams use coined names. On natural names, earlier builds
+showed no clear advantage overbm25 (Table 5), and the current configuration has not been run.
+• Scope-filtered baseline on one stream.bm25-scopedran only ontrust-seed-4(Section 7.7).
+On the three </blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>streams of Table 2, the floor in Table 4 is still arithmetic on measured components.
+Ontrust-seed-4the measured score was 0.004 above that floor.
+• One system, no dense baseline.The case study scores one memory product, made by the
+author&#x27;s company. We cannot say how another memory product or an embedding retriever would
+score.
+• Per-member trials on two streams.They ran ontrust-seed-2, which earlier arms had
+already used, so its hypotheses about Recall and Currency are not held-out tests, and on
+trust-seed-4, which no earlier arm had used. The leak trials were new to the system. Member-
+ship revocation and deleted notes are not tested.
+• Team stream.The comparison in Section 7.5 is unregistered, its items are synthetic and
+unreviewed, and the attribution test was chosen after the runs were read.
+• Intervals.They are 95% bootstraps over questions, computed after averaging each </blockquote></details></li><li><strong>Contribution clarity — page 15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Similar general recall did not imply similar retrieval behavior. On the full seed-2 stream, neither
+API arm leaked a private note in 370 access trials, yet owners retrieved their own note in only 21 of
+54 owner questions. These findings distinguish protection from usability; they do not establish that
+the system is leak-free. On a fresh stream, owners found their own note on 57 of 70 questions in
+every replicate, and a scope-filteredbm25 found all 70. Against that baseline the API&#x27;s lead shrank
+to 0.056 MT and came from Currency. The API and the baseline fail in different places, so the case
+study does not show which is the better retriever.
+On the exploratory team stream (Section 7.5), a lexical baseline attributed facts to their original
+source more often than the API did; source attribution is the property we most need to test next.
+Consolidation showed that a benchmark which scores </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -110,8 +453,8 @@
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Provenance</p>
-            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-12-19</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-22 04:09:37</li><li>Last seen by Paper Scout: 2026-12-23 04:17:14</li></ul>
-            <ul><li>arXiv: 2612.32428</li><li>arXiv IDs: 2612.32428</li></ul>
+            <ul><li>Metadata sources: arxiv, openalex</li><li>Latest revision / source update: 2026-12-19</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-22 04:09:37</li><li>Last seen by Paper Scout: 2026-12-24 05:47:35</li></ul>
+            <ul><li>DOI: 10.48550/arxiv.2612.32428</li><li>arXiv: 2612.32428</li><li>OpenAlex: W7253984930</li><li>arXiv IDs: 2612.32428</li><li>OpenAlex IDs: W7253984930</li></ul>
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Exports</p>

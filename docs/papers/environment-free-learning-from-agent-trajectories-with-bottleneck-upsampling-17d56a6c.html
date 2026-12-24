@@ -1,0 +1,502 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Environment-Free Learning from Agent Trajectories with Bottleneck Upsampling</title>
+  <meta name="description" content="Daily Paper Scout briefing for agentic memory, deep research agents, and memory mechanisms.">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <main class="page" id="main-content">
+
+        <header class="archive-hero paper-detail-hero">
+          <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
+          <h1>Environment-Free Learning from Agent Trajectories with Bottleneck Upsampling</h1>
+          <p class="hero-copy">Shuyao Xu, Xinyu Zhu, Wei-Lin Chen, Zhepei Wei, Rongcan Pei, Kunjun Li, Tongyan Hu, Bryan Hooi, Yu Meng</p>
+          <div class="paper-detail-actions">
+            <a class="paper-link" href="https://arxiv.org/abs/2612.38896v1">Open paper</a>
+            <a class="paper-detail-link" href="environment-free-learning-from-agent-trajectories-with-bottleneck-upsampling-17d56a6c.json">Download paper JSON</a>
+          </div>
+        </header>
+        <section class="paper-detail-layout">
+          <section class="detail-panel">
+            <p class="section-kicker">Authors</p>
+            <p>Shuyao Xu, Xinyu Zhu, Wei-Lin Chen, Zhepei Wei, Rongcan Pei, Kunjun Li, Tongyan Hu, Bryan Hooi, Yu Meng</p>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Publication/date metadata</p>
+            <dl class="detail-metadata">
+              <div><dt>Display date</dt><dd>Published 2026-12-23</dd></div>
+              <div><dt>Publication date</dt><dd>2026-12-23</dd></div>
+              <div><dt>Publication year</dt><dd>2026</dd></div>
+              <div><dt>Publication date source</dt><dd>huggingface</dd></div>
+              <div><dt>Publication date precision</dt><dd>day</dd></div>
+              <div><dt>Publication date confidence</dt><dd>medium</dd></div>
+            </dl>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Sources</p>
+            <ul><li>Hugging Face Daily Papers</li><li>arXiv</li></ul>
+            <div class="secondary-links"><a href="https://arxiv.org/abs/2612.38896">arXiv</a></div>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Why included</p>
+            <p>Research topics: Reinforcement learning</p>
+          </section>
+
+          <section class="detail-panel wide">
+            <p class="section-kicker">Abstract / summary</p>
+            <p>Language agents are increasingly deployed in complex environments, and every deployment leaves behind trajectories. Rebuilding the environment for post-training, as reinforcement learning requires, is often impractical: it may be proprietary, involve real users, or be too expensive to run again. Environment-free lea...</p>
+          </section>
+          <section class="detail-panel wide quality-detail-panel">
+      <h2>Passed AI screen</h2>
+      <p>The manuscript presents an insightful diagnosis of why context distillation underperforms on multi-stage agent benchmarks and offers a practical, sound, and empirically verified solution. The evaluation is thorough and statistically controlled.</p>
+      <p>The authors document the sensitivity to stage boundaries, the trade-offs of equal balanced sampling, heuristic selection of threshold and upsampling ratio hyperparameters, and test scenarios with branching or non-linear state trajectories.</p>
+      <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
+      <details><summary>Quality evidence and provenance</summary>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-24T06:03:05.621128+00:00.</p>
+        <p>Coverage: 123283 of 123283 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Language agents are increasingly deployed in complex environments, and ev-
+ery deployment leaves behind trajectories. Rebuilding the environment for post-
+training, as reinforcement learning requires, is often impractical: it may be pro-
+prietary, involve real users, or be too expensive to run again. Environment-free
+learning, which improves an agent from these trajectories alone, is therefore an
+important problem. A natural approach is to relabel the trajectories: at every step,
+a teacher shows what should have been done, and the agent is trained to follow.
+In context distillation (CD) and on-policy context distillation (OPCD), the teacher
+is the same model conditioned on experience summarized from the trajectories.
+We find that this recipe works well on some benchmarks but delivers limited gains
+on others, and we trace the shortfall to the trajectories. The deployed agent </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>that
+collected them is weak, so few episodes reach the later stages of a task, and the
+training data hold few steps from them. For example, on a shopping task, few
+episodes reach a product page, so the trained agent does not learn what to do
+there, such as choosing options and placing the order. We call the first stage
+that few episodes reach thebottleneck. We propose CDUP (Context Distillation
+with bottleneck UPsampling), a simple and effective recipe that has an LM agent
+segment the trajectories into task stages, locates the bottleneck from the share of
+episodes reaching each stage, and upsamples the steps from it onward at a fixed
+ratio. On WebShop, CDUP improves success over CD by16.4percentage points
+with Llama-3.2-3B and3.1with Qwen2.5-3B, and on ScienceWorld by16.9and
+9.9. Bottleneck upsampling also raises WebShop success under OPCD and with
+an external expert teacher.</blockquote></details></li><li><strong>Contribution clarity — pages 2–3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>to do there (Figure 1D). The trained policies
+indeed reach the stages that the trajectories cover and stop at the first stage the trajectories rarely
+reach, while their teacher continues (§2.4).
+We call this stage thebottleneck. We propose CDUP (Context Distillation with bottleneck UPsam-
+pling), a simple and effective recipe that trains more often on the states from the bottleneck onward.
+CDUP has an LM agent segment the trajectories into ordered task stages, locates the bottleneck from
+the fraction of episodes that reach each stage, and upsamples the states from it onward at a fixed ra-
+2
+Published as a conference paper at ICLR 2027
+tio, keeping the total training budget fixed. Bottleneck upsampling adds no data, never touches the
+environment, and can be used with CD, OPCD, or an external teacher.
+CDUP raises success over CD on both WebShop and ScienceWorld with both models. On </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Web-
+Shop with Llama-3.2-3B it raises success from2.3%to18.8%at the same training budget and
+optimizer updates; with Qwen2.5-3B, success rises from7.8%to10.9%and task score from25.3%
+to40.4%. On ScienceWorld, success rises from21.4%to38.3%and from15.4%to25.3%, re-
+spectively. Matched random-states controls test whether the chosen states account for the gains, and
+further WebShop experiments apply bottleneck upsampling to OPCD and to an external expert.
+Contributions.(i) An empirical study of environment-free learning with CD and OPCD on three
+agent benchmarks, showing that the gains are uneven and tracing the shortfall to the bottleneck
+(§2.4). (ii) Evidence that training more often on the states from the bottleneck onward yields large
+gains over uniform training at a fixed budget, beyond matched random states, and under OPCD and
+an external teacher (§4). (iii) CDUP, a simple recipe </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Task stages.Complex tasks are naturally composed of ordered subgoals (Sutton et al., 1999; An-
+dreas et al., 2017; Huang et al., 2022), and progress toward success goes through them in turn. We
+divide each task intoKordered stages following these subgoals. Each states it receives a stage
+zit ∈ {1, . . . , K}from the recorded actions and observations before its action. We obtain the stages
+from an LM agent that reads the trajectories. Given the recorded trajectories of a family of tasks,
+it proposes an ordered list of stages and writes a classifier that assigns a stage to a state from the
+interaction before its action (Appendix C; the stages of each benchmark are listed in Appendix B).
+Episode reach.LetM i be the furthest stage reached inτ (i), including its final action. Theepisode
+reachof stagejis the fraction of episodes that reach it,
+ρj = 1N
+N∑︂
+i=1
+1[Mi ≥j].(4)
+An episode counts </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>once regardless of how long it stays in a stage, and reaching a later stage also
+counts toward the earlier ones. Given a thresholdη, thebottleneckis the first stage whose reach falls
+belowη, and the states at this and subsequent stages are thebottleneck states,
+j⋆ = min{j:ρ j &lt; η},B={s it :z it ≥j ⋆},(5)
+with ¯Bthe remaining states.</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>CD comes within two points of the in-context teacher on ALF-
+World, but falls14to38points short of it on WebShop and Science-
+World (Table 1). To see why, we first look at the collected trajecto-
+ries. On WebShop, a purchase goes through five stages: search, re-
+sults page, product page, option selected, and purchase (Figure 1C,
+shown for Qwen2.5-3B). Almost every Llama-3.2-3B deployment
+episode reaches the results page, but only33of1,440open a prod-
+uct page, so the product page is the bottleneck. The training data
+therefore contain only a few dozen product-page states, and uniform
+training spends under one percent of training on them. The same
+pattern holds for Qwen2.5-3B and on ScienceWorld (Table 5).
+Table 1: Success of CD mi-
+nus the in-context teacher, in
+points (raw numbers in Ta-
+ble 2 and App. A).
+Llama Qwen
+ALFWorld+1.6−1.7
+WebShop−38.1−14.1
+ScienceWorld−34.9−30.4
+We then </blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>follow the trained policy through the same stages on held-out tasks (Figure 2b). The Llama-
+3.2-3B policy trained with CD opens a product page in97.7%of episodes and selects an option in
+96.1%, but clicksbuy nowin only7.0%. Its in-context teacher buys in99.2%, so the teacher knows
+what to do on the product page. The student learns to open a product page because that decision
+is made on results pages, which almost every trajectory contains. Choosing options and buying
+are decided on product pages, which few trajectories contain. Figure 2 shows the same stop at
+the bottleneck for Qwen2.5-3B and on ScienceWorld, which suggests training more often on the
+bottleneck states.
+4
+Published as a conference paper at ICLR 2027
+1 2 3 4 5 Success
+0
+25
+50
+75
+100
+Episodes (%)
+(a) Qwen2.5-3B
+1 2 3 4 5 Success
+(b) Llama-3.2-3B
+1 2 3 4 5 Success
+(c) Qwen2.5-3B
+1 2 3 4 5 Success
+(d) Llama-3.2-3B
+Task </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Bottleneck upsampling trains more often on the bottleneck states and less often on the others, with
+the same data and the same number of optimizer updates as uniform training. Combined with
+CD, it gives CDUP, a simple recipe with three steps (Algorithm 1). First, an LM agent reads the
+trajectories and proposes ordered task stages with a classifier (§2.3). Second, episode reach locates
+the bottleneck and its statesB(Eq. 5). Third, the student is trained with the CD loss on all states,
+with the bottleneck states upsampled by a ratioκat a fixed total budget (Eq. 7).
+Algorithm 1CDUP, context distillation with bottleneck upsampling
+Require:deployed policyπ 0, thresholdη, ratioκ, training passesV
+1: Deployπ 0 in the environment and collect the trajectoriesD▷deployment
+2: SummarizeDinto the experiencec ▷environment-free update
+3: Let an LM agent readDand propose ordered stages with a stage </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>classifier
+4: Assign each states it its stagez it and compute the reachρ j, the bottleneckj ⋆, andB(Eqs. 4, 5)
+5: Sample a teacher responsey∼π 0(· |s, c)at every states∈ Dand drop responses without a valid action
+6: AllocateV B passes to the bottleneck states andV ¯B to the others, at least one per state (Eq. 6)
+7: Trainπ θ on the ordinary prompts withL CDUP (Eq. 7), training on each state as allocated
+8:returnπ θ, which acts with the ordinary prompt alone▷evaluation
+Allocation.LetVbe the total number of training passes under uniform training. CDUP keepsV
+fixed, gives the bottleneck states
+VB = min
+{︂⌊︂
+V· κ|B|κ|B|+| ¯B| ⌉︂, V− |¯B|}︂, V ¯B =V−V B,(6)
+where⌊·⌉rounds to the nearest integer, and spreads the passes evenly within each group. Each
+bottleneck state thus receives aboutκtimes as many passes as any other state:κ= 1recovers
+uniform training, and a largerκmoves more of the budget </blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>toB. The capV− | ¯B|keeps at least one
+pass for every other state and does not bind in our settings. Up to rounding, this allocation realizes
+the objective
+LCDUP(θ) = 1V [︂ VB|B| ∑︂s∈B ℓ(s) + V ¯B| ¯B| ∑︂s∈ ¯B ℓ(s)]︂,(7)
+whereℓ(s) =−logπ θ(y|s)is the loss of Eq. 1 at states. Atκ= 1, Eq. 7 reduces to Eq. 1.
+Other objectives and teachers.Because bottleneck upsampling changes only how often each
+state is used, it applies unchanged to any step-level objective. With OPCD, each pass draws a fresh
+student sample and scores it with the self-teacher: line 5 of Algorithm 1 is omitted andℓ(s)in Eq. 7
+becomes the loss of Eq. 3 at states. With an external expert in place of the self-teacher, each pass
+trains on the expert&#x27;s response (§4.3).
+5
+Published as a conference paper at ICLR 2027</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>For each benchmark we adopt the prompt, agent loop, and decoding of an established agent-training
+setup: a ReAct-style prompt (Yao et al., 2023), a history window of five steps, a 30-step limit, and
+temperature0.4. The deployed agent collects its trajectories on the training split, and every policy is
+evaluated on a disjoint held-out split with the same history window, step limit, and decoding (sizes
+in Appendix E.2; task stages and bottleneck states in Appendix B).
+ALFWorld.ALFWorld (Shridhar et al., 2021) is a text-based household environment with six task
+types. Following Wu et al. (2026a), we report exact success on the seen-validation games. Uniform
+training already reaches the in-context teacher here (Table 1), so we do not upsample there.
+WebShop.WebShop (Yao et al., 2022) asks the agent to find and buy a product that matches a
+natural-language request. Following Wu et al. </blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>CD fine-tunes the full model with a learning rate of10 −5, an effective batch of64, and two passes
+over each state; CDUP keeps the same states, teacher responses, total passes, and updates and up-
+samples the bottleneck states withη= 10%andκ= 8in all four settings; OPCD draws one student
+sample per pass at temperature1.0. Appendix E.2 gives the allocations and training budgets. Every
+trained policy is evaluated with the ordinary prompt alone. Differences are tested with paired exact
+McNemar tests on success and paired sign tests on scores over the shared episodes (Appendix D.5).
+6
+Published as a conference paper at ICLR 2027</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Takeaway.Training more often on the rarely reached later stages of a task improves context distillation
+on WebShop and ScienceWorld with both models, without new data or a larger training budget.
+Table 2: Main results on WebShop (exact success, mean task score) and ScienceWorld (exact suc-
+cess, mean progress),384held-out episodes per cell, in percent. The in-context teacher reads the
+experience at inference; every other row uses the ordinary prompt alone. Table 20 reports means and
+standard deviations over several training seeds. In every table: gray, the teacher acting as a policy;
+red, our method; bold, the best trained policy.
+WebShop ScienceWorld
+Llama-3.2-3B Qwen2.5-3B Llama-3.2-3B Qwen2.5-3B
+Policy Success Score Success Score Success Progress Success Progress
+Base policy0.0 0.0 0.0 0.0 9.6 22.1 6.5 26.3
+In-context teacher 40.4 66.2 21.9 43.0 56.3 66.7 45.8 62.0
+CD2.3 3.4 7.8 25.3 </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>21.4 53.4 15.4 46.1
+OPCD2.6 7.9 7.3 34.9 21.1 49.4 18.5 48.6
+CDUP (ours) 18.8 37.3 10.9 40.4 38.3 60.2 25.3 52.8
+Table 2 reports WebShop and ScienceWorld for both models. CD and OPCD improve over the base
+policies but remain far below the in-context teacher on both, unlike on ALFWorld (Table 1).
+CDUP closes much of this gap with the same teacher responses, training budget, and updates as
+CD. It raises ScienceWorld success from15.4%to25.3%with Qwen2.5-3B and from21.4%to
+38.3%with Llama-3.2-3B, and WebShop success with Llama-3.2-3B from2.3%to18.8%. With
+Qwen2.5-3B on WebShop, the gain appears mainly in task score, from25.3%to40.4%(paired tests
+in Appendix D.5). Figure 2 shows where the gain comes from. CDUP reaches the bottleneck about
+as often as CD but continues past it: with Llama-3.2-3B on WebShop, purchase attempts rise from
+7.0%to57.6%, and on ScienceWorld the curves continue past </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Takeaway.Emphasizing the bottleneck states is what helps: the same extra training on random states does
+not. Of the ways we tried, repeating them at a fixed ratio, as in CDUP, is the most reliable.
+Each ablation keeps everything of CDUP fixed except one aspect of the allocation.
+Which states.CDUP both gives extra training to a chosen set of states and makes training uneven
+across states. The random-states control keeps the second change and removes the first by giving
+the number of passes each state receives under CDUP to an equal number of randomly chosen
+non-bottleneck states. On all four model–benchmark pairs, it stays within two points of CD in
+success (Figure 3). CDUP exceeds the control in success on WebShop with Llama-3.2-3B and on
+ScienceWorld with both models, and on WebShop with Qwen2.5-3B mainly in task score,40.4%
+versus20.9%. Uneven training alone therefore does not help, </blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>and the gain requires emphasizing the
+bottleneck states.
+Repetition or loss weighting.CDUP emphasizes the bottleneck states by using them more often.
+An alternative keeps uniform training and weights the loss of every state by the ratio of its passes
+7
+Published as a conference paper at ICLR 2027
+WebShop
+Llama-3.2-3B
+WebShop
+Qwen2.5-3B
+ScienceWorld
+Llama-3.2-3B
+ScienceWorld
+Qwen2.5-3B
+0
+20
+40
+60
+(a) Success (%)
+2.3 3.4
+9.1
+18.8
+7.8 9.6 12.5 10.9
+21.4 20.8
+35.2 38.3
+15.4 17.2 19.0
+25.3
+WebShop
+Llama-3.2-3B
+WebShop
+Qwen2.5-3B
+ScienceWorld
+Llama-3.2-3B
+ScienceWorld
+Qwen2.5-3B
+(b) Score (WebShop) or progress (ScienceWorld), %
+3.4 6.3
+27.3
+37.3
+25.3
+20.9
+36.7 40.4
+53.4 53.5
+57.8 60.2
+46.1 49.9 48.8 52.8
+CD (uniform training) Control (random states) Loss weighting CDUP (bottleneck states)
+Figure 3: Which states are emphasized, and how. The random-states control gives the number of
+passes each </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Takeaway.Bottleneck upsampling also helps with on-policy context distillation and with an external
+expert teacher, so it is not tied to one training method.
+Table 3: Bottleneck upsampling beyond context distillation, WebShop,384episodes per policy;
+cells give success / task score in percent. (a) Llama-3.2-3B with its self-teacher, changing only
+how passes are allocated within each objective. (b) Spark-1.5B relabels the Qwen2.5-3B deployed
+agent&#x27;s states or supplies its own trajectories. Upsampling uses the bottleneck states atκ= 8and
+the random-states control of Figure 3.
+(a) Objective swap (Llama-3.2-3B self-teacher)
+Objective Uniform Upsampled
+CD2.3/3.4 18.8/37.3
+OPCD2.6/7.9 6.5/20.0
+(b) External teacher: Spark-1.5B, Qwen2.5-3B student
+Student training data Success / score
+Teacher model (Spark-1.5B) 58.6/70.4
+Teacher trajectories44.8/66.0
+Teacher responses on deployed states2.1/13.9
++ </blockquote></details></li><li><strong>Contribution clarity — pages 8–9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>bottleneck upsampling 20.6/33.3
++ random-states control1.8/13.5
+Table 3 combines bottleneck upsampling with another objective and another teacher on WebShop.
+Objective.Panel (a) replaces CD with OPCD, where each pass draws a fresh student sample and
+scores it with the frozen self-teacher. With Llama-3.2-3B, upsampling raises OPCD&#x27;s success from
+8
+Published as a conference paper at ICLR 2027
+2.6%to6.5%and its task score from7.9%to20.0%. Both allocations share each objective&#x27;s training
+budget (Appendix E.2).
+Teacher .Panel (b) replaces the self-teacher with an external expert, Spark-1.5B, a released Web-
+Shop policy, and trains each student with plain SFT. Fine-tuning on the expert&#x27;s own trajectories
+recovers most of its success, but relabelling the deployed agent&#x27;s states with the expert recovers al-
+most none. The bottleneck is the same stage as with the self-teacher. Only50of </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the16,032teacher
+responses lie at or after it, and uniform training gives them100of32,064passes. Upsampling them
+atκ= 8raises this to783passes and success from2.1%to20.6%at the same total number of
+passes, while the random-states control stays at1.8%.</blockquote></details></li><li><strong>Contribution clarity — page 19</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>their training passes under CD and CDUP, as
+counts and as shares of training.
+Benchmark Stage Llama-3.2-3B Qwen2.5-3B
+WebShop Search1,440(100%)1,440(100%)
+Results page1,439(99.93%)1,440(100%)
+Product page 33(2.29%) 67(4.65%)
+Option selected 4(0.28%) 24(1.67%)
+Purchase 0(0%) 2(0.14%)
+ScienceWorld Search320(100%)320(100%)
+Focus111(34.69%) 20(6.25%)
+Pick up38(11.88%) 15(4.69%)
+Box&#x27;s room 20(6.25%) 7(2.19%)
+Move issued 13(4.06%) 5(1.56%)
+Bottleneck states, WebShop29/3,176 53/9,562
+Bottleneck states, ScienceWorld157/4,058 384/13,125
+Passes on bottleneck states (CD→CDUP), WebShop58→436 106→816
+Passes on bottleneck states (CD→CDUP), ScienceWorld314→1,977 768→5,100
+Share of training (CD→CDUP), WebShop0.91%→6.86% 0.55%→4.27%
+Share of training (CD→CDUP), ScienceWorld3.87%→24.36% 2.93%→19.43%
+WebShop.A purchase goes through five stages: search, results page, product page, option se-
+lected, and </blockquote></details></li><li><strong>Contribution clarity — page 22</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Threshold.The thresholdηonly determines which stage is the first to fall below it, so the bottle-
+neck states change only whenηcrosses the reach of a stage in Table 5. Figure 4 shows, for each
+model and benchmark, the range of thresholds that selects the same bottleneck asη= 10%. On
+WebShop, this range runs from2.29%to99.93%with Llama-3.2-3B and from4.65%to100%with
+Qwen2.5-3B. On ScienceWorld, it runs from6.25%to11.88%with Llama-3.2-3B and from6.25%
+to100%with Qwen2.5-3B. Any threshold above6.25%and up to11.88%therefore selects the same
+bottleneck states on all four model–benchmark pairs and gives the same training run, so the results
+do not hinge on the exact value of10%. Raising the threshold to20%changes the bottleneck on
+only one pair, ScienceWorld with Llama-3.2-3B, where it moves one stage earlier to the pick-up
+stage. With the same ratio and training budget, the trained agent </blockquote></details></li><li><strong>Contribution clarity — page 25</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>CDUP is assigned to an equal number of randomly chosen non-
+bottleneck states, so the control shares the states, the total passes, the optimizer updates, and the
+same numbers of passes with CDUP and differs only in which states are upsampled. Loss weighting
+keeps uniform training and weights the loss of every state by the ratio of its passes under CDUP to
+those under uniform training. Success and score (WebShop) or progress (ScienceWorld) in percent
+over384held-out episodes; the CD and CDUP columns repeat Table 2.
+CD (uniform training) Control (random states) Loss weighting CDUP (bottleneck states)
+Benchmark Model Success Score Success Score Success Score Success Score
+WebShop Llama-3.2-3B2.3 3.4 3.4 6.3 9.1 27.3 18.8 37.3
+WebShop Qwen2.5-3B7.8 25.3 9.6 20.912.536.7 10.9 40.4
+ScienceWorld Llama-3.2-3B21.4 53.4 20.8 53.5 35.2 57.8 38.3 60.2
+ScienceWorld Qwen2.5-3B15.4 46.1 17.2 49.9 19.0 </blockquote></details></li><li><strong>Contribution clarity — page 25</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Paired score tests.On WebShop with Qwen2.5-3B, CDUP improves task score over uniform
+training (p= 3.5×10 −9) and the random control (p= 7.4×10 −16). On ScienceWorld with
+Qwen2.5-3B, the corresponding progress tests givep= 1.3×10 −6 and.0024. With Llama-3.2-3B,
+ScienceWorld progress also improves over uniform and random (p= 2.1×10 −5 and.0016). These
+are two-sided sign tests on non-tied paired scores.</blockquote></details></li><li><strong>Contribution clarity — pages 25–26</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>for clean, microwave only for heat/hot, and fridge only for cool.
+After a successful move, leave that instance there. A two-object task
+needs the same ending for two different numbered instances.
+Do not choose examine, inventory, look, an unrelated object, or a
+repeated no-op when a task-progress action is available. Copy exactly
+one CURRENT action:
+{{CURRENT_ADMISSIBLE_ACTIONS}}
+25
+Published as a conference paper at ICLR 2027
+Table 13: Paired success contrasts on the shared evaluation episodes. Won / lost counts episodes
+solved only by the first policy / only by the second. Allp-values use the two-sided exact McNemar
+test. CDUP uses ratio8; random denotes its matched random-states control, and loss weighting
+keeps uniform training and weights each state&#x27;s loss to its CDUP total.
+Benchmark and model Contrast Won Lostp
+WebShop, Qwen2.5-3B CD vs. base30 0 1.9×10 −9
+OPCD vs. base28 0 7.5×10 </blockquote></details></li><li><strong>Contribution clarity — pages 31–32</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>box5.6%
+Table 19: Larger models. Exact success in percent on384held-out episodes. The WebShop column
+of Llama-3.1-8B averages six training seeds for CD and CDUP, and every other trained cell is one
+run.
+WebShop ScienceWorld
+Policy Llama-3.1-8B Qwen2.5-7B Llama-3.1-8B Qwen2.5-7B
+Base policy0.0 0.5 14.6 16.9
+In-context teacher 29.4 61.7 88.8 63.3
+CD28.1 26.8 66.9 31.3
+CDUP (ours) 32.0 31.5 80.7 34.9
+Results.Larger models are stronger before and after training. Uniform CD reaches28.1%and
+26.8%success on WebShop, against2.3%and7.8%with the 3B models, and66.9%and31.3%
+31
+Published as a conference paper at ICLR 2027
+on ScienceWorld, against21.4%and15.4%. CDUP still improves over CD in all four settings,
+by3.9,4.7,13.8and3.6points. The largest gain is on ScienceWorld with Llama-3.1-8B, where
+CDUP closes most of the distance between CD and the in-context teacher. The benefit of </blockquote></details></li><li><strong>Contribution clarity — page 32</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The improvements of Table 2 hold across training seeds. The main text uses seed17. We retrain
+CD, OPCD and CDUP with seeds18and19in all four settings, which gives three runs per cell.
+On WebShop with Qwen2.5-3B, where the difference between CD and CDUP is the smallest, we
+add seeds20and21for these two methods, which gives five runs. All runs of a setting share the
+trajectories, the teacher responses and the allocation of passes, so the seed changes only the order of
+the training data and the sampling at evaluation. Table 20 reports the mean and the sample standard
+deviation.
+Table 20: Training seeds. Mean±standard deviation over three training seeds (17,18and19), in
+percent on384held-out episodes. CD and CDUP on WebShop with Qwen2.5-3B use five seeds (17
+to21).
+WebShop ScienceWorld
+Policy Llama-3.2-3B Qwen2.5-3B Llama-3.2-3B Qwen2.5-3B
+Exact success
+CD1.6±0.7 9.4±1.0 22.5±1.1 </blockquote></details></li><li><strong>Contribution clarity — page 32</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>13.7±1.5
+OPCD1.6±1.1 6.5±0.9 21.4±3.3 15.7±2.7
+CDUP (ours) 18.1±0.8 10.1±2.4 36.1±2.7 23.5±2.0
+Task score (WebShop) or progress (ScienceWorld)
+CD3.2±1.3 23.6±1.1 53.6±0.7 46.5±0.4
+OPCD5.0±3.1 31.6±5.0 47.9±1.6 47.3±1.1
+CDUP (ours) 41.6±4.8 38.8±3.0 58.9±2.2 52.0±1.2
+The results of the main text are reproduced. CDUP is above CD and OPCD in every setting, both
+in success and in task score or progress. In three settings CDUP is above CD on every seed, and
+the mean gain in success is16.5,13.6and9.8points. On WebShop with Qwen2.5-3B, success rises
+from9.4%to10.1%, and the gain is larger in task score, which rises from23.6%to38.8%and is
+higher for CDUP on every seed.</blockquote></details></li><li><strong>Contribution clarity — pages 34–35</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The bottleneck does not depend on one particular run of the LM agent. We repeat the stage discovery
+of Appendix C with the same prompt and the same trajectories, once more with GPT-5.6 Sol and
+once each with GPT-6 Luna and Claude Haiku 5.5, a smaller and cheaper model. Each analysis
+34
+Published as a conference paper at ICLR 2027
+writes its own stage names, boundaries and classifier. We then apply the rule of §2.5 to each analysis
+and train CDUP on the states that it selects.
+Table 24: CDUP with stages from different LM-agent analyses. Exact success in percent on384
+held-out episodes. Run 1 of GPT-5.6 Sol is the analysis used in the main text.
+WebShop ScienceWorld
+Policy Llama-3.2-3B Qwen2.5-3B Llama-3.2-3B Qwen2.5-3B
+CD2.3 7.8 21.4 15.4
+CDUP, stages from GPT-5.6 Sol, run 118.8 10.9 38.3 25.3
+CDUP, stages from GPT-5.6 Sol, run 218.8 10.9 26.0 23.7
+CDUP, stages from GPT-6 Luna18.8 10.9 </blockquote></details></li><li><strong>Contribution clarity — page 36</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>CDUP remains effective on tasks whose path through the stages is not a clean linear sequence. Our
+two benchmarks already contain repeated stages, skipped stages and branching. We group the test
+tasks of Table 2 by the shape of their path and compare CD and CDUP within each group, with
+Llama-3.2-3B.
+Repeated and skipped stages.A WebShop task states which options the product must have. With
+no option, the option stage is skipped, and with two or more it is repeated on the same page. Table 27
+groups the test episodes by the number of options the task requires. CD solves none of the330
+episodes that need the option stage more than once, and CDUP solves52of them. Episodes are also
+not straight lines through the stages. Under the CDUP policy,190of the384test episodes return to
+an earlier stage at least once.
+Table 27: WebShop with Llama-3.2-3B, exact success in percent by the number of </blockquote></details></li></ul>
+      </details>
+      <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
+    </section>
+          <section class="detail-panel wide structured-card-panel">
+            <p class="section-kicker">Structured research card</p>
+            <dl class="detail-metadata structured-card-fields">
+            <div>
+              <dt>Research categories</dt>
+              <dd>Reinforcement learning</dd>
+              <dd class="structured-provenance">Provenance: topic classifier</dd>
+            </div>
+
+            <div>
+              <dt>Research relevance</dt>
+              <dd>Research topics: Reinforcement learning</dd>
+              <dd class="structured-provenance">Confidence: medium · Provenance: rule</dd>
+            </div>
+
+            <div>
+              <dt>Limitations / uncertainty</dt>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
+              <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
+            </div>
+            </dl>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Review metadata</p>
+            <ul>
+              <li>Decision: Highly relevant</li>
+              <li>Internal screening score: 92/100</li>
+              <li>Screening category: Reinforcement learning</li>
+              <li>Tags: Reinforcement learning</li>
+            </ul>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Provenance</p>
+            <ul><li>Metadata sources: huggingface, arxiv</li><li>Latest revision / source update: unknown</li><li>Publication date source: huggingface</li><li>Publication date precision: day</li><li>Publication date confidence: medium</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-24 05:40:14</li><li>Last seen by Paper Scout: 2026-12-24 05:47:24</li></ul>
+            <ul><li>arXiv: 2612.38896</li><li>Hugging Face Daily Papers IDs: 2612.38896</li><li>arXiv IDs: 2612.38896</li></ul>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Exports</p>
+            <p><a href="environment-free-learning-from-agent-trajectories-with-bottleneck-upsampling-17d56a6c.json">Download paper JSON</a></p>
+            <details class="paper-more">
+              <summary>Citation text</summary>
+              <p>Environment-Free Learning from Agent Trajectories with Bottleneck Upsampling. Shuyao Xu, Xinyu Zhu, Wei-Lin Chen, Zhepei Wei, Rongcan Pei, Kunjun Li, Tongyan Hu, Bryan Hooi, Yu Meng. 2026-12-23. https://arxiv.org/abs/2612.38896v1</p>
+            </details>
+          </section>
+        </section>
+
+  </main>
+</body>
+</html>

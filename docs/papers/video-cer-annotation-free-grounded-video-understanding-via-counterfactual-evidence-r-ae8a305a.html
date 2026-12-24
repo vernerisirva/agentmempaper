@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>Video-CER: Annotation-Free Grounded Video Understanding via Counterfactual Evidence Rewards</h1>
           <p class="hero-copy">Yeyao Tao, Liaoyaqi Wang, Elias Stengel-Eskin, Hong Xu</p>
           <div class="paper-detail-actions">
@@ -39,7 +39,7 @@
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Sources</p>
-            <ul><li>arXiv</li></ul>
+            <ul><li>arXiv</li><li>Hugging Face Daily Papers</li></ul>
             <div class="secondary-links"><a href="https://arxiv.org/abs/2612.16076">arXiv</a></div>
           </section>
           <section class="detail-panel">
@@ -52,16 +52,431 @@
             <p>Video question answering models often answer correctly without revealing where in the video the answer is supported, making predictions hard to verify. Temporal grounding tries to address this, but training it typically relies on temporal annotations that are expensive, noisy, and hard to scale. We propose Video-CER...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The paper presents a clear, well-formulated weak supervision approach to an important challenge in multimodal reasoning. The experimental suite is comprehensive, providing proper ablations, cross-dataset transfer tests, statistical sensitivity analysis of the reward components, and independent human validation.</p>
+      <p>The framework relies on a frozen multimodal backbone with sufficient initial zero-shot capability to judge clip answerability and requires a coverage penalty heuristic to prevent rewards from favoring arbitrarily long spans.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-24T06:04:22.748599+00:00.</p>
+        <p>Coverage: 69985 of 69985 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Video question answering models often answer correctly
+without revealingwherein the video the answer is sup-
+ported, making predictions hard to verify. Temporal
+grounding tries to address this, but training it typically
+relies on temporal annotations that are expensive, noisy,
+and hard to scale. We propose Video-CER (Video under-
+standing with C ounterfactual E vidence R ewards), a rein-
+forcement learning framework that learns grounding from
+question–answer labels alone. During Group Relative Pol-
+icy Optimization (GRPO) training, the policy cites tem-
+poral segments alongside its answer, and a frozen evi-
+dence scorer evaluates them with two counterfactual re-
+wards. Thesufficiencyreward favors segments that alone
+support the answer, and thenecessityreward favors seg-
+ments whose removal weakens support for the answer.
+Across grounded VideoQA, temporal grounding, and gen-
+eral VideoQA </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>and incomplete evidence in Fig-
+ure 1. Building on this insight, we introduce Video under-
+standing with Counterfactual Evidence Rewards, orVideo-
+CER, an annotation-free reinforcement learning framework
+for temporally grounded video understanding. Given a
+video and a question, the policy generates a response that
+interleaves reasoning with temporal segment citations and
+ends with a final answer; the cited segments are treated as
+the model&#x27;s proposed evidence. From these citations we
+construct two counterfactual clips: acited-onlyclip that re-
+tains the evidence and aresidual clipthat removes it, and
+a fixed evidence scorer judges whether each clip still con-
+tains enough information to answer. Figure 2 illustrates this
+counterfactual construction and the resulting policy update.
+A sufficiency reward favors a cited-only clip that stays an-
+swerable; a necessity reward favors a residual </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>clip that be-
+comes unanswerable. We use these rewards to optimize the
+policy with GRPO [27], inducing temporal grounding us-
+ing only the question–answer label, with no ground-truth
+intervals. The final reward provides grounding supervision
+without temporal labels and encourages citations that pre-
+serve answer-relevant evidence.
+We use Video-CER to train aQwen3-VL-8B-Instruct[2]
+policy on NExT-QA [36] question–answer labels alone
+and evaluate it on grounded VideoQA, temporal ground-
+ing, and general VideoQA benchmarks. We find that: (1)
+Annotation-free grounding works. Across all grounding
+benchmarks, the counterfactual evidence rewards improve
+localization with no temporal interval labels during train-
+ing, raising mIoU from 23.6 to 31.5 on NExT-GQA [37] and
+from 32.1 to 39.0 on ReXTime [3], well beyond the scores
+achieved by reinforcement learning on answer correctness
+alone (24.3 </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We first examine whether counterfactual answerability
+judgments provide a signal for temporal grounding. Coun-
+terfactual interventions by retaining or removing relevant
+inputs have been explored in other settings [5, 13, 31].
+We test whether a multimodal large language model distin-
+guishes annotated evidence from random segments before
+using its judgments to train a grounding policy.
+Evidence scorer.LetV full denote the full video,Qthe
+question, andA 1:K itsKanswer options. We useQwen3-
+VL-8B-Instruct[2] as the evidence scorerf ϕ, which judges
+whether a clipVcontains enough visual evidence to deter-
+mine the correct answer. The scorer receives the clipV,
+questionQ, and answer optionsA 1:K. It is prompted to
+judge whether the clip contains enough visual evidence to
+determine the correct answer:
+&lt;video&gt;
+Question:Q
+Options:A 1, A2, ..., AK
+Does the video provide enough evidence to </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>determine
+the correct answer to the question? Answer Yes or No.
+Motivated by works on confidence estimation [30, 34],
+we define an answerability score as the log-odds of the
+scorer&#x27;s &quot;Yes&quot; versus &quot;No&quot; response:
+logit(V) = log Pϕ(Yes|Q, A1:K , V)Pϕ(No|Q, A 1:K , V).(1)
+Higher scores indicate stronger judged answerability.
+Table 1. Offline reward validation on NExT-GQA. Positive gaps
+indicate that ground-truth evidence supports answerability more
+strongly than random segments of equal duration. %&gt;0 reports
+the percentage of positive gaps;ddenotes Cohen&#x27;s effect size.
+Reward∆ gt ∆rand gap %&gt;0d
+Sufficiency +2.16 +4.59 +2.43 72.2 +0.63
+Necessity +1.13 +0.16 +0.97 62.8 +0.46
+Offline reward validation.We verify on the full NExT-
+GQA test split that the evidence scorer responds to ground-
+truth evidence under both counterfactuals, using the log-
+odds (logit) of the answerability judgment. For a </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>grounding signal. Table 1 shows both gaps
+are clearly positive: keeping only the ground-truth segment
+preserves answerability better than keeping a random span
+(gapsuf = +2.43, Cohen&#x27;sd= 0.63), and removing the
+ground-truth segment hurts answerability more than remov-
+ing a random span (gapnec = +0.97,d= 0.46). The gap is
+positive on 72.2% of sufficiency samples and 62.8% of ne-
+cessity samples, and both gaps are significant atp &lt;10−200
+(one-sided Wilcoxon).
+Beyond the comparison with random segments, we test
+whether the combined sufficiency and necessity reward fa-
+vors citations that retain more of the annotated event. At
+fixed duration, shifting a citation farther from the event pro-
+gressively lowers the mean reward, as does trimming more
+footage from the annotated interval. Expanding the interval
+raises the mean reward, because with a wider citation, the
+clip used for sufficiency </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We evaluate the retained and residual videos with the scorer
+defined in Section 3. The scorer is a frozen copy of the
+initial policy and remains fixed while the policy is up-
+dated. Because the log-odds scorelogit(V)is unbounded,
+we bound the reward magnitude by truncating each score to
+[−c, c]:
+clip(x,−c, c) = max
+(︁
+−c,min(c, x)
+)︁
+,(6)
+wherec &gt;0is the clipping threshold. See the supplemen-
+tary material for hyperparameter settings. Thesufficiency
+reward favors citations for which the scorer assigns a high
+answerability score to the cited-only clip.
+Rsuf (S) = clip(logit(Vcited),−c,+c).(7)
+Thenecessityreward favors citations whose removal
+lowers the answerability score relative to the full video. To
+implement this, we contrast the full video with the residual
+video:
+˜︁Rnec(S) =clip(logit(Vfull),−c,+c)
+−clip(logit(V \cited),−c,+c).
+(8)
+For a fixed prompt, the clipped full-video </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The complete reward for a sampled response is
+R=R acc +λ suf Rsuf +λ necRnec
++λ fmtRfmt −λ covcov(S). (11)
+The nonnegative weightsλ suf,λ nec,λ fmt, andλ cov con-
+trol the contribution of each term. The accuracy reward is
+Racc =1[o=y]. The format rewardR fmt is a bonus
+for producing a parseable segment-grounded response with
+valid temporal intervals and a final answer. The answer re-
+ward preserves task correctness, while the sufficiency and
+necessity rewards provide temporal grounding supervision
+without labeled temporal intervals. See the supplementary
+material for further details.
+We use this compound reward to train the policy with
+GRPO [27]. For each prompt, the behavior policy sam-
+ples a group of rollouts, computes the reward above for
+each rollout, and updates the policy using group-relative
+advantages. The only human-provided supervision is the
+question–answer label used byR </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Training datasets.We train on NExT-QA [36], a video
+question answering dataset with multiple-choice questions
+over untrimmed videos. For each example, the policy re-
+ceives the video, question, and answer options, while the
+reward uses only the ground-truth answer label. We fil-
+ter NExT-QA training samples using rollouts from the base
+model. We exclude questions that the model consistently
+answers incorrectly. Among questions it consistently an-
+swers correctly, we retain those with greater variability in
+the cited temporal segments. After preprocessing, we ob-
+tain 16K training examples and train for 1000 steps. We
+conduct GRPO directly on this QA-labeled corpus, without
+temporal annotations.
+Evaluation suites.We evaluate across three task fami-
+lies. (1) Forgrounded video question answering, where a
+model must both answer the question and localize the sup-
+porting temporal evidence, </blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>variants, and measures
+what the backbone already does before any reinforcement
+learning. In the tables,R acc,R suf, andR nec denote the
+answer-correctness, sufficiency, and necessity rewards,
+respectively.GRPO (R acc)is trained with the answer-
+correctness rewardR acc alone, with no counterfactual
+evidence terms. It isolates how much of the improvement
+comes from reinforcement learning on QA labels rather
+5
+Table 2.Grounded VideoQA results on NExT-GQA.Acc@IoU≥0.5 requires both a correct answer and IoU≥0.5; Temporal-GT indicates
+temporal ground-truth supervision in the method&#x27;s training pipeline. Best inbold, second best underlined , with ties at displayed precision;
+– denotes unreported results.
+Model Temporal-GT mIoU
+R@1
+(IoU≥0.3)
+R@1
+(IoU≥0.5) Acc Acc@IoU≥0.5
+Qwen3-VL-8B-Instruct 23.6 30.7 16.5 70.0 12.6
+CRA [4] No 13.5 20.1 9.6 70.2 –
+GroundFormer [26] No 17.5 26.5 12.8 61.7 –
+TOGA </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>[12] No 24.4 – 21.1 67.0 –
+TimeChat [25] Yes 22.7 33.8 17.6 28.3 5.6
+VTimeLLM [15] Yes 19.4 29.1 14.5 45.7 6.8
+Grounded-VideoLLM [33] Yes 20.5 28.2 16.4 74.8 12.9
+VideoChat-TPO [38] Yes 27.9 41.2 21.176.116.8
+GRPO (Racc) No 24.3 32.2 17.8 74.7 14.3
+GRPO (Racc +R nec) No 29.5 42.0 24.2 73.9 19.4
+GRPO (Racc +R suf) No 31.1 43.9 25.4 73.3 19.9
+Video-CER (Ours) No31.5 44.1 25.673.320.2
+than from our counterfactual evidence rewards.GRPO
+(Racc +R suf)setsλ nec=0andGRPO (R acc +R nec)sets
+λsuf =0, so that each counterfactual signal can be assessed
+in isolation againstVideo-CER (Ours), which uses the
+complete reward. All other hyperparameters are fixed
+across variants.
+Metrics.All metrics are reported as percentages, and
+higher is better.Accis multiple-choice answer accuracy;
+the remaining metrics evaluate temporal grounding. LetP
+be the predicted temporal span andGthe annotated ground
+truth, </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Counterfactual evidence rewards without temporal an-
+notations improve temporal grounding.Although the
+policy receives no ground-truth temporal intervals dur-
+ing reinforcement training, the full reward improves lo-
+calization across every benchmark. On NExT-GQA (Ta-
+ble 2), Video-CER improves the joint grounded-QA met-
+ric Acc@IoU≥0.5 from 12.6 to 20.2 over the base pol-
+icy. These gains extend to ReXTime (Table 3), where
+mIoU rises from 32.1 to 39.0 and Acc@IoU≥0.5 from
+24.8 to 32.0, demonstrating cross-dataset transfer within
+grounded VideoQA. ActivityNet-TVG and Charades-STA
+(Table 4) test a further shift: they require localizing an inter-
+val from a language query rather than answering a multiple-
+choice question. Despite being reinforcement-trained only
+on NExT-QA question–answer pairs, Video-CER improves
+localization on both benchmarks without task-specific fine-
+tuning, </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>precision;
+– denotes unreported results.
+Model Temporal-GT mIoU
+R@1
+(IoU≥0.3)
+R@1
+(IoU≥0.5) Acc Acc@IoU≥0.5
+Qwen3-VL-8B-Instruct 32.1 41.3 30.4 74.1 24.8
+TOGA [12] No 25.5 29.9 19.8 – –
+TimeChat [25] Yes 15.9 20.7 10.7 45.8 4.2
+VTimeLLM [15] Yes 15.5 21.2 13.7 39.3 5.0
+Grounded-VideoLLM [33] Yes 24.8 31.2 23.7 67.6 16.6
+VideoChat-TPO [38] Yes 29.5 46.9 24.2 73.0 18.5
+GRPO (Racc) No 31.6 40.6 30.3 74.4 25.0
+GRPO (Racc +R nec) No 35.6 46.4 34.1 73.4 28.0
+GRPO (Racc +R suf) No 36.4 47.8 34.075.829.0
+Video-CER (Ours) No39.0 50.4 38.074.8 32.0
+Table 4.Temporal grounding results on ActivityNet-TVG and Charades-STA.Temporal-GT indicates temporal ground-truth supervi-
+sion in the method&#x27;s training pipeline. Best inbold, second best underlined ; – denotes results not reported here.
+ActivityNet-TVG Charades-STA
+Model Temporal-GT mIoU
+R@1
+(IoU≥0.3)
+R@1
+(IoU≥0.5)
+R@1
+(IoU≥0.7) </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>mIoU
+R@1
+(IoU≥0.3)
+R@1
+(IoU≥0.5)
+R@1
+(IoU≥0.7)
+Qwen3-VL-8B-Instruct 31.4 42.5 28.7 17.3 41.8 67.5 39.8 16.5
+VTimeLLM [15] Yes 30.4 44.0 27.8 14.3 31.2 51.0 27.5 11.4
+TimeChat [25] Yes – – – – – – 32.2 13.4
+Grounded-VideoLLM [33] Yes36.146.2 30.3 19.0 36.8 54.2 36.419.7
+VideoChat-TPO [38] Yes – – – – 38.1 58.3 40.2 18.4
+GRPO (Racc) No 31.6 42.8 28.9 17.3 42.1 67.8 40.5 16.7
+GRPO (Racc +R nec) No 33.1 45.0 30.2 18.1 42.8 69.1 41.2 17.2
+GRPO (Racc +R suf) No 33.6 45.7 30.6 18.5 43.5 70.4 42.9 17.7
+Video-CER (Ours) No 34.8 47.8 32.3 19.2 44.7 71.5 44.818.8
+Table 5. General VideoQA on MVBench. Models are the same
+reward-ablation variants as Table 2.
+Model Acc
+Qwen3-VL-8B-Instruct 61.1
+GRPO (Racc) 62.0
+GRPO (Racc +R suf) 62.3
+GRPO (Racc +R nec) 61.8
+Video-CER (Ours) 62.1
+out the accuracy–grounding trade-off, and its general video-
+understanding ability is unaffected.
+Sufficiency provides a </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Automatic temporal overlap metrics compare predicted
+spans against reference temporal annotations without con-
+sidering whether the accompanying explanation matches
+the video. To complement these metrics, we ask three an-
+notators, including two authors and one non-author, to rank
+the responses of the base model, GRPO with accuracy re-
+ward only (R acc), and Video-CER on 50 NExT-GQA test
+questions. Each annotator ranks all 50 questions, yield-
+ing 150 rankings. We sample only questions for which all
+three models select the correct answer option, holding an-
+swer correctness constant while evaluating the explanations
+and temporal citations. For each question, each annotator
+sees the video, the question and its answer options, and the
+three responses, with model identities hidden and presenta-
+tion positions balanced across questions. Annotators rank
+the responses by how well the cited </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>timestamps and the ex-
+planations are supported by what happens in the video. Ties
+are allowed when responses are judged equally good. We
+report the full protocol in the supplementary material.
+Results.Figure 4 shows the human pairwise preference
+outcomes. Against GRPO (R acc), Video-CER is preferred
+in 68.7% of judgments and dispreferred in 18.0%, with
+13.3% tied. Against the base model, Video-CER is pre-
+ferred in 70.7% of judgments and dispreferred in 17.3%,
+with 12.0% tied. The accuracy-only baseline shows a
+smaller numerical advantage over the base model: 32.7%
+preferred, 26.0% dispreferred, and 41.3% tied. These re-
+sults support the benefit of counterfactual evidence rewards
+beyond accuracy-only training.</blockquote></details></li><li><strong>Contribution clarity — page 15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>segment of the same dura-
+tion. Here we test how the reward changes when we sys-
+tematically vary the position or duration of the annotated
+interval. We sample 1,000 NExT-GQA questions with a sin-
+gle annotated intervalG. For each question, we construct
+candidate intervalsPat temporal IoU0.3,0.5, and0.7with
+G.
+We use the frozen Qwen3-VL-8B-Instruct scorer and the
+training reward weights. For the citation setS={P}, the
+scorer evaluatesV cited for sufficiency andV \cited for neces-
+sity. For the referenceS={G}, the corresponding clips are
+Vgt, which retains the annotated interval, andV \gt, which
+removes it. For each question, we compute∆Rby subtract-
+ing the evidence reward for the annotated intervalGfrom
+the reward for the modified intervalP.
+∆R=λ suf
+[︁
+Rsuf (P)−R suf (G)
+]︁
++λ nec
+[︁
+Rnec(P)−R nec(G)
+]︁
+, (D1)
+whereλ suf =λ nec = 0.2as in Eq. (11). We exclude inter-
+vals outside the </blockquote></details></li><li><strong>Contribution clarity — page 15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>video. At each IoU, we average the reward
+differences across valid shift directions for each question.
+We compute 95% confidence intervals from 5,000 bootstrap
+samples of videos.
+Table D1. Mean evidence reward difference between modified and
+original intervals at each IoU.
+IoU0.3IoU0.5IoU0.7
+Shift−0.159−0.080−0.034
+Expand+0.445 +0.255 +0.148
+Contract−0.372−0.273−0.161
+Table D1 reports the mean differences using all valid
+pairs at each IoU. The shaded bands in the figures show
+95% confidence intervals.</blockquote></details></li><li><strong>Contribution clarity — pages 15–16</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We extend the annotated intervalGequally at both ends so
+that every candidate contains the full annotation. Relative
+toG, the mean evidence reward increases by0.148at IoU
+0.7, by0.255at IoU0.5, and by0.445at IoU0.3(Fig. D2).
+The evidence reward alone thus favors longer citations even
+when they already contain all the annotated evidence. This
+motivates the coverage penalty, which discourages citations
+from including extra footage that may be irrelevant to the
+answer.
+15
+0.3 0.5 0.7 1.0
+0.0
+0.1
+0.2
+0.3
+0.4
+0.5
+Centered expansions on NExT-GQA
+IoU with GT annotation
+Reward difference (ΔR)
+Figure D2. Mean change in evidence reward after extending the
+annotated interval equally at both ends. The shaded band shows
+the 95% confidence interval at each temporal IoU.</blockquote></details></li><li><strong>Contribution clarity — page 16</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>base model with the policy after
+400 GRPO steps on NExT-GQA and ReXTime (Tables E1
+and E2).
+With Video-CER, the fraction of questions for which
+Gemma both answers correctly and localizes the support-
+ing evidence rises from 9.80% to 12.46% on NExT-GQA
+Table E1. Gemma-4-E4B-it results on NExT-GQA.
+Model mIoU
+R@1
+(IoU≥0.3)
+R@1
+(IoU≥0.5) Acc
+Acc@IoU
+≥0.5
+Base 21.32 28.45 15.14 59.18 9.80
+Video-CER 25.08 34.04 18.48 61.53 12.46
+Table E2. Gemma-4-E4B-it results on ReXTime.
+Model mIoU
+R@1
+(IoU≥0.3)
+R@1
+(IoU≥0.5) Acc
+Acc@IoU
+≥0.5
+Base 17.96 22.58 15.96 64.39 11.40
+Video-CER 22.88 31.16 18.46 65.36 13.36
+and from 11.40% to 13.36% on ReXTime. Answer accu-
+racy and mIoU also increase on both datasets.
+F. Human preference study
+This study tests whether the gains on automatic localization
+metrics correspond to an improvement that humans can rec-
+ognize in the model&#x27;s written reasoning and </blockquote></details></li><li><strong>Contribution clarity — pages 16–17</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>identities hidden and presentation posi-
+tions balanced across questions. Annotators judge how well
+the cited timestamps and explanations are supported by the
+video, using standard competition ranking (1 = best; ties
+allowed, so the admissible patterns are(1,2,3),(1,1,3),
+(1,2,2)and(1,1,1)). Pairwise outcomes are derived from
+the rankings: for a pair(i, j),iwins if it receives the strictly
+smaller rank. Figure F1 shows the annotation interface used
+in the study.
+Validity checks.All 150 rankings follow an admissible
+pattern. Each model appears in each display position on
+16 or 17 questions. Mean ranks for positions A, B, and C
+are 1.85, 1.69, and 1.79, respectively. A Friedman test [8]
+16
+comparing the three positions within each question, after
+averaging ranks across annotators, detects no position effect
+(χ2(2) = 1.88,p= 0.39).
+Rank distribution.Annotators assign Video-CER rank 1
+in 117 </blockquote></details></li><li><strong>Contribution clarity — page 17</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the question. Equal counts yield a tie. We
+apply a two-sided exact sign test [6] to the decisive ques-
+tions. Video-CER wins 38 questions and loses 6 against the
+base model (6 ties,p &lt;0.00001). Against GRPO (R acc),
+it wins 39 and loses 7 (4 ties,p &lt;0.00001). GRPO (R acc)
+and the base model split the decisive questions 20 to 18 (12
+ties,p= 0.87).
+Preferences by annotator group.Against the base
+model, 66% of judgments from authors and 80% from non-
+authors favored Video-CER. Against accuracy-only GRPO,
+the corresponding rates were 65% and 76%. Non-authors
+thus preferred Video-CER more often than authors did, by
+14 percentage points against the base model and 11 percent-
+age points against accuracy-only GRPO.
+Inter-annotator agreement.We assess inter-annotator
+agreement on which response provides better explanations
+and temporal citations. When both annotators express a
+strict preference, </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +497,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>
@@ -98,8 +513,8 @@
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Provenance</p>
-            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-12-10</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-11 20:36:50</li><li>Last seen by Paper Scout: 2026-12-20 11:12:39</li></ul>
-            <ul><li>arXiv: 2612.16076</li><li>arXiv IDs: 2612.16076</li></ul>
+            <ul><li>Metadata sources: arxiv, huggingface</li><li>Latest revision / source update: 2026-12-10</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-11 20:36:50</li><li>Last seen by Paper Scout: 2026-12-24 05:40:17</li></ul>
+            <ul><li>arXiv: 2612.16076</li><li>arXiv IDs: 2612.16076</li><li>Hugging Face Daily Papers IDs: 2612.16076</li></ul>
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Exports</p>

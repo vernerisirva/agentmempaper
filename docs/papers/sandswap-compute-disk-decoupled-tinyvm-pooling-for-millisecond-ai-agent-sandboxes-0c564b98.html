@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Assessment inconclusive</p>
           <h1>Sandswap: Compute-Disk Decoupled tinyVM Pooling for Millisecond AI Agent Sandboxes</h1>
           <p class="hero-copy">Chaoyi Huang, Gangyi Luo</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,279 @@
             <p>AI agents do millisecond-scale work between second-scale LLM waits. A bare-metal Claude Code trace makes the mismatch concrete: 54.31 s of LLM calls, 0.30 s of exclusive tool execution, and 1.1-1.3 ms for a Python source-file read or write. Stateful sandbox systems resume a full microVM before such work; published r...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Assessment inconclusive</h2>
+      <p>The manuscript presents a cohesive systems contribution addressing the mismatch between LLM wait times and short tool execution bursts. The design is clearly specified and accompanied by concrete empirical execution traces and benchmarks.</p>
+      <p>The manuscript notes that performance gains rely on tool calls fitting within a short sticky window (1-3ms), and virtio-fs restricts guest environments to directory tree semantics rather than raw block devices.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-24T06:03:26.707248+00:00.</p>
+        <p>Coverage: 25849 of 25849 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>AI agents do millisecond-scale work between second-scale LLM waits. A bare-metal Claude
+Code trace makes the mismatch concrete: 54.31s of LLM calls, 0.30s of exclusive tool execution,
+and 1.1–1.3ms for a Python source-file read or write. Stateful sandbox systems resume a full
+microVM before such work; published reference figures are∼570ms on E2B [9] and &lt; 500ms
+on Agent Substrate [8], so over 99% of compute time can be spent swapping state rather than
+doing agent work. This report presents Sandswap [1, 2], a compute–disk decoupled tinyVM
+pooling architecture. AtinyVMis not a smaller microVM: it is a stateless, hardware-isolated
+execution slot that runs a custom-hardened Linux kernel but has no persistent disk and only a
+PID 1 Warden at rest. Sandswap keeps a resident clean tinyVM pool and hot-swaps each agent&#x27;s
+SandFS (the agent&#x27;s rootfs) through virtio-fs. Warm gateway P95 is </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>0.88–0.96ms, cold P95 is
+1.99–2.19ms, and asynchronous swap-out is∼3.1ms; one tinyVM reaches up to 183 reuses/s
+under ideal pacing and 50–100 agent reuses/s under realistic traffic [6]. In the bare-metal Claude
+Code run [4], Sandswap-layer overhead is 8.2ms across six sandbox calls, a mean of 1.37ms per
+call and less than 0.1% of the agent loop. This report details the mechanism, the four-layer
+isolation stack, and the design choices that make the swap path ultra-low-latency.
+Keywords:AI agents, tinyVM, sandboxing, compute–disk decoupling, virtio-fs, microVM, server-
+less, isolation.</blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>An AI agent is an IO-dominated, bursty loop. It reasons for seconds, emits a tool call that executes in
+milliseconds, then waits again. In a representative bare-metal Claude Code run (headless, GLM-5.4,
+Claude Code 2.1.335) [4], the turn totaled 54.61s: LLM calls consumed 54.31s, while exclusive tool
+execution consumed only 0.30s, or 0.5% of the turn. A single Python source-file read or write took
+1.1–1.3ms.
+Existing stateful sandbox systems [7] still provision isolation per session or per resumed VM.
+When an agent call arrives, the platform restores a memory snapshot, resumes the guest OS, executes
+a command for∼1.3ms, and snapshots the VM back to disk. Published reference figures are∼570ms
+on E2B [9] and &lt; 500ms on Agent Substrate [8] per resume-to-first-command transition; we use
+these as public reference points and do not re-benchmark them here. The architectural problem is
+clear: a </blockquote></details></li><li><strong>Contribution clarity — pages 1–2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>resume path hundreds of times longer than the actual work turns the CPU/memory slot
+into a state-swapping device, not an execution device.
+This report argues that the correct primitive is thetinyVM, a stateless hardware-isolated
+execution slot, and presents Sandswap to pool and rotate tinyVMs at millisecond granularity [1, 2].
+The key idea is simple: keep the machine clean and resident; swap the disk, not the VM. The agent&#x27;s
+1
+arXiv:2612.29884v2  [cs.DC]  21 Dec 2026
+persistent state lives inSandFS, an external directory tree mounted through virtio-fs only for the
+execution window. Between calls, the tinyVM has no mounted filesystem, no agent process, and no
+residual kernel state from the previous tenant.
+Contributions.</blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Definition 1.AtinyVM[ 1, 2] is a hardware-isolated execution slot with the following essential
+properties:</blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>a PID 1 Warden. It has no baked-in root filesystem and, between leases, no mountedSandFS,
+no agent process, no open file descriptor, no page, and no kernel object retaining a trace of the
+prior tenant.</blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>rootfs—mounted at execution time and unmounted after. The tinyVM itself carries no session
+identity or persistent block device.
+3. Warden-governed lifecycle.A tinyVM is leased from a resident pool for an execution burst,
+then reclaimed. The PID 1 Warden is the sole in-guest authority: it receives mount, exec, and
+swap commands over vsock, mounts theSandFS, runs the agent&#x27;s command, and participates in
+the asynchronous clearing chain that scrubs state before the next tenant.</blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>agent&#x27;s SandFS at a time; the invariant is enforced at cluster placement, node lease, the Warden&#x27;s
+mount gate, and chroot inside the guest. The per-node sandlot drives the swap in a strict order;
+if swap-out cannot be proven complete, the tinyVM is destroyed rather than reused.</blockquote></details></li><li><strong>Contribution clarity — pages 2–3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>under KVM [3] for system-call compatibility and multi-core execution, but it does not carry a
+persistent virtual block device, a full device-emulation stack, or snapshot/suspend machinery.
+The purpose-built VMM (sandvmm) exposes only a virtio-fs allow-dir and a vsock control surface.
+A tinyVM isnot&quot;a smaller traditional virtual machine.&quot; It is a stateless execution slot whose
+natural time unit is milliseconds and whose persistent in-VM state at rest is zero.
+2
+Dimension Stateful microVM tinyVM (Sandswap)
+Primary abstraction Stateful miniature server Stateless hardware-isolated execution
+slot
+Lifecycle binding Session-bound Burst-bound; leased and reclaimed
+Persistent disk Virtual block device inside VM External SandFS (rootfs), hot-
+swapped via virtio-fs
+Context preparation Restore snapshot + resume VM On-demand SandFS mount (no VM
+resume)
+Cold-start mechanism Boot, snapshot restore, </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Each sandlot maintains a pool ofCLEAN tinyVMs: kernel-booted and Warden-initialized, with no
+SandFS mounted and no agent process. A request leases aCLEAN tinyVM; the Warden mounts the
+SandFS via virtio-fs and the tinyVM entersIN USE . On release or lease expiry, the Warden performs
+an asynchronous swap-out and the tinyVM returns toCLEAN. Boot is removed from the critical path
+entirely: the per-request work is a bind-mount and a process spawn, not a VM resume.</blockquote></details></li><li><strong>Contribution clarity — pages 3–4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>SandFS is the agent&#x27;s rootfs: a directory (local or shared) containing workspace, home, and installed
+packages. It is bind-mounted through a virtio-fs allow-dir. There is no image copy, no snapshot
+deserialization, and no guest boot. The virtio-fs device is created once per tinyVM; itsallowed_dirs
+filter exposes exactly the activeSandFS under a per-generation alias and answers uniformENOENT
+for anything off-list; host-side lookups use openat2(RESOLVE_IN_ROOT) with O_NOFOLLOW. The
+allow-list is swapped viasandvmm(∼0.2ms), and the guest cannot influence it.
+• Warm gateway E2E P95 (sticky-lease hit): 0.88–0.96ms across single-node and distributed
+topologies [5].
+3
+•Cold gateway E2E P95 (first mount after swap-out): 1.99–2.19ms [5].
+• Real Claude Code Sandswap-layer overhead: 8.2ms total across six sandbox calls, mean 1.37ms
+per call [4].
+•Asynchronous swap-out (off the response path):∼3.1ms </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The PID 1 Warden is the sole in-guest authority [10]. It receives mount, exec, and swap commands
+over vsock, enforces a single-mount gate, executes the agent&#x27;s command, and owns the reclamation
+chain: kill the process tree, unmount every mount, drop caches, and sweep kernel objects and dead
+sockets before the tinyVM returns toCLEAN. The Warden hardens itself at boot (PR_SET_DUMPABLE=0,
+execute bits cleared on its own image) and accepts control connections only from the host CID
+(2); vsockguard, a host-side eBPF program, admits only the sandlot identity on the Warden port.
+The central invariant isone SandFS per tinyVM, enforced at cluster placement, node lease, the
+Warden&#x27;s mount gate, and chroot; the per-node sandlot drives the swap in strict order (filter
+before mount, stale mount out before filter swap, guest unmount before filter clear). If swap-out
+cannot be proven complete, the </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Because per-lease cost is a mount rather than a boot or resume, one tinyVM can sustain up to 183
+reuses per second under ideal paced conditions; under realistic request-arrival traffic models, the
+effective reuse rate is roughly 50–100 agent reuses per second [6]. The density advantage comes
+from eliminating residency and full-VM swapping, not merely from shrinking memory footprint.
+Flexible long-running support.For longer tasks, Sandswap also supports running background
+tasks for whatever duration is needed alongside synchronous tool calls.</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Path (gateway E2E P95) HTTP single HTTP distributed MCP single MCP distributed
+Warm (sticky lease hit) 0.88ms 0.89ms 0.95ms 0.96ms
+Cold (mount + exec) 1.99ms 2.19ms 2.09ms 2.09ms
+Table 2: Bare-metal gateway E2E P95 latency across topologies [5].
+The cold–warm delta (∼1.1–1.3ms) is the virtio-fs bind-mount cost, not a boot or snapshot restore.
+The warm path stays below 1ms through the full gateway→ sandlot→ Warden stack. In steady
+state, the gateway authenticates from a local in-memory copy and the lease lifecycle is served from
+a local watch cache; etcd records ownership and placement only, with zero writes per execution
+cycle [5].</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Sandbox / system Overhead per tool-call Actual work Ratio
+E2B [9]∼570ms 1.3ms∼438×
+Agent Substrate [8]&lt;500ms 1.3ms&lt;∼385×
+Sandswap (Claude Code, bare-
+metal) [4]
+mean 1.37ms 1.3ms∼1.05×
+Table 3: Published reference resume figures versus Sandswap&#x27;s bare-metal Claude Code path. E2B
+and Agent Substrate are reference data only; this report does not re-benchmark them.
+A stateful microVM resume restores memory snapshot, resumes the guest OS, runs 1.3ms of work,
+and snapshots back to disk. Sandswap never resumes a VM: it mounts the agent&#x27;sSandFS into
+a resident tinyVM, runs 1.3ms of work, and asynchronously swaps the filesystem out. Using the
+published reference bounds [9, 8], Sandswap&#x27;s mean 1.37ms Sandswap-layer path is up to∼416×
+faster than E2B&#x27;s∼570ms path and up to∼365× faster than a 500ms upper bound for Agent
+Substrate—hence the order-of-magnitude &quot;∼400×faster&quot; characterization.</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table4andTable5summarizethebare-metalClaudeCoderunfrom examples/claude-code/README.md[4].
+The task asks the agent to readTASK.md, inspect the sandbox, run failing unit tests, locate two bugs,
+rewrite core.py, pass the test suite, and commit. Across seven turns, LLM reasoning accounts for
+54.31s (99.5%) of the 54.61s turn, whereas exclusive tool execution accounts for only 0.30s (0.5%);
+the pure Sandswap-layer overhead across the six sandbox calls totals only 8.2ms.
+Turn LLM Thinking
+Time
+Tool Call Time Sandbox / Tool Action
+1 3.57s 0.029s (29ms) Read the local task fileTASK.md
+2 2.19s 0.012s (12ms) Query available sandboxes (list_sandfs)
+3 2.55s 0.095s (95ms) Inspect the directory and run failing unit
+tests
+4 2.03s 0.016s (16ms) Readcore.pyand test source in parallel
+5 23.08s 0.010s (10ms) Locate two bugs and rewritecore.py
+6 3.04s 0.143s (143ms) All tests pass + automatic Git commit
+7 </blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>17.85s (no tool call) Summarize the task and output the final
+report
+Total (54.61s) 54.31s (99.5%) 0.30s (0.5%) Pure Sandswap-layer overhead totals
+only 8.2ms
+Table 4: Bare-metal Claude Code coding task breakdown: LLM reasoning dominates wall-clock
+time, while tool execution and Sandswap swap overhead are millisecond-scale [4].
+6
+Sandbox Call T otal 1⃝ Claude
+Code ↔
+Sandswap
+2⃝ Sandswap
+Overhead
+3⃝ Actual Command
+Execution</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(shell+python+git...)
+143.0ms 10.4ms 3.2ms 129.5ms (test + com-
+mit)
+Call T otal 276.0 ms∼38.2 ms 8.2 ms 217.5 ms
+Table 5: Claude Code bare-metal tool execution, by layer [4]. Total = 1⃝ Claude Code↔ Sandswap
++ 2⃝Sandswap overhead + 3⃝command execution.
+Notes on Table 5:
+•execute &#x27;s 2⃝ includes the exec floor (2.6ms sh -c : median of 30, mount + fork/execve +
+shell start); file tools spawn no process—their warden I/O is3⃝, exec floor 0.
+• The 1⃝ Claude Code↔ Sandswap hop pays a fresh MCP connection per call (TCP + TLS
+handshake + initialize); on a kept-alive connection it is∼0.5ms (seedocs/benchmark) [5].
+What the numbers say.Even eliminating Sandswap&#x27;s Sandswap-layer overhead entirely would
+shorten the agent loop by less than 0.1%; the bottleneck is LLM inference (54.31s LLM calls versus
+0.30s exclusive tool execution). Yet in infrastructure terms, reducing context preparation </blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Statelessness does not weaken isolation; it makes the security invariant easier to enforce. Sandswap
+composes four layers from the inside out, each written as if the ones inside it may fail; Table 6
+summarizes the stack [10, 1].
+7
+Layer Mechanism Security role</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>kernel. Chroot/mount stack rooted at
+the active SandFS; per-exec fence (setsid,
+NO_NEW_PRIVS, capability drop, seccomp
+deny-list); Warden self-hardening; hard-
+ened kernel underneath.
+What a guest process canname: paths
+above the activeSandFS are unreach-
+able; even a fully hostile agent cannot
+reach the Warden or escape the mount
+root.</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>vice; allowed_dirs filter exposes
+only the active SandFS under a per-
+generation alias; uniform ENOENT off-
+list; openat2(RESOLVE_IN_ROOT) +
+O_NOFOLLOW.
+Whatexistsfor the guest at all: sib-
+ling tenants areENOENT; even a com-
+promised VMM is bounded by the
+traverse-only share root and 128-bit
+derived names.</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>mon
+sandlot (exec/prov). Strictly ordered
+swap (one SandFS↔ one tinyVM); four-
+level invariant; storage-plane derived vol-
+ume names from a seed never exposed to
+sandvmm.
+The swap boundary: a VM is reused
+only after swap-out is proven complete;
+failed proof forces VM destruction; a
+compromised VMM cannot enumerate
+sibling volumes.</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>owner device nodes; closedDevicePolicy;
+vsockguard eBPF program admitting only
+the sandlot on the Warden port; nftables
+tenant network baseline; service-identity
+split.
+What no component can weaken from
+inside: mount flags, device ownership,
+the tenant network baseline, and the
+service identities that gate the Warden
+port.
+Table 6: Four-layer isolation stack, organized from the inside out. Each layer is written as if the
+ones inside it may fail; no single layer subsumes another.
+The layers close different questions: Layer 1 bounds what a guest process can name; Layer 2
+bounds what exists for it at all; Layer 3 binds oneSandFS to one tinyVM through a strictly ordered
+swap; Layer 4 holds the host controls that no in-VM or per-VM component can weaken. The guest
+kernel is the trust root under the swap: it executes every in-VM clear, so build-time shrinking
+removes user namespaces, KVM, BPF, </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>io_uring, and other attack surfaces; runtime posture
+sets max_user_namespaces=0; and per-exec fencing applies the seccomp deny-list and minimal
+capabilities. The Warden is the only process that can mount aSandFS and exec a command;
+sandvmmexposes no block device.
+SandFS modes and capability posture.Sandswap supports two SandFS execution modes with
+distinct capability envelopes. Inoverlaymode—the serving mode for agent execution—the capability
+set is empty (∅), the bounding set is empty, and every exec runs withNO_NEW_PRIVS and the
+shared 82-syscall seccomp deny-list; the rootfs is mounted read-only and overlay is a kernel mount
+property, not a permission bit [3]. Inflatmode—used for template construction—the process carries
+a minimal set of 10 capabilities to allow package installation and rootfs preparation. The mode is
+derived from the identity record of theSandFS and is never probed </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>• The warm-path advantage depends on the call interval staying below the sticky window (default
+3ms, configurable down to 1ms); above the window, theSandFS is remounted and the cold path
+applies.
+• virtio-fs constrainsSandFS to a directory tree; agents requiring block-device semantics fall outside
+the current model.
+• Flexible long-running support.For longer tasks, Sandswap also supports running background
+tasks for whatever duration is needed alongside synchronous tool calls.
+• Future work: one-shot tinyVM destruction.For workloads that demand absolute security
+isolation, Sandswap plans to support destroying a tinyVM after a single use instead of returning
+it to the pool. This is distinct from the fail-closed path, where a VM is already destroyed
+if swap-out cannot be proven complete. Because a tinyVM is extremely lightweight—only a
+hardened kernel plus PID 1 Warden—the pool can be </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The microVM [7] was a breakthrough for serverless functions, but for AI agents it is the wrong prim-
+itive when it turns a 1.3ms file operation into a hundreds-of-milliseconds VM wake-up. Sandswap&#x27;s
+tinyVM pooling reduces the same context-preparation step to a mean 1.37ms Sandswap-layer
+overhead—8.2ms across six sandbox calls in a bare-metal Claude Code loop [4]—by never resuming
+a VM at all. A tinyVM is a stateless, hardware-isolated execution slot: a custom-hardened Linux
+kernel governed by a PID 1 Warden, pooled clean, hot-swapped withSandFS in under 1ms on the
+warm path, and reclaimed asynchronously in∼3ms. For longer tasks, Sandswap also supports
+running background tasks for whatever duration is needed alongside synchronous tool calls. For
+workloads that do not need live processes preserved across idle LLM turns—just fast, strongly
+isolated filesystem persistence without paying an </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>[1] Sandswap repository.https://github.com/ChaoyiHuang/sandswap. Up to 183× reuse/s un-
+der ideal paced conditions; roughly 50–100 agent reuses/s under realistic request-arrival traffic;
+∼0.96ms warm,∼2.3ms cold,∼3.1ms async swap, 50–100×cost reduction.
 
-        <ul></ul>
+[2] C. Huang. Sandswap: ultra efficient sandboxes for AI agents. CNCF AI TCG, Nov. 2026.
+
+[3] Sandswap documentation: How it works, including guest kernel hardening, Warden, sandvmm,
+host defenses, andSandFS overlay/flat capability modes.https://github.com/ChaoyiHuang/
+sandswap/tree/main/docs/how-it-works.
+
+[4] Sandswap Claude Code example, bare-metal section. https://github.com/ChaoyiHuang/
+sandswap/blob/main/examples/claude-code/README.md. Turn total 54.61s; LLM calls
+54.31s; exclusive tool wait 0.30s (0.5%); tool execution total 276.0ms across 6 sandbox
+calls; Sandswap-layer overhead 8.2ms total, mean 1.37ms per call; Python file </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>read/write
+1.1–1.3ms.
+
+[5] Sandswap bare-metal benchmark report. https://chaoyihuang.github.io/sandswap/
+benchmark/baremetal.html. Warm gateway P95 0.88–0.96ms; cold P95 1.99–2.19ms;
+CPU/NUMA pinning; swap-path latency and topology measurements.
+
+[6] Sandswap bare-metal load benchmark report.https://github.com/ChaoyiHuang/sandswap/
+blob/main/docs/benchmark/baremetal-load.md. Reuse capacity and agent-population tests.
+
+[7] A. Agache et al. Firecracker: lightweight virtualization for serverless applications. NSDI 2020.
+
+[8] Agent Substrate documentation.https://github.com/agent-substrate/substrate. Docu-
+ments resume overhead of&lt;500ms.
+
+[9] MiniMax-AI. OpenAgentCore performance documentation. https://github.com/
+MiniMax-AI/OpenAgentCore/blob/main/docs/performance.md. E2B resume overhead
+∼570ms.
+
+[10] Sandswap documentation: Isolation and swap—the four isolation layers (in-tinyVM Warden
++ </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +345,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>
@@ -98,7 +361,7 @@
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Provenance</p>
-            <ul><li>Metadata sources: arxiv, huggingface</li><li>Latest revision / source update: 2026-12-18</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-21 11:18:17</li><li>Last seen by Paper Scout: 2026-12-23 04:10:07</li></ul>
+            <ul><li>Metadata sources: arxiv, huggingface</li><li>Latest revision / source update: 2026-12-18</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-21 11:18:17</li><li>Last seen by Paper Scout: 2026-12-24 05:40:15</li></ul>
             <ul><li>arXiv: 2612.29884</li><li>arXiv IDs: 2612.29884</li><li>Hugging Face Daily Papers IDs: 2612.29884</li></ul>
           </section>
           <section class="detail-panel">

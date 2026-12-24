@@ -1,0 +1,585 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gated and Higher-Rank Delta Learning</title>
+  <meta name="description" content="Daily Paper Scout briefing for agentic memory, deep research agents, and memory mechanisms.">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <main class="page" id="main-content">
+
+        <header class="archive-hero paper-detail-hero">
+          <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
+          <h1>Gated and Higher-Rank Delta Learning</h1>
+          <p class="hero-copy">Steve Ta, Yifan Zhang, Shuzhen Li, Jianyi Zhang, Hossein Valavi</p>
+          <div class="paper-detail-actions">
+            <a class="paper-link" href="https://arxiv.org/abs/2612.38228">Open paper</a>
+            <a class="paper-detail-link" href="gated-and-higher-rank-delta-learning-4112056d.json">Download paper JSON</a>
+          </div>
+        </header>
+        <section class="paper-detail-layout">
+          <section class="detail-panel">
+            <p class="section-kicker">Authors</p>
+            <p>Steve Ta, Yifan Zhang, Shuzhen Li, Jianyi Zhang, Hossein Valavi</p>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Publication/date metadata</p>
+            <dl class="detail-metadata">
+              <div><dt>Display date</dt><dd>Published 2026-12-23</dd></div>
+              <div><dt>Publication date</dt><dd>2026-12-23</dd></div>
+              <div><dt>Publication year</dt><dd>2026</dd></div>
+              <div><dt>Publication date source</dt><dd>huggingface</dd></div>
+              <div><dt>Publication date precision</dt><dd>day</dd></div>
+              <div><dt>Publication date confidence</dt><dd>medium</dd></div>
+            </dl>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Sources</p>
+            <ul><li>Hugging Face Daily Papers</li><li>arXiv</li></ul>
+            <p class="muted">No alternate source links recorded.</p>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Why included</p>
+            <p>Research topics: Continual learning, LLM training and reasoning</p>
+          </section>
+
+          <section class="detail-panel wide">
+            <p class="section-kicker">Abstract / summary</p>
+            <p>Deep Delta Learning (DDL) corrects one key-value prediction per sublayer, leaving the residual state unchanged in directions orthogonal to the key. We derive two extensions from a common weighted ridge regression objective. In Gated Delta Learning (GDL), a ridge penalty scales the entire incoming state by γ_l=1-η_lλ...</p>
+          </section>
+          <section class="detail-panel wide quality-detail-panel">
+      <h2>Passed AI screen</h2>
+      <p>The manuscript presents a principled, thoroughly evaluated extension of residual delta updates with complete architectural specifications, reproducible kernel algorithms, clean mathematical foundations, and sober empirical reporting.</p>
+      <p>The authors transparently report that the leading singular component dominates 95.8–98.7% of correction energy, that higher-rank windows do not uniformly dominate rank-1 variants across all memory/tracking tasks, and that depth-skipping diagnostics measure intra-checkpoint sensitivity rather than across independently retrained models.</p>
+      <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
+      <details><summary>Quality evidence and provenance</summary>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-24T06:04:54.146177+00:00.</p>
+        <p>Coverage: 125301 of 125301 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Deep Delta Learning (DDL) corrects one key–value prediction per sublayer, leaving the residual
+state unchanged in directions orthogonal to the key. We derive two extensions from a common
+weighted ridge regression objective. In Gated Delta Learning (GDL), a ridge penalty scales the
+entire incoming state byγl = 1−η lλl. DDL-2 jointly corrects ther most recent predictions with
+an update of rank at mostr. GDL-2 combines both extensions. For the resulting update, we derive
+a descent condition and the spectrum of the homogeneous operator. At a fixed pretraining budget,
+GDL-2 achieves the lowest LAMBADA perplexity when its learned window weights initially favor
+the current key. Initializing those weights equally gives the highest mean accuracy on BABILong
+QA1–QA5 with distractors. Rank-1 GDL leads on MQAR and StateBench. The trained models rely
+on directions that carry little energy. Across </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>A residual connection lets each layer write to a state that later layers can read (He et al., 2016a).
+Even a small component of a write may affect what those layers compute before the write fades.
+Deep Delta Learning (DDL) (Zhang et al., 2026a) reads a value from a matrix using a key and writes
+the prediction error back along that key. This rule adapts the associative memory used in fast-weight
+sequence models (Schlag et al., 2021; Yang et al., 2024a,b) to the sequence of layers in a network.
+DDL penalizes the squared prediction error on the current key–value pair (Section 2). If two
+successive keys are orthogonal, the second layer leaves the first prediction intact, even if it has become
+obsolete. If the keys overlap, correcting the second prediction can disturb the first without incurring
+any penalty on the earlier key.
+We change this objective in two ways. Gated Delta Learning (GDL, </blockquote></details></li><li><strong>Contribution clarity — pages 1–2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Section 3) adds a ridge penalty
+on the state. A gradient step then multiplies the state byγl = 1−η lλl before adding the correction,
+so the layer can attenuate even the components orthogonal to its key. Higher-rank DDL (DDL-2,
+Section 4) recomputes the prediction errors on ther most recent pairs and corrects them jointly.
+GDL-2 combines the gate and the window (Figure 1).
+1
+arXiv:2612.38228v1  [cs.LG]  23 Dec 2026
+Xl
++
+Xl+1
+Read
+k⊤l Xl
+Compare
+v⊤l −k ⊤l Xl
+Write
+ηlkl
+(︁
+v⊤l −k ⊤l Xl)︁
+carry
+γlXl
+kl
+vl
+ηl
+(a)One key (DDL, GDL).With a unit-norm key,βl = 1
+replaces the selected readout in DDL.
+Xl
++
+Xl+1
+Read
+K⊤l Xl
+Compare
+Vl −K ⊤l Xl
+Weighted write
+ηlKlΠl
+(︁
+Vl −K ⊤l Xl)︁
+carry
+γlXl
+Kl
+Vl
+Πl
+(b)A window of keys (DDL-2, GDL-2).The correctionUl
+combines up torerrors (Eq. (4.5)).
+Xl B×T×d×d v
+Xl+1 B×T×d×d v
+Compress
+Xl ↦→x inl ∈R d
+Process
+Fl
+(︁
+RMSNorm(xinl ))︁
+Rewrite
+Xl+1 =X l +β </blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>GDL is rank-1 DDL with a ridge penalty on the state; Section 5 derives it as a gradient step on the
+penalized objective. For a layer stateXl ∈R d×dv, key kl ∈R d, target vl ∈R dv, and ridge coefficient
+λl ≥0, define
+ηl := βl∥kl∥22 +λ l +ε , γ l := 1−η lλl, β l ∈(0,2).
+The GDL update is
+Xl+1 =γ lXl +η lkl
+(︁
+v⊤l −k ⊤l Xl)︁.(3.1)
+Equivalently,
+Xl+1 =
+(︁
+γlId −η lklk⊤l )︁Xl +η lklv⊤l .
+4
+The coefficientγl controls global retention, while the rank-1 correction erases the current prediction
+k⊤l Xl and writes the targetv⊤l . A positive carry gate additionally requiresηlλl ≤1−ε γ, a constraint
+separate from the descent condition in Section 5.
+Whenλ l = 0, we haveγl = 1, and Eq. (3.1) reduces to the rank-1 DDL update.</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Index attention and MLP updates consecutively byl= 0,1, . . .. For each token, updatel uses the
+most recentsl pairs, including its own (Figure 1d). The window sizer caps the number of available
+pairs,
+sl := min{r, l+ 1},I l :={l−s l + 1, . . . , l}.
+Following the causal windows in FALCON-3 (Zhang et al., 2026b), we collect keys as columns and
+values as rows,
+Kl =
+[︁
+kl−sl+1,k l−sl+2, . . . ,kl
+]︁
+∈R d×sl,V l =
+⎡
+⎢⎢⎢⎣
+v⊤l−sl+1
+v⊤l−sl+2
+...
+v⊤l
+⎤
+⎥⎥⎥⎦ ∈R sl×dv .
+The direct higher-rank analogue of GDL is one gradient step of sizeηl on the causal windowed ridge
+objective
+L(r)l (X) = 12sl ∥K⊤l X−V l∥2F + λl2 ∥X∥2F ,(4.1)
+which gives
+Xl+1 =γ lXl + ηlsl Kl(Vl −K ⊤l Xl), γ l := 1−η lλl.(4.2)
+With one pair, Eq. (4.2) reduces to GDL. Settingλl = 0as well recovers the original DDL update.</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The uniform average in Eq.(4.1) can be replaced by learned causal nonnegative weightsπl,i ≥0 ,
+i∈ Il, that sum to one. Collect them, in the same ordering asKl and Vl, in the diagonal matrix
+Πl := Diag
+(︁
+πl,l−sl+1, . . . , πl,l
+)︁
+∈R sl×sl. By default,πl is a learned simplex vector, independent of
+the current activations, keys, values, and state; we parameterize it as a softmax over trainable logits.
+The weighted causal ridge objective is
+L(r,π)l (X) = 12 ∑︂i∈Il πl,i∥X⊤ki −v i∥22 + λl2 ∥X∥2F ,(4.3)
+and one gradient step with step sizeηl, taken withΠl held fixed, gives
+Xl+1 =γ lXl +η lKlΠl
+(︁
+Vl −K ⊤l Xl)︁, γ l := 1−η lλl.(4.4)
+Uniform initialization (UniformInit) assigns each pair weight1/sl and recovers Eq.(4.2). Current-
+layer initialization (CLI) concentrates the weight on the newest pair. In the one-hot limit,πl,l = 1,
+5</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Each update above is one gradient step on a local ridge objective. We state the results for the weighted
+update in Eq.(4.4). The unweighted update is the caseΠl =s −1l Isl, and GDL is the casesl = 1.
+Appendix B.3 gives the proofs, with each special case written out.
+Proposition 5.1(Gradient step and descent).Fix a layerl and holdΠl fixed. The update in Eq.(4.4)
+is exactly one gradient step of sizeηl onL (r,π)l , which is smooth with constant
+L(r,π)l =∥K lΠ1/2l ∥22 +λ l.
+LetX +l denote the post-update state. Ifηl ∈(0,2/L (r,π)l ), then
+L(r,π)l (X+l )≤ L(r,π)l (Xl)− ηl(2−η lL(r,π)l )2 ∥∇XL(r,π)l (Xl)∥2F .
+The normalized choiceηl =β l/(∥KlΠ1/2l ∥22 +λ l +ε) with βl ∈(0,2) is a valid descent step whenever
+L(r,π)l &gt;0 . For the unweighted update the constant isL(r)l =∥K l∥22/sl +λ l, and for GDL it is
+L(1)l =∥k l∥22 +λ l.
+Proposition 5.2(Spectrum of the homogeneous operator).Letτ1, . . . , </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>τ˜︁ql be the nonzero singular
+values ofKlΠ1/2l , where˜︁ql = rank(KlΠ1/2l ). The homogeneous operator in Eq. (4.4),
+M(r,π)l = (1−η lλl)Id −η lKlΠlK⊤l ,
+has eigenvalues1−η l
+(︂
+λl +τ 2j
+)︂
+, j= 1, . . . ,˜︁ql, onrange(KlΠ1/2l ) and 1−η lλl on null(︁(KlΠ1/2l )⊤)︁.
+For the unweighted update,τ 2j =σ 2j /sl, whereσj are the nonzero singular values ofKl. For GDL,
+the eigenvalues areγl −η l∥kl∥22 onspan(k l)andγ l onk ⊥l .
+The implementation in Eq.(F.1)uses the normalized keyˆ︁kl and the effective penaltyλeff,l. It
+clips ηlλeff,l to [0,1−ε γ] to keep the carry positive. When clipping is inactive, the update is exactly
+the gradient step above with these substitutions.
+6</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Language-model pretraining.We train models with 353M–358M parameters for 100,000 steps
+on FineWeb-Edu, using sequence length 1,024 and a global batch of 480 sequences (approximately
+49.2B training tokens). All runs usewidth-muP. The Transformer baseline uses multi-head attention
+with RoPE. We compare against HyperConnections, mHC, Attention Residual, and Linear Depth
+Memory (LDM) (González-Martínez et al., 2026), as well as rank-1 DDL, GDL, and the causal-window
+updates DDL-2 and GDL-2. The language benchmarks include five windowed models (Table 5) with
+r= 4 and dv = 4. The depth diagnostics cover four of them, excluding DDL-2-UniformInit. Table 17
+gives the reference backbones. Appendix H compares parameter counts for fixed and learned weights.
+Language modeling and downstream tasks.We report perplexity per token on FineWeb-Edu at
+step 100,000 (Lozhkov et al., 2024), per </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Language modeling.GDL-2-CLI reduces LAMBADA perplexity from 24.29 for Pre-LN to 16.81
+and raises final-word accuracy from 39.96% to 44.67% (Table 1). The best checkpoint varies across
+corpora. GDL-TC-EC has the lowest WikiText-2 perplexity (22.87), and Attention Residual (Full) has
+the lowest FineWeb-Edu perplexity (12.93). At equal parameter count, DDL-2-Fixed improves on
+DDL-CC-EC on LAMBADA (18.25 vs. 19.02) but trails it on FineWeb-Edu (13.14 vs. 13.06).
+Downstream accuracy.Across ten tasks, DDL-2-CLI has the highest mean zero-shot accuracy
+(54.56% compared with 52.86% for Pre-LN). GDL-TC-EC leads in the one-shot setting (55.58%
+compared with 53.45%). Excluding the dv = 1 ablation, the DDL variants span less than one
+percentage point in each setting. Tables 6 and 7 report individual tasks.
+Table 1Language modeling at a matched≈49.2B-token budget. All columns are perplexity (lower is </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>better);
+the second header row gives the unit each column is normalized by. Bold is best and underline is second-best,
+across the full checkpoint set; a second-best checkpoint that is not shown is left unmarked.
+Perplexity↓
+ModelWikiText-2 FineWeb LAMBADA Dolma Subreddits ArXiv GitHub
+normalized per word token final word token token token token
+Pre-LN 27.50 13.60 24.29 23.15 57.45 29.61 11.11
+HyperConnections 26.79 13.04 19.53 32.36 154.83 27.90 11.20
+mHC 23.83 13.12 18.71 19.00 43.0623.118.38
+Attention Residual (Full) 23.2612.9320.16 18.86 43.42 23.54 8.58
+Attention Residual (Block=8) 23.79 13.38 24.76 18.09 37.01 24.24 9.04
+Linear Depth Memory 25.71 12.97 17.32 28.37 113.16 27.28 10.34
+Rank-1 DDL and GDL
+DDL-CC 23.66 13.14 18.50 18.54 42.00 24.89 8.70
+DDL-CC-EC 23.82 13.06 19.02 19.59 46.46 25.16 9.02
+DDL-TC-EC 22.88 13.04 17.80 18.1336.6325.84 9.33
+GDL-CC 23.38 13.13 18.35 18.36 </blockquote></details></li><li><strong>Contribution clarity — pages 8–9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Associative recall and extraction.GDL-2-UniformInit recalls 75.00% of the rare bigrams in AR-hit
+and 69.26% of those separated by 65–1,024 tokens. It also leads on FDA extraction and on BABILong
+without distractors (Table 2). When a prompt requires several answers, the strongest configuration
+8
+changes. Rank-1 GDL-CC leads on MQAR (22.57%) and RULER multi-value retrieval (80.65%), and
+mHC leads on RULER multi-query retrieval (74.80%).
+Table 2Associative memory, extraction, and retrieval at or within the 1,024-token training context (accuracy,
+%). Higher is better. Bold is best and underline is second-best across the full checkpoint set; a second-best
+checkpoint that is not shown is left unmarked.
+Associative recall Extraction / tracking RULER
+ModelMQAR AR-hit Lag≥65 FDA QA1–5 MQ MV
+Pre-LN 10.83 71.05 65.63 8.98 46.36 38.20 52.55
+HyperConnections 10.30 72.11 66.65 10.80 42.27 71.20 </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Appendix C.
+Evidence retrieval and state tracking.With 1K distractor tokens, GDL-2-UniformInit raises mean
+BABILong accuracy from 33.48% for Pre-LN to 50.94% (Table 3). It leads on QA1, QA2, and QA4.
+GDL-2-CLI leads on QA3 and Attention Residual (Full) on QA5. On StateBench, which requires
+tracking changes to variables, the two highest scores come from rank-1 models. GDL-TC-EC reaches
+56.58% and DDL-TC-EC reaches 53.09%, compared with 41.07% for Pre-LN.
+Retrieval beyond the pretraining context.At 4K tokens, DDL-TC averages 15.53% on the three
+S-NIAH tasks, compared with 3.87% for Linear Depth Memory and 0.00% for Pre-LN and mHC. At
+8K, GDL-TC-EC leads with 6.87%, followed by DDL-TC and DDL-TC-EC at 6.80% each (Tables 10
+and 11).</blockquote></details></li><li><strong>Contribution clarity — pages 9–10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>One key leads early on addition.We train on 1–32 digits per operand and test on 33, averaging
+over five seeds. At 5,000 steps, DDL-CC-EC leads all nine configurations on exact match (93.95%)
+and token accuracy (99.82%). At 10,000 steps, two-key GDL-2-Fixed leads on both (91.54% and
+99.72%). Its exact match beats DDL-CC-EC by 4.77 points on average, with wins on three of five
+seeds.
+One-key controls.GDL-2-Fixed weights all active pairs equally and GDL-2-CLI learns the weights.
+With r= 1 the only weight is one in either case. GDL-CC-EC and GDL (window) implement the same
+9
+Table 3BABILong evidence retrieval and StateBench state tracking at the 1,024-token evaluation setting
+(accuracy, %). Higher is better. BABILong (1K) inserts distractor text around relevant facts; StateBench
+aggregates four classes of variable-update problems.
+BABILong (1K) StateBench
+Model QA1 QA2 QA3 QA4 QA5 </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Aggregate
+Pre-LN 37.10 25.23 27.38 24.12 53.56 41.07
+HyperConnections 41.30 23.82 32.37 47.65 61.38 47.89
+mHC 46.50 30.23 35.96 44.14 72.62 44.52
+Attention Residual (Full) 33.20 27.83 40.49 44.6472.8249.06
+Attention Residual (Block=8) 31.60 25.13 34.11 42.84 51.96 35.86
+Linear Depth Memory 22.80 27.83 37.94 48.75 72.72 43.46
+Rank-1 DDL and GDL
+DDL-TC-EC 45.60 28.83 32.60 40.84 70.71 53.09
+DDL-CC-EC 38.90 26.33 40.14 42.54 57.57 49.73
+GDL-TC-EC 46.80 31.63 47.80 38.24 71.7256.58
+Higher-rank DDL-2 and GDL-2
+DDL-2-CLI 46.90 31.23 32.02 45.15 67.40 47.92
+GDL-2-CLI 43.90 27.9349.6546.35 66.90 47.27
+GDL-2-UniformInit50.40 36.6441.8854.3571.41 45.52
+BABILong (1K) uses two-shot greedy generation with case-insensitive substring answer matching. Examples that exceed 1,024 tokens
+after reserving 32 answer tokens are excluded, leaving approximately 860–1,000 examples per task. The StateBench </blockquote></details></li><li><strong>Contribution clarity — pages 11–12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Throughput at 2,048 tokens.On one NVIDIA H200, Pre-LN is fastest in all four phases (Figure 4).
+One-key DDL-CC-EC reaches 80% of its training rate, 92% of its prefill rate and 68% of its warm
+decoding rate. Four-key GDL-2-CLI reaches 76%, 82% and 63%, respectively. It trains at 135.8K
+tokens/s and decodes at 779 tokens/s once warm, compared with 101.6K and 354 for Linear Depth
+Memory. Peak training memory is 31.1, 39.5 and 23.0 GiB for GDL-2-CLI, Linear Depth Memory and
+Pre-LN, respectively (Table 19).
+11
+Training
+Compiled, batch 8
+Pre-LN 174.6Ktok/s
+0 .25 .5 .75 1
+Prefill
+Eager, batch 16
+Pre-LN 517.8Ktok/s
+0 .25 .5 .75 1
+Early decode
+Batch 16
+Pre-LN 579tok/s
+0 .25 .5 .75 1
+Warm decode
+Batch 16
+Pre-LN 1,233 tok/s
+0 .25 .5 .75 1
+Pre-LN 1.00 1.00 1.00 1.00
+AttnRes (Full) 0.59 0.70 0.71 0.52
+AttnRes (Block=8) 0.81 0.88 0.76 0.57
+mHC 0.63 0.64 0.79 0.60
+HyperConnections 0.73 0.76 0.80 </blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>0
+12
+23
+Pre-LN
+ HyperConnections
+ mHC
+ DDL-CC-EC
+ GDL-CC-EC
+0 12 23
+0
+12
+23
+Linear Depth Memory
+0 12 23
+AttnRes (Full)
+0 12 23
+AttnRes (Block=8)
+0 12 23
+DDL-2-CLI
+0 12 23
+GDL-2-CLI
+10−5 0.001 0.1 0.3 1 3 10 200
+0
+12
+23
+Pre-LN
+ HyperConnections
+ mHC
+ DDL-CC-EC
+ GDL-CC-EC
+0 12 23
+0
+12
+23
+Linear Depth Memory
+0 12 23
+AttnRes (Full)
+0 12 23
+AttnRes (Block=8)
+0 12 23
+DDL-2-CLI
+0 12 23
+GDL-2-CLI
+0.02 0.1 0.5 1 5 40
+A   Residual write strength  Rij
+Source layer
+Destination layer
+B   Skip responseSkipped layer
+Destination layer
+Figure 6A weaker write can still affect later updates.Rows give sourcesi and columns destinationsj.
+(A) Contribution atj relative to the first downstream read. (B) Fractional change in the update atj when
+skippingi. Each panel shares a log scale across models. Gray marksj≤i.
+Gating shortens the lifetime of a write.Six layers after a write, gating reduces its retention </blockquote></details></li><li><strong>Contribution clarity — pages 13–14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>in
+all 60 comparisons across five model pairs and 12 source layers (Figure 6A). Median retention falls
+from 85.6–91.5% to 46.9–61.2%. The gated model starts with a larger write in 49 comparisons and
+contributes less six layers later in only 33.
+Laterupdatesremainsensitivetothesource.We skip the source layer (Figure 6B) and recompute
+later updates (Wang et al., 2026). From DDL-2-CLI to GDL-2-CLI, six-layer retention drops from
+87.4% to 46.9%, yet the median change in the later update rises from 48.0% to 51.5% of its original
+norm (Table 21). Intervening layers can carry its influence forward.
+13
+0 1 2 3 4 5
+Share of correction energy (%)
+DDL-2-Fixed
+DDL-2-CLI
+GDL-2-UniformInit
+GDL-2-CLI
+3.82%
+2.03%
+4.16%
+1.28%
+A   Energy beyond rank 1
+2nd direction 3rd + 4th
+0.0 0.2 0.4 0.6 0.8
+Change in NLL (nats/token)
++0.151
++0.148
++0.065
++0.066
++0.338
++0.456
++0.035
++0.036
+B   Loss after projecting all </blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Rank-1 projection.Each of 24 layers updates the residual state after attention and after the MLP,
+giving 24×2 = 48 corrections per token. At each site we use all available pairs to computeUl, keep
+its leading singular componentU[1]l and add it to the usual carryγlXl. This gives the closest rank-1
+approximation to that correction. The next sublayer reads the modified state. All model weights stay
+fixed.
+Norm-matched projection.Removing directions also shrinks the correction. To separate these
+effects, a second pass rescales the retained component at each token and sublayer to match the
+original Frobenius norm,
+ˆ︁U[1]l = ∥Ul∥F
+∥U[1]l ∥F U[1]l .
+Energybeyondtheleadingdirection.Foranonzerocorrectionwithsingularvalues σ1 ≥ · · · ≥σdv,
+the fraction of squared Frobenius norm lost in the projection is
+E&gt;1(Ul) =
+∑︁dv
+i=2 σ2i∑︁dv
+i=1 σ2i .(6.1)
+On average, one direction captures 95.8–98.7% of the </blockquote></details></li><li><strong>Contribution clarity — pages 14–15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>energy across the four models (Figure 7A).
+The second accounts for 92.6–98.8% of the mean remainder. Together the first two capture at least
+99.69% in each model.
+Effect on next-token loss.Both tests raise loss on all 16 windows for each model. Restoring the
+norm changes the penalty from 0.151 to 0.148 nats per token for DDL-2-Fixed and from 0.338 to
+0.456 for GDL-2-UniformInit. Shrinkage alone cannot explain these losses.
+The first MLP isolates the second direction.With just two keys available, projecting the first MLP
+removes only the second component. In GDL-2-UniformInit, the median share of energy removed is
+14
+0
+25
+50
+75
+100Attention (%)
+A   Weight on the current key
+0
+10
+20
+30
+B   Median energy beyond rank 1
+1 4 8 12 16 20 24
+Transformer layer
+0
+25
+50
+75
+100MLP (%)
+1 4 8 12 16 20 24
+Transformer layer
+0
+10
+20
+30
+DDL-2-Fixed DDL-2-CLI GDL-2-UniformInit GDL-2-CLI
+Figure 8Current-key </blockquote></details></li><li><strong>Contribution clarity — page 16</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>GDL and DDL-2 follow from a common regression objective. The gate controls how much of the
+incoming state a layer retains. A window ofr keys lets the layer revise earlier predictions at fixed
+state width.
+The leading singular component captured nearly all the correction energy on average. Keeping
+only that component raised next-token loss in every windowed model we tested, even after norm
+matching. Gating reduced write retention without a comparable reduction in later layers&#x27; sensitivity
+to skipping the source layer.
+A direction&#x27;s share of correction energy can therefore understate its importance for prediction. A
+write&#x27;s influence may also outlast its direct contribution if intervening layers incorporate what they
+read into their own updates.</blockquote></details></li><li><strong>Contribution clarity — page 25</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Throughout,⟨A,B⟩= tr(A ⊤B)is the Frobenius inner product, andΠl is held fixed.
+Proof of Proposition 5.1.Write Hl :=K lΠlK⊤l +λ lId. The objectiveL(r,π)l is quadratic inX, with
+gradient D(X) :=∇ XL(r,π)l (X) =K lΠl(K⊤l X−V l) +λ lX, and Hl is its Hessian acting on each
+value coordinate, that is, on each column ofX.
+Gradient step.A step of sizeηl fromX l gives
+X+l :=X l −η lD(Xl) = (1−η lλl)Xl +η lKlΠl(︁Vl −K ⊤l Xl)︁,
+which is Eq. (4.4) withγl = 1−η lλl.
+Smoothness.The matrix Hl is symmetric positive semidefinite, and its largest eigenvalue is
+λmax(KlΠlK⊤l ) +λ l =∥K lΠ1/2l ∥22 +λ l =L (r,π)l . Since D(X)−D(Y) =H l(X−Y) , the gradient is
+L(r,π)l -Lipschitz in the Frobenius norm.
+Descent.Because the objective is quadratic, its second-order expansion aroundXl is exact. With
+D=D(X l),
+L(r,π)l (X+l ) =L (r,π)l (Xl)−η l∥D∥2F + η2l2 ⟨D,H lD⟩,
+and⟨D,H lD⟩ ≤L(r,π)l ∥D∥2F. Hence
+L(r,π)l (X+l )≤ </blockquote></details></li><li><strong>Contribution clarity — pages 25–26</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>L(r,π)l (Xl)− ηl(2−η lL(r,π)l )2 ∥∇XL(r,π)l (Xl)∥2F ,(B.1)
+25
+and the coefficient of the squared gradient norm is positive exactly whenηl ∈(0,2/L (r,π)l ).
+Normalized step.Let ηl =β l/(∥KlΠ1/2l ∥22 +λ l +ε) with βl ∈(0,2) and ε≥0 . If L(r,π)l &gt;0 , then
+0&lt; ηl ≤β l/L(r,π)l &lt;2/L (r,π)l , so the step is a valid descent step. IfL(r,π)l = 0, thenKlΠ1/2l = 0 and
+λl = 0, so the gradient term vanishes.
+Unweighted case.For Πl =s −1l Isl the objective isL(r)l in Eq.(4.1), the update is Eq.(4.2), the
+Hessian acting on each value coordinate is1sl KlK⊤l +λ lId, andL(r)l = 1sl ∥Kl∥22 +λ l. Ifηl ∈(0,2/L (r)l ),then
+L(r)l (X+l )≤ L(r)l (Xl)− ηl(2−η lL(r)l )2 ∥∇XL(r)l (Xl)∥2F ,(B.2)
+and the normalized choiceηl =β l/(∥Kl∥22/sl +λ l +ε) with βl ∈(0,2) is a valid descent step whenever
+L(r)l &gt;0.
+GDL.For sl = 1 we haveKl =k l, Vl =v ⊤l , and Πl = [1], so the objective is the rank-1 local
+objective
+L(1)l (X) = </blockquote></details></li><li><strong>Contribution clarity — page 26</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>12 ∥X⊤kl −v l∥22 + λl2 ∥X∥2F ,(B.3)
+with gradientkl(X⊤kl −v l)⊤ +λ lX and smoothness constantL(1)l =∥k l∥22 +λ l. The gradient step
+isX +l = (1−η lλl)Xl +η lkl(v⊤l −k ⊤l Xl), which is exactly Eq. (3.1). Ifηl ∈(0,2/L (1)l ), then
+L(1)l (X+l )≤ L(1)l (Xl)− ηl(2−η lL(1)l )2 ∥∇XL(1)l (Xl)∥2F .(B.4)
+With ηl =β l/(∥kl∥22 +λ l +ε) and βl ∈(0,2) , this descent condition holds wheneverL(1)l &gt;0 . For
+ε= 0, the decrease in Eq. (B.4) isβl(2−βl)
+2L(1)l ∥∇XL(1)l (Xl)∥2F.
+Proof of Proposition 5.2.Let KlΠ1/2l = ∑︁˜︁qlj=1 τj ujw⊤j be a compact singular value decomposition,
+with orthonormalu1, . . . ,u˜︁ql ∈R d. Then
+KlΠlK⊤l = (︁KlΠ1/2l )︁(︁KlΠ1/2l )︁⊤ = ˜︁ql∑︂
+j=1
+τ 2j uju⊤j .
+So KlΠlK⊤l uj =τ 2j uj, andKlΠlK⊤l x= 0 for everyx∈null (︁(KlΠ1/2l )⊤)︁, which is the orthogonal
+complement ofrange(KlΠ1/2l ) = span{uj}. These two subspaces spanRd. The operatorM(r,π)l =
+(1−η lλl)Id −η lKlΠlK⊤l therefore has the </blockquote></details></li><li><strong>Contribution clarity — pages 26–27</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>same eigenvectors, with eigenvalues1−η l(λl +τ 2j ),
+j= 1, . . . ,˜︁ql, onrange(K lΠ1/2l )and1−η lλl onnull (︁(KlΠ1/2l )⊤)︁.
+Unweighted case.Let σ1, . . . , σql be the nonzero singular values ofKl, whereql = rank(Kl). For
+Πl =s −1l Isl we haveKlΠ1/2l =s −1/2l Kl, soτ 2j =σ 2j /sl. The homogeneous operator in Eq.(4.2) is
+M(r)l = (1−η lλl)Id − ηlsl KlK⊤l , with eigenvalues1−η l(︁λl +σ 2j /sl)︁, j= 1, . . . , ql, onrange(Kl) and
+1−η lλl onnull(K ⊤l ).
+GDL.For sl = 1 and kl ̸= 0, the only nonzero singular value isτ1 =∥k l∥2, which gives the
+eigenvalue 1−η l(λl +∥k l∥22) =γ l −η l∥kl∥22 on span(kl) and γl on k⊥l . Under the rank-1 current-layer
+initialization Π(0)l =e sle⊤sl, we haveKlΠ(0)l K⊤l =k lk⊤l , so the weighted spectrum initially reduces
+to this rank-1 GDL spectrum.
+26
+Sharpness of the correction rank bound.Fix sl and let m= min{d, d v, sl}. Choose the first
+m keys to be distinct </blockquote></details></li><li><strong>Contribution clarity — pages 50–51</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>worse predictions.
+50
+Table 23Correction energy and loss under joint projection. Median and mean summarizeE&gt;1 per correction.
+Pooled divides total discarded energy by total energy. Top two averagesp1 +p 2 per correction. Rank 1 keeps
+only the leading direction of each correction. Norm-matched rescales that direction to the original Frobenius
+norm (Eq. (I.7)). NLL and changes in NLL are in nats per predicted token.
+Outside rank 1 (%) Top two∆NLL, all sites
+Model NLL Median Mean Pooled (%) Rank 1 Norm-matched
+DDL-CC-EC 2.69292 0.000 0.000 0.000 100.000 — —
+GDL-CC-EC 2.69329 0.000 0.000 0.000 100.000 — —
+DDL-2-Fixed 2.70624 0.941 3.818 2.665 99.752+0.15095 +0.14839
+DDL-2-CLI 2.67982 0.024 2.026 1.264 99.976+0.06500 +0.06555
+GDL-2-UniformInit 2.69716 1.451 4.155 2.318 99.694+0.33847 +0.45568
+GDL-2-CLI 2.69464 0.131 1.282 0.422 99.969+0.03513 +0.03582
+The first two models are native rank-1 </blockquote></details></li></ul>
+      </details>
+      <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
+    </section>
+          <section class="detail-panel wide structured-card-panel">
+            <p class="section-kicker">Structured research card</p>
+            <dl class="detail-metadata structured-card-fields">
+            <div>
+              <dt>Research categories</dt>
+              <dd>Continual learning, LLM training and reasoning</dd>
+              <dd class="structured-provenance">Provenance: topic classifier</dd>
+            </div>
+
+            <div>
+              <dt>Research relevance</dt>
+              <dd>Research topics: Continual learning, LLM training and reasoning</dd>
+              <dd class="structured-provenance">Confidence: medium · Provenance: rule</dd>
+            </div>
+
+            <div>
+              <dt>Limitations / uncertainty</dt>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
+              <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
+            </div>
+            </dl>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Review metadata</p>
+            <ul>
+              <li>Decision: Highly relevant</li>
+              <li>Internal screening score: 91/100</li>
+              <li>Screening category: Continual learning, LLM training and reasoning</li>
+              <li>Tags: Continual learning, LLM training and reasoning</li>
+            </ul>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Provenance</p>
+            <ul><li>Metadata sources: huggingface, arxiv</li><li>Latest revision / source update: unknown</li><li>Publication date source: huggingface</li><li>Publication date precision: day</li><li>Publication date confidence: medium</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-24 05:40:15</li><li>Last seen by Paper Scout: 2026-12-24 05:40:15</li></ul>
+            <ul><li>arXiv: 2612.38228</li><li>Hugging Face Daily Papers IDs: 2612.38228</li><li>arXiv IDs: 2612.38228</li></ul>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Exports</p>
+            <p><a href="gated-and-higher-rank-delta-learning-4112056d.json">Download paper JSON</a></p>
+            <details class="paper-more">
+              <summary>Citation text</summary>
+              <p>Gated and Higher-Rank Delta Learning. Steve Ta, Yifan Zhang, Shuzhen Li, Jianyi Zhang, Hossein Valavi. 2026-12-23. https://arxiv.org/abs/2612.38228</p>
+            </details>
+          </section>
+        </section>
+
+  </main>
+</body>
+</html>

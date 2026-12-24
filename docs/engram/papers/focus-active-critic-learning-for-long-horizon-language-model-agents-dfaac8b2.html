@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../../index.html">Research feed</a> <a href="../../most-cited.html">Most cited</a> <a href="../../trending.html">Trending AI &amp; LLM</a> <a href="../../leaderboard.html">Popularity leaderboard</a> <a href="../../coverage.html">Coverage</a> <a href="../../archive.html">Archive</a> <a href="../../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Assessment unavailable · Retry deferred during cooldown</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>FOCUS: Active Critic Learning for Long-Horizon Language Model Agents</h1>
           <p class="hero-copy">Zhengping Jiang, William Jurayj, Liaoyaqi Wang, Chunsheng Zuo, Anqi Liu, Benjamin Van Durme</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,369 @@
             <p>Sparse outcome rewards make it difficult for long-horizon language-model agents to assign credit to earlier actions. Learned critics provide value estimates for intermediate states, but these estimates can be inaccurate, while estimating intermediate values with repetitive continuation samples from points within a t...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Assessment unavailable</h2>
-      <p>Scientific response or integrity validation failed; technical review pending.</p>
-      <p>No promotion; review candidates may remain pending indefinitely.</p>
+      <h2>Passed AI screen</h2>
+      <p>The paper presents a well-motivated algorithmic contribution with clear mathematical modeling, detailed experimental procedures, solid matched-budget baselines, and consistent empirical gains across multiple domains.</p>
+      <p>The work evaluates up to Qwen3.5-27B scale and primarily relies on compaction-induced segment boundaries, leaving exploration of alternate state segmentation schemes and more sophisticated uncertainty modeling to future work.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: full_text.</p>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
         <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
-        <p>Assessed: 2026-12-23T04:50:48.285886+00:00.</p>
+        <p>Assessed: 2026-12-24T06:13:03.789952+00:00.</p>
         <p>Coverage: 97617 of 97617 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
-        <ul></ul>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Sparse outcome rewards make it difficult for long-horizon language-model agents
+to assign credit to earlier actions. Learned critics provide value estimates for in-
+termediate states, but these estimates can be inaccurate, while estimating interme-
+diate values with repetitive continuation samples from points within a trajectory
+incurs substantial costs. To mitigate these issues, we introduce FOCUS, an RL
+method that uses selective branching to help the critic network learn its value es-
+timator. The rollout controller facilitates active learning for the critic by sampling
+continuations from states that are expected to most reduce the critic&#x27;s estimation
+error. These refined value estimates then score the segment between consecu-
+tive states with a TD(λ) advantage, while the sampled evidence supplies training
+targets for the critic. FOCUS supports long-horizon agentic reinforcement </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>learn-
+ing through a modular context-management interface that decouples context man-
+agement from rollout allocation. Our experiments show that using compaction-
+induced segment boundaries for value estimation and credit assignment, FOCUS
+outperforms GRPO and VinePPO with matched per-step generation budgets on
+legal reasoning, deep search, and code localization benchmarks, improving held-
+out accuracy at Qwen3.5-9B scale by 7.2 points over the strongest baseline on
+BrowseComp-Plus (55.4 vs. 48.2) and by 4.1 points on DeonticBench (56.5 vs.
+52.4).</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We first describe how collected continuations produce the learning signals for the critic and the
+policy. Section 2.3 describes how we allocate the rollout budget.
+States and rollout segments.For each promptx, we represent collected rollouts as a treeT x.
+A nonterminal node denotes a state from which the policy can resume with the same context and
+environment state; an edge contains the policy-generated continuation and environment transitions
+until the next state. We write¯cfor the context of a node (state), leaving its associated environment
+state implicit.
+A completed trajectory contains nonterminal nodes¯c0 =x,¯c1, . . . ,¯cM and a terminal node¯cM+1 ,
+connected by edgese i = (¯ci−1 →¯ci),i= 1, . . . , M+ 1.
+Refining state values.LetV π(¯c)denote the expected discounted return of a continuation from¯c
+under the collection policy. The criticV ϕ(¯c)predicts this value from the state&#x27;s </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>context. However,
+this prediction can have high variance. We refine its prediction using the outcome evidence from the
+n(¯c)continuationsch(¯c)that have been expanded from it, backed up one level as in TreeRPO (Yang
+et al., 2025):
+¯G(¯c) = 1n(¯c) X¯c′∈ch(¯c)R¯c→¯c′ +γ d¯c→¯c′ ˜V(¯c′), ˜V(¯c′) = 0if¯c′ is terminal, (1)
+where ˜V(¯c′)is the continuation&#x27;s own refined value (Eq. 2 below). We prefer this to a raw average
+of descendant outcomes (Li et al., 2026d) because the allocator chooses which nodes to expand, so
+the leaves beneath¯care no longer an on-policy draw from¯c; the continuation&#x27;s refined value carries
+its evidence back up instead, one level at a time. We combine the critic prediction and the recursive
+backup with a fixed pseudo-observation weightκ,
+˜V(¯c) = κ Vϕ(¯c) +n(¯c)¯G(¯c)κ+n(¯c) .(2)
+Forn(¯c) = 0, we set ˜V(¯c) =V ϕ(¯c)without evaluating ¯G; terminal values are zero. </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Asn(¯c)
+increases, the blend places more weight on the backed-up mean (Silver et al., 2016; Tesauro et al.,
+2010).
+Critic supervision and actor advantages.After collection and the final backup, we train the critic
+on the recursive target ¯Gat every non-terminal state:
+Lcritic(ϕ) =E
+h X
+¯c∈Tx:n(¯c)&gt;0
+
+Vϕ(¯c)− ¯G(¯c)2i.(3)
+The target is held fixed during training. This update transfers the collected continuation evidence
+into the critic used in subsequent training. Within the current iteration, the refined values ˜Vsupply
+the segment-level temporal-difference residual2
+ˆAi =δ i =R i +γ di ˜V(¯ci)− ˜V(¯ci−1).(4)
+We apply each edge&#x27;s detached advantage to its policy-generated task and context-management to-
+kens, denotedy ei, masking environment observations and conditioning text. Withπold the collection
+policy,ρ t the token-level importance ratio, andϵthe clipping threshold, the actor </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Branching continuations from candidate states supplies additional value evidence (Kazemnejad
+et al., 2025; Hou et al., 2025; Li et al., 2026d; Guo et al., 2025), but uniform allocation does not
+account for differences in critic error or the expected benefit of another sample. Given an explored
+treeT x and an additional rollout budgetB, FOCUS chooses which candidate node receives the next
+continuation. The aim is to acquire evidence where it is expected to reduce value estimation error
+the most (Roy &amp; McCallum, 2001; Mussmann et al., 2022).
+Outcome evidence for selection.While selection uses the same formula for mixing observed con-
+tinuation outcomes and critic predictions, it does not use the continuation-refined backups of its
+children as in Eq. 1. Specifically, letN(¯c)be the number of continuation outcomes and ¯Gobs(¯c)
+their mean. A completed continuation contributes one outcome at </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>its starting node and at each
+newly created node along that continuation. Later branching from a descendant does not add more
+observations to its strict ancestors. ThusN(¯c)counts observed continuation outcomes, whereas
+n(¯c)in Eq. 1 counts direct children.
+For binary continuation outcomes, the selection model uses a Beta prior of strengthκcentered on
+v=V ϕ(¯c). Its posterior mean and expected squared critic error are
+µobs = κv+N ¯Gobsκ+N , be2 = (v−µ obs)2 + µobs(1−µ obs)κ+N+ 1 .(6)
+Notice howµ obs is distinct from the continuation-refined training value ˜V. The predictive variance
+of the next outcome is cσ2 =µ obs(1−µ obs). In particular, we rely onµ obs to conduct the selection
+due to the observation outlined in Appendix D.
+Expected benefit of a continuation.We score the expected utility of a continuation using the
+marginal MSE reduction of value estimation error at that candidate </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>state. For critic squared errore 2
+and outcome varianceσ 2, the error of the blended estimate afterNoutcomes isMSE(N) = (κ 2e2 +
+N σ2)/(κ+N) 2. The acquisition score is its negative derivative with respect toN: differentiating
+withe 2 andσ 2 held fixed, then substituting the posterior estimates gives
+g(¯c) = 2κ2 be2 + (N−κ) cσ2
+(κ+N) 3 ,(7)
+whereN=N(¯c)counts completed continuation outcomes.
+Algorithm 1 first acquires rollout evidence (Section 2.3), then refines values bottom-up (Section 2.2).
+Each continuation completes before the next allocation decision. The eligible set isF={¯c∈ T x :
+¯cnonterminal and resumable, g(¯c)&gt;0}. The included CONTINUE(¯c, π)helper returns new nodes
+and connecting segments through termination. Sinceguses observed suffix statistics and fixed critic
+predictions, value refinement can follow collection. Appendix E gives the full training loop.
+Practical </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We compare GRPO, VinePPO, and FOCUS using Qwen3.5-9B on DeonticBench, BrowseComp-
+Plus, and LocBench, and additionally with Qwen3.5-27B (LoRA) on DeonticBench. Table 1 reports
+held-out accuracy alongside untrained reference models. All methods train for one epoch under a
+matched per-step generation budget with compaction on every rollout; protocol, optimization, and
+compute details are in Appendix A.
+Table 1: Evaluation results for FOCUS vs critic-free methods. Entries are accuracy (%) on the
+held-out split of each benchmark. DeonticBench Hard aggregates dataset-marked hard subsets from
+Airline, SARA-N, and SARA-B. Reference rows are untrained.∆is FOCUS minus GRPO in
+percentage points; subscripts and superscripts give the lower and upper endpoints of marginal 90%
+paired bootstrap CIs, respectively. For cost reasons, we only report DeonticBench at Qwen3.5-27B.
+Model Method DeonticBench </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>BrowseComp-Plus LocBenchAirline SARA-N SARA-B Hard Overall File@1 File@5
+Reference (no RL)
+gpt-oss-20b (medium) 2.7 8.0 76.8 14.1 33.7 18.6 54.0 57.5
+Nemotron 3 Nano 30B A3B 2.7 12.0 89.9 18.3 39.6 19.3 57.9 66.6
+Qwen3.5-9B 5.3 30.0 89.9 19.7 43.5 29.7 62.1 67.8
+Qwen3.5-27B 58.7 60.0 94.2 43.7 73.4 50.6 66.7 79.3
+Qwen3.5-9B
+GRPO 14.056.092.828.252.4 48.2 69.0 79.3
+VinePPO 10.0 50.0 92.0 23.9 49.4 46.6 71.3 75.9
+FOCUS 21.352.096.426.856.5 55.4 72.4 80.5
+∆vs. GRPO+7.3 +14.00+0.67 −4.0+8.00−16.00 +3.6+7.25+0.00 −1.4+5.63−8.45 +4.1+7.69+0.59 +7.2+12.05+2.41 +3.4+8.05−1.15 +1.2+5.75−3.45
+Qwen3.5-27B
+GRPO 60.7 60.0 94.243.774.3
+VinePPO62.758.0 94.2 36.6 74.9 outside the 27B study
+FOCUS 62.7 62.0 96.4 43.7 76.3
+∆vs. GRPO+2.0 +8.67−4.67 +2.0+10.00−6.00 +2.2+4.35+0.72 +0.0+7.04−7.04 +2.0+5.33−1.18
+At Qwen3.5-9B, FOCUS leads on DeonticBench overall in Table 1 (56.5 vs. 52.4 for GRPO and
+49.4 for </blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>VinePPO), reports the strongest BrowseComp-Plus held-out test result (55.4 vs. 48.2 for
+GRPO and 46.6 for VinePPO, using each method&#x27;s validation-selected checkpoint). On LocBench,
+FOCUS leads on both File@1 and File@5. FOCUS also leads across scale: Qwen3.5-27B with
+LoRA on DeonticBench still gains from FOCUS fine-tuning (76.3 overall vs. 74.3 and 74.9), but the
+6
+DeonticBench
+GRPO VinePPO FOCUS
+0 12 24 36 48 60 72
+Actor update
+30
+40
+50
+60
+70
+80
+Mean terminal reward (%)
+DeonticBench
+GRPO VinePPO FOCUS
+0 12 24 36 48 60 72
+Actor update
+40
+45
+50
+55
+60
+Accuracy (%)
+DeonticBench
+GRPO VinePPO FOCUS
+0 12 24 36 48 60 72
+Actor update
+20
+25
+30
+35
+Mean tool calls
+(a) DeonticBench.
+BrowseComp-Plus
+GRPO VinePPO FOCUS
+0 12 24 36 48 60 72 84
+Actor update
+20
+40
+60
+80
+Mean terminal reward (%)
+BrowseComp-Plus
+GRPO VinePPO FOCUS
+0 12 24 36 48 60 72 84
+Actor update
+40
+45
+50
+55
+Accuracy </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(%)
+BrowseComp-Plus
+GRPO VinePPO FOCUS
+0 12 24 36 48 60 72 84
+Actor update
+45
+50
+55
+60
+65
+Mean tool calls
+ (b) BrowseComp-Plus.
+LocBench
+GRPO VinePPO FOCUS
+0 12 24 36 48 60 71
+Actor update
+50
+60
+70
+80
+90
+100
+Mean terminal reward (%)
+LocBench
+GRPO VinePPO FOCUS
+0 17 35 47 59 71
+Actor update
+65
+70
+75
+80
+85
+File@5 (%)
+LocBench
+GRPO VinePPO FOCUS
+0 17 35 47 59 71
+Actor update
+20
+25
+30
+35
+Mean tool calls
+ (c) LocBench.
+Figure 2: Each column is one benchmark, showing training reward against optimizer step (top),
+held-out evaluation (middle), and mean numbers of tool calls per episode on the held-out split (bot-
+tom), for GRPO, VinePPO, and FOCUS under a matched per-step generation budget. Top pan-
+els plot mean terminal reward from on-policy collection; LocBench held-out reward is File@5.
+BrowseComp-Plus results are the equivalence judgement of Qwen3-32B (Qwen Team, 2025).
+margin over the </blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To assess how efficient the FOCUS correction process is in reducing the critic error for long-horizon
+tasks, as well as whether the critic can improve throughout training, we conduct two diagnostic
+analyses.
+Critic Error ReductionWe start by assuming two types of imperfect critics: a constant critic init
+and a random critic init, and we compare how different priority schedules affect the critic error
+7
+reduction against a ground truth determined by the mean outcome ofn=16MCTS continuations.
+Figure 3a shows that under both types of critics, FOCUS&#x27;s correction process is noticeably more
+efficient than random selection. Also, using the raw critic value residual performs poorly. This
+shows that FOCUS-style scheduling not only works well under degenerate critics but also reduces
+MSE even when the critic provides almost no information.
+Critic ImprovementWe also test whether the critic improves </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>over training. At each LocBench
+evaluation checkpoint, we samplen=16MCTS continuations from a set ofm=8completed traces.
+We then compute the Spearman correlation between the critic value and the MCTS ground truth.
+Figure 3b shows that the FOCUS critic improves steadily.
+0 10 20 30 40 50
+Additional rollouts per actor update
+0.06
+0.08
+Mean MSE
+FOCUS
+Random
+Residual
+(a) Critic MSE vs. budget (DeonticBench).
+0 17 35 47 59 71
+Actor update
+0.2
+0.4
+0.6
+Spearman ½
+ (b) Critic Spearmanρ(LocBench).
+Figure 3: Value refinement for FOCUS. (a) MSE on fixed audit trees as MCTS continuations are
+allocated by each rule (solid: constant critic init; dashed: random critic init). (b) Rank agreement
+between checkpoint critic values and an oversampled, critic-blind MCTS target on fixed audit states.</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We study how rollout allocation, compaction operators, refinement rollouts, compaction prompts
+and threshold impact FOCUS performance.
+Rollout allocation.We additionally evaluate two budget allocation strategies on DeonticBench
+while keeping the remaining FOCUS configuration fixed. Random allocates additional continua-
+tions through uniformly sampling from any existing intermediate state, and TRACE (Zou et al.,
+2026), which allocates continuations according to how likely they will lead to mixed outcomes. For
+TRACE, we adopt the Active Stage 2 configuration. Table 2 shows how both strategy compare
+with FOCUS. While FOCUS outperforms both on overall DeonticBench performance, the gap with
+TRACE is smaller. Appendix I shows that their initial single-continuation priority rankings coincide
+under binary rewards when both rules use the same predictions and FOCUS usesκ= 1.
+Table 2: </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Rollout-allocation comparison on DeonticBench.
+Method Airline SARA-N SARA-B Hard Overall
+Random allocation 16.7 46.0 94.2 23.9 52.7
+TRACE 27.3 42.0 92.0 29.6 55.9
+FOCUS 21.3 52.0 96.4 26.8 56.5
+Compaction operator.On DeonticBench, we replace the in-context compaction operator, which
+writes everything into the new context window, with an in-memory workspace that provides its own
+put , get , scan and delete . The two perform similarly (Figure 4a), so FOCUS&#x27;s effectiveness
+extends to different compaction operators.
+Refinement rollouts.On BrowseComp-Plus, we remove the refinement rollouts of subsection 2.3,
+which amounts to collecting independent continuations from the question prompt and estimating
+step-wise advantages from the critic alone. Figure 4b shows that refinement rollouts are crucial for
+FOCUS on BrowseComp-Plus; without them, FOCUS trains more slowly, especially early </blockquote></details></li><li><strong>Contribution clarity — pages 8–9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>on.
+Structural compaction.We also compare a free-form compaction prompt with a structural prompt
+that induces a more constrained compaction on LocBench (Figure 4c; both prompts are reproduced
+in Appendix C). The free-form prompt suggests headings and keeps the reply verbatim. The struc-
+tural prompt requires a single summary with four sections (State, Evidence, Open questions, Next
+8
+steps) and rejects replies that do not parse. The free-form prompt reaches a higher peak, while the
+structural prompt improves more steadily.
+Compaction threshold.While the main configuration on LocBench uses a 24,576-token com-
+paction threshold, we compare that with a longer 32,768-token threshold (Figure 4d). Best perform-
+ing File@1 is 72.4% in both configurations, while File@5 is 80.5% and 81.6%, respectively. The
+evaluation results closely tracks each other across steps.
+0 24 48 72
+Actor </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Structured rollouts and rollout allocationSearch over intermediate states began as an inference-
+time technique: LLM tree search (Yao et al., 2023; Hao et al., 2023; Zhou et al., 2024a) and verifier-
+guided test-time scaling (Lightman et al., 2024; Snell et al., 2025) improved model responses. It
+was later used offline to generate training supervision (Tian et al., 2024; Zhang et al., 2024; Guan
+et al., 2025) and then moved into the RL loop. VinePPO (Kazemnejad et al., 2025), SPO (Guo et al.,
+2025), and TEMPO (Tran et al., 2025) re-sample continuations from intermediate reasoning steps
+to replace the value network with Monte Carlo estimates; TreeRL (Hou et al., 2025), TreePO (Li
+et al., 2026d), and DeepSearch (Wu et al., 2026) run the search inside RLVR training so that shared
+prefixes cut generation cost and the tree yields process-level signal. Other work proposes where
+to branch: at </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>high-entropy tokens (Zheng et al., 2025; Cao et al., 2026), at attention peaks (Liu
+et al., 2026), where the model&#x27;s belief shifts (Lei et al., 2026), or, for tool-using agents, at the
+turn boundaries after an observation (Dong et al., 2026; Zong et al., 2026). Tree-GRPO (Ji et al.,
+2026) makes each agent step a node and shows that intra-tree group objectives amount to step-level
+preference learning, while PaTR (Li et al., 2026c) routes the branching budget by a process score,
+and IGRPO (Zhang et al., 2026b) and SIGHT (Zhong et al., 2026) by information gain. T2PO (Wang
+et al., 2026a) instead resamples turns that its token- and turn-level uncertainty signals flag as making
+no progress. TRACE (Zou et al., 2026) unifies prompt- and turn-level allocation with a learned
+predictor of conditional success, directing extra rollouts to the prefixes most likely to yield mixed
+terminal rewards. </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>FOCUS allocates additional continuations according to their estimated reduction
+in value-estimation error, using the acquired evidence to refine state values and train a reusable critic.
+Active learning and expected error reductionExpected-error-reduction methods select observa-
+tions according to their predicted effect on the learner&#x27;s error. Roy &amp; McCallum (2001) approximate
+this objective through sampling, while Mussmann et al. (2022) use Bayesian parameter samples to
+estimate the reduction in predictive loss over an unlabeled validation set without retraining for every
+candidate query. A related approach selects data to reduce predictive variance, connecting vari-
+ance reduction to squared-error minimization under an approximately unbiased learner (Cohn et al.,
+1996). Influence-function approaches estimate acquisition utility by approximating how additional
+training data affect a </blockquote></details></li><li><strong>Contribution clarity — pages 9–10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>fitted model&#x27;s evaluation loss, without retraining for each candidate (Koh &amp;
+Liang, 2017; Xu &amp; Kazantsev, 2019). FOCUS applies the error-reduction principle to allocating
+continuation samples among intermediate states.
+9
+Critic learning and credit assignmentTrajectory-level reward is known to fail for multi-turn agents
+as it cannot tell a useful turn from a redundant one, and training on it alone is unstable (Wang et al.,
+2025; Wei et al., 2025; Tan et al., 2026). One response is to place the reward and critic at the level
+of a turn or step rather than a token (too fine-grained) or a whole trajectory (too coarse) (Zhou et al.,
+2024c; 2025; Li et al., 2026a; Zhang et al., 2026a; Zhen et al., 2026). A turn is the natural unit of
+decision for an agent; the horizon measured in turns is short enough for a critic to bootstrap over,
+and a per-turn value gives every turn its own signal from a </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>single rollout. Large-scale training is also
+shifting from structural comparison to a learned value: SAO (Hou et al., 2026) replaces GRPO&#x27;s
+group sampling with one rollout per prompt scored by a value model, as full groups are slow and
+off-policy under asynchronous training. Some process reward models serve as fixed value estimators
+during policy optimization (Wang et al., 2024; Luo et al., 2024; Li &amp; Li, 2025; Choudhury, 2025;
+Setlur et al., 2025; Tao et al., 2026). More recently, Le Critique (Venkatraman et al., 2026) mixes
+a learned baseline with a training-free group-relative one according to how accurate the critic is.
+FOCUS uses refined state values to construct segment-level actor advantages and recursive backups
+to supervise the critic, coupling credit assignment in the current iteration with critic learning for
+subsequent iterations.
+Context management for long-horizon </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We present FOCUS, a rollout controller for language-model reinforcement learning that refines in-
+termediate value estimates through active critic learning and selective rollouts. FOCUS naturally
+supports long-horizon agentic RL through flexible and modular context-management protocols such
+as compaction. Across DeonticBench, BrowseComp-Plus, and LocBench, FOCUS improves over
+GRPO and VinePPO under a matched per-step generation budget, with the largest held-out gains
+on deep search and deontic reasoning and consistent benefits on code localization. Training curves
+show that these improvements come with more stable exploration: FOCUS maintains higher col-
+lection reward and avoids the late-training collapse in tool use seen under trajectory-level group
+credit. Ablations indicate that gains are not tied to a single compaction implementation and that
+refinement rollouts are beneficial on </blockquote></details></li><li><strong>Contribution clarity — page 25</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>D OUTCOME EVIDENCE FOR SELECTIVE ROLLOUT ALLOCATION
+FOCUS uses continuation evidence in two distinct ways: to refine state values for learning (Sec-
+tion 2.2) and to select candidate states for additional continuations (Section 2.3). This appendix
+explains why selective rollout allocation uses observed continuation outcomes rather than the recur-
+sive backups used for training. Throughout a collection round, the policyπ θ and criticV ϕ are fixed.
+As in the methodology,¯cdenotes a state&#x27;s context, with its associated environment state implicit,
+andv=V ϕ(¯c)denotes the critic prediction at that state.
+For critic refinement,n(¯c)counts direct children inT x. The recursive backup ¯G(¯c)averages their
+contributionsR ¯c→¯c′ +γ d¯c→¯c′ ˜V(¯c′), and the refined state value ˜V(¯c)combines this backup with
+the local critic prediction (Eqs. 1–2). For allocation,N(¯c)counts observed continuation </blockquote></details></li><li><strong>Contribution clarity — page 26</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>This use of downstream refined values can reduce sampling variance.
+Selective rollout allocation instead estimates critic error from observed continuation outcomes,
+avoiding the additional attenuation in Eq. 8. The acquisition scoreg(¯c)is derived from the sim-
+plified MSE model withe 2 andσ 2 held fixed, then evaluated using their posterior estimates and
+N. It remains a heuristic for the expected benefit of a continuation, rather than an exact expected
+reduction in the recursive training target&#x27;s MSE or in actor-gradient error.</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>

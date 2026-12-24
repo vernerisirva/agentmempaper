@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>Learning a Spatial Memory Codec for Video World Models</h1>
           <p class="hero-copy">Maksym Aslianskyi, Kfir Aberman, Chaim Baskin, Or Patashnik</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,361 @@
             <p>Generative video world models are emerging as a foundation for interactive agents, simulators, and creative tools that synthesize visual trajectories through spatial environments. Scaling such models to long trajectories requires more than local temporal coherence: when a place is revisited, the model must recover v...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The paper presents a complete, rigorous, and clearly motivated framework addressing long-context memory in video world models, supported by thorough ablations and extensive cross-benchmark empirical results.</p>
+      <p>The manuscript transparently discusses key limitations, notably the strict reliance on known accurate camera poses and timestamps, as well as susceptibility to drift in long autoregressive rollouts.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-24T06:08:18.250472+00:00.</p>
+        <p>Coverage: 89030 of 89030 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Generative video world models are emerging as a foundation for interactive
+agents, simulators, and creative tools that synthesize visual trajectories through
+spatial environments. Scaling such models to long trajectories requires more than
+local temporal coherence: when a place is revisited, the model must recover vi-
+sual information from much earlier observations. Since keeping all observations
+in the model&#x27;s context is not scalable, the model needs a long-term memory that
+preserves useful visual information while keeping storage compact and retrieval
+efficient. Existing approaches summarize history into a fixed-size state, retain a
+growing archive, or rely on explicit 3D reconstruction. These choices can lose im-
+portant visual information, incur high storage and retrieval costs, or require hand-
+crafted update rules. We introduce a learned spatial memory codec that stores
+history in </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>revisits, whereas growing compressed histories make retrieval
+increasingly costly (Wei et al., 2026; Peng et al., 2026; Hong et al., 2025).
+We introduce a method that treats long-term memory as a learned codec for world state: an encoder
+writes compact representations of past observations, and a reader decodes the subset needed by the
+video generator. Each observed video chunk is compressed into learned memory entries, reducing
+the storage required for a growing archive. To allocate storage adaptively, an importance ordering
+determines how much storage each chunk receives according to a maximum allowed drop in recon-
+struction quality. For efficient retrieval, each entry is paired with a compact index representation,
+called a landmark, that serves as its address. At query time, given the pose and time of a target
+view, the reader scores the landmarks to select relevant entries and </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>decodes only those entries into
+target-view features, forming a hierarchical retrieval mechanism we call Sparse Landmark Atten-
+tion. Together, compact entries, adaptive storage, and learned landmark retrieval provide a practical
+balance between storage, retrieval cost, and consistency.
+We train the method in two stages. First, we train the memory codec and landmark-based reader
+through future-view reconstruction. Second, we jointly train the codec and video generator end
+to end, using retrieved memory features as context. At inference, the memory uses either a fixed
+archive of observed context or an autoregressively updated archive of generated chunks.
+We first evaluate the memory codec independently of the video generator through held-out-view re-
+construction, examining compression, sparse retrieval, adaptive storage, and long-context behavior.
+We then integrate the memory with the </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>video generator, and compare against existing world mod-
+els. Across these experiments, we consider dynamic environments, revisits from nearby viewpoints,
+reverse traversals and U-turns, and archives spanning nearly two hours.
+Our contributions are threefold:
+•A learned spatial memory architecture.We store history in compact, adaptively allocated
+entries, each paired with a learned landmark address for pose-conditioned hierarchical retrieval
+under a bounded read budget.
+•A training framework for generation-aware memory.Our two-stage training strategy com-
+bines future-view reconstruction pretraining with joint optimization of the memory codec and
+video generator, enabling memory representations that specialize in video generation.
+•An empirical demonstration of scalable, consistent video generation.Across 178 clips from
+seven datasets, our bidirectional video model improves mean PSNR by </blockquote></details></li><li><strong>Contribution clarity — pages 2–3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>1.83 dB, reduces LPIPS
+by 28%, and reduces camera rotation error by 47% relative to the strongest baseline on each
+metric. The memory also scales to nearly two-hour archives without long-context fine-tuning.
+2
+Published as a conference paper at ICLR 2027</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We formulate long-term memory as a learned spatial codec: it encodes past video observations into
+a compact representation and decodes the visual information needed for a new view on demand. The
+codec supports two operations on anarchiveof learned memory entries:writingandreading. The
+writer encodes each observed video chunk into a small set of learned memory entries (Figure 2A).
+When a memory entry is committed to the archive, it is paired with a compact landmark that sum-
+marizes the entry and serves as its retrieval address (Figure 2B). Given the pose and time of a target
+view requested by a downstream module (e.g., a video generator), the reader scores the landmarks,
+selects theKmost relevant entries, and decodes them into target-view features (Figure 2C).</blockquote></details></li><li><strong>Contribution clarity — pages 3–4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>At write stepc, the writer (illustrated in Figure 2A) receives an eight-frame observation chunk
+oc = (Fc,P c, τc), whereF c,P c, andτ c denote visual frames, camera poses, and observation times,
+respectively. Its geometry encoder, initialized from VGGT-Ω(Wang et al., 2026b), jointly processes
+3
+Published as a conference paper at ICLR 2027
+retained entry dropped entry
+register token frame token
+landmark (summary, pose, time) entry opened by the read
+PT post-training stage
+A Write: chunks of frames are adaptively compressed
+oc = (Fc,P c, τc) Rc entriesR c,p Lc
+geometry encoder</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>VGGT -Ω
+Fc−3 3
+Fc−2 1
+Fc−1 0
+Fc
+Rkeepc−3
+Rkeepc−2
+Rc
+Fc
+encoder attention maskA
+Q
+K
+allocation head PT
+predicted loss
+0 1 2 3 4
+ε
+Lc=2
+Rkeepc−2 Rkeepc−3Rkeepc
+· · ·
+Rc,p
+ℓc,p
+landmark scoring + entry selection
+relevance scores + top-K+ softmax
+queryq t
+(Pt , τt )
+scoress b
+mixture weightsπ b
+b∈S
+context decoder
+overKentries
+rt
+reconstruction
+image head or
+latent head + DiT
+ˆ︁It
+loss
+held-out futuregenerated
+commit
+B Store: growing archive of entries
+C Read: sparse landmark attention
+Figure 2:Overview of our learned spatial memory codec. (A) Write:the writer compresses
+each observed video chunk into an adaptively allocated set of memory entries.(B) Store:retained
+entries are committed to a growing archive, and each entry is paired with a compact landmark.(C)
+Read:given a target pose and time, the reader scores the landmarks, selects the top-Kentries, and
+decodes only the selected entries </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>into target-view features.
+oc andL max learned register token sets (orange grids). In early experiments, a writer that encoded
+Wan V AE latents reached only 15.6–16.1 dB validation PSNR, compared with 18.4 dB for VGGT-Ω
+features under the same setting, which motivated this choice. The encoder also attends to key-value
+representations cached from the precedingWobservation chunks. The encoder discards its frame
+outputs and uses the register outputs as candidate memory entriesR c = (R c,0, . . . , Rc,Lmax−1),
+where eachR c,p ∈R hw×D is anh×wgrid ofD-dimensional tokens. A post-trained allocation
+head predicts a content-dependent numberL c of entries to retain and commits the corresponding
+prefixR keepc = (Rc,0, . . . , Rc,Lc−1)to the archive.
+Geometry-aware causal encoding.To encode spatially meaningful memory entries, we associate
+each frame&#x27;s tokens with its camera pose and observation </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>time. The register token sets have no
+observed pose or time of their own, so each is assigned to that of a distinct predefined frame in
+the chunk. To preserve camera relationships under changes to the global coordinate frame,π 3-
+style (Wang et al., 2025c) pose-injection blocks in the encoder use PRoPE (Li et al., 2025a) to
+encoderelativecamera geometry and temporal RoPE (Su et al., 2021) to encode observation time.
+Table E.1 lists the camera assignments of the register token sets.
+To account for repeated observations, the encoder attends to a KV cache of retained entries from
+recent chunks when encoding a new one. Specifically, it operates over a local window ofW+ 1
+chunks with causal attention that prevents access to future chunks. Figure 2A illustrates the attention
+mask, with queries along the rows and keys along the columns, and Equation D.1 defines it.
+Adaptive retention.A fixed </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>allocation wastes storage on redundant chunks that need fewer en-
+tries. To reduce this waste, we apply nested dropout (Rippel et al., 2014) during codec pretraining:
+the decoder receives only a prefix(R c,0, . . . , Rc,L−1), whereL∈ {1, . . . , Lmax}. Training across
+prefix lengths encourages early entries to preserve the most useful information and later entries to
+add finer details. After codec pretraining, we freeze the codec and train a lightweight allocation
+head that predicts, from the written archive, how much each entry contributes to reconstructing its
+own chunk. Given a maximum allowed quality dropε, each chunk drops entries from the end of its
+prefix while the predicted cumulative loss stays withinε. Only retained entries are committed to the
+archive and made available to subsequent writes (Appendix F.1).
+Committing and indexing entries.At commit time, we pair each retained </blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>entryR c,p with a com-
+pact landmarkℓ c,p (Figure 2B). The reader scores these landmarks to select the entries to decode.
+Each landmark records the entry&#x27;s poseP c,p and timeτ c,p and containsHheads, each consisting of
+ad-dimensional summarym c,p,h and an entropy scalare c,p,h:
+ℓc,p =
+(︁
+{(mc,p,h, ec,p,h)}Hh=1,P c,p, τc,p)︁ .(1)
+Inspired by HiLS (Hu et al., 2026b), we construct each summary headm c,p,h using a learned query
+that weights the entry&#x27;s tokens instead of averaging them uniformly. For each entry positionpand
+4
+Published as a conference paper at ICLR 2027
+observed frame generated frame held-out target memory entry loss commit
+A NVS pretraining
+observed past
+memory
+writer
+memory entries
+context
+decoder
+image
+head
+ˆ︁It held-out future</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The reader receives a target queryqt = (Pt, τt)from the downstream module (Figure 2C). Decoding
+all archived entries into target-view features would require dense attention over the entire archive.
+Instead, we introduceSparse Landmark Attention (SLA), which first scores the compact landmarks
+to select at mostKentries and then decodes only the selected entries into target-view featuresr t.
+The decoder therefore processes at mostKmemory entries per query, while landmark scoring scales
+with the number of archived entries.
+Selecting memory entries.In the first stage of SLA, denoted SLA-Select, the reader scores the
+archived entries for a given target queryq t and selects theKmost relevant ones. Specifically, it
+constructs learned query vectors from the target camera and compares them via dot products with
+the learned summary vectors of each landmark, using the head entropies as biases. A </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>learned scoring
+function then combines these comparisons with explicit geometric and temporal measurements to
+produce a relevance scores t,(c,p) betweenq t and each archived entryR c,p. TheKentries with the
+highest scores are passed to the second stage of SLA for decoding (Equations D.4–D.6).
+Decoding the selected entries.The second stage of SLA, denoted SLA-Decode, uses the context
+decoder to transform the selected entries into a spatial grid of target-view featuresr t for queryq t.
+The decoder operates on learned target-view tokens whose attention is conditioned on the target
+camera pose and time. Appendix E details target-token initialization. In the first four layers, each
+target-view token attends separately to each selected entry, and the resulting outputs are combined
+using normalized mixture weights derived from the relevance scoress t,(c,p) (Equation D.7). These
+weights are </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>shared across the four layers, attention heads, and target-view token positions. In the
+remaining eight layers, the tokens from all selected entries form a single set over which attention
+is jointly normalized, allowing their contributions to vary across layers, heads, and target positions.
+Table 1b compares shared weighting, standard attention, and our hybrid design.
+Learning retrieval.Although top-Kselection is discrete, the relevance scoress t,(c,p) of the se-
+lected entries determine the differentiable mixture weights used in SLA-Decode, allowing gradients
+to propagate through the scoring mechanism. Moreover, relevance-score computation is normalized
+over the full archive, so each selected score depends on all landmark logits, allowing gradients to
+reach unselected landmarks. To additionally train the full token representations of unselected en-
+tries, we occasionally replace a </blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Memory-codec pretraining.We pretrain the memory codec independently of the video diffu-
+sion model through future-view reconstruction (Figure 3A). The writer constructs an archive from
+observed video chunks, excluding the held-out target view. Given only the target pose and time,
+5
+Published as a conference paper at ICLR 2027
+Table 1:Memory codec ablations.(a)Encoder compression and dense versus sparse reading.(b)
+Entry selection, readingKof 64 entries (LPIPS atK=12), and decoding variants.Bold/underline :
+best/second; the oracle∗ ranks entries by dense-attention mass, needs a dense pass, and is not ranked.
+(a) Encoder and read mode
+Encoder Read PSNR↑SSIM↑LPIPS↓Comp. Tok.
+Stored-RGB reference (LagerNVS)
+16 nearest poses re-encode 17.54 0.529 0.368 RGB —
+All 128 sources dense 17.07 0.518 0.398 RGB —
+Streamable encoders (eight-frame chunks)
+Transformer 1-to-1 dense 14.60 0.526 </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>0.7591×196,608
+Transformer 1-to-1 SLA (K=4) 15.68 0.532 0.6601×6,144
+Fixed bottleneck dense 20.20 0.616 0.28612×16,384
+Fixed bottleneck SLA (K=6) 20.60 0.636 0.28912×6,144
+Adaptive bottleneck dense 20.89 0.641 0.2816×32,768
+Adaptive bottleneck SLA (K=12) 20.91 0.645 0.284 6× 6,144
+(b) Entry selection and decoding
+Rule, PSNR↑atK=4K=8K=12LPIPS↓
+Our codec, rule chosen at test time
+Random entries 17.75 18.93 19.41 0.364
+Uniform stride 18.29 19.57 20.00 0.331
+Nearest pose 19.82 20.52 20.79 0.287
+Learned SLA-Select 20.23 20.72 20.91 0.284
+Attn. oracle∗ 20.23 20.76 20.94 0.282
+Reader in all 12 layers, SLA-Select entries
+SLA-Decode 19.38 19.50 19.48 0.373
+Standard attention 20.24 20.72 20.88 0.285
+Codec fine-tuned for the rule
+Nearest pose, dense FT 19.59 20.27 20.57 0.291
+Content only, no pose 19.79 20.36 20.60 0.304
+the reader produces target-view featuresr t, from which an image head </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>reconstructs the target. An
+image MSE loss and a VGG19 perceptual loss (Equation D.8) jointly train the writer, reader, and
+image head. Training targets include delayed revisits and viewpoint changes, requiring the codec
+to preserve and retrieve long-term visual information. By bypassing the video diffusion model, this
+pretraining task allows us to evaluate retrieval independently of video generation.
+Training the allocation head.With the codec frozen, we measure for each entry the PSNR its
+chunk&#x27;s own frames lose when the entry is removed. The allocation head is trained to predict these
+losses from the stored entries and cameras. At inference, it picks each chunk&#x27;s prefix from these
+predictions, so the chunk is never rendered from each candidate prefix to measure the loss (Ap-
+pendix F.1).
+Video-generation integration.Before connecting the memory codec to the video diffusion </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>trans-
+former (DiT), we attach a latent head that maps the target-view featuresr t to predicted memory
+latentsˆ︁zmemt in the generator&#x27;s V AE latent space. We fine-tune the writer, reader, and latent head
+with latent and decoded-image losses through the frozen V AE decoder (Figure 3A; Equation D.9).
+The DiT&#x27;s patch embedding converts both memory and video latents into tokens, which are con-
+catenated without RGB decoding and re-encoding. We then jointly train the memory codec and DiT
+using flow matching, while keeping the V AE frozen (Figure 3B; Equation D.10).
+For autoregressive generation, we adapt the video model for causal generation using the training
+procedure described in Appendix E. After each chunk is generated, the writer commits it to the
+archive before generating the next chunk (Figure 3C).</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>In this section, we evaluate how our memory balances revisit consistency, storage, and retrieval effi-
+ciency as the observed history grows. We first study the effects of compression and sparse retrieval
+on memory reconstruction. We then ablate the components of SLA and evaluate adaptive storage al-
+location. Next, we test generalization and scaling to observation archives spanning nearly two hours
+without long-context fine-tuning. Finally, we integrate the memory with video models and compare
+against prior world models. For the memory-codec experiments, we reconstruct held-out views us-
+ing the image head and report full-frame PSNR, SSIM (Wang et al., 2004), and LPIPS (Zhang et al.,
+2018), averaged within each scene and then across scenes. The project page presents additional
+qualitative videos, including challenging dynamic scenes, long-gap revisits, reverse traversals, and
+U-turns. </blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 1a compares encoder and read-mode variants on 64 held-out DL3DV two-loop scenes that
+were not used for training, validation, or checkpoint selection. Each archive is built from up to
+128 first-loop observations, and 32 targets are sampled across the following 96 second-loop frames,
+excluding targets within 32 frames of memory.
+6
+Published as a conference paper at ICLR 2027
+Configurations.We compare three streamable encoders under both dense reading and SLA-
+Select. All encoders use eight-frame chunks. In Transformer 1-to-1, as in LagerNVS, decoding
+uses the encoded input image-patch tokens, so each chunk stores8×1,536tokens. In the bottleneck
+encoders, the decoders instead read from additional learned register tokens. The fixed and adaptive
+bottlenecks store four2×512-token and 512-token entries per chunk, respectively. For the adaptive
+bottleneck, we retain all four entries at </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>inference in this comparison. Comp. denotes the ratio of
+stored tokens relative to Transformer 1-to-1. A dense read processes the entire 128-frame archive
+of 16 chunks. SLA instead readsKunits of 1,536, 1,024, and 512 tokens, respectively; setting
+K=4/6/12therefore fixes the read budget at 6,144 tokens. The separate LagerNVS baseline uses
+its released checkpoint and re-encodes RGB at query time.
+Effect of encoder compression.Both bottlenecks outperform the per-frame (1-to-1) representa-
+tion under both dense and sparse reading. For a fixed read budget, compression allows the decoder
+to access a larger portion of the observed trajectory. Despite compressing the observations and re-
+stricting retrieval, the adaptive bottleneck with SLA achieves the highest PSNR and SSIM among
+the tested variants. The bottlenecks also outperform the LagerNVS reference, while encoding each
+chunk only once </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>at write time avoids LagerNVS&#x27;s repeated source encoding at query time.
+Sparse versus dense reading.Across all encoders, the sparse variant improves PSNR over its sep-
+arately trained dense counterpart while reading fewer tokens. We hypothesize that this advantage
+stems from separating retrieval from decoding. A dense reader must both identify relevant observa-
+tions and reconstruct the target, whereas SLA-Select first narrows the context, allowing SLA-Decode
+to focus on reconstruction. Consistent with this hypothesis, the LagerNVS reference also performs
+better when reading only nearby source views rather than all observations.
+Adaptive storage allocation.Oxford Spires covers large outdoor scenes with more fine detail and
+larger viewpoint changes than the indoor RealEstate10K walkthroughs, so we expect it to require
+more storage at the same quality drop. The learned allocations reflect </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>this difference: at a quality
+drop of approximately 0.5 dB, Oxford Spires keeps 2.28 entries per chunk, compared with 1.86
+on RealEstate10K (2.2×compression; 21/24 clips stay within the margin). RealEstate10K reaches
+4.7×compression with a measured loss of 0.21 dB. Appendix F reports the full sweep on 48 held-
+out clips, including both video generators.</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Entry selection and decoding.First, we ablate SLA-Select by choosing entries with fixed rules
+on the same codec (Table 1b). Since the codec was trained with SLA-Select, these inference-
+only comparisons still benefit from memory representations jointly optimized with learned retrieval,
+and therefore do not fully capture the advantage of joint optimization. SLA-Select beats random,
+uniform-stride and nearest-pose selection at everyKand stays within 0.04 dB of the dense-attention
+oracle. Its gain over nearest pose is largest when few entries are read (0.40 dB atK=4vs. 0.12 dB
+atK=12), where each selected entry matters more. Second, as an alternative without SLA, we
+fine-tune the dense-trained codec to read its nearest poses. In this setting, the advantage of SLA-
+Select is more pronounced, with PSNR improvements of 0.34–0.64 dB. Third, training SLA without
+the pose terms in the selection </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We test whether the codec generalizes beyond its training horizon by building KITTI-360
+archives (Liao et al., 2022) from nearly two hours of observations combined across independent
+drives, without long-context fine-tuning. During training, the codec sees at most 128 observations.
+Robustness to irrelevant context.We fix the query views and relevant context, then append un-
+related observations while reading 12 entries per query. PSNR remains near 17.3 dB as the archive
+grows, whereas dense reading eventually runs out of memory (Figure 5A). PSNR is lower than on
+DL3DV because KITTI-360 is outside the training domain and revisits occur minutes apart, with
+changes in shadows and scene content. Across 384 revisits from six query drives, combining nine
+independent drives into archives containing 1.87–1.98 hours of observations changes PSNR by at
+most 0.3 dB relative to reading only relevant </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Published as a conference paper at ICLR 2027
+Table 2: End-to-end comparison on seven datasets (clip counts in parentheses): PSNR↑/LPIPS↓per
+dataset and averages over all seven datasets, with rotation error∆R Ω (◦,↓) and MEt3R↓(MEt3R
+averaged without MIND).Bold/underline : best/second per group; memory-only unranked.
+Method RE10K(24) OxfordSpires (48) KITTI-360(10) DL3DV(64) SpatialVID(15) Sekai(15) MIND(2) AveragePSNR↑LPIPS↓∆R ◦Ω ↓MEt3R↓
+Bidirectional window generators
+Gen3C 16.57 /.372 17.26/.426 10.18/.659 13.78/.549 19.02 /.255 16.79/.327 13.71/.482 15.33 0.439 5.79 0.122
+Matrix-Game 3.5 15.38/.407 16.09/.414 10.50/.622 14.10/.445 17.95/.292 16.05/.361 14.24 /.485 14.90 0.432 2.60 0.116
+Ours, bidirectional 17.30/.334 17.46/.339 15.02/.388 18.08/.257 20.27/.212 17.37/.271 14.65/.393 17.16 0.313 1.37 0.099
+Causal / streaming autoregressive generators
+ReWorld-5B 13.72/.501 11.87/.631 </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>8.73/.699 10.74/.691 15.73/.423 13.48/.520 12.63 /.594 12.41 0.580 16.56 0.107
+SANA-WM 13.18/.569 11.94/.608 9.25/.717 10.58/.690 15.02/.478 13.39/.513 11.91/.640 12.18 0.602 16.48 0.125
+AlayaWorld v1.1 15.34 /.427 13.31/.563 9.55/.691 12.55/.676 15.96/.420 14.89/.448 12.05/.654 13.38 0.554 21.52 0.131
+Ours, AR 17.07/.355 16.53/.397 13.58/.470 17.16/.294 19.48/.251 16.30/.338 13.63/.475 16.25 0.369 2.00 0.101
+Memory-only reconstruction
+Ours, memory-only 18.81/.365 17.40/.523 16.86/.476 20.00/.308 21.87/.269 18.18/.430 16.76/.465 18.55 0.405 3.37 0.091
+Closest
+stored view Gen3C
+Matrix-Game
+3.5
+Ours,
+bidirectional Ours, AR
+Ours, memory-only
+(RGB) Ground truth
+Oxford Spires
+216.6 s
+Sekai
+35.2 s
+DL3DV
+5.7 s
+MIND
+9.9 s
+Figure 6:Qualitative comparison.Each row shares a future target across methods, including our
+bidirectional and AR generators. Memory-only uses the RGB codec. Labels give the </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>permanence, continuity, and appearance
+against360 ◦ references. Following the protocol in Appendix I, our bidirectional and autoregres-
+sive models achieve the best results on static objects: 91.77/86.25/90.28 for the bidirectional model,
+compared with the published best of 84.06/80.60/82.61 (Argus, Argus, and Gen3C, respectively).
+Both models trail Gen3C on dynamic objects.</blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Published as a conference paper at ICLR 2027
+Our method is not without limitations. First, our formulation assumes known camera pose and
+time. Memory is written and read by pose, so its quality depends on pose accuracy. In our robust-
+ness experiments, perturbing the stored poses degraded generation more than corrupting the stored
+images, and learned selection did not compensate for wrong poses. We leave the investigation of
+this limitation to future work. We view this primarily as a separation of concerns: our goal is to
+study long-term visual memory, while pose estimation or action-conditioned pose prediction could
+be learned jointly with memory and generation within the same end-to-end framework. Second,
+evaluating memory over long self-generated trajectories requires an autoregressive video generator
+that remains stable over long rollouts. Otherwise, generation drift becomes </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -88,7 +433,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>
@@ -104,7 +449,7 @@
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Provenance</p>
-            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-12-22</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: deterministic screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-23 04:17:10</li><li>Last seen by Paper Scout: 2026-12-23 04:17:10</li></ul>
+            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-12-22</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: deterministic screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-23 04:17:10</li><li>Last seen by Paper Scout: 2026-12-24 05:46:53</li></ul>
             <ul><li>arXiv: 2612.36761</li><li>arXiv IDs: 2612.36761</li></ul>
           </section>
           <section class="detail-panel">

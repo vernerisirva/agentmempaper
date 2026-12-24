@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>KiroLean: Lean-Checked Contracts for Context, Memory, and Tool Use in Agent Harnesses</h1>
           <p class="hero-copy">Yaroslav Kharkov, Ferhat Erata, Behrooz Omidvar-Tehrani, Rajdeep Mukherjee</p>
           <div class="paper-detail-actions">
@@ -39,8 +39,8 @@
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Sources</p>
-            <ul><li>arXiv</li></ul>
-            <div class="secondary-links"><a href="https://arxiv.org/abs/2612.33911">arXiv</a></div>
+            <ul><li>arXiv</li><li>OpenAlex</li></ul>
+            <div class="secondary-links"><a href="https://doi.org/10.48550/arxiv.2612.33911">DOI</a><a href="https://arxiv.org/abs/2612.33911">arXiv</a><a href="https://openalex.org/W7253970099">OpenAlex</a></div>
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Why included</p>
@@ -52,16 +52,260 @@
             <p>Agentic harnesses can be modeled as interacting extended state machines that assemble context, maintain persistent memory, and coordinate tools and concurrent tasks. Coupled through events and shared state, these components determine what a model observes and which actions take effect. Checking their correctness con...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The manuscript presents a rigorous, well-engineered, and honest exploration of applying interactive theorem proving to agent harnesses. The findings are backed by mechanical proof checking, empirical differential execution, and upstream open-source code acceptance.</p>
+      <p>The study explicitly acknowledges key limitations, including the lack of a matched testing-only baseline, reliance on atomic transition assumptions, uncertified production patches, and non-generalizability to unverified harness components.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-24T06:10:37.267827+00:00.</p>
+        <p>Coverage: 27375 of 27375 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>KiroLean: Lean-Checked Contracts for Context,
+Memory, and Tool Use in Agent Harnesses
+Yaroslav Kharkov
+AWS AI Labs
+Ferhat Erata ∗
+NVIDIA
+Behrooz Omidvar-Tehrani
+AWS AI Labs
+Rajdeep Mukherjee
+AWS AI Labs
+Abstract—Agentic harnesses can be modeled as interacting ex-
+tended state machines that assemble context, maintain persistent
+memory, and coordinate tools and concurrent tasks. Coupled
+through events and shared state, these components determine
+what a model observes and which actions take effect. Checking
+their correctness contracts requires reasoning about subtle edge
+cases that can elude unit tests. We present KiroLean, a work-
+flow in which coding agents construct executable Lean models,
+attempt proofs, and connect model results to implementations
+through differential testing and counterexample replay. Applied
+to open-source KiroCrew, the workflow exposes correctness fail-
+ures in </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>[8]; Kiro-
+Trace gates changes with predefined checks and human re-
+view [9]. Formal contracts could make required invariants ex-
+plicit and supply correctness evidence for proposed revisions.
+As a step towardverification-driven harness improvement, we
+study proof-assisted defect discovery and repair.
+We applyKiroLeantoKiroCrew(hereafter Crew), an
+Apache-2.0 workspace for persistent conversations, delegated
+*Work done while at Amazon Web Services (AWS).
+tasks, and scheduled work [10]. Agents construct models,
+proofs, and reproduction drivers; humans review specification
+intent and reachability. Here, &quot;memory&quot; denotes persistent
+records and execution state, not poisoning resistance or re-
+trieval quality.
+We contribute (1) a contract-verification workflow; (2) five
+core and fourteen supplemental Crew models with distinct
+proof, testing, and reproduction evidence; and (3) two </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>restore contract; preserve other behavior
+Checked model property
+all modeled inputs
+under its assumptions
+Agent: contract discovery
+Lean: models and proof checking
+Execution: implementation evidence
+Dashed arrows: revise or investigate
+yes
+yes
+unresolved
+witness
+yes
+no
+no
+Fig. 1. KiroLean&#x27;s verification pipeline. Agents construct models, proof attempts, and drivers; colors identify artifact and check types. A mismatch or an
+unreproduced counterexample prompts revision. Failed proof attempts alone are not refutations; repair proofs cover the repaired model.</blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>TABLE I
+CATALOGUED TARGET CONTRACTS AND DISTINCT REPRODUCED FINDINGS. COUNTS REFER TO TARGET CONTRACTS,NOT THEOREMS OR FULLY
+VERIFIED COMPONENTS.†:SUPPLEMENTAL SCOPED PROOFS AND PINNED-SOURCE PROBES(SECTIONV-A);BROADER END-TO-END COVERAGE
+REMAINS INCOMPLETE.
+Property category Proof form Target property Targets Findings
+Concurrency Inductive safety and progress invariants Exclusive turns and claims; stale-write exclusion; waiter
+progress; correct cancellation.
+16 2
+Memory and persistence † Relational consistency; transaction and
+retention invariants
+Guarded memory edits; consistency between records
+and indexes; fixed-snapshot pagination; retention;
+scoped replay and archive contracts.
+9 0
+Context management † Inductive bounds; interval and set invari-
+ants
+Skill-delivery rollback; whole-block character budgets
+and omission accounting; span attribution; source scop-
+ing.
+5 1
+Tool </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>options
+and operands. Queue checks use temporary SQLite stores;
+command checks invoke real executables. For implementation
+I, modelM, encodingsE X , EY , and sampled inputsS, we
+check
+∀x∈S, E Y (I(x)) =M(E X (x)).(1)
+Comparisons include outputs and relevant state after each
+operation. Mismatches prompt corrections to the model or test
+driver. Agreement on the sampled inputs does not establish
+refinement.
+Prove or refute.Concurrency models separate operations
+at asynchronous suspension points. Proofs cover all modeled
+inputs satisfying their assumptions. A failed proof attempt may
+reflect a false property, an inaccurate model, or incomplete
+proof search. Investigation can produce a witnesswand
+checked refutation¬P M (w). Finite enumerations are reported
+as bounded checks.
+Reproduce and repair.Directed replay enforces coun-
+terexample event orderings on the unmodified implementation.
+Only </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>observed failures count as reproduced; other traces
+remain model-level observations. Agents model repairs, prove
+the contract, and check preservation of unaffected behavior.
+Repaired-model proofs do not verify production patches.</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Humans review scope, theorem statements, and findings.
+Axiom audits permit onlypropext,Classical.choice,
+andQuot.sound, neversorryAx. Concrete witnesses
+demonstrate that the assumptions are jointly satisfiable.
+Command counterexamples and finite flag checks use
+native_decide, additionally trusting compilation, and are
+reported separately. Lean must exit successfully for validation;
+axiom audits do not establish specification faithfulness.
+III. CASESTUDIES INOPEN-SOURCEKIROCREW
+A. Scope and Evidence
+We examine the correctness of Crew&#x27;s core runtime mech-
+anisms by combining formal models with checks against
+the implementation. Five core models cover Crew&#x27;s pub-
+lic Python code [10]:TaskQ,Permits,CronAt,Uniq,
+andGitFlags. Queue and classifier models describe com-
+mit909e0fc19382; permit and cron models describe
+1b91dd96bc36. All use Lean 4.28.0 without external Lake
+dependencies. Kiro CLI </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>v3 with Claude Opus 5.5 was used to
+write the models, proofs, and drivers and to run the checks;
+humans reviewed core contracts and findings. Section V-A
+reports 14 supplemental models and one additional reproduced
+finding.
+B. Task Claims and Write Isolation
+Task queues distribute delegated work among workers and
+record which worker owns each task. Claims must be exclu-
+sive, and writes from replaced workers must be rejected. We
+model store calls as transitions and prove ownership invariants
+by induction.
+Crew&#x27;sTaskStore.claimincrements the row&#x27;s
+generation. Fenced writes are guarded by a check
+that the supplied generation matches the current one.
+The theoremstale_writer_fenced_outexcludes
+older-generation writes after arbitrary modeled operations;
+claim_exclusiveexcludes another claim until the
+row becomes claimable. SQLite differential checks found
+no mismatches over 20,333 calls in </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>4,500 sequences.
+Proofs assume atomic store operations and do not establish
+exactly-once external effects.
+C. Session Isolation Across Teardown
+A harness must keep concurrent conversation turns isolated
+even as sessions are removed or replaced.Permits.lean
+models the key-reuse scenario in Section II, retaining session
+identities, keys, holders, and waiter states. Counterexamples
+expose overlapping turns, blocked waiters, and double release.
+Directed tests reproduced failures with mock providers and
+controlled ordering. The randomized driver settles pending
+operations between events, missing some hand-off interleav-
+ings. The repaired model preserves removed sessions&#x27; holder
+records and handles waiter wakeup and permit transfer. Lean
+proves ownership and mutual exclusion; waiter progress ad-
+ditionally assumes fairness. Counterexamples exposed gaps in
+narrower repairs. PR #26128 </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>implemented the repair and was
+merged on October 30, 2026 [11]; the proof covers the model,
+not the full patch.
+D. Cancellation Across Job Lifecycle Transitions
+Cancellation must remain effective as a job moves between
+scheduling, execution, and persistence.CronAt.leanmod-
+els these transitions, requiring cancellation to prevent future
+dispatch rather than merely stop current execution.
+Jobs markeddelete_after_runrelied on automatic
+pausing after a failed execution whose payload had started.
+Cancellation before the first step or during pre-execution
+checks left jobs enabled; both failures were reproduced. We
+reproduced three of six model counterexamples, including
+one with a slowed disk write. We did not reproduce the
+remaining three in 5–10 trials each. The repaired model proves
+cancellation finality and that the payload starts at most once,
+provided users do not re-enable the job and </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>restarts occur
+only at modeled points. PR #25130, merged October 29,
+2026, disables cancelled one-shots [12]; the modeled repair
+additionally changes reaper behavior.
+E. Read-Only Command Classification
+Tool permissions govern whether an agent may inspect a
+workspace or make changes to it. Read-only approval must
+exclude file writes. Classifier soundness therefore depends on
+how executables parse options and operands.
+InUniq.lean, treating bare-as an option al-
+lowed read-only approval of a pipeline ending inuniq -
+output.txt, which writes a file. BSD parsing also treats
+some option-shaped tokens after an input operand as output
+filenames. Both behaviors were reproduced. The repaired rule
+is sound for modeled parsing and no more permissive than
+the original. Differential checks compared 6,300 outputs: three
+runs of 700 inputs, each comparing operand extraction, full
+classification, and </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the BSD write target. These comparisons
+share inputs and are not independent cases.GitFlags.lean
+identifies a missing write-flag entry forgit blame; coverage
+is bounded to tested commands and flag spellings for Git
+2.50.1.
+Artifact.The planned package contains 19 models, mani-
+fests of source revisions and assumptions, Crew-only drivers,
+reproductions, axiom reports, and outputs, checkable without
+agent inference. Release testing and packaging are pending.
+IV. RELATEDWORK
+A. Harness Revision and Correctness
+Methods for agent design and evolution use empirical search
+over implementations [13], [14]; harness optimizers target
+context, tools, and execution [6]–[8]. Revisions must improve
+target behavior while preserving other requirements.
+Failure diagnosis and regression checks assess observed
+improvements [15]–[17]; KiroTrace separates proposal from
+acceptance through predefined checks </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>A. Supplemental Memory, Context, and History Audit
+The supplemental audit covers fourteen targets in Crew
+revision373d2be8eaec: memory (M1–M5), context (C1–
+C5), and history (H1–H4). All supplemental Lean modules
+compiled under Lean 4.28.0 with only permitted axioms
+and nosorryAx. Four groups of probes passed against
+the pinned, unmodified source using temporary stores and
+synthetic fixtures, with network access disabled. Each target
+adds one catalog entry: nine for memory and persistence
+and five for context, with scoped rather than full end-to-end
+guarantees.
+Persistent memory.Under atomic publication, M1 rejects
+invalid edit tokens, checks record identities and revisions
+against the preview on first application, and reuses stored
+receipts on valid retries. Other proofs cover scope-local lesson
+replacement with non-aliasing commit keys (M2), consis-
+tency between records and indexes </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>text it
+displaces (CTX-C2-F1). Lean proves the undercount formula
+and a refutation. Through the realContextBuilder, a
+101,355-character input with a 96,410-character allowance
+retains 96,179 characters plus a 231-character notice: 5,176
+characters are removed, but 4,945 are reported. This raises the
+finding count to six. When little space remains, the notice can
+exceed its local allowance; this is neither a separate finding
+nor evidence of provider-token overflow.
+Validation records document fixture corrections and the
+scope of the evidence. The final probes paused the out-of-
+scope idle-cache timer and stopped fixture-owned workers
+before cleanup.
+B. Related Findings Beyond Crew
+Exploratory findings in the Kiro agent harness and CLI
+included confusing UTF-16 code-unit counts with a UTF-8
+byte limit, allowing Chinese, Japanese, and Korean text to
+reach 1.5 times the cap. Other findings </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>This single-harness study lacks a matched testing baseline
+and an independent measure of specification faithfulness, and
+does not quantify compute usage or human review effort. Sup-
+plemental evidence covers selected subcontracts and bounded
+or directed probes, not uniform end-to-end differential testing.
+Results establish feasibility and repair adoption, not superiority
+over testing. Atomic event boundaries, abstract parsing, mock
+providers, and omitted paths limit the models. Queue tests do
+not validate atomicity, and unobserved scheduler traces may
+be rare or infeasible. Model proofs do not certify patches;
+classifiers are specific to the analyzed revision and platform.
+Next steps are to release the artifact, review specifications
+independently, mutate the test oracles, and compare proof-
+assisted and testing-only workflows under equal budgets.
+VI. CONCLUSION
+KiroLean establishes or </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -88,7 +332,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>
@@ -104,8 +348,8 @@
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Provenance</p>
-            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-12-21</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: deterministic screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-23 04:17:13</li><li>Last seen by Paper Scout: 2026-12-23 04:17:13</li></ul>
-            <ul><li>arXiv: 2612.33911</li><li>arXiv IDs: 2612.33911</li></ul>
+            <ul><li>Metadata sources: arxiv, openalex</li><li>Latest revision / source update: 2026-12-21</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: deterministic screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-23 04:17:13</li><li>Last seen by Paper Scout: 2026-12-24 05:47:35</li></ul>
+            <ul><li>DOI: 10.48550/arxiv.2612.33911</li><li>arXiv: 2612.33911</li><li>OpenAlex: W7253970099</li><li>arXiv IDs: 2612.33911</li><li>OpenAlex IDs: W7253970099</li></ul>
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Exports</p>

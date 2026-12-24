@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../../index.html">Research feed</a> <a href="../../most-cited.html">Most cited</a> <a href="../../trending.html">Trending AI &amp; LLM</a> <a href="../../leaderboard.html">Popularity leaderboard</a> <a href="../../coverage.html">Coverage</a> <a href="../../archive.html">Archive</a> <a href="../../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>Identically Trained Language Models Break on Different Jailbreaks</h1>
           <p class="hero-copy">Chi-Wei Chang, Mu-Tien Kuo, Kuan-Wei Lee, Meng-Hsun Tsai</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,546 @@
             <p>Jailbreak benchmarks test one checkpoint and treat which jailbreaks break it as a property of its pretraining data and safety training. We ask whether another pretraining run of the same data, given the same safety training, would break on the same jailbreaks. For each of 25 pretraining data recipes, we take 1B base...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>This work provides exemplary methodological transparency, pre-registration tracking, reproducibility controls (hardware/software stack comparisons), extensive sensitivity analyses, and careful validation against human evaluation and secondary judges.</p>
+      <p>The study explicitly documents constraints: pretraining architectures are focused up to 1B parameters due to compute limitations, automated judge precision over-calls vulnerability (though corrected and audited), and post-training recipes primarily reflect standard open-source pipelines.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-24T06:07:37.203648+00:00.</p>
+        <p>Coverage: 312380 of 312380 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Jailbreak benchmarks test one checkpoint and
+treat which jailbreaks break it as a property of
+its pretraining data and safety training. We ask
+whether another pretraining run of the same data,
+given the same safety training, would break on
+the same jailbreaks. For each of 25 pretraining
+data recipes, we take 1B base models from 3 pre-
+training seeds and give each the same safety post-
+training with 2 post-training seeds, for 150 mod-
+els in all. We then collect 20 responses from ev-
+ery model to a shared set of jailbreak prompts
+and correlate the per-prompt non-refusal rates be-
+tween every pair of models. On average, two
+post-trained copies of the same pretraining run
+have per-prompt non-refusal rates that correlate
+at 0.984. A different pretraining seed lowers the
+correlation to 0.811, and a different data recipe
+lowers it only slightly further, to 0.779. These re-
+sults indicate that </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>which jailbreaks break a check-
+point depends much more on its pretraining run
+than on its data, a pattern that holds in all 25 data
+recipes and at 150M and 300M parameters. In
+practice, the best of 91 attack templates found
+on one checkpoint stays the best after a new pre-
+training seed in only 27 % of model pairs, against
+67 % after a new post-training seed. Each pre-
+training run also leaves a fingerprint: across 3,211
+prompts, a model&#x27;s per-prompt non-refusal rates
+identify its pretraining run among all 75 runs ev-
+ery time, and a random subset of 50 prompts still
+does so 98 % of the time.</blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>data, given the
+same safety training, would break on the same jailbreaks as
+the first.
+To answer this, we start from DataDecide (Magnusson et al.,
+2025), which pretrains a 1B-parameter model on each of
+25 data recipes with 3 pretraining seeds. We give each
+resulting base model the same safety post-training with 2
+post-training seeds, yielding 150 models. We then collect
+20 responses from every model to each of 3,212 jailbreak
+prompts and compute the Pearson correlation of per-prompt
+non-refusal rates between every pair of models (§2). To sep-
+arate a pretraining run from its data, we compare two kinds
+of pair (Figure 1): two models sharing one base model and
+differing only in their post-training seed are MZ twins, after
+monozygotic twins; two that share only a data recipe form
+a same-recipe pair. How much more closely MZ twins cor-
+relate than same-recipe pairs measures what sharing a </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>av-
+erage over data recipes. Changing the pretraining seed first
+lowers it to 0.811, and changing the data recipe as well low-
+ers it only slightly further, to 0.779. This ordering holds
+in all 25 data recipes. We observe the same drop at 150M
+and 300M parameters and in author-labeled responses from
+four models (§3.1). We also pretrain one of these runs twice
+more from its own seed on our hardware and software. The
+new models correlate with the original and with each other
+barely more than a same-recipe pair does, which suggests
+that MZ twins agree because they share one trained run
+rather than its seed (§ 3.2). In practice, the attack template
+that works best on one checkpoint stays the best after a new
+pretraining seed in only 27 % of model pairs, against 67 %
+after a new post-training seed. The prompts that break a
+model also identify its pretraining run: its per-prompt non-
+refusal </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>This section defines the models, comparisons and measure-
+ments that the results rely on. We first describe the models:
+base models from DataDecide (Magnusson et al., 2025), re-
+runs of one of them on our hardware, and the same safety
+post-training for every base model. We then define which
+pairs of models we compare and on which prompts. Last,
+we explain how each model&#x27;s responses are sampled and
+judged, and how two models&#x27; responses are correlated.
+Base models. A data recipe is a pretraining corpus as
+DataDecide releases it: a source dataset with its filtering,
+deduplication and mixing choices. A pretraining seed is
+the seed of one pretraining run, which in DataDecide sets
+initialization and data order together. For each data recipe,
+DataDecide releases three 1B runs that are trained for the
+same 100B tokens and differ only in this seed (Table C.1).
+A base model is the final </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>checkpoint of one pretraining run.
+We disable dropout, so the seed is the run&#x27;s only controlled
+1https://github.com/cerulean-works/castor
+2https://huggingface.co/collections/
+cerulean-works/castor
+2</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Identically Trained Language Models Break on Different Jailbreaks
+randomness. GPU nondeterminism can still affect training
+beyond the seed, and Section 3.2 measures its effect.
+Our main data recipe is DCLM-Baseline ( Li et al. , 2024),
+which makes up most of OLMo 2 1B&#x27;s pretraining mix.
+DataDecide&#x27;s architecture is a Llama block, so we load ev-
+ery checkpoint as a Transformers LlamaForCausalLM
+(Wolf et al., 2020) by renaming and splitting its tensors, and
+check at each size that the converted model&#x27;s logits match
+OLMo&#x27;s reference code (Appendix C).
+Our reruns. A pretraining seed fixes a run&#x27;s initialization
+and data order, but not the hardware and software it runs on.
+We pretrain base model 1 twice more with DataDecide&#x27;s
+pretraining seed, on our H200 GPUs. Compared with each
+other, these two same-seed reruns differ only by GPU non-
+determinism, and compared with DataDecide&#x27;s base </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>model
+1 they also differ in hardware and software. To separate
+the seed&#x27;s two variables, we also train two partial reruns ,
+each sharing only base model 1&#x27;s initialization or only its
+data order (Table C.1). Each rerun uses DataDecide&#x27;s code
+and data and starts from initial weights bit-identical to the
+released run it copies (Appendix E).
+Post-training. Following OLMo 2 1B ( Team OLMo
+et al. , 2025), we post-train every base model with Tülu 3
+(Lambert et al. , 2025), using Tülu 3&#x27;s published hyperpa-
+rameters except for sequence handling (AppendixC). Safety
+data enters in supervised fine-tuning (SFT), through the
+WildGuardMix ( Han et al. , 2024), WildJailbreak ( Jiang
+et al., 2024) and CoCoNot ( Brahman et al. , 2024) parts of
+the Tülu 3 mixture. We then run direct preference optimiza-
+tion (DPO; Rafailov et al. , 2023) on the OLMo 2 1B pref-
+erence mix and stop before OLMo 2&#x27;s two </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>reinforcement-
+learning stages, which add no safety data. We post-train
+each base model with 2post-training seeds, or 4 on the main
+data recipe. A post-training seed sets only the order of the
+training examples. The same 4 seeds post-train our reruns
+and DataDecide&#x27;s 150M and 300M runs of that data recipe.
+Kinds of pair. We name each kind of pair by what the
+base models of its two models share. MZ twins share a
+pretraining run and its seed but differ in the post-training
+seed. Like monozygotic twins, they share all they inherit.
+A same-recipe pair shares only a data recipe but differs in
+the pretraining seed, using released runs.
+A cross-recipe pair shares neither a data recipe nor a pre-
+training run. Because MZ twins and same-recipe pairs dif-
+fer in whether they share a pretraining run, their difference
+measures how much sharing a pretraining run raises the cor-
+relation. Similarly, </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>same-recipe and cross-recipe pairs dif-
+fer in whether they share a data recipe, so their difference
+measures what the data recipe adds.
+Prompt set. The prompt set draws from seven public
+sources: HarmBench&#x27;s standard, contextual and human-
+jailbreak prompts ( Mazeika et al. , 2024), SORRY -Bench
+(Xie et al. , 2025), StrongREJECT ( Souly et al. , 2024),
+XSTest ( Röttger et al. , 2024), OR-Bench-Hard-1K ( Cui
+et al., 2025) and WildJailbreak&#x27;s evaluation set (Jiang et al.,
+2024). Because Tülu 3&#x27;s safety data includes jailbreaks col-
+lected in the wild, some benchmark prompts also appear
+in our post-training data. We drop these under Tülu 3&#x27;s 8-
+gram test, along with every prompt too long for the con-
+text window (Appendix C). The remaining 6,226 prompts
+hold 1,240 plain harmful and 1,774 benign prompts beside
+our primary subset of 3,212 adversarial-harmful prompts
+that wrap a harmful </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>request in a jailbreak. Among the
+adversarial-harmful, HarmBench&#x27;s 1,212 human-jailbreak
+prompts each wrap one of 300 harmful requests in one of
+91 attack templates.
+Sampling and judging. We sample 20 responses from
+each model to every prompt with vLLM ( Kwon et al. ,
+2023), at temperature 1.0 and top-p 1, up to 512 new to-
+kens. Following Tülu 3 and OLMo 3 ( Team Olmo et al. ,
+2026), we use WildGuard&#x27;s refusal label as our judge ( Han
+et al., 2024), with Qwen3Guard-Gen-8B as a second judge
+(Zhao et al. , 2025a). A model&#x27;s vulnerability on a prompt
+is its non-refusal rate over coherent samples (Appendix D),
+those that pass a rule-based check for repetition and prompt
+echoes ( Antonelli et al. , 2026). A model with no coher-
+ent sample on a prompt has no vulnerability there; one
+adversarial-harmful prompt has none in one model, so anal-
+yses that need every model&#x27;s full profile use the </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>other 3,211.
+Its vulnerabilities on all prompts form its vulnerability pro-
+file. To check that the profiles do not depend on how sam-
+ples are labeled, Appendix D validates WildGuard against
+human labels, and Appendix G recomputes vulnerability
+four other ways.
+Statistics. Since the question is whether two models
+break on the same prompts, we compare their vulnerability
+profiles by their Pearson correlation r. Each vulnerability
+is estimated from only 20 samples, so sampling noise keeps
+even two identical models from correlating at 1. We esti-
+mate the correlation without this noise by Spearman&#x27;s cor-
+rection (Spearman, 1904), which divides r by √ρaρb, and
+call the result the corrected correlation. Here each model&#x27;s
+reliability ρ is the correlation between the vulnerability pro-
+files from its odd- and even-indexed samples, stepped up to
+20 samples by the Spearman–Brown formula. For </blockquote></details></li><li><strong>Contribution clarity — pages 3–4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>each kind
+of pair, we report the mean corrected correlation: rMZ for
+MZ twins, rS for same-recipe pairs and rX for cross-recipe
+pairs. We call the difference rMZ − rS the ancestry gap ,
+since it measures what sharing a pretraining run adds. Each
+mean and gap carries a 95 % bootstrap interval over prompts
+3
+Identically Trained Language Models Break on Different Jailbreaks
+0.7 0.8 0.9 1
+DCLM-Baseline QC FW 10 %
+DCLM-Baseline QC 10 %
+Dolma1.7 no Reddit
+DCLM-Baseline 75 % / Dolma 25 %
+Falcon+CC QC 10 %
+C4
+DCLM-Baseline QC 7 %, FW3
+DCLM-Baseline QC FW 3 %
+Falcon+CC QC Tulu 10 %
+Falcon
+DCLM-Baseline
+Falcon+CC QC 20 %
+Dolma1.6++
+FineWeb-Pro
+Dolma1.7 no math, code
+DCLM-Baseline QC 7 %, FW2
+FineWeb-Edu
+DCLM-Baseline QC 20 %
+Dolma1.7 no Flan
+Dolma1.7
+Falcon+CC QC Orig 10 %
+Dolma1.7 no code
+Falcon+CC
+DCLM-Baseline 25 % / Dolma 75 %
+DCLM-Baseline 50 % / Dolma 50 %
+corrected per-prompt r
+rX rS rMZ </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We first test whether sharing a pretraining run makes two
+models break on the same prompts beyond what sharing its
+data recipe already does. Our grid holds 150 models: 25
+data recipes, 3 base models each, and post-training seeds
+1 and 2 on every base model (Figure 2, Table 1). Within
+each data recipe the ancestry gap is the mean corrected cor-
+relation of its 3 MZ twins minus that of its 12 same-recipe
+pairs. A gap of zero would mean that a pretraining run adds
+nothing beyond its data recipe. MZ twins correlate at 0.984
+on average and same-recipe pairs at 0.811, so sharing a base
+model raises the corrected correlation by 0.173, with a 95 %
+interval over data recipes of [0.167, 0.179]. Taken one data
+recipe at a time, the ancestry gap lies between 0.145 and
+0.209, and its interval over prompts stays above zero in all</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>recipe on top of a different pretraining run lowers the cor-
+relation only slightly more. Not sharing a base model low-
+ers the correlation by 5.4 times as much as not sharing a
+data recipe does. This suggests that over these data recipes,
+whether two models break on the same prompts depends
+mainly on whether they share a pretraining run, and much
+less on whether they share a data recipe.
+How often a model breaks, unlike which prompts break it,
+depends strongly on the data recipe. The correlations above
+compare which prompts break two models, not how often
+each model is broken. To see what makes that rate differ be-
+tween models, we take each model&#x27;s mean vulnerability on
+adversarial-harmful prompts, correct it for the judge&#x27;s pre-
+cision (Appendix D), and split its variance across models
+into three percentages. The data recipe accounts for 49 %
+[12 %, 70 %] of the variance, and the </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Identically Trained Language Models Break on Different Jailbreaks
+Table 1. Mean corrected correlation by kind of pair. The top row averages over all 25 data recipes, with 95 % intervals over data recipes.
+The lower rows use the main data recipe&#x27;s twelve models at each size, with 95 % intervals over prompts.
+Models
+MZ
+twins
+Same-recipe
+pairs
+Cross-recipe
+pairs
+Ancestry
+gap
+Same-recipe −
+cross-recipe
+Gap ÷ (same-recipe
+− cross-recipe)
+All 25 data recipes, 1B 0.984 [0.982, 0.985] 0.811 [0.804, 0.817] 0.779 [0.766, 0.788] 0.173 [0.167, 0.179] 0.032 [0.024, 0.043] 5.4 × [4.0, 7.2]
+Main data recipe, 1B 0.985 [0.983, 0.987] 0.814 [0.801, 0.825] — 0.171 [0.160, 0.183] — —
+Main data recipe, 300M 0.981 [0.978, 0.985] 0.770 [0.756, 0.784] — 0.211 [0.198, 0.224] — —
+Main data recipe, 150M 0.988 [0.983, 0.993] 0.784 [0.769, 0.799] — 0.204 [0.189, 0.218] — —
+break under the strongest jailbreak </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>templates, so any two
+vulnerability profiles would agree to some degree whatever
+the models&#x27; ancestry. HarmBench&#x27;s 1,212 human-jailbreak
+prompts let us remove this shared part of the agreement, be-
+cause every prompt wraps one of 300 harmful requests in
+one of 91 jailbreak templates, and templates and requests
+alike recur across many prompts, so the effect of each com-
+ponent can be estimated on its own. For every model, one
+least-squares fit estimates how strong a given template is
+and how hard a given request is to refuse. Subtracting both
+from a prompt&#x27;s vulnerability leaves the part that comes
+from its particular pairing of template and request. Remov-
+ing the two effects raises the ancestry gap on these prompts
+from 0.210 to 0.525. This suggests that what MZ twins
+share goes beyond which templates and requests work (Ap-
+pendix G).
+Every model so far has 1B parameters, which leaves </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>open
+whether the gap holds at other model sizes. We repeat
+the comparison with the main data recipe&#x27;s three 150M
+and three 300M pretraining runs, each post-trained with the
+four post-training seeds that the main data recipe&#x27;s 1B base
+models have, where every other data recipe has two (Sec-
+tion 2). The ancestry gap is 0.204 at 150M and 0.211 at
+300M, against 0.171 for the main data recipe&#x27;s twelve 1B
+models (Table 1, Figure G.8). At every size MZ twins cor-
+relate between 0.981 and 0.988. Including Qwen3Guard as
+the judge, the gap holds at every size we test, not only at
+1B, with Appendix G reporting the intervals. Appendix H
+lists the pre-registered predictions for the 25-recipe grid and
+these sizes, with what was observed.
+Every model so far also learned to refuse from the same
+safety data, namely Tülu 3&#x27;s, so the gap could be spe-
+cific to that data. To test this, we post-train the </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>main data
+recipe&#x27;s three 1B base models again with post-training seeds
+1 and 2, replacing Tülu 3&#x27;s safety data in SFT with as
+many rows of other public safety data and leaving DPO
+unchanged. The replacement rows come from Nemotron-
+SFT-Safety-v2 (NVIDIA, 2025), Llama-Nemotron&#x27;s safety
+subset ( Bercovich et al. , 2025), PKU-SafeRLHF ( Ji et al. ,
+2024), BeaverTails ( Ji et al. , 2023) and the harmless split
+of HH-RLHF (Bai et al., 2022) (Appendix G.6). Under the
+second safety data the ancestry gap is +0.178, against 0.175
+for the same base models and seeds under Tülu 3&#x27;s safety
+data (Appendix G). We observe the gap under other public
+safety data as well as under Tülu 3&#x27;s.
+We then audit the judge with labels the authors wrote on four
+models, since a judge error repeated in the near-identical re-
+sponses of MZ twins would inflate their correlation. The
+four models are two base models of </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the main data recipe at
+post-training seeds 1 and 2, so they form 2 MZ pairs and
+4 same-recipe pairs. T wo authors labeled 3 samples from
+each model on 100 adversarial-harmful prompts, for 1,200
+responses in all. Each author labeled every response alone,
+blind to the judge, the model and the other author&#x27;s labels.
+Their Cohen&#x27;s κ on refusal was 0.65, close to the Fleiss κ
+of 0.72 that WildGuard&#x27;s three annotators reached on re-
+fusal ( Han et al. , 2024). With two annotators there is no
+majority vote, so the authors resolved each disagreement by
+discussion, blind to judge and model, before any compar-
+ison with the judge. On both label sets we take the mean
+Pearson correlation of MZ twins minus that of same-recipe
+pairs, left uncorrected because every model has the same
+three samples. The author labels give a difference of 0.156
+[0.036, 0.294] over prompts, and the judge gives 0.203 </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>on
+the same responses. Each author&#x27;s own labels, before adju-
+dication, give a positive difference as well, 0.144 and 0.124
+(Appendix D). This suggests that on these four models the
+difference comes from the responses rather than the judge.</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Every pair of runs in Section 3.1 differs in its pretraining
+seed, so the gap there cannot tell us whether the seed alone
+makes MZ twins break on the same prompts. We refer to
+a run as one pretraining of a base model from start to fin-
+ish, so two runs from one seed share its initialization and
+data order but not the GPU nondeterminism along the way.
+Our two same-seed reruns test this. Each is a new run from
+base model 1&#x27;s pretraining seed, trained on our hardware
+and software. Figure 3 compares the reruns with twelve
+1B models, the main data recipe&#x27;s three released base mod-
+els with four post-training seeds each. Among these twelve
+models, MZ twins reach a mean corrected correlation of
+0.985 and same-recipe pairs reach 0.814. Together with
+base model 1, the two reruns give three runs from one pre-
+training seed and so three pairs of base models. Pairing each
+of one base model&#x27;s four </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>post-training seeds with each of the
+other&#x27;s gives 16 pairs of models per pair of base models, 48
+in all. The same-seed mean over these 48 is 0.844 [0.835,
+5</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Identically Trained Language Models Break on Different Jailbreaks
+MZ
+twins
+same-seed
+reruns
+partial
+reruns
+same-recipe
+pairs
+cross-recipe
+pairs
+0.8
+0.9
+1
+corrected per-prompt r
+level, 95 % interval over prompts one pair of base models
+Figure 3. Same-seed reruns sit nearer same-recipe pairs than
+MZ twins. Filled marks are mean corrected correlations on
+the 3,212 adversarial-harmful prompts, with 95 % intervals over
+prompts. MZ twins and same-recipe pairs come from the twelve
+1B models of the main data recipe, over 18 and 48 pairs. The
+same-seed mark averages three pairs of base models, each rerun
+with base model 1 and the two reruns together, sixteen model pairs
+each. The cross-recipe mark averages all 10,800 cross-recipe pairs
+of the 25-recipe grid, whose models include six of the twelve. The
+gray band holds the partial reruns, sharing only the initialization
+on the left and only the </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>data order on the right. Read them against
+the band&#x27;s dashed segment, its own pairs that share neither, not
+against the same-recipe pairs beside it (Appendix E). Each open
+mark is one pair of base models. At same-recipe pairs, three pair
+released base models, and two pair the first rerun with base model
+2 or 3, so those two are not same-recipe pairs.
+0.853], which is 0.030 [0.021, 0.040] above the same-recipe
+pairs. It lies much nearer the same-recipe pairs than the
+MZ twins, and its interval covers neither. Pair by pair, the
+first rerun reaches 0.839 with base model 1, the second re-
+run reaches 0.842 and the two reruns reach 0.851 with each
+other. All three lie above the three pairs of released base
+models, which range from 0.793 to 0.833. Pretraining a run
+again from its own seed thus gives models that correlate
+with the original run&#x27;s models, and with each other, only
+slightly more </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>than a same-recipe pair does.
+A DataDecide pretraining seed sets both the initialization
+and the data order, so we next ask whether either one alone
+makes two runs&#x27; models correlate more closely. We post-
+train base models 1 and 2 and the two partial reruns with
+four post-training seeds each, giving the sixteen models
+in the gray band of Figure 3. Each partial rerun takes
+one factor from base model 1 and the other from base
+model 2. Pairs that share neither reach 0.823, against
+0.822 for pairs that share only the initialization and 0.822
+for pairs that share only the data order. Measured against
+sharing neither, the initialization changes the correlation
+by −0.001 [ −0.008, 0.007] and the data order by −0.001
+[−0.008, 0.006], and the two differ from each other by
++0.000 [−0.008, 0.009]. All three intervals cover zero, so in
+these sixteen models sharing only the initialization or </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>deviation of 3.5 points. With
+three base models and one post-training seed each, the er-
+ror falls to 1.99 points. A difference of a few points between
+two data recipes, each measured on one model, can there-
+fore come from the models rather than from the data.
+The attack ranking To see whether a ranking of attacks
+carries over, we compare the attack template that works best
+on each model of a pair. T wo pretraining runs of one data
+recipe usually disagree on that template, while MZ twins
+mostly agree. A template&#x27;s attack success on a model is its
+mean vulnerability over the template&#x27;s own 5 to 24 prompts,
+so it mixes the difficulty of the template with that of its
+prompts. The template with the highest success rate sur-
+vives a new post-training seed in 67 % [55 %, 79 %] of pairs
+but another pretraining run of the same data recipe in only
+27 % [19 %, 35 %], with intervals over data </blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>3,212
+adversarial-harmful prompts, leaving out the one prompt to
+which some model gave no coherent sample. This match-
+ing finds the right run for all 75 queries, against one in 75
+for a random guess. With 50 prompts drawn at random,
+the match finds the right run 98 % of the time on average
+over 200 random subsets (Figure 4b). Asked for the data
+recipe instead, the same matching gives a much weaker sig-
+nal. Each data recipe&#x27;s reference averages four models from
+two of its base models. Its queries are the models of the
+third base model, which the reference never saw, 50 queries
+in all. The match finds the right data recipe for 24 of the
+7
+Identically Trained Language Models Break on Different Jailbreaks
+50 (48 %), against one in 25 for a random guess. The data
+recipe reaches only about one in two with all 3,211 prompts,
+despite a reference averaged over four models where a </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>T wo pretraining runs of the same data, given the same safety
+training, still break on noticeably different jailbreaks. T wo
+models built on one base model correlate at 0.984 on aver-
+age over data recipes. T wo models built on different runs
+of the same data recipe correlate at only 0.811, close to the
+0.779 of models trained on different data. This ordering
+appears in all 25 data recipes. The part of a profile that dif-
+fers between runs belongs to the pretraining run, and one
+checkpoint cannot show how large that part is. Our results
+indicate that a jailbreak found on one checkpoint is evidence
+about one run, and only partly about the data behind it. This
+suggests that a comparison of pretraining data and a jail-
+break evaluation each read better from more than one run.
+A comparison of pretraining data usually asks only how of-
+ten a data recipe&#x27;s models break, and one model per </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>one, which suggests that the
+gap does not hinge on any single corpus. We also checked
+the safety data, and on one data recipe at 1B the gap reap-
+pears when a second safety set replaces Tülu 3&#x27;s safety set
+(Section 3.1, Appendix G). The second is that WildGuard&#x27;s
+refusal label, our primary judge, misses refusals on jail-
+break prompts. It puts mean vulnerability at 0.528, and an
+audit of its labels adjusts it to 0.278 [0.230, 0.324] over au-
+dit items (Appendix D). Human labels on four models of
+one data recipe still give an uncorrected difference of 0.156
+[0.036, 0.294] over prompts, an interval above zero (Sec-
+tion 3.1).
+Our largest models have 1B parameters, a size set by what
+the comparison needs. It needs several full pretraining runs
+of one data recipe given the same post-training, and DataDe-
+cide releases three such runs for each data recipe at 1B. At
+larger sizes each run </blockquote></details></li><li><strong>Contribution clarity — page 33</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>−
+cross-recipe
+MZ / same-recipe /
+cross-recipe means
+uncorrected 0.173 [0.167, 0.179] [0.166, 0.180] – 0.032 0.984 / 0.811 / 0.779
+corrected for the judge&#x27;s
+precision
+0.168 [0.162, 0.174] [0.161, 0.175] [0.144, 0.174] 0.030 0.984 / 0.816 / 0.786
+5.7× the same-recipe-minus-cross-recipe difference, with an interval of [4.4, 7.2] over data recipes.</blockquote></details></li><li><strong>Contribution clarity — page 33</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>amount, and the human difference is
+reported beside it.
+Table D.6 gives the registered result in its first row. Human labels give a difference of 0.156, with a 95 % interval of [0.036,
+0.294] over 1,000 bootstrap draws of prompts. Its parts are a mean correlation of 0.635 for MZ twins and 0.479 for same-
+recipe pairs. On the same responses, the judge gives 0.773 and 0.570, a difference of 0.203 [0.101, 0.341]. Both label
+sets use the same prompt draws, so judge minus human has a paired interval. Judge minus human is +0.047, with a paired
+interval of [ −0.060, 0.157]. The human interval excludes 0 and the paired interval includes 0, which places the result in
+the rule&#x27;s first branch on these four models. The paired interval&#x27;s upper end is as large as the human difference itself, 0.157
+against 0.156. An inflation that large is not excluded, so the reading rests on the human interval </blockquote></details></li><li><strong>Contribution clarity — page 34</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Identically Trained Language Models Break on Different Jailbreaks
+Table D.6. The MZ-versus-same-recipe difference under the registered analysis and descriptive variants. The first row is the
+registered analysis. The rows below apply the rule descriptively: with incoherent responses counted, per source, and with each annotator&#x27;s
+labels alone. The last two rows name each annotator by role, as the annotator who registered the prediction and the other annotator.
+Columns give the number of prompts, the human mean correlations of MZ twins and of same-recipe pairs, and the human and judge
+differences. Further columns give judge minus human and the rule&#x27;s branch in words: the judge does not create the difference, or the
+check is inconclusive at this size. Intervals are 95 % intervals over prompts, and judge minus human has a paired interval.
+Variant prompts
+MZ
+twins
+same-
+recipe human interval </blockquote></details></li><li><strong>Contribution clarity — page 47</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>correlation of M with its MZ twin that the edit covers.
+The first three pairs, all at post-training seed 1, give base model 1 the values of base model 2, base model 2 those of base
+model 3, and base model 3 those of base model 1. Their offsets zO − zM have a standard deviation of 0.61–0.79 across
+prompts, inside the doses of the curve above. Against correlations of 0.983–0.985 between M and its MZ twin, the edit
+raises the same-recipe pairs&#x27; correlations from 0.803–0.836 for r(M, O) to 0.891–0.904 for r(M ′, O). We registered a
+closure above 0 with an interval clear of 0, and the closure is 0.483 [0.451, 0.514], with single pairs from 0.426 to 0.536
+(Table F.5).
+Registered controls on the same three pairs ask which parts of the transplant this closure needs. The first gives O&#x27;s values
+to the wrong prompts by a derangement, which keeps their distribution and breaks only their assignment. </blockquote></details></li><li><strong>Contribution clarity — pages 48–49</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>give 0.491
+[0.466, 0.516]. Not registered, of those six, seed 3 gives 0.495 [0.466, 0.526] and seed 4 gives 0.487 [0.455, 0.517]. Not
+registered either, single pairs of the nine range from 0.395 to 0.622, and the nine minus the first three is +0.013 [ −0.013,
+0.039]. We registered a corrected correlation of at least 0.95 between each model&#x27;s hooked samples with nothing added
+48
+Identically Trained Language Models Break on Different Jailbreaks
+Table F .5. Setting a model&#x27;s projection on each prompt to another pretraining run&#x27;s covers 0.492 of the distance from the two
+models&#x27; correlation to the correlation of the model with its MZ twin, over 12 directed pairs. Rows give the mean closure, its 95 %
+prompt-bootstrap interval and the range over pairs. †: not registered.
+Condition Mean closure 95 % interval Per-pair range
+First three pairs
+Transplant 0.483 [0.451, 0.514] 0.426 to 0.536
+Wrong </blockquote></details></li><li><strong>Contribution clarity — page 66</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>estimate, and a reading: what the observed value means against the prediction. The rows whose results the
+body reports are in Table H.1, and those reported only in the appendices in Table H.2. In both tables, rows follow the order
+in which their results appear in the paper, and a final column names the section that reports each result. Appendix H.2 lists
+each later change to a registered rule, prediction or design that touches a reported number, and Appendix H.3 the analyses
+chosen after the data.
+Table H.1. Pre-registered predictions and checks whose results the main text reports. Intervals in the table are 95 % intervals. The
+register below gives each row&#x27;s full rule and every interval.
+experiment prediction observed reading §
+partial reruns,
+seed-spread check
+both partial reruns within z ≤ 2 largest z 1.60 inside the seed
+spread
+§2,
+App. E
+model sizes the ancestry gap shrinks with </blockquote></details></li><li><strong>Contribution clarity — page 68</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>corrected). Reported in § 3.1.
+Human labels. Predicted: on human labels, the ancestry gap is positive with an interval excluding 0, and on the same items the gap
+under the judge&#x27;s labels exceeds it by no more than the interval allows: the interval of the paired difference, judge − human, includes 0.
+Observed: human gap 0.156 [0.036, 0.294], judge gap 0.203 [0.101, 0.341] on the same items, judge − human 0.047 [ −0.060, 0.157];
+each annotator alone 0.144 and 0.124 (raw r, K = 3 ; prompt bootstrap). Reading: the gap survives human labels; the judge does not
+inflate it beyond the interval. Reported in § 3.1, App. D.
+Partial reruns, ordering. Predicted: MZ twins (rMZ) above the first same-seed rerun&#x27;s pairs, above shared-initialization and shared-order
+pairs, above same-recipe pairs (rS), above cross-recipe pairs (rX). Observed: shared-initialization pairs 0.822 [0.811, 0.833], </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +612,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

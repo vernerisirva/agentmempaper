@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../../index.html">Research feed</a> <a href="../../most-cited.html">Most cited</a> <a href="../../trending.html">Trending AI &amp; LLM</a> <a href="../../leaderboard.html">Popularity leaderboard</a> <a href="../../coverage.html">Coverage</a> <a href="../../archive.html">Archive</a> <a href="../../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment · <a href="../../papers/can-image-generation-help-visual-reasoning-an-empirical-study-069f270d.html">Current research card and receipt</a></p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>Can image generation help visual reasoning? An empirical study</h1>
           <p class="hero-copy">Xueyang Yu, Yifan Jing, Taiming Lu, Linrong Cai, Zhipeng Cai, Yunyang Xiong, Gabriel Sarch, Zhuang Liu</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,346 @@
             <p>Language models think in words; then multimodal models might think in images. So we build a pipeline: when a model is given a visual question, it prompts an image generator and uses its output as an additional context to answer. Yet, for both vision-language and unified models, reasoning with image generation genera...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The manuscript is a thorough, transparent, and methodologically sound empirical investigation with extensive ablation studies, matched controls, confidence intervals, and solid error attribution.</p>
+      <p>The authors explicitly address constraints including focusing strictly on static image generators rather than video or simulator world models, and evaluating QA benchmarks rather than open-ended planning tasks.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-24T06:22:28.089848+00:00.</p>
+        <p>Coverage: 64207 of 64207 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Language modelsthink in words; then multimodal models mightthink in images.
+So we build a pipeline: when a model is given a visual question, it prompts
+an image generator and uses its output as an additional context to answer.
+Yet, for both vision-language and unified models, reasoning with image gener-
+ation generally reduces accuracy. Compared with reasoning in text, mean ac-
+curacy drops 3.7 percentage points, with declines on 9 of 10 benchmarks. We
+find that (1) poor generation prompts and inaccurate generated images drive
+most failures, and (2) additional image generation yields smaller gains than
+additional textual reasoning. Overall, adding visual generation expands what
+models can produce, but does not automatically make them better reasoners. 1
+What color is the stool?
+&quot;Zoom in on
+the stool.&quot;
+VLM
+Image generator
+truth: blue VLM answers </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>image training data, and RealUnify (Shi
+et al., 2025b) studies how understanding and generation support each other in unified models. We
+useReasoning with Imagination(Figure 2) to measure how a generated helper changes the answer
+to a visual question. In the first turn, a VLM writes a short hint describing an image that would
+help, such aszoom into the top-left panel and annotate the legend. A generator uses the hint and the
+input images to produce the helper. In the second turn, the VLM answers using the originals and the
+helper together. We compare each model with its own direct-answer baseline, modular or unified.
+We evaluate 13 VLM–generator pipelines and two unified models, BAGEL (Deng et al., 2025) and
+Janus-Pro-7B (Chen et al., 2025b), on nine benchmarks spanning ten tasks. Generation lowers
+accuracy in 106 of 130 pipeline–task comparisons, losing up to 31.3 points on VSTAR (Wu &amp; </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Xie,
+2024). Each unified model loses accuracy on eight tasks. BAGEL gains on MathVista (Lu et al.,
+2024) and RoboSpatial-Compatibility (Song et al., 2025a), Janus on VisualPuzzles and Rover-TG.
+We examine where errors enter the pipeline, hold the planning turn fixed while changing the helper,
+and vary the number of generation calls (Section 5).
+•Hint and image quality.Of the failures we annotated, 66% had a bad hint, 28% a faulty image,
+and 6% an error in the final inference. On VSTAR, when the hint calls for a crop, applying it to
+the original pixels raises accuracy by 20.9 points over a generated edit.
+•Test-time scaling depends on the task.Extra text reasoning raises accuracy on two of three
+benchmarks. With up to ten image edits, ChartQAPro and MathVista stay below their no-
+generation baselines at every checkpoint. ERQA ends above baseline.
+These comparisons separate failures in </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Reasoning with Imaginationinserts one generated image into a VLM&#x27;s reasoning (Figure 2). The
+input is a visual question: one or more images and a question about them. Instead of answering
+directly, as in the text-only baseline, the model proceeds in three steps.
+Step 1: Hint.In the first turn, the VLM receives the images and the question but is instructed not to
+answer yet. Instead, we prompt it to write a hint of one or two sentences describing a single helper
+image that would make the question easier, such as &quot;zoom into the top-left panel and annotate the
+legend&quot; or &quot;rotate the first image to the right by 30 degrees.&quot;
+Step 2: Generation.An image generator draws the helper image from the hint and the input im-
+ages. Generators that accept only one image edit the first input image; those that accept several see
+all of them. Unless stated otherwise, each question receives one helper </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>image.
+Step 3: Inference.The helper image is added to the same conversation in a second turn. The VLM
+then answers with the question, the original images, its hint, and the helper image all in context, and
+is asked to use evidence from every image. All prompts are in Appendix B.
+Modular and unified models.In modular pipelines, a VLM plans and answers, and a separate
+generator produces the helper. In the unified setting, one model performs all three steps. For Janus-
+Pro-7B, we condition its generation head on the original image embeddings and the hint. The same
+backbone then answers from the original images, hint, and helper.</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>ChartQAPro VisuLogic VisualPuzzles VSTAR Rover-TG
+VLM + generator
+Gemini66.4 36.4 46.2 88.0 41.9
++ Nano-Banana 58.1 −8.3 34.1 −2.3 34.9 −11.3 71.7 −16.3 22.1 −19.8
+Qwen3-VL 4B35.6 26.322.181.3 31.9
++ SD3.5 33.6 −2.0 25.4 −0.9 23.3 +1.2 63.4 −17.9 18.3 −13.6
++ FLUX.1 35.5 −0.1 26.0 −0.3 22.7 +0.6 77.5 −3.8 18.3 −13.6
++ Qwen-Image-Edit 33.2 −2.4 24.7 −1.6 21.9 −0.2 50.8 −30.5 16.0 −15.9
++ Nano-Banana 35.2 −0.4 24.9 −1.4 23.4 +1.3 59.7 −21.6 21.5 −10.4
+Qwen3-VL 8B40.825.6 23.181.622.9
++ SD3.5 38.6 −2.2 24.4 −1.2 23.4 +0.3 54.5 −27.1 17.4 −5.5
++ FLUX.1 38.7 −2.1 25.1 −0.5 22.4 −0.7 69.6 −12.0 18.9 −4.0
++ Qwen-Image-Edit 38.3 −2.5 25.4 −0.2 23.4 +0.3 50.8 −30.8 22.1 −0.8
++ Nano-Banana 40.4 −0.4 26.4 +0.8 25.0 +1.9 58.3 −23.3 24.1 +1.2
+GLM-4.6V Flash60.5 25.9 37.0 86.2 33.4
++ SD3.5 56.9 −3.6 24.8 −1.1 34.9 −2.1 60.7 −25.5 28.8 −4.6
++ FLUX.1 58.9 −1.6 25.1 −0.8 34.2 −2.8 82.2 −4.0 29.1 −4.3
++ </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>its own Nano-Banana, for 13 modular pipelines in total. We
+also evaluate BAGEL (Deng et al., 2025) and Janus-Pro-7B (Chen et al., 2025b) as unified models.
+All models use non-thinking mode unless otherwise specified.
+Benchmark selection.We evaluate on nine benchmarks covering six kinds of visual reasoning
+(Table 2). We exclude Rover-TG&#x27;s spatial-context task and ChartQAPro&#x27;s paragraph-context task,
+and split RoboSpatial into its compatibility and configuration questions, giving ten tasks.
+Evaluation protocol.We score answers by rule where possible and otherwise with Gemini-2.5-
+Flash (Comanici et al., 2025); the Janus-Pro-7B evaluation, matched controls, and extended scaling
+runs use Gemini-2.5-Flash-Lite. The judge&#x27;s accuracy is within 0.4 points of rule-based scoring and
+2 points of human grading (Appendix C.2). Inference settings are in Appendix A.
+4</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>MathVista SAT ERQA RS-Compat. RS-Config.
+VLM + generator
+Gemini78.6 79.3 66.8 76.2 82.9
++ Nano-Banana 74.5 −4.1 76.7 −2.6 64.3 −2.5 76.2 0.0 81.0 −1.9
+Qwen3-VL 4B62.3 66.3 44.345.780.8
++ SD3.5 53.3 −9.0 64.7 −1.6 41.8 −2.5 68.6 +22.9 67.5 −13.3
++ FLUX.1 58.3 −4.0 65.3 −1.0 43.5 −0.8 65.7 +20.0 68.3 −12.5
++ Qwen-Image-Edit 48.8 −13.5 60.0 −6.3 38.5 −5.8 69.5 +23.8 75.6 −5.2
++ Nano-Banana 57.6 −4.7 61.4 −4.9 40.0 −4.3 69.5 +23.8 75.8 −5.0
+Qwen3-VL 8B61.2 70.1 44.361.6 80.4
++ SD3.5 52.4 −8.8 64.3 −5.8 40.0 −4.3 77.1 +15.5 77.2 −3.2
++ FLUX.1 57.3 −3.9 65.4 −4.7 42.8 −1.5 70.5 +8.9 81.3 +0.9
++ Qwen-Image-Edit 56.9 −4.3 61.6 −8.5 38.5 −5.8 77.1 +15.5 75.6 −4.8
++ Nano-Banana 60.7 −0.5 61.8 −8.3 40.0 −4.3 72.4 +10.8 79.4 −1.0
+GLM-4.6V Flash83.365.847.866.779.8
++ SD3.5 79.9 −3.4 65.3 −0.5 37.3 −10.5 79.1 +12.4 76.4 −3.4
++ FLUX.1 80.1 −3.2 64.0 −1.8 43.0 −4.8 78.1 +11.4 79.7 −0.1
++ </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Qwen-Image-Edit 77.0 −6.3 68.0 +2.2 43.0 −4.8 67.6 +0.9 78.8 −1.0
++ Nano-Banana 80.1 −3.2 68.0 +2.2 43.2 −4.6 71.4 +4.7 76.4 −3.4
+unified models
+BAGEL 41.863.3 43.246.782.1
++ generation49.9 +8.1 54.7 −8.6 40.8 −2.4 72.4 +25.7 73.2 −8.9
+Janus-Pro-7B37.4 46.7 34.5 34.3 71.5
++ generation 28.0 −9.4 44.7 −2.0 20.3 −14.3 24.8 −9.5 60.2 −11.4
+Table 4:Modular pipelines gain most consistently on RoboSpatial-Compatibility.Accuracy
+generally drops on MathVista, SAT, ERQA, and RoboSpatial-Configuration. Notation as in Table 3.
+Generation usually lowers accuracy.Across the 13 modular pipelines (Table 3 and Table 4), gen-
+eration lowers accuracy in 106 of the 130 results (82%), by 3.7 points on average. In every pipeline,
+it lowers accuracy on at least six of the ten tasks, and in 12 of the 13, on at least eight. Both unified
+models also lose accuracy on eight tasks, but they gain on different ones: </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>BAGEL on RoboSpatial-
+Compatibility and MathVista, Janus-Pro-7B on VisualPuzzles and Rover-TG.
+Stronger models do not help.Gemini 3.0 Flash, which has the highest text-only accuracy on eight
+of the ten tasks, loses the most: with Nano-Banana, it drops on nine tasks, by 6.9 points on average,
+and gains on none. Doubling Qwen3-VL from 4B to 8B barely changes the average loss (3.4 vs. 3.2
+points). Even the strongest generator, proprietary Nano-Banana, loses in 31 of its 40 results.
+Losses are largest on visual search.On VSTAR, which asks about small objects in high-resolution
+images, every pipeline loses accuracy, by 3.8 to 31.3 points and 21.0 on average. ChartQAPro,
+MathVista, and ERQA also decline in every pipeline, by 2.4, 5.3, and 4.3 points on average.
+Gains are confined to one spatial task.RoboSpatial-Compatibility is the only task where gener-
+ation helps consistently: accuracy </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>rises in 12 of the 13 pipelines, by up to 23.8 points, and never
+falls. A plausible reason is that its questions are hypothetical (would an object fit in a given place?),
+so drawing the object in place depicts the scene in question. RoboSpatial-Configuration, which asks
+about the scene as it is, declines in 12 of the 13 pipelines. Gains elsewhere are at most 2.2 points.
+5</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>model / variant ChartQAPro VSTAR
+acc. call (%) acc. call (%)
+Qwen3-VL 4B (text) 35.6 0.0 81.3 0.0
++Forced-Gen 35.5 100.0 77.5 100.0
++Selective-Gen 35.6 9.8 80.6 4.0
+Qwen3-VL 8B (text) 40.8 0.0 81.6 0.0
++Forced-Gen 38.7 100.0 69.6 100.0
++Selective-Gen 40.2 11.5 81.6 2.0
+(a) generation policy ablation
+0 100
+ChartQAPro
+VisualPuzzles
+VSTAR
+Rover
+MathVista
+SAT
+ERQA
+0 100 0 100
+Hint Generation Inference
+Qwen Gemini
+0 100
+ChartQAPro
+VisualPuzzles
+VSTAR
+Rover
+MathVista
+SAT
+ERQA
+0 100 0 100
+Hint Generation Inference
+Qwen Gemini
+0 100
+ChartQAPro
+VisualPuzzles
+VSTAR
+Rover
+MathVista
+SAT
+ERQA
+0 100 0 100
+Hint Generation Inference
+Qwen Gemini (b) failure attribution
+Figure 3:Given the choice, the model rarely generates. Most annotated errors start with the
+hint. (a)UnderSelective-Gen, Qwen3-VL generates for fewer than 12% of questions.Forced-Gen
+lowers accuracy on both benchmarks.(b)Share (%) of </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>failures by the step that went wrong. Bad
+hints dominate spatial and embodied tasks, bad generations ChartQAPro and VSTAR.
+How often does the model choose to generate?By default, the model always generates an image.
+When Qwen3-VL (4B or 8B) may choose (Selective-Gen), it calls the generator on 2–12% of ques-
+tions and stays within 0.7 points of text-only accuracy. Generating for every question (Forced-Gen)
+lowers accuracy by up to 12 points on VSTAR (Figure 3a).
+Most annotated failures start with the hint.We labeled 10–20 failed examples per sampled
+benchmark by the step that went wrong (Figure 3b, Appendix C.4). Of these, 66% had a bad
+hint, 28% a bad generation, and 6% an error in the final answer. On ChartQAPro and VSTAR, the
+generator often lost details the hint identified correctly. On spatial, embodied, puzzle, and STEM
+tasks, a common error was a generic crop or zoom request that </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>missed the information needed.
+Fixed hints and reference images.With Qwen3-VL 8B and Nano-Banana, a fixed task-specific
+hint yields accuracies 0.7 points above the text-only baseline on Jigsaw and 2.2 points above it on
+Spatial (Table 5a). Supplying the reference image directly yields gains of 2.5 points on Jigsaw, 5.1
+on Maze, and 2.1 on Multi-hop. Even these idealized inputs raise accuracy by at most 5.1 points
+over the text-only baseline. Appendix A describes the setup of both interventions.
+Examples show the same two failure sources.Figure 4 shows errors in localizing a region, per-
+forming an edit, and reproducing a diagram, and correct answers despite flawed helpers. To isolate
+the helper&#x27;s contribution, we next change only the image in the answer turn.
+condition Jigsaw Spatial Maze Multi-hop
+text-only 47.3 42.1 44.7 65.4
++controlled prompt 48.0 44.3 – –
++oracle visual 49.8 – 49.8 </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>helper(b)misses the
+region the question asks about or(c)destroys evidence that was in the input.
+Changing the helper while holding planning fixed.For Qwen3-VL 8B, we fix the original inputs,
+hint, turn structure, and final instruction; the answer turn adds no image, a copy of the first original,
+or a FLUX.1-Kontext helper. On VSTAR, the helper introduces 28 errors and corrects eight relative
+to the hint alone, lowering accuracy from 60.2% to 49.7%. Relative to the repeated original (58.6%),
+the loss is 8.9 points. Both losses are significant (Appendix C.8), unlike the changes on RoboSpatial-
+Compatibility (+1.9 points) and ChartQAPro (−0.1).
+Executing the requested crop and preserving evidence.For hints that explicitly request a crop or
+zoom, Qwen3-VL 8B locates the region on the first original image, and we crop those pixels. On
+the 43 eligible VSTAR questions, cropping scores 72.1% </blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>and generation 51.2%. A hint that asks
+the planner to preserve task-relevant objects, text, and numbers scores 62.8% alone and 52.9% with
+a generated helper on VSTAR. Both differences are significant (Table 11).
+The effect of repeated generation depends on the task.For Qwen3-VL 8B with FLUX.1-
+Kontext, a second generation call lowers accuracy further on all three benchmarks (Figure 5a). Over
+ten edits with a fixed hint (Appendix C.7), ChartQAPro and MathVista stay below their baselines at
+every round, while ERQA rises from 42.5% to 45.5%. Accuracy fluctuates across rounds.
+7
+66%
+28%
+6%
+Bad hint
+Bad generation
+Bad inference
+−2 0 2 4
++ text
++ vision
++ both
++3.6
+−2.5
+−1.8
+−8 −4 0
+ChartQAPro
+ERQA
+MathVista
+−2.1
+−4.1
+−1.5
+−7.6
+−3.9
+−5.6
+1× Gen
+2× Gen
+−10 0 +10 +15
+ChartQAPro
+ERQA
+MathVista
++15.8
+−7.6
++2.5
+(a) Visual scaling (b) Failure breakdown
+(c) Text scaling (d) Mean over the three </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>benchmarks
+Figure 5:Text reasoning and one or two generation calls on three benchmarks. (a)For Qwen3-
+VL 8B with FLUX.1-Kontext, a second generation call lowers accuracy further on all three bench-
+marks.(b)Share of annotated failures by the step that went wrong.(c)Chain-of-thought reasoning
+raises the same model&#x27;s accuracy on ChartQAPro and MathVista but lowers it on ERQA.(d)Mean
+change over all three benchmarks from adding text reasoning (as in c), one generation call (1× Gen
+in a), or both (Table 5b). Values in (a), (c), and (d) are changes from the text-only baseline, in points.
+Thinking does not close the gap.Without generation, thinking raises accuracy on ChartQAPro
+(15.8 points) and MathVista (2.5) and lowers it on ERQA (7.6), as in Figure 5c. With thinking on,
+generation still lowers accuracy on all three benchmarks (Table 5b). The loss grows on ChartQAPro
+(from 2.1 to 5.4 </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>points) and ERQA (1.5 to 7.9) and shrinks only on MathVista (3.9 to 2.9). Stronger
+reasoning in text alone does not make the generated images useful (Appendix C.6).</blockquote></details></li><li><strong>Contribution clarity — page 17</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>setting jigsaw math-geo
+easy hard easy hard
+text-only 76.8 34.2 55.2 23.1
++generation77.1(+0.3) 31.0(-3.2)54.9(-0.3) 19.8(-3.3)
+Table 7: Generation degrades performance primarily on hard, structured instances. On easy exam-
+ples, generation leaves accuracy nearly unchanged, whereas performance drops by over 3 points on
+the hard subsets of both the jigsaw and math-geo tasks. Accuracy (%) is reported for Qwen3-VL 8B
+with Nano-Banana; parentheses show changes relative to text-only inference.
+judge ChartQAPro VSTAR audit set
+rule-based 40.8 81.6 –
+Gemini-2.5-Flash 41.2(+0.4)81.6(+0.0)37.0(-2.0)
+human – – 39.0
+Table 8: LLM-based evaluation closely agrees with rule-based and human scoring. Gemini-2.5-
+Flash differs from rule-based accuracy by at most 0.4 points on ChartQAPro and VSTAR, and by
+2.0 points from human annotation on a 100-instance audit set sampled across benchmarks. Results
+are </blockquote></details></li><li><strong>Contribution clarity — pages 17–18</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We use Gemini-2.5-Flash as an LLM judge for benchmarks where rule-based matching is not ap-
+plicable. To assess reliability, we compare it against (1) rule-based evaluation on benchmarks with
+deterministic answer formats, and (2) human annotations on a randomly sampled set of 100 instances
+drawn from all datasets. All results in Table 8 use Qwen3-VL 8B text inference.
+17
+strategy VSTAR ERQA SAT
+text-only 81.6 44.3 70.1
++gen (KV-cache) 32.4 18.7 45.8
++gen (multi-turn) 50.8 38.5 61.6
+Table 9: Multi-turn inference substantially outperforms KV-cache reuse, but accuracy stays below
+the text-only baseline. Re-encoding the generated image in a new turn improves accuracy over KV-
+cache reuse by 15–20 points across all three benchmarks. Accuracy (%) is reported for Qwen3-VL
+8B with Qwen-Image-Edit.
+Consistency with rule-based evaluation.The two evaluators yield closely matching </blockquote></details></li><li><strong>Contribution clarity — page 18</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>aggregate
+accuracies, with identical scores on VSTAR and a difference of only 0.4 percentage points on
+ChartQAPro.
+Consistency with human annotation.On the 100-instance sample set, Gemini-2.5-Flash scores
+37.0 versus human evaluation at 39.0, a 2-point difference well within the margin of inter-annotator
+variation. We additionally rerun Gemini-2.5-Flash three times on ChartQAPro and VSTAR, observ-
+ing a standard deviation of 0.97 percentage points across runs. Together, these checks confirm that
+our evaluation judge is robust and that findings are not an artifact of judge design.</blockquote></details></li><li><strong>Contribution clarity — page 18</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>In the annotated sample,76%of Qwen3-VL failures and57%of Gemini failures stem from bad
+hints, while21%(Qwen) and36%(Gemini) come from bad generation; pure inference failures are
+negligible. Per-task ranges sharpen the dichotomy reported in Section 5: chart and visual-search
+tasks (ChartQAPro, VSTAR) reach 50–90% bad generation, while spatial, embodied, puzzle, and
+STEM tasks (ERQA, MathVista, SAT, VisualPuzzles, Rover) reach 70–100% bad hints. Stylisti-
+cally, Gemini more frequently produces tool-like hints (e.g., Python-style editing instructions) while
+Qwen3-VL produces shorter, under-specified ones; despite this stylistic difference, both models
+exhibit the same task-dependent split.</blockquote></details></li><li><strong>Contribution clarity — page 19</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Condition or comparison VSTAR RS-Compat. ChartQAPro
+Same hint and answer turn
+Questions 191 105 1,425
+Hint only 60.21 59.05 39.86
+Repeated original 58.64 52.38 39.79
+Generated helper 49.74 60.95 39.79
+Explicit crop or zoom requests
+Eligible questions 43 21 2
+Hint only 69.77 66.67 50.00
+Crop of original pixels 72.09 47.62 50.00
+Generated helper 51.16 52.38 50.00
+Evidence-preserving hint, all questions
+Hint only 62.83 53.33 37.33
+Generated helper 52.88 55.24 38.60
+Errors introduced / corrected by generation
+Compared with hint only 28 / 8 6 / 8 28 / 27
+Compared with repeated original 26 / 9 3 / 12 22 / 22
+Compared with crop (eligible only) 12 / 3 1 / 2 0 / 0
+Table 11:Matched helper-image controls for Qwen3-VL 8B with FLUX.1-Kontext.Accuracies
+are percentages. The last block counts correct-to-incorrect and incorrect-to-correct transitions. RS-
+Compat. denotes RoboSpatial-Compatibility.
+19</blockquote></details></li><li><strong>Contribution clarity — page 20</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Within each comparison we reuse the original inputs, the same planning hint, and the same two-
+turn conversation. The final instruction asks the VLM to use the originals and consider any helper
+provided. We decode answers greedily and estimate 95% confidence intervals by resampling paired
+questions 2,000 times. The direct-answer baseline in the main tables answers before planning. The
+hint-only control answers after planning.
+On VSTAR, the generated helper lowers accuracy by 10.5 points relative to the hint alone (95% CI
+[−16.8, −4.7]) and by 8.9 points relative to the repeated original (95% CI [−14.7, −2.6]). Relative to
+the hint alone, accuracy changes by +1.9 points on RoboSpatial-Compatibility (95% CI [−5.7, 8.6])
+and by −0.1 on ChartQAPro (95% CI [−1.1, 1.0]). On the 43 eligible VSTAR questions, cropping
+outperforms generation by 20.9 points (95% CI [4.7, 37.2]). With the </blockquote></details></li><li><strong>Contribution clarity — page 20</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>D LIMITATIONS
+Our study evaluates static image generators and omits two adjacent paradigms that may unlock
+cases where stills fall short:video generatorsandworld-model / simulator generators, which can
+render dynamics, action consequences, and counterfactual rollouts that single-frame edits cannot.
+Whether these temporally grounded generators sidestep the hint and image errors observed here is
+an open question we leave to future work. Our evaluation is also confined toquestion-answering
+benchmarks; visual generation may play a different and possibly more load-bearing role in non-QA
+settings such as long-horizon planning, agentic execution, dialog, or open-ended generation, where
+intermediate visual artifacts are themselves part of the output rather than an aid to a single answer.
+Extending the framework to instruction-tuned reasoning-specialist VLMs and to longer </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +412,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

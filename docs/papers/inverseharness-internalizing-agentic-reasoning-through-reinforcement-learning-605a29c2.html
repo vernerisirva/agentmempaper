@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Assessment inconclusive</p>
           <h1>InverseHarness: Internalizing Agentic Reasoning through Reinforcement Learning</h1>
           <p class="hero-copy">Haiteng Zhao, Yuzhe Gu, Zijian Wu, Lingkai Kong, Songyang Gao, Chengqi Lyu, Zhouqi Hua, Youqing Fang, Yanan Sun, Kai Chen, Wenwei Zhang</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,153 @@
             <p>Reinforcement learning (RL) improves the reasoning capability of large language models (LLMs) by searching and then memorizing successful trajectories, but progress can stall when effective strategies are rarely discovered due to the difficulty of problems through native sampling. Agentic harnesses can elicit strong...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Assessment inconclusive</h2>
+      <p>The manuscript presents a compelling framework for distilling agentic reasoning into policy weights, but it is classified as uncertain due to evaluation circularity. The primary proof-style gains rely on an automated LLM verifier panel that directly matches the acceptance filter used to generate training trajectories, without independent human evaluation calibration or gold-standard formal proof verification.</p>
+      <p>The internal PhD-Paper benchmark contains only 26 problems. Additionally, trajectory internalization falls from 46% to 19.8% across stages, identifying an internalization bottleneck that the authors acknowledge.</p>
       <p>Publication: repository only. Zenodo deposit; no external journal/conference publication evidence in supplied metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-24T06:10:10.234217+00:00.</p>
+        <p>Coverage: 68221 of 68221 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Reinforcement learning (RL) improves the reasoning capability of large language
+models (LLMs) by searching and then memorizing successful trajectories, but
+progress can stall when effective strategies are rarely discovered due to the diffi-
+culty of problems through native sampling. Agentic harnesses can elicit stronger
+reasoning through external orchestration, yet their executions are not directly us-
+able as standalone training trajectories. We introduce HAIR (Harness-Assisted
+Internalization via Reinforcement Learning), which combines an agentic harness
+with InverseHarness to reconstruct successful executions into self-contained tra-
+jectories while preserving the current policy&#x27;s generated reasoning. Interleaved
+with standard RL, this process targets problems where native rollouts fail and re-
+generates training trajectories from the evolving policy. On mathematical reason-
+ing with </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Intern-S2-Preview at 35B and 397B, HAIR outperforms GRPO across
+most evaluated benchmarks under matched backbones, training corpora, and opti-
+mizer steps. At 397B, pass@1 increases from 55.5 to 68.8 on IMO-Proof-Bench
+and from 29.2 to 38.4 on PhD-Paper. Across rounds, harnessed performance
+improves with the policy, while training on successful executions improves stan-
+dalone reasoning, supporting a closed loop of self-improvement. Further analysis
+shows that generating trajectories from the current policy matters beyond correct-
+ness alone. These findings establish harness-assisted training as a promising route
+to self-improvement beyond native sampling.
+1 I NTRODUCTION
+Reinforcement learning (RL) has emerged as a central paradigm for improving large language mod-
+els without proportionally increasing human supervision or relying on increasingly capable teacher
+models, yielding </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We propose HAIR (Harness-Assisted Internalization via Reinforcement Learning), an iterative
+framework following a lift–project–absorb cycle: an agentic harness lifts the current policy into
+an externally orchestrated reasoning process; InverseHarness projects successful executions into
+self-contained trajectories while preserving policy-generated reasoning; and auxiliary supervised
+updates absorb these trajectories into the model. We periodically interleave this cycle with standard
+GRPO, targeting problems for which native sampling yields no successful trajectories. Each cycle
+generates new trajectories from the evolving policy.</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>reconstruction operator rather than a strict mathematical inverse. We imple-
+ment it with an LLM editor constrained to strip protocol-related content, resolve external references,
+and extract incremental reasoning. The editor reorganizes the current policy&#x27;s reasoning rather than
+supplying an independently generated solution. Policy completion and correctness filtering then
+yield standalone training trajectories.</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>exact native-policy sam-
+ple. We provide it to the current policy as a prefill with the reasoning block open and sample
+y ∼ πθ(· | x, z). The completed response a = z∥y is accepted using the same correctness criterion
+as RL judger. Failed attempts are retried up to a fixed continuation budget, and queries with no
+successful completion are discarded.</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Implementation. We use Intern-S2-Preview 35B and 397B ( Bai et al. , 2026) as backbones, alter-
+nating 40 standard GRPO ( Shao et al. , 2024) iterations with one HAIR internalization update and
+setting the native screening budget to K = 32 . Our harness, Intern-S1-MO ( Gu et al. , 2025), uses
+up to 10 solving rounds followed by up to 24 repair–verification rounds, with 3 verification votes
+per lemma and 5 per answer. The editor is the frozen initial backbone at the corresponding model
+scale. Further training and harness details are provided in the appendix.
+Datasets. We train on an internal corpus of 29K competition-, undergraduate-, and research-level
+mathematics problems, approximately two thirds of which are proof-style. Evaluation covers four
+proof-style benchmarks: IMO-Proof-Bench ( Luong et al., 2025), the UGD and Doctoral QE subsets
+of AdvancedMathBench ( Kong et al. , 2026), and </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>HAIR improves pass@1 over matched GRPO on all four proof-style benchmarks at both scales
+(Table 1). At 397B, scores increase from 55.5 to 68.8 on IMO-Proof-Bench ( +24.0% relative) and
+from 29.2 to 38.4 on PhD-Paper ( +31.5%), compared with 67.8 to 75.2 on UGD. At 35B, relative
+gains reach 17.3% on Doctoral QE and 17.4% on PhD-Paper, versus 1.2% on UGD. The larger
+relative gains on several harder benchmarks are consistent with targeting problems where native
+sampling provides limited positive supervision.
+Relative to the initial 397B backbone, the full training procedure raises pass@1 from 29.0 to 68.8 on
+IMO-Proof-Bench and from 16.1 to 38.4 on PhD-Paper. Our 397B model outperforms most reported
+open-source baselines on proof-style evaluation, including DeepSeek-V4-Pro ( 30.0 on IMO-Proof-
+Bench). It also surpasses Gemini 3.1 Pro and Claude Opus 4.8 across these benchmarks, </blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>while
+remaining behind Qwen3.8-Max and GPT-5.6 Sol. These comparisons contextualize overall per-
+formance; the matched GRPO comparison isolates the benefit of the training framework under the
+controlled settings.
+Gains also extend to answer-based benchmarks (Table 2). At 397B, pass@1 rises from 69.0 to
+76.0 on AMO-Bench and from 91.0 to 93.0 on IMO-AnswerBench; at 35B, APEX-2025 improves
+5
+Table 1: Main results across four benchmarks. All values are percentages. The best result per
+column is marked within each block separately: underlined among the reference models, and bold
+within each of our model scales. Marks are not comparable across blocks.
+Model IMO-Proof UGD QE PhD-Paper
+pass@1 pass@4 pass@1 pass@4 pass@1 pass@4 pass@1 pass@4
+Gemini 3.1 Pro 46.7 60.0 52.7 74.5 35.3 57.8 23.8 38.5
+Opus 4.8 35.6 50.0 47.4 64.0 25.0 42.2 9.4 15.4
+Opus 5 67.5 83.3 74.8 89.0 51.9 70.5 40.1 55.8
+GPT </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>5.5 66.7 88.3 66.5 82.5 53.3 82.2 50.7 66.3
+GPT 5.6 77.1 90.8 73.0 86.5 68.3 90.0 61.5 82.7
+GPT OSS 16.0 31.5 27.8 49.5 3.6 12.2 8.8 14.7
+GLM 5.2 27.1 45.8 46.0 65.0 25.5 53.3 13.6 22.1
+DeepSeek V4 Pro 30.0 39.2 53.5 75.5 37.2 58.9 19.2 28.8
+Qwen 3.8 max 70.2 84.2 75.5 87.0 75.0 90.0 40.6 52.9
+35B Baseline 19.0 30.8 45.5 65.5 23.3 47.8 13.2 20.2
+GRPO 38.6 48.3 68.8 83.0 46.9 68.9 20.7 29.8
+HAIR 42.5 53.3 69.6 85.0 55.0 76.7 24.3 36.5
+397B Baseline 29.0 45.0 51.9 70.9 37.7 63.3 16.1 22.1
+GRPO 55.5 63.7 67.8 82.7 58.6 77.6 29.2 41.3
+HAIR 68.8 78.4 75.2 85.7 62.0 77.4 38.4 52.2
+Table 2: Results across AMO-Bench, AnswerBench, and APEX-2025.
+Model AMO-Bench AnswerBench APEX-2025
+pass@1 pass@4 pass@1 pass@1 pass@4
+Gemini 3.1 Pro 69.0 80.0 89.0 59.0 92.0
+Opus 5 72.0 80.0 94.0 96.0 100.0
+GPT 5.6 74.0 81.0 96.0 91.0 100.0
+GPT OSS 48.0 69.0 84.0 31.0 57.0
+GLM 5.2 52.0 76.0 77.0 37.0 67.0
+DeepSeek </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>V4 Pro 65.0 78.0 87.0 31.0 60.0
+Qwen 3.8 max 79.0 87.0 96.0 87.0 100.0
+35B Baseline 58.0 70.0 87.0 33.0 58.0
+GRPO 61.0 75.0 91.0 34.0 57.0
+HAIR 65.0 79.0 91.0 46.0 66.0
+397B Baseline 65.0 77.0 90.0 39.0 54.0
+GRPO 69.0 83.0 91.0 49.0 80.0
+HAIR 76.0 85.0 93.0 49.0 79.0
+from 34.0 to 46.0. Improvements are not uniform: at 397B, APEX-2025 pass@1 remains 49.0,
+while pass@4 decreases slightly on APEX-2025 ( 80.0 → 79.0) and Doctoral QE ( 77.6 → 77.4).
+Qwen3.8-Max also remains ahead on AMO-Bench ( 79.0 vs. 76.0) and IMO-AnswerBench (96.0 vs.
+93.0).</blockquote></details></li><li><strong>Contribution clarity — pages 8–9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We ablate reconstruction and harness complexity while holding the backbone, training corpus, opti-
+mizer settings, and total optimizer steps fixed (Table 4).
+Removing InverseHarness. Training on raw multi-turn transcripts for the same harness-solved
+problems retains orchestration instructions and references to external intermediate state. This vari-
+ant scores 43.0 on average, below GRPO&#x27;s 43.7 and approximately 4.8 points below full HAIR.
+8
+Table 4: Ablation of the two components of the operator . pass@1 is reported.
+Setting IMO-Proof UGD QE PhD-Paper A vg.
+35B Baseline 19.0 45.5 23.3 13.2 25.3
+GRPO 38.6 68.8 46.9 20.7 43.7
+w/o InverseHarness 38.8 66.7 48.6 18.0 43.0
+w/ simplified harness 40.8 69.8 47.8 21.6 45.0
+HAIR 42.5 69.6 55.0 24.3 47.9
+Successful transcripts alone therefore do not reproduce the benefit of reconstruction into standalone
+trajectories.
+Weakening the harness. </blockquote></details></li><li><strong>Contribution clarity — page 18</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Roughly half the evaluation is proof-style, where a correct final answer can coexist with an unsound
+derivation, so answer matching is not sufficient. Answer-based benchmarks (AMO-Bench, IMO-
+AnswerBench, APEX-2025) are graded by extracting the final answer and comparing it against
+ground truth. Proof-style benchmarks (IMO-Proof-Bench, UGD, QE, PhD-Paper) are graded by the
+step-wise procedure below. Both routes return a binary per-response label, and the same label is
+used for reported accuracy, for the RL reward, and for accepting reconstructed trajectories.
+Step-wise verification. A verifier reads the problem and the candidate proof and reports the index
+of the first erroneous step, or −1 if it finds none. Where a reference solution is available it is supplied
+to the verifier; where the benchmark provides explicit grading criteria, a criteria-aware template is
+used </blockquote></details></li><li><strong>Contribution clarity — page 18</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>instead.
+Pessimistic aggregation. Each verifier is sampled 8 times per response. A response is labelled
+correct only if the fraction of votes reporting an error is below a threshold of 1/8; that is, a single
+dissenting vote out of eight is enough to mark a proof unsound . This is deliberately conservative: for
+the proof-style regime we target, a verifier that overlooks a gap is more damaging than one that is
+too strict, since the former inflates reported accuracy and admits unsound trajectories into training.
+Two verifiers and an adjudicator . Because a single verifier family has systematic blind spots,
+every response is judged independently by two different backbones—Deepseek V4 Pro and GLM-
+5.2 —each aggregated to a binary label as above. When the two agree, their shared label is final.
+When they disagree, the dissenting errors flagged by whichever verifier judged the proof </blockquote></details></li><li><strong>Contribution clarity — page 18</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>unsound
+are passed to a third adjudicator call, which decides whether the alleged error is real; the response is
+labelled incorrect only if the adjudicator confirms it. Responses for which neither verifier produces
+a parseable vote are excluded; responses with no verifier output at all are counted as incorrect.</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +219,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>
@@ -98,7 +235,7 @@
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Provenance</p>
-            <ul><li>Metadata sources: openalex</li><li>Latest revision / source update: 2026-12-22</li><li>Publication date source: openalex</li><li>Publication date precision: day</li><li>Publication date confidence: medium</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-23 04:14:46</li><li>Last seen by Paper Scout: 2026-12-23 04:14:46</li></ul>
+            <ul><li>Metadata sources: openalex</li><li>Latest revision / source update: 2026-12-23</li><li>Publication date source: openalex</li><li>Publication date precision: day</li><li>Publication date confidence: medium</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-23 04:14:46</li><li>Last seen by Paper Scout: 2026-12-24 05:45:08</li></ul>
             <ul><li>DOI: 10.5281/zenodo.25476061</li><li>OpenAlex: W7253853153</li><li>OpenAlex IDs: W7253853153</li></ul>
           </section>
           <section class="detail-panel">

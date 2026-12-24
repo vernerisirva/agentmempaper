@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../../index.html">Research feed</a> <a href="../../most-cited.html">Most cited</a> <a href="../../trending.html">Trending AI &amp; LLM</a> <a href="../../leaderboard.html">Popularity leaderboard</a> <a href="../../coverage.html">Coverage</a> <a href="../../archive.html">Archive</a> <a href="../../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>CORTEX: Learning to Share and Specialize in Dense Language Models</h1>
           <p class="hero-copy">Chuiyang Meng, Ming Tang, Vincent W. S. Wong</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,384 @@
             <p>Large language models are trained on heterogeneous data mixtures, where different knowledge domains require both shared knowledge and specialization. Existing modular approaches typically impose explicit components or discover modules through interpretability analysis after training. In this work, we propose CORTEX,...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The paper presents a coherent, technically well-specified mechanism for internal parameter modularization, robust theoretical bounds, and thorough empirical validation including rigorous matched controls and frozen zero-shot downstream evaluations.</p>
+      <p>The authors clearly acknowledge dependencies on predefined knowledge-domain labels, sensitivity to parameter grouping granularity, additional memory and compute overhead during gradient collection and assignment optimization, and the absence of inference-time speedups.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-24T06:01:27.972598+00:00.</p>
+        <p>Coverage: 115153 of 115153 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Large language models are trained on heterogeneous data mixtures, where different
+knowledge domains require both shared knowledge and specialization. Existing
+modular approaches typically impose explicit components or discover modules
+through interpretability analysis after training. In this work, we propose CORTEX,
+a learning dynamics-inspired framework that learns internal modularization within
+dense language models. CORTEX partitions trainable matrices into parameter
+groups and learns module assignments from domain-conditioned gradient and
+cross-domain gradient similarity. We introduce the selective lesion score and
+module-domain mutual information to characterize the target-domain lesion effects
+and alignment, and analyze how module assignment affects the trade-off between
+assignment bias and update magnitude. Experiments with 160M, Qwen3-8B, and
+Qwen3-32B backbone models show that </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>specialized modules.
+The aforementioned discussion raises the following question:
+Can modularity be formed inside dense LLMs by shaping learning dynamics?
+Answering this question imposes the following requirement:The model must identify shared and
+specialized structures inside the dense parameter space, learn stable module assignments during
+training, and align the learned modules with heterogeneous knowledge domains.To achieve this goal,
+we develop a framework called CORTEX, which supports modularization within dense LLMs. Fig. 1
+shows the modularization of CORTEX. Our contributions are summarized as follows:
+• We propose CORTEX, a learning dynamics-inspired framework for learning modularization
+in dense LLMs. CORTEX learns soft assignments of parameter groups, forming a shared
+module and multiple specialized modules during training.
+• We develop a domain-conditioned module assignment </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>mechanism. CORTEX uses domain-
+conditioned group gradients to determine the module assignment: parameter groups
+with cross-domain aligned gradients are assigned to the shared module, while domain-
+concentrated, less-aligned groups are assigned to the corresponding specialized module.
+• We introduce the selective lesion score and module-domain mutual information to char-
+acterize the target-domain lesion effect and domain alignment. We further show that they
+characterize module contribution and gradient concentration, while the module assignment
+weights control the convergence trade-off.
+• We evaluate CORTEX on synthetic and real mixtures with 160M, Qwen3-8B, and Qwen3-
+32B, against Dense, Random, MoE (Shazeer et al., 2017), MoM (Gong et al., 2024), UpIT
+(Hui et al., 2025), and Self-MoE (Kang et al., 2025). CORTEX achieves the highest exact
+2</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>CORTEX forms modularization during training by coupling module assignment with model updates.
+First, we introduce domain-conditioned group gradients to measure how each knowledge domain
+updates each parameter group. Second, we define the utility scores to determine whether a parameter
+group is more suitable for the shared module or a specialized module. Finally, the module assignment
+parameters and backbone model parameters are updated simultaneously using the utility scores and
+the main task loss, respectively. An overview of CORTEX is presented in Fig. 2 (b).
+Domain-conditioned group gradientsA key question of CORTEX is how to update the assignment
+weights to form modules. The assignment should reflect how each parameter group represents
+different knowledge domains. To this end, CORTEX uses domain-conditioned group gradients for
+module assignment. The intuition is as follows. If </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>several knowledge domains have similar update
+directions on a certain parameter group, then this parameter group should be assigned to the shared
+module. On the other hand, if a specific knowledge domain induces a large gradient magnitude on a
+certain parameter group, then this group is more suitable for a specialized module.
+For a mini-batch ξ, let ξk ={(X, Y, C)∈ξ:C=k} denote the subset of samples from the k-th
+knowledge domain. The loss of ξk is denoted as F(W;ξ k). For the g-th parameter group in the j-th
+parameter matrix, its domain-conditioned gradient with respect to (w.r.t.) the k-th knowledge domain
+is defined as Gj,g,k = Π j,g
+(︁
+∇Wj F(W;ξ k)
+)︁
+, where ∇Wj F(W;ξ k)∈R doutj ×dinj denotes the
+gradient ofF(W;ξ k)w.r.t.W j. The mixture gradient for this parameter group is ∑︁k∈K πkGj,g,k.
+Utility scoreBased on the domain-conditioned group gradients, we define the utility score as </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>a
+metric which measures how suitable a parameter group is for the shared module or a specialized
+module. A higher utility score means that assigning this parameter group to the corresponding module
+is more consistent with the domain-conditioned gradients.
+For the shared module, a parameter group should be useful to multiple knowledge domains,
+while a specialized module requires that the parameter group can represent a specific knowl-
+edge domain. Hence, we define the utility score of the shared module and the m-th mod-
+ule as uj,g,0 = 2K(K−1) ∑︁1≤p&lt;q≤K ⟨Gj,g,p,Gj,g,q ⟩F∥Gj,g,p∥F ∥Gj,g,q ∥F and uj,g,m = ∥Gj,g,κ(m)∥F∑︁k′ ∈K ∥Gj,g,k′ ∥F −
+1
+K−1
+∑︁
+q∈K\{κ(m)}
+⟨Gj,g,κ(m),Gj,g,q ⟩F
+∥Gj,g,κ(m)∥F ∥Gj,g,q ∥F , m∈ M, respectively. ⟨·,·⟩ F and ∥ · ∥F denote the Frobe-
+nius inner product and norm, respectively. The inner product is the sum of products of corresponding
+matrix entries. In particular, </blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>uj,g,0 measures the average similarity between the domain-conditioned
+gradient across all pairs of knowledge domains. A larger value of uj,g,0 indicates that different do-
+mains update this group in similar directions. Hence, the group is better suited to the shared module.
+For uj,g,m, the first term measures the gradient magnitude of the κ(m)-th domain normalized by the
+sum across all domains on the same parameter group. The second term measures the average cosine
+similarity between this domain&#x27;s gradient and those of the other domains.
+5
+Published as a conference paper at ICLR 2027
+Training procedureThe utility scores defined above provide the training signal for the module
+assignment. CORTEX updates the module assignments and backbone parameters simultaneously
+after gradient collection. It calculates the utility scores from the domain-conditioned group gradients
+accumulated for the </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>current update. We use these scores to define the assignment loss as Lassign =
+− 1∑︁
+j∈J Gj
+∑︁
+j∈J
+∑︁
+g∈Gj
+∑︁
+m∈M∪{0} sj,g,muj,g,m. The assignment parameters Ψ are updated by
+minimizing Lassign. The backbone parameters are updated according to the main task loss, which is
+given byL main =E ξ∼P [F(W;ξ)].
+The shared module is updated using gradients from all knowledge domains, while each
+specialized module mainly updates its parameters by using the domain-conditioned gradi-
+ents. Therefore, the j-th trainable parameter matrix is updated by Wj ←W j −
+η ∑︁g∈Gj (︁sj,g,0 ∑︁k∈K πkGj,g,k + ∑︁m∈M πκ(m)sj,g,mGj,g,κ(m))︁ , j∈ J, where η is the learn-
+ing rate. The algorithm of CORTEX is presented in Algorithm 1 in Appendix B.</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>In this section, we provide a theoretical analysis of CORTEX. We first present Proposition 1 to
+motivate the utility scores. Then, we define two module-level interpretability metrics and introduce
+Propositions 2 and 3 to characterize specialization and module-domain alignment. Proposition 4
+establishes a connection between the assignment utility and the main objective. In addition, Theorem
+1 bounds the average squared gradient norm for the modularized update. We present the detailed
+assumptions and proof in Appendix C.
+Proposition 1.We consider that ∇Wj F(W;ξ k) is locally Lipschitz continuous in Wj, with all other
+matrices fixed. For the g-th parameter group in the j-th trainable matrix, an update using the mix-
+ture gradient changes the lossF(W;ξ k) by −η
+(︂
+πk∥Gj,g,k∥2F + ∑︁q∈K\{k} πq⟨Gj,g,k,G j,g,q⟩F )︂+
+O(η2).
+Proposition 1 characterizes the first-order loss change when using the </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>made
+withWon thek-th knowledge domain asR k(W) =E ξk∼Pk [F(W;ξ k)].
+Then, we adopt the idea of a lesion study in neuroscience (Bates et al., 2003; Rorden and Karnath,
+2004) to quantify the specialization between a module and a knowledge domain as follows.
+Definition 3(Selective lesion score).The lesion effect of removing the m-th module on the k-th
+knowledge domain is defined as ∆lesm,k =R k(W drop,m)−R k(W out). We define the corresponding
+selective lesion score asSLS(m, k) = ∆lesm,k − 1K−1 ∑︁q∈K\{k} ∆lesm,q, k∈ K, m∈ M.
+Note that a larger selective lesion score indicates that disabling the m-th module leads to a larger
+performance degradation on the k-th knowledge domain than on the remaining domains, implying a
+stronger specialization between them-th module and thek-th knowledge domain.
+Proposition 2.Removing the m-th module increases the empirical risk compared with the </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>knowledge
+domain and is assigned to the m-th module. We have ∑︁m∈{0}∪M ∑︁k∈K GSm,k = 1. The module-
+domain mutual information is defined as I mod = ∑︁m∈{0}∪M ∑︁k∈K GSm,k ln GSm,kGSmodulem GSdomaink ,
+whereGS modulem = ∑︁k∈K GSm,k, m∈ {0} ∪ M, andGSdomaink = ∑︁m∈{0}∪M GSm,k, k∈ K.
+A larger value of I mod indicates that the module assignment is more aligned with knowledge domains.
+Proposition 3.The upper-bound of I mod is − ∑︁k∈K GSdomaink ln GSdomaink , which is achieved wheneach module corresponds to at most one knowledge domain.
+Proposition 3 provides a scale for interpreting the module-domain alignment. The shared module
+corresponds to multiple knowledge domains, while each module mainly corresponds to a specific
+knowledge domain. Thus, a larger value of I mod indicates that the domain-conditioned gradient
+magnitude is more concentrated on the assigned modules, implying higher </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>step.
+Proposition 4 establishes the connection between the utility scores and the main training objective
+for general domain weights. The first condition requires above-average expected specialized utility,
+while the second requires an above-average contribution to first-order descent on the main loss. When
+both hold, increasing the shared and target specialized assignment weights can improve the utility
+and reduce the expected main loss after one backbone step.
+Then, we present a convergence bound for the modularized update.
+Theorem 1(Convergence bound).Let Wt and W⋆ denote the model at round t and an optimal
+model. For the modularized update with fixed W1 and a constant learning rate η &gt;0, Assumptions 1
+and 2 in Appendix C.4 imply 1T ∑︁Tt=1 E [︂∥∇Lmain(Wt)∥2F ]︂ ≤ 2T η(︁Lmain(W1)− Lmain(W⋆))︁ +
+G2
+T
+∑︁T
+t=1
+∑︁
+j∈J
+∑︁
+g∈Gj
+∑︁
+m∈M πκ(m)E[At1,j,g,m] + 2Lη(G2+σ2)T ∑︁Tt=1 ∑︁j∈J ∑︁g∈Gj </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>E[At2,j,g],
+where At1,j,g,m = (︁1−s tj,g,0 −s tj,g,m)︁2 and At2,j,g = (︁stj,g,0 + ∑︁m∈M πκ(m)stj,g,m)︁2.The ex-pectations are taken over the mini-batches sampled during training.
+In Theorem 1, L is the smoothness constant. For each domain-conditioned group gradient, G2 bounds
+the squared norm of its conditional expectation, and σ2 bounds its conditional variance. The first
+term is the standard initial-optimality gap term. The second term captures assignment bias. The third
+term arises from bounding the second moment of the modularized update. Larger shared assignment
+weights and smaller specialized assignment weights reduce the second term but increase the third
+term. Hence, module assignment controls the trade-off between the assignment bias and update
+magnitude.</blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We evaluate CORTEX on synthetic and real datasets, with additional results in Appendix D.
+7
+Published as a conference paper at ICLR 2027
+Table 1: Comparison between CORTEX and the best baseline in each domain. We show exact match (EM, in %)
+for the synthetic benchmark and negative log likelihood (NLL) for the real-domain benchmarks.
+Backbone / Metric Approach Domain 1 Domain 2 Domain 3 Domain 4 Domain 5 Domain 6</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>EM (%)
+Best Baseline 98.67±0.21(MoM) 97.84±0.27(MoM) 96.21±0.33(MoM) 96.48±0.32(UpIT) 91.31±0.48(PCGrad) 95.71±0.37(Self-MoE)
+CORTEX 99.42±0.18 98.83±0.22 97.62±0.29 98.14±0.26 94.76±0.41 96.88±0.33
+General Code Math Biomedical Legal Reasoning
+Qwen3-8B
+NLL
+Best Baseline 1.6257±0.0108(UpIT) 1.6578±0.0124(MoM) 1.9058±0.0148(Self-MoE) 1.7283±0.0134(PCGrad) 1.8171±0.0140(UpIT) 1.7822±0.0128(Self-MoE)
+CORTEX 1.6199±0.0097 1.6096±0.0115 1.8694±0.0137 1.6778±0.0126 1.7791±0.0131 1.8258±0.0124
+General Code Math Biomedical Legal Reasoning
+Qwen3-32B
+NLL
+Best Baseline 1.3578±0.0093(UpIT) 1.4383±0.0107(MoE) 1.5815±0.0122(MoM) 1.4878±0.0114(MoE) 1.5514±0.0119(UpIT) 1.5597±0.0116(Self-MoE)
+CORTEX 1.3820±0.0091 1.4051±0.0102 1.5798±0.0117 1.4344±0.0109 1.5426±0.0110 1.5279±0.0111
+(a)
+ (b)
+ (c)
+Figure 3: Comparison of the PPL reduction overDenseon (a) the 160M model, (b) Qwen3-8B, and (c) Qwen3-
+32B. </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The PPL reduction ofDenseis zero. Panel (b) also includes PCGrad.
+Table 2: Comparison of downstream scores between CORTEX and the best baseline on each domain. Baselines
+are Dense, Random, MoE, MoM, UpIT, and Self-MoE. We show the average± standard deviation over four
+seeds.
+Backbone Approach General Code Math Biomedical Legal Reasoning
+Qwen3-8B
+Downstream
+Best Baseline 0.5785±0.0062(UpIT) 0.3097±0.0082(MoM) 0.3414±0.0098(Self-MoE) 0.7220±0.0059(UpIT) 0.6219±0.0069(UpIT) 0.4992±0.0091(Self-MoE)
+CORTEX 0.5900±0.0058 0.3074±0.0085 0.3754±0.0102 0.7295±0.0055 0.6472±0.0064 0.4929±0.0088
+Qwen3-32B
+Downstream
+Best Baseline 0.6732±0.0050(UpIT) 0.3930±0.0068(MoE) 0.5322±0.0083(MoM) 0.7950±0.0053(MoE) 0.6939±0.0059(UpIT) 0.6211±0.0076(Self-MoE)
+CORTEX 0.6641±0.0047 0.4253±0.0071 0.5471±0.0080 0.8280±0.0049 0.6974±0.0056 0.6494±0.0072</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Benchmarks and backbone modelsWe evaluate CORTEX on two settings for the mixture of
+knowledge domains. First, we create a synthetic benchmark which contains six knowledge domains:
+COPY , REVERSE, ADD, LOOKUP, LOOKUP→ADD, and REVERSE→LOOKUP. Domain labels
+are used during CORTEX training to estimate domain-conditioned group gradients and are used for
+evaluation. Second, we use a real text knowledge-domain data mixture with general text (C4) (Raffel
+et al., 2020; Dodge et al., 2021), code (Magicoder-OSS-Instruct-75K) (Wei et al., 2024), math
+(MathInstruct) (Yue et al., 2024), biomedical text (PubMedAbstractsSubset) (Stuhlmann et al.,
+2025), legal text (Caselaw Access Project) (Harvard Law School Library Innovation Lab, 2024),
+and reasoning data (WinoGrande) (Sakaguchi et al., 2020) For the synthetic benchmark, we use a
+160M parameter decoder-only model with 12 layers, hidden size 768, and </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>12 attention heads. For the
+real-domain benchmark, we use Qwen3-8B and Qwen3-32B (Yang et al., 2025) as dense backbones.
+Baseline schemes(i)Densetrains the same dense model on the entire data mixture without module
+assignment. (ii)Randomuses the same domain-conditioned gradient collection and backbone update
+rule as CORTEX, while keeping the randomly initialized module assignments fixed throughout
+training. (iii)MoEreplaces FFN with sparse experts and a router. (iv)MoM(Gong et al., 2024)
+uses token-level routers to select multi-head attention and FFN. It matchesDensein the number of
+backbone parameters and layers applied to each token. (v) We adaptUpIT(Hui et al., 2025) using
+experts from intermediate checkpoints, then train only the router. (vi) We adaptSelf-MoE(Kang
+et al., 2025) using the same training data without self-generated samples to train LoRA experts and
+a router. </blockquote></details></li><li><strong>Contribution clarity — pages 8–9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(vii)PCGrad(Yu et al., 2020) projects conflicting domain gradients before updating the
+dense backbone. The six-domain 160M and Qwen3-8B comparisons include all seven baselines;
+Qwen3-32B uses baselines (i)–(vi). Within each benchmark and backbone, all baseline schemes use
+the same data splits, training-token budget, and total number of optimizer updates. The settings are
+described in Appendix D. Table 20 reports Matched Random as a separate training control on 160M
+and Qwen3-8B. CORTEX uses the same backbone asDenseand calculates assignment utilities from
+the domain-conditioned gradients. CORTEX has a lower training step time than MoE and MoM. In
+Appendix D, we compare the training step time and peak memory per GPU across five schemes.
+8
+Published as a conference paper at ICLR 2027
+Table 3: Effect of the shared module on the synthetic benchmark.
+Variant PPL NLL EM I mod SLS</blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Learning performance comparisonTable 1 shows that CORTEX consistently outperforms the
+best baseline on exact match (EM) over all synthetic domains. On the real-domain benchmark,
+CORTEX achieves the best or competitive negative log likelihood (NLL) for both Qwen3-8B and
+Qwen3-32B when compared with the baseline schemes, which shows the effectiveness of CORTEX.
+Fig. 3 compares the perplexity (PPL) reduction of different schemes overDenseacross datasets and
+backbones. CORTEX achieves a larger reduction in most cases. Tables 18 and 19 in Appendix D.5
+further show that CORTEX achieves the lowest average NLL with twelve knowledge domains and
+with the Llama-3.2-1B backbone, reducing PPL over Dense by 14.27% and 9.54%, respectively.
+We further perform downstream evaluation for generalization. After training, we evaluate frozen
+checkpoints without fine-tuning, using zero-shot prompts and greedy </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>decoding with Qwen3 thinking
+disabled (Appendix D.4). We use MMLU-Pro (Wang et al., 2024) for general knowledge, Live-
+CodeBench (Jain et al., 2025) for code, MATH/GSM8K (Hendrycks et al., 2021; Cobbe et al., 2021)
+for mathematics, PubMedQA (Jin et al., 2019) for biomedical QA, LegalBench (Guha et al., 2023)
+for legal reasoning, and BIG-Bench Hard (BBH) (Suzgun et al., 2023) for reasoning. Table 2 shows
+that CORTEX achieves higher average scores than the best baseline in nine of the twelve backbone–
+domain settings. Across four training seeds, the paired gains on mathematics with Qwen3-8B and
+biomedical QA with Qwen3-32B are0.0340±0.0075and0.0330±0.0042, respectively.
+Effect of assignment learningWe compare CORTEX withDirect-utility, which calculates the
+assignment weights as sj,g,m = exp(u j,g,m)/ ∑︁Mr=0 exp(uj,g,r) from the current utility scores ateach update. Both approaches use the </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>same utilities, parameter groups, and backbone update rule.
+CORTEX updates persistent assignment parameters, allowing earlier utility preferences to influence
+subsequent assignments. In Table 4, CORTEX reduces PPL by 3.40% and increases SLS from
+0.1466 to 0.1837 on the six-domain synthetic benchmark using the 160M backbone. These results
+support persistent assignment learning for improving the learning performance and domain-selective
+parameter organization. Table 20 in Appendix D.5 further shows that CORTEX outperformsMatched
+Randomon 160M and Qwen3-8B under matched matrix-level assignment entropy distributions and
+groupwise gradient and optimizer-update norms. This supports the predictive value of the learned
+correspondence between assignments and parameter groups.
+Shared module analysisWe investigate the effect of the shared module in CORTEX using the
+160M backbone on the synthetic </blockquote></details></li><li><strong>Contribution clarity — pages 9–10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>benchmark. Table 3 shows that introducing the shared module
+reduces PPL and NLL and improves EM when compared with CORTEX without the shared module. It
+also increases I mod and SLS across all six knowledge domains, indicating stronger domain alignment
+and selectivity. These results support the shared module design for improving prediction performance
+and functional specialization.
+9
+Published as a conference paper at ICLR 2027
+Table 4: Prediction performance and lesion effects on the 160M synthetic benchmark over ten seeds. Target and
+Other denote NLL changes after component removal on the paired and remaining domains.
+Baseline NLL↓PPL↓EM (%)↑ ∆lesm,k SLS↑
+Target Other
+Random 0.4082 1.5041 84.83 0.0097 0.0086 0.0011
+Direct-utility 0.1080 1.1141 96.48 0.1570 0.0104 0.1466
+CORTEX 0.0734 1.0762 97.61 0.1901 0.0064 0.1837
+Table 5: Utility ablations on the 160M synthetic benchmark. EM (%) is </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>averaged across ten seeds.
+Variant COPY REVERSE ADD LOOKUP LOOKUP→ADD REVERSE→LOOKUP Average
+w/o Relative magnitude 98.01 95.20 92.55 95.34 88.84 92.63 93.76
+w/o Specialized alignment 98.64 96.59 94.82 96.52 91.81 93.73 95.35
+Inner-product utility 99.03 97.71 96.22 97.33 93.28 95.31 96.48
+CORTEX 99.42 98.83 97.62 98.14 94.76 96.88 97.61
+Utility ablationTable 5 shows that removing the relative magnitude term or specialized alignment
+term lowers average EM. The normalized inner-product alternative also performs worse than COR-
+TEX. CORTEX achieves the highest EM in all six domains, which demonstrates the effectiveness of
+our utility design.
+Modularization analysisFig. 4 shows positive
+diagonal SLS values across all three backbones.
+Appendix D compares learned and shuffled
+assignments with the same norm of removed
+weights. The learned assignments achieve
+higher paired-domain SLS on both </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>160M and
+Qwen3-8B. Table 6 shows that CORTEX
+achieves lower NLL and higher module-domain
+mutual information than Random across all
+three backbones. Removing a CORTEX module
+on its paired domain causes a larger NLL
+increase, while the average increase on the
+other domains remains comparable or smaller.
+Table 7 reports the average maximum assign-
+ment weight and average normalized entropy.
+They are calculated as
+∑︁
+j,g max0≤m≤M sj,g,m∑︁
+j |Gj |
+and −
+∑︁
+j,g
+∑︁M
+m=0 sj,g,m lns j,g,m
+ln(M+1) ∑︁j |Gj | , respectively.
+ln(M+ 1) is the maximum entropy over the
+shared and specialized modules. Results show
+that CORTEX achieves high average maximum
+weights and low average normalized entropy
+across all three backbones, which indicates
+concentrated soft module assignments.
+Table 6: NLL, I mod, and average NLL changes after
+module removal on the paired domain (Target) and
+other domains (Other). </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Results are averaged across
+seeds.
+Backbone Approach NLL↓ I mod ∆lesm,k
+Target Other
+Random 0.4082 1.3860 0.0097 0.0086160M CORTEX 0.0734 1.4560 0.1901 0.0064
+Random 1.9179 1.0238 0.0374 0.0108Qwen3-8B CORTEX 1.7303 1.1534 0.1557 0.0106
+Random 1.6571 1.1996 0.0298 0.0097Qwen3-32B CORTEX 1.4786 1.3331 0.1657 0.0059
+Table 7: Assignment concentration of CORTEX, aver-
+aged across seeds.
+Backbone Average max. weight Average normalized entropy
+160M0.8755 0.2783
+Qwen3-8B0.8429 0.3542
+Qwen3-32B0.9001 0.2581</blockquote></details></li><li><strong>Contribution clarity — page 27</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>98.83±0.22 97.62±0.29 98.14±0.26 94.76±0.41 96.88±0.33
+accumulated gradients are cleared after each update. All approaches use the same training-token
+budget and total number of optimizer updates. The learning-rate schedule is based on the number
+of optimizer updates. For UpIT and Self-MoE, this budget includes expert construction and router
+training. Domain labels are used only for training and to report two module-level interpretability
+metrics. During inference, CORTEX uses the trained dense model directly. The learned modules
+are soft components of the dense model rather than routed experts. For Table 6, we remove each
+specialized module separately from Random and CORTEX and calculate the NLL changes on its
+paired domain and the other domains.</blockquote></details></li><li><strong>Contribution clarity — page 27</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>scoring. We use the
+lcb_runner scorer. The limits are 6 seconds per test, 60 seconds per problem, and 4 GiB of
+memory. MMLU-Pro uses all 12032 test questions. PubMedQA uses the 500 official test IDs
+from pqa_labeled. Both use accuracy over all evaluated questions. LiveCodeBench uses all
+880 problems in code_generation_lite, release_v5, from May 2023 to January 2025.
+We report single-generation pass@1. For Math, we use all 5000 MATH test questions and 1319
+GSM8K test questions. We calculate accuracy for each benchmark and average the two scores equally.
+LegalBench uses revision 6b4b377. We exclude rule_qa and use all 90844 test examples from
+the remaining 161 tasks. We average the official scores equally across these tasks. BBH uses all
+6511 examples from 27 task configurations. We calculate exact match for each configuration and
+average the scores equally. The object-count variants of </blockquote></details></li><li><strong>Contribution clarity — page 27</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>logical deduction and shuffled-object tracking
+are scored separately. Each domain score is averaged over four independently trained seeds, with
+the sample standard deviation. For paired differences, we first subtract the baseline score from the
+CORTEX score for each seed. We then calculate the average and sample standard deviation.</blockquote></details></li><li><strong>Contribution clarity — page 32</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>which is matched through these two controls. Matched Random uses
+the same initialization, data splits, training tokens, optimizer steps, optimizer configuration, and seeds
+as CORTEX, with ten seeds for 160M and four for Qwen3-8B.
+Table 20: Prediction performance under the Matched Random training control. Per-domain entries report mean
+± standard deviation across ten seeds for 160M and four seeds for Qwen3-8B. The last column reports the
+average across the six domains. Random retains its original fixed assignments.
+160M synthetic benchmark: EM (%)↑
+Approach COPY REVERSE ADD LOOKUP LOOKUP→ADD REVERSE→LOOKUP Average
+Random 88.54±0.66 87.92±0.58 80.76±0.73 91.18±0.47 73.64±0.85 86.95±0.60 84.83
+Matched Random 98.12±0.25 95.10±0.33 92.95±0.41 95.44±0.33 89.84±0.51 91.63±0.45 93.85
+CORTEX 99.42±0.18 98.83±0.22 97.62±0.29 98.14±0.26 94.76±0.41 96.88±0.33 97.61
+Qwen3-8B real-domain benchmark: </blockquote></details></li><li><strong>Contribution clarity — page 32</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>NLL↓
+Approach General Code Math Biomedical Legal Reasoning Average
+Random 1.7997±0.0175 1.7924±0.0158 2.0172±0.0194 1.9534±0.0182 2.0053±0.0197 1.9392±0.0171 1.9179
+Matched Random 1.6483±0.0111 1.7023±0.0128 1.9371±0.0153 1.7499±0.0138 1.8608±0.0146 1.8971±0.0141 1.7993
+CORTEX 1.6199±0.0097 1.6096±0.0115 1.8694±0.0137 1.6778±0.0126 1.7791±0.0131 1.8258±0.0124 1.7303
+Table 20 shows that CORTEX outperforms Matched Random in all six domains of both benchmarks.
+CORTEX achieves 97.61% average EM compared with 93.85% on 160M, and 1.7303 average
+NLL compared with 1.7993 on Qwen3-8B, corresponding to a 6.66% PPL reduction. These results
+support the value of learned assignment-to-group correspondence beyond the matched assignment
+concentration and update scales.
+We compare three utility variants on the six-domain synthetic benchmark using the same 160M
+training configuration and ten seeds as </blockquote></details></li><li><strong>Contribution clarity — page 33</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>E LIMITATIONS
+CORTEX relies on meaningful knowledge-domain labels to estimate domain-conditioned group
+gradients. This assumption is natural for controlled or curated data mixtures, but may be less accurate
+when knowledge domains become overlapped or noisy. The learned modularization also depends
+on the chosen parameter-group granularity and the number of specialized modules: fine-grained
+parameter groups may result in noisy module assignment, while overly coarse parameter groups may
+limit the specialization to target knowledge domains. CORTEX introduces overhead from storing
+and processing domain-conditioned gradients and updating Ψ. No inference-time routing overhead is
+introduced. Finally, CORTEX is not designed as an inference acceleration approach since it aims to
+improve dense training and provide an interpretable modular decomposition.
+33</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +450,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

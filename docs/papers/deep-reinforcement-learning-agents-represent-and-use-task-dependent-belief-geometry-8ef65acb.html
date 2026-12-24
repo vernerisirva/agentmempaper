@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>Deep reinforcement learning agents represent and use task-dependent belief geometry</h1>
           <p class="hero-copy">Alexandros Vardakostas, Alexander Boyd, Fernando Rosas</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,320 @@
             <p>Bayesian beliefs provide sufficient statistics for optimal control in partially observed environments, but it remains unclear whether agents trained end-to-end to maximize reward develop and use such representations. Here we study transformer agents trained by policy gradients and fit affine probes to their residual...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The work presents a rigorous investigation with solid controls, addressing both representational decoding and causal behavior manipulation in RL agents.</p>
+      <p>The authors clearly state limitations regarding small synthetic POMDP environments where exact Bayesian computation is tractable, hyperparameter sensitivity in steering interventions, and the need for approximate beliefs in scaled domains.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-24T06:18:34.245466+00:00.</p>
+        <p>Coverage: 144303 of 144303 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Bayesian beliefs provide sufficient statistics for optimal control in partially ob-
+served environments, but it remains unclear whether agents trained end-to-end to
+maximize reward develop and use such representations. Here we study transformer
+agents trained by policy gradients and fit affine probes to their residual streams,
+scanning for Bayesian posteriors. Experiments show that transformer agents build
+and act on beliefs that track task-relevant information, with their granularity de-
+pending on the environment&#x27;s dynamics and the reward function. Interventions on
+the beliefs are found to be effective in modifying the agent&#x27;s behavior in targeted
+ways. Concretely, we demonstrate that interventions enable zero-shot transfer to
+unseen tasks or remove individual behaviors without affecting others. These results
+suggest a learning-dependent analogue of the separation principle, in which </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Building on the ideas discussed above, our investigations are motivated by the conjecture thatlearners
+with resource limitations or simplicity biases build belief representations at the coarsest resolution
+sufficient for optimal control. This offers an explanation for the existence of belief-like representations
+in models not directly trained to represent beliefs.
+Our experiments interrogate the following hypotheses implied by this conjecture:
+H1: Adaptive beliefs.Training refines chiefly the belief coordinates that control requires. The
+required information is set by the dynamics of the environment and the reward signal.
+H2: Causal role.The policy acts on the belief coordinates its task requires. Steering these
+coordinates shifts behavior in the direction that belief predicts.</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To study the extent to which agents build beliefs, we extend the methodology introduced by Shai et al.
+(2024) — who found that the geometry of belief states can be uncovered by fitting a linear probe
+to the transformer&#x27;s residual stream activations when trained on next-token prediction. A crucial
+difference between the predictive setting and closed-loop RL is that the same observation can imply
+different beliefs depending on what the agent did. To account for this, we extend the probe&#x27;s target
+construction to POMDPs by conditioning the Bayesian update on executed actions.
+This is implemented using the bidirectional mixed-state matrix (BDMSM) recursion for forward-
+belief updating introduced by Rosas et al. (2025). Concretely, on each rollout we compute the exact
+belief bt by iterating Eq. (1) along the realized history, with the kernel of each step selected by the
+action the agent </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>represent Bayesian belief geometry. (Left)Exact Bayesian beliefs over the
+three hidden states of MESS3.(Middle, right)Decodings of these beliefs from the residual stream activations of
+transformers trained with cross-entropy and PPO, after the final layer normalization. Each point is one history,
+colored by the weights given to each target.
+We trained a transformer policy with proximal policy optimization (PPO) (Schulman et al., 2017),
+using a reward of 1 when actions match the next token and 0 otherwise (see Appendix B). Thus, in
+this first experiment actions affect the reward but do not feed back into the environment, making this
+setting equivalent to a contextual bandit (Foster &amp; Rakhlin, 2020).
+Results show that training improves the agent&#x27;s linear representation of Bayesian beliefs in its
+residual stream to high accuracy — comparable to that of a control minimizing </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>with complete-episode REINFORCE, using 15 seeds
+per condition. See Appendix C for details about architecture, optimization, and probe construction.
+All runs in our experiments reach stable reward-state occupancy well above baseline. Yet, the coarser
+the distinctions needed for control, the worse a linear probe recovers the full belief bt (Figure 2b).
+Shuffled or random inputs bring the error back to the no-information level.
+To measure which part of the belief is refined, we splitbt into two scalar probe targets: ρt =b t(3), the
+probability of the reward state, and δt =b t(1)−b t(2), the balance between the two non-rewarding
+states, where bt(i) = Pr(S t =i|H t =h t). The optimal action depends on both under FULL-
+STATEQUOTIENT, on ρt alone under REWARD-STATEQUOTIENT, and on neither under TRIVIAL
+QUOTIENT. From initialization to the final checkpoint, both errors fall under </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>FULL-STATEQUOTIENT
+— roughly 11-fold for ρt and 3.5-fold for δt (Figure 2c). Under REWARD-STATEQUOTIENT, ρt error
+falls roughly 18-fold while δt error rises roughly 1.7×. Under TRIVIALQUOTIENTthe changes are
+the smallest:ρ t error falls roughly twofold andδ t error rises roughly1.4×.
+Part of these scores can be attributed to competent performance alone, since the action a history
+calls for is informative about bt. We therefore also probe within each greedy-action class, comparing
+each trained network with its own initialization on identical histories (Appendix G). Within a class,
+training raises the variance explained for bt from 0.840 to 0.951 under FULL-STATEQUOTIENT;
+under REWARD-STATEQUOTIENTit raises it for ρt (0.902 to 0.968) and lowers it for δt (0.875 to
+0.798). Training thus refines the belief inside decision regions, along the coordinates that control
+requires and not along </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>recursively updating a self-contained two-state filter. This gives rise to a two-state POMDP, with
+a resulting coarse-grained beliefc t = (ct[{1,2}], ct[{3}])(see Appendix C for details).
+Although ct[{3}] and ρt both estimate the probability of state 3, they condition on different histories,
+since only ρt uses the identity of tokens A and B (see also Rosas (2026a)). We therefore compare
+probes of the full belief bt and the exact quotient target ct[B], where B={3} , on paired REWARD-
+STATEQUOTIENTrollouts (Appendix Figure 6b). At initialization their mean errors are 0.1514
+and 0.3115, with bt lower in 13 of 15 seeds. At the final checkpoint the ordering reverses: bt has
+error 0.1019 and ct[B] has error 0.0158. The quotient target is better in all 15 seeds, by a ratio of
+means of about 6.4 and at least 4.4 in each seed. As a control, FULL-STATEQUOTIENTgives lower
+error for bt (0.0316) </blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The analyses above show which beliefs are decodable, but they cannot evaluate whether these
+representations are effectively being used by the policy. To test the causal relevance of belief
+representations, we extend ideas presented by Balcells et al. (2026) to a POMDP setting employing
+5
+Accepted as a conference paper at ICLR 2027
+interventions using an affine activation-to-belief decoder D and an affine belief-to-activation map E,
+both fitted by least squares. The steered activation can be expressed as
+x′t =x t +λ [︁ b∗t −D(x t) ]︁E,(4)
+where b∗t is the belief one wishes the agent to have,xt the current activations, andλ is a hyperparameter
+that controls the strength of the intervention.
+We use interventions to address the question raised in Section 3.3 regarding the REWARD-STATE
+QUOTIENTagent tracking the reward-state probability ( ρt) but not the split between states 1 and 2
+(δt), and </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the FULL-STATEQUOTIENTagent tracking both. Steering allows us to test this directly: in
+all 15 training seeds of each condition, we write a belief in which one coordinate is altered and the
+other is preserved: eitherρ t is replaced by1−ρ t, or the beliefs in states 1 and 2 are exchanged.
+Results show that altering ρt drives reward-state occupancy below the random-action level (0.096
+and 0.106, respectively) in both agents: from 0.413 to 0.085 in the FULL-STATEQUOTIENTagent
+and from 0.436 to 0.087 in the REWARD-STATEQUOTIENTagent. Altering δt changes 46% of the
+FULL-STATEQUOTIENTagent&#x27;s actions and lowers its occupancy to 0.192, part of the way to the
+0.071 that an exact Bayes filter with a near-optimal policy reaches under the same altered belief; the
+effect is present at every intervention site, including after the first block, and grows with depth. In
+the REWARD-STATEQUOTIENTagent, </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>details). Under JOINTREWARD, results show that training builds separate
+beliefs tracking both factors (Figure 3b). In contrast, training under MARGINALREWARDonly leads
+to accurate representations for factor 1 and not for factor 2 (Figure 3c). This shows that learning
+selectively improves access to the factor that determines return, extending the results presented
+in Lambrechts et al. (2022) (see Section 6.1) and providing a reward-only counterpart to the results in
+Section 3.3.</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>to
+reward and both beliefs are refined over training.(c)Under MARGINALREWARD, only the belief over factor 1
+is refined. Plots show means over 15 seeds and pointwise 95% seed-bootstrap intervals.
+Results show that steering recovers most of the available gain. The unsteered agents earn 0.901
+reward per step (maximum 2; uniformly random actions earn 0.602), and the action map applied to
+the exact Bayesian belief earns 1.092. Joint steering raises the agents&#x27; reward to 1.042 and factored
+steering to 0.999, closing 74% and 51% of that gap, respectively. Every one of the 15 agents improves
+under both targets, whereas a displacement of matched norm along a random direction has no effect
+(0.899). The gain comes from the phases in which factor 2 is rewarded outside state 3: there, its
+reward rises from 0.591 to 0.953 under joint steering, against 0.973 for the action map on the exact
+belief. </blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>so the
+differences are not explained by initialization alone. Results show that the belief about one rock
+is not decodable in each of the five lower-plateau agents: the probe does worse than predicting the
+mean (R2 &lt;0 ), while the other six rocks are decoded well (see Appendix H.4). These agents do
+interact with the affected rock in 83–86% of episodes, but the decoded belief barely responds: its
+change after a check is only 16–21% of the change in the exact belief. Their behavior matches: the
+7
+Accepted as a conference paper at ICLR 2027
+0 1 2 3 4
+0
+1
+2
+3
+4
+Exit (+10)
+?
+?
+? ? ?
+?
+?
+0 10 20 30
+Training steps (millions)
+0
+10
+20
+30
+40Episode return
+Rover start
+Rock: +10 if Good, −10 if Bad
+Check: noisy reading of a rock
+Seed 0 Seed 1 Seed 2 Seed 3
+Run 1 Run 2
+0 15 30
+Episode time steps
+0.0
+0.5
+1.0P(Rock is Good)
+Run 1 / seed 3, rock (1,0)
+0 15 30
+Episode time steps
+Run 2 / seed 3, rock </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>four directions of the predicted change
+gives the same result, and by 330M a single direction gives most of it (Appendix H.5).
+Steering reverses the fate of the chosen rock and leaves the other rocks unchanged (Figure 4c). A
+GOODrock steered towards BADis sampled in 1.6% of episodes, down from 98.0%. This matches
+the rate for rocks that are actually BAD(1.3%) and is far below the 18.7% sampling under random
+actions. Conversely, a BADrock steered towards GOODis sampled in 92.5% of episodes, up from
+1.3%. Sampling of the other six rocks changes by less than one percentage point. The belief decoded
+after the final layer follows: it averages 0.12 for steered GOODrocks and 0.69 for steered BADrocks,
+against 0.14 and 0.71 for rocks that are actually BADand GOOD. A random direction of matched
+norm does not make the rover collect BADrocks (0.9%), although it reduces collection of GOOD
+rocks to </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Steering strengths were tuned; the transfer is partial and measured against a QMDP reference (Littman
+et al., 1995), not the optimum. ROCKSAMPLEsteering was tested on three agents; twin steering
+needs a constructible twin and writes only the flipped belief. Our environments are deliberately
+small, which makes exact Bayesian targets available, and they require little deliberate information
+gathering. Future work could study settings in which agents must sacrifice immediate reward to
+reduce their uncertainty (Zintgraf et al., 2020), and how the RL algorithm and actor–critic architecture
+affect which beliefs are learned. Scaling up will require approximate beliefs, which have long
+been used to make POMDP control tractable (Rodríguez et al., 1999). They could serve as probe
+targets where exact filters are intractable, and comparing candidate approximations (Piotrowski et al.,
+2025) could </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>reveal which best matches the network&#x27;s representations. Methods that construct beliefs
+explicitly, by decoupling belief modeling from policy optimization (Wang et al., 2023) or by adding
+predictive objectives (Kuo et al., 2025), offer a further test: whether such agents hold fuller beliefs
+than reward-only agents, act on them, and adapt faster when the reward changes.
+Probe accuracy can reflect the structure of the inputs, not what a network has learned (Hewitt &amp;
+Liang, 2019; Belinkov, 2022): a random network preserves recent observations well enough for a
+linear map to recover coarse belief structure. We therefore normalize probe error within seed and
+checkpoint, report initialization as a baseline, and compare against history-shuffle and random-input
+controls. Our probes are affine, so beliefs encoded nonlinearly would be missed, and we do not show
+that the learned representation </blockquote></details></li><li><strong>Contribution clarity — page 20</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The method follows Section 3.4. We used the final checkpoints of all 15 training seeds of each of
+the three conditions (Appendix C.3). At five sites in the networks (the latest-position residual after
+each transformer block and after the final layer normalization), we fitted via least squares an affine
+decoder D from the activation to (bt(1), bt(2)) and a separate affine map E from (bt(1), bt(2)) back
+to the activation; bt(3) follows by normalization. Fitting and held-out scoring used independent
+greedy rollouts with 12,000 retained steps each, excluding the first eight steps of each episode. The
+intervention of Eq. (4) was applied at one site, at every step, and every executed action came from the
+steered forward pass. A second, unsteered pass on the same inputs was used only to count how many
+actions changed.
+Four targetsy ∗t were built from the decoded belief ˆ︁bt:
+•δ point:keep </blockquote></details></li><li><strong>Contribution clarity — page 21</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 2:Steering dissociates the two belief coordinates.Reward-state occupancy under full-
+strength steering (λ= 1 ) after block 4, averaged over 15 training seeds; parentheses give the fraction
+of actions that differ from the unsteered pass. Standard errors across training seeds are at most 0.006
+for the Full-State and Reward-State Quotient entries. The Trivial Quotient ρ entries average eleven
+unaffected seeds with four in which behavior collapses (see text). &quot;Reference&quot; is the exact-filter
+simulation with a near-optimal belief-state policy.
+Full-State Quotient Reward-State Quotient Trivial Quotient
+Condition Agent Reference Agent Reference Agent Reference
+Intact policy 0.413 0.407 0.436 0.436 0.943 0.936
+Uniform random actions 0.096 – 0.106 – 0.188 –
+δpoint 0.186 (54%) 0.103 0.437 (0.7%) 0.415 0.943 (0%) 0.936
+δmirror 0.192 (46%) 0.071 0.436 (0.5%) 0.436 0.943 (0%) 0.936
+ρflip 0.085 </blockquote></details></li><li><strong>Contribution clarity — page 21</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>decoder-orthogonal control changes
+at most 5% of actions and leaves occupancy within 0.02 of its intact value on average.
+The Trivial Quotient agents ignore δt in all 15 training seeds. ρ steering leaves eleven of them at
+or near their intact occupancy (0.89–0.94). In the remaining four the ρ flip collapses occupancy to
+0.005–0.05, and the ρ point target does so in two of them. In these four seeds the shift is 4.6–19.5
+times the mean activation norm, against at most 0.7 in the other eleven. The decoder-orthogonal
+control leaves them at 0.93–0.94, but its shift there is smaller (0.2–0.8 of the activation norm), so we
+cannot say whether the collapses reflect use ofρ t or the size of the write.
+Three qualifications apply. First, δ steering of the Full-State Quotient agent is weaker than the
+reference predicts (0.19 against 0.07–0.10, with about half of the actions changed where the </blockquote></details></li><li><strong>Contribution clarity — page 23</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Agents.The agents of Section 4.2 are the Joint Reward agents of Section 4, trained in the two-factor
+product of the Belief-Quotient Ladder environment (Appendix C). Each factor has that environment&#x27;s
+transitions and emissions under Full-State Quotient control, and the joint states, tokens, actions and
+policy observation are built as in Appendix E.1. The agents use the architecture and training recipe
+of Appendix C.3 and were trained on the Joint Reward of Eq. (27) for 2×10 9 steps, sampling
+actions at temperature 1.5, with no entropy bonus and without ϵ-greedy exploration. We use the final
+checkpoints of the 15 agents with training seeds 42–56. No weight is changed after training. Under
+the greedy policy the intact agents hold each factor in state 3 on about 0.40 of steps, which predicts a
+moving reward near 0.90.
+New task.The transfer task keeps the environment and replaces the reward </blockquote></details></li><li><strong>Contribution clarity — page 24</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>every condition, greedy actions, and every step counted. Controls are the intact policy, uniformly
+random joint actions, a random direction orthogonal to the decoder with the norm of the steering shift
+at each step, and the action map applied to the exact Bayesian belief in place of an agent.
+Results.Table 5 gives the 15 agents separately. Factored steering raises moving reward by 0.079–
+0.140, in each agent more than four times the standard error of the difference computed from the two
+conditions&#x27; episode standard errors. Joint steering raises it by 0.108–0.170, in each agent more than
+six such standard errors, and exceeds factored steering in 14 of the 15 agents. The random-direction
+control stays within 0.043 of the intact policy in every agent and target but one: for seed 55 the joint
+control, at the largest strength of the grid (λ= 3 ), lowers reward by 0.110. Averaged over </blockquote></details></li><li><strong>Contribution clarity — page 25</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>RewardλRewardλFactored Joint Factored Joint
+Seed 42 0.883 0.989 1 1.035 1.25 0.890 0.899 0.90 0.85
+Seed 43 0.903 1.005 0.9 1.038 1.5 0.908 0.912 0.91 0.86
+Seed 44 0.901 0.992 1.25 1.031 2 0.916 0.922 0.91 0.87
+Seed 45 0.899 1.039 1 1.069 0.95 0.898 0.896 0.91 0.87
+Seed 46 0.904 1.000 0.95 1.031 2 0.907 0.887 0.92 0.88
+Seed 47 0.904 1.003 1.25 1.069 1.5 0.902 0.900 0.92 0.88
+Seed 48 0.905 0.996 0.85 1.061 0.9 0.912 0.903 0.92 0.88
+Seed 49 0.904 0.990 0.9 1.042 1.5 0.910 0.918 0.90 0.86
+Seed 50 0.919 0.999 1 1.067 1.5 0.925 0.915 0.91 0.88
+Seed 51 0.908 0.997 0.8 1.062 1.5 0.915 0.896 0.92 0.88
+Seed 52 0.892 0.992 0.8 1.028 3 0.884 0.877 0.93 0.90
+Seed 53 0.894 0.991 0.95 1.034 0.95 0.929 0.937 0.91 0.86
+Seed 54 0.907 0.986 0.9 1.035 1.25 0.920 0.919 0.92 0.88
+Seed 55 0.888 1.012 1.25 0.996 3 0.879 0.778 0.89 0.84
+Seed 56 0.901 0.988 1.25 1.032 1.25 0.917 0.920 0.90 0.86
+Mean 0.901 0.999 </blockquote></details></li><li><strong>Contribution clarity — page 27</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We probe three targets. The full belief isbt = (bt(1), bt(2), bt(3)) with bt(i) = Pr(St =i|H t). The
+scalar ρt =b t(3) is the probability of state 3, the only rewarding state. The scalar δt =b t(1)−b t(2)
+says which of the two non-rewarding states is more likely. The two scalars together determine bt.
+Under FULL-STATEQUOTIENTstates 1, 2 and 3 call for different actions, so both scalars matter for
+control. Under REWARD-STATEQUOTIENTstates 1 and 2 call for the same action, so onlyρ t does.
+Action regions do not account for the decoded belief.The action class explains 56% of the
+held-out belief variance under FULL-STATEQUOTIENTand 38% under REWARD-STATEQUOTIENT
+(Table 7). The remainder lies inside regions of constant action, and an affine probe of the trained
+network recovers most of it.
+Table 7:Within-class belief accessibility.Held-out R2within of Eq. (34) for the full belief bt, </blockquote></details></li><li><strong>Contribution clarity — page 27</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the
+reward-state probability ρt and the split δt between states 1 and 2. Entries are means over 15 training
+seeds; brackets are 95% intervals from 10,000 paired resamples of whole seeds. &quot;Seeds&quot; counts seeds
+in which the trained network exceeds its matched initialization. TRIVIALQUOTIENThas one action
+class, so its rows are global scores and are not a within-class test.
+Condition Target
+Between-class
+share
+Matched
+init. Trained Trained−init. Seeds
+Full-Stateb t 0.56 0.840 0.951+0.111[+0.104,+0.119] 15/15
+ρt 0.860 0.967+0.108[+0.099,+0.116] 15/15
+δt 0.796 0.916+0.120[+0.111,+0.128] 15/15
+Reward-Stateb t 0.38 0.885 0.865−0.021[−0.038,−0.004] 4/15
+ρt 0.902 0.968+0.066[+0.056,+0.077] 15/15
+δt 0.875 0.798−0.077[−0.099,−0.055] 0/15
+Trivialb t 0 0.807 0.861+0.054[+0.037,+0.070] 13/15
+ρt 0.832 0.888+0.055[+0.040,+0.069] 14/15
+δt 0.697 0.749+0.052[+0.019,+0.089] 13/15
+27</blockquote></details></li><li><strong>Contribution clarity — page 28</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Accepted as a conference paper at ICLR 2027
+Where control needs the full belief, training refines it inside every region.Under FULL-STATE
+QUOTIENT, R2within for bt rises from 0.840 at matched initialization to 0.951, a 3.3-fold reduction in
+residual error, in all 15 seeds. The gain holds in each action class separately (Noop 0.863→0.962 ,
+Tilt X 0.659→0.866 , Tilt Y 0.674→0.873 ) and for both coordinates. The initialized network
+already exposes much of the within-class belief on these histories, so the effect of training is this
+increment and not the trained score itself.
+Where control needs only the reward-state coordinate, training refines only that coordinate.
+Under REWARD-STATEQUOTIENT, training raises the within-class accessibility of ρt from 0.902 to
+0.968, a threefold reduction in residual error, in all 15 seeds and in both classes (Noop0.920→0.975 ,
+Tilt X 0.626→0.876 ). The </blockquote></details></li><li><strong>Contribution clarity — page 28</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>same traininglowersthe within-class accessibility of δt, from 0.875 to
+0.798, in all 15 seeds. The agent therefore resolves where the belief lies along the coordinate that
+selects its action, well beyond the two-way distinction the action expresses, and loses resolution along
+the coordinate that separates two states calling for the same action. The loss is partial: δt remains far
+more accessible than under any control. Because δt carries about 60% of the within-class variance
+of bt in this condition, the two effects nearly cancel in the full-belief score (0.885→0.865 ), which
+is therefore not an informative summary for a quotient condition. The global probes of Figure 2c
+move in the same two directions. The within-class scores add that both changes hold inside regions
+of constant action, and against the initialized network on identical histories.
+This pattern is what the conjecture of </blockquote></details></li><li><strong>Contribution clarity — page 32</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We steer the three policies that reach the upper plateau (run 2 seed 3, run 1 seed 2, and run 2 seed 2)
+at their final 30M-step checkpoints, and again after continuing each to 330M steps with unchanged
+hyperparameters. All maps are fitted separately for each policy, checkpoint, rock, and site.
+Twins.For rock i, the twin of a recorded history has the same positions and actions and differs
+only in that the Good and Bad sensor symbols are exchanged on every Check of rock i. Let ht and
+˜ht denote the latest-position residuals of the original and twin histories at one site. We use every
+decision after rockihas first been checked and before it is sampled.
+The twin in belief terms.The twin has an exact meaning as a belief. Recall from Appendix H.2
+that mi,t is the exact Bayesian probability that rock i is Good, given the positions, actions, and sensor
+readings so far, and that a Check of rock </blockquote></details></li><li><strong>Contribution clarity — page 33</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>random actions reuse the same environment seeds at both checkpoints. Unless stated,
+steering acts after block 1 at full rank withλ= 1.25; forward-model steering usesλ= 1.5.
+30M steps 330M steps
+Variation Good Bad Other Good Good Bad Other Good
+Intact policy 0.980 0.013 0.978 0.985 0.010 0.986
+Uniform random actions 0.187 0.187 0.191 0.187 0.187 0.191
+Twin steering 0.016 0.925 0.973 0.011 0.954 0.976
+Matched random direction 0.823 0.009 0.968 0.809 0.011 0.957
+Forward-model (Haufe) steering 0.041 0.673 0.899 0.079 0.852 0.964
+After block 2 0.022 0.886 0.964 0.012 0.970 0.975
+After block 3 0.057 0.685 0.842 0.073 0.841 0.877
+After final norm 0.043 0.634 0.917 0.050 0.736 0.942
+Rank 1 0.116 0.436 0.957 0.011 0.846 0.980
+Rank 2 0.017 0.858 0.973 0.010 0.876 0.979
+Rank 4 0.014 0.918 0.976 0.011 0.954 0.978
+Rank 8 0.016 0.924 0.975 0.011 0.955 0.977
+λ= 0.50.503 0.046 0.983 0.322 0.080 </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +386,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>
@@ -98,7 +402,7 @@
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Provenance</p>
-            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-12-19</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-22 04:09:33</li><li>Last seen by Paper Scout: 2026-12-22 04:09:33</li></ul>
+            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-12-19</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-22 04:09:33</li><li>Last seen by Paper Scout: 2026-12-24 05:43:50</li></ul>
             <ul><li>arXiv: 2612.32546</li><li>arXiv IDs: 2612.32546</li></ul>
           </section>
           <section class="detail-panel">

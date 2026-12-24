@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../../index.html">Research feed</a> <a href="../../most-cited.html">Most cited</a> <a href="../../trending.html">Trending AI &amp; LLM</a> <a href="../../leaderboard.html">Popularity leaderboard</a> <a href="../../coverage.html">Coverage</a> <a href="../../archive.html">Archive</a> <a href="../../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment · <a href="../../papers/learning-when-diffusion-language-models-should-regenerate-0c0a46da.html">Current research card and receipt</a></p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>Learning When Diffusion Language Models Should Regenerate</h1>
           <p class="hero-copy">Minhae Oh, Jeonghye Kim, Jinwoo Koo, Yeongoon Kim, Jimin Seo, Minsik Seol, Jungwoo Lee</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,378 @@
             <p>Remasking allows diffusion language models to revisit generated text, but effective correction requires knowing when and what to revise. Our diagnosis on Sudoku reveals two gaps. Hidden states carry somewhat more decodable information about errors than token confidence, and remasking an isolated error usually reprod...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The manuscript presents a rigorous experimental investigation addressing a fundamental mechanism in discrete diffusion models. The empirical evaluations are extensive, properly controlled, and transparently analyzed.</p>
+      <p>The authors document computational overhead relative to greedy decoding, the concentration of repairs primarily within initial blocks, and the dependence on domain-specific training problems (GSM8K/MBPP) for the verifier adapter.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-24T06:19:09.490591+00:00.</p>
+        <p>Coverage: 85354 of 85354 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>from correct ones
+better than confidence does (AUROC 0.838 versus 0.685). Locating an error, in turn, does not repair
+it. Re-predicting exactly the wrong cells fixes only 6 of 77 failures because the retained context keeps
+supporting the mistake, and reopening part of the preceding reasoning raises this only to 13. On math
+benchmarks, likewise, regenerating only the least confident tokens of a flagged block recovers little of what
+regenerating the whole block does (Section 5). Repair therefore requires revising the context together
+with the error.
+Guided by this diagnosis, we propose DiVR (DiffusionVerifier forRegeneration).1 DiVR shares the
+generator&#x27;s backbone, scores the partially masked canvas after each block, and regenerates the whole
+block when the score is low, keeping the best-scoring alternative or the original. It is trained only on the
+generator&#x27;s own decodes labeled by </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>final-answer correctness, so it needs answer checks but no token-level
+labels (Cobbe et al., 2021; Yu et al., 2024). Our contributions are as follows.
+• A diagnosis on Sudoku showing that hidden states carry more decodable information about MDLM
+errors than confidence, but that the errors persist when only the erroneous tokens are re-predicted
+(Section 2).
+• DiVR, an outcome-supervised verifier that shares the generator&#x27;s weights and decides when to
+regenerate a block and which alternative to keep (Section 3).
+• Experiments on five math and code benchmarks and three generators, in which DiVR outperforms
+the search baselines SR-SMC and Prism at a fraction of their cost, transfers to benchmarks and
+generators it was not trained on, and adds to supervised and reinforcement-learning post-training.
+Most of its repairs begin in the first block of a solution, as the diagnosis predicts (Section </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Learning When Diffusion Language Models Should Regenerate
+Conf. L8 L16 L24 L32
+Pooled wrongness AUROC
+Remask: commit
+Remask: final
+Commit-once: commit
+Commit-once: final
+0.732 0.770 0.777 0.800 0.866
+0.685 0.713 0.742 0.802 0.838
+0.736 0.828 0.834 0.835 0.857
+0.728 0.753 0.804 0.829 0.875
+(a) Hidden readouts vs. confidence
+0 4 8 16
+Steps after first commit
+0.0
+0.5
+1.0
+0.869
+0.962
+(b) One-cell re-prediction
+Mean p(original wrong digit)
+Share: gold outranks wrong
+Answer
+only
+0 8 16 32 64
+Rollback depth (steps)
+0
+5
+10
+15Repaired (of 77)
+Per-puzzle best (oracle) 15
+6
+5
+8
+9
+8
+13
+(c) Gold-guided repair
+Figure 2: Diagnosis on uniquely solvable4×4 Sudoku.(a)Wrongness AUROC of hidden-state probes and confidence
+on matched observations.(b)After remasking a wrong cell, the original digit stays highly probable and the gold
+digit rarely outranks it.(c)Gold-guided repair of 77 failures by rollback </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>same ordering, and the probe also ranks the wrong cells of a puzzle
+above its correct ones, so its signal does not reduce to puzzle difficulty.
+Finding 2. Locating an error does not guarantee repair under its context.If an error can be located,
+the natural fix is to reopen it and let the model decode it again. We test whether this second chance repairs
+the error in two settings. First, we mask one committed wrong cell, keep the rest of the canvas, and let the
+model predict that cell again. The model mostly writes the same mistake back. The original wrong digit
+keeps a mean probability of 0.869, rising to 0.962 when the cell is masked sixteen steps after its commit,
+and the gold digit rarely outranks it (Figure 2b). Second, we use the gold answer to find every wrong
+answer cell of a failed puzzle, reopen them all at once, and decode them again. On 77 failed puzzles this
+repairs only 6 </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(Figure 2c). When we also reopen the reasoning tokens written after the first error, going
+back a fixed number of steps called the rollback depth, more puzzles are repaired, but the best fixed depth
+repairs 13, and even the best depth chosen for each puzzle with the gold answer repairs 15.</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The diagnosis motivates two design choices. The criterion for revision should be learned rather than read
+from token confidence, and the unit of revision should be a region regenerated jointly rather than an
+isolated token. DiVR implements both with an outcome-supervised verifier and block re-decoding, as
+Figure 3 illustrates.
+Let q be a prompt,L the response-canvas length, andB the block length. For a sampled responseyi, the
+state after blockb(numbered from one) is
+si,b = [q;y i,1:bB; MASKL−bB].(1)
+3</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The verifier runs the generator&#x27;s backbone on a state and maps the pooled final-layer states to a score with a
+small head. Its own parametersϕ are this head and a low-rank adapter (LoRA) on the backbone&#x27;s attention
+and feed-forward projections (Hu et al., 2022), trained together as one model, while the backbone weights
+stay frozen and shared with the generator. For a states, the verifier computes
+hϕ(s) =f W+∆W ϕ(s),
+zϕ(s) = MLPϕ
+(︄
+1
+L
+L∑︂
+t=1
+hϕ(s)t
+)︄
+,
+vϕ(s) =σ(z ϕ(s)),
+(2)
+where fW is the generator&#x27;s backbone with frozen weightsW, ∆Wϕ is the adapter&#x27;s update, andhϕ(s)t is
+the final-layer state at response positiont, averaged over all response positions, masked ones included.
+Training the adapter and the head together lets the verifier reshape the backbone&#x27;s representation of a
+state so that the outcome is easier to read from it.</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Each training step draws one question and one block indexb and forms the statesi,b of each of its four
+sampled trajectories, using the final boundary of a trajectory that ended earlier. The loss has one term for
+each decision of Section 3.4. A class-balanced binary cross-entropyLcls trains each score to predict its
+trajectory&#x27;s outcome, and a pairwise logistic lossLrank trains correct trajectories to score above incorrect
+ones. Withz i =z ϕ(si,b), we minimize
+Lcls = 14 ∑︂i wri ℓBCE(zi, ri),(3)
+Lrank = 1|P| ∑︂(i,j)∈P log(1 +e zj −zi),(4)
+4</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Models and benchmarks.We evaluate three models, LLaDA-8B-Base and LLaDA-8B-Instruct (Nie et al.,
+2025) and Dream-v0-Instruct-7B (Ye et al., 2025b). LLaDA-8B-Base is evaluated both untuned (Base)
+and after supervised fine-tuning on GSM8K (SFT). The instruction-tuned models are used as released,
+and Appendix Table 11 reports them after the same fine-tuning. We use three math benchmarks, GSM8K
+(Cobbe et al., 2021), MATH-500 (Hendrycks et al., 2021; Lightman et al., 2024) and Countdown (Pan
+et al., 2025), and two code benchmarks, HumanEval (Chen et al., 2021) and MBPP (Austin et al., 2021),
+and report their unweighted average. The prompts are listed in Appendix I. Each generator has one verifier
+per domain, trained on four of its own sampled responses to GSM8K training questions for math and to
+MBPP training and validation problems for code. A verifier serves every benchmark of its domain, </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>and the
+untuned Base model is guided by the SFT generator&#x27;s verifiers. The epoch and the thresholdθ are chosen
+on development data, and the remaining hyperparameters are given in Appendix B.
+Decoding and baselines.Canvases contain 256 tokens, or 512 for MATH-500, decoded in 32-token
+blocks with 16 steps per block. Guided decoding usesθ= 0.5 and K= 4 alternatives at temperature 0.7,
+with at most three regeneration events per problem. On GSM8K, anyθ from 0.1 to 0.9 keeps accuracy
+within 77.5–79.2%, soθ mainly sets the cost (Appendix G). Cost counts forward passes, verifier reads
+included, relative to a greedy decode of the same problems, which is also the reference for accuracy. We
+compare against two search methods for diffusion decoding, reimplemented on the same generators and
+decoder (Appendix E). SR-SMC (Luo et al., 2026) keeps four particles and resamples them after each
+block by </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 1 summarizes the results. For every generator, guided decoding is the cheapest method after greedy
+decoding and more accurate on average than SR-SMC and Prism, and with best-of-4, which uses about
+the search baselines&#x27; budget, DiVR is the most accurate on every math and code benchmark. On the SFT
+generator, guided decoding raises GSM8K from 68.7% to 78.8% and MBPP from 24.2% to 33.6%, and best-
+of-4 raises GSM8K further to 82.2%. On LLaDA-8B-Instruct, guided decoding raises the five-benchmark
+average from 39.4% to 44.8%, and best-of-4 reaches 49.8%.
+5</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Learning When Diffusion Language Models Should Regenerate
+Table 1:Main results across three models.Each block is one generator, and every method in it runs on that
+generator. Cost is forwards relative to greedy decoding, verification included.Boldmarks, within a generator, the
+highest accuracy and the lowest cost other than greedy decoding.∗Guided by the SFT generator&#x27;s verifiers.‡d1&#x27;s
+diffu-GRPO recipe on GSM8K (Zhao et al., 2025), with verifiers trained on its own decodes (Table 12).
+Model / method Math Code
+GSM8K MATH-500 Countdown HumanEval MBPP Avg.
+Acc. Cost Acc. Cost Acc. Cost Acc. Cost Acc. Cost Acc. Cost
+LLaDA-8B-Base
+Greedy 61.8×1.024.2×1.010.6×1.019.5×1.030.2×1.029.3×1.0
++ DiVR-guided∗ 71.7×1.926.8×1.730.2×2.623.8×2.737.6×2.838.0×2.3
++ SFT 68.7×1.024.6×1.035.6×1.023.2×1.024.2×1.035.3×1.0
++ SFT + SR-SMC (4) 72.6×4.028.4×3.943.0×3.925.0×4.026.6×3.839.1×3.9
++ SFT + Prism </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>85.1×5.548.2×5.429.2×5.042.7×5.946.4×7.550.3×5.9
++ DiVR-guided84.4×1.744.4×1.937.2×2.453.0×2.055.2×2.954.8×2.2
++ DiVR best-of-4 89.6×4.050.8×3.942.4×3.857.3×4.055.0×4.059.0×3.9
+DiVR is cost-effective.Over the five benchmarks of the SFT generator, guided decoding raises the
+average from 35.3% to 43.4% at1.9–3.5× the cost of greedy decoding, whereas SR-SMC reaches 39.1% at
+3.8–4.0×and Prism 37.3% at5.2–7.4×. On average, guided decoding thus uses about 70% of SR-SMC&#x27;s
+computation and less than half of Prism&#x27;s. Best-of-4 with the same verifier is the most accurate row on
+most benchmarks, and guided decoding comes close to it at as little as 40% of its cost. Guided decoding
+retains most of the gain of best-of-4 because it samples alternatives only for the blocks the verifier flags,
+which Table 2 shows to be concentrated at the start of a solution. On the SFT generator, the gap between
+the </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Controlling the evaluation signal.The main results combine a learned score with a regeneration
+procedure, so we first ask whether the improvement comes from the verifier or from the opportunity to
+regenerate. On GSM8K with the SFT generator, we hold the regeneration procedure and its budget fixed
+and replace only the signal that decides when to regenerate and which block to keep. Three signals serve
+as controls (Table 3). Commitment confidence is the geometric mean of the probabilities with which the
+visible tokens were placed, the signal of confidence-based remasking. Prompted Yes/No asks the generator
+itself whether the partial solution is correct, the signal Prism uses to prune its search. The head-only verifier
+(V0) is DiVR without its adapter, trained with the same outcome labels on the generator&#x27;s unchanged
+hidden states. Each signal uses the threshold that maximizes its accuracy </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Learning When Diffusion Language Models Should Regenerate
+Table 3:Same block re-decoding, different scores.GSM8K test with the SFT generator. Cost is relative to greedy,
+verification included.
+Evaluation signal Acc. Cost
+Greedy (no regeneration) 68.7×1.00
+Commitment confidence 72.2×2.45
+Prompted Yes/No 67.9×3.62
+Head-only verifier (V0) 74.2×3.07
+DiVR 78.8×2.10
+The ordering of the signals mirrors the diagnosis. Regenerating on the generator&#x27;s own signals, its
+confidence or its self-judgment, recovers little or none of the gain over greedy decoding. The head-only
+verifier recovers part of it, so an outcome-trained score helps even on the generator&#x27;s unchanged states,
+and the full verifier is the most accurate at the lowest cost, consistent with a sharper signal spending fewer
+regenerations on blocks that were already adequate. The improvement therefore comes from the verifier&#x27;s
+learned </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>criterion, and the gap between the head-only verifier and DiVR shows that the adapter matters.
+Table 4:DiVR against a 7B math PRM.R3 (Mounier and Idehpour, 2025) remasks low-confidence tokens in the
+blocks Qwen2.5-Math-PRM-7B flags, and PRM-7B-guided runs DiVR&#x27;s block re-decoding with that PRM&#x27;s score. Cost
+is relative to greedy, each PRM call counted as one forward.Boldmarks the best method of a generator.
+Generator / methodGSM8K MATH-500 Countdown Avg.
+Acc. Cost Acc. Cost Acc. Cost Acc.
+LLaDA-8B-Base + SFT
+R3 68.8×2.225.2×2.439.4×3.244.5
+PRM-7B-guided 78.5×2.735.0×2.545.8×5.153.1
+DiVR-guided78.8×2.133.8×1.947.2×3.553.3
+LLaDA-8B-Instruct
+R3 80.2×1.437.0×1.916.6×1.844.6
+PRM-7B-guided 82.7×1.841.0×1.918.6×2.647.4
+DiVR-guided83.0×1.638.2×1.823.0×2.648.1
+Dream-v0-Instruct-7B
+R3 78.2×1.441.6×1.919.2×1.846.3
+PRM-7B-guided85.9×2.143.8×2.127.8×2.752.5
+DiVR-guided 84.4×1.744.4×1.937.2×2.455.3
+A </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>verifier on the generator&#x27;s states matches a 7B PRM.The controls above all draw on the generator
+itself, and a natural alternative is an external process reward model (PRM) trained with step-level labels
+on math solutions. We run DiVR&#x27;s block re-decoding with Qwen2.5-Math-PRM-7B (Zhang et al., 2025)
+in place of DiVR&#x27;s score on three generators (Table 4). The PRM is not significantly more accurate than
+DiVR in any of the nine cells, and DiVR is significantly more accurate on Countdown with Dream. DiVR
+matches or exceeds the PRM&#x27;s average on every generator at the same or lower cost, although it is trained
+on only 2,000 GSM8K questions and adds an adapter to the generator instead of a second 7B model.
+Regenerating a few tokens keeps the error.The diagnosis found that an error re-predicted under its
+context is rarely repaired. We test this on the language benchmarks by keeping DiVR&#x27;s </blockquote></details></li><li><strong>Contribution clarity — pages 8–9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>trigger, verifier
+and budget and changing only how much of a triggered block is regenerated. Instead of the whole block,
+the generator remasks the share of its tokens committed with the lowest confidence and resamples them
+under the rest (Figure 4). Regenerating an eighth or a quarter of the block recovers little of DiVR&#x27;s gain
+over greedy decoding, and the gain grows with the share regenerated. On GSM8K and MATH-500, even
+8
+Learning When Diffusion Language Models Should Regenerate
+1/8 1/4 1/2 3/4 1
+share of the triggered block regenerated
+0
+5
+10
+15
+gain over greedy (points)
+GSM8K
+MATH-500
+Countdown
+Figure 4:Regenerating part of the triggered block.SFT generator. Only the share of the triggered block committed
+with the lowest confidence is remasked and resampled, and a share of 1 is DiVR. Lines give the gain over greedy
+decoding, and open markers differ from the whole block atp </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>&lt;0.05(paired McNemar).
+three quarters of the block remain significantly below the whole block. Countdown is the exception, where
+three quarters exceed the whole block. With LLaDA-8B-Instruct the whole block is again the best share on
+every benchmark (Appendix D). R3, which remasks the low-confidence tokens of the blocks a PRM flags,
+likewise gains at most a few points over greedy decoding (Tables 1 and 4), and its accepted remaskings
+rarely change the answer (Table 10).
+Table 5:Selection and ranking on a fixed candidate pool.Success (%) on the same four SFT-generator responses
+per problem. Oracle pass@4 is the pool&#x27;s ceiling. Pair accuracy is the share of correct–incorrect candidate pairs of a
+question that DiVR ranks correctly from their states after each block.
+Selector GSM8K MATH-500 Countdown
+Majority vote 75.7 28.8 38.2
+Mean log-probability 68.5 23.6 34.6
+DiVR best-of-4 82.2 34.2 </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>49.2
+Oracle pass@4 85.4 43.4 49.8
+DiVR pair accuracy
+After block 1 0.705 0.665 0.957
+After block 2 0.830 0.735 0.971
+After block 3 0.879 0.760 0.971
+Finished 0.919 0.796 0.971
+Selection and ranking on fixed candidates.To separate the verifier&#x27;s ranking quality from the regenera-
+tion procedure, Table 5 compares selectors on the same four sampled responses per problem. DiVR exceeds
+majority voting on all three benchmarks. Mean log-probability is close to picking a candidate uniformly at
+random (68.7%, 24.6% and 33.7%), so the generator&#x27;s likelihood carries almost no information about
+which of its own samples is correct. On Countdown, where voting groups equivalent expressions, DiVR
+approaches the pool&#x27;s oracle ceiling, so it almost always recognizes a correct expression when the pool
+contains one.
+Guided decoding requires a score that ranks partial solutions, not only finished ones. </blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>cells for remasking and 1,279 for commit-once, distinct from the
+190-puzzle solve-rate denominator.
+Probes.Probes read answer-position hidden states at layers 8, 16, 24 and 32 at every step, excluding
+given clues and echoed blank digits, and reported AUROCs pool out-of-fold cell scores. Single-layer probes
+use standardization, PCA, and class-balanced logistic regression with five-fold cross-validation grouped by
+puzzle. Bootstrap intervals resample puzzles rather than cells, because repeated cell observations from
+one puzzle are not independent. The reported bootstrap intervals condition on fitted out-of-fold probe
+predictions, and they do not rerun probe training in each resample. For the remasking probe they are
+[0.793,0.881]at the final state and[0.836,0.892]at first commit, from 500 resamples.
+Within-puzzle detector.The within-puzzle detector of Finding 1 is trained with </blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>drawn. For the SFT generator, the SFT adapter
+is merged into the backbone before the verifier adapter is added, so that disabling the verifier adapter
+leaves exactly the SFT generator. Pair accuracy averages correct–incorrect ranking accuracy within each
+problem, then across problems with both outcomes, and ties receive half credit. After blockb, a candidate
+that has already terminated contributes its final state, and 488 of the 1,319 GSM8K test problems have
+both outcomes among their four candidates. For each guided run, the paired greedy baseline uses the
+same process and decoding configuration. Cost counts forward passes weighted by batch rows.
+Seed sensitivity.The primary GSM8K run fixes 154 failures and breaks 20 correct answers. Changing
+only the verifier-training seed gives 77.5% success, and changing only the re-decoding seed gives 77.6%,
+against 78.8% in the primary run and </blockquote></details></li><li><strong>Contribution clarity — pages 14–15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>68.7% for paired greedy decoding. These are separate sensitivity
+checks rather than independent end-to-end replications.
+14
+Learning When Diffusion Language Models Should Regenerate
+Evaluation subsets.MATH-500 is the 500-problem subset of MATH used in process-verification research
+(Hendrycks et al., 2021; Lightman et al., 2024), and the implementation loads its public dataset release.
+For Countdown, the sampler filters three-number tasks from the training partition of the public Countdown-
+Tasks-3to4 collection (Pan et al., 2025) and selects 500 for evaluation.
+Code evaluation.The code results use all 500 MBPP test tasks and 164 HumanEval tasks. MBPP prompts
+expose the same tests used by its grader. HumanEval runs its test harness on the prompt and extracted
+program. Programs have a 10-second timeout and a 2-GiB address-space limit, and extraction or execution
+failures count as </blockquote></details></li><li><strong>Contribution clarity — page 16</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>finished responses, and guided decoding usesθ= 0.5. The verifier of the main
+results, trained on all 2,000 questions with both terms, reaches 0.919, 82.2% and 78.8% on GSM8K.†Computed on
+raw logits, because the ranking-only scores saturate after the logistic function.
+GSM8K Countdown
+Loss Pair Best-of-4 Guided Cost Pair Best-of-4 Guided Cost
+Both terms 0.915 81.8 77.6×1.90.984 49.6 49.4×3.4
+Classification only 0.916 82.1 76.2×1.90.982 49.4 48.2×3.4
+Ranking only 0.892 † 80.9† 78.2×4.10.976 † 49.4† 51.6×5.2
+the 2,000 training questions to choose the epoch (Table 7). The classification term alone matches the full
+loss in pair accuracy, best-of-4 selection and guided decoding, where the differences are not significant
+(p= 0.11 on GSM8K andp= 0.36 on Countdown). The ranking term alone ranks finished responses
+slightly worse on GSM8K, and its scores fall belowθ at every block, so guided </blockquote></details></li><li><strong>Contribution clarity — page 22</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Learning When Diffusion Language Models Should Regenerate
+G. Threshold Sensitivity, Calibration and Paired Intervention
+Threshold sensitivity.The threshold θ= 0.5 was chosen on the GSM8K development split, and Figure 5
+varies it on the test sets with everything else fixed. On GSM8K, accuracy stays within 77.5–79.2% for every
+θ from 0.1 to 0.9 while the cost rises from1.79× to 2.61×, so the threshold is primarily a cost control.
+On MATH-500, which lies outside the domain the threshold was chosen on, accuracy nonetheless peaks
+at the development-chosenθ= 0.5 . A low threshold misses errors, and a high threshold regenerates
+correct work more often. Regenerating every block, with the redo cap raised to 8 on GSM8K and 16 on
+MATH-500, reaches 81.6% and 36.0% at5.1× and 4.4×, soθ= 0.5 recovers about 80% of that gain at
+less than half the cost. The rest of this appendix evaluates the scores as </blockquote></details></li><li><strong>Contribution clarity — page 22</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>probabilities of success and the
+regenerate-or-continue decision at each threshold on paired states.
+0 .1 .3 .5 .7 .9
+threshold θ
+70
+75
+80
+accuracy (%)
+greedy
+GSM8K
+0 .1 .3 .5 .7 .9
+threshold θ
+25
+30
+35
+greedy
+*
+MATH-500
+×1
+×1.5
+×2
+×2.5
+×1
+×1.5
+×2
+×2.5
+cost vs. greedy
+accuracy cost
+Figure 5:Sensitivity to the regeneration threshold.SFT generator,K=4, at most three regenerations, on the full
+test sets. Solid lines give success (%) and dashed lines the verification-inclusive cost relative to greedy (square). The
+vertical line isθ= 0.5, and∗ marks a paired McNemar difference from it atp &lt;0.05.
+Outcome prediction.We evaluate the probability of final-answer success under the continuation policy
+that generated each trajectory. Every observed block boundary inherits that trajectory&#x27;s outcome. Sampled-
+policy evaluation uses 20,744 states from four responses per GSM8K test problem (5,276 </blockquote></details></li><li><strong>Contribution clarity — page 23</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>improvement is attributed to post-hoc calibration. This analysis does not establish calibration
+after adaptive regeneration or across benchmarks.
+Paired intervention.We take a 150-problem test subset and save 436 greedy states from the first three
+blocks. At each state, we compare its original greedy outcome with one regeneration event, namely
+four alternatives at temperature 0.7, selection against the original by raw verifier score, and then greedy
+continuation. Each state is tested independently, rather than following the sequential three-event policy.
+Below score 0.1, success rises from 13.9% to 26.1% on 115 states, with 16 fixes and two regressions. At
+scores of at least 0.9, it rises from 92.4% to 93.4% on 211 states, with five fixes and three regressions. The
+threshold 0.5 selects 33.7% of states, whose average gain is 9.5 points, versus 1.7 points for the remaining
+states. Each </blockquote></details></li><li><strong>Contribution clarity — page 24</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>/ real.) Chosen-action gap
+0.1 26% 11.0 / 12.2+1.7[−3.4,+7.0]
+0.3 30% 10.9 / 10.6+2.0[−2.6,+7.0]
+0.5 34% 10.3 / 9.5+2.2[−2.4,+7.8]
+0.7 38% 9.6 / 8.4+2.4[−2.4,+7.3]
+0.9 52% 7.8 / 7.6+2.1[−2.5,+6.8]
+state, so we predict the outcome of each action separately and require the prediction for the chosen action
+to match its realized outcome. We consider rules that regenerate when the raw score is belowθ.
+• Predicted success of an action.We apply the greedy-policy Platt map, fitted on development
+states (Table 15), to the raw score of the state the action leads to, which is the current block when
+continuing and the retained block when regenerating.
+•Realized success.The outcome of the greedy continuation after that action.
+Table 16 compares the two on the 436 paired states.
+•Chosen action.Predicted and realized success differ by at most 2.4 points at every threshold.
+• Regeneration gain.The </blockquote></details></li><li><strong>Contribution clarity — pages 24–25</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>predicted gain matches the realized gain. Atθ= 0.5 the difference is 0.8
+points, with interval[−4.1,5.8].
+• Selection.Choosing the best of five candidates by score adds no optimism beyond a shared 2-point
+offset. After regenerating everywhere, predicted success is 72.1% versus 70.2% realized, and
+when continuing everywhere it is 67.8% versus 65.8%. The offset reflects the development-fitted
+map on this test subset, not selection.
+All intervals are 95% problem-level bootstrap intervals. The test covers one regeneration event per state,
+with candidates selected by raw score. It does not cover the sequential three-event policy or per-state
+repair probabilities.
+24
+Learning When Diffusion Language Models Should Regenerate
+H. Qualitative Examples
+Table 17:Regenerations that fix greedy errors.GSM8K test problems on which the SFT generator&#x27;s greedy answer is
+wrong and one regeneration corrects </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +444,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

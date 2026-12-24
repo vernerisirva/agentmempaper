@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Assessment inconclusive</p>
           <h1>AgentBaton: Efficient Model Collaboration in Agentic Tasks</h1>
           <p class="hero-copy">Junlong Li, Jindong Jiang, Yonggan Fu, Jiarui Yao, Hanrong Ye, Wonmin Byeon, Peter Belcak, Hao Zhang, Pavlo Molchanov</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,212 @@
             <p>Solving long-horizon agentic tasks requires language agents to interact with their environments over multiple steps, and reliable performance often comes from the expensive capable models available through cloud providers. Meanwhile, alternative efficient models with inferior performance but a much lower cost are em...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Assessment inconclusive</h2>
+      <p>The study provides clear experimental designs, sound ablations, reproducible architectures, and comprehensive comparisons against baselines without circular validation dependencies.</p>
+      <p>The authors note benchmark-dependent variance in handoff timing and performance, and acknowledge that certain configurations experience minor accuracy drops relative to capable-only execution.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-24T06:08:03.143231+00:00.</p>
+        <p>Coverage: 56550 of 56550 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>task to substantially reduce cost while
+preserving task accuracy? In this paper, we systematically investigate key design choices for such collaboration
+through model handoffs, where one model takes over from another, focusing on handoff direction and context
+transfer. We find that efficient-to-capable handoffs generally underperform capable-only execution with
+limited or even no cost reduction, whereas capable-to-efficient handoffs at suitable stages of task progress
+largely preserve or even improve accuracy while substantially reducing cost. These findings suggest that a
+one-time, simple, well-timed handoff strategy is good enough for cost-effective agent collaboration, motivating
+AgentBaton, a lightweight detector that learns when to hand off from recurring patterns in task progress.
+Across 11 model pairs and two representative benchmarks,AgentBatonreduces API costs by 65.9%
+on </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>workspace produced by its predecessor.
+The experiments reveal an asymmetry between the two handoff directions. Efficient-to-capable handoffs
+generally underperform capable-only execution, sometimes even at higher cost, despite benefiting from logfile
+transfer over in-context transfer. In contrast, capable-to-efficient handoffs at suitable stages of task progress
+can largely preserve capable-only accuracy while substantially reducing cost, although the preferred context-
+transfer method varies across models. These findings suggest that the progress established by a capable
+model can enable an efficient model to complete tasks that it struggles to solve independently. This one-way
+dependency also implies that per-turn routing may be impractical, as frequent switching risks accumulating
+trajectory errors that the capable model must repeatedly expend effort to recover from.
+Our case studies </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>help characterize these handoff opportunities: the capable model has often produced a
+substantive implementation or artifact and obtained task-relevant feedback, leaving primarily localized repair,
+validation, or finalization. Motivated by these recurring patterns, we introduceAgentBaton, a lightweight
+detector trained to identify suitable handoff points from execution history. The capable model begins the task,
+andAgentBatonevaluates progress after each turn; once it predicts a suitable handoff point, the efficient
+model takes over and continues until termination. Across 11 model pairs and two benchmarks,AgentBaton
+reduces API costs by 65.9% on average while largely preserving task accuracy, with gains of up to 8.8
+percentage points over capable-only execution. As shown in Figure 1,AgentBatonextends the empirical
+accuracy–cost Pareto frontier beyond the evaluated single-model </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Model handoff and context transfer.For simplicity and controlled analysis, we study model collaboration
+through one-time handoffs, where an initial model begins a task and transfers control to another after several
+turns. The receiving model then continues until termination, without switching back to the source model.
+The total cost of a handoff run is the sum of the source model&#x27;s cost before handoff and the receiving model&#x27;s
+cost afterward. The receiving model inherits the workspace state, including all file modifications and artifacts
+produced by the source model. To transfer the accompanying execution history, we consider two approaches. 1)
+In-context transferdirectly includes the pre-handoff conversation in the receiving model&#x27;s context, preserving
+message roles, assistant responses, tool calls, and their corresponding tool outputs. When the source model
+uses a different response </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>specifies that records are ordered chronologically and
+directs the model to inspect the final records first to understand the latest task state. Figure 2 illustrates the
+handoff process and the two context-transfer approaches.
+Benchmarks, Models, Harness and SettingsWe evaluate on Terminal-Bench 2.1 [11] and DeepSWE
+v1.1 [12]. Terminal-Bench covers diverse terminal-based workflows, including software engineering, scientific
+computing, and system administration, whereas DeepSWE focuses on challenging, long-horizon software
+engineering tasks in active open-source repositories, requiring substantial implementation work evaluated
+using program-based verifiers. For the analysis experiments, we primarily use GPT-5.6 Sol [13], Kimi K3
+[14], and GLM-5.3 [15] as capable models, with reasoning effort set tomax. We use Qwen3.8-27B [6] as the
+efficient model, with reasoning effort set toxhigh, as </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>AgentBaton: Efficient Model Collaboration in Agentic Tasks
+Table 1: Context transfer across handoff directions at 30% and 75% of the source model&#x27;s baseline trajectory.
+Each cell reports accuracy (%) / mean recorded API cost per task (USD) in the handoff runs. Bold marks
+strictly higher accuracy or lower cost between transfer methods at the same checkpoint. GPT, GLM, Kimi,
+and Qwen denote GPT-5.6 Sol, GLM-5.3, Kimi K3, and Qwen3.8-27B.
+Terminal-Bench 2.1 DeepSWE v1.1
+30% 75% 30% 75%
+Handoff In-context Logfile In-context Logfile In-context Logfile In-context Logfile
+Efficient→Capable
+Qwen→GLM 83.2 / 1.32 83.2 /1.2268.5 /1.19 79.8/ 1.26 51.3 / 4.0462.8/2.9338.9 / 2.6153.1/1.87
+Qwen→Kimi 79.8 / 2.9184.3/1.5870.8 / 3.3179.8/1.3047.8 / 7.7762.0/4.4537.2 / 5.7650.4/2.52
+Qwen→GPT 83.2 / 1.1989.9/0.8782.0 / 2.1585.4/0.85 73.5/ 6.20 70.8 /5.0058.4 / 8.8467.3/5.74
+Capable→Efficient
+GLM→Qwen77.5/ </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We first run each of the three capable models and the efficient model independently to obtain single-model
+baselines and execution trajectories. For a given trajectory, we replay its recorded actions in a task container to
+restore the workspace state after a selected turn, allowing a receiving model to continue from that checkpoint.
+We select handoff points at 30% and 75% of the source model&#x27;s completed baseline trajectory to represent
+relatively early and late stages of execution. At each checkpoint, we evaluate both capable-to-efficient and
+efficient-to-capable handoffs using the in-context and logfile transfer methods described in Section 2.
+The results in Table 1 show that the effect of context transfer depends on the handoff direction. For
+efficient-to-capable handoffs, logfile transfer generally matches or exceeds the accuracy of in-context transfer,
+while significantly reducing </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>accuracy.
+These results also imply that fine-grained or per-turn routing may face steep hurdles, as frequent switching
+can amplify coordination and recovery overheads.
+Capable-to-efficient handoffs.Figures 3(c) and 3(d) show more favorable trade-offs in the reverse
+direction: at suitable stages of progress, capable-to-efficient handoffs can approach capable-only accuracy
+while substantially reducing cost. With Kimi K3 as the source model, handing off at 45% reaches 72.57%
+accuracy, close to the capable-only baseline of 73.45%, while reducing cost by 61.5%. With GPT-5.6 Sol,
+logfile transfer at 60% reaches 67.26% accuracy versus 68.10% for this capable model alone, with 47.9% lower
+cost. GLM-5.3 can hand off at 30% and attain 61.1% accuracy, matching its capable-only baseline, while
+reducing cost by 82.4%. These results suggest that progress made by a capable model can enable an </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Left and right boxes report separate Qwen 3.8
+27B continuations. Percentages refer to the capable-only trajectory.
+encoder.
+The analysis suggests three recurring signs of handoff readiness: 1) a substantive implementation, runnable
+prototype, or task-required artifact is available; 2) actual execution, testing, or inspection has provided task-
+relevant feedback; and 3) the remaining work has become more focused, often involving localized diagnosis,
+repair, validation, or final-output preparation. Crucially, this feedback need not be 100% positive; even a
+failed execution is informative if it narrows down the unresolved problem, as demonstrated in the compressor
+case. These observations suggest that readiness depends on both the progress already established and the
+nature of the remaining work, rather than elapsed turns alone.</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Data collection and annotation.We collect agent trajectories on a randomly sampled subset of 2,000
+tasks from SWE-rebench V2 [19]. For each task, we randomly select two distinct capable models from a pool of
+five: GPT-6 Astra [20], GPT-5.6 Sol [13], Claude Opus 5 [18], Kimi K3 [14], and GLM-5.3 [15]. We usemedium
+reasoning effort for GPT-6 Astra andmax for the other models. Each selected model independently attempts
+the task using mini-swe-agent, yielding 4,000 trajectories. We use Codex1 to annotate suitable handoff points
+in these trajectories. The annotation criteria generally follow the qualitative patterns identified in Section 3.3:
+a substantive implementation or task-required artifact exists, task-relevant execution or inspection provides
+concrete feedback, and the remaining work is primarily localized diagnosis, repair, or validation. Codex
+reviews each trajectory </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>retrospectively to better locate the earliest suitable handoff point. Trajectories without
+a clear transition receive a separate no-clear-handoff label. Appendix B provides the annotation protocol,
+including evidence restrictions and turn indexing.
+Training details.We initializeAgentBatonfrom Qwen 3.5 2B [ 21] for low-overhead detection at each
+turn.2 The input is a multi-turn conversation consisting of a system instruction that guides pattern detection,
+the original task, and the capable model&#x27;s actions and tool observations, interleaved with previous handoff
+decisions. For a trajectory whose annotated handoff occurs at turnℎ, we supervise every decision up to and
+including turn ℎ: the model is trained to output the JSON object{&quot;judgement&quot;:&quot;HANDOFF_NOT_READY&quot;} for
+turns before ℎ and {&quot;judgement&quot;:&quot;HANDOFF_READY&quot;} at turn ℎ. We also train on all subsequent turns. Each
+such turn yields an </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>additional example in which the target response for the current turn is set to{&quot;judgement&quot;:
+&quot;HANDOFF_READY&quot;}. All preceding decision responses are set to{&quot;judgement&quot;:&quot;HANDOFF_NOT_READY&quot;} and
+excluded from the loss calculation. These additional positive examples help balance the decision labels and
+simulate missed handoff opportunities, encouraging the detector to trigger a handoff at a later turn even if it
+previously failed to do so. We train for two epochs with a maximum sequence length of 32K tokens. We split
+and truncate overlong sequences and pack shorter ones together to reduce padding and improve computational
+efficiency. We train with NeMo Automodel [23] on 16 NVIDIA H100 GPUs using FSDP2, bfloat16 precision,
+and activation checkpointing. The global batch size is 16 packed sequences, with one sequence per GPU. We
+use AdamW with a learning rate of10−5,𝛽 1 = 0.9,𝛽 2 = 0.95,𝜖= 10 </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>selected for that model pair. Fig-
+ure 5 illustrates this process. Across 360 evaluations
+on real inputs ranging from 2K to 121K tokens,
+AgentBatonachieves a median latency of 338ms
+and a 95th-percentile latency of 1.11s on a single
+NVIDIA H100 GPU, demonstrating low latency.
+1https://openai.com/codex/
+2We also train a Qwen 3.5 9B [22] variant but observe no clear improvement.
+7</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>AgentBaton: Efficient Model Collaboration in Agentic Tasks
+Table 3:AgentBatonresults. We use logfile transfer when the source model is GPT-5.6 Sol or GPT-5.6
+Luna, and in-context transfer for all other source models. Subscripts give relative changes from capable-only:
+green is better, red worse. Handoff is the mean detected progress (%), shared across receiving models for a
+given source. Dashes denote single-model runs.
+DeepSWE v1.1 Terminal-Bench 2.1
+Capable model Efficient model
+Handoff
+(%) Acc. (%)↑Cost ($)↓
+Handoff
+(%) Acc. (%)↑Cost ($)↓
+— Qwen 3.8 27B — 29.2 0.00 — 69.7 0.00
+— GPT-5.6 Luna — 60.2 0.40 — 82.2 0.07
+GPT-5.6 Sol — — 68.1 5.32 — 87.6 0.97
+Qwen 3.8 27B 26.6 60.2-11.6% 1.02-80.8% 58.4 82.0-6.4% 0.43-55.7%GPT-5.6 Luna 67.3 -1.2% 1.39-73.9% 82.0-6.4% 0.47-51.5%
+Claude Opus 5 — — 67.3 9.91 — 84.3 2.83
+Qwen 3.8 27B 36.6 61.9-8.0% 2.61-73.7% 55.6 87.6+3.9% 1.13-60.1%GPT-5.6 </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Luna 76.1 +13.1% 2.92-70.5% 86.5+2.6% 1.17-58.7%
+GLM-5.3 — — 61.1 3.16 — 86.5 1.02
+Qwen 3.8 27B 28.6 58.4-4.4% 0.49-84.5% 55.7 80.9-6.5% 0.27-73.5%GPT-5.6 Luna 66.4 +8.7% 0.83-73.7% 79.8-7.7% 0.33-67.6%
+Kimi K3 — — 73.5 4.73 — 86.5 1.50
+Qwen 3.8 27B 35.3 72.6-1.2% 1.28-72.9% 64.0 86.50.0% 0.57-62.0%GPT-5.6 Luna 77.0 +4.8% 1.58-66.6% 80.9-6.5% 0.62-58.7%
+Gemini 3.8 Flash — — 65.5 6.15 — 86.5 1.02
+Qwen 3.8 27B 41.1 61.9-5.5% 1.21-80.3% 68.9 86.50.0% 0.51-50.0%GPT-5.6 Luna 73.5 +12.2% 1.71-72.2% 85.4-1.3% 0.56-45.1%
+GPT-5.6 Luna Qwen 3.8 27B 32.6 55.8 -7.3% 0.10-75.0% 64.4 77.5 -5.7% 0.04-42.9%</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>detected
+handoff points occur at different stages across benchmarks.AgentBatonsubstantially reduces API cost,
+with accuracy preservation varying across model pairs and benchmarks: 12 of the 22 (model-pair, benchmark)
+settings either improve accuracy or incur a relative loss of less than 5%. For example, on DeepSWE, Kimi
+K3 handing off to Qwen 3.8 27B achieves 72.6% accuracy compared with 73.5% for capable-only execution,
+while reducing cost by 72.9%. A stronger efficient model can further improve the outcome: with GPT-5.6
+Luna, four of the five capable models exceed their capable-only accuracy on DeepSWE, while GPT-5.6 Sol
+incurs only a 1.2% relative loss. These configurations reduce cost by 66.6–73.9%; for instance, Opus-to-Luna
+improves accuracy from 67.3% to 76.1% while reducing cost by 70.5%. Even when the source model is already
+efficient, Luna-to-Qwen reduces API cost by 75.0% on </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To put these results in context, we compareAgentBatonwith query-level and per-turn routing as alternative
+ways. We first test query-level routing by fine-tuning Qwen 3.5 2B to predict whether Qwen 3.8 27B can solve
+a task from its initial description, using success labels from 2,000 SWE-rebench V2 rollouts with balanced
+positive and negative examples. Despite 99.55% acc. on the training set, the router selects Qwen for only one
+out of all tasks, thus it effectively reduces to capable-only execution and provides little cost savings.
+We then reproduce MTRouter [25] with the same model pairs to investigate whether a more fine-grained,
+model-specific per-turn routing strategy can achieve better accuracy–cost trade-offs. As shown in Table 4,
+AgentBatonreduces API cost by 46.7–86.6% relative to MTRouter, while matching or improving accuracy
+8</blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>AgentBaton: Efficient Model Collaboration in Agentic Tasks
+in all four settings. These results indicate that our learned one-time handoff strategy achieves even better
+accuracy–cost trade-offs than per-turn routing in the evaluated settings.
+Table 4:AgentBatonversus routing and fixed handoff
+baselines with Qwen 3.8 27B. Fixed thresholds use the mean
+progress or turn underAgentBatonfor each setting.
+Accuracy is in percent; cost is mean API cost per task.
+DeepSWE v1.1 Terminal Bench 2.1
+Method Acc. (%) Cost ($) Acc. (%) Cost ($)
+Capable: GLM 5.3; Efficient: Qwen 3.8 27B
+MTRouter 58.4 3.67 80.9 1.35
+Fixed progress 59.3 0.52 78.7 0.38
+Fixed turn 54.9 0.48 76.4 0.18
+AgentBaton58.4 0.49 80.9 0.27
+Capable: Kimi K3; Efficient: Qwen 3.8 27B
+MTRouter 66.4 4.37 85.4 1.07
+Fixed progress 74.3 1.28 86.5 0.83
+Fixed turn 69.9 1.15 82.0 0.37
+AgentBaton72.6 1.28 86.5 0.57
+We also </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Finally, we examine whetherAgentBatoncan improve the accuracy–cost trade-offs obtained by varying
+a model&#x27;s reasoning effort. On DeepSWE v1.1, we sweeplow, medium, high, xhigh, and max for GPT-5.6
+Sol and Claude Opus 5;low and max for GLM-5.3; low, high, and max for Kimi K3; andhigh, xhigh, and
+max for GPT-5.6 Luna. For each source configuration, we useAgentBatonto detect a handoff point and
+continue with Qwen 3.8 27B. We additionally evaluate continuations with GPT-5.6 Luna for the first four
+source models. We use logfile transfer for handoffs from GPT-5.6 Sol and GPT-5.6 Luna, and in-context
+transfer for all other source models. Figure 1 compares these configurations with single-model baselines, and
+Appendix D provides the complete numerical results. The results show thatAgentBatonextends the
+empirical accuracy–cost frontier beyond the evaluated single-model configurations across a </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>range of budgets.
+At the low-cost end, Luna-to-Qwen withxhigh effort matches Luna&#x27;s standalone accuracy of 56.6% while
+reducing mean API cost from $0.21 to approximately $0.06 per task. At a higher budget, GLM-to-Luna
+with max effort achieves 72.6% accuracy at $0.80 per task, compared with 69.0% at $3.06 for GLM alone.
+Kimi-to-Luna with high effort reaches 79.6% accuracy at $1.60 per task, exceeding the highest single-model
+accuracy in the sweep, 75.2% from Opus withxhigh effort at $8.90. Different source models, effort settings,
+and receiving models contribute to the frontier, suggesting that reasoning effort and model handoff offer
+complementary ways to allocate computation over a task.</blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The protocol follows
+the qualitative patterns in Section 3.3. Codex reviews each trajectory retrospectively to better locate the
+earliest suitable handoff point.
+Evidence available to the annotator.The annotator reads the task description and the chronological
+sequence of tool calls and their responses. Private reasoning text, post-trajectory verifier outputs, final rewards,
+and outcomes of receiving-model continuations are excluded as annotation evidence.
+Readiness criteria.The annotator selects the earliest turn at which the evidence establishes all three
+conditions:</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +278,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

@@ -968,8 +968,9 @@ Use `python -m paper_scout.pages_site stage /path/to/empty-directory` from a cle
 to reproduce the deployment. Only `scout-pages` goes to Pages. The workflow verifies all
 `scout-downloads` records against the pushed revision, then downloads every release file
 without credentials and compares it before deploying. It does not use GitHub's anonymous
-API, whose limit of 60 requests an hour once stopped a publication. When GitHub refuses a
-request or does not answer a read, the workflow tries again for four minutes at most.
+API, whose limit of 60 requests an hour probably stopped the publication of 24 December
+2026. When GitHub refuses a request or does not answer a read, the step tries again up to
+five times. It ends after ten minutes at the latest, and a later run repairs the site.
 A deployment-only rerun can resume a matching
 draft or reuse the verified public release. Conflicting assets stop publication.
 Never delete a prior release to fix a failed deployment.

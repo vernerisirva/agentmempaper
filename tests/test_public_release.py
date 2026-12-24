@@ -1,11 +1,15 @@
 """Offline publication checks. No real credentials, releases, downloads or Git mutations."""
+from contextlib import redirect_stdout
 import gzip
 import hashlib
+from http.client import IncompleteRead, InvalidURL
 import io
 import json
 import os
 from pathlib import Path
+import re
 import tempfile
+import traceback
 import unittest
 from unittest.mock import patch
 
@@ -91,7 +95,7 @@ class PublicReleaseTest(unittest.TestCase):
                 self.failures.remove(failure)
                 if isinstance(failure[2], Exception):
                     raise failure[2]
-                self.respond(failure[2], b"{}")
+                self.respond(failure[2], b"{}", **{"X-RateLimit-Remaining": "0", "Retry-After": "60"})
                 return True
 
     def download(self, host, url, headers):
@@ -154,7 +158,8 @@ class PublicReleaseTest(unittest.TestCase):
             self.assertEqual(data, (self.directory / name).read_bytes())
             self.assets[name] = dict(id=len(self.assets) + 1, name=name, size=len(data), state="uploaded",
                                      digest="sha256:" + hashlib.sha256(data).hexdigest(),
-                                     browser_download_url=f"{publisher.PUBLIC_URL}/{TAG}/{name}")
+                                     # GitHub names a draft's files this way, perhaps for a moment after publication.
+                                     browser_download_url=f"{publisher.PUBLIC_URL}/untagged-0123/{name}")
             if self.fail_upload:
                 raise TimeoutError("response lost after upload")
             status, result = 201, self.assets[name]
@@ -217,7 +222,7 @@ class PublicReleaseTest(unittest.TestCase):
         asset = self.assets.pop("manifest.json")
         with self.assertRaisesRegex(RuntimeError, "incomplete"):
             self.run_publisher()
-        self.assets["manifest.json"] = dict(asset, browser_download_url="https://invalid.example")
+        self.assets["manifest.json"] = dict(asset, digest="sha256:other")
         with self.assertRaisesRegex(ValueError, "asset"):
             self.run_publisher()
         self.assertFalse(self.writes)
@@ -227,11 +232,18 @@ class PublicReleaseTest(unittest.TestCase):
         self.failures = [("GET", "releases/tags/", 403), ("GET", "git/ref/heads", TimeoutError("read")),
                          ("POST", "releases/17/assets", 403), ("GET", "github.com/", 429),
                          ("GET", "release-assets.githubusercontent.com/", ConnectionResetError("lost"))]
-        self.run_publisher()
+        with redirect_stdout(io.StringIO()) as log:
+            self.run_publisher()
         self.assertFalse(self.failures)
+        self.assertIn("status 403 (X-RateLimit-Remaining: 0, Retry-After: 60). Trying again in", log.getvalue())
         self.assertFalse(self.release["draft"])
         self.assertEqual(self.downloads, len(self.assets))
         self.assertEqual(len(self.writes), len(self.assets) + 2)  # The refused upload never arrived.
+        self.failures = [("GET", "releases?", 502), ("GET", "git/ref/tags", IncompleteRead(b"")),
+                         ("GET", "github.com/", 503), ("GET", "release-assets.githubusercontent.com/", 500),
+                         ("GET", "release-assets.githubusercontent.com/", IncompleteRead(b"x"))]
+        self.run_publisher()
+        self.assertFalse(self.failures)
         for status in (500, 502):
             self.release, self.tag, self.assets = None, None, {}
             self.writes.clear()
@@ -270,10 +282,26 @@ class PublicReleaseTest(unittest.TestCase):
             self.run_publisher()
         self.changed = {}
         for address in ("http://release-assets.githubusercontent.com/x", "https://githubusercontent.com.example/x",
+                        "https://evilgithubusercontent.com/x",
                         "https://example.com/x", None, f"{publisher.PUBLIC_URL}/{TAG}/{name}"):
             with patch.object(self, "respond", side_effect=lambda status, *_, **__: PublicReleaseTest.respond(
-                    self, status, b"", Location=address)), self.assertRaisesRegex(ValueError, "address"):
+                    self, status, b"", Location=address)), self.assertRaisesRegex(ValueError, "address|redirect"):
                 publisher._download(TAG, name, 1)
+
+    def test_a_signed_address_never_reaches_the_public_log(self):
+        self.run_publisher()
+        self.connection.return_value.request.side_effect = InvalidURL("URL can't contain spaces: '/x?sig=secret '")
+        with self.assertRaises(publisher._Unavailable) as caught:
+            publisher._download(TAG, "manifest.json", 1)
+        self.assertNotIn("secret", "".join(traceback.format_exception(caught.exception)))
+
+    def test_the_whole_step_has_a_time_limit_in_both_workflows(self):
+        for name in ("paper-scout.yml", "paper-scout-backfill.yml"):
+            text = (Path(__file__).resolve().parents[1] / ".github/workflows" / name).read_text()
+            step = text.split("Publish and verify the complete public download before Pages\n")[1].split("- name:")[0]
+            limit = int(re.search(r"^        timeout-minutes: (\d+)$", step, re.M)[1])
+            self.assertTrue(sum(publisher.WAITS) / 60 < limit <= 15)
+        self.assertLessEqual(publisher.READ_TIMEOUT, 30)
 
     def test_ambiguous_or_damaged_draft_cannot_be_modified(self):
         self.fail_upload = True

@@ -22,8 +22,9 @@ FORMAT = "paper-scout-archive-v1"
 PUBLIC_URL = f"https://github.com/{REPOSITORY}/releases/download"
 PART_LIMIT = 32_000_000
 # Seconds to wait before trying again when GitHub refuses or does not answer. All requests
-# of one publication share them, so an outage holds the production lock four minutes at most.
+# of one publication share these waits. The workflow step's own limit bounds the rest.
 WAITS = (5, 15, 40, 60, 120)
+READ_TIMEOUT, WRITE_TIMEOUT = 20, 120
 _waits = []
 
 
@@ -44,8 +45,9 @@ def _patiently(send):
 
 
 def _refusal(response, what):
-    left = response.getheader("X-RateLimit-Remaining")
-    return f"GitHub {what} failed with status {response.status}" + (f" ({left} requests left)" if left else "")
+    limits = [f"{name}: {value}" for name in ("X-RateLimit-Remaining", "Retry-After")
+              if (value := response.getheader(name))]
+    return f"GitHub {what} failed with status {response.status}" + (f" ({', '.join(limits)})" if limits else "")
 
 
 def _read(directory_fd, name, limit):
@@ -150,7 +152,7 @@ def _send(token, path, *, method="GET", body=None, optional=False):
         # Space writes and never retry an ambiguous mutation, only a refused one. A rerun
         # verifies the release and resumes only where uploaded bytes match exactly.
         time.sleep(1)
-    connection = http.client.HTTPSConnection(host, timeout=120)
+    connection = http.client.HTTPSConnection(host, timeout=READ_TIMEOUT if method == "GET" else WRITE_TIMEOUT)
     try:
         connection.request(method, f"/repos/{REPOSITORY}/{path}", body, headers)
         response = connection.getresponse()
@@ -180,8 +182,8 @@ def _download(tag, name, size):
         address = urlsplit(url)
         host = address.hostname or ""
         if address.scheme != "https" or not (host == "github.com" or host.endswith(".githubusercontent.com")):
-            raise ValueError("Unexpected download address")
-        connection = http.client.HTTPSConnection(host, timeout=120)
+            raise ValueError(f"Unexpected download address on {host or 'no host'}")
+        connection = http.client.HTTPSConnection(host, timeout=READ_TIMEOUT)
         try:
             connection.request("GET", address.path + (f"?{address.query}" if address.query else ""),
                                headers={"User-Agent": "paper-scout"})
@@ -199,10 +201,11 @@ def _download(tag, name, size):
                 raise RuntimeError(_refusal(response, f"download of {name}"))
             url = response.getheader("Location") or ""
         except (OSError, http.client.HTTPException) as error:
-            raise _Unavailable(f"GitHub download of {name} went unanswered ({type(error).__name__})") from error
+            # The storage address is signed, and an error can quote it. The log is public.
+            raise _Unavailable(f"GitHub download of {name} went unanswered ({type(error).__name__})") from None
         finally:
             connection.close()
-    raise ValueError("Unexpected download address")
+    raise ValueError("Unexpected second redirect of a download")
 
 
 def _pages(token, path, *, optional=False):
@@ -250,12 +253,11 @@ def _check_asset(asset, name, data):
         raise ValueError("Incomplete or mismatched release asset")
 
 
-def _assets(token, path, tag, files, *, public=False):
+def _assets(token, path, files, *, public=False):
     present = set()
     for asset in _pages(token, path, optional=public):
         name = asset["name"]
-        if (name in present or name not in files
-                or (public and asset["browser_download_url"] != f"{PUBLIC_URL}/{tag}/{name}")):
+        if name in present or name not in files:
             raise ValueError("Unexpected release asset")
         _check_asset(asset, name, files[name])
         present.add(name)
@@ -281,13 +283,13 @@ def _publish(token, revision, files):
     release_id = _check_release(release, metadata, draft=draft)
     path = f"releases/{release_id}"
     if draft:
-        present = _assets(token, path + "/assets", tag, files)
+        present = _assets(token, path + "/assets", files)
         for name, data in files.items():
             if name not in present:
                 uploaded = _request(token, f"{path}/assets?name={name}", method="POST", body=data)
                 _check_asset(uploaded, name, data)
         _check_release(_request(token, path), metadata, draft=True, expected_id=release_id)
-        if _assets(token, path + "/assets", tag, files) != files.keys():
+        if _assets(token, path + "/assets", files) != files.keys():
             raise ValueError("Incomplete draft release")
         _check_ref(token, "heads/main", revision)
         _check_ref(token, "tags/" + tag, revision, optional=True)
@@ -305,7 +307,7 @@ def _publish(token, revision, files):
         if public is None or not _check_ref(token, "tags/" + tag, revision, optional=True):
             continue
         _check_release(public, metadata, draft=False, expected_id=release_id)
-        if _assets(token, path + "/assets", tag, files, public=True) != files.keys():
+        if _assets(token, path + "/assets", files, public=True) != files.keys():
             continue
         for name, data in list(waiting.items()):
             found = _patiently(lambda: _download(tag, name, len(data)))

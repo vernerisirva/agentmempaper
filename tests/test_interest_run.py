@@ -105,7 +105,7 @@ class FakeGemini:
         return dict(papers=[dict(n=i, risk="", evidence="", verdict="supported", problem="") for i in range(1, count + 1)])
 
     def origin(self, content):
-        return dict(papers=[dict(n=1, finding="success rises by 12%", credited="the replay buffer", source="the replay buffer",
+        return dict(papers=[dict(statement="WHAT", finding="success rises by 12%", credited="the replay buffer", source="the replay buffer",
                                  passage=GOOD["what_quote"], verdict="same", problem="")])
 
 
@@ -368,9 +368,23 @@ class RunTests(FeedCase):
         self.intake(paper(1))
         self.score(FakeGemini(origin=lambda c: HTTPError("u", 503, "x", {}, io.BytesIO())))
         self.assertEqual(self.rows("SELECT COUNT(*) FROM interest_texts_v1"), [(0,)])
-        for unreadable in ("{", dict(papers=["text"]), dict(papers=[]), dict(papers=[dict(n=1)])):
+        # A rejection by the other check is kept, or a later run could ask again until both agree.
+        shown, asked = self.explained(lambda names, n: {"WHAT"}, origin=lambda c: HTTPError("u", 503, "x", {}, io.BytesIO()))
+        self.assertEqual((shown, len(asked)), (None, 2))
+        self.assertEqual(self.rows("SELECT verified FROM interest_texts_v1"), [(0,)])
+        for unreadable in ("{", dict(papers=["text"]), dict(papers=[]), dict(papers=[dict(statement="WHAT")])):
             self.explained(lambda names, n: set(), origin=lambda c: unreadable)
             self.assertIsNone(self.feed()[0]["text"], unreadable)
+
+    def test_the_source_check_also_judges_what_remains(self):
+        def wrong_at_last(content):
+            answer = FakeGemini.origin(None, content)
+            if "CONCERN:" not in content:
+                answer["papers"][0].update(verdict="wider", problem="Only for one model.")
+            return answer
+        shown, asked = self.explained(lambda names, n: {"CONCERN"}, origin=wrong_at_last)
+        self.assertEqual((shown, len(asked)), (None, 3))
+        self.assertEqual(self.explained(lambda names, n: {"CONCERN"})[0], {"what", "why", "idea"})
 
     def test_a_missing_verdict_is_a_rejection(self):
         self.intake(paper(1))
@@ -516,6 +530,15 @@ class RunTests(FeedCase):
         self.assertEqual(self.rows("SELECT status FROM interest_calls_v1 WHERE step='score' ORDER BY rowid"),
                          [("transport",), ("complete",)])
         self.assertEqual(self.rows("SELECT COUNT(*) FROM operational_provider_calls WHERE basis='reserved'"), [(1,)])
+
+    def test_more_is_left_for_the_list_once_the_price_has_doubled(self):
+        for day, share in ((30, .35), (31, .55)):
+            self.path.unlink()
+            self.setUpLedger()
+            self.moment = MORNING.replace(day=day)
+            with patch.object(run, "first_scores", wraps=run.first_scores) as first:
+                self.score()
+            self.assertAlmostEqual(first.call_args.kwargs["keep"] / (2.5 * USD), share, places=3)
 
     def test_scoring_leaves_money_for_the_list(self):
         self.intake(*(paper(n) for n in range(400)))

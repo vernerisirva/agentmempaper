@@ -134,19 +134,19 @@ ORIGIN = """You check one thing about statements on a paper: whether each findin
 
 The source of a finding is the experiment or intervention that showed it, the method or component it belongs to, the model, dataset, task or group it was observed on, the condition it holds under, and what it was compared with. One abstract often reports several experiments, and their findings are easily mixed up.
 
-List every finding that the statements report about the paper: each result, number, comparison and observed effect. If a sentence reports two findings, list both. Leave out opinions, advice and suggestions, and what the paper only builds, proposes or does not report. For each finding, in this order:
-n: the number of its statement.
-finding: at most 15 words.
+List every finding that the statements report about the paper: each result, number, comparison and observed effect. If a sentence reports two findings, list both. List at most eight, those of WHAT first. Leave out opinions, advice and suggestions, and what the paper only builds, proposes or does not report. Only WHAT always needs an entry: if it reports no result, list what it says was built, proposed or argued. For each finding, in this order:
+statement: the statement that reports it. If several do, list it once for each.
+finding: at most 15 words. The result and its own numbers. Names of models and data belong in credited.
 credited: at most 25 words. The source a reader of the statements would take it to have, including one named only in the sentence before, and wide words such as "across models" or "in all tests".
 passage: the one continuous passage of the abstract that reports this finding, copied exactly, at most 50 words. Empty if there is none.
 source: at most 30 words. The source according to that passage and the sentences around it. If the abstract reports several experiments, models, datasets or conditions, say which of them it is and which it is not.
+problem: at most 30 words. If credited and source differ in a way that would mislead a reader, say which source the statement gives and which one is right. Otherwise empty.
 verdict, one of:
 same: the credited source is this source, or a fair shorter description of it.
 other: a reader would credit the finding to another experiment, method, component, model, dataset, group, condition or comparison, or findings from two sources are told as one.
 wider: the abstract reports it only for some of the models, data, groups or conditions, and the statements say or imply more of them.
 absent: the abstract does not report this finding.
-A detail that the statement leaves out is no error unless a reader would then assume a wrong source.
-problem: at most 30 words. Which source the statement gives and which one is right. Empty when the verdict is same."""
+A detail that the statement leaves out is no error unless a reader would then assume a wrong source."""
 
 _INT, _STR, _BOOL = {"type": "integer"}, {"type": "string"}, {"type": "boolean"}
 
@@ -171,8 +171,9 @@ SCHEMAS = dict(
     write=_object(dict.fromkeys(("caveat", "what", "what_quote", "why", "idea", "idea_quote", "concern", "concern_quote"), _STR)),
     check=_list(dict(n=_INT, risk=_STR, evidence=_STR, verdict={"type": "string",
                                       "enum": ["supported", "overstated", "unsupported", "contradicted"]}, problem=_STR)),
-    origin=_list(dict(n=_INT, finding=_STR, credited=_STR, passage=_STR, source=_STR,
-                      verdict={"type": "string", "enum": ["same", "other", "wider", "absent"]}, problem=_STR)))
+    origin=_list(dict(statement={"type": "string", "enum": ["WHAT", "WHY", "IDEA", "CONCERN"]}, finding=_STR, credited=_STR,
+                      passage=_STR, source=_STR, problem=_STR,
+                      verdict={"type": "string", "enum": ["same", "other", "wider", "absent"]})))
 #: Kept with every explanation, because its wording can change while the scores stay comparable.
 WORDING = sha256((WRITE + CHECK + ORIGIN).encode()).hexdigest()[:8]
 PROMPTS = dict(score=SCORE, compare=COMPARE, wildcard=WILDCARD, write=WRITE, check=CHECK, origin=ORIGIN)
@@ -321,6 +322,8 @@ _STRONG = {"prove": r"\bprov(?:e|es|ed|en|ing|ably)\b|\bproofs?\b", "guarantee":
 _COUNT = {w: str(i) for i, w in enumerate(
     "zero one two three four five six seven eight nine ten eleven twelve".split())}
 _NUMBER = re.compile(r"\d+(?:[.,]\d+)*")
+#: A digit in Qwen3-4B, pass@4 or "an 8B model" is part of a name, not a result.
+_NAME = re.compile(r"\b(?:[A-Za-z][\w.@+-]*|\d+(?:\.\d+)?B\b)")
 
 
 def plain(text):
@@ -332,13 +335,32 @@ def plain(text):
     return " ".join(re.sub(r"[${}\\~]", " ", text).lower().split())
 
 
-def quoted(quote, source):
-    """Whether the quote's letters stand in the source in this order, with no number the source lacks.
+def _letters(text):
+    """Letters alone, because abstracts carry LaTeX and even line numbers that a faithful copy writes differently."""
+    text = plain(re.sub(r"\\[A-Za-z]+|proportional to", " ", text))
+    return re.sub(r"[^a-z]+", "", re.sub(r"(?<=\d)\s?x\b", " ", text))   # 3.8x and 3.8\times are one factor
 
-    Letters alone, because abstracts carry LaTeX and even line numbers that a faithful copy writes differently."""
-    letters = lambda text: re.sub(r"[^a-z]+", "", plain(re.sub(r"\\[A-Za-z]+|proportional to", " ", text)))
+
+def quoted(quote, source):
+    """Whether the quote's letters stand in the source in this order, with no number the source lacks."""
     numbers = {n.replace(",", "") for n in _NUMBER.findall(plain(quote))}
-    return len(quote.split()) >= 3 and letters(quote) in letters(source) and numbers <= _numbers(source)
+    return len(quote.split()) >= 3 and _letters(quote) in _letters(source) and numbers <= _numbers(source)
+
+
+def passage(text, source):
+    """Whether a text is one passage of the source, with the numbers of just that place.
+
+    Words may be left out within one sentence, but never between two: that would join two results."""
+    parts = [p for p in re.split(r"\s*\[?(?:\.\.\.|…)\]?\s*", text.strip(" .…\"'“”‘’")) if p]
+    if not parts or not 5 <= len(text.split()) <= 90:
+        return False
+    sentences = re.split(r"(?<=[.!?])\s+(?=[A-Z$\\(])", source)
+    for size in (1,) if len(parts) > 1 else (1, 2, 3, 4):
+        places = [" ".join(sentences[i:i + size]) for i in range(len(sentences) - size + 1)]
+        places = [p for p in places if all(_letters(part) in _letters(p) for part in parts)]
+        if places:
+            return any(all(quoted(part, p) for part in parts) for p in places)
+    return False
 
 
 def _numbers(text):
@@ -426,21 +448,23 @@ def origin_request(paper, text, *, quick=False):
 
 
 def origin_problems(text, parts, source):
-    """Every finding needs a named passage and the right source. Code confirms that the passage exists."""
+    """Every finding needs a passage and the right source. Code confirms that the passage exists and has its numbers.
+
+    A number that the check itself does not list as part of a finding is not compared here."""
     schema = SCHEMAS["origin"]["properties"]["papers"]["items"]["properties"]
     problems, traced = [], set()
     for item in json.loads(text)["papers"]:
         if set(item) != set(schema) or not all(_valid(k, item[k], kind) for k, kind in schema.items()):
             raise ValueError("malformed finding")
-        if not 1 <= item["n"] <= len(parts):
+        key, item = item["statement"].lower(), {k: clean(v) for k, v in item.items()}
+        if key not in parts:
             raise ValueError("unknown statement")
-        key, item = parts[item["n"] - 1], {k: clean(v) if isinstance(v, str) else v for k, v in item.items()}
         traced.add(key)
         if item["verdict"] != "same":
             problems.append(f"{key}: {item['problem'] or 'it credits a finding to the wrong source'}")
-        elif not all(quoted(part, source) for part in re.split(r"\s*(?:\.\.\.|…)\s*", item["passage"].strip(" .…"))):
+        elif not passage(item["passage"], source):
             problems.append(f"{key}: no passage of the abstract reports that {item['finding']}")
-        elif missing := _foreign(item["finding"], _numbers(item["passage"])):
+        elif missing := _foreign(_NAME.sub(" ", item["finding"]), _numbers(item["passage"])):
             problems.append(f"{key}: {', '.join(sorted(missing))} is not in the passage that reports the finding")
     return problems + (["what: the source of its finding was not named"] if "what" in parts and "what" not in traced else [])
 

@@ -27,6 +27,7 @@ from paper_scout.deduplication import normalize_text
 from paper_scout.http import _NoRedirect
 from paper_scout.operational_preflight import CostCeilingExceeded
 from paper_scout.promotion_protocol import reviewer_directed_text
+from paper_scout.provider_budget import prices
 from paper_scout.quality_llm import _reported_usage
 from paper_scout.runtime_snapshot import STATE_PATHS
 
@@ -45,8 +46,9 @@ PICKS, RESERVES, SPARE = 5, 5, 2
 TOPIC_CAP = 2
 SAME_STORY = .80
 WORKERS = 4
-#: Percent of the hold that scoring leaves for the comparison and the explanations.
-TAIL = 35
+#: Percent of the hold that scoring leaves for the comparison and the explanations. The second
+#: value is for the days when Google's price has doubled. Unscored papers are tried again for a week.
+TAIL, DEAR_TAIL = 35, 55
 #: This many requests in a row must fail twice before the run gives up on the provider.
 STOP_AFTER = 6
 RETRY = ("http_429", "http_500", "http_502", "http_503", "http_504", "transport")
@@ -454,7 +456,8 @@ def similarity(papers):
 def _checked(client, paper, text):
     """The receipts and the problems of both checks, or nothing if one of them gave no answer.
 
-    The second is always asked too, so that one repair can correct everything that was found."""
+    The second is always asked too, so that one repair can correct everything that was found.
+    A rejection counts even if the other check never answered. Otherwise a later run could ask until both agree."""
     source, receipts, problems = f"{paper['title']}. {paper['abstract']}", {}, []
     for step, request, judge in (
             ("check", interest.check_request, interest.verdict_problems),
@@ -463,7 +466,7 @@ def _checked(client, paper, text):
         answer = client.call(step, body, [paper["paper"]]) or client.call(
             step, request(paper, text, quick=True)[0], [paper["paper"]])
         if not answer:
-            return None
+            return (receipts, problems) if problems else None
         receipts[step] = answer[0]
         try:
             problems += judge(answer[1], parts)
@@ -558,7 +561,8 @@ def score(root, owner, *, transport=send, today=None, similar=similarity, refere
     with connect(path) as db:
         waiting = pending(db, today)
     waiting = [p for p in waiting if not hidden(p)]
-    tail = client.ledger.remaining() * TAIL // 100
+    dear = prices(interest_budget.PROVIDER, interest_budget.MODEL, client.ledger.day)[1] > 3750
+    tail = client.ledger.remaining() * (DEAR_TAIL if dear else TAIL) // 100
     done = first_scores(client, waiting, today, keep=tail)
     left = [p for p in waiting if p["paper"] not in done]
 

@@ -100,7 +100,7 @@ def describe(paper, reviews):
         title=paper["title"], url=paper["url"] if str(paper["url"]).startswith("https://") else None,
         published=paper["published"], place=paper["place"], topic=paper["topic"],
         second=None if paper["second"] in ("none", paper["topic"]) else paper["second"],
-        summary=text.get("what"), abstract=None if text else paper["abstract"],
+        summary=text.get("what"), abstract=None if text else paper["abstract"], withdrawn=paper.get("withdrawn"),
         relevance=dict(score=round(paper["score"]), fit=_place(ranks["relevance"]), novelty=_place(ranks["novelty"]),
                        ideas=_place(ranks["inspiration"]), why=text.get("why"), idea=text.get("idea"),
                        terms_only=paper["terms_only"]),
@@ -109,13 +109,28 @@ def describe(paper, reviews):
         limitations=limits, field=paper.get("wildcard", {}).get("field"))
 
 
+def _current(db, paper):
+    """A stored list keeps what was generated. What it shows leaves out an explanation withdrawn since."""
+    notice = interest.withdrawal(paper.get("text"))
+    if not notice:
+        return paper
+    row = db.execute("SELECT abstract FROM interest_papers_v1 WHERE paper=?", (paper["paper"],)).fetchone()
+    return paper | dict(text=None, abstract=interest.opening(row["abstract"]) if row else "", withdrawn=notice)
+
+
+def _strings(value):
+    if isinstance(value, dict):
+        value = list(value.values())
+    return [s for item in value for s in _strings(item)] if isinstance(value, list) else [value] if isinstance(value, str) else []
+
+
 def collect(root, today=None):
     path = root / STATE_PATHS[0]
     prepare(path)
     reviews, lists = _reviews(root), []
     with connect(path) as db:
         for row in db.execute("SELECT day,created,feed FROM interest_feeds_v1 ORDER BY day DESC LIMIT ?", (KEEP,)):
-            papers = [describe(p, reviews) for p in json.loads(row["feed"])["papers"]]
+            papers = [describe(_current(db, p), reviews) for p in json.loads(row["feed"])["papers"]]
             lists.append(dict(day=row["day"], created=row["created"], papers=papers))
         if not lists:
             return None
@@ -142,9 +157,11 @@ def _card(paper, *, lead=False):
     title = escape(paper["title"])
     title = f'<a href="{escape(paper["url"], quote=True)}">{title}</a>' if paper["url"] else title
     topic = paper["field"] if paper["place"] == "wildcard" else " · ".join(filter(None, (paper["topic"], paper["second"])))
+    gone = paper["withdrawn"]
     summary = p(paper["summary"], ' class="what"') if paper["summary"] else (
-        p(paper["abstract"], ' class="what"') +
-        '<p class="note">The authors’ own opening. No generated summary has passed the check against the abstract.</p>')
+        p(paper["abstract"], ' class="what"') + '<p class="note">The authors’ own opening. ' + (
+            f'The generated explanation was withdrawn on {escape(_day(gone["day"]))}: {escape(gone["reason"])}' if gone else
+            "No generated summary has passed the check against the abstract.") + "</p>")
     terms = '<p class="flag">The abstract leans on fashionable terms and says little about what was done.</p>' if fit["terms_only"] else ""
     review = escape(known["full_text"])
     if known["detail"]:
@@ -200,6 +217,8 @@ def publish(root):
     data = collect(root)
     if not data:
         return dict(published=False)
+    if interest.withdrawals().keys() & map(interest.fingerprint, _strings(data)):
+        raise ValueError("A withdrawn explanation would be published again")
     docs = root / "docs"
     (docs / "data").mkdir(parents=True, exist_ok=True)
     (docs / DATA).write_text(json.dumps(data, indent=1, ensure_ascii=False) + "\n")

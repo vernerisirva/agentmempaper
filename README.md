@@ -634,7 +634,8 @@ These checks reduce errors and do not exclude them.
 **What happens to a wrong explanation.** Its wrong statements are listed by fingerprint in
 [`interest_withdrawn.json`](config/interest_withdrawn.json). From then on every list, old or
 new, shows the authors' own words and says why. Publication stops if such a statement would
-appear again. The original output stays in the private state for audits.
+appear again. The match is by exact wording, so list only distinctive statements. A paraphrase
+of the same error is not recognised. The original output stays in the private state for audits.
 
 **What stays separate.** Each card shows reading relevance, scientific reliability and
 methodological limitations as three fields. The full-text review never moves a paper in

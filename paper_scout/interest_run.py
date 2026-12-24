@@ -476,8 +476,10 @@ def explain(client, paper, today):
 
 
 def texts(db):
-    return {r["paper"]: json.loads(r["text"]) if r["verified"] else None for r in db.execute(
+    """The explanations that may be shown. One without words has only the abstract to show."""
+    rows = {r["paper"]: json.loads(r["text"]) if r["verified"] else None for r in db.execute(
         "SELECT paper,verified,text FROM interest_texts_v1 WHERE version=?", (interest.VERSION,))}
+    return {paper: None if interest.withdrawal(text) else text for paper, text in rows.items()}
 
 
 # --- The run --------------------------------------------------------------------------

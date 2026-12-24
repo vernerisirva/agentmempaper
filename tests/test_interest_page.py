@@ -1,9 +1,13 @@
 """The public reading list. Relevance, reliability and limitations must never merge."""
 from datetime import timedelta
+from html import unescape
 import json
+from pathlib import Path
+import re
 import unittest
+from unittest.mock import patch
 
-from paper_scout import interest_page as page, interest_run as run
+from paper_scout import interest, interest_page as page, interest_run as run
 from test_interest_run import FakeGemini, FeedCase, GOOD, TODAY, paper
 
 
@@ -129,6 +133,93 @@ class PageTests(FeedCase):
         text = json.dumps(self.data())
         for word in ("reference", "owner", "usage", "attempts", "response"):
             self.assertNotIn(f'"{word}"', text)
+
+
+    def withdraw(self, *statements, **changes):
+        """Withdraw statements from now on, as an entry in the committed list does."""
+        path = self.root / "withdrawn.json"
+        path.write_text(json.dumps([dict(paper="x", title="x", withdrawn=str(TODAY), reason="It named the wrong experiment.",
+                                         statements=[interest.fingerprint(s) for s in statements]) | changes]))
+        self.enterContext(patch.object(interest, "WITHDRAWN", path))
+
+    def two_days(self):
+        self.intake(paper(1))
+        self.score()
+        self.moment += timedelta(days=1)
+        run.record_listing(self.path, self.moment.date(), run_listing([paper(2, title="A later study of something else")], True),
+                           today=self.moment.date())
+        other = GOOD | dict(what="Another finding about agents.", why="You could read it.", idea="Try it.", concern="It used few tasks.")
+        self.score(FakeGemini(write=lambda c: other))
+        return self.rows("SELECT * FROM interest_feeds_v1"), self.rows("SELECT * FROM interest_texts_v1")
+
+    def test_a_withdrawn_explanation_leaves_every_list_and_stays_in_the_private_record(self):
+        before = self.two_days()
+        lists = self.data()["lists"]
+        self.assertEqual((len(lists), lists[1]["papers"][0]["summary"]), (2, GOOD["what"]))
+        self.withdraw(GOOD["why"])   # One wrong statement withdraws the whole explanation.
+        for _ in range(2):           # and it stays away each time the site is built
+            row, = self.data()["lists"][1]["papers"]
+            shown = self.html() + json.dumps(row)
+            for key in interest.STATEMENTS:
+                self.assertNotIn(GOOD[key], shown)
+            self.assertTrue(row["abstract"].startswith("We introduce a replay buffer"))
+            self.assertIn("We introduce a replay buffer", self.html())
+            self.assertIn("The generated explanation was withdrawn on 24 December 2026: It named the wrong experiment.", self.html())
+            self.assertIn("Another finding about agents.", self.html())
+        self.assertEqual((self.rows("SELECT * FROM interest_feeds_v1"), self.rows("SELECT * FROM interest_texts_v1")), before)
+
+    def test_a_withdrawn_explanation_is_not_put_on_a_new_list(self):
+        self.intake(paper(1))
+        self.withdraw("  " + GOOD["what"].upper().replace(" ", "\n"))
+        self.score()
+        feed, = self.feed()
+        self.assertIsNone(feed["text"])
+        self.assertTrue(feed["abstract"].startswith("We introduce a replay buffer"))
+        self.assertIsNone(self.data()["lists"][0]["papers"][0]["summary"])
+
+    def test_publication_stops_rather_than_show_a_withdrawn_statement(self):
+        self.two_days()
+        self.data()
+        before = self.html(), (self.root / "docs" / page.DATA).read_text()
+        self.withdraw(GOOD["idea"])
+        with patch.object(page, "_current", lambda db, p: p), self.assertRaisesRegex(ValueError, "withdrawn"):
+            page.publish(self.root)
+        for broken in (dict(reason=" "), dict(statements=[]), dict(statements=[GOOD["what"]]), dict(withdrawn="yesterday")):
+            self.withdraw(GOOD["idea"], **broken)
+            with self.subTest(broken), self.assertRaises(ValueError):
+                page.publish(self.root)
+        (self.root / "withdrawn.json").unlink()
+        with self.assertRaises(FileNotFoundError):
+            page.publish(self.root)
+        self.assertEqual((self.html(), (self.root / "docs" / page.DATA).read_text()), before)
+
+
+class PublicSiteTests(unittest.TestCase):
+    """The files committed to this repository, as visitors get them."""
+    ROOT = Path(__file__).resolve().parents[1]
+    KNOWN = {"900e80c4089b9d17d01f95e89aba26a0fd10feab43d5763c10d0f713f67fe822",
+             "7452731248b2876f786634ec383a3854589309450eb613731d50b23a5a9259f8"}
+
+    @staticmethod
+    def marks(html):
+        """Fingerprints of every paragraph a reader sees, without its label."""
+        texts = re.findall(r"<p[^>]*>(.*?)</p>", html, re.S)
+        return {interest.fingerprint(unescape(re.sub(r"<b>.*?</b>|<[^>]+>", "", text))) for text in texts}
+
+    def test_no_withdrawn_explanation_is_in_the_published_files(self):
+        withdrawn = interest.withdrawals()
+        self.assertLessEqual(self.KNOWN, withdrawn.keys())   # A withdrawal is never undone by accident.
+        data = json.loads((self.ROOT / "docs" / page.DATA).read_text())
+        self.assertFalse(withdrawn.keys() & map(interest.fingerprint, page._strings(data)))
+        self.assertFalse(withdrawn.keys() & self.marks((self.ROOT / "docs" / page.PAGE).read_text()))
+
+    def test_the_search_recognises_each_statement_on_a_card(self):
+        row = dict(paper="arxiv:1", title="T", url=None, published="2026-12-20", place="pick", topic="JEPA", second="none",
+                   terms_only=False, score=90, ranks=dict(relevance=90, novelty=90, inspiration=90, credibility=90),
+                   text={k: f"{k} & a “quoted” claim < 5%." for k in interest.STATEMENTS})
+        found = self.marks(page._card(page.describe(row, lambda p: {})))
+        for text in row["text"].values():
+            self.assertIn(interest.fingerprint(text), found)
 
 
 def run_listing(papers, complete):

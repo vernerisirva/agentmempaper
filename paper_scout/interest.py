@@ -4,6 +4,7 @@ The owner set the interests and weights in December 2026. A score orders a readi
 list. It is never a scientific verdict: it cannot promote, reject or remove a paper,
 and it is stored apart from every assessment receipt.
 """
+from datetime import date
 from hashlib import sha256
 import json
 import math
@@ -15,6 +16,9 @@ from paper_scout.interest_budget import MODEL
 
 VERSION = "interest-v1"
 REFERENCE = Path(__file__).parent.parent / "config/interest_reference_v1.json"
+#: Generated explanations found wrong after they were shown. Only fingerprints of their wrong
+#: statements are public. The original output and its receipts stay in the private state.
+WITHDRAWN = Path(__file__).parent.parent / "config/interest_withdrawn.json"
 WEIGHTS = dict(relevance=35, novelty=25, inspiration=20, credibility=15, community=5)
 SCALES = ("relevance", "novelty", "inspiration", "credibility", "impact")
 PARTS = ("transfer", "connection", "opportunity")
@@ -425,6 +429,30 @@ def remainder(checked):
     rest = [{k: text[k] for k in STATEMENTS if k in text and (k, text[k]) not in bad}
             for text, problems in checked if "overall" not in _failed(problems)]
     return max((r for r in reversed(rest) if "what" in r), key=len, default=None)
+
+
+def fingerprint(statement):
+    return sha256(plain(statement).encode()).hexdigest()
+
+
+def withdrawals(path=None):
+    """Fingerprint to notice. A damaged or missing list stops publication instead of letting a text return."""
+    notices = {}
+    for entry in json.loads(Path(path or WITHDRAWN).read_text()):
+        date.fromisoformat(entry["withdrawn"])
+        if not entry["reason"].strip() or not entry["statements"]:
+            raise ValueError("a withdrawal needs a reason and the statements it covers")
+        for mark in entry["statements"]:
+            if not re.fullmatch(r"[0-9a-f]{64}", mark):
+                raise ValueError("a withdrawal needs fingerprints, never the text itself")
+            notices[mark] = dict(day=entry["withdrawn"], reason=entry["reason"])
+    return notices
+
+
+def withdrawal(text):
+    """The notice for an explanation that repeats a withdrawn statement. One is enough to withdraw all of it."""
+    notices = withdrawals()
+    return next((notices[mark] for mark in map(fingerprint, (text or {}).values()) if mark in notices), None)
 
 
 #: Real markup only. "p < 0.05 and a gain > 10%" is the authors' text.

@@ -966,8 +966,11 @@ for part in manifest["parts"]:
 `python -m paper_scout.pages_site measure` estimates published bytes without changing files.
 Use `python -m paper_scout.pages_site stage /path/to/empty-directory` from a clean checkout
 to reproduce the deployment. Only `scout-pages` goes to Pages. The workflow verifies all
-`scout-downloads` records against the pushed revision and checks anonymous availability
-of its release assets before deploying. A deployment-only rerun can resume a matching
+`scout-downloads` records against the pushed revision, then downloads every release file
+without credentials and compares it before deploying. It does not use GitHub's anonymous
+API, whose limit of 60 requests an hour once stopped a publication. When GitHub refuses a
+request or does not answer a read, the workflow tries again for four minutes at most.
+A deployment-only rerun can resume a matching
 draft or reuse the verified public release. Conflicting assets stop publication.
 Never delete a prior release to fix a failed deployment.
 

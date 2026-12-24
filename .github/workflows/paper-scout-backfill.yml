@@ -247,6 +247,7 @@ jobs:
         run: python -m paper_scout.pages_site stage "$RUNNER_TEMP"
 
       - name: Publish and verify the complete public download before Pages
+        timeout-minutes: 10
         env:
           GH_TOKEN: ${{ github.token }}
         run: python -m paper_scout.public_release "$RUNNER_TEMP/scout-downloads"

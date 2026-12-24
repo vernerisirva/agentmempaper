@@ -10,6 +10,7 @@ import re
 import stat
 import subprocess
 import time
+from urllib.parse import urlsplit
 import zlib
 
 from paper_scout.config import TRACK_SITES
@@ -20,6 +21,33 @@ REPOSITORY = "vernerisirva/agentmempaper"
 FORMAT = "paper-scout-archive-v1"
 PUBLIC_URL = f"https://github.com/{REPOSITORY}/releases/download"
 PART_LIMIT = 32_000_000
+# Seconds to wait before trying again when GitHub refuses or does not answer. All requests
+# of one publication share these waits. The workflow step's own limit bounds the rest.
+WAITS = (5, 15, 40, 60, 120)
+READ_TIMEOUT, WRITE_TIMEOUT = 20, 120
+_waits = []
+
+
+class _Unavailable(RuntimeError):
+    """GitHub certainly did nothing: it refused the request, or a read went unanswered."""
+
+
+def _patiently(send):
+    while True:
+        try:
+            return send()
+        except _Unavailable as error:
+            if not _waits:
+                raise
+            delay = _waits.pop(0)
+            print(f"{error}. Trying again in {delay} seconds.", flush=True)
+            time.sleep(delay)
+
+
+def _refusal(response, what):
+    limits = [f"{name}: {value}" for name in ("X-RateLimit-Remaining", "Retry-After")
+              if (value := response.getheader(name))]
+    return f"GitHub {what} failed with status {response.status}" + (f" ({', '.join(limits)})" if limits else "")
 
 
 def _read(directory_fd, name, limit):
@@ -107,44 +135,84 @@ def _staged_files(directory_fd, revision):
     return files
 
 
-def _request(token, path, *, method="GET", body=None, optional=False):
+def _request(token, path, **options):
+    return _patiently(lambda: _send(token, path, **options))
+
+
+def _send(token, path, *, method="GET", body=None, optional=False):
     # Never use a URL supplied by a response or forward credentials over a redirect.
     upload = isinstance(body, bytes)
     host = "uploads.github.com" if upload else "api.github.com"
     headers = {"User-Agent": "paper-scout", "Accept": "application/vnd.github+json", "Accept-Encoding": "gzip",
-               "X-GitHub-Api-Version": "2026-03-10"}
-    if token:
-        headers["Authorization"] = f"Bearer {token}"
+               "X-GitHub-Api-Version": "2026-03-10", "Authorization": f"Bearer {token}"}
     if body is not None:
         headers["Content-Type"] = "application/gzip" if path.endswith(".gz") else "application/json"
         if not upload:
             body = json.dumps(body).encode()
-        # Space writes and never retry an ambiguous mutation. A rerun verifies
-        # the release and resumes only where uploaded bytes match exactly.
+        # Space writes and never retry an ambiguous mutation, only a refused one. A rerun
+        # verifies the release and resumes only where uploaded bytes match exactly.
         time.sleep(1)
-    connection = http.client.HTTPSConnection(host, timeout=120)
+    connection = http.client.HTTPSConnection(host, timeout=READ_TIMEOUT if method == "GET" else WRITE_TIMEOUT)
     try:
         connection.request(method, f"/repos/{REPOSITORY}/{path}", body, headers)
         response = connection.getresponse()
         if optional and response.status == 404:
             return None
         if response.status != (201 if method == "POST" else 200):
-            raise RuntimeError(f"GitHub {method} {path} failed with status {response.status}")
+            safe = response.status in (403, 429) or (method == "GET" and response.status >= 500)
+            raise (_Unavailable if safe else RuntimeError)(_refusal(response, f"{method} {path}"))
         if response.getheader("Content-Encoding") == "gzip":
             response = gzip.GzipFile(fileobj=response)
         result = json.load(response, object_pairs_hook=_unique_object)
         if not isinstance(result, (dict, list)):
             raise ValueError("Invalid GitHub response")
         return result
+    except (OSError, EOFError, http.client.HTTPException) as error:
+        if method != "GET":
+            raise
+        raise _Unavailable(f"GitHub {method} {path} went unanswered ({type(error).__name__})") from error
     finally:
         connection.close()
 
 
-def _pages(token, path):
+def _download(tag, name, size):
+    """Read a release file as any visitor does, or None while GitHub does not show it yet."""
+    url = f"{PUBLIC_URL}/{tag}/{name}"
+    for _ in range(2):  # GitHub redirects once to its file storage. No credentials are sent.
+        address = urlsplit(url)
+        host = address.hostname or ""
+        if address.scheme != "https" or not (host == "github.com" or host.endswith(".githubusercontent.com")):
+            raise ValueError(f"Unexpected download address on {host or 'no host'}")
+        connection = http.client.HTTPSConnection(host, timeout=READ_TIMEOUT)
+        try:
+            connection.request("GET", address.path + (f"?{address.query}" if address.query else ""),
+                               headers={"User-Agent": "paper-scout"})
+            response = connection.getresponse()
+            if response.status == 200:
+                data = response.read(size + 1)
+                if len(data) < size:  # http.client does not report a transfer that broke off.
+                    raise _Unavailable(f"GitHub download of {name} broke off")
+                return data
+            if response.status == 404:
+                return None
+            if response.status in (403, 429) or response.status >= 500:
+                raise _Unavailable(_refusal(response, f"download of {name}"))
+            if response.status != 302:
+                raise RuntimeError(_refusal(response, f"download of {name}"))
+            url = response.getheader("Location") or ""
+        except (OSError, http.client.HTTPException) as error:
+            # The storage address is signed, and an error can quote it. The log is public.
+            raise _Unavailable(f"GitHub download of {name} went unanswered ({type(error).__name__})") from None
+        finally:
+            connection.close()
+    raise ValueError("Unexpected second redirect of a download")
+
+
+def _pages(token, path, *, optional=False):
     page = 1
     seen = set()
     while True:
-        entries = _request(token, f"{path}?per_page=100&page={page}", optional=token is None and page == 1)
+        entries = _request(token, f"{path}?per_page=100&page={page}", optional=optional and page == 1)
         if entries is None:  # Public asset listing still propagating.
             return
         if not isinstance(entries, list) or len(entries) > 100:
@@ -185,12 +253,11 @@ def _check_asset(asset, name, data):
         raise ValueError("Incomplete or mismatched release asset")
 
 
-def _assets(token, path, tag, files):
+def _assets(token, path, files, *, public=False):
     present = set()
-    for asset in _pages(token, path):
+    for asset in _pages(token, path, optional=public):
         name = asset["name"]
-        if (name in present or name not in files
-                or (not token and asset["browser_download_url"] != f"{PUBLIC_URL}/{tag}/{name}")):
+        if name in present or name not in files:
             raise ValueError("Unexpected release asset")
         _check_asset(asset, name, files[name])
         present.add(name)
@@ -198,6 +265,7 @@ def _assets(token, path, tag, files):
 
 
 def _publish(token, revision, files):
+    _waits[:] = WAITS
     tag = "scout-data-" + revision
     metadata = dict(tag_name=tag, target_commitish=revision,
                     name=f"Paper Scout public data ({revision[:12]})",
@@ -215,13 +283,13 @@ def _publish(token, revision, files):
     release_id = _check_release(release, metadata, draft=draft)
     path = f"releases/{release_id}"
     if draft:
-        present = _assets(token, path + "/assets", tag, files)
+        present = _assets(token, path + "/assets", files)
         for name, data in files.items():
             if name not in present:
                 uploaded = _request(token, f"{path}/assets?name={name}", method="POST", body=data)
                 _check_asset(uploaded, name, data)
         _check_release(_request(token, path), metadata, draft=True, expected_id=release_id)
-        if _assets(token, path + "/assets", tag, files) != files.keys():
+        if _assets(token, path + "/assets", files) != files.keys():
             raise ValueError("Incomplete draft release")
         _check_ref(token, "heads/main", revision)
         _check_ref(token, "tags/" + tag, revision, optional=True)
@@ -229,15 +297,28 @@ def _publish(token, revision, files):
                           body=dict(draft=False, prerelease=True, make_latest="false"))
         _check_release(result, metadata, draft=False, expected_id=release_id)
 
-    # Gate Pages on anonymous access, not what the publisher can see.
+    # Gate Pages on what a visitor gets: every file, downloaded without credentials from the
+    # address the site links to. GitHub's anonymous API would do less and answers only 60
+    # requests an hour per address, which earlier steps and a shared runner can use up.
+    waiting = dict(files)
     for delay in (0, 2, 4, 8, 16):
         time.sleep(delay)
-        public = _request(None, f"releases/tags/{tag}", optional=True)
-        if public is not None and _check_ref(token, "tags/" + tag, revision, optional=True):
-            _check_release(public, metadata, draft=False, expected_id=release_id)
-            if _assets(None, path + "/assets", tag, files) == files.keys():
-                print(f"Verified {len(files)} public assets for {tag}, {sum(map(len, files.values())):,} bytes")
-                return
+        public = _request(token, f"releases/tags/{tag}", optional=True)
+        if public is None or not _check_ref(token, "tags/" + tag, revision, optional=True):
+            continue
+        _check_release(public, metadata, draft=False, expected_id=release_id)
+        if _assets(token, path + "/assets", files, public=True) != files.keys():
+            continue
+        for name, data in list(waiting.items()):
+            found = _patiently(lambda: _download(tag, name, len(data)))
+            if found is None:
+                break
+            if found != data:
+                raise ValueError("Public download differs from the verified archive")
+            del waiting[name]
+        if not waiting:
+            print(f"Verified {len(files)} public downloads for {tag}, {sum(map(len, files.values())):,} bytes")
+            return
     raise RuntimeError("Public release not yet visible or incomplete")
 
 

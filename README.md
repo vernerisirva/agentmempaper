@@ -636,6 +636,12 @@ checked again as a whole. If the main finding fails, or something important woul
 missing, the page shows the authors' own words instead.
 These checks reduce errors and do not exclude them.
 
+**What happens to a wrong explanation.** Its wrong statements are listed by fingerprint in
+[`interest_withdrawn.json`](config/interest_withdrawn.json). From then on every list, old or
+new, shows the authors' own words and says why. Publication stops if such a statement would
+appear again. The match is by exact wording, so list only distinctive statements. A paraphrase
+of the same error is not recognised. The original output stays in the private state for audits.
+
 **What stays separate.** Each card shows reading relevance, scientific reliability and
 methodological limitations as three fields. The full-text review never moves a paper in
 this list, and doubts never remove one.
@@ -997,8 +1003,12 @@ for part in manifest["parts"]:
 `python -m paper_scout.pages_site measure` estimates published bytes without changing files.
 Use `python -m paper_scout.pages_site stage /path/to/empty-directory` from a clean checkout
 to reproduce the deployment. Only `scout-pages` goes to Pages. The workflow verifies all
-`scout-downloads` records against the pushed revision and checks anonymous availability
-of its release assets before deploying. A deployment-only rerun can resume a matching
+`scout-downloads` records against the pushed revision, then downloads every release file
+without credentials and compares it before deploying. It does not use GitHub's anonymous
+API, whose limit of 60 requests an hour probably stopped the publication of 24 December
+2026. When GitHub refuses a request or does not answer a read, the step tries again up to
+five times. It ends after ten minutes at the latest, and a later run repairs the site.
+A deployment-only rerun can resume a matching
 draft or reuse the verified public release. Conflicting assets stop publication.
 Never delete a prior release to fix a failed deployment.
 

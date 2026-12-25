@@ -478,12 +478,17 @@ def _checked(client, paper, text):
 def explain(client, paper, today):
     """Write, check and repair once. Only a text that passed its check as a whole is ever shown.
 
-    If the repair fails too, the statements nobody rejected are checked once more on their own."""
+    If the repair fails too, the statements nobody rejected are checked once more on their own.
+    A rejection is always recorded, even if a later answer never comes. Otherwise the next run
+    would ask about the same words again until a check agrees."""
     consequence = paper["steps"].get("wildcard", {}).get("affected", "") if paper.get("place") == "wildcard" else ""
     attempts, problems, final = [], (), None
+    judged = lambda: any("check" in a for a in attempts)
     for _ in range(2):
         answer = client.call("write", interest.write_request(paper, consequence=consequence, rejected=problems),
                              [paper["paper"]])
+        if not answer and judged():
+            break
         if not answer:
             return None  # Nothing was judged, so nothing is recorded. A later run asks again.
         try:
@@ -497,6 +502,8 @@ def explain(client, paper, today):
         attempts.append(attempt)
         if not problems:
             verdict = _checked(client, paper, text)
+            if not verdict and judged():
+                break
             if not verdict:
                 return None
             # Words that one check rejected stay rejected, even if the next one lets them pass.
@@ -512,10 +519,9 @@ def explain(client, paper, today):
     rest = None if final else interest.remainder([(a["text"], a["problems"]) for a in attempts if "check" in a])
     if rest:
         verdict = _checked(client, paper, rest)
-        if not verdict:
-            return None
-        attempts.append(dict(text=rest, **verdict[0], problems=verdict[1], wording=interest.WORDING))
-        final = None if verdict[1] else rest
+        if verdict:
+            attempts.append(dict(text=rest, **verdict[0], problems=verdict[1], wording=interest.WORDING))
+            final = None if verdict[1] else rest
     if attempts:
         with client.lock, connect(client.path) as db, db:
             db.execute("INSERT OR IGNORE INTO interest_texts_v1 VALUES(?,?,?,?,?,?)",

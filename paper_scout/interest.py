@@ -142,7 +142,7 @@ List every finding that the statements report about the paper: each result, numb
 statement: the statement that reports it. If several do, list it once for each.
 finding: at most 15 words. The result and its own numbers. Names of models and data belong in credited.
 credited: at most 25 words. The source a reader of the statements would take it to have, including one named only in the sentence before, and wide words such as "across models" or "in all tests".
-passage: the one continuous passage of the abstract that reports this finding, copied exactly, at most 50 words. Empty if there is none.
+passage: the one continuous passage of the abstract that reports this finding, copied exactly, 4 to 50 words. Empty if there is none.
 source: at most 30 words. The source according to that passage and the sentences around it. If the abstract reports several experiments, models, datasets or conditions, say which of them it is and which it is not.
 problem: at most 30 words. If credited and source differ in a way that would mislead a reader, say which source the statement gives and which one is right. Otherwise empty.
 verdict, one of:
@@ -356,7 +356,7 @@ def passage(text, source):
 
     Words may be left out within one sentence, but never between two: that would join two results."""
     parts = [p for p in re.split(r"\s*\[?(?:\.\.\.|…)\]?\s*", text.strip(" .…\"'“”‘’")) if p]
-    if not parts or not 5 <= len(text.split()) <= 90:
+    if not parts or not 4 <= len(text.split()) <= 90:
         return False
     sentences = re.split(r"(?<=[.!?])\s+(?=[A-Z$\\(])", source)
     for size in (1,) if len(parts) > 1 else (1, 2, 3, 4):
@@ -388,14 +388,15 @@ def _foreign(text, known):
 
 def spelled_out(text, source):
     """Meanings given to an abbreviation, as in "mean squared error (MSE)", that the source does not give."""
-    found, known = [], _letters(source)
+    letters = lambda text: _letters(re.sub(r"(?<=[a-z]{2})s\b", "", text))   # a plural is the same meaning
+    found, known = [], letters(source)
     for match in re.finditer(r"\(([A-Z][A-Za-z]*[A-Z])s?\)", text):
         words = re.findall(r"[A-Za-z]+", text[:match.start()])[-len(match[1]):]
-        if "".join(w[0] for w in words).lower() == match[1].lower() and _letters(" ".join(words)) not in known:
+        if "".join(w[0] for w in words).lower() == match[1].lower() and letters(" ".join(words)) not in known:
             found.append(f"{match[1]} as {' '.join(words)}")
     for match in re.finditer(r"\b([A-Z][A-Za-z]*[A-Z])s? \(([^()]+)\)", text):
         words = re.findall(r"[A-Za-z]+", match[2])
-        if "".join(w[0] for w in words).lower() == match[1].lower() and _letters(match[2]) not in known:
+        if "".join(w[0] for w in words).lower() == match[1].lower() and letters(match[2]) not in known:
             found.append(f"{match[1]} as {match[2]}")
     return found
 

@@ -1,6 +1,7 @@
 """The interest feed from listing to explained picks. A fake provider answers; nothing is sent."""
 from contextlib import closing, redirect_stderr, redirect_stdout
 from datetime import UTC, date, datetime, timedelta
+from hashlib import sha256
 from http.client import IncompleteRead
 import io
 import json
@@ -334,7 +335,7 @@ class RunTests(FeedCase):
         self.assertEqual((shown, asked[2]), ({"what", "why", "idea"}, ["WHAT", "WHY", "IDEA", "OVERALL"]))
         self.assertIsNone(self.explained(lambda names, n: {"WHAT"} if n == 1 else set())[0])
 
-    def test_a_remainder_that_was_never_checked_is_asked_again(self):
+    def test_a_rejection_is_recorded_when_the_remainder_gets_no_answer(self):
         self.intake(paper(1))
         checks = []
         def check(content):
@@ -346,7 +347,28 @@ class RunTests(FeedCase):
             return answer
         texts = iter([GOOD, GOOD | dict(why="You could set this beside your own way of learning.")])
         self.score(FakeGemini(check=check, write=lambda c: next(texts)))
-        self.assertEqual(self.rows("SELECT COUNT(*) FROM interest_texts_v1"), [(0,)])
+        self.assertEqual(self.rows("SELECT verified,text FROM interest_texts_v1"), [(0, None)])
+        self.score(FakeGemini())   # A later run, whose checks accept everything, may not ask again.
+        self.assertEqual(self.rows("SELECT verified,text FROM interest_texts_v1"), [(0, None)])
+
+    def kept_after(self, *texts, checks):
+        """One rejected text, then nothing but failures after ``checks`` answers, then a run that accepts everything."""
+        self.intake(paper(1))
+        gone, answers, seen = HTTPError("u", 503, "x", {}, io.BytesIO()), iter(texts), []
+        def check(content):
+            seen.append(content)
+            answer = FakeGemini.check(None, content)
+            answer["papers"][0].update(verdict="contradicted", problem="Another experiment.")
+            return answer if len(seen) <= checks else gone
+        self.score(FakeGemini(check=check, write=lambda c: next(answers, gone)))
+        self.score(FakeGemini())
+        self.assertEqual(self.rows("SELECT verified,text FROM interest_texts_v1"), [(0, None)])
+
+    def test_a_rejection_is_recorded_when_the_repair_fails(self):
+        self.kept_after(GOOD, checks=9)
+
+    def test_a_rejection_is_recorded_when_the_repair_is_never_checked(self):
+        self.kept_after(GOOD, GOOD | dict(what="You could set this beside your own way of learning."), checks=1)
 
     def test_a_finding_from_another_experiment_is_repaired_or_not_shown(self):
         def wrong(content):
@@ -363,6 +385,22 @@ class RunTests(FeedCase):
         self.assertNotEqual(attempt["check"], attempt["origin"])
         kept = {r[0] for r in self.rows("SELECT reference FROM interest_calls_v1")}
         self.assertLessEqual({attempt["check"], attempt["origin"]}, kept)
+
+    def test_both_questions_are_asked_even_if_the_first_already_rejects(self):
+        def wrong(content):
+            answer = FakeGemini.origin(None, content)
+            answer["papers"][0].update(verdict="other", problem="The buffer raised it.")
+            return answer
+        self.explained(lambda names, n: {"CONCERN"}, origin=wrong)
+        self.assertEqual([s for s, _ in self.model.sent if s in ("write", "check", "origin")][:4], ["write", "check", "origin", "write"])
+        repair = [c for s, c in self.model.sent if s == "write"][1]
+        self.assertIn("what: The buffer raised it.", repair)
+        self.assertIn("\n- concern: ", repair)   # One repair can correct what both found.
+        for attempt in json.loads(self.rows("SELECT attempts FROM interest_texts_v1")[0][0]):
+            self.assertEqual(attempt["wording"], interest.WORDING)
+
+    def test_the_wording_covers_every_instruction(self):
+        self.assertEqual(interest.WORDING, sha256((interest.WRITE + interest.CHECK + interest.ORIGIN).encode()).hexdigest()[:8])
 
     def test_both_checks_must_answer(self):
         self.intake(paper(1))

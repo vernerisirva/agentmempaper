@@ -108,7 +108,8 @@ class ExplanationTests(unittest.TestCase):
         for text, wrong in (("It raised relative horizon-adjusted exploration (RHAE) to 80.1.", True),
                             ("It raised RHAE (relative horizon-adjusted exploration) to 80.1.", True),
                             ("It raised RHAE to 80.1.", False), ("RHAE (six agents) rose to 80.1.", False),
-                            ("A mixture of experts (MoE) helps.", False), ("Two MoEs (mixtures of experts) help.", True),
+                            ("A mixture of experts (MoE) helps.", False), ("Two MoEs (mixtures of experts) help.", False), ("Retrieval scores (RSs) rise.", False),
+                            ("Two MoEs (methods of evaluation) help.", True),
                             ("Tested on three model families (RHAE rose).", False), ("Our metric (RHAE) rises.", False)):
             with self.subTest(text):
                 self.assertEqual(bool(I.spelled_out(text, source)), wrong)
@@ -153,6 +154,7 @@ class ExplanationTests(unittest.TestCase):
             return I.origin_problems(json.dumps(dict(papers=[base | i for i in items])), parts, source)
         for fine in ({}, dict(finding="moves 61% of answers"), dict(passage=f'"…{whole}…"'),
                      dict(finding="Qwen3-4B moves 61% at pass@4, unlike an 8B model"),
+                     dict(finding="3.8x faster", passage="and speed rises 3.8x"),
                      dict(finding="3.8x faster", passage="swapping k directions moves only the readout, and speed rises 3.8x"),
                      dict(passage="On GPT-2, however … moves only the readout, and speed rises"),
                      dict(passage="moves the answer in 61.0% of cases. On GPT-2, however, swapping $k$ directions"),

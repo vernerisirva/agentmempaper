@@ -103,6 +103,18 @@ class HistoryTests(HistoryCase):
             self.assertEqual(interest_budget.headroom(db, TODAY), history.SECOND_LIST)
         self.assertLess(left, interest_budget.FEED - history.SECOND_LIST)
 
+    def test_history_gets_what_the_list_left_of_that_days_share(self):
+        self.library([self.old(1)])
+        for day, share in ((26, 4), (30, 4), (31, 2.5)):
+            self.moment = self.moment.replace(day=day)
+            self.finish_list()
+            spent, = self.rows("SELECT SUM(debit) FROM operational_provider_calls WHERE day=?", str(self.moment.date()))[0]
+            self.assertGreater(spent, 0)
+            owner = history.open_run(self.root, [])
+            ledger = interest_budget.InterestLedger(self.path, owner)
+            self.assertEqual(ledger.remaining(), share * interest_budget.USD - spent, day)
+            ledger.close()
+
     def test_no_run_starts_so_late_that_its_hold_would_count_tomorrow(self):
         self.library([self.old(1)])
         self.finish_list()

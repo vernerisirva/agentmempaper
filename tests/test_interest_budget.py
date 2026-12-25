@@ -58,6 +58,43 @@ class LaneTests(unittest.TestCase):
         self.assertLessEqual(lane.FEED + lane.SCIENCE + lane.RECOVERY, LIMIT["google"])
         self.assertEqual(lane.FEED, 5 * USD // 2)   # The history shares this. It adds nothing.
 
+    def test_the_larger_share_lasts_from_26_to_30_december_and_ends_by_itself(self):
+        days = {DAY + timedelta(days=n): lane.share(DAY + timedelta(days=n)) for n in range(-30, 400)}
+        raised = [d for d, amount in days.items() if amount != 5 * USD // 2]
+        self.assertEqual(raised, [date(2026, 12, d) for d in (26, 27, 28, 29, 30)])
+        self.assertEqual({days[d] for d in raised}, {4 * USD})
+        # Both reserves still fit beside it under Google's unchanged limit.
+        self.assertLessEqual(max(days.values()) + lane.SCIENCE + lane.RECOVERY, LIMIT["google"])
+
+    def test_each_day_holds_its_own_share(self):
+        for day, share in ((25, 2.5), (26, 4), (30, 4), (31, 2.5)):
+            self.moment = MORNING.replace(day=day)
+            lane.InterestLedger(self.path, lane.open_run(self.path)).close()   # what is unused does not carry over
+            lane.open_run(self.path)
+            self.assertEqual(self.used(self.moment.date()), share * USD, day)
+            self.sql("DELETE FROM interest_runs_v1")
+
+    def test_science_and_recovery_come_before_the_larger_share(self):
+        self.moment = MORNING.replace(day=28)
+        day = self.moment.date()
+        self.science(6 * USD, day=day)
+        lane.open_run(self.path)
+        self.assertEqual(self.used(day), LIMIT["google"] - lane.RECOVERY)   # 3.50, not 4.00
+        self.assertEqual(provider_budget.allowance("openai"), 0)
+
+    def test_the_larger_share_cannot_be_spent_after_30_december(self):
+        self.moment = MORNING.replace(day=30, hour=23, minute=30)
+        ledger = lane.InterestLedger(self.path, lane.open_run(self.path))
+        for day in (30, 31):   # The hold counts on both days, so it is no larger than the smaller share.
+            self.assertEqual(self.used(date(2026, 12, day)), lane.FEED)
+        self.moment = MORNING.replace(day=31, hour=0, minute=1)
+        with self.assertRaisesRegex(CostCeilingExceeded, "interest_run_expired"):
+            ledger.reserve("a", request())
+        self.moment = MORNING.replace(day=31)
+        reasons = []
+        self.assertIsNone(lane.open_run(self.path, reasons=reasons))   # interrupted: its hold counts on both days
+        self.assertEqual(reasons, ["interest_share_unavailable"])
+
     def test_a_run_holds_its_whole_share_before_the_first_request(self):
         self.assertTrue(lane.open_run(self.path))
         self.assertEqual(self.used(), lane.FEED)

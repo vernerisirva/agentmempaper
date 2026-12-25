@@ -1,0 +1,654 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SelfSCRIBE: Self-Distillation Policy Optimization from Verified Teacher Rollouts</title>
+  <meta name="description" content="Daily Paper Scout briefing for agentic memory, deep research agents, and memory mechanisms.">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <main class="page" id="main-content">
+
+        <header class="archive-hero paper-detail-hero">
+          <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
+          <h1>SelfSCRIBE: Self-Distillation Policy Optimization from Verified Teacher Rollouts</h1>
+          <p class="hero-copy">Nadav Benedek, Tal Fialkow, Eli David</p>
+          <div class="paper-detail-actions">
+            <a class="paper-link" href="https://arxiv.org/abs/2612.34439v1">Open paper</a>
+            <a class="paper-detail-link" href="selfscribe-self-distillation-policy-optimization-from-verified-teacher-rollouts-7b52c7ec.json">Download paper JSON</a>
+          </div>
+        </header>
+        <section class="paper-detail-layout">
+          <section class="detail-panel">
+            <p class="section-kicker">Authors</p>
+            <p>Nadav Benedek, Tal Fialkow, Eli David</p>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Publication/date metadata</p>
+            <dl class="detail-metadata">
+              <div><dt>Display date</dt><dd>Published 2026-12-21</dd></div>
+              <div><dt>Publication date</dt><dd>2026-12-21</dd></div>
+              <div><dt>Publication year</dt><dd>2026</dd></div>
+              <div><dt>Publication date source</dt><dd>openalex</dd></div>
+              <div><dt>Publication date precision</dt><dd>day</dd></div>
+              <div><dt>Publication date confidence</dt><dd>medium</dd></div>
+            </dl>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Sources</p>
+            <ul><li>OpenAlex</li><li>arXiv</li></ul>
+            <div class="secondary-links"><a href="https://doi.org/10.48550/arxiv.2612.34439">DOI</a><a href="https://arxiv.org/abs/2612.34439">arXiv</a><a href="https://openalex.org/W7254012685">OpenAlex</a></div>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Why included</p>
+            <p>Research topics: LLM training and reasoning, Self-improving AI</p>
+          </section>
+
+          <section class="detail-panel wide">
+            <p class="section-kicker">Abstract / summary</p>
+            <p>Self-Distillation Policy Optimization (SDPO) turns the textual feedback on a model&#x27;s own attempt into a dense training signal: the same model, conditioned on the feedback, acts as a teacher whose next-token predictions are distilled into the unconditioned student. We discover a limitation: the privileged context ind...</p>
+          </section>
+          <section class="detail-panel wide quality-detail-panel">
+      <h2>Passed AI screen</h2>
+      <p>The work provides rigorous experimental evidence across multiple seeds and model scales, carefully isolates failure modes (such as privileged context style drift in capable models), provides exhaustive ablations for every proposed component, and clearly states boundaries and computational trade-offs.</p>
+      <p>The authors explicitly note that SelfSCRIBE requires rich textual/unit-test feedback rather than purely scalar rewards, and that generating and verifying teacher rollouts substantially increases compute time per training step.</p>
+      <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
+      <details><summary>Quality evidence and provenance</summary>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-25T06:06:00.224862+00:00.</p>
+        <p>Coverage: 68288 of 68288 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Self-Distillation Policy Optimization (SDPO)
+turns the textual feedback on a model&#x27;s own
+attempt into a dense training signal: the same
+model, conditioned on the feedback, acts as a
+teacher whose next-token predictions are dis-
+tilled into the unconditioned student. We dis-
+cover a limitation: the privileged context in-
+duces an unwanted answer style in the teacher,
+the student copies that style and carries it to un-
+related tasks, and this bad-style drift contributes
+to the forgetting under SDPO. Moreover, we
+find that letting the teacher write the response
+gives better guidance and makes the teacher&#x27;s
+samples verifiable, a check that SDPO cannot
+make since its teacher never writes. We propose
+SelfSCRIBE, in which the teacher writes, each
+teacher sample is verified, and the student is
+distilled along the teacher&#x27;s tokens. A hardness-
+adaptive rollout allocation that favours the </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>un-
+solved questions curbs the drift, and the re-
+sult is better learning with less forgetting. On
+LiveCodeBench v6, SelfSCRIBEreaches 55.0
+against 51.5for SDPO with Qwen3-8B and
+41.5 against 35.4with Qwen3-1.7B, while
+SDPOloses 10 IFEval pointsat 8B and Self-
+SCRIBE loses almost none. We release the
+code of the presented method.</blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>and it has no
+way to check the teacher: since the teacher never
+writes,SDPO cannot tell whether the teacher
+would be right or wrong, so the guidance it distills
+is never verified.
+We propose tolet the teacher write. The student
+still samples a group of responses per question, and
+these responses still produce the feedback and the
+success indicators. Then the privileged-feedback-
+conditioned teacher samples a response, the verifier
+tests each teacher sample, and the loss distills the
+student toward the teacheralong the teacher&#x27;s to-
+kens. When a teacher sample fails and a teacher
+siblingof the same question passes, we replace the
+failed sample by a uniformly drawn passing sibling.
+The student therefore learns to produce, without
+the feedback, what the model produces with the
+privileged feedback. We present SelfSCRIBE:Self-
+distillation withSuccessCache,Rollout-Informed,
+Budgeted </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>of steps, and the passing
+solution disappears as soon as the next group fails.
+Asuccess memorykeeps every verified solution of
+every question for the whole run and places one of
+them into the teacher context whenever the current
+group has none.
+Second, we observe that the pass rate of the train-
+ing questions is bimodal: after a few epochs the
+model solves about half of the questions every time
+and never solves a large minority. Ahardness-
+adaptive allocationgives the unsolved questions
+several times more rollouts than the solved ones
+and weights each rollout&#x27;s loss by the same hard-
+ness factor, inspired by Reinforce-Ada (Xiong
+et al., 2025).
+Third, the exponential-moving-average teacher
+lags the student by about a hundred steps at the rate
+used by SDPO. A periodic reset of the teacher to
+the student removes the lag.
+Fourth, we found that the optimizer decides how
+much the student </blockquote></details></li><li><strong>Contribution clarity — pages 2–3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>forgets: training the hidden-layer
+matrices with GefenMuon (Jordan et al., 2024;
+Benedek et al., 2026; Liu et al., 2025), a memory-
+light optimizer with orthogonalised momentum,
+keeps 3.3 to 4.2 more IFEval points than AdamW
+at both model sizes, possibly because the orthogo-
+nalised update spreads each step over all directions
+of a weight matrix instead of the few that dominate
+the gradient.
+Our contributions are as follows. (1) Teacher
+rollouts with success replacement (§4.1), a change
+in who writes the response in self-distillation, with
+a verifier in the loop. (2) A hardness-adaptive roll-
+out allocation (§4.2), a success memory (§4.3) and
+a teacher reset (§4.4) that each address a measured
+failure mode of the training dynamics. (3) A study
+on LCBv6 with Qwen3-8B and Qwen3-1.7B (Yang
+et al., 2025) (§5), with seeds, held-out forgetting on
+IFEval (Zhou et al., 2023) and MMLU-Pro </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(Wang
+et al., 2024), and one-at-a-time ablations (§5.3),
+thatimprovesover SDPO by3 to 6 pointsof ac-
+curacy at both sizes over three seeds with equal or
+lower forgetting (Figures 1 to 3). (4) A finding on
+style drift(§2): the teacher&#x27;s privileged-context
+style spreads into the student&#x27;s answers, and the
+spread into held-out tasks is the forgetting that the
+IFEval score measures. (5) A finding on theeffect
+of the optimizer on the forgetting(§5.3): with the
+same components, GefenMuon forgets less than
+AdamW, 3.3 to 4.2 IFEval points at both model
+sizes, with equal or better accuracy. Related work
+is discussed in Appendix E.</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Privileged-Context Style Drift
+We notice that the SDPO teacher answers under a
+privileged prompt and writes in a style of its own,
+andthe student copies that style. On the train-
+ing task this style-copying is invisible, because the
+style does not change the coding score. However,
+on unrelated benchmarks such as IFEval the copied
+style breaks the constraints of the answer, and this
+is what appears as forgetting.
+The teacher answers in a different style than the
+student.The privileged prompt of SDPO wraps
+a correct answer, when the student finds one among
+its own responses to the question, in a fixed tem-
+plate: the question, the line &quot;Correct solution:&quot;,
+that answer&#x27;s code, and the instruction &quot;Correctly
+solve the original question.&quot; The prompt hands the
+teacher a correct program and asks the teacher to
+solve the question. Acapablemodel does what
+a person would do in that situation: the </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>model
+firstreviewsthe program instead of immediately
+writing the answer. The Qwen3-8B teacher opens
+with a sentence such as &quot;The provided solution is
+indeed **correct, efficient, and well-structured**&quot;
+(the asterisks are markdown bold, written out by the
+model), adds a checkmark emoji, and then restates
+or lightly edits the code.
+Four surface marks characterise these answers:
+areview-opener(the first sentence talks about &quot;the
+provided solution&quot;), praise, markdown bold in the
+first line, and a checkmark emoji (exact definitions
+in Appendix F).
+We call an answerteacher-stylewhen it shows
+at least two of these marks, one of them the review-
+opener or the praise, and we use this one definition
+for every number in this paper.
+Under the privileged prompt the teacher writes
+such answers almost always when a correct solu-
+tion is in the prompt and almost never when the
+prompt holds only failure </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>feedback (98% against
+4%, Appendix F).
+The base model almost never writes such an-
+swers. The SDPOtemplate induces the style, not
+the question.
+The student never sees the correct solution.
+SDPO trains the student to match the teacher&#x27;s next-
+token distribution under the plain prompt, token by
+token, along the student&#x27;s own responses, which the
+teacher scores with the solution in view. Whatever
+the teacher does systematically under the privileged
+prompt therefore becomes a target for the student
+under the plain prompt. A review of a solution
+that is present in the teacher&#x27;s context becomes,
+in the student,a review of a solution that is not
+there(a hallucination).The student mimics the
+bad teacher style on questions it answers alone.
+We call this unwanted transferPrivileged-Context
+Style Drift: answer style that the privileged context
+induces in the teacher is distilled into the </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>student
+as its default style. Figure 4a measures the drift
+(protocol in Appendix F). The base model almost
+never writes such hallucinated answers. Within the
+first 150 steps of SDPO training they become the
+majority of the student&#x27;s answers, and they stay
+the majority to the end. At step 400 the student
+answers a validation question, with nothing but the
+question in its prompt, by writing &quot;The provided so-
+lution is **correct, efficient, and well-structured**&quot;
+followed by a program.
+The drifted student&#x27;s passing responses are the
+correct answers shown to the teacher in the next
+steps. Once the drift has started, the &quot;correct so-
+lution&quot; shown to the teacher opens with a review
+of a solution, so the teacherreviews a review, and
+the template&#x27;s negative effect isreinforcedby the
+data the template produced, causing anunwanted
+recursive feedback loop. In the traces of SDPO,
+most of the </blockquote></details></li><li><strong>Contribution clarity — pages 3–4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>student programs shown to the teacher
+as the correct solution are already teacher-style
+(90% at step 100, two excerpts in Appendix F).
+This explains why the curve in Figure 4a saturates
+rather than fluctuates.
+0 100 200 300 400
+SDPO training step
+0
+10
+20
+30
+40
+50
+60
+Bad-Style (%) ↓
+Coding (left axis)
+IFEval (right axis)
+MMLU-Pro (right axis) 0
+1
+2
+3
+4
+5
+6
+Bad-Style (%) ↓
+(a) Bad-style drift
+0 2 4 6
+Bad-Style in IFEval (%) ↓
+74
+76
+78
+80
+IFEval accuracy (%) ↑
+r = -0.99 (b) IFEval
+1 2 3 4
+Bad-Style in MMLU-Pro (%) ↓
+62.75
+63.00
+63.25
+63.50
+63.75
+64.00
+MMLU-Pro accuracy (%) ↑
+ (c) MMLU-Pro
+Figure 4:The SDPO teacher&#x27;s style spreads from code to unrelated tasks and exacerbates the loss of instruction
+following. SDPO on Qwen3-8B. (a) As training on code continues, more bad-style answers appear in the held-out
+coding answers (left axis): the SDPO student mimics the teacher&#x27;s style when answering </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the 131 validation questions.
+More bad-style answers also appear on the unrelated IFEval and MMLU-Pro tasks (right axis, its own scale). (b)
+IFEval accuracyfallsas the bad style reaches the IFEval answers. IFEval scores the form of the answer itself
+(commas, letter case, word counts), which is exactly what the style breaks. (c) In MMLU-Pro the answers also pick
+up the bad style, but accuracy does not move: MMLU-Pro is multiple choice, and the style changes how the answer
+is written, not which option is chosen.
+Bad-style mimicry is part of the forgetting prob-
+lem.IFEval prompts ask for a poem, a letter or
+a list under formatting constraints, and the base
+model answers none of them in the teacher&#x27;s style.
+As training proceeds, the SDPO student answers
+a growing share of these prompts in the teacher&#x27;s
+style (Figure 4a). IFEval accuracy falls as that share
+rises, and the two quantities are </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>almost perfectly
+correlated over the evaluated checkpoints (Fig-
+ure 4b). The bad style reaches the MMLU-Pro an-
+swers too, yet MMLU-Pro accuracy barely moves
+(Figure 4c), because the drift degrades instruction
+following, not knowledge. The failures themselves
+carry the style: among the IFEval prompts that the
+base model passes and SDPO fails, the failing an-
+swers are teacher-style far more often than any base
+model answer is, and they fail the constraints that
+the style breaks (no commas, word limits, forbid-
+den words, a required closing phrase), with counts
+in Appendix F.
+Why weaker models do not show the bad-style
+phenomenon.The drift needs a teacher that can
+act on the implicit instruction of the template, that
+is, reflect on a correct program handed to it and
+comment on it. Qwen3-1.7B cannot: under the
+same privileged prompt its teacher copies the pro-
+gram and writes nothing </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Replacement
+In SDPO the teacher onlyre-scoresthe student&#x27;s
+response, so the student is corrected where it went
+and never shown where to go, although the teacher,
+with the feedback or a correct sibling in context,
+writes a correct program far more often than the
+student does. Moreover, because the teacher never
+writes, SDPO cannot tellwhether the teacher it-
+self would be right or wrong, so its guidance is
+never verified. We therefore let the teacher write
+the response that carries the loss: the teacher&#x27;s sam-
+ple is verified like any other, a failed sample is
+replaced by a verified sibling, and the privileged
+context is used to write verified correct programs
+for the student to learn from, instead of only re-
+scoring the tokens the student wrote.
+The student samples y(1), . . . , y(n) ∼π s(· |x)
+and the verifier scores them. Their only further
+role is to build the privileged </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>contextsc(1), . . . , c(n).
+Theteacherthen samples one response per slot
+from the privileged prompt,
+ˆy(i) ∼π t(· |x, c(i)), i= 1, . . . , n (2)
+and the verifier scores the teacher samples too. Let
+P={j:r(x,ˆy (j)) = 1} be the passing teacher
+samples of the question. The source of slotiis
+s(i) =
+{︄
+iifr(x,ˆy (i)) = 1orP=∅
+j∼Uniform(P)otherwise
+(3)
+that is, the rule keeps a passing teacher sample, re-
+places a failed teacher sample by a random passing
+sibling if one exists, and leaves every slot with its
+own sample when no teacher sample of the question
+passed. The loss is Equation (1) with the teacher&#x27;s
+response of the source slot in place of the student&#x27;s
+response, and with the teacher conditioned on the
+context that produced that response,
+Lt(πs) =E x,ˆy
+n∑︂
+i=1
+Tt∑︂
+τ=1
+KL
+(︁
+πs(· |x,ˆy(s(i))&lt;τ )∥π t(· |x, c(s(i)),ˆy(s(i))&lt;τ ))︁
+(4)
+Here Tt is the length of the teacher response </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>ˆy(s(i)).
+The teacher probabilities come from the context
+that produced the sample. Nothing else changes:
+the student still sees the plain prompt, the diver-
+gence and its top- K approximation stay those of
+SDPO, and the teacher stays the same EMA copy.
+The added cost is one extra round of generation
+and verification.
+In Equation (1), the SDPO expectation is over
+the student&#x27;s own distribution, so the loss moves
+the student toward the teacher on the student&#x27;s
+support. In Equation (4) the expectation is over
+the privileged policy, so the loss moves the stu-
+dent toward the teacher on the teacher&#x27;s support.
+The replacement in Equation (3) makes the target
+sharper. Conditioned on P̸=∅ , every response
+that carries a loss term is a verified correct pro-
+gram, and the target distribution of sloti is the priv-
+ileged policy restricted to the verified set. Learning
+from Equation (4) therefore </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>behaves like rejection-
+sampling fine-tuning (Yuan et al., 2023; Zelikman
+et al., 2022), except that in SelfSCRIBE the tar-
+get at each position is the teacher&#x27;s full next-token
+distribution rather than the one-hot sampled token,
+and the samples come from the teacher, which sees
+the feedback or a correct sibling in its context, so
+the acceptance rate is far above the student&#x27;s own
+pass rate. Section A.1 measures this trade against
+SDPO directly.</blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We find that under SDPO the per-question pass rate
+on the training set becomes bimodal after a few
+epochs: most questions are either almost always
+solved or almost never solved. Auniformallo-
+cation of n rollouts per question thereforespends
+most of the budget on questions that the model
+already solves, which motivates thehardness-
+adaptiveallocation below. The split matters for
+a second reason, which ties the allocation to the
+style driftof Section 2. The teacher writes in its
+review style when a correct solution sits in its con-
+text, and such a context exists only for questions
+that some sample solves: the easy ones. Under
+a uniform allocation the easy ones take as many
+slots as the hard ones, so a large share of what the
+student distills from is written under the solution
+block of the context template, in exactly the style
+that later leaks into its held-out answers. Mov-
+ing rollout </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>budget from the solved to the unsolved
+questions does two things at once: itlowers the
+share of slots trained under a solution block tem-
+plate(which induces the bad style), and itgives
+a hard question more chances of the first suc-
+cessthat seeds the success memory of Section 4.3.
+Section 5.3 confirms the first effect: removing the
+adaptive allocation costs 2.2 IFEval points at 8B,
+a significant forgetting effect among the ablations.
+Inspired by Reinforce-Ada, we allocate the fixed
+budget of N=Bn rollouts per step by the inverse
+square root of the cumulative pass rate. Let Sq and
+Tq be the successes and trials of question q since
+the start of the run,
+ˆpq = SqTq (5)
+nq ∝ 1√︁max(ˆpq, ε),3≤n q ≤16, ∑︂q∈batch nq =N
+(6)
+with a floor ε on the pass rate that bounds the ratio
+of the largest to the smallest raw allocation (val-
+ues in Section I). Questions that the run has never
+sampled </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>receive nq = 8 and stay out of the normal-
+isation. The rule clips the remaining questions to
+the bounds and renormalises them so that the total
+is exactly N. Each rollout of question q enters the
+loss with a weight
+wq = 1√︁max(ˆpq, ε)/︂ ¯w,¯w= 1N ∑︂q nq 1√︁max(ˆpq, ε)
+(7)
+so that the mean weight over the rollouts of a step
+is one and the learning-rate scale does not drift.
+Allocation and weight together give question q a
+share of the gradient proportional to 1/ˆpq, as in the
+hybrid rule of Reinforce-Ada. Two details differ
+from that work: the estimate ˆpq is cumulative over
+the run rather than per step, and we apply the rule
+to a distillation loss rather than to a policy-gradient
+advantage.</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>A privileged context contains a correct solution
+only if a sibling passed in the current group. In
+the traces of the runs without this component, most
+questions unsolved at their first visit stay unsolved
+for hundreds of steps, and questions solved once
+often never produce another passing sample, so the
+run loses their single success. The success memory
+keeps, for every question q, the set Cq of distinct
+responses that passed all training tests during the
+run, whether written by a student or by a verified
+teacher sample. The set is nondecreasing in the
+step,
+C(t+1)q =C (t)q ∪ {y:r(xq, y) = 1at stept}(8)
+At a later visit ofq, every slot whose group contains
+no passing sibling receives one element of Cq as
+the correct solution of its privileged context, drawn
+uniformly with a per-step seed so that the sampling-
+time and loss-time contexts agree. The memory
+prefers student-written entries </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>to teacher-written
+ones. Its effect is that a question solved once stays
+teachable for the rest of training: the teacher writes
+all n samples of such a question with a correct
+solution in context, and Equation (3) then trains the
+student on the passing ones.</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Unrolling the EMA gives ¯θt = ∑︁k≥0 ρ(1−
+ρ)k θt−k, a weighted average of past students with
+mean lag (1−ρ)/ρ , about a hundred steps at the
+rate of SDPO. Late in training the teacher therefore
+knows less than the student on the questions the
+student learned recently, and in the 8B runs without
+this component the validation accuracy froze at the
+same value for up to 150 steps while the training
+metrics kept moving. Re-initialising the teacher
+from the student every K steps (¯θ←θ ) removes
+the lag at those steps and unfroze the plateau in a
+probe run. Whether the reset is needed on top of the
+other components is one of the ablation questions
+of Section 5.3.</blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We discovered in early runs that an optimizer that
+orthogonalises the gradient reduces the forgetting.
+Our hypothesis is that the orthogonalised update
+spreads each step over all directions of a weight
+matrix instead of the few that dominate the gradi-
+ent, so less of what the held-out tasks rely on is
+overwritten. We train the 2-D hidden-layer matri-
+ces with GefenMuon: momentum on the gradient,
+five Newton-Schulz iterations that orthogonalise
+Algorithm 1SelfSCRIBE
+Input: language model πs with parameters θ;
+dataset with questionsx; verifierr.
+1: Initialize the teacher ¯θ←θ and the success
+memoryC ← ∅.
+2:repeat
+3: Sample a batch of questions. Allocate roll-
+outs to each question by itshardness, Equa-
+tion (6).
+4: Samplestudentresponses y∼π s(· |x)and
+verify them.
+5: Add passing responses to C. Build each
+privileged context c: a passing sibling, else
+a solution from the memory, else the </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>feed-
+back.
+6: Sample and verifyteacherresponses ˆy∼
+πt(· |x, c), add passing ˆyto C. Replace a
+failedˆyby a passing sibling, Equation (3).
+7: Update θ by gradient descent on Lt, Equa-
+tion (4), with the hardness weights of Equa-
+tion (7), using GefenMuon, Equation (9).
+8: Update the EMA teacher ¯θ. Every K steps
+reset ¯θ←θ.
+9:untilconverged
+the momentum matrix, and the update
+Wt =W t−1 −η
+(︂
+0.2O t
+√︁
+max(A, B) +λWt−1
+)︂
+(9)
+where Ot is the orthogonalised momentum of the
+A×B matrix and the factor 0.2
+√︁
+max(A, B)
+matches the per-element update size of AdamW
+(Liu et al., 2025), so we reuse the learning rate η
+and weight decay λ of SDPO unchanged. Embed-
+dings, the output head and the normalisation gains
+stay on AdamW. We use the Gefen implementation,
+which stores the momentum in 8 bits and keeps no
+second moment, so the optimizer state is smaller
+than AdamW&#x27;s. Section 5.3 measures the </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Task.LCBv6 in the protocol of SDPO: the ques-
+tions released between February and May 2025, the
+public tests (a random half of each question&#x27;s suite,
+drawn once for all runs) as the training verifier
+and the full suite as the validation verifier. Vali-
+dation samples four answers to each of the same
+131 questions and reports the pass rate over all 524
+answers, the LCBv6 accuracy of every table and
+Method LCBv6↑Remembering↑
+Qwen3-8B
+SDPO51.5±0.6 87.1±5.2
+SelfSCRIBE (ours)55.0±0.7 98.2±0.6
+Qwen3-1.7B
+SDPO35.4±1.1 90.1±1.8
+SelfSCRIBE (ours)41.5±1.2 95.3±1.1
+Table 1: LCBv6 accuracy and remembering at step
+400, mean ± standard deviation over three seeds. Re-
+membering is the product of the held-out IFEval and
+MMLU-Pro accuracies relative to the base model, in
+percent (100 = no forgetting), as in Figure 1. Table 2
+gives the two benchmarks separately. Bold: the gap to
+the other method exceeds </blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 1 compares SelfSCRIBE with SDPO over
+three seeds at each size (curves in Figure 3). At
+8B SelfSCRIBEgains 3.4±1.0 points andkeeps
+IFEval intact( 81.1±0.5 against 81.5), whereas
+SDPO loses 9.6±3.6 points: the forgetting of
+SDPO is large and erratic across seeds, and Self-
+SCRIBE removes it rather than merely reducing
+it. At 1.7B SelfSCRIBEgains 6.0±1.5 points
+over three seeds andforgets less(it keeps 4.0±0.6
+more IFEval points than SDPO at step 400, with al-
+0 200 400
+Training step
+0.0
+2.5
+5.0
+7.5
+10.0Bad-Style in IFEval (%) ↓
+ SDPO
+SelfSCRIBE
+Figure 5:SelfSCRIBE keeps the teacher&#x27;s style out
+of the IFEval answers. Teacher-style fraction of the
+IFEval answers, Qwen3-8B, mean over three seeds with
+the standard deviation shaded. SDPO reaches 7.8% at
+step 400, SelfSCRIBE stays at or below 0.4%.
+most equal MMLU-Pro): the smaller model, which
+rarely writes a correct program on its </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To test each component we remove it from Self-
+SCRIBE, keep everything else, and compare the
+two runs at the same seed. Section A shows the ac-
+curacy and IFEval curves of every such pair. Inside
+SelfSCRIBE,every component helpsandnone
+hurts. Teacher rolloutscost 1.3±1.4 accuracy
+points when removed at 8B and 3.8±1.5 at 1.7B,
+and they make trainingstable(seed spread 0.7
+against 1.5 points at 8B, no frozen runs at 1.7B, per-
+seed curves in Figures 8 and 9). The success mem-
+ory and the adaptive allocation are the two largest
+single effects at 8B (+3.0±1.6 and +2.1±0.4
+points) and both hold at 1.7B ( +4.3±1.7 and
++3.3±2.1 ). The adaptive allocation also keeps 2.2
+IFEval points. The teacher reset acts on stability
+rather than on the mean, and GefenMuonmitigates
+forgetting: 3.3 to 4.2 IFEval points at both sizes,
+with a smaller, less certain accuracy gain.</blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>First, SelfSCRIBE aims at environments with rich
+feedback, where the teacher&#x27;s privileged context
+carries more than a scalar, and we make no claim
+for environments with a scalar reward only. Second,
+SelfSCRIBE learns better and forgets less, but since
+the teacher has to be sampled and verified, the time
+per step increases (Table 4). In future work the
+teacher rollouts can run in parallel to the student
+rollouts, with a one-step lag, which would match
+the step time of SDPO.</blockquote></details></li></ul>
+      </details>
+      <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
+    </section>
+          <section class="detail-panel wide structured-card-panel">
+            <p class="section-kicker">Structured research card</p>
+            <dl class="detail-metadata structured-card-fields">
+            <div>
+              <dt>Research categories</dt>
+              <dd>LLM training and reasoning, Self-improving AI</dd>
+              <dd class="structured-provenance">Provenance: topic classifier</dd>
+            </div>
+
+            <div>
+              <dt>Research relevance</dt>
+              <dd>Research topics: LLM training and reasoning, Self-improving AI</dd>
+              <dd class="structured-provenance">Confidence: medium · Provenance: rule</dd>
+            </div>
+
+            <div>
+              <dt>Limitations / uncertainty</dt>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
+              <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
+            </div>
+            </dl>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Review metadata</p>
+            <ul>
+              <li>Decision: Highly relevant</li>
+              <li>Internal screening score: 99/100</li>
+              <li>Screening category: LLM training and reasoning, Self-improving AI</li>
+              <li>Tags: LLM training and reasoning, Self-improving AI</li>
+            </ul>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Provenance</p>
+            <ul><li>Metadata sources: openalex, arxiv</li><li>Latest revision / source update: 2026-12-23</li><li>Publication date source: openalex</li><li>Publication date precision: day</li><li>Publication date confidence: medium</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-24 05:47:43</li><li>Last seen by Paper Scout: 2026-12-25 05:46:00</li></ul>
+            <ul><li>DOI: 10.48550/arxiv.2612.34439</li><li>arXiv: 2612.34439</li><li>OpenAlex: W7254012685</li><li>OpenAlex IDs: W7254012685</li><li>arXiv IDs: 2612.34439</li></ul>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Exports</p>
+            <p><a href="selfscribe-self-distillation-policy-optimization-from-verified-teacher-rollouts-7b52c7ec.json">Download paper JSON</a></p>
+            <details class="paper-more">
+              <summary>Citation text</summary>
+              <p>SelfSCRIBE: Self-Distillation Policy Optimization from Verified Teacher Rollouts. Nadav Benedek, Tal Fialkow, Eli David. 2026-12-21. https://arxiv.org/abs/2612.34439v1</p>
+            </details>
+          </section>
+        </section>
+
+  </main>
+</body>
+</html>

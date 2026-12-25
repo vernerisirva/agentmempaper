@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Session Master Kit: Running a Long-Lived Autonomous Loop</title>
+  <meta name="description" content="Daily Paper Scout briefing for agentic memory, deep research agents, and memory mechanisms.">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <main class="page" id="main-content">
+
+        <header class="archive-hero paper-detail-hero">
+          <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
+          <h1>Session Master Kit: Running a Long-Lived Autonomous Loop</h1>
+          <p class="hero-copy">Leszek Sliwko</p>
+          <div class="paper-detail-actions">
+            <a class="paper-link" href="https://arxiv.org/abs/2612.39690v1">Open paper</a>
+            <a class="paper-detail-link" href="session-master-kit-running-a-long-lived-autonomous-loop-756e59c7.json">Download paper JSON</a>
+          </div>
+        </header>
+        <section class="paper-detail-layout">
+          <section class="detail-panel">
+            <p class="section-kicker">Authors</p>
+            <p>Leszek Sliwko</p>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Publication/date metadata</p>
+            <dl class="detail-metadata">
+              <div><dt>Display date</dt><dd>Published 2026-12-23</dd></div>
+              <div><dt>Publication date</dt><dd>2026-12-23</dd></div>
+              <div><dt>Publication year</dt><dd>2026</dd></div>
+              <div><dt>Publication date source</dt><dd>arxiv</dd></div>
+              <div><dt>Publication date precision</dt><dd>day</dd></div>
+              <div><dt>Publication date confidence</dt><dd>high</dd></div>
+            </dl>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Sources</p>
+            <ul><li>arXiv</li><li>Hugging Face Daily Papers</li></ul>
+            <div class="secondary-links"><a href="https://arxiv.org/abs/2612.39690">arXiv</a></div>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Why included</p>
+            <p>Research topics: Agentic AI, Agentic memory</p>
+          </section>
+
+          <section class="detail-panel wide">
+            <p class="section-kicker">Abstract / summary</p>
+            <p>Coding agents based on large language models (LLMs) can work for hours, but a session ends or is summarized when its context window is full, and every later request processes the text in the window again. This paper presents Session Master Kit, an open-source coordination kit that keeps an autonomous loop of such ag...</p>
+          </section>
+          <section class="detail-panel wide quality-detail-panel">
+      <h2>Passed AI screen</h2>
+      <p>The manuscript presents a substantial, well-scoped engineering contribution with rigorous operational tracking, detailed architectural and failure mode analyses, and balanced reporting of empirical findings.</p>
+      <p>The author transparently outlines limitations, noting the evaluation is based on a single developer&#x27;s environment across four projects and acknowledging that reductions in context size reflect multiple concurrent interventions rather than isolated ablation variables.</p>
+      <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
+      <details><summary>Quality evidence and provenance</summary>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-25T06:02:50.818929+00:00.</p>
+        <p>Coverage: 36376 of 36376 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>exercise in optimizing token use, by clearing the context often. A cleared
+session knows only what was written down, so the work turned to the question of what to write, where, and
+when to read it again. The answer is a loop in which the human makes the product decisions and approves
+releases, while the agents carry out most of the implementation, testing, and documentation.
+The contributions of this paper are:
+• Persisted decisions.A design that keeps tasks, questions, answers, and working state outside the
+model&#x27;s context, in files that a session of any provider can read. The same loop therefore continues
+across compactions, restarts, and changes of provider.
+• Managed token use.A set of measures that reduce repeated input: context limits, a short start load,
+fresh workers, a suitable cache lifetime, an index for documents and code, and model tiers. Each
+measure is reported with its </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>documents)
+questions
+answers
+briefs
+reports
+search
+Figure 1:The loop. The human, the master, and the workers exchange everything that must last through files (bottom
+row), which any session of any provider can read. The human reads and answers in the dashboard; the dashed arrow
+is a lookup, which the master uses as well, and the index is rebuilt from the files of the projects.
+Architecture.Figure 1 shows the parts. The kit is a command-line program with a local web dashboard
+and hook scripts for several hosts, written in Python with the standard library. All shared state is in plain
+files and local databases, so a session of any provider can continue the work of another. One session at a
+time holds the master role; a counter that rises with every claim keeps an earlier session from writing after
+a new one has taken over.
+Projects.One installation serves four projects.The research </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>projectis where the kit began.Project Ais
+a large Java project, in whose loop the kit grew into a developer harness.The kititself is a project too,
+developed by the loop it coordinates.Project Bis a second Java project. The shared ledger was first used by
+project A and the kit; project B and the research project joined it later.
+Evidence.This is an experience report on one long-running case, guided by the case-study guidelines of
+Runeson and Höst [15]. Its evidence is the material that the kit and its agents wrote during the work: the
+ledger, status files, token statistics, and notes, counted by read-only scripts. Values calledrecordedcome
+from analyses made at the time. The kit is described in version 15.2.0; k and M stand for thousand and
+million. Context sizes include cached input. The token counts of worker runs are those recorded when a
+run ended; for most of them, input read again </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>One ledger for tasks and questions.Every accepted change to a task or question is appended to a ledger
+as a new revision with its writer, operation, and new values. Readable task and question lists are generated
+from it. Earlier revisions stay available, in the active file or its archived segments, so the ledger is both the
+working state and the audit trail, and it is the main source of this paper. Figure 2 (right) shows tasks of the
+ledger as the dashboard lists them. At the time of the snapshot it held 20,513 revisions.
+Questions with a recommended answer.A question asked in a chat stops the session and is soon
+buried. In the kit, every question is a numbered thread in the ledger, and the dashboard shows it like a chat,
+with the messages of both sides. The master prepares the decision: it writes ready-made choices with their
+consequences and puts its recommendation first, marked as </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>created with a default, a convention that
+later became a rule.
+Handover note and hook before compaction.The handover note is a short file with a fixed template:
+state, running work, and next steps, in about 60 lines. Lasting preferences and pitfalls go into memory notes
+with a one-line index, and rules go into one rules file per project. A hook measures the master&#x27;s context.
+When the limit is reached, a second hook holds compaction back, on hosts that let a hook do so, while the
+handover note or the newest memory note is older than that moment. The check compares modification
+times and passes when a file is missing; the content stays the duty of the master. After compaction, the
+same session continues from these files. The hooks recorded 418 events before a compaction, 413 of them
+automatic, in 142 sessions; 161 were in a master session. The master can also start the compaction itself. </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Input Unit Baseline Comparison
+Contexts in two periods(before / after)
+Average context per request, main sessions tokens 380k 185k
+Largest context of an agent tokens 966k 367k
+Agent transcripts that passed 200k tokens share 50% 42%
+Short start load
+Five files loaded into every session bytes 79,024 59,393
+Start context of a worker, full / reduced tool set tokens 39.4k 22.9k
+Tool descriptions of one tool server, 127 / 21 tools tokens 14k 1.9k
+Fresh workers and cache lifetime(new tokens)
+Worker, OpenAI model, inherited conversation / fresh native agent tokens 83.7k 9.5k
+Worker, Anthropic model, fresh native agent / separate process tokens 100.1k 79.0k
+Context written again after a pause of 7min, cache of 5min / 1h tokens 22.0k 41
+Search index(totals of 20 lookups each)
+Documentation, whole files / index tokens 500k 21k
+Documentation, agents&#x27; own text search / index tokens 26k 21k
+Code, </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>whole files / index tokens 227k 6.9k
+Code, agents&#x27; own text search / index tokens 17.8k 6.9k
+Table 1:Recorded reductions of repeated input. Each row covers the named part of the input. The first group
+compares the periods before and after resets to a new session and a shorter start load came into use together; fixed
+limits followed later. New tokens are output and all input that was not read from the cache; the worker rows are
+means of two and three runs for each form, and the cache row is one run each. Tool descriptions and lookups are
+estimated from their length in characters. For the agents&#x27; own text search only its first step is counted, and whole files
+of code are counted up to 25k tokens each.
+Context limits.A shorter context saves tokens with every request, and it leaves less text in the middle of
+the context, where models use information less well [9]. An analysis of 518 worker </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>in about 2.4 hours is enough for the long lifetime to pay off.
+A search index instead of whole files.A rule or a method is often a few lines in a long file. Two local
+databases hold the documentation, split at headings, and the code, split into symbols with their callers, both
+with BM25 ranking [14], and a query returns the best sections instead of a file. In a recorded test with 20
+documentation lookups taken from real transcripts, the needed rule was among the first three sections in 19
+cases, judged by reading the results; in all 20 code lookups the needed symbol or file was in the output. The
+index returned 19% less text than the first step of the agents&#x27; own text search for documentation and 61%
+less for code, and a small fraction of the whole files; the tokens up to a correct answer were not compared.
+Keyword ranking alone is used, because an automatic check on the same </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>it.
+A separate reviewer.Models correct their own reasoning poorly without outside feedback [ 5], and model
+judges have biases of their own [21]. Changes to the kit are therefore reviewed by a separate agent that
+did not write the code. It assumes that the code is wrong, accepts no claim without a check it ran itself,
+and plants small faults in a private copy, as in mutation testing [2, 6]. A planted fault that the tests miss is
+reported as a missing test, unless the change makes no difference to the behavior. The findings go to an
+agent for repair, and the reviewer then checks the repair in a further round.</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>At the time of the snapshot, the shared ledger held 1,498 tasks, of which 1,409 were done. Project A and the
+kit account for almost all of them and are shown in Table 2; project B and the research project, which joined
+the ledger shortly before the snapshot, account for 7.
+Kit Project A
+Tasks opened 918 573
+Tasks done 886 520
+Reopened after done 17 (1.9%) 12 (2.3%)
+Time to first completion, median 25.2min 19.8min
+Time to first completion, 90th percentile 7.7h 5.6h
+Agent run records 1,336 1,408
+Tokens reported by runs 123.8M 157.5M
+Table 2:The two projects with the longest use of the loop. Times are wall-clock times between ledger records, waiting
+included, for tasks created in the ledger (𝑛= 861and 467). &quot;Done&quot; includes 28 tasks that waited for a release. Token
+totals are sums over the runs that report them.
+Tasks.The same ledger, briefs, status files, and questions served two different </blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>not
+classified, and the maintainability of the code over a longer time was not measured.
+Reviews of changes.The reviewer reports weaknesses before a change is released. In the kit, 21 review
+jobs had a verdict at the time of the snapshot, and their first rounds reported 331 candidate faults and
+missing tests, with a median of 11 per job. Seven of the jobs had ended with a pass by then, after two, three,
+6
+or five rounds; the findings of the others went to repair or, for part of the missing tests, to the next version.
+In project A, one such job identified 3 faults and passed in the second round.
+One joint review against single reviews.When several changes are ready at once, one review of the
+joined tree promises less work than a review for each. Both forms were compared on seven changes of the
+kit whose first versions were still available. Seven single reviews had reported 56 findings on </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>them. A new
+reviewer, with the same model and instructions and without knowledge of these findings, then checked all
+seven changes in one tree and reported 32. A further agent matched the two lists without knowing which
+review a finding came from, and ran every unmatched finding again; 15 were dropped, because they did not
+show (9), made no difference to the behavior (3), or were already in the base (3).
+Of the 59 remaining findings, the single reviews had 51 (86%) and the joint review 22 (37%): 19 against
+11 of the 23 faults, and 32 against 11 of the 36 missing tests. The joint review used 36% fewer new tokens
+(0.65M against 1.02M) but also reported fewer findings per million of them (34 against 50), and it planted
+171 small faults where the single reviews together planted 316. Eight of its findings, four of them faults,
+were new, so the two forms complement each other: single reviews </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>where depth matters, and a joint review
+as an inexpensive additional pass over the merged tree. This is one run of each form with one model, and
+the joined tree held further merged changes; joined test runs and repairs were not compared.
+Reviews of whole code bases.Teams of review agents also read the code of both Java projects, each in
+about one hour. For project A (422,886 lines in 41 areas, 8 of them read in part) the review&#x27;s own agents
+confirmed 305 findings, about 219 after removing duplicates, 1 of them critical. For project B (54,763 lines),
+a review with a different method confirmed 204 findings in the same way, 11 of them critical.
+Scope and limitations.The results come from one developer, who is also the author of the kit and of this
+paper, and from four projects. The comparisons of contexts and model shares describe two periods in which
+several measures came into use </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>together and the mix of work changed, so they describe the change and do
+not assign it to a single measure; the start load, the forms of starting a worker, the cache lifetimes, the tool
+descriptions, and the lookups were compared directly on the same material, with one to three runs for each
+form of worker and cache. Cached input costs less than new input, so a smaller context lowers the cost by
+less than its size suggests. To keep the values traceable, each one is given with its basis and comes from
+records written during the work.</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The use of the kit led to seven principles for long-lived agent loops. They share a pattern: a duty moves
+from the memory of an agent into a mechanism, a default, or a record.
+Make saving state a condition of compaction.An agent that is told to save its state may be interrupted
+before it does. The hook before compaction turns the instruction into a condition: the handover note and
+a memory note are due before the context is summarized. The master can also choose the moment: a
+compaction that it requests at a pause starts from a finished step and a fresh note. The next session, of any
+provider, then starts from a current state.
+Decide by results.A report describes what an agent believes; a check shows what the code does. The
+master therefore repeats a key check itself, a reviewer accepts only what it ran, and a failing test is reproduced
+in isolation before a cause is named. The benefit </blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>is that weaknesses are seen early: the first review rounds
+reported 331 of them before release.
+Give every repeated text a budget.Text that a hook adds stays in the context and is read again by every
+later request, so a reminder has a price like any other input. The kit sends a standing text once per session
+and again only after a compaction or a new claim of the master role. For one text on provider policy, this
+replaced 86 insertions in a single day, about 31k tokens.
+7
+Tried Why it did not fit Practice in this installation
+Hybrid keyword and embedding
+search of documents for agents
+Too slow: 0.36s a search, 0.10s with keywords
+alone
+Keywords; embeddings only for
+question search
+Tool servers that list many tools The list is sent with every request: 127 tools
+took about 14k tokens
+21 tool groups; servers off until a job
+needs them
+Reminders to compact or start a
+new session by </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>hand
+Easily missed during work Automatic compaction at the limit, and
+compaction requested at a pause
+Local language models as helpers GPU memory: 9.3GB for a 20-billion-parameter
+model; a very small one failed a test task
+A local model only computes
+embeddings
+Small free models for lookups and
+result reordering
+Little recorded use; a free service later refused
+trial requests
+The search index; reordering is removed
+A test run and a repair agent for
+every change
+Many small changes waited for the same test
+machine
+One test run and one repair agent for a
+batch of changes
+Rules written only as text A rule in every brief did not stop a command
+that ended 65 programs
+Hooks refuse such commands before
+they run
+The same worker resumed again
+and again
+Each resume reads the history again: eight
+resumes took about 12M of a session&#x27;s 37M
+tokens
+A context limit, then a fresh successor
+that reads the </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>status file
+No server: hooks worked on the
+ledger file under file locks
+The locks caused problems; finding a repeated
+request meant reading the ledger (26.7ms)
+One server process with a database
+(0.3ms); the text ledger stays
+authoritative
+Table 3:Approaches that were replaced. Times and sizes are single measurements in this installation.
+Make the cheap path the default.Agents choose the tools they know. Searching the index first is a
+rule for the master and all workers, tool servers are off until a job needs them, and high model tiers need a
+reason.
+Protect the machine with mechanisms.Agents act on a real computer that also runs the master and
+the developer&#x27;s programs. The kit places the protection in the tools: a hook refuses commands that end
+processes by name, parallel workers edit their own copies, and full test suites run on the second machine.
+Ask with a recommendation.The time </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Multi-agent software development.ChatDev [ 13] and MetaGPT [4] assign roles to LLM agents that build
+software in conversation, and AutoGen [18] is a framework for such conversations. Cemri et al. [1] classify
+failures of multi-agent systems into system design issues, inter-agent misalignment, and task verification;
+the separate reviewer and the principle of deciding by results address the last group. SWE-agent [19] shows
+that the interface between agent and computer matters; the merged tool descriptions and the index of
+Section 3.2 are interfaces designed for low token use.
+Memory and long contexts.MemGPT [ 11] moves information between the context window and external
+storage, Generative Agents [12] keep a memory stream with reflection, and Reflexion [ 16] stores verbal
+feedback for later attempts. Recursive summarization [17] and prompt compression [7] shorten the context
+itself. The </blockquote></details></li><li><strong>Contribution clarity — pages 8–9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>handover and memory notes are a file-based form of such memory: agents write them under
+rules, the human can read and correct them, and sessions of any provider can use them. The ledger adds
+8
+the decisions of the human, with the alternatives that were offered, and keeps them after the agents that
+asked are gone; it applies event sourcing [3] and the idea of architecture decision records [10] to the dialog
+between a human and agents.
+Retrieval.Lewis et al. [ 8] add retrieved text to the prompt of a generator, and RepoCoder [20] retrieves
+context from the repository in several rounds to complete code. The index of the kit uses keyword ranking
+over headings and symbols, and agents call it as a tool when they need it.</blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>This paper presented Session Master Kit, with which one developer kept LLM agents working on a large
+project and on the kit itself, across compactions, restarts, and changes of provider, and then brought two
+more projects under the same master. Of the 1,498 tasks in its ledger, 1,409 were done.
+Two ideas carry this result. Decisions live in files, in a ledger, numbered questions, and a handover note
+that is refreshed before the context is compacted, so that they outlast any session. Token use is a design
+goal: between the two recorded periods, the average context per request of the main sessions fell from about
+380k to 185k tokens. With the routine work automated, one master session orchestrated several projects
+side by side and carried knowledge between them.
+Availability.The kit is open source (MIT license): https://github.com/lsliwko/session-master-kit. Cleaned
+metrics of its use </blockquote></details></li></ul>
+      </details>
+      <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
+    </section>
+          <section class="detail-panel wide structured-card-panel">
+            <p class="section-kicker">Structured research card</p>
+            <dl class="detail-metadata structured-card-fields">
+            <div>
+              <dt>Research categories</dt>
+              <dd>Agentic AI, Agentic memory</dd>
+              <dd class="structured-provenance">Provenance: topic classifier</dd>
+            </div>
+
+            <div>
+              <dt>Research relevance</dt>
+              <dd>Research topics: Agentic AI, Agentic memory</dd>
+              <dd class="structured-provenance">Confidence: medium · Provenance: rule</dd>
+            </div>
+
+            <div>
+              <dt>Limitations / uncertainty</dt>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
+              <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
+            </div>
+            </dl>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Review metadata</p>
+            <ul>
+              <li>Decision: Highly relevant</li>
+              <li>Internal screening score: 99/100</li>
+              <li>Screening category: Agentic AI, Agentic memory</li>
+              <li>Tags: Agentic AI, Agentic memory</li>
+            </ul>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Provenance</p>
+            <ul><li>Metadata sources: arxiv, huggingface</li><li>Latest revision / source update: 2026-12-23</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-24 05:47:13</li><li>Last seen by Paper Scout: 2026-12-25 05:39:10</li></ul>
+            <ul><li>arXiv: 2612.39690</li><li>arXiv IDs: 2612.39690</li><li>Hugging Face Daily Papers IDs: 2612.39690</li></ul>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Exports</p>
+            <p><a href="session-master-kit-running-a-long-lived-autonomous-loop-756e59c7.json">Download paper JSON</a></p>
+            <details class="paper-more">
+              <summary>Citation text</summary>
+              <p>Session Master Kit: Running a Long-Lived Autonomous Loop. Leszek Sliwko. 2026-12-23. https://arxiv.org/abs/2612.39690v1</p>
+            </details>
+          </section>
+        </section>
+
+  </main>
+</body>
+</html>

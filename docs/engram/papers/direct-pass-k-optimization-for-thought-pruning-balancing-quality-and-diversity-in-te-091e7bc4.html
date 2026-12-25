@@ -1,0 +1,504 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Direct Pass@$k$ Optimization for Thought Pruning: Balancing Quality and Diversity in Test-Time Reasoning</title>
+  <meta name="description" content="Daily Paper Scout library of Engram-style model memory, learned lookup tables, and transferable memory mechanisms.">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <main class="page" id="main-content">
+
+        <header class="archive-hero paper-detail-hero">
+          <div class="top-nav"><a class="brand" href="../../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../../index.html">Research feed</a> <a href="../../most-cited.html">Most cited</a> <a href="../../trending.html">Trending AI &amp; LLM</a> <a href="../../leaderboard.html">Popularity leaderboard</a> <a href="../../coverage.html">Coverage</a> <a href="../../archive.html">Archive</a> <a href="../../about.html">Assessment methods</a></nav></div>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
+          <h1>Direct Pass@$k$ Optimization for Thought Pruning: Balancing Quality and Diversity in Test-Time Reasoning</h1>
+          <p class="hero-copy">Mahdi Salmani, Adel Javanmard, Devansh Gupta, Meisam Razaviyayn</p>
+          <div class="paper-detail-actions">
+            <a class="paper-link" href="https://arxiv.org/abs/2610.31667v1">Open paper</a>
+            <a class="paper-detail-link" href="direct-pass-k-optimization-for-thought-pruning-balancing-quality-and-diversity-in-te-091e7bc4.json">Download paper JSON</a>
+          </div>
+        </header>
+        <section class="paper-detail-layout">
+          <section class="detail-panel">
+            <p class="section-kicker">Authors</p>
+            <p>Mahdi Salmani, Adel Javanmard, Devansh Gupta, Meisam Razaviyayn</p>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Publication/date metadata</p>
+            <dl class="detail-metadata">
+              <div><dt>Display date</dt><dd>Published 2026-10-22</dd></div>
+              <div><dt>Publication date</dt><dd>2026-10-22</dd></div>
+              <div><dt>Publication year</dt><dd>2026</dd></div>
+              <div><dt>Publication date source</dt><dd>arxiv</dd></div>
+              <div><dt>Publication date precision</dt><dd>day</dd></div>
+              <div><dt>Publication date confidence</dt><dd>high</dd></div>
+            </dl>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Sources</p>
+            <ul><li>arXiv</li></ul>
+            <div class="secondary-links"><a href="https://arxiv.org/abs/2610.31667">arXiv</a></div>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Why included</p>
+            <p>Research topics: LLM training and reasoning</p>
+          </section>
+
+          <section class="detail-panel wide">
+            <p class="section-kicker">Abstract / summary</p>
+            <p>Test-time scaling has emerged as a key inference strategy for reasoning models, where a model generates a large number of candidate solutions in the hope of finding at least one correct solution. Running all candidate solutions to completion can be computationally demanding, so recent work prunes the candidate pool...</p>
+          </section>
+          <section class="detail-panel wide quality-detail-panel">
+      <h2>Passed AI screen</h2>
+      <p>This paper presents an elegant formulation of reasoning thought pruning, complete with formal theoretical guarantees and comprehensive experimental validation against established baselines across multiple LLM families and benchmark datasets.</p>
+      <p>The authors explicitly discuss limitations, noting the dependence on the quality of partial rollout hidden-state embeddings and the convergence of PKTP towards pure diversity search when rollout correctness signals become weak at larger k.</p>
+      <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
+      <details><summary>Quality evidence and provenance</summary>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-25T06:13:02.055188+00:00.</p>
+        <p>Coverage: 110748 of 110748 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Test-time scaling has emerged as a key inference strategy for reasoning models, where a
+model generates a large number of candidate solutions in the hope of finding at least one correct
+solution. Running all candidate solutions to completion can be computationally demanding, so
+recent work prunes the candidate pool after generating only a short prefix, committing further
+computation only to the surviving candidates. Existing pruning strategies divide broadly into
+two categories: Quality-based methods assign a score to each partial solution and discard those
+predicted to ultimately lead to an incorrect final solution, while diversity-based methods select
+partial solutions that follow different reasoning trajectories and are therefore likely to cover
+different final solutions. The tension between these two objectives is an instance of exploration
+versus exploitation, yet little to no </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>prior work on pruning exposes this trade-off directly, let
+alone optimizes it. In this paper, we introduce a pruning procedure that addresses this trade-off
+directly by optimizing pass@k over the selected solution pool. In particular, it chooses the pool to
+maximize the probability that at least one of its partial solutions, when continued to completion,
+yields a correct answer. Because this objective simultaneously rewards high-quality partial
+solutions and penalizes redundancy among them, quality and diversity are naturally balanced by
+the criterion itself rather than through separate ad-hoc design choices. On eight open-weight
+reasoning models, our method outperforms existing quality-based and diversity-based pruning
+strategies. The gains are particularly pronounced when the pruning procedure keeps a moderate
+number of partial solutions for continued generation, highlighting the </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>partial rollouts whose corresponding
+embeddings are dissimilar, RepExp aims to explore a diverse set of reasoning trajectories.
+These approaches, however, sit at the two ends of a spectrum, and neither directly optimizes the
+quantity we actually care about. The problem with probing methods is that the rollouts they rank
+highest tend to be similar to one another. As a result, the probe may be confidently wrong about
+all of the kept rollouts at once, and none of them reaches a correct answer. This is the problem
+of pure exploitation (Fig. 2a). RepExp, on the other hand, finds diverse rollouts, but because it
+ignores the quality of the rollouts, it can spend much of its budget on rollouts that are unlikely to
+succeed (Fig. 2b). These limitations motivate selecting the rollouts by the metric we actually want
+to optimize, choosing the set S of k rollouts that maximizes pass@k, that is, </blockquote></details></li><li><strong>Contribution clarity — pages 2–3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>max|S|=k pass@k(S),
+which we formalize in Eq. 3. Optimizing this objective directly keeps the selected rollouts diverse
+enough to avoid shared failures while still favoring high-quality ones (Fig. 2c).
+To this end, we proposePKTP(Pass@ k ThoughtPruning), a pruning framework that chooses
+the kept rollouts by maximizing pass@k directly. The main difficulty is that, even if the rollouts are
+sampled independently, their outcomes are not independent (conditioned on the partial observation
+of the rollout). Hence, pass@k depends on their joint distribution (i.e., rollouts with similar
+partial rollouts tend to succeed or fail together). We model this joint distribution with a latent
+Gaussian model, in which the correctness of each rollout is obtained by thresholding a Gaussian
+2
+P u r e E x p l o i t a t i o n
+✗ ✗
+✗ ✓
+✗
+✓
+✗
+✗ ✗
+(a) Keep highest-quality 𝑘,
+redundant and correlated
+P u r e E x p l </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>correct rollout.
+score. Evaluating pass@k under this model requires an expectation over the latent variables, so we
+instead derive a closed-form second-order approximation of it. We show that this approximation
+is submodular, enabling us to approximately solve it using a greedy procedure to find a subset of
+size k. An important aspect of the proposed framework is that the latent model is trained only
+once and does not depend on k, and a single greedy pass yields a nested sequence of subsets, so the
+budgetkcan be chosen online at inference time without retraining.
+Contributions.First, we cast pruning as maximizing the pass@k of the kept set, and we model
+how similar rollouts fail together. Second, we derive a closed-form, submodular approximation of
+pass@k that links the probe and RepExp. Third, through experiments on eight reasoning models,
+we show that PKTP improves over existing </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>There are some challenges in solving Eq. 3: First, we need to obtain the pass@k of a given set
+of rollouts. We address this by learning the joint distribution of the rollouts&#x27; outcomes under a
+probabilistic model, from which the pass@k of any set can be estimated. Second, even with such
+an estimate, finding the subset of k rollouts with the highest estimated pass@k is a mixed-integer
+program. We can therefore view our framework as two components, learning the joint distribution of
+the outcomes (Section 3.1), and solving this mixed-integer program at selection time (Section 3.2).</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Let H = [ h1, . . . , hN ] ∈R d×N collect the representations of the N generated partial rollouts,
+Qθ : Rd →R be a learnable mapping predicting the rollout quality, and define Qθ(H) = [q1, . . . , qN ]⊤
+withq i :=Q θ(hi). We model the latent scores of the rollouts as
+Z=Q θ(H)| {z }
+Rollout Quality
++H ⊤f| {z }
+Rollouts Correlation
++m |{z}
+Outcome Noise
+,m∼ N(0, I N ),f∼ N(0, I d),(4)
+wheremandfare independent. Intuitively,Z i is a score of how promising rollout i is, so the higher
+its quality qi, the higher its score. On top of qi, the term h⊤i fis a random effect shared by rollouts
+with similar representations, which makes them succeed or fail together. Indeed, for distinct rollouts,
+Cov(Zi, Zj |H ) = h⊤i hj, so rollouts with aligned hi have positively correlated outcomes. Finally,
+mi is noise specific to rollouti.
+The correctness C(y(i)) of rollout i is then modeled by thresholding its </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>score at zero. More
+specifically, we define the random variableC i = 2 × 1{Zi ≥ 0} −1. In other words, a positive score
+implies that the rollout is correct, while a negative score implies that it is incorrect. Since the scores
+are independent conditionally onf, the likelihood of an observed correctness pattern c∈ {−1, 1}N is
+Pr
+
+C=c|H
+
+=E f
+h NY
+i=1
+Φ
+
+ci(qi +h ⊤i f) i,(5)
+where Φ is the standard Gaussian CDF, and the derivation can be found in Appendix A.1.
+Suppose we have M training questions, where question m consists of the representations H (m)
+of a pool and its observed outcomes c(m) ∈ {−1, 1}N . The mapping Qθ is trained by maximizing
+their likelihood under Eq. 5, that is, by solving
+max
+θ
+1
+M
+MX
+m=1
+log Prθ
+
+C=c (m) |H (m),(6)
+where Prθ is the likelihood of Eq. 5 with H = H (m) = [h(m)1 , . . . , h(m)N ] and qi = Qθ(h(m)i ). Solving
+Eq. 6 directly is hard, since the </blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>expectation overfin Eq. 5 has no closed form. We therefore expand
+5
+each log-factor to second order in h⊤i f, which turns the expectation into a Gaussian integral that
+can be evaluated exactly (Theorem 1).
+Theorem 1(Second-order surrogate).For a pattern c∈ {−1, 1}N , let ϕ be the standard
+Gaussian density,λ i(ci) =ϕ(q i)/Φ(ciqi),κ i(ci) =λ i(ci)
+
+λi(ci) +c iqi
+
+,
+Σ(c) =
+NX
+i=1
+κi(ci)h ih⊤i , b(c) =
+NX
+i=1
+ciλi(ci)h i.(7)
+Then, asε→0,
+log Φ
+
+ci(qi +ε)
+
+= log Φ(ciqi) +c iλi(ci)ε− κi(ci)2 ε2 +O(|ε| 3),(8)
+and replacing each log-factor ofPr[C=c|H]in Eq. 5 by this expansion atε=h ⊤i fgives
+fPr[C=c|H] =
+ NY
+i=1
+Φ(ciqi)
+
+det
+
+Id + Σ(c)
+−1/2 exp 12 b(c)⊤Id + Σ(c)−1b(c).(9)
+The proof is in Appendix B.1.1. The expansion is local, so we use Eq. 9 as a tractable surrogate
+rather than as an exact identity or a bound. We therefore replace Pr θ in Eq. 6 by fPrθ.
+Instead of using hi directly </blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Maximizing pass@k in Eq. 3 is the same as minimizing the probability that every kept rollout fails.
+Under the latent Gaussian model, and suppressing the conditioning on H, the failure probability of
+a setSof kept rollouts is
+L(S) = Pr
+
+Ci =−1∀i∈S
+
+=E f∼N(0,I d)
+hY
+i∈S
+Φ
+
+−(qi +h ⊤i f) i,(10)
+and we seek the set of k rollouts that minimizes it. Since L(S) has no closed form, we approximate
+it with Theorem 1.
+Corollary 1(Selection surrogate).For a set S⊆ [N ] := {1, . . . , N}, let λi = ϕ(qi)/Φ(−qi),
+κi = λi(λi −q i),Σ S = Pi∈S κi hih⊤i and bS = Pi∈S λi hi. Applying Theorem 1 to the rollouts in S
+withc i =−1for everyi∈Sgives a surrogate eL(S)ofL(S)with
+log eL(S) = X
+i∈S
+log Φ(−qi)
+| {z }
+Rollout Quality
++
+
+− 12 log det(Id + ΣS) + 12 b⊤S (Id + ΣS)−1bS
+| {z }
+Rollouts Correlation
+.(11)
+6
+The proof is in Appendix B.1.2. We therefore minimize log eL(S) over |S| = k. Each term of
+Eq. 11 </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>has a direct interpretation. The first term favors large qi, because the baseline failure factor
+Φ(−qi) decreases with qi. The negative log-determinant rewards a collection of hi&#x27;s that covers
+several directions instead of repeatedly selecting the same direction. The last term is nonnegative
+and penalizes sets whose weighted vectors λihi add up in the same direction, which the determinant
+alone cannot detect since it treats hi and −hi identically. For example, two rollouts of the same
+quality fail together more often with h2 = h1 than with h2 = −h1, yet both cases give the same Σ S
+and hence the same determinant, whileb S is 2λ1h1 in the first case and 0 in the second.
+However, minimizing log eL(S) exactly is hard.
+Proposition 1(Hardness of exact selection).Minimizing log eL(S)over all S⊆ [N ]with |S| = k is
+NP-hard.
+The proof is in Appendix B.3, by a reduction from the maximum </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>independent set problem.
+When the objective is monotone and submodular, however, a greedy optimizer that adds one
+rollout at a time is guaranteed to achieve at least a (1 −e −1) fraction of the optimal value [ 32].
+The exact pass probability P (S) := 1 −L (S) is known to be monotone and submodular [ 46]. An
+approximation of a submodular function, though, is not necessarily submodular, so we prove that
+its surrogate eP (S) := 1 − eL(S) is also monotone and submodular, and hence the greedy optimizer
+and its approximation guarantee apply to our problem.
+Theorem 2(Greedy guarantee). eP is normalized ( eP (∅) = 0), monotone ( eP (A) ≤ eP (B)
+wheneverA⊆B), and submodular, that is, for allA⊆B⊆[N]andj /∈B,
+eP(A∪ {j})− eP(A)≥ eP(B∪ {j})− eP(B).(12)
+Consequently, the set Sgreedyk obtained by adding, k times, the candidate that most increases eP
+satisfies
+eP(S greedyk )≥(1−e −1) max|S|≤k </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>eP(S).(13)
+The proof is in Appendix B.2.
+Greedy optimization.The greedy optimizer starts from the empty set and, at each step, adds
+the candidate j /∈Swith the smallest change ∆ j(S) = log eL(S∪ {j}) −log eL(S). Since adding a
+candidate changes Σ S by a rank-one matrix, this change has a closed form that can be updated
+cheaply without rebuilding the determinant and the inverse (Appendix A.2). With these rank-one
+updates, the greedy optimizer costs O
+
+k(N d+ d2) time and O(N d+ d2) memory. By comparison,
+a naive implementation that rebuilds and factorizes Id + ΣS∪{j} for every candidate costs O(d3) per
+candidate, that is,O(kN d3) time, with the sameO(N d+d 2) memory.</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Models.We evaluate on eight open-weight reasoning models in two size tiers. The small tier is
+Qwen3-0.6B, Qwen3-1.7B [49], OpenMath-Nemotron-1.5B [ 31] and DeepSeek-R1-Distill-Qwen-1.5B
+[15], and the large tier is Qwen3-8B, OpenMath-Nemotron-7B, DeepSeek-R1-Distill-Qwen-7B and
+Skywork-OR1-Math-7B [16]. Every model generates its rollouts with temperature 0 .8, top-p of 0.95,
+and a full token budget ofB= 32,768 tokens.
+Datasets.We pool problems from several benchmark sources rather than a single one, since a
+pruning policy has to be trained on part of the problems and evaluated on the rest, and no single
+competition benchmark is large enough for both. The two model tiers are evaluated on different
+benchmark substrates, chosen so that neither tier is saturated. Both tiers use AIME 2024, 2025
+and 2026 and HMMT 2024, 2025 and 2026 [ 2], together with RIMO-N [ 9]. The small tier </blockquote></details></li><li><strong>Contribution clarity — pages 8–9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>adds
+BeyondAIME [4], OlymMATH (Easy) [ 37] and Omni-MATH levels 7 and 8 [ 14], while the large
+tier replaces these by AMO-Bench [ 27], OlymMATH (Hard) and Omni-MATH levels 8 and 9. This
+8
+1 2 4 8 16
+-1
+0
+1
+2
+Gain over Random (pts)
+Qwen3-0.6B
+1 2 4 8 16
+-1
+0
+1
+2
+Qwen3-1.7B
+1 2 4 8 16
+-1
+0
+1
+OpenMath-Nemotron-1.5B
+1 2 4 8 16
+0
+2
+DeepSeek-R1-Distill-Qwen-1.5B
+1 2 4 8 16
+k
+0
+2Gain over Random (pts)
+Qwen3-8B
+1 2 4 8 16
+k
+0
+2
+4
+OpenMath-Nemotron-7B
+1 2 4 8 16
+k
+-2
+0
+2
+DeepSeek-R1-Distill-Qwen-7B
+1 2 4 8 16
+k
+0
+2
+Skywork-OR1-Math-7B
+Random (Pass@k) Linear Probe RepExp PKTP (ours)
+Figure 3:Gain in pass@k over random pruning.For every model, the pooled pass@k of each
+pruning policy minus that of Random (Pass@ k), in percentage points, as a function of the number
+k of rollouts kept, with a band of one standard error of the repetition-by-repetition difference. The
+absolute numbers are in Table 1 </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>and the per-benchmark breakdown in Appendix D.
+gives around 600 problems per model. For each model we then remove the problems on which it
+generates all correct or all wrong solutions in 128 trials.
+V erification.A completed rollout counts as correct when its final answer matches the reference
+answer of the problem. We take that answer from the \boxed{} expression of the rollout and ask a
+Qwen3-32B judge [49] whether it is equivalent to the reference answer. We use a judge rather than a
+symbolic checker such as math-verify [24], because benchmarks like AMO-Bench have descriptive
+answers that a symbolic checker cannot handle.
+Evaluation.Only a few hundred problems are available for each model, so a single split into
+training and test problems would leave too few on either side, and we evaluate with cross-validation
+instead. For each model we partition its problems into eight folds, with </blockquote></details></li><li><strong>Contribution clarity — pages 9–10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>each benchmark spread
+evenly across the folds. Each fold serves once as the test set while the learned components are
+trained on the other seven, so every problem is scored exactly once by a model that was not trained
+on it. One such pass over all eight folds forms a repetition. Because the outcome of a repetition
+depends on how the problems happen to be divided, we run 20 repetitions, each with a new random
+partition obtained by shuffling the problems of every benchmark before assigning them to folds, and
+with fresh random seeds for training. Every reported number is the average over the 20 repetitions,
+and its standard error is computed across them. For RepExp we set the regularizer to τ = 1. For all
+methods, the representationh i of a partial rollout is the EMA of its hidden states with rate 10 −3.
+9
+.
+.
+PC1
+PC2
+Correct Wrong Linear Probe Random
+Figure 4:Linear Probe keeps a cluster </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Figure 3 reports our main setting, in which each method selects k∈ {1, 2, 4, 8, 16} of the N = 128
+rollouts of a problem from their prefixes, and we set the cutoff threshold to T = 4000 tokens. For
+every model it shows the pass@k of each pruning policy minus that of Random (Pass@ k), pooled
+over all test problems. Random keeps k rollouts chosen uniformly at random, which is equivalent to
+sampling k rollouts without any pruning, so it is the natural reference point. The absolute numbers
+are given in Table 1 and the breakdown by benchmark in Appendix D.
+As evident in Fig. 3, the Linear Probe performs strongly at k = 1, but as k increases it gets
+closer and closer to Random, as in the Qwen models, and in some cases it even becomes worse
+than Random at large k. This can be attributed to a bias towards a cluster of rollouts that the
+model predicts to be correct but that may not be, in the </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>wrong,
+while 4 random picks include 1 correct one.
+Finally, Fig. 3 shows that PKTP outperforms both the Linear Probe and RepExp, and its
+advantage is clearest at moderate k, where each baseline suffers from its own bias. On DeepSeek-R1-
+Distill-Qwen-1.5B at k = 4, for example, PKTP is 3 .0 points above the Linear Probe and 3 .2 points
+above RepExp. On Qwen3-0.6B it leads both baselines by more than 2 points at every k≥ 2, and
+on DeepSeek-R1-Distill-Qwen-7B it is 3 .3 points above the Linear Probe at k = 4. Unlike the two
+baselines, PKTP also stays above Random on every model for k≥ 2, since it keeps the correctness
+signal of the probe while spreading the kept rollouts over outcomes that are unlikely to fail together.
+At large k, however, the performance of PKTP and RepExp gets closer. We believe this is due to
+the weak correctness signal in the embeddings of the partial rollouts, which </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>raises the question of
+how a quality embedding can be obtained from a partial rollout, and whether this is possible at all.
+Results for the other pool sizes, N∈ {32, 48, 64, 80, 96, 112} with the same cutoff T = 4000, are
+given in Appendix E.</blockquote></details></li><li><strong>Contribution clarity — pages 11–12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>An important aspect of pruning is the cutoff threshold T , and how the algorithm behaves as
+the cutoff grows. Figure 6 varies T on Qwen3-1.7B and DeepSeek-R1-Distill-Qwen-7B. For every
+T≥ 4000, PKTP outperforms all other methods on both models. An interesting observation is
+that a later cutoff in general improves the performance of PKTP. On Qwen3-1.7B its pass@4 rises
+from 63.5% at T = 2000 to 65 .9% at T = 8000, and on DeepSeek-R1-Distill-Qwen-7B from 57 .4%
+to 61.7%. Intuitively, the more tokens are generated, the more is revealed about the quality of a
+11
+2k 4k 6k 8k
+Cutoff T
+62
+63
+64
+65
+66Pass@4 (%)
+Qwen3-1.7B
+2k 4k 6k 8k
+Cutoff T
+56
+58
+60
+62
+DeepSeek-R1-Distill-Qwen-7B
+Random Linear Probe RepExp PKTP (ours)
+Figure 6:A later cutoff improves PKTP.Pass@4 on Qwen3-1.7B and DeepSeek-R1-Distill-
+Qwen-7B as the cutoff T grows from 2000 to 8000 tokens, with N = 128. PKTP is the best </blockquote></details></li><li><strong>Contribution clarity — pages 12–13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Another important aspect of pruning is the size N of the pool the k rollouts are chosen from.
+Figure 7 varies N on Qwen3-1.7B and DeepSeek-R1-Distill-Qwen-7B. PKTP outperforms all other
+methods for every N on Qwen3-1.7B, and on DeepSeek-R1-Distill-Qwen-7B once the pool reaches
+12
+N = 80. A larger pool offers more candidates to choose from, and on Qwen3-1.7B both baselines
+benefit from it, with RepExp rising from 62 .9% at N = 32 to 63.9% at N = 128 as the pool becomes
+more diverse and the Linear Probe from 62 .1% to 63 .1%. Interestingly, however, the same does not
+hold on DeepSeek-R1-Distill-Qwen-7B, where the Linear Probe falls from 58 .1% to 56 .4% and stays
+below Random for every N , and RepExp falls from 59 .5% at N = 48 to 58 .6%, while PKTP rises
+from 58.8% to 59.7%. One reason can be that a larger pool also contains more outliers, which raises
+the chance that extreme cases like </blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We introduced PKTP, a pruning framework that chooses which partial rollouts to keep by directly
+optimizing pass@k. PKTP learns the joint distribution of the rollouts&#x27; outcomes with a latent
+Gaussian model, approximates the resulting likelihood in closed form, and selects the kept set
+greedily, with an approximation guarantee on the surrogate objective. Across eight reasoning models,
+it outperforms both quality-based and diversity-based pruning, and the gains are largest at moderate
+k, where each of these baselines suffers from its own bias. Since PKTP can be combined with any
+representation of partial rollouts, representations that better capture the correctness of a rollout
+would directly strengthen it, and developing them is a natural direction for future work.</blockquote></details></li><li><strong>Contribution clarity — page 39</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>times. Each entry
+is the average pass@k over the repetitions, in percent, and the value in parentheses is its standard
+error over those repetitions.
+Table 1: Pass@k(%), pooled over problems.
+Qwen3-0.6B
+@1 @2 @4 @8 @16
+Random (Pass@k) 24.0(0.00)34.4(0.00)45.4(0.00)56.5(0.00)67.6(0.00)
+Linear Probe 24.9(0.27)33.8(0.25)44.3(0.21)56.2(0.30)67.1(0.27)
+RepExp 23.9(0.12)33.5(0.10)45.0(0.08)55.9(0.08)67.0(0.06)
+PKTP 25.6(0.29)36.3(0.22)47.2(0.29)58.4(0.31)69.3(0.28)
+Qwen3-1.7B
+@1 @2 @4 @8 @16
+Random (Pass@k) 39.5(0.00)51.5(0.00)62.6(0.00)72.5(0.00)81.0(0.00)
+Linear Probe 40.7(0.28)52.0(0.24)63.1(0.27)72.5(0.18)79.9(0.20)
+RepExp 39.6(0.08)51.6(0.08)63.9(0.07)74.6(0.04)82.2(0.03)
+PKTP 39.3(0.35)52.7(0.29)64.4(0.24)73.8(0.23)81.7(0.21)
+OpenMath-Nemotron-1.5B
+@1 @2 @4 @8 @16
+Random (Pass@k) 47.1(0.00)59.3(0.00)69.3(0.00)77.3(0.00)83.9(0.00)
+Linear Probe </blockquote></details></li><li><strong>Contribution clarity — page 39</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>48.2(0.26)59.8(0.23)69.4(0.26)77.6(0.18)84.0(0.16)
+RepExp 47.3(0.06)57.9(0.07)68.9(0.05)76.8(0.05)84.7(0.03)
+PKTP 48.1(0.32)59.4(0.28)69.4(0.20)78.3(0.19)85.2(0.17)
+DeepSeek-R1-Distill-Qwen-1.5B
+@1 @2 @4 @8 @16
+Random (Pass@k) 27.4(0.00)38.4(0.00)49.5(0.00)60.2(0.00)70.3(0.00)
+Linear Probe 30.1(0.22)39.8(0.21)49.9(0.20)59.4(0.22)69.7(0.24)
+RepExp 27.3(0.08)38.5(0.07)49.8(0.04)60.6(0.06)72.6(0.03)
+PKTP 30.3(0.28)41.4(0.18)52.9(0.28)62.5(0.21)71.7(0.23)
+Qwen3-8B
+@1 @2 @4 @8 @16
+Random (Pass@k) 46.9(0.00)58.0(0.00)67.2(0.00)75.2(0.00)82.3(0.00)
+Linear Probe 49.2(0.35)59.2(0.28)67.4(0.23)74.4(0.20)81.2(0.19)
+RepExp 46.9(0.09)57.4(0.06)68.1(0.07)75.9(0.04)83.0(0.04)
+PKTP 47.3(0.23)58.7(0.33)68.6(0.29)76.0(0.22)83.0(0.26)
+OpenMath-Nemotron-7B
+@1 @2 @4 @8 @16
+Random (Pass@k) 44.0(0.00)55.5(0.00)66.0(0.00)75.2(0.00)83.1(0.00)
+Linear Probe </blockquote></details></li></ul>
+      </details>
+      <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
+    </section>
+          <section class="detail-panel wide structured-card-panel">
+            <p class="section-kicker">Structured research card</p>
+            <dl class="detail-metadata structured-card-fields">
+            <div>
+              <dt>Research categories</dt>
+              <dd>LLM training and reasoning</dd>
+              <dd class="structured-provenance">Provenance: topic classifier</dd>
+            </div>
+
+            <div>
+              <dt>Research relevance</dt>
+              <dd>Research topics: LLM training and reasoning</dd>
+              <dd class="structured-provenance">Confidence: medium · Provenance: rule</dd>
+            </div>
+
+            <div>
+              <dt>Limitations / uncertainty</dt>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
+              <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
+            </div>
+            </dl>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Review metadata</p>
+            <ul>
+              <li>Decision: Highly relevant</li>
+              <li>Internal screening score: 96/100</li>
+              <li>Screening category: LLM training and reasoning</li>
+              <li>Tags: LLM training and reasoning</li>
+            </ul>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Provenance</p>
+            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-10-22</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-10-25 10:08:57</li><li>Last seen by Paper Scout: 2026-10-25 10:08:57</li></ul>
+            <ul><li>arXiv: 2610.31667</li><li>arXiv IDs: 2610.31667</li></ul>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Exports</p>
+            <p><a href="direct-pass-k-optimization-for-thought-pruning-balancing-quality-and-diversity-in-te-091e7bc4.json">Download paper JSON</a></p>
+            <details class="paper-more">
+              <summary>Citation text</summary>
+              <p>Direct Pass@$k$ Optimization for Thought Pruning: Balancing Quality and Diversity in Test-Time Reasoning. Mahdi Salmani, Adel Javanmard, Devansh Gupta, Meisam Razaviyayn. 2026-10-22. https://arxiv.org/abs/2610.31667v1</p>
+            </details>
+          </section>
+        </section>
+
+  </main>
+</body>
+</html>

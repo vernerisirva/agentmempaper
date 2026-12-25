@@ -85,6 +85,8 @@ class LaneTests(unittest.TestCase):
     def test_the_larger_share_cannot_be_spent_after_30_december(self):
         self.moment = MORNING.replace(day=30, hour=23, minute=30)
         ledger = lane.InterestLedger(self.path, lane.open_run(self.path))
+        for day in (30, 31):   # The hold counts on both days, so it is no larger than the smaller share.
+            self.assertEqual(self.used(date(2026, 12, day)), lane.FEED)
         self.moment = MORNING.replace(day=31, hour=0, minute=1)
         with self.assertRaisesRegex(CostCeilingExceeded, "interest_run_expired"):
             ledger.reserve("a", request())

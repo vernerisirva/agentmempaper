@@ -133,11 +133,12 @@ def open_run(path, *, reasons=None, leave=0):
             return refuse("interest_run_active")
         if db.execute("SELECT 1 FROM operational_provider_calls WHERE provider=? AND basis='disputed'", (PROVIDER,)).fetchone():
             return refuse("google_bill_disputed")
-        hold = headroom(db, day) - leave
+        expires = moment + LIFETIME
+        # A hold that could cross midnight counts on both days, so it has to fit into both.
+        hold = min(headroom(db, d) for d in {day, date.fromisoformat(_last_day(expires))}) - leave
         if hold < MINIMUM:
             return refuse("interest_share_unavailable")
         owner = uuid4().hex
-        expires = moment + LIFETIME
         db.execute("INSERT INTO interest_runs_v1 VALUES(?,?,?,?,NULL,NULL)",
                    (owner, str(day), moment.isoformat(), expires.isoformat()))
         db.execute("INSERT INTO operational_provider_calls VALUES(?,?,?,?,?,?,0,?,?,?,'reserved')",

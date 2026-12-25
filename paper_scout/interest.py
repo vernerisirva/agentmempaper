@@ -527,7 +527,7 @@ def parse_text(text):
     if set(value) != set(keys) or not all(isinstance(value[k], str) for k in keys):
         raise ValueError("malformed explanation")
     value = {k: " ".join(clean(value[k]).split()) for k in keys}
-    nothing = re.fullmatch(r"\W*(?:none|n/?a|no condition|not applicable)(?: stated| given| reported)?\W*", value["condition"], re.I)
+    nothing = re.fullmatch(r"\W*(?:none|n/?a|no condition|not applicable)(?: stated| given| reported| in the abstract)?\W*", value["condition"], re.I)
     return value | dict(condition="" if nothing else value["condition"])
 
 
@@ -555,10 +555,13 @@ def refused(step, answer, text, problems):
 
 
 def repeated(text, words):
-    """The statements that use words a check rejected, wherever those words stood at the time."""
-    words = set(map(plain, words))
-    whole = [(k, text[k]) for k in STATEMENTS if text.get(k)]
-    return {k for k, said in spoken(text) + whole if plain(said) in words}
+    """The statements that use words a check rejected, wherever those words stood at the time.
+
+    A piece of fewer than five words is no sentence of its own, but the end of one with "vs." or "et al." in it."""
+    bare = lambda said: plain(said).strip(" .!?")
+    words = set(map(bare, words))
+    return {k for k in STATEMENTS if text.get(k) and (bare(text[k]) in words or any(
+        bare(s) in words for s in re.split(r"(?<=[.!?])\s+", text[k]) if len(s.split()) > 4))}
 
 
 def remainder(attempts):

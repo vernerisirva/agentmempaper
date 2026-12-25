@@ -164,6 +164,18 @@ class ExplanationTests(unittest.TestCase):
         # Nothing is said about a source that cannot be found.
         self.assertNotIn("part of the abstract", I.check_request(paper, text | dict(what_quote=""))[0]["messages"][1]["content"])
 
+    def test_rejected_words_are_recognised_wherever_they_stand(self):
+        words = ["Replay improves success by 12% everywhere."]
+        for text, found in ((dict(what="Agents learn. Replay improves success by 12% everywhere."), {"what"}),
+                            (dict(concern="Replay improves success by 12% everywhere. It was small."), {"concern"}),
+                            (dict(condition="replay  improves success by 12% everywhere"), {"condition"}),
+                            (dict(what="Replay improves success by 12% everywhere. 40 tasks were used."), {"what"}),
+                            (dict(what="Replay improves success by 12% in one test."), set())):
+            with self.subTest(text):
+                self.assertEqual(I.repeated(text, words), found)
+        # The end of a sentence that was cut at an abbreviation does not reject its repair.
+        self.assertEqual(I.repeated(dict(what="Replay helps in one test vs. GPT agents."), ["GPT agents."]), set())
+
     def test_a_paper_can_have_no_condition(self):
         for said, kept in (("none", ""), ("None.", ""), ("None stated.", ""), ("N/A", ""), ("None of the models was large.", "None of the models was large."), ("Only English text was tested.", "Only English text was tested.")):
             text = I.parse_text(json.dumps(GOOD | dict(condition=said)))

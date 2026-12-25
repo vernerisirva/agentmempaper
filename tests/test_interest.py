@@ -103,6 +103,19 @@ class ExplanationTests(unittest.TestCase):
             with self.subTest(change):
                 self.assertIn(fragment, " ".join(self.problems(**change)))
 
+    def test_an_abbreviation_keeps_the_meaning_the_abstract_gives_it(self):
+        source = "RHAE rises to 80.1. We use a mixture-of-experts (MoE) model and the retrieval score (RS)."
+        for text, wrong in (("It raised relative horizon-adjusted exploration (RHAE) to 80.1.", True),
+                            ("It raised RHAE (relative horizon-adjusted exploration) to 80.1.", True),
+                            ("It raised RHAE to 80.1.", False), ("RHAE (six agents) rose to 80.1.", False),
+                            ("A mixture of experts (MoE) helps.", False), ("Two MoEs (mixtures of experts) help.", True),
+                            ("Tested on three model families (RHAE rose).", False), ("Our metric (RHAE) rises.", False)):
+            with self.subTest(text):
+                self.assertEqual(bool(I.spelled_out(text, source)), wrong)
+        text = dict.fromkeys(I.STATEMENTS, "It raised RHAE.") | dict(why="It raised relative horizon-adjusted exploration (RHAE).")
+        self.assertEqual(I.mechanical(text, TITLE, source, quotes=False),
+                         ["why explains RHAE as relative horizon adjusted exploration, which the abstract does not"])
+
     def test_a_quote_survives_latex_and_line_numbers_but_not_a_changed_word_or_number(self):
         source = "We find $N^* \\propto C^{0.70}$ here. Growth is invari-009 ant from012 7.0% to 95.3%."
         for quote, same in (("We find N* proportional to C^0.70", True), ("Growth is invariant from 7.0% to 95.3%", True),

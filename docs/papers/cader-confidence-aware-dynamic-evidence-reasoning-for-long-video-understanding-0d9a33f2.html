@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>CADER: Confidence-Aware Dynamic Evidence Reasoning for Long-Video Understanding</h1>
           <p class="hero-copy">Jinlong Yang, Wenhao Zhang, Kuanwei Lin, Sijie Cheng</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,528 @@
             <p>Long-video understanding increasingly relies on large vision-language models and tool-augmented reasoning, but most systems apply the same inference procedure to every example regardless of difficulty. This uniform strategy invokes unnecessary tool-assisted processing for easy questions and provides limited control...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The paper presents an effective, fully described inference-time routing framework with reproducible parameters and rigorous empirical corroboration across multiple established long-video benchmarks.</p>
+      <p>The work notes diminishing accuracy gains when reflection reaches maximum search budget depth and observes smaller relative improvements on tasks dominated by global semantic understanding.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-25T05:58:56.379258+00:00.</p>
+        <p>Coverage: 53095 of 53095 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Long-videounderstandingincreasinglyreliesonlargevision-
+languagemodelsandtool-augmentedreasoning,butmostsys-
+tems apply the same inference procedure to every example
+regardless of difficulty. This uniform strategy invokes unnec-
+essarytool-assistedprocessingforeasyquestionsandprovides
+limited control when difficult questions require fine-grained
+temporal evidence. We propose CADER (Confidence-Aware
+DynamicEvidenceReasoning),atraining-freeframeworkfor
+adaptiveandreliablelong-videoreasoning.CADERfirstper-
+forms global reasoning over uniformly sampled frames and
+estimates answer confidence with a logit-margin signal, al-
+lowing high-confidence examples to exit early. For uncertain
+examples, CADER activates a second-stage tool-augmented
+loop that combines temporal cropping, lightweight semantic
+verification, and Relevance-Guided Resampling to progres-
+sively localize question-relevant </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>In-
+steadofrelyingonretrainedagenticpolicies,CADERintro-
+duces inference-time adaptive control to selectively allocate
+computation. In Stage 1, the model performs global reason-
+ing over uniformly sampled frames and estimates predic-
+tion confidence via the logit margin, enabling early exit for
+high-confidence samples without tool invocation. For low-
+confidence cases, Stage 2 activates a tool-augmented rea-
+soning pipeline that integrates temporal grounding, iterative
+video cropping, lightweight VLM-based semantic verifica-
+tion, and Relevance-Guided Resampling (RGR). RGR dy-
+namically adjusts frame density by down-sampling verified
+low-relevance regions while preserving base-rate coverage
+of unexplored segments. Together, these components form a
+closed-loop refinement process that progressively identifies
+task-relevant temporal evidence while avoiding redundant
+tool use and error </blockquote></details></li><li><strong>Contribution clarity — pages 3–4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>video
+V,questionQ,andcandidateoptions{O i}Ni=1,weemploya
+large-scaleVLM(Qwen3-VL-8B-Instruct(Baietal.2025a))
+to perform holistic reasoning overN1 frames. The model
+produces logits{z i}for each candidate option, which we
+normalize via temperature-scaled softmax:
+Pi = exp(zi/T)∑︁N
+j=1 exp(zj/T)
+,(2)
+whereT=2.0isanempiricallychosenvaluethatsoftensthe
+probabilitydistributionwithoutover-flatteningit,improving
+the stability of margin-based confidence estimation across
+benchmarks with varying numbers of candidate options. We
+define thelogit marginMas:
+M=P top1 −P top2,(3)
+whereP top1 andP top2 are the highest and second-highest
+probabilities, respectively. A large margin indicates that the
+model strongly favors one option over all others, which we
+interpretashighpredictionconfidence.IfM≥τ(τ=0.97),
+the system directly outputs the top-1 predictionA1 (early
+exit). Otherwise, the sample is routed </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>to Stage 2. The relia-
+bility ofMas a routing signal is examined in the adaptive
+routing analysis. In all reported experiments, the option log-
+itsusedforanswerselectionalsodefinetheroutingscore,so
+confidenceestimationrequiresnoadditionalmodelcall.This
+ties routing to the model&#x27;s own answer preference without a
+separately trained controller.
+Stage 1 inference disables chain-of-thought reasoning
+(enable_thinking=False) and produces a direct
+single-token prediction, minimizing latency while preserv-
+ing logit scores for confidence estimation. Deliberate chain-
+of-thought reasoning is reserved for uncertain samples in
+Stage 2.
+Stage 2: Tool-assisted Fine-grained Reasoning
+Samples that fail the Stage 1 confidence check are routed to
+Stage 2, which performs targeted temporal search through
+four sequential components: temporal segment proposal,
+local evidence verification, reflection-based </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>search with
+relevance-guided resampling, and final local reasoning.
+TemporalSegmentProposalThemainVLMisprompted
+to identify a candidate time interval[ts, te]likely to contain
+the key visual evidence for answeringQ. We further intro-
+duce aBreadth-Aware Fallback: if the proposed window
+exceeds1200s or spans more than20%of the video, the
+questionistreatedasgloballydependentandthesystemfalls
+back toA1. For valid proposals,crop_videoextracts the
+segment, enforcing a minimum duration of10s by symmet-
+rically expanding shorter windows around their midpoint.
+LocalEvidenceVerificationTovalidatewhetherthepro-
+posed segment contains the required visual evidence, we
+employ alightweight VLM(Qwen3-VL-4B-Instruct (Bai
+etal.2025a))asadedicatedsemanticverifier.Wefirstapply
+Budget-Aware Dense Samplingto maximize information
+density within the model&#x27;s context window. For a cropped
+segmentofdurationD crop </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>=t e −t s,framesaresampledat:
+r2 = clip
+(︃ Nbudget
+Dcrop
+, rmin, rmax
+)︃
+,(4)
+whereN budget=512,r min=1.0fps, andr max=8.0fps, en-
+suringshortsegmentsreceivehightemporalresolutionwhile
+longer crops remain within the token budget. Given the
+denselysampledframes,theverifieranswersabinaryYes/No
+question,andP yesisthetokenprobabilityassignedto&quot;Yes&quot;.
+IfP yes ≥δ(δ=0.60), the segment is accepted and passed
+to final reasoning. Otherwise, a reflection step is triggered.
+The verifier scores are also accumulated across iterations to
+guide resampling in the next stage.
+Reflection-basedTemporalSearchWhenasegmentisre-
+jected,thesystemfeedsallpreviouslyattemptedrangesback
+to the main VLM, enablingspatio-temporal exclusion: the
+modelproposesanew,non-overlappingintervalinformedby
+whereevidencehasnotbeenfound.Aftertheinitialproposal,
+the system performs at mostK=2reflection rounds, yield-
+ing at </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>mostK+1=3crop-and-verify cycles. If no relevant
+segmentisidentified,itreturnsthecachedStage1prediction
+A1 without an additional full-video reasoning pass.
+Relevance-Guided ResamplingAt each reflection itera-
+tion, uniform1.0fps sampling wastes context tokens on
+segments already verified as irrelevant.Relevance-Guided
+Resampling(RGR) instead adapts frame density according
+to accumulated verifier scores. This frame-density-encoded
+feedbackcarriessearchhistoryimplicitlythroughtheresam-
+pled visual input.
+Specifically, after verifying interval[t(k)s , t(k)e ]at iteration
+k, we record a scored segmentS (k) ={t (k)s , t(k)e , f(k)},
+where:
+f (k) = min(︁1.0, P(k)yes +f min)︁,(5)
+withf min=0.4fps ensuring non-zero coverage even for
+highly irrelevant segments.
+Overlapping segments across iterations are merged into a
+non-overlappingper-segment fps mapPby first collecting
+all unique temporal </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>breakpoints:
+B= sort
+(︂⋃︂
+k
+{t(k)s , t(k)e })︂,(6)
+andassigningtoeachsub-interval[b i, bi+1]theframerateof
+the most recent scored segment covering it:
+f[bi,bi+1] =f (k∗),
+k∗ = arg max
+k
+{︁
+k|t (k)s ≤b i ∧t (k)e ≥b i+1}︁. (7)
+Adjacent sub-intervals with identical frame rates are further
+merged to reduce fragmentation.
+The effective frame count for each sub-interval is:
+ni =⌊∆ i ×f i⌋,∆ i =b i+1 −b i,(8)
+and the total frame count for the reflection prompt is:
+Nreflect =
+∑︂
+[bi,bi+1]∈P
+⌊∆i ×f i⌋+⌊D unexplored ×r 1⌋,(9)
+whereD unexplored is the total duration not yet covered by
+anyscoredsegment.Exploredregionsareresampledattheir
+adjusted ratef i ≤r 1, while uncovered regions retain the
+baserater 1=1.0fps.Thisallocationreducesredundantcon-
+text consumption by down-sampling verified low-relevance
+regions while keeping unexplored regions at the base rate.
+The RGR procedure is illustrated in </blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Figure 3, with complete
+pseudocode provided in the supplementary material.
+Final Local ReasoningOnce a relevant segment[t ∗s, t∗e]
+is accepted by the verifier, the main VLM performs final
+inference on its densely sampled frames (at rater2, up to
+8.0fps). Concentrating attention on a compact, high-fidelity
+clip mitigates evidence dilution and distraction from irrele-
+vant frames. The final answerAis extracted via structured
+parsing with a single-letter fallback.
+A:Pyes=0.2
+B:Pyes=0.4
+A:Pyes=0.2
+B:Pyes=0.4
+t1 t2 t3 t4t0 t5
+t1 t2t0 t4
+Uniform Sampling (1 fps)
+A:Pyes=0.2
+B:Pyes=0.4
+A:Pyes=0.2
+B:Pyes=0.4
+t1 t2 t3 t4t0 t5
+t1 t2t0 t4
+fps=1
+fps=1
+0.6
+0.6
+0.8 1
+0.81
+1
+fps
+fps
+Relevance-Guided Resampling (RGR)
+Figure 3: Comparison between uniform sampling and RGR.
+Uniform sampling allocates equal frame density across the
+video, wasting tokens on already-explored irrelevant seg-
+ments. RGR </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>dynamically down-samples low-relevance ex-
+plored regions while preserving base-rate coverage of unex-
+plored areas, thereby encoding search history in the visual
+signal.
+Training-Free Scaling with Backbone
+Improvements
+While recent agentic MLLMs typically rely on tool-
+augmented SFT to achieve strong performance (Zhang et al.
+2025b), CADER requires no such supervision and naturally
+benefits from improvements to the underlying backbone. To
+validate this, we construct a controlled backbone,Qwen3-
+VL-SFT, by fine-tuning Qwen3-VL-8B-Instruct for one
+epoch using LLaMA-Factory (Zheng et al. 2024) on a mix-
+ture oftool-freeCoT data: LongVideo-Reason CoT (Chen
+et al. 2025), Video-R1 CoT (Feng et al. 2025), and image-
+based CoT instructions (Yang et al. 2025b), all of which are
+sourced from LongVT(Yang et al. 2025b). No tool-use an-
+notations are included, ensuring that any performance </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Benchmarks.Weevaluateourframeworkonfivechalleng-
+inglong-videounderstandingbenchmarks:Video-MME(Fu
+et al. 2025a) (long subset),MLVU(Zhou et al. 2025),
+LongVideoBench(Wu et al. 2024),VideoEval-Pro(Ma
+et al. 2025) (MCQ protocol), andLVBench(Wang et al.
+2025c).Thesebenchmarksspandiversevideodurationsand
+question types, providing a comprehensive testbed for long-
+video QA evaluation.
+Implementation Details.Our framework usesQwen3-
+VL-8B-Instruct(Baietal.2025a)astheprimarymodeland
+Qwen3-VL-4B-Instruct(Baietal.2025a)asthelightweight
+verifier. Stage 1 samples frames atr1 = 1.0fps and follows
+the backbone&#x27;s internal visual-frame/token budget; overflow
+frames are uniformly subsampled to fit the model context.
+The confidence threshold isτ= 0.97, the verifier thresh-
+old isδ= 0.60, and the maximum reflection iterations are
+K= 2; these values are fixed across benchmarks.
+Stage 1 performs global </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>across
+fivebenchmarks.AsshowninTable1,CADERconsistently
+improvesoveritsQwen3-VL-8Bbackbone,withlargergains
+on benchmarks requiring precise temporal localization. On
+shorter or more semantically diverse benchmarks such as
+Video-MME, Stage 2 is triggered less frequently and gains
+are accordingly smaller. WithQwen3-VL-SFT, introduced
+in the training-free scaling section, CADER achieves fur-
+ther gains and reaches performance competitive with spe-
+cializedtool-augmentedframeworkssuchasLongVT(Yang
+et al. 2025b), showing that reasoning-oriented supervision
+and inference-time adaptive computation are complemen-
+tary.</blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We conduct ablation experiments on VideoMME(long)
+and LVBench to analyze the contribution of each compo-
+nent in CADER. These two benchmarks are selected be-
+cause they represent complementary evaluation regimes:
+VideoMME(long) covers a broad range of question types
+withaStage2triggerrateof59.9%,whileLVBenchfeatures
+a higher proportion of temporally localization-dependent
+questions and a higher Stage 2 trigger rate (78.6%), mak-
+ingitmoresensitivetothedesignchoicesinStage2.Results
+are reported in Table 2.
+Table 1: Comparison with state-of-the-art methods on long-video QA benchmarks.Bolddenotes the best result among open-
+source models of comparable size. * denotes results reproduced by us.
+Method Video-MME MLVU LongVideoBench LVBench VideoEval-Pro(Long,w/o sub) (M-Avg, Val) (Validation) (Overall) (MCQ)
+Open-source Models
+Video-LLaVA (Lin et al. 2024) 36.2 47.3 39.1 - 27.7
+LLaVA-OneVision </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(Li et al. 2024) 46.7 64.7 56.3 - -
+LLaVA-Video (Zhang et al. 2025c) 50.6 70.8 61.1 41.5 47.8
+InternVL2.5 (Chen et al. 2024) 51.1 67.6 62.7 45.2 48.5
+Flow4Agent (Liu et al. 2025b) 54.2 71.4 60.4 - -
+VideoLLaMA3 (Zhang et al. 2025a) 54.9 73.0 59.8 45.3 -
+TimeSearch-R (Pan et al. 2025a) 56.0 71.5 60.1 - -
+VideoChat-R1.5 (Yan et al. 2025) - 70.9 62.6 48.4 -
+LOVE-R1 (Fu et al. 2025b) - 67.4 60.1 48.2 -
+Video-Zoomer (Ding et al. 2026) 55.8 68.8 57.7 41.5 -
+TPO (LLaVA-Video) (Li et al. 2025) 55.4 71.1 60.3 - -
+LongVT (Yang et al. 2025b) - - - 41.3 -
+Qwen2.5-VL* (Bai et al. 2025b) 50.3 66.6 58.1 45.4 47.8
+Qwen3-VL* (Bai et al. 2025a) 59.3 75.2 64.0 46.9 52.1
+Training-free Methods
+DrVideo (Ma et al. 2024) 51.7 - - - -
+VideoAgent (Wang et al. 2024) 49.0 - - 29.3 -
+VideoTree (Wang et al. 2025d) 54.2 - - 28.8 -
+SeViCES (InternVL2.5) (Sheng et al. 2025) 55.2 72.1 61.7 46.7 -
+CADER (Qwen3-VL) 60.1 </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>75.9 65.7 50.1 54.0
+CADER (Qwen3-VL-SFT) 60.5 76.5 66.1 50.8 55.1
+Table 2: Ablation study on CADER. Each row disables one
+component while keeping the rest intact.✓/×denote en-
+abled/disabled; — denotes not applicable. Uniform Stage 2
+disables early exit and routes every sample to Stage 2.
+Variant S2 Ver. Ref. RGR VMME LVB
+Full✓ ✓ ✓ ✓60.1 50.1
+w/o Stage 2×— — — 59.3 46.9
+Uniform S2✓ ✓ ✓ ✓59.0 49.8
+w/o Verifier✓×✓ ✓56.3 43.5
+w/o Refl. (K=0)✓ ✓×— 58.9 48.6
+w/o RGR✓ ✓ ✓×59.5 48.5
+RemovingStage2leadstothelargestperformancedropon
+LVBench(−3.2points),confirmingthattool-assistedtempo-
+ral reasoning is the primary source of improvement for hard
+samples.However,uniformlyroutingeverysampletoStage2
+is also suboptimal, reducing accuracy from60.1to59.0
+on VideoMME(Long) and from50.1to49.8on LVBench.
+This shows that the gain is not obtained by simply </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>adding
+morecomputation,butbyselectivelyinvokingStage2when
+Stage 1 is uncertain. Disabling the verifier causes a larger
+drop despite Stage 2 remaining active, indicating that ac-
+ceptingeveryproposedsegmentwithoutrelevancechecking
+can feed the main model irrelevant visual content. Together,
+these results confirm that each component serves a distinct
+role:Stage2providestemporalfocus,theverifierensuresrel-
+evance,reflectionrecoversfromgroundingfailures,andRGR
+improvesresamplingunderamatchedreflectionbudget.Ad-
+ditional depth-wise analysis of the reflection mechanism is
+provided in the supplementary material.
+Stage-2 Trigger Rate Analysis
+Beyond accuracy, we report Stage 2 trigger rates to quantify
+selective tool invocation relative to a uniform pipeline that
+applies Stage 2 to every sample.
+As shown in Table 3, CADER skips Stage 2 on38.6%of
+all evaluated samples, corresponding to 2,788 out </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>of 7,227
+examples.Theseexamplesrequirenocropping,verifiercall,
+or reflection step. Trigger rates also vary by benchmark:
+MLVU exits at Stage 1 for more than half of its samples,
+while LVBench triggers Stage 2 more often, consistent with
+its stronger temporal localization demand. This adaptive be-
+haviorsupportsthecentralpremiseofCADER:computation
+shouldbeallocatedaccordingtosampledifficultyratherthan
+applied uniformly across all videos. Together with the Uni-
+form Stage 2 ablation, the trigger rates characterize both the
+coverageoftoolinvocationandtheaccuracyeffectofapply-
+ing temporal search selectively.
+High-Confidence Relevance Routing
+We examine whether high-confidence relevance routing on
+the initial Stage 2 proposal translates into downstream accu-
+racy gains. As shown in Figure 4, initial candidate segments
+assigned high relevance scores by the verifier (Pyes ≥0.9)
+yield positive </blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>net gains over the Stage 1 baseline across all
+five benchmarks. This pattern indicates that highly scored
+Table 3: Stage 1 early-exit rate across benchmarks. The
+Stage1exitcolumnreportsthefractionofsamplesthatavoid
+Stage 2 entirely.
+Benchmark Total S2 Trig. S1 Exit Acc.
+VideoMME-Long 900 59.9%40.1%60.1
+LVBench 1549 78.6%21.4%50.1
+MLVU 2160 45.4%54.6%75.9
+LongVideoBench 1329 58.2%41.8%65.7
+VideoEval-Pro 1289 72.0%28.0%54.0
+Total7227 61.4%38.6%–
+initial candidate segments are likely to provide useful ev-
+idence for local reasoning, supporting verifier-guided rel-
+evance routing before local inference. Net gain counts in-
+correct Stage 1 answers corrected by local inference minus
+initially correct answers overturned. Positive values there-
+fore measure the end-to-end utility of high-confidence rele-
+vance routing after local inference. The metric follows the
+complete path from the initial </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>proposal through final local
+reasoning, testing whether verifier-ranked evidence remains
+useful when consumed by the main VLM.
+LVBench
+(n=242)
+LongVideoBench
+(n=176)
+VideoEvalPro
+(n=233)
+MLVU
+(n=302)
+VideoMME-Long
+(n=72)
+0
+5
+10
+15
+20
+25
+30
+35
+40
+45Net Correct Predictions Gained
++38
++21
++28
++5
++3
+Figure 4: Net correct predictions gained by Stage 2 over the
+Stage1baselineforinitialcandidatesegmentsassignedhigh
+relevance scores by the verifier (Pyes ≥0.9). Sample counts
+are shown on the x-axis.
+Adaptive Routing via Confidence
+Confidence calibration.We evaluate whether the logit
+marginM(Eq. (3)) serves as a reliable routing signal. Ta-
+ble 4 reports the sample distribution across margin intervals
+onallfivebenchmarks,andFigure5showsthecorresponding
+Stage 1 accuracy trend.
+Accuracy increases monotonically with larger margins
+across all benchmarks, indicating thatMis a reliable con-
+fidence </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>signal. This trend supports using the margin for
+threshold-basedrouting;weuseτ= 0.97consistentlyacross
+benchmarks. High-margin samples exit early, while lower-
+margin samples are routed to Stage 2. Minor fluctuations
+arise from small bins, but the overall ordering remains sta-
+ble.
+Stage 2 improvement on low-confidence samples.Ta-
+ble 5 reports the gain of Stage 2 over the Stage 1 baseline
+Table 4: Sample counts per logit-margin interval across
+benchmarks. Accuracy trends are shown in Figure 5.
+Margin interval VMME-L LVBench MLVU LVBch VEP
+≥0.995263 224 921 417 262
+[0.99,0.995)34 32 90 51 26
+[0.97,0.99)64 75 169 89 73
+[0.90,0.97)100 120 213 139 108
+&lt;0.90439 1098 767 640 820
+&lt;0.90 0.90 0.97
+ 0.97 0.99
+ 0.99 0.995
+ 0.995
+Logit Margin Interval
+30
+40
+50
+60
+70
+80
+90
+100Accuracy (%)
+VideoMME-Long
+LVBench
+MLVU
+LongVideoBench
+VideoEval-Pro
+Figure 5: Stage-1 accuracy as a function of logit </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>margin
+across multiple benchmarks. The monotonically increasing
+trend confirms that the margin reliably reflects prediction
+confidence and justifies threshold-based routing.
+restricted to low-confidence samples (M &lt; τ).
+Table 5: Accuracy improvement of Stage 2 over Stage 1 on
+low-confidence samples (M &lt; τ).
+Margin Benchmark Stage-1 Final∆
+[0.90,0.97)
+LongVideoBench 66.2 70.5+4.3
+LVBench 51.7 54.2+2.5
+VideoMME(Long) 55.0 56.0+1.0
+&lt;0.90
+LongVideoBench 44.4 47.0+2.6
+LVBench 37.0 41.0+4.0
+VideoMME(Long) 40.3 40.6+0.2
+Stage 2 improves accuracy across both margin ranges and
+all benchmarks, with larger gains on harder samples where
+Stage 1 is least reliable. The smaller but positive gain on
+VideoMME(Long) suggests that confidence routing limits
+Stage2invocationwhileidentifyingsampleswhereevidence
+search is most likely to help.</blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>{1,2,3}
+denoteshowmanycrop-and-verifycycleswereexecutedbe-
+fore the verifier either accepted a segment (Pyes ≥δ) or
+exhausted the two-reflection budget (K=2), which permits
+at most three crop-and-verify cycles. Results are shown in
+Table 7.
+Depth 1 and depth 2 samples obtain substantial improve-
+ments over their Stage 1 baselines, with gains of+8.6and
++16.2points,respectively.Thestrongergainatdepth2shows
+that one reflection step can recover from initial temporal
+Table 7: Stage 2 accuracy vs. Stage 1 baseline on LVBench.
+Depth Samples Stage-1 Base Final Acc∆
+1 (0 reflections) 327 41.59% 50.15%+8.6
+2 (1 reflection) 111 35.14% 51.35%+16.2
+3 (2 reflections) 757 37.38% 37.91%+0.5
+grounding failures and redirect the search toward more rel-
+evant evidence. At depth 3, the aggregate gain is smaller
+because most samples reach the maximum search depth, ex-
+haust the reflection budget, and </blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>τ=0.97; early exit
+8:returnA 1
+9:end if
+10:Stage 2: Tool-assisted Fine-grained Reasoning
+11:S ←∅;tried←∅;F cur ←F 1;iter←0
+12:whileiter≤Kdo▷ K=2reflection rounds; at most
+K+1attempts
+13:[t s, te]←ProposeInterval(F cur, Q,tried)▷use
+F1 at iter= 0,Freflect thereafter
+14:ifIsTooBroad(t s, te, V)then
+15:returnA 1 ▷return cached Stage 1 prediction
+16:end if
+17:C←crop_video(V, t s, te)
+18:r 2 ←clip(512/(t e−ts),1.0,8.0)
+19:F 2 ←Sample(C, r2)
+20:P yes ←SmallVLM verifier(F2, Q)
+21:f (iter) ←min(1.0, P yes +f min)
+22:S ← S ∪ {(ts, te, f(iter))}
+23:ifP yes ≥δthen▷ δ=0.60; segment accepted
+24:A←MainVLM(F 2, Q)
+25:returnA
+26:end if
+27:tried←tried∪ {[t s, te]}
+28:ifiter =Kthen
+29:break▷reflection budget exhausted
+30:end if
+31:P ←RGR-Fuse(S)▷build per-segment fps map
+32:F reflect ←RGR-Sample(V,P, r 1=1.0)
+33:F cur ←F reflect ▷update context for next proposal
+34:iter←iter + 1
+35:end while
+36:returnA 1 </blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>▷return cached Stage 1 prediction; no extra
+VLM call
+Algorithm 2Relevance-Guided Resampling (RGR)
+Require:Scored segmentsS={(t (k)s , t(k)e , f(k))}, videoV
+with durationD, base fpsr1
+Ensure:Resampled frame sequenceF reflect
+//Step1:Collectbreakpointsandbuildnon-overlapping
+map
+1:B ←sort
+(︂⋃︁
+k{t(k)s , t(k)e })︂
+2:P ←∅
+3:fori= 0to|B| −2do
+4:b s ← B[i];be ← B[i+ 1]
+5:k ∗ ←arg max k{k|t (k)s ≤b s ∧t (k)e ≥b e}
+6:f [bs,be] ←f (k∗)
+7:P ← P ∪ {(bs, be, f[bs,be])}
+8:end for
+9:Merge adjacent entries inPwith equal fps
+// Step 2: Resample explored regions at reduced rates
+10:F reflect ←[ ]
+11:for(b s, be, fi)∈ Pdo
+12:n i ← ⌊(be −b s)×f i⌋
+13:F reflect.append(Sample(V[b s :b e], ni))
+14:end for
+// Step 3: Resample unexplored regions at base rate
+15:U ←[0, D]\ ⋃︁(bs,be,·)∈P [bs, be]
+16:for[u s, ue]∈ Udo
+17:F reflect.append(Sample(V[u s :u e], r1))
+18:end for
+19:SortF reflect by </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +594,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

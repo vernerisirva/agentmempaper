@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tools Inside-Out: Improving Post-Training of Large Language Models for Function Calling</title>
+  <meta name="description" content="Daily Paper Scout briefing for agentic memory, deep research agents, and memory mechanisms.">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <main class="page" id="main-content">
+
+        <header class="archive-hero paper-detail-hero">
+          <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
+          <h1>Tools Inside-Out: Improving Post-Training of Large Language Models for Function Calling</h1>
+          <p class="hero-copy">Kaisheng Liang</p>
+          <div class="paper-detail-actions">
+            <a class="paper-link" href="https://arxiv.org/abs/2612.35696v1">Open paper</a>
+            <a class="paper-detail-link" href="tools-inside-out-improving-post-training-of-large-language-models-for-function-calli-a06e1fca.json">Download paper JSON</a>
+          </div>
+        </header>
+        <section class="paper-detail-layout">
+          <section class="detail-panel">
+            <p class="section-kicker">Authors</p>
+            <p>Kaisheng Liang</p>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Publication/date metadata</p>
+            <dl class="detail-metadata">
+              <div><dt>Display date</dt><dd>Published 2026-12-21</dd></div>
+              <div><dt>Publication date</dt><dd>2026-12-21</dd></div>
+              <div><dt>Publication year</dt><dd>2026</dd></div>
+              <div><dt>Publication date source</dt><dd>arxiv</dd></div>
+              <div><dt>Publication date precision</dt><dd>day</dd></div>
+              <div><dt>Publication date confidence</dt><dd>high</dd></div>
+            </dl>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Sources</p>
+            <ul><li>arXiv</li><li>OpenAlex</li></ul>
+            <div class="secondary-links"><a href="https://arxiv.org/abs/2612.35696">arXiv</a><a href="https://openalex.org/W7254015997">OpenAlex</a></div>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Why included</p>
+            <p>Research topics: LLM training and reasoning, Reinforcement learning, Self-improving AI</p>
+          </section>
+
+          <section class="detail-panel wide">
+            <p class="section-kicker">Abstract / summary</p>
+            <p>Function calling is a core capability of large language model (LLM) agents, enabling them to interact with external tools. A key challenge is deciding whether any available tool can fulfill the user request, especially when a tool looks relevant but cannot fulfill it. We investigate post-training for direct function...</p>
+          </section>
+          <section class="detail-panel wide quality-detail-panel">
+      <h2>Passed AI screen</h2>
+      <p>The study offers a rigorous, well-controlled empirical evaluation of post-training paradigms for function calling with solid baseline comparisons (including DPO and GRPO), clear ablation studies, and documented error modes.</p>
+      <p>The authors document key limitations, including the restriction to single-turn function calling, increased live call over-refusal errors, and verbatim argument formatting biases induced by RFR filtering.</p>
+      <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
+      <details><summary>Quality evidence and provenance</summary>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-24T06:13:39.698097+00:00.</p>
+        <p>Coverage: 63307 of 63307 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Function calling is a core capability of large language model (LLM) agents, enabling them to interact
+with external tools. A key challenge is deciding whether any available tool can fulfill the user request,
+especially when a tool looks relevant but cannot fulfill it. We investigate post-training for direct
+function calling and find that supervised fine-tuning (SFT) substantially improves accuracy, with
+limited further gains from DPO or GRPO. After SFT, the model may still call a tool that looks
+relevant but cannot fulfill the request. We propose Tools Inside-Out (TIO), a two-stage post-training
+framework that selects examples from the existing training data through Reason-Filtered Replay
+and adds new refusal examples through Hard-Negative Refusals. To reinforce correct tool use, we
+prompt the model to reason through training requests, and we replay only the call outputs from </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>fulfill
+the request. The model usually makes no call when the tools are unrelated, but makes more erroneous calls when a tool
+appears applicable. This motivates adding refusal examples in which a relevant-looking tool cannot fulfill the request.
+Based on the above observations, we propose Tools Inside-Out (TIO), which first applies SFT to the original training
+set and then continues SFT on Reason-Filtered Replay (RFR) and Hard-Negative Refusals (HNR) examples (Figure 1a).
+To reinforce correct tool use, our RFR prompts the model to reason through existing training requests and collects only
+the call outputs from correct responses. The reasoning traces help us select examples and are not reused for the next
+stage of training. To reduce erroneous calls, our HNR keeps the request fixed, replaces the usable tool with a plausible
+look-alike that cannot fulfill it, and uses an empty call list </blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Reason-Filtered Replay (RFR) uses reasoning to select examples for continued SFT in the direct-call format (Figure 4(a)).
+Let D={(x i, y∗i )}Ni=1 denote the original training set, where xi is the prompt and y∗i is the reference call list. For each
+example, we append a reasoning instruction to the system prompt and draw K= 8 responses from the SFT checkpoint
+at a temperature of 1.0. The instruction specifies the format shown below, where j= 1, . . . , Kindexes the responses to
+promptx i in sampling order.
+&lt;reason&gt;r ij &lt;/reason&gt; &lt;tool&gt;c ij &lt;/tool&gt;
+5
+Here rij is the reasoning trace and cij is the predicted tool-call list, which is empty for a refusal. Section A.2 gives the
+exact instruction.
+For each prompt, we retain the first response in sampling order with a nonempty reasoning trace and a tool-call list
+that the ToolACE scorer marks as fully correct againsty∗i . Let match(c, y∗)∈ </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>{0,1}equal 1 if call counts, function
+names, and arguments match, and 0 otherwise. The scorer ignores call and argument order. Let Ji be the set of indices
+satisfying both conditions. Because j follows sampling order, minJ i is the first qualifying sample. The replay dataset is
+Ji =
+{︁
+j∈ {1, . . . , K} |rij ̸=∅,match(c ij, y∗i ) = 1}︁,
+DRFR =
+{︁
+(xi, ci,minJ i )|1≤i≤N, J i ̸=∅
+}︁
+. (2)
+Each replay example pairs the original prompt xi with the selected call list. The added instruction and the reasoning
+trace are discarded before continued fine-tuning.
+We construct a separate replay set from each SFT checkpoint. For Llama-3.2-3B with attention-only LoRA, RFR retains
+1,141 of the 2,500 training questions (Figure 4(a)). Among the excluded questions, 1,078 yield correct call lists only in
+responses with missing or empty reasoning traces. Table A.2 reports the number of retained examples by </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Hard-Negative Refusals (HNR) constructs refusal examples in which a relevant-looking tool cannot fulfill the request
+(Figure 4(b)). We select 250 Simple and 250 Multiple examples from the ToolACE training set and index these 500
+source examples by s= 1, . . . ,500. We use only these two categories because each reference answer contains a single
+call to one tool. For source example s, let qs be the request, Ts its original tool set, and t⋆s the tool used in the reference
+call. We replace the original tool set with four distinct tools and assign an empty call list ([]) as the target. The ordinary
+and hard-negative versions share three unrelated tools Bs drawn from the training tools. In the ordinary version, the
+fourth tool is an unrelated tool us drawn from the training tools; in the hard-negative version, it is a plausible alternative˜ts. Each tool appears in at most five examples, and </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>frequency–inverse document frequency) retrieval, letτ(t) denote the name and
+description of tool t, and let ϕ map text to its TF-IDF vector. We rank tools outside the original set by cosine similarity
+to a query that concatenates the reference tool text with the request. In the formula below, ⊕ denotes text concatenation,
+andTop 24 returns the 24 tools with the highest cosine similarity.
+CTFIDFs = Top24
+t∈P\T s
+cos
+(︁
+ϕ(τ(t)), ϕ(τ(t⋆s)⊕q s))︁.(3)
+A language-model reviewer selects a plausible replacement ˜ts after checking that the resulting tool set cannot fulfill
+qs with a single tool or a combination of tools. TIO uses the 500 hard-negative pairs, DHNR ={(x hards ,[ ])}500s=1. The
+ordinary versions are converted in the same way and serve as matched controls in Section 6.3. Section A.3 reports the
+candidate sources, label audit, and difficulty checks before continued fine-tuning.</blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Starting from an SFT checkpoint, TIO integrates the two complementary sources of supervision into a single stage of
+continued fine-tuning. RFR reinforces correct function-calling decisions through selected examples from the original
+training set, while HNR introduces challenging refusal examples that require the model to distinguish tool relevance
+from actual capability.
+6
+For each model m, we construct a model-specific replay dataset D(m)RFR using its corresponding SFT checkpoint and
+combine it with the shared hard-negative refusal datasetD HNR. The training dataset and objective are
+D(m)TIO =D (m)RFR ∪ DHNR,
+L(m)TIO =L SFT(︁D(m)TIO )︁. (4)
+Both datasets follow the direct-call format, allowing us to optimize the model using the standard completion-only SFT
+objective in Equation (1). For the LoRA experiments, we merge the initial SFT adapter into the model weights and train
+a newly </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Datasets.We construct a training set of 2,500 examples and a held-out test set of 1,000 examples from ToolACE [25].
+Both sets are balanced across the five function-calling categories in Table 1. Refusal examples are constructed by
+pairing user requests with tool sets drawn from other examples.
+Models.We evaluate TIO on Llama-3.2-3B-Instruct [ 9, 10], Qwen2.5-3B-Instruct, and Qwen2.5-7B-Instruct [ 40],
+using the same initial training set for all three models. The resulting TIO training sets contain 1,641, 2,078, and 2,460
+examples, respectively.
+Training Details.For the main experiments, we use a fixed LoRA configuration with rank 16, scaling parameter
+α= 32 , and dropout 0.05 on the query, key, value, and output projections in the attention layers. The initial SFT
+stage trains on the original dataset for two epochs, followed by two additional epochs on the TIO dataset defined in
+Section </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>4.3. Both stages use AdamW with a learning rate of 2×10 −4, cosine decay with 10 warmup steps, an effective
+batch size of 16, and a maximum sequence length of 2,560 tokens. For each model, we report the mean over three
+continuation runs with different random seeds from a shared SFT checkpoint. Sections A.1 and D provide further
+training details and seed-level results.
+Evaluation Metrics.We evaluate on the held-out ToolACE set and the single-turn portion of BFCL v4 [ 3]. The
+ToolACE scorer checks function names and arguments against the reference answers. Following the official BFCL
+scoring and aggregation rules, we report non-live call accuracy, live call accuracy, refusal accuracy, and their mean as
+overall single-turn accuracy. Refusal accuracy is the unweighted mean of non-live and live refusal accuracies.
+Evaluation Prompts.We use the official BFCL prompt for Llama. For Qwen, we </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Tables 2 to 4 report BFCL single-turn results for the pretrained base model, its attention-only LoRA SFT checkpoint,
+and TIO. The TIO rows report averages over three runs from the same SFT checkpoint. The &quot;Reason then call&quot; rows
+reproduce the published R2IF results, and the &quot;Direct call&quot; rows use our evaluation protocol.
+Improvements over SFT.TIO consistently improves BFCL single-turn accuracy over the corresponding LoRA SFT
+checkpoints, achieving gains of 5.4, 4.1, and 1.3 percentage points on Llama-3.2-3B, Qwen2.5-3B, and Qwen2.5-7B,
+respectively. All three continuation runs for each model outperform their shared SFT checkpoint. On Llama-3.2-3B, the
+improvement substantially exceeds those observed with DPO and GRPO in Section 3.1, demonstrating the effectiveness
+of continued SFT with our selected and constructed training data.
+Comparison with Reason-Then-Call Methods.TIO achieves the </blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>highest overall accuracy among the methods
+compared on all three models, reaching 75.0%, 77.4%, and 81.2%, respectively. These results exceed the published
+R2IF scores by 2.8, 19.7, and 9.1 percentage points. TIO achieves higher accuracy on both non-live and live calls across
+all three models, while R2IF achieves higher refusal accuracy. These results show that direct function calling with
+supervised fine-tuning can outperform existing reason-then-call methods.
+7
+Table 2: BFCL single-turn accuracy in percent for Llama-3.2-3B-Instruct.
+Category Method Non-live Calls Live Calls Refusal Overall
+Reason then call
+Base model 40.5 18.2 54.1 37.6
+SFT 60.2 33.5 75.6 56.4
+Binary Reward 65.4 37.1 90.3 64.3
+ToolRL 68.1 45.0 85.7 66.3
+R2IF 69.4 56.2 91.0 72.2
+Direct call
+Base model 85.9 61.7 40.1 62.6
+LoRA SFT 86.5 68.1 54.1 69.6
+TIO 86.9 64.4 73.775.0
+Table 3: BFCL single-turn accuracy in percent </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>for Qwen2.5-3B-Instruct.
+Category Method Non-live Calls Live Calls Refusal Overall
+Reason then call
+Base model 30.5 35.1 92.4 52.7
+SFT 31.2 40.5 83.6 51.8
+Binary Reward 31.7 39.9 98.6 56.7
+ToolRL 28.0 27.7 98.6 51.4
+R2IF 31.8 43.1 98.3 57.7
+Direct call
+Base model 80.8 66.0 72.2 73.0
+LoRA SFT 85.5 70.9 63.4 73.3
+TIO 86.3 70.9 74.977.4
+Table 4: BFCL single-turn accuracy in percent for Qwen2.5-7B-Instruct.
+Category Method Non-live Calls Live Calls Refusal Overall
+Reason then call
+Base model 55.5 56.1 87.9 66.5
+SFT 57.1 51.3 96.0 68.1
+Binary Reward 55.1 60.0 96.9 70.7
+ToolRL 57.5 61.6 95.6 71.6
+R2IF 59.5 63.3 93.6 72.1
+Direct call
+Base model 85.4 74.8 75.8 78.7
+LoRA SFT 89.2 77.8 72.7 79.9
+TIO 88.5 73.1 81.981.2
+Improved Refusal Accuracy.The overall gains of TIO are primarily driven by improvements in refusal accuracy,
+ranging from 9.2 to 19.6 percentage points across the three models. On </blockquote></details></li><li><strong>Contribution clarity — pages 8–9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Experimental Setup.To investigate whether the benefits of TIO extend to full-parameter fine-tuning, we repeat the
+two-stage training procedure on all three models, updating all model parameters in both stages. We use the same RFR
+and HNR training datasets constructed for the LoRA experiments. Both stages use a learning rate of 3×10 −6, two
+training epochs, and an effective batch size of 32.
+8
+Table 5: BFCL single-turn accuracy in percent for full-parameter SFT and TIO.
+Model Training stage Non-live Calls Live Calls Refusal Overall
+Llama-3.2-3B SFT 86.9 69.7 50.9 69.1
+TIO 86.8 62.8 75.875.1
+Qwen2.5-3B SFT 86.6 71.9 60.3 72.9
+TIO 85.3 70.4 74.776.8
+Qwen2.5-7B SFT 89.1 77.0 67.8 78.0
+TIO 88.6 72.0 77.279.2
+Results.As shown in Table 5, TIO consistently improves overall BFCL accuracy under full-parameter fine-tuning,
+achieving gains of 6.0, 3.9, and 1.2 percentage points over the </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To evaluate the contribution of each TIO component, we compare three continued SFT settings starting from a shared
+SFT checkpoint. RFR-only uses the selected replay examples, and HNR-only augments the original training set with
+500 hard-negative refusal examples. TIO combines the RFR-selected examples with the same 500 hard negatives, as
+shown in Table 6.
+Table 6: Component ablation on Llama-3.2-3B-Instruct. Scores are BFCL single-turn percentages.
+Training setting Non-live Calls Live Calls Refusal Overall
+LoRA SFT 86.5 68.1 54.1 69.6
+RFR only 87.5 67.3 59.8 71.6
+HNR only 85.5 66.7 60.4 70.9
+TIO 86.9 64.4 73.775.0
+Both RFR and HNR individually improve overall accuracy over the SFT checkpoint by 2.0 and 1.3 percentage points,
+respectively. Combining them raises overall accuracy to 75.0%, yielding a 5.4-point improvement that exceeds the sum
+of the individual gains. TIO also achieves </blockquote></details></li><li><strong>Contribution clarity — pages 9–10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To examine the effectiveness of RFR, we compare its selected training examples with three replay baselines using the
+same SFT checkpoint and continuation training recipe. The category-matched random baseline samples 1,141 examples
+from the original training set while matching the category proportions of the RFR dataset. The unstratified random
+baseline samples the same number uniformly at random across the original training set. The full replay baseline retains
+all 2,500 training examples.
+9
+Table 7: Replay selection controls on Llama-3.2-3B-Instruct. Scores are BFCL single-turn percentages.
+Training data Non-live Calls Live Calls Refusal Overall
+LoRA SFT 86.5 68.1 54.1 69.6
+All 2,500 examples 86.0 65.8 51.8 67.8
+1,141 random, category-matched 86.7 67.1 48.2 67.3
+1,141 random, unstratified 86.9 67.0 51.1 68.3
+1,141 RFR-selected 87.5 67.3 59.871.6
+As shown in Table 7, RFR achieves the </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To evaluate the contribution of hard negatives, we compare HNR with the matched ordinary refusal examples introduced
+in Section 4.2. Each pair shares the same request, three unrelated tools, and an empty call target. The fourth tool is
+either unrelated to the request or plausible but unusable. We add 500 examples of either type to the full training set or to
+the RFR-selected replay set, keeping the number of training examples fixed within each comparison.
+Table 8: Ordinary and hard-negative refusals on Llama-3.2-3B-Instruct. Scores are BFCL single-turn percentages.
+Training data Ablation Non-live Calls Live Calls Refusal Overall
+LoRA SFT – 86.5 68.1 54.1 69.6
+Original training set + Ordinary refusals 85.3 66.3 50.6 67.4+ Hard-negative refusals 85.5 66.7 60.4 70.9
+RFR-selected examples + Ordinary refusals 87.4 66.4 58.8 70.9+ Hard-negative refusals (TIO) 86.9 64.4 73.775.0
+As shown in </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To understand the trade-offs in live call accuracy observed in Section 5.2, we examine two recurring types of errors.
+Over-Refusal.On Llama-3.2-3B, TIO returns an empty call list on an average of about 42 of the 1,351 live questions
+that require a call, compared with one for the SFT checkpoint and about three for RFR combined with ordinary refusals.
+These additional empty responses account for most of the increase in live call errors when hard negatives replace
+ordinary refusals in the RFR setting.
+Argument Formatting Errors.Some tools require arguments in a specified format, such as &quot;San Diego, CA,&quot; while
+the model may copy &quot;San Diego&quot; directly from the user request. In a Llama RFR run, 15 of 26 new string argument
+errors omit a suffix required by the tool specification. On Qwen2.5-7B, the number of incomplete string values rises
+from 28 to 72 after TIO under the added instruction, and </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>In this work, we investigate LLM post-training for direct function calling and observe limited additional gains from
+DPO and GRPO after SFT. We propose Tools Inside-Out (TIO), a two-stage post-training framework that introduces
+Reason-Filtered Replay (RFR) and Hard-Negative Refusals (HNR) for continued SFT. RFR uses reasoning for training
+data selection, while HNR constructs challenging refusal examples to improve the model&#x27;s understanding of tool
+capabilities. Comprehensive experiments across Llama and Qwen models demonstrate that TIO consistently improves
+BFCL single-turn accuracy under both LoRA and full-parameter fine-tuning and surpasses the published results of
+reason-then-call baselines.
+Limitations and Future Work.We focus on single-turn function calling, following the evaluation setting considered
+in prior work. Extending TIO to multi-turn tool use, where successive calls </blockquote></details></li><li><strong>Contribution clarity — pages 13–14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We construct the paired ordinary and hard-negative refusal examples as described in Section 4.2. Each tool set contains
+four distinct tools, and each tool occurs in at most five examples per dataset. When an initially selected hard-negative
+13
+tool exceeded this limit, we kept it in five examples and reselected the tool for the remaining examples. The length of
+the ordinary tool-description block is constrained to 80–120% of its paired hard-negative block in characters.
+Table A.3 reports the sources of the 500 hard-negative examples, which contain 235 distinct hard-negative tools. The
+previously reviewed tools comprise 152 tools. Retained and reselected TF-IDF candidates are tools kept from the initial
+construction and tools chosen in this replacement step, respectively. Following the language-model review, we manually
+spot-check 40 hard-negative examples (20 retained and 20 reselected) </blockquote></details></li><li><strong>Contribution clarity — page 17</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>D Additional LoRA Results
+Main LoRA Results.Table D.1 reports the BFCL and held-out ToolACE results under the evaluation settings used in
+Section 5.2. The last column gives the individual BFCL overall scores for the three TIO continuation seeds.
+Table D.1: BFCL and held-out ToolACE accuracy (%) for the main LoRA experiments. Individual BFCL overall scores
+for TIO are listed in seed order 42, 1, and 2.
+Stage Non-live Calls Live Calls Refusal Overall ToolACE Overall by seed
+Llama-3.2-3B-Instruct, official prompt
+Base model 85.94 61.66 40.11 62.57 55.0 –
+LoRA SFT 86.50 68.10 54.10 69.57 75.0 –
+TIO 86.88 64.37 73.6874.9774.2 74.62 / 74.68 / 75.62
+Qwen2.5-3B-Instruct, added[]instruction
+Base model 80.79 65.95 72.18 72.98 63.6 –
+LoRA SFT 85.52 70.91 63.38 73.27 75.7 –
+TIO 86.31 70.91 74.9377.3875.1 77.46 / 77.25 / 77.45
+Qwen2.5-7B-Instruct, added[]instruction
+Base model 85.44 74.76 75.79 </blockquote></details></li></ul>
+      </details>
+      <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
+    </section>
+          <section class="detail-panel wide structured-card-panel">
+            <p class="section-kicker">Structured research card</p>
+            <dl class="detail-metadata structured-card-fields">
+            <div>
+              <dt>Research categories</dt>
+              <dd>LLM training and reasoning, Reinforcement learning, Self-improving AI</dd>
+              <dd class="structured-provenance">Provenance: topic classifier</dd>
+            </div>
+
+            <div>
+              <dt>Research relevance</dt>
+              <dd>Research topics: LLM training and reasoning, Reinforcement learning, Self-improving AI</dd>
+              <dd class="structured-provenance">Confidence: medium · Provenance: rule</dd>
+            </div>
+
+            <div>
+              <dt>Limitations / uncertainty</dt>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
+              <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
+            </div>
+            </dl>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Review metadata</p>
+            <ul>
+              <li>Decision: Highly relevant</li>
+              <li>Internal screening score: 99/100</li>
+              <li>Screening category: LLM training and reasoning, Reinforcement learning, Self-improving AI</li>
+              <li>Tags: LLM training and reasoning, Reinforcement learning, Self-improving AI, llm-agents</li>
+            </ul>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Provenance</p>
+            <ul><li>Metadata sources: arxiv, openalex</li><li>Latest revision / source update: 2026-12-21</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-24 05:45:04</li><li>Last seen by Paper Scout: 2026-12-25 05:43:16</li></ul>
+            <ul><li>arXiv: 2612.35696</li><li>OpenAlex: W7254015997</li><li>arXiv IDs: 2612.35696</li><li>OpenAlex IDs: W7254015997</li></ul>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Exports</p>
+            <p><a href="tools-inside-out-improving-post-training-of-large-language-models-for-function-calli-a06e1fca.json">Download paper JSON</a></p>
+            <details class="paper-more">
+              <summary>Citation text</summary>
+              <p>Tools Inside-Out: Improving Post-Training of Large Language Models for Function Calling. Kaisheng Liang. 2026-12-21. https://arxiv.org/abs/2612.35696v1</p>
+            </details>
+          </section>
+        </section>
+
+  </main>
+</body>
+</html>

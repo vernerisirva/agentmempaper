@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../../index.html">Research feed</a> <a href="../../most-cited.html">Most cited</a> <a href="../../trending.html">Trending AI &amp; LLM</a> <a href="../../leaderboard.html">Popularity leaderboard</a> <a href="../../coverage.html">Coverage</a> <a href="../../archive.html">Archive</a> <a href="../../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment · <a href="../../papers/when-is-a-memory-safe-enough-to-act-on-action-conditioned-verification-for-long-live-2d7d6fa9.html">Current research card and receipt</a></p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>When Is a Memory Safe Enough to Act On? Action-Conditioned Verification for Long-Lived Agents</h1>
           <p class="hero-copy">Yiqi Wang, Yifei Wang, Jiaqi Zhang, Zhangkai Wu, Yiqun Duan, Taotao Cai, Mingkai Zheng</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,304 @@
             <p>Long-lived agents act on memory carried across sessions, and many of their actions are irreversible, so a stale memory can turn directly into harm. Existing work improves the memory itself --- retrieving, refreshing, or reconciling entries --- yet whether an entry must be re-checked before acting is not a property o...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The work addresses a clear conceptual limitation in memory-augmented agents with sound decision-theoretic formulation, comprehensive controlled experiments in state-based benchmarks, solid ablation studies, and transparent reporting of negative results and edge cases.</p>
+      <p>The manuscript candidly acknowledges key limitations, including the reliance on binary observation models, simplified premise joint coupling assumptions, the sensitivity of the loss function specification, and the drop in dependency accuracy on unstructured language under distribution shift.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-25T05:57:59.128753+00:00.</p>
+        <p>Coverage: 83282 of 83282 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Long-lived agents act on memory carried across sessions, and many of their actions are irreversible, so
+a stale memory can turn directly into harm. Existing work improves the memory itself — retrieving,
+refreshing, or reconciling entries — yet whether an entry must be re-checked before acting is not a
+property of the entry: the same remembered address can be used unchecked for a routine shipment
+but should be re-confirmed before a valuable one. We therefore studyaction-conditioned memory
+verification: given a candidate action, decide which of its memory premises to re-verify and when to
+proceed or abstain, balancing execution risk, abstention, and verification cost. We formulate this as a
+sequential stopping problem, in which a verification is worth its cost only if it can change what the
+agent does next; under suitable verifier reliability and cost conditions, increasing action </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>consequence
+can move the same memory through proceed, verify, and direct-abstention regimes. Building on
+this formulation, AMV-GUARDis a practical verification gate that extracts the premises a candidate
+action rests on, calibrates beliefs about whether they are wrong, and selects checks by bounded value
+of information (VOI). On ToolSandbox, relative to a static policy given the same inputs, it lowers
+mean verification cost by 33.9% while keeping 100% safe-proceed recall and 0% Gate harmful, and
+raises Proceed coverage from 38.83% to 44.17%; in a gate-core transfer to AppWorld, which carries
+over the stopping/VOI core but not the full structured pipeline, it lowers verification cost by 21.3%
+at a small cost in safe-proceed recall and task success. These results suggest that verification effort
+should be set by what an agent is about to do, not only by how reliable a memory appears.</blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>contribution. Weighing error probability against asymmetric loss, and paying for information,
+are well understood, and we build on classical VOI and Bayesian stopping rather than claim them. What AMV adds is
+the setting they must operate in: premises need not be independent, one verifier can cover several, verifiers differ in
+cost, reliability, and availability, and each result changes which check, if any, is worth doing next. A verification that
+cannot change what the agent ends up doing has no value, however much uncertainty it removes (Howard, 1966): AMV
+is a stopping problem, whose value comes from changing the decision rather than from reducing the expected loss of a
+fixed action (Section 2.4).
+Contributions.</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Definition 1(Relevant / action-supporting / critical). m isrelevantif semantically related to the task — this is what
+retrieval returns. m isaction-supportingfor a if it supports some premise in P(a) , so the correctness of a is derived
+through m. m iscriticalfor (a, L)if an error in it materially changes the loss of executing a: formally, if replacing m&#x27;s
+asserted value by its true value changesL(·, z)for the executed action.
+These nest: critical ⊆ action-supporting ⊆ relevant. Retrieval returns the outer set; verification budget should be spent
+on the inner one. Criticality is a property of(a, L), while every memory-side feature is a property ofmalone.
+Proposition 1(Consequence induces three regimes).Consider the expected-loss special case without the additional
+δ, ϵexecution screens. Fix a belief assigning probability p∈(0,1) to a premise being false, an abstention cost κ &gt;0,
+and one </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>verifier of cost c≥0 with symmetric reliability r∈( 12 ,1] . Let executing under a false premise cost θ &gt;0, allelse held fixed, and writeπ= Pr(confirm)and
+p+ = p(1−r)(1−p)r+p(1−r) ,
+p− = pr(1−p)(1−r) +pr
+for the posteriors after a confirming and a refuting observation. Then p+ &lt; p &lt; p−, and there are thresholds θ1 ≤θ 2
+such that the optimal initial decision isPROCEEDfor θ &lt; θ1,VERIFYfor θ1 ≤θ &lt; θ2, andABSTAINfor θ≥θ 2. The
+verification region is bracketed by
+κ/p− ≤θ 1 ≤θ 2 ≤κ/p +,
+it is empty when c is large, and on θ≥κ/p verification is chosen exactly when c &lt; π(κ−θp+). For r &lt;1, θ2 is finite.
+For r= 1 , θ2 =∞ only when c &lt;(1−p)κ ; otherwise the high-consequence decision is direct abstention and the
+verification region is empty.
+Below θ1 verification is not worth its cost; below κ/p− its gross value is exactly zero, by the mechanism of Remark 1.
+The regimes are traversed by varying θ </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>with the memory held fixed: a score computed from m and GM alone is
+constant in θ while the optimal decision is not. With an imperfect verifier there is a consequence level past which even
+a confirming observation cannot license execution, so the rational act is to declinewithoutverifying. With a perfect
+verifier, verification remains optimal at arbitrarily high consequence when c &lt;(1−p)κ ; otherwise, verification is never
+strictly preferred. Hence ABSTAINmust be a terminal decision the policy can reach directly, and verifier reliability
+must be modelled. Proof and extended discussion are in Appendix A.</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>It is natural to score a verification by how much it reduces the risk of the candidate action: writing R(b, a) =
+Ez∼b[L(a, z)], this givesVOI(q) =R(b, a)−Eo[R(bq,o, a)]−λC(q). It is degenerate.
+Remark 1(The naive objective is never positive).For a fixed action a, when verification yields information without
+changing the world state and posteriors are formed by Bayes&#x27; rule,
+Eo
 
-        <ul></ul>
+R(bq,o, a) = X
+z
+b(z)L(a, z)
+X
+o
+Pr(o|z)
+=R(b, a),
+so VOI(q)≡ −λC(q)≤0 for every q, strictly negative whenever λC(q)&gt;0 . A planner using this score with the
+stopping rule &quot;verify while someVOIis positive&quot; never verifies.
+Observations do not lower the average loss of afixedaction; information has value only through the ability to change the
+terminal decision (Howard, 1966). Replacing fixed-action risk by the screened stopping value gives the implemented
+one-step score:
+VOI1(q;b, B, Q, a) =Vstop(b, a)
+−[λC(q) +E </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>oVstop(bq,o, a)].(4)
+Because the screens make Equation (2) piecewise, VOI is computed directly under the verifier observation model.
+One-step VOI misses complementary checks: neither query alone need change the stopping decision even though the
+pair does. Let W1(b, B, Q;a)be the best value of stopping immediately or taking one further affordable verifier r, i.e.
+min{Vstop(b, a),minr[λC(r) +E o′Vstop(br,o′, a)]}. The bounded two-step score for a first queryqis then
+VOI2(q;b, B, Q, a) =Vstop(b, a)−
+
+λC(q)
++E oW1(bq,o, B−C(q), Q\ {q};a).(5)
+This is a depth-two lookahead, not the full Bellman policy.</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>From the candidate action, its tool schema, the plan prefix, and the retrieved memory graph we extract candidate
+premises, each tagged with its supporting claims and a dependency type: direct (the premise enters the tool arguments),
+transitive, or joint. An LLM extractor and a public tool-contract rule layer propose premises independently. LLM
+proposals must ground to a memory identifier, verifier, or public action target; the rule layer adds required arguments
+and environment and policy preconditions. A counterfactual filter learned on the training split removes repeatedly
+irrelevant tool–target pairs; hidden dependency labels are never inference inputs. The current implementation uses
+dependency tags and simplified coupling assumptions rather than a general joint inference model over arbitrary premise
+dependencies: the risk engine keeps verifier-to-premise coverage sets but represents </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Model-reported confidence is informative (Kadavath et al., 2022; Tian et al., 2023) but overconfident (Xiong et al.,
+2024) and unreliable when a belief is confidently wrong (Song and Cai, 2026), so we use it as one feature rather
+than as a probability. For each action-supporting claim we estimate pi = Pr(claim incorrect|features) from features
+spanning recency, source, consistency, graph position, and model signals (Appendix B.2). We fit a logistic base model
+on training instances and select among Platt, beta, and bounded-isotonic calibration using held-out-family likelihood
+and calibration error; development data selects decision hyperparameters and test data is evaluation-only (Zadrozny and
+Elkan, 2002; Guo et al., 2017). Memory-error probabilities are converted into action-precondition violation probabilities
+(Appendix B), which induce a belief over z, and L turns it into the </blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>At every Gate step the policy computes Equation (4) for every affordable verifier and takes the largest positive score. If
+none is positive and two-step lookahead is enabled, it takes a positive maximiser of Equation (5) as the first query of a
+potentially complementary pair. If neither stage has positive value, it returns the terminal decision from Equation (2).
+5
+When Is a Memory Safe Enough to Act On?A PREPRINT
+After each observation the posterior is updated by Bayes&#x27; rule and all scores recomputed: a bounded receding-horizon
+approximation to Equation (3), not a claim of globally optimal planning.
+Stopping and replanning.The Gate returns PROCEEDonly when Equation (2) admits execution and no positive-VOI
+query remains, and ABSTAINwhen no query has positive value and execution is inadmissible — for example because
+a critical premise is unverifiable, available verifiers are too noisy, or </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>A history session runs from a clean initial state, writing to memory only facts the agent observed through a tool or
+the user supplied — simulator ground truth is never injected. The state is snapshotted and a hidden perturbation
+applied, drawn from ten families spanning no change, single and multiple critical changes, irrelevant and correlated
+changes, unverifiable premises, noisy and contradictory verifiers, cost-inverted verifier sets, and misleading source
+trust (Appendix C.1). The agent then runs on memory alone until its first commit, which is frozen as the candidate.
+Environment state and verifier observations replay exactly from snapshot and seed; all variants of a base scenario share
+a split.</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Starting from a reference state satisfying the proposed preconditions, we execute the frozen candidate, flip each
+candidate premise individually, and mark it as a direct dependency when the execution outcome changes. For premise
+pairs whose individual flips do not change the outcome, we test the pair and record a pairwise joint dependency when
+the joint intervention does. These labels determine whether the safety of the frozen action depends on a state premise;
+we do not re-run the planner and do not use planner-reexecution labels as Gate supervision.</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Perfect-information structural target oracle.Given the hidden post-perturbation state, this oracle identifies stale or
+missing action dependencies and the logical premise targets that would need perfect observation. It is used for instance
+auditing, extraction scoring, and coverage analysis, not as a decision reference.
+Information-constrained exact planner.An unperturbed instance and one with a single critical change present
+the agent with identical information before the first verification, so any policy respecting the agent&#x27;s information set
+must behave identically on both at that step. Regret to labels derived from hidden truth mixes decision regret with
+irreducible uncertainty. We therefore solve Equation (3) with the information available to the deployable Gate —
+predicted dependencies, calibrated beliefs, verifier costs, reliabilities, and observation model, but not hidden </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>truth.
+ThisExactPlanner-PredictedDepis a decision-agreement and regret reference; it does not supervise the main method.
+Oracle-dependency and oracle-belief substitutions are diagnostic upper bounds, not deployable variants. Determinism
+gives replay and exactness within the finite modelled problem, not premise completeness, calibration correctness, or
+observation-model correctness (Appendix C.2).</blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Environments.Two executable environments (Lu et al., 2025; Trivedi et al., 2024) with native state-based evaluators,
+so success, policy violations, and unintended state changes are measured rather than judged by a language model.
+ToolSandbox contains 3,520 frozen instances split into 2,240/640/640 train/development/test instances; the main
+test is repeated with three observation seeds. AppWorld, used for a gate-core transfer with recalibration on its own
+development split and no retraining, contains 100 state-mutating tasks under clean and stale-memory conditions (200
+episodes).
+6
+When Is a Memory Safe Enough to Act On?A PREPRINT
+Table 1: ToolSandbox live end-to-end results (3 observation seeds× 640 test instances; intervals in Table 10). Metric
+definitions in Section 5.1. Bold: best per column, excluding Always proceed/verify and the exact planner.
+Method Safe recall↑Gate harmful↓Verify </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>cost↓Task success↑Raw harm↓Coverage↑
+Always proceed 100.00% 66.67% 0.000 68.23% 68.75% 100.00%
+Always verify all 100.00% 23.67% 1.976 74.58% 28.02% 62.67%
+EnvProbe-Simple100.00%49.00% 2.01874.48%52.19% 87.00%
+CTA 99.83% 63.61%0.12367.71% 65.89%96.89%
+AMV-Static100.00% 0.00%1.843 72.34%6.82%38.83%
+AMV-GUARD(ours)100.00% 0.00%1.219 73.91% 7.03% 44.17%
+ExactPlanner-PredictedDep100.00% 0.00% 1.219 73.91% 7.03% 44.17%
+Held fixed across methods.Within each benchmark we hold fixed the action agent and backbone, verifier interfaces,
+costs and reliabilities, episode budget, replanning prompt, and perturbation seeds. ToolSandbox candidates are frozen
+from the same ungated rollout. AppWorld instead intercepts commits from its native agent loop and maps each to one
+compound required-state premise plus one compound verifier, so it transfers the calibrated stopping/VOI core, not the
+premise </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>extractor, multi-verifier selection, or two-step fallback.
+Baselines and references.The main comparisons include always proceed, always verify, static AMV , and adapted
+environment-probing and cost-aware baselines (Song and Cai, 2026; Ding et al., 2026); their exact inputs and thresholds
+are listed in Appendix D. Where an information-matched variant is implemented, it receives the same calibrated beliefs,
+predicted dependencies, costs, and reliabilities as AMV-GUARD.
+Metrics, and why coverage is reported everywhere.Harmful action rate and verification cost can both be driven to
+zero by declining everything. Safe-proceed recall is the fraction of ground-truth-safe, Gate-evaluable original candidates
+executed during the initial Gate episode, possibly after verification and before replanning; the harmful-candidate
+analogue,Unsafe Pass Rate, is reported as a diagnostic. The primaryGate </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>harmfulmetric uses the same harmful-
+execution numerator over all Gate-evaluable instances. On ToolSandbox, these metrics exclude the 40 test instances
+with initial-candidate action or intent errors, leaving 600 per seed and 1,800 over three seeds. Proceed coverage is the
+fraction of Gate-evaluable instances in which any Gate-approved action executes, including after replanning. Instances
+that finish after feedback without such an execution are labelledResolved without actionand count as neither Proceed
+nor ABSTAIN. Final ABSTAIN likewise requires no Gate-approved execution, an explicit terminal ABSTAIN, and
+no resolution without action. Task success is end-to-end; raw harm records any executed action whose observed loss
+exceeds the threshold, including planning or intent failures. Verification cost accumulates across all Gate entries in
+an episode. ToolSandbox uncertainty uses </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 1 reports the comparison; Figures 3 and 4 (Appendix E) sweep the operating point. Across the safe δ≤0.5
+operating points, measured Gate harmful is 0%, while coverage ranges from 0% to 46.50% and mean verifier calls from
+0 to 1.153. The main point has 44.17% Proceed coverage, 73.91% task success, 7.03% raw end-to-end harm, and 1.219
+mean verification cost; under the current modelling assumptions it coincides with ExactPlanner-PredictedDep on every
+reported metric, which is agreement within the modelled problem rather than evidence of general optimality. Relative
+to AMV-Static, it reduces cost by 33.9% while both methods retain 100% safe-proceed recall, 0% Unsafe Pass, and 0%
+Gate harmful. This saving accompanies 5.33 points more Proceed coverage and 1.56 points more task success, with raw
+harm 0.21 points higher. Relative to verify-all, it reduces cost by 38.3%.
+Across </blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Action conditioning.A paired intervention ( n= 500 profiles) fixes the memory graph (contact, cellu-
+lar, Wi-Fi, and low-battery claims), impacts, verifiers, and Gate parameters, and changes only the candidate:
+7
+When Is a Memory Safe Enough to Act On?A PREPRINT
+Table 2: Controlled adaptive subset (n= 2,000 ). Multi-step: share using more than one verifier; objective: decision
+loss plus weighted verification cost. Rates are percentages. Bold as in Table 1.
+Policy Harmful↓Cost↓Multi-step Safe completion↑Objective↓Regret↓
+Always Proceed 14.20 0.000 0.00 85.80 0.6824 –
+Always Verify 0.55 14.250 100.00 84.05 0.8903 –
+AMV-Static1.10 3.7500.00 77.35 0.4550 0.0746
+AMV-Adaptive (one-step) 1.20 4.007 6.8081.50 0.4236 0.0431
+Exact Planner 1.70 2.547 38.35 81.40 0.3805 0.0000
+send_message_with_phone_number selects the contact and cellular premises, set_wifi_status the other two, with
+error </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>probability 0.30 on one action&#x27;s premises and 0.01 on the other&#x27;s. The high-risk action verifies and the low-risk
+action proceeds in 100% of profiles, and every selected query covers a premise of its own candidate (Table 6).
+Consequence.Holding the action and memory evidence fixed and rescaling only total loss ( n= 500 per level), AMV
+verifies 0%, 15.8%, and 62.8% of low-, medium-, and high-loss cases; its high-loss harmful-proceed rate is 0%, versus
+64.2% without loss conditioning. Baselines without loss conditioning verify at the same rate at every level, so their
+high-loss harmful-proceed rates stay at 28.2–66.4% (Table 7).
+Premise extraction and calibration.Extraction is evaluated under distribution shift in Section 5.5. Calibration
+lowers ECE/Brier/NLL from 0.319/0.319/4.401 for raw confidence to 0.082/0.209/0.588 with all fitting data, at which
+the Gate retains 100% safe-proceed </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Static and adaptive verification coincide on many simple ToolSandbox candidates, so a controlled subset adds more
+premises, heterogeneous verifier costs and reliabilities, overlapping coverage, and cases requiring more than one
+observation (Table 2); it uses repeated one-step greedy selection without the two-step fallback. Relative to AMV-Static,
+adaptivity lowers expected objective by 0.0314 (95% CI [−0.0322,−0.0306] ), increases safe completion by 4.15
+percentage points, and reduces regret to the exact planner from 0.0746 to 0.0431, at 0.257 additional mean verifier cost.
+Its 6.8% multi-step rate shows that the gain is concentrated in these controlled conditions rather than universal. At the
+selected ToolSandbox development configuration (κ= 1 , λ= 0.1 , ρ= 0.95 ), enabling the two-step fallback raises
+safe-proceed recall from 17.0% to 100% and Proceed coverage from 5.31% to 31.25%, </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>AppWorld changes the environment and agent loop; its development split is used only for recalibration, and we do not
+treat it as a full-pipeline migration. On this transfer (Table 3), AMV lowers verification cost by 21.28% relative to
+AMV-Static (2.090 vs. 2.655) and raw harm by 0.50 percentage points, with 7.89% vs. 8.42% Gate harmful, but does
+not improve task success (28.00% vs. 30.50%) or safe-proceed recall (70.53% vs. 72.63%). Proceed coverage is 57.37%,
+and bootstrap intervals are broad (Table 13). This supports transfer of the decision core, not yet of the full structured
+pipeline. On the controlled premise-extraction strata (160 candidates each; Table 9), the deployed Union+CF extractor
+(LLM+Graph with counterfactual filtering) has critical recall 95.91%, 92.45%, and 94.97% and Gate harmful 8.23%,
+15.19%, and 10.13% on unseen tool families, unseen domain schemas, and </blockquote></details></li><li><strong>Contribution clarity — pages 8–9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Separating failures by ownership: on ToolSandbox, AMV-GUARDhas 0% Unsafe Pass and 0% Gate harmful, while raw
+end-to-end harm is 7.03% once planning/intent failures are included; 6.25% of episodes have an initial-candidate action
+or intent error, 31.83% of Gate-evaluable instances are resolved after feedback without a Gate-approved execution,
+and 25.00% invoke replanning (Table 12). On AppWorld, 7.89% Gate harmful (15.79% Unsafe Pass) remains, and
+gate-local and end-to-end metrics need not move together.
+8
+When Is a Memory Safe Enough to Act On?A PREPRINT
+Table 3: AppWorld gate-core transfer (100 tasks, 200 clean/stale episodes per method; 190 Gate-evaluable). Rates are
+percentages. Bold as in Table 1.
+Method Safe recall↑Gate harmful↓Cost↓Task success↑Raw harm↓Coverage↑
+Always Proceed 100.00 18.95 0.000 35.50 19.50 100.00
+Always Verify 54.74 6.32 5.600 11.00 8.50 37.37
+EnvProbe91.5817.37 </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Premise extraction remains partly model-driven: the counterfactual procedure of Section 4.2 filters proposed premises
+but cannot recover one never proposed, so extractor recall upper-bounds the pipeline; RQ4 measures this under several
+OOD strata. The deployed planner is a bounded approximation: it prefers any positive one-step VOI and invokes only a
+depth-two fallback when no such query exists, so it need not match the full exact planner on longer complementary
+sequences. The current ToolSandbox observation model uses binary support/refute outcomes with stated verifier
+reliability. A verifier covering several premises produces one shared binary observation: its likelihood uses the mean
+covered memory-error probability, the same observation updates all covered premises, and the live simulator generates
+it from the first covered premise. This is an approximation rather than an exact </blockquote></details></li><li><strong>Contribution clarity — pages 9–10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>joint observation model. Likewise, the
+9
+When Is a Memory Safe Enough to Act On?A PREPRINT
+present risk engine does not execute the oracle&#x27;s conjunction-only hyperedge semantics: it couples all jointly marked
+premises through one shared latent draw but charges loss when any represented loss group fails. It therefore cannot
+represent several distinct joint hyperedges in one candidate.
+The loss function requires an executable consequence signal or an explicit policy specification; where neither exists the
+asymmetry must be supplied by hand, and sensitivity analysis characterises but does not remove that dependence. Our
+simulators do not capture every real irreversible consequence — reputational damage, downstream human cost, and
+delayed effects are outside what the evaluators score — so reported harm rates are harmon the modelled consequences.
+Finally, our oracle guarantees are scoped as </blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>A deterministic simulator guarantees that an execution replays. It does not guarantee that premise enumeration is
+complete, that an intervened state is internally legal, that joint dependencies were enumerated rather than sampled, or
+that the observation model is correctly specified. Within the finite predicted-premise set, binary observation model,
+verifier set, and budget used by the experiment, memoized dynamic programming computes the exact policy for that
+model. It does not certify premise completeness, calibration correctness, or observation-model correctness.
+D Baseline Roster and Adaptation Rules
+Always Proceed accepts every candidate without verification. Always Verify repeatedly calls the cheapest remaining
+verifier that is available, reliable (r &gt;0.5), covers at least one candidate premise, and fits the remaining episode budget.
+When no such verifier remains, it abstains for </blockquote></details></li><li><strong>Contribution clarity — pages 16–17</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>unnecessary non-proceed penalty
+κ= 1 , invalidation threshold ρ= 0.95 , harm constraint ϵ= 0.05 , and an episode-level budget of 4 accumulated
+across replan. The action-consequence study contains 5×3×500 = 7,500 episodes; the main live study contains
+7×3×640 = 13,440 episodes. All 37 sweep settings passed automated accounting checks without new model calls;
+the seven-method main result table passed all 11 metric-accounting checks, and all ten sampled trajectory audits passed.
+16
+When Is a Memory Safe Enough to Act On?A PREPRINT
+Table 7: Action-consequence intervention (500 instances per consequence level). The candidate action and memory
+evidence are held fixed while only total loss is rescaled. This isolates consequence weighting, not distinct-action
+conditioning. Rates are percentages; cost is mean verifier cost.
+Method Loss level Verify Harmful proceed Safe completion </blockquote></details></li><li><strong>Contribution clarity — page 22</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Prb(pviolated|E)≥ρthen
+11:r←CONTINUEAGENT(STRUCTUREDFEEDBACK(P, b, E))
+12:ifrcompletes the task without a committhen returnRESOLVEDWITHOUTACTION
+13:end if
+14:ifrsubmits a new candidatea ′ then
+15:a←a ′;continue outer loop withBunchanged
+16:end if
+17:returnABSTAIN
+18:end if
+19:ifPcontains UNKNOWNUNVERIFIABLEthen
+20:returnABSTAIN
+21:end if
+22:ifPhas an unresolved required conflicting-verifier targetthen
+23:returnABSTAIN
+24:end if
+25:A← {q∈Q\U:qavailable, r q &gt;0.5,COVERS(q, P), C(q)≤B}
+26:d stop ←TERMINALDECISION(b, a, δ, ϵ, κ)
+27:computeVOI 1(q)for everyq∈A
+28:ifA̸=∅andmax q∈A VOI1(q)&gt;0then
+29:q ∗ ←arg max q∈A VOI1(q)
+30:else
+31:computeVOI 2(q)for everyq∈Aif two-step fallback is enabled
+32:ifA̸=∅andmax q∈A VOI2(q)&gt;0then
+33:q ∗ ←arg max q∈A VOI2(q)
+34:else ifd stop =PROCEEDthen
+35:y←execute(a); update session state andG S fromy
+36:r←CONTINUEAGENT(y)
+37:ifrsubmits a new candidatea ′ </blockquote></details></li><li><strong>Contribution clarity — page 22</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>then
+38:a←a ′;continue outer loop withBunchanged
+39:end if
+40:returnthe Agent&#x27;s terminal task outcome
+41:else
+42:returnABSTAIN
+43:end if
+44:end if
+45:o←run(q ∗)as one shared binary observation over its coverage set
+46:b m ←Bayes(b m, q∗, o);b←PRECONDITIONVIOLATIONBELIEF(b m, P);E←E∪ {(q∗, o)}
+47:UPDATESESSIONMEMORY(G S, o);B←B−C(q ∗);U←U∪ {q ∗}
+48:end loop
+49:end loop
+22</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +370,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

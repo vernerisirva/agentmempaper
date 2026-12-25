@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../../index.html">Research feed</a> <a href="../../most-cited.html">Most cited</a> <a href="../../trending.html">Trending AI &amp; LLM</a> <a href="../../leaderboard.html">Popularity leaderboard</a> <a href="../../coverage.html">Coverage</a> <a href="../../archive.html">Archive</a> <a href="../../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment · <a href="../../papers/harnessing-language-models-as-optimization-modeling-agents-55d716a4.html">Current research card and receipt</a></p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>Harnessing Language Models as Optimization Modeling Agents</h1>
           <p class="hero-copy">Yunxiang Luo, Xin Xu, Tianhao Chen, Zhixi Xiong, Peiqi Jiang, Fan Zhang, Wei Shao, Xuejian Gao, Yuwei Fan, Can Yang</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,458 @@
             <p>Large language models (LLMs) can translate natural-language optimization problems into solver programs, but reliably producing correct formulations and implementations remains challenging. Existing approaches improve optimization modeling through agentic workflows or task-specific post-training. This raises a practi...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The study offers a rigorous, well-controlled examination of inference-time harnesses for optimization modeling with comprehensive baselines and robust execution-based validation.</p>
+      <p>The authors clearly document the use of method-specific inference budgets, lack of statistical confidence intervals, and reliance on objective-value/status agreement rather than full constraint-equivalence validation.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-25T06:16:09.760596+00:00.</p>
+        <p>Coverage: 47148 of 47148 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Large language models (LLMs) can translate
+natural-language optimization problems into
+solver programs, but reliably producing cor-
+rect formulations and implementations remains
+challenging. Existing approaches improve opti-
+mization modeling through agentic workflows
+or task-specific post-training. This raises a
+practical question: can a lightweight harness
+using a single model role achieve competi-
+tive performance without additional training?
+We introduce OPTICYCLEand OPTISTATE,
+two lightweight inference harnesses for opti-
+mization modeling, and evaluate them on nine
+benchmarks comprising 2,634 problems using
+11 Qwen variants spanning 0.6B–27B param-
+eters. Our results show that execution-guided
+revision consistently improves macro accuracy
+over direct generation for all evaluated models,
+with gains of up to 49.46 percentage. Despite
+the simplicity, both harnesses outperform </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Direct Generation
+Single completion
+OptiCycle
+Execution-guided revision
+OptiState
+Execution + formulation state
+Problem
+Generate code
+Execute once
+Python + solver
+Submit answer
+Hidden grader
+Problem
+Generate code
+Execute code
+Persistent Python
+Submit answer
+Hidden grader
+Problem
+Generate code
+Execute code
+Persistent Python
+Submit answer
+Hidden grader
+Feedback
+Feedback
+Formulation
+Read / revise
+Sets
+Parameters
+Variables
+Objective
+Constraints
+Initialize
+Figure 1: Three inference interfaces for the same frozen model. OptiCycle adds execution feedback and persistent
+Python state; OptiState additionally maintains a revisable five-element formulation. The hidden grader evaluates
+submitted answers and provides no feedback during inference.
+We design two OR-oriented harnesses for interac-
+tive modeling. OPTICYCLEorganizes code gen-
+eration, solver execution, feedback interpretation,
+and </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>revision into a cycle within a persistent Python
+environment. OPTISTATEadds a structured and
+revisable formulation comprising sets, parameters,
+variables, the objective, and constraints. This state
+makes intermediate modeling decisions explicit
+and available for reconsideration during subsequent
+interaction. Both harnesses use a single model
+role with frozen weights; reference answers remain
+hidden, and grading occurs only after submission.
+We evaluate these settings on nine benchmarks
+comprising 2,634 problems and 11 Qwen variants
+from 0.6B to 27B parameters. OPTICYCLE
+improvesQwen3.5-9B macro accuracy by 18.74
+percentage points over Direct Generation. In a
+shared-backbone comparison with six adapted OR
+workflows, it achieves 62.74% on Qwen3-4B and
+65.21% on Qwen3.5-9B, exceeding the strongest
+competing baselines by 8.53 and 4.29 percentage
+points, respectively. These comparisons share </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Given a natural-language problem q and its
+numerical data, the model must infer decision
+variables and their domains, the objective, and
+the constraints, then implement and solve the
+formulation as a solver program. The submitted
+answer is an optimal objective value or a
+status in {infeasible,unbounded} . Missing or
+unparseable submissions count as failures.
+The harness separates the model&#x27;s proposed
+computation from its execution. The model
+produces code, the environment runs it, and the
+controller determines what feedback and state are
+available for the next call and when to stop. Direct
+Generation makes one model call to produce a com-
+plete solver program and executes it once. It has no
+opportunity to revise the program after observing
+its behavior. Our interactive harnesses maintain
+execution state across calls and provide summaries
+of recent actions and observations, allowing </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Feedback
+OPTICYCLEorganizes optimization modeling
+as a sequence of code generation, execution,
+observation, and revision. The model can build a
+solver program incrementally, inspect its behavior,
+and choose its next operation from the execution
+results. Each trajectory runs in a persistent Python
+interpreter, so imported modules, variables, and
+solver objects remain available across turns. This
+continuity lets the model resume from its current
+work: it can repair an indexing error, modify a
+constraint, or rerun a solver using objects it has
+already created.
+The harness separates persistent execution
+state from the context presented to the model.
+The interpreter retains live objects, workspace
+files store intermediate artifacts, and the prompt
+combines the original problem with a bounded
+summary of recent actions and execution feedback.
+These summaries record the purpose of each </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>quantities are known, what can be chosen and
+how the objective and constraints relate to these
+quantities. Keeping these decisions together gives
+the model a structured reference as it develops the
+solver program.
+Before code execution begins, an initial
+model call constructs a five-element formulation,
+following LLMOPT (Jiang et al., 2025):
+z0 = (zset, zparam, zvar, zobj, zcon).(2)
+The components describe sets and indices, known
+parameters, decision variables and their domains,
+the objective, and constraints. The formulation is
+saved in the workspace and supplied as a context
+for code generation. The model translates this
+representation into solver operations within the
+same persistent execution loop as OPTICYCLE.
+The formulation remains editable throughout
+the trajectory. The model can inspect the stored
+representation, update its variable definitions or
+constraints, and revise the </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Avg.
+Qwen3-4B
+Direct Generation 29.08 33.88 54.38 80.06 27.61 72.45 72.88 9.41 72.62 50.26
+CAFA 46.09 35.06 60.79 79.49 30.15 79.24 69.16 11.14 76.77 54.21
+Reflexion 43.84 25.50 50.99 82.52 13.27 77.17 70.71 7.15 70.52 49.07
+Chain-of-Experts 28.30 23.31 48.84 71.09 6.93 71.25 72.68 4.14 65.12 43.52
+OptiMUS 47.92 29.94 57.77 85.70 15.23 76.09 76.55 10.54 73.20 52.55
+AutoFormulation 42.80 32.25 57.64 73.66 20.62 73.37 69.63 11.22 69.51 50.08
+ORMind 51.74 33.88 55.62 83.90 15.58 72.66 75.77 8.89 70.52 52.06
+OptiCycle 66.58 40.06 70.12 85.70 33.06 86.25 74.64 23.04 85.18 62.74
+OptiState 65.45 40.13 73.18 87.58 36.49 89.46 75.67 21.76 88.23 64.22
+Qwen3.5-9B
+Direct Generation 34.64 27.50 51.20 69.13 22.22 71.79 62.86 11.37 67.53 46.47
+CAFA 45.05 34.06 59.09 73.62 24.17 71.85 65.55 12.20 72.93 50.95
+Reflexion 54.69 39.00 69.75 84.93 32.94 88.21 71.64 22.44 84.70 60.92
+Chain-of-Experts 44.62 </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>36.06 58.22 70.94 22.51 72.72 68.70 15.74 73.41 51.44
+OptiMUS 55.30 40.50 68.80 85.74 29.56 82.17 77.32 24.70 81.95 60.67
+AutoFormulation 45.57 34.00 61.12 69.17 24.64 73.80 69.83 20.48 74.45 52.56
+ORMind 46.70 37.94 56.86 76.96 27.73 62.66 58.68 16.94 65.06 49.95
+OptiCycle 64.06 43.62 73.68 89.00 31.93 87.66 77.79 31.40 87.74 65.21
+OptiState 65.54 47.19 75.33 86.66 38.39 92.66 77.58 33.81 90.49 67.52
+an additional check for a parseable formulation
+containing the required fields at submission.</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We summarize the baselines and evaluation
+protocols here. Samples Per-benchmark ,
+workflow budgets, and execution details are pro-
+vided in Appendix A.
+Baselines.We compare OPTICYCLE
+and OPTISTATE with Direct Generation
+across 11 frozen Qwen variants spanning
+0.6B–27B parameters. On Qwen3-4B and
+Qwen3.5-9B, we additionally compare with
+CAFA (Deng et al., 2024), Reflexion (Shinn
+et al., 2023), Chain-of-Experts (Xiao et al.,
+2024), OptiMUS (AhmadiTeshnizi et al., 2024),
+AutoFormulation (Astorga et al., 2024), and
+ORMind (Wang et al., 2025). Adaptations
+and method-specific budgets are detailed in
+Appendix A.2.
+Evaluation settings.We evaluate on nine
+benchmarks comprising 2,634 problems and re-
+port avg@k (average sampled-trajectory accuracy)
+and its unweighted macro average across bench-
+marks. Missing scores count as failures. All
+model calls allow up to 16,384 output tokens.
+Dataset, </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 2 shows that OPTICYCLEconsistently
+improves macro accuracy over direct generation for
+the evaluated models above one billion parameters,
+whereas the smallest models remain weak under
+all three methods. Figure 3 shows that harness ac-
+curacy generally increases with model size within
+each family, with a sharper rise at intermediate
+scales and smaller gains among the larger variants.
+Executable interaction thus benefits a broad range
+of backbones, but does not eliminate the perfor-
+mance gap between model scales.</blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Baselines
+Both OPTICYCLEand OPTISTATEachieve
+higher macro accuracy than all six adapted
+baselines on Qwen3-4B and Qwen3.5-9B (Table 1).
+5
+0 20 40 60
+Macro accuracy gain (pp)
+Qwen3-0.6B
+Qwen3-1.7B
+Qwen3-4B
+Qwen3-8B
+Qwen3-14B
+Qwen3.5-0.8B
+Qwen3.5-2B
+Qwen3.5-4B
+Qwen3.5-9B
+Qwen3.5-27B
+Qwen3.6-27B
+-0.05
++10.35
++12.48
++7.48
++49.46
++2.48
++10.98
++28.23
++18.74
++6.09
++6.01
+Executable interaction
+−10 0 10 20 30
+Macro accuracy gain (pp)
+Qwen3-0.6B
+Qwen3-1.7B
+Qwen3-4B
+Qwen3-8B
+Qwen3-14B
+Qwen3.5-0.8B
+Qwen3.5-2B
+Qwen3.5-4B
+Qwen3.5-9B
+Qwen3.5-27B
+Qwen3.6-27B
++0.00
++13.51
++1.48
+-0.49
+-0.61
+-1.77
+-1.61
++19.63
++2.31
++2.05
+-0.14
+Formulation state
+0 10 20 30 40
+Mean total tokens per
+trajectory (thousands)
+40
+45
+50
+55
+60
+65
+70Macro accuracy (%)
+Direct
+Generation
+CAFA
+Reflexion
+Chain-of-
+Experts
+OptiMUS
+Auto-
+Formulation
+ORMind
+OptiCycle
+OptiState
+Qwen3.5-9B
+Figure 2: Accuracy gains and token consumption </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>across nine benchmarks. Left, upper: OptiCycle gains over
+direct generation; left, lower: OptiState gains over OptiCycle, in percentage points. Background bands separate
+model series; the gain panels use different horizontal scales and differences between rounded scores. Right: macro
+accuracy versus mean recorded input plus output tokens per trajectory on Qwen3.5-9B, with both metrics averaged
+equally across benchmarks. Dashed lines mark OptiCycle&#x27;s accuracy and token consumption.
+Table 2: Macro-average accuracy (%) across nine opti-
+mization benchmarks. † marks evaluations with missing
+scores counted as failures; see Appendix A.1.
+Model direct OptiCycle OptiState
+Qwen3-0.6B0.06%0.01% 0.01%
+Qwen3-1.7B 2.93% 13.28%26.79%
+Qwen3-4B 50.26% 62.74%64.22%
+Qwen3-8B 58.01%65.49%65.00%
+Qwen3-14B 17.53%66.99%66.38%
+Qwen3.5-0.8B 0.00%2.48% 0.71%
+Qwen3.5-2B 0.15%11.13% 9.52% †
+Qwen3.5-4B 8.58% </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>On Qwen3.5-9B, OPTICYCLEachieves higher
+macro accuracy with fewer recorded tokens
+than Reflexion, Chain-of-Experts, OptiMUS,
+AutoFormulation, and ORMind (Figure 2, right).
+It uses 11.77 thousand input plus output tokens
+per trajectory, versus 14.54 for Reflexion, 31.60
+for OptiMUS, and 34.38 for AutoFormulation.
+Compared with Reflexion, it gains 4.29 percentage
+points in accuracy while using 19.0% fewer tokens.
+Direct Generation and CAFA use fewer tokens but
+achieve lower accuracy. OPTISTATEadds 2.31 per-
+centage points over OPTICYCLEat 84.2% higher
+token consumption. See Appendix A for token
+accounting.</blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Without any additional training or fine-tuning,
+our harnesses outperform several post-trained
+optimization models in macro accuracy (Figure 4).
+6
+0.6 1.7 4 8 14
+Parameters (B; log scale)
+0
+20
+40
+60
+80Macro accuracy (%)
+Qwen3
+Capability
+Bottleneck
+State
+Advantage</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Structure
+Adding explicit formulation state produces
+selective gains (Figure 2, left). The largest
+improvements occur on Qwen3.5-4B and
+Qwen3-1.7B, while several other backbones show
+little benefit or a decline relative to OPTICYCLE.
+This pattern is not monotonic in model size:
+structured state helps some smaller models
+substantially but does not reliably improve the
+smallest variants. Its contribution is therefore more
+dependent on the backbone than the gains from
+executable interaction.</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Executable interaction also benefits non-Qwen
+models (Figure 5). OPTICYCLEraises
+macro accuracy from 44.42% to 69.28% on
+Phi-4-reasoning and from 57.09% to 67.52% on
+Magistral-Small-2509; OPTISTATEadds 1.25
+and 0.16 percentage points, respectively. On
+DeepSeek
+R1-Distill
+Llama-8B
+Phi-4
+reasoning
+14B
+Magistral
+Small-2509
+24B
+GPT-OSS
+20B
+0
+20
+40
+60
+80Macro accuracy (%)
+0.28
+44.42
+57.09
+39.25
+1.74
+69.28
+67.52
+67.38
+0.73
+70.53
+67.68
+68.77
+Direct Generation
+OptiCycle
+OptiState
+Figure 5: Macro accuracy (%) across nine benchmarks
+on non-Qwen models, including GPT-OSS-20B. Values
+are unweighted means of benchmark avg@kscores.
+GPT-OSS-20B, accuracy rises from 39.25%
+(Direct Generation) to 67.38% (OPTICYCLE) and
+68.77% (OPTISTATE), gains of 28.13 and a further
+1.39 percentage points. OPTICYCLEaccounts for
+most of the gains on these three models.
+DeepSeek-R1-Distill-Llama-8B remains below
+2%: </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>While our harnesses improve optimization-
+modeling performance across the evaluated bench-
+marks, the experiments compare complete work-
+flows with method-specific inference budgets. In
+particular, OPTISTATEadds both an initial formu-
+lation call and a revisable representation to OPTI-
+CYCLE. We report recorded token consumption for
+the Qwen3.5-9B comparison; matched-budget ab-
+lations, trajectory-level repair analysis, and latency
+measurements can further clarify the contributions
+and costs of individual components.
+We have primarily evaluated 11 Qwen vari-
+ants, with additional experiments on DeepSeek-
+R1-Distill-Llama-8B, Phi-4-reasoning, Magistral-
+Small-2509, and GPT-OSS-20B. Configuration re-
+visions differ across model generations, so these
+results characterize the evaluated model–harness
+settings. The reported accuracies are point esti-
+mates without uncertainty intervals; </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>broader model
+coverage and uncertainty quantification would fur-
+ther strengthen the empirical findings.
+Finally, our evaluation uses objective-value or
+status agreement as a common outcome-level mea-
+sure across benchmarks. Extending verification
+to decision-vector feasibility, constraint satisfac-
+tion, and formulation equivalence would provide a
+more comprehensive assessment of modeling cor-
+rectness.
+Ethical Considerations
+This work studies the use of language models for
+automated optimization modeling. Incorrect for-
+mulations or solver implementations may produce
+misleading solutions, especially in consequential
+decision-making settings. Our evaluation focuses
+on benchmark accuracy and does not establish reli-
+ability for real-world deployment. Human verifica-
+tion remains important before applying generated
+optimization models. Additionally, repeated model
+inference and solver </blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Generated programs execute in Python with SciPy,
+PuLP, and PySCIPOpt. The runner uses host sub-
+processes within temporary task directories; hidden
+grader files are not copied into these directories.
+Baseline inference used eight independent vLLM
+endpoints. Structured JSON, routing, and compila-
+tion stages may use direct decoding, while stages
+involving semantic analysis, search, or traceback
+debugging retain reasoning, according to each har-
+ness&#x27;s configuration.
+For each benchmark, avg@k is the percentage
+of correct trajectories among all planned samples
+over all problems. Trajectories with missing scores
+count as incorrect and remain in the denominator.
+It is an estimate of average single-trajectory accu-
+racy, not the probability that at least one of k sam-
+ples succeeds. Macro accuracy is the unweighted
+mean of these benchmark accuracies. The grader
+compares numerical objective </blockquote></details></li><li><strong>Contribution clarity — pages 12–13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>values using abso-
+lute tolerance 10−2 and relative tolerance 10−4,
+or checks agreement on infeasible/unbounded
+status. Missing or unparseable answers count as
+failures. Grading is performed after inference and
+is not used for search, reflection, or candidate se-
+lection.
+12
+Table 4: Implemented workflows and method-specific inference budgets.
+Method Adapted procedure Budget
+Direct Generation Generate a complete solver program and execute it once. One model call
+CAFA Use compact OR-specific prompting and examples. One model call
+Reflexion Generate tests and an initial program, execute it, reflect on the
+observations, and revise.
+At most one revision
+Chain-of-Experts A conductor selects three of seven expert types; a reducer combines
+their outputs.
+Three experts and a reducer
+OptiMUS A manager schedules Formulator, Programmer, and Evaluator roles
+over structured state.
+At most ten </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +524,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

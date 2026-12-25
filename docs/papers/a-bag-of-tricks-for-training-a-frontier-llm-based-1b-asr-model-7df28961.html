@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>A Bag of Tricks for Training a Frontier LLM-Based 1B ASR Model</h1>
           <p class="hero-copy">Shiladitya Dutta, Zakaria Aldeneh, Shaoen Qin, Loren Lugosch, Zijin Gu, Tatiana Likhomanenko</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,276 @@
             <p>Public Automatic Speech Recognition (ASR) leaderboards are dominated by systems that attach an acoustic encoder to a pre-trained large language model (LLM). These models&#x27; training stages mirror those of LLMs: pre-training, supervised fine-tuning (SFT), and reinforcement learning (RL). Yet progress in state-of-the-ar...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>This paper presents clear, reproducible, and transparent scientific documentation of LLM-based ASR training pipelines, addressing an important gap left by opaque industry technical reports. The empirical controls, systematic ablations, and candid limitation disclosures warrant curation.</p>
+      <p>The authors explicitly disclose key limitations, including restricting scope to English ASR, performing intermediate stage ablations at smaller compute scale than final runs, reporting single training runs without seed variance, and omitting evaluations of inference efficiency or downstream spoken language understanding tasks.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-25T06:00:38.582705+00:00.</p>
+        <p>Coverage: 32888 of 32888 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>A Bag of Tricks for Training a Frontier
+LLM-Based 1B ASR Model
+Shiladitya Dutta,Zakaria Aldeneh †,Shaoen Qin,Loren Lugosch,Zijin Gu ‡,Tatiana Likhomanenko †,‡
+Apple
+†Coreadvising, ‡WorkdonewhileatApple
+PublicAutomaticSpeechRecognition(ASR)leaderboardsaredominatedbysystemsthatattachanacousticencodertoa
+pre-trainedlargelanguagemodel(LLM).Thesemodels&#x27;trainingstagesmirrorthoseofLLMs:pre-training,supervisedfine-
+tuning(SFT),andreinforcementlearning(RL).Yetprogressinstate-of-the-art(SoTA)ASRmodelsisalmostexclusively
+documentedthroughtechnicalreportsthatomitmanytrainingandablationdetails,leavingitunclearwhichdecisionsdrive
+frontierperformance.Toaddressthisgapintheliterature,webuildonesuchsystemendtoend:CTCpre-trainingofthe
+acousticencoder,SFTofanadapterandlanguagemodeldecoder,andRLpost-trainingofthedecoderwithGRPO.At
+eachstage,weablateandsweepthedesignspace,reportingwhicharchitectureandtraining</blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>technical reports accompanying model releases instead of ablation-
+driven studies (Saon et al., 2025; Liu et al., 2025; Shi et al., 2026). While valuable, these reports omit many
+details about the design decisions that drove performance. Meanwhile, architectural papers that investigate
+these questions are conducted at smaller scale and evaluated on a narrow band of datasets (e.g., LibriSpeech,
+Panayotov et al., 2015) so it is unclear how their conclusions transfer to frontier-scale systems.
+This paper supplements that missing record. We build a995M-parameter (≈1B) model that achieves SoTA
+performance as measured by word error rate (WER) on English ASR relative to public models of comparable
+scale (1B parameters or less). As seen in Figure 1 and Table 1, the architecture is composed of an acoustic
+encoder producing audio latents that are fed into a language model (LM) which generates the </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>encoder processes audio into latent tokens which are
+fed through an adapter into the language model which then auto-regressively generates text.
+Table 1Architecture of the final system (Figure 1): (a) acoustic encoder, (b) adapter, and (c) language model for the
+pre-trained and custom variants.
+(a)Encoder
+Params 375M
+Layers / dim / FFN 36 / 896 / 2560
+Heads 8
+Block SwiGLU, RMSNorm
+Attention QK-Norm, ALiBi
+Window 200 frames
+Down-sampler 3 conv,k=5
+Channels 512→768→896
+Up-sample2×(hidden)
+Frame rate 12.5Hz
+Output CTC, 1k wordpiece
+(b)Adapter
+Params 24M
+Layers 2
+Heads×dim8×128
+FFN dim 2816
+Attention non-causal
+Window 25 frames
+Position ALiBi
+Final proj. SwiGLU gate
+Output scale matched to LM
+Prompt emb. 8
+(c)Language Model
+Pre-tr. Custom
+Params 596M 575M
+Init Qwen3 random
+Layers 28 36
+Dim / FFN 1024 / 3072
+Heads (KV) 16 (8)
+Vocab 152k 8k</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>T raining data.The bulk of our training data consists of 10M hours of English speech collected from licensed,
+publicly accessible sources. We pseudo-label the dataset by combining Whisper (Radford et al., 2023) and
+Parakeet (Sekoyan et al., 2025) hypotheses with ROVER (Fiscus, 1997), with additional filtering on label
+confidence and for music. To augment this dataset, we combine several human-labeled datasets: LibriHeavy
+(Kang et al., 2024) (50k hours), SPGISpeech (O&#x27;Neill et al., 2021) (5k hours), CommonVoice (Ardila et al.,
+2020) (3.5k hours), VoxPopuli (Wang et al., 2021) (500 hours), and Fisher (Cieri et al., 2004) (2k hours).
+Each successive stage in the training pipeline (i.e., pre-training, SFT, RL) relies on less data than the previous
+stage. As a result, we use a progressively higher proportion of human-labeled data at each stage, since our
+limited supply of human-labeled audio </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>can cover a larger share of the smaller datasets required. For our main
+training run, encoder pre-training processes 48M hours of audio at a 98/2 pseudo-labeled to human-labeled
+ratio, SFT 1M hours at 70/30, and RL 6k hours of entirely human-labeled audio.
+Evaluation data.We report a suite of 9 benchmarks spanning read speech (LibriSpeech, Panayotov et al.,
+2015; WSJ Nov&#x27;92, Paul and Baker, 1992), talks &amp; lectures (VoxPopuli), crowd-sourced speech (Common-
+Voice; FLEURS, Conneau et al., 2023), meeting speech (CHiME-6, Watanabe et al., 2020), and telephony
+conversation (Hub5&#x27;00 CallHome, Linguistic Data Consortium, 2002; and Switchboard, Godfrey et al., 1992).
+For results,dev-a vgis the average over a dev split of the dataset suite, whiletest-a vgaverages over a test
+split. Ablation tables report WER (%) on LibriSpeechdev-cleananddev-otherindividually alongside
+dev-a vg. Note </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The encoder is a 375M-parameter transformer. Similar to Granite-Speech (Saon et al., 2025), we choose a
+CTC objective to train the encoder (Graves et al., 2006). The input is 80-dimensional log-mel features at
+10ms frame shift. A convolutional front-end reduces the frame rate to12.5Hz. Since the12.5Hz frame rate
+is close to the token rate of our 1k wordpiece vocabulary, we up-sample the encoder output by2×in hidden
+space, allowing multiple predicted tokens per frame. The transformer trunk is 36 layers with embedding
+dimension 896 and FFN dimension 2560. The layers use SwiGLU, RMSNorm, QK-Norm, ALiBi positional
+biases, and 200-frame (16s) windowed attention. Training uses AdamW with a peak learning rate (LR) of
+2e-4 and cosine decay schedule. We use a per-GPU batch size of 3600seconds with no gradient accumulation.
+Due to cluster availability, the down-sampler ablation shown in Table 2 </blockquote></details></li><li><strong>Contribution clarity — pages 3–4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>uses 8 H100s while the design ladder
+ablation shown in Table 3 uses 16 H100s, so numbers are comparable within a table but not across them. All
+evaluation numbers are from greedy CTC decoding.
+3
+Table 2Down-sampler architecture sweep. We compare frame stacking against convolutional down-samplers to identify
+an effective way to reduce the encoder&#x27;s frame rate.
+LibriSpeech All 9 sets
+Configurationdev-clean dev-other dev-a vg
+Stacking 4.03 9.53 14.37
+Conv-9 2.91 7.05 12.02
+Conv-5 2.86 7.06 11.89
+Table 3Transformer trunk ablation. We build up from a Whisper-style baseline to a modernized transformer block,
+then test the cost of adapting the encoder for streaming.
+LibriSpeech All 9 sets
+Configurationdev-clean dev-other dev-a vg
+Baseline 2.28 5.38 10.91
++ modernized transformer 2.21 4.92 10.57
++ ALiBi 2.07 5.03 10.50
++ 200-frame window 2.09 5.04 10.47
++ causal 3.88 9.66 15.39</blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The decoder stage consists of a decoder language model (LM) and an adapter that maps the encoder&#x27;s output
+intothedecoder&#x27;slatentspace. Theadapterisa2-layertransformerwithALiBi, 25-framewindowedattention,
+and a gated final projection. A randomly initialized adapter emits activations whose scale is unrelated to
+the decoder&#x27;s text embedding distribution, and the mismatch dominates early training. Therefore, for pre-
+4
+Table 4Adapter architecture ablations. We study how attention scope, projection design, and learnable prompt
+embeddings in the adapter affect the encoder-to-decoder handoff.
+LibriSpeech All 9 sets
+Configurationdev-clean dev-other dev-a vg
+Causal 2.06 4.53 9.12
++ 25 Window 2.03 4.37 9.07
+Non-causal 2.05 4.54 9.21
++ 25 Window 2.01 4.32 8.94
++ SwiGLU Final 1.89 4.15 8.87
++ 8 prompt embeddings 1.90 4.33 8.77
+Table 5Decoder-stage ablations. Panel (a) studies how much of the </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>pre-trained encoder and language model to update
+during SFT. Panel (b) studies the role of decoder scale and text pre-training.
+LibriSpeech All 9 sets
+Configurationdev-clean dev-other dev-a vg
+(a) Which parameters to train?
+LoRA, Frozen encoder 1.98 4.21 8.90
+Full FT, Frozen encoder 1.64 3.63 8.62
+Full FT, Trainable encoder 1.76 3.98 8.23
+(b) Which language model to use?
+SmolLM2-135M 1.91 4.39 9.37
+Qwen3-0.6B 1.76 3.98 8.23
+Qwen3-1.7B 1.69 3.53 7.31
+Qwen3-0.6B, Random init 1.87 3.94 8.61
+Custom, Random init 1.63 3.70 8.55
+trained decoders, we initialize the adapter&#x27;s output projection so that its activation norm matches that of the
+decoder&#x27;s embedding table. We prepend 8 learnable prompt embeddings to the audio sequence. The model
+is trained with next-token cross-entropy on the transcript. We use a per-GPU batch size of 500seconds with
+no gradient accumulation. Due to cluster </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Adapter design.Table 4 sweeps the adapter, trained at LR 5e-5 while freezing the encoder and fully
+fine-tuning Qwen3-0.6B as the decoder. We first vary the scope of adapter attention. Restricting attention
+to a 25-frame window helps uniformly for both causal and non-causal variants, with non-causal windowed
+best overall. We attribute this to the CTC encoder&#x27;s output already being aligned, which makes temporal
+locality a useful inductive bias for the adapter. A SwiGLU final projection, which enables input-dependent
+feature modulation, yields a small gain of 0.07% ondev-a vg; we adopt it because it adds few parameters
+and improves both LibriSpeech splits. Adding eight learnable prompt embeddings gives an additional gain
+of 0.10% and provides learned conditioning for the decoder.
+Fine-tuning scope.Panel (a) of Table 5 asks how much of the pre-trained encoder and language model to
+update </blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>for our task, using Qwen3-0.6B and the best adapter configuration from Table 4. LoRA is applied at
+r=128to all attention and MLP projections with dropout 0.05 and LR 5e-5; full fine-tuning uses LR 1e-5. Full
+fine-tuning outperforms LoRA by 0.28% ondev-a vg: consuming a new modality likely shifts the decoder&#x27;s
+input distribution too far for a low-rank update to fully capture. Unfreezing the encoder helps further still.
+Trained at LR 2.5e-6, it contributes a further 0.39% ondev-a vg, indicating that the encoder still needs
+joint adaptation. The gain is not uniform: read speech regresses (+0.12% WERdev-clean, +0.35% WER
+dev-other), suggesting that joint fine-tuning trades some clean-speech performance for broader domain
+robustness.
+5
+Language model choice.Panel (b) of Table 5 sweeps pre-trained LMs of 135M, 0.6B, and 1.7B parameters,
+fully fine-tuning both the encoder and the LM. Scale </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>behaves as expected: SmolLM2-135M (Ben Allal et al.,
+2025) loses 1.14% ondev-a vgagainst Qwen3-0.6B (Yang et al., 2025), while Qwen3-1.7B gains 0.92%. A
+randomly initialized Qwen3-0.6B trained entirely during the SFT stage loses 0.38% ondev-a vgcompared
+to its pre-trained counterpart. Since small LMs allocate a large share of their parameters to vocabulary
+(Qwen3-0.6B&#x27;s tied input-embedding/output matrix for its 151,936-token vocabulary is roughly 25% of the
+model), we shrink the vocabulary to 8k BPE tokens and reallocate the freed 147M parameters to depth (28
+to 36 layers). This randomly initialized custom decoder loses 0.32% ondev-a vgcompared to the pre-trained
+baseline. These results suggest that a pre-trained LLM is not a prerequisite for strong ASR performance
+at this scale. An inherited language model remains valuable for adjacent features such as translation or
+contextual </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Our final stage applies reinforcement learning with GRPO (Shao et al., 2024) to the SFT checkpoint, using
+negative WER as the reward. We ablate parameters that govern sampling exploration and regularization.</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>From a modeling perspective, RL post-training can close the domain gap between teacher-forced training
+and auto-regressive inference. Specifically for ASR, it helps to reduce hallucinations and improve generation
+quality (Shi et al., 2026; Shivakumar et al., 2025). GRPO works by sampling a group of candidate transcripts,
+or rollouts, for each utterance at non-zero temperature. Each rollout&#x27;s reward is its negative word error rate
+and its advantage is its normalized reward relative to its own group. The policy is updated to make better-
+than-average rollouts (i.e., high advantage) more likely and worse-than-average ones less likely.
+Specifically, we drawK=8rollouts per utterance with a batch size ofB=3utterances per rank. The resulting
+advantage is applied to every token of its rollout, while importance ratios and clipping are token-level. Both
+the policy gradient and the KL term are </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>RL performance reflects a trade-off between sampling exploration and regularization. Sampling widens the
+policy&#x27;s output distribution, since a group whose rollouts all score alike yields no relative advantage and
+therefore no gradient. Regularization pulls the other way, bounding how far the policy may move from its
+SFT behavior. Table 6 addresses each. The two panels share a pivot run (temperature 0.8, SpecAugment,
+no auxiliary loss, KL 0.01) appearing as the last row of (a) and the first of (b).
+Sampling temperature and domain randomization.Panel (a) of Table 6 shows that sampling temper-
+atures of 0.3, 0.6, and 0.8 givedev-a vgof 8.19%, 8.05% and 8.02%. Most of the gain comes from 0.3 to 0.6,
+as at 0.3 the rollouts are too similar for group-relative advantages to carry signal. We then additionally apply
+SpecAugment (Park et al., 2019) to the audio as domain randomization to increase </blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>robustness, yielding a
+large improvement of 0.35% ondev-a vg.
+KL and auxiliary loss.The SFT auxiliary loss adds a cross-entropy loss against the ground-truth, intended
+to stop the policy drifting from capabilities established during SFT. Panel (b) of Table 6 shows that the
+addition of this SFT auxiliary loss is harmful, costing 0.21% and 0.17% ondev-a vgat KL 0.01 and 0.05
+respectively. The KL penalty, a per-tokenk 3 estimate against the frozen SFT reference on the sampled
+sequences, is comparatively inert between 0.01 and 0.05 for no SFT auxiliary loss; we keep 0.01.
+Read together, the key factor in our setup is getting varied signal into the update, not preventing the policy
+from diverging. Our best RL configuration improvesdev-a vgby 0.56% over SFT.
+6
+Table 6RL ablations. Panel (a) studies how sampling exploration affects RL post-training. Panel (b) studies how
+regularization against </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the SFT reference policy affects it.
+LibriSpeech All 9 sets
+Configurationdev-clean dev-other dev-a vg
+(a) What sampling temperature to use?
+0.3 1.62 3.71 8.19
+0.6 1.57 3.62 8.05
+0.8 1.58 3.57 8.02
++SpecAug 1.62 3.71 7.67
+(b) How much to regularize against the SFT policy?
+No SFT auxiliary loss
+KL 0.01 1.62 3.71 7.67
+KL 0.05 1.65 3.63 7.69
+SFT auxiliary loss
+KL 0.01 1.62 3.72 7.88
+KL 0.05 1.60 3.67 7.86
+Table 7RL versus continued SFT. Both are trained on the RL data mix, starting from an earlier SFT checkpoint than
+the one used elsewhere in this section, so the baseline differs from Table 5. Numbers are comparable within this table
+but not across tables.
+LibriSpeech All 9 sets
+Configurationdev-clean dev-other dev-a vg
+SFT checkpoint 1.77 4.04 8.43
++ Continued SFT 1.45 3.40 9.39
++ RL 1.77 3.90 8.08
+RL versus continued SFT.To test whether RL&#x27;s gain comes from further training or from the RL </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>data
+itself, Table 7 compares RL with continued supervised training on the same data. This experiment starts
+from an earlier SFT checkpoint than the rest of the paper, so its baseline differs from Table 5. Continued
+SFT improvesdev-cleananddev-otherbut degradesdev-a vgby 0.96%, while RL improvesdev-a vgby
+0.35%. RL does not improvedev-clean, but it avoids the cross-domain degradation. This result suggests
+the benefit of RL is not explained by exposure to its training data.</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>with frontier systems. This yields two models with different language models: pre-trained Qwen3-0.6B and
+our custom8k-vocabulary,36-layer decoder. Table 8 reports the results.
+Performance.Our best configuration,RL Custom, reaches 7.67%test-a vgWER. This is ahead of
+Parakeet-TDT v2 and v3 by 0.55% and 0.72%, ahead of Canary-1b-v2 by 1.73%, and ahead of Qwen3-
+ASR-0.6B (0.9B params) by 0.22%,currently one of the strongest sub-1B ASR models.Only Qwen3-
+ASR-1.7B (2.0B params), at roughly twice the parameter count, remains ahead by 0.86%. These comparisons
+concern English ASR: several models are multilingual or support translation, capabilities our model does not
+target. This performance compounds improvements from each stage. Our CTC encoder alone is ahead of
+Whisper large-v3 and large-v3-turbo, systems 4×and 2×its size. SFT on the combination of our encoder and
+custom decoder brings WER </blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>down to 8.10%, a 1.66% absolute or 17.0% relative decrease. Lastly, RL further
+improves WER by 0.43% absolute or 5.3% relative. In total, the multi-stage pipeline yields a cumulative
+2.09% reduction from CTC encoder to post-trained model.
+Custom LM at scale.Our custom decoder is better than the pre-trained Qwen3-0.6B decoder both after
+7
+Table 8EnglishASRresults(WER,%)onour9-benchmarktestsuite.Oursreportsourmodelaftereachtrainingstage
+(CTC, SFT, RL) with either the Pretrained (Qwen3-0.6B) or Custom decoder, against released Whisper, Qwen3-ASR,
+Parakeet-TDT, and Canary baselines. Our best configuration is competitive with frontier systems of 1B params or
+less, outperforming both Parakeet-TDT versions, Canary-1B-v2, and Qwen3-ASR-0.6B.test-a vgis the unweighted
+average over all sets. All evaluations use greedy decoding with the Whisper normalizer.
+Ours External baselines
+CTC SFT RL Whisper </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Qwen3-ASR Parakeet Canary
+Pretrained Custom Pretrained Custom large-v3 large-v3-turbo 0.6B 1.7B TDT v2 TDT v3 1b-v2
+Total Parameters 375M 995M 974M 995M 974M 1.55B 0.8B 0.9B 2.0B 0.6B 0.6B 1.0B
+Read speech
+test-clean2.34 1.49 1.45 1.51 1.40 1.98 2.05 2.12 1.62 1.68 1.93 2.20
+test-other5.09 3.29 2.95 3.28 2.97 3.92 4.24 4.46 3.39 3.19 3.59 3.58
+nov923.63 3.38 3.34 3.43 3.24 3.32 3.68 2.80 2.53 3.47 4.15 3.92
+Talks &amp; lectures
+voxpopuli-en8.23 6.25 6.24 6.21 6.04 8.27 9.41 6.93 6.10 5.78 5.95 5.96
+Crowdsourced speech
+commonvoice-en14.82 9.21 8.94 8.90 8.88 10.96 12.90 9.44 7.20 8.60 8.31 8.45
+fleurs-en7.88 6.02 6.20 6.02 6.17 9.23 9.61 5.93 4.88 5.83 6.53 6.14
+Meetings
+chime626.79 26.31 25.95 24.36 24.54 28.06 28.55 22.29 20.11 26.24 25.33 31.28
+Telephone conversations
+hub05-callhome10.73 9.79 9.64 9.33 8.90 13.96 13.36 9.84 8.76 10.94 10.35 12.58
+hub05-switchboard8.35 8.23 8.18 7.02 6.87 </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>12.81 12.37 7.22 6.67 8.23 9.38 10.49
+test-a vg9.76 8.22 8.10 7.78 7.67 10.28 10.69 7.89 6.81 8.22 8.39 9.40
+SFT (0.12% better) and RL (0.11% better). This inverts the smaller-scale ablation in Section 5.2, where the
+pre-trained decoder was ahead. This result suggests that the custom decoder with its random initialization
+and a deeper network needs more data and training scale to converge.</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Our work focuses on English ASR, and it does not study whether the architectural and training choices
+identified here generalize to multilingual ASR or related speech tasks such as translation. Furthermore,
+while we validate two final configurations at frontier training scale, the individual ablations are done at
+smaller scales due to compute availability, thus it is possible their findings may not general in larger regimes.
+Additionally, all results come from single training runs and we did not measure run-to-run variance, so small
+differences between configurations may not be meaningful. Finally, our evaluation focuses on recognition
+accuracy as measured by WER and does not investigate other factors such as inference efficiency or named
+entity recognition accuracy.</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +342,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

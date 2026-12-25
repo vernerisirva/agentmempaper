@@ -210,7 +210,11 @@ class PublicSiteTests(unittest.TestCase):
     """The files committed to this repository, as visitors get them."""
     ROOT = Path(__file__).resolve().parents[1]
     KNOWN = {"900e80c4089b9d17d01f95e89aba26a0fd10feab43d5763c10d0f713f67fe822",
-             "7452731248b2876f786634ec383a3854589309450eb613731d50b23a5a9259f8"}
+             "7452731248b2876f786634ec383a3854589309450eb613731d50b23a5a9259f8",
+             "d2503f0c1fe5bb5395669ae9daa4f2e8401d870d0afc30a998a81b82e5c02946",
+             "5b202b2e8ffa884418768f08f9b1553e3137a4e7ff48d4a43a6b21208db40a42",
+             "88c12fb7065b3f07c80e93ce57394e646769ff64412c7b9a0b5723692a28e74e",
+             "66002f88d7a50ca53ce556e6c92f1010181ea4edc99fa8dbd65ab26026dffb09"}
 
     @staticmethod
     def marks(html):

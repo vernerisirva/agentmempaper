@@ -85,6 +85,13 @@ def _expire(db, moment):
     return True
 
 
+def feed_limit(day):
+    """One shared daily ceiling for new papers and history, in UTC."""
+    if date(2026, 12, 26) <= day <= date(2026, 12, 30):
+        return 4 * USD
+    return FEED
+
+
 def headroom(db, day):
     """Nanodollars this lane may still commit today, whichever limit is the closest."""
     used = provider_budget._totals(db, day)
@@ -99,7 +106,7 @@ def headroom(db, day):
     row = db.execute("SELECT spent FROM operational_daily_budget WHERE day=?", (str(day),)).fetchone()
     router = max(LIMIT["openrouter"], math.ceil((row[0] if row else 0) * USD))
     combined = sum(map(provider_budget.allowance, LIMIT)) - router - sum(used.values())
-    return max(0, min(FEED - lane, combined,
+    return max(0, min(feed_limit(day) - lane, combined,
                       provider_budget.allowance(PROVIDER) - google - max(0, SCIENCE - science) - RECOVERY))
 
 
@@ -125,6 +132,10 @@ def open_run(path, *, reasons=None, leave=0):
         if db.execute("SELECT 1 FROM operational_provider_calls WHERE provider=? AND basis='disputed'", (PROVIDER,)).fetchone():
             return refuse("google_bill_disputed")
         hold = headroom(db, day) - leave
+        # A late interrupted hold also counts against the following UTC day.
+        last = (moment + LIFETIME + GRACE).date()
+        if feed_limit(last) < feed_limit(day):
+            hold = min(hold, headroom(db, last))
         if hold < MINIMUM:
             return refuse("interest_share_unavailable")
         owner = uuid4().hex

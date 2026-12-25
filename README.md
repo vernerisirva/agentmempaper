@@ -661,7 +661,7 @@ daily list. Papers the filter rejected, the archived computer vision library, re
 papers and papers without an abstract are not sent.
 
 It runs [after the day's list is finished](.github/workflows/interest-history.yml) and
-spends what is left of that day's $2.50. Each answer is saved at once in
+spends what is left of that day's shared interest allowance. Each answer is saved at once in
 `interest_scores_v1`, which is also the progress: a scored paper is never sent again, and
 the next run continues with the rest. One paper with several library records is sent once.
 A paper that two answers left out is asked about alone, and after four it is given up
@@ -752,11 +752,12 @@ could reach 398 that day. Its 100 calls earned no scientific completions.
 
 On 23 December 2026 the owner approved a separate share for the interest feed inside
 these limits. No limit rises: $10 Google, $3 OpenRouter, $0 OpenAI, $13 combined.
-[`interest_budget`](paper_scout/interest_budget.py) may commit at most $2.50 of
+[`interest_budget`](paper_scout/interest_budget.py) normally may commit at most $2.50 of
 Google's $10 per UTC day. It first leaves $4.50 for science, less what science already
 used that day, and $0.50 for recovery. OpenRouter's $3 always stays with science.
-[Historical scoring](#historical-interest-scores) spends from the same $2.50 and adds
-nothing to it.
+[Historical scoring](#historical-interest-scores) spends from the same allowance.
+For 26–30 December 2026 UTC only, the shared allowance rises to $4 and returns
+automatically to $2.50 on 31 December. Science and recovery reserves still apply.
 
 Each run takes one hold, recorded as spent, and saves it before the first request.
 Requests move their maximum out of the hold and return what they did not use. An

@@ -1,7 +1,7 @@
 """Score the historical library by interest, with what the day's reading list leaves of its share.
 
 The owner approved this second rollout stage on 23 December 2026. It adds no money: every
-request comes out of the same $2.50 a day, after the day's own list is finished. A score is
+request comes out of the same $2.50 ($4 on 26–30 Dec 2026 UTC) a day, after the day's own list is finished. A score is
 written once to ``interest_scores_v1`` and never replaced. That table is also the progress:
 the next run asks for whatever has no score yet. No assessment, receipt, queue or library
 row is changed, and nothing found here reaches a public page.

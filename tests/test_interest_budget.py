@@ -58,6 +58,28 @@ class LaneTests(unittest.TestCase):
         self.assertLessEqual(lane.FEED + lane.SCIENCE + lane.RECOVERY, LIMIT["google"])
         self.assertEqual(lane.FEED, 5 * USD // 2)   # The history shares this. It adds nothing.
 
+    def test_temporary_share_expires_by_utc_day(self):
+        for day in range(25, 32):
+            self.moment = datetime(2026, 12, day, 7, tzinfo=UTC)
+            self.assertTrue(lane.open_run(self.path))
+            expected = 4 * USD if 26 <= day <= 30 else lane.FEED
+            self.assertEqual(self.used(self.moment.date()), expected)
+            self.assertIsNone(lane.open_run(self.path))
+        self.assertEqual(lane.feed_limit(date(2027, 12, 26)), lane.FEED)
+
+    def test_temporary_share_preserves_recovery(self):
+        self.moment = datetime(2026, 12, 26, 7, tzinfo=UTC)
+        self.science(7 * USD, day=self.moment.date())
+        self.assertTrue(lane.open_run(self.path))
+        self.assertEqual(self.used(self.moment.date()), LIMIT["google"] - lane.RECOVERY)
+
+    def test_late_december_hold_respects_reset(self):
+        self.moment = datetime(2026, 12, 30, 23, 30, tzinfo=UTC)
+        self.assertTrue(lane.open_run(self.path))
+        self.moment += timedelta(minutes=75)
+        self.assertEqual(self.used(self.moment.date()), lane.FEED)
+        self.assertIsNone(lane.open_run(self.path))
+
     def test_a_run_holds_its_whole_share_before_the_first_request(self):
         self.assertTrue(lane.open_run(self.path))
         self.assertEqual(self.used(), lane.FEED)

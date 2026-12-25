@@ -576,7 +576,7 @@ class RunTests(FeedCase):
             self.moment = MORNING.replace(day=day)
             with patch.object(run, "first_scores", wraps=run.first_scores) as first:
                 self.score()
-            self.assertAlmostEqual(first.call_args.kwargs["keep"] / (2.5 * USD), share, places=3)
+            self.assertAlmostEqual(first.call_args.kwargs["keep"] / interest_budget.share(self.moment.date()), share, places=3)
 
     def test_scoring_leaves_money_for_the_list(self):
         self.intake(*(paper(n) for n in range(400)))

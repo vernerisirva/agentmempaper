@@ -39,6 +39,10 @@ MODEL = "gemini-3.8-flash"
 FEED = 5 * USD // 2
 SCIENCE = 9 * USD // 2
 RECOVERY = USD // 2
+#: On 25 December 2026 the owner approved a larger share for these UTC days only, first to last,
+#: so that the historical scores can be finished before Google's price doubles. Every other day
+#: has FEED again. No limit and no reserve changes.
+RAISED, RAISED_DAYS = 4 * USD, (date(2026, 12, 26), date(2026, 12, 30))
 #: Google's name for its half-price tier. It answers when it has spare capacity, or refuses.
 FLEX = "flex"
 #: Below this a run could not even score one day's papers.
@@ -51,6 +55,11 @@ GRACE = timedelta(minutes=10)
 
 def now():
     return datetime.now(UTC)
+
+
+def share(day):
+    """What this lane may commit on one UTC day."""
+    return RAISED if RAISED_DAYS[0] <= day <= RAISED_DAYS[1] else FEED
 
 
 def _tables(db):
@@ -99,7 +108,7 @@ def headroom(db, day):
     row = db.execute("SELECT spent FROM operational_daily_budget WHERE day=?", (str(day),)).fetchone()
     router = max(LIMIT["openrouter"], math.ceil((row[0] if row else 0) * USD))
     combined = sum(map(provider_budget.allowance, LIMIT)) - router - sum(used.values())
-    return max(0, min(FEED - lane, combined,
+    return max(0, min(share(day) - lane, combined,
                       provider_budget.allowance(PROVIDER) - google - max(0, SCIENCE - science) - RECOVERY))
 
 

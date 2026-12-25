@@ -570,13 +570,13 @@ class RunTests(FeedCase):
         self.assertEqual(self.rows("SELECT COUNT(*) FROM operational_provider_calls WHERE basis='reserved'"), [(1,)])
 
     def test_more_is_left_for_the_list_once_the_price_has_doubled(self):
-        for day, share in ((30, .35), (31, .55)):
+        for day, budget, share in ((25, 2.5, .35), (30, 4, .35), (31, 2.5, .55)):
             self.path.unlink()
             self.setUpLedger()
             self.moment = MORNING.replace(day=day)
             with patch.object(run, "first_scores", wraps=run.first_scores) as first:
                 self.score()
-            self.assertAlmostEqual(first.call_args.kwargs["keep"] / (2.5 * USD), share, places=3)
+            self.assertAlmostEqual(first.call_args.kwargs["keep"] / (budget * USD), share, places=3)
 
     def test_scoring_leaves_money_for_the_list(self):
         self.intake(*(paper(n) for n in range(400)))

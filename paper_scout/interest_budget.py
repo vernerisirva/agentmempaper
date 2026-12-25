@@ -39,8 +39,8 @@ MODEL = "gemini-3.8-flash"
 FEED = 5 * USD // 2
 SCIENCE = 9 * USD // 2
 RECOVERY = USD // 2
-#: Stage 2 of the rollout. Zero until the owner approves it.
-BACKLOG = 0
+#: Google's name for its half-price tier. It answers when it has spare capacity, or refuses.
+FLEX = "flex"
 #: Below this a run could not even score one day's papers.
 MINIMUM = USD // 4
 #: A run has a shorter job timeout and starts no request after this.
@@ -99,12 +99,12 @@ def headroom(db, day):
     row = db.execute("SELECT spent FROM operational_daily_budget WHERE day=?", (str(day),)).fetchone()
     router = max(LIMIT["openrouter"], math.ceil((row[0] if row else 0) * USD))
     combined = sum(map(provider_budget.allowance, LIMIT)) - router - sum(used.values())
-    return max(0, min(FEED + BACKLOG - lane, combined,
+    return max(0, min(FEED - lane, combined,
                       provider_budget.allowance(PROVIDER) - google - max(0, SCIENCE - science) - RECOVERY))
 
 
-def open_run(path, *, reasons=None):
-    """Take one hold for this run, or return nothing and say why."""
+def open_run(path, *, reasons=None, leave=0):
+    """Take one hold for this run, or return nothing and say why. ``leave`` stays free for a later run."""
     def refuse(reason):
         if reasons is not None:
             reasons.append(reason)
@@ -124,7 +124,7 @@ def open_run(path, *, reasons=None):
             return refuse("interest_run_active")
         if db.execute("SELECT 1 FROM operational_provider_calls WHERE provider=? AND basis='disputed'", (PROVIDER,)).fetchone():
             return refuse("google_bill_disputed")
-        hold = headroom(db, day)
+        hold = headroom(db, day) - leave
         if hold < MINIMUM:
             return refuse("interest_share_unavailable")
         owner = uuid4().hex
@@ -175,7 +175,11 @@ class InterestLedger:
             raise CostCeilingExceeded("google_suspended")
         if payload.get("model") != MODEL:
             raise CostCeilingExceeded("unexpected_model")
-        maximum, output = provider_budget.bound(PROVIDER, payload, self.day)
+        if payload.get("service_tier", FLEX) != FLEX:
+            raise CostCeilingExceeded("unexpected_tier")
+        # The full price is held for every tier, because the answer decides which one was billed.
+        maximum, output = provider_budget.bound(
+            PROVIDER, {k: v for k, v in payload.items() if k != "service_tier"}, self.day)
         with self._write() as db:
             self._run(db)
             if now() >= self.expires or daily_budget.utc_day() != self.day:
@@ -191,8 +195,11 @@ class InterestLedger:
                         _last_day(self.expires), maximum))
         return maximum
 
-    def settle(self, reference, usage, *, unsent=False, wrong_model=False):
-        """Price one request. An unknown cost stays at its maximum."""
+    def settle(self, reference, usage, *, unsent=False, wrong_model=False, tier=None):
+        """Price one request. An unknown cost stays at its maximum.
+
+        ``tier`` is what the answer itself reports. Only an answer that says it was served
+        at the half price is charged half. Silence means the full price."""
         with self._write() as db:
             late = db.execute("SELECT closed FROM interest_runs_v1 WHERE owner=?", (self.owner,)).fetchone()[0]
             row = db.execute("""SELECT output_limit,maximum FROM operational_provider_calls
@@ -206,6 +213,8 @@ class InterestLedger:
                     raise CostCeilingExceeded("unexpected_billing_model")
                 debit, basis = (0, "unsent") if unsent else provider_budget.charge(
                     PROVIDER, MODEL, self.day, usage, output, maximum)
+                if tier == FLEX and basis == "estimated":
+                    debit = -(-debit // 2)
             except CostCeilingExceeded:
                 # The same rule as the scientific ledger. If a bill cannot be trusted,
                 # the provider stays closed until someone reconciles it.

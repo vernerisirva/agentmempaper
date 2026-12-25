@@ -139,7 +139,7 @@ class FeedCase(unittest.TestCase):
         interest_budget.InterestLedger(self.path, owner).close()
         with closing(sqlite3.connect(self.path)) as db, db:
             db.execute("INSERT OR REPLACE INTO interest_reports_v1 VALUES(?,?,?)",
-                       (owner, str(self.moment.date()), json.dumps(result)))
+                       (owner, str(self.moment.date()), json.dumps(result | dict(listings=run.coverage(self.path, self.moment.date())))))
         return result
 
     def feed(self, day=None):

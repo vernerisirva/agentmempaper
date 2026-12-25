@@ -12,7 +12,7 @@ import re
 from string import Template
 
 from paper_scout import interest
-from paper_scout.interest_run import CORE, LISTING_DAYS, connect, prepare
+from paper_scout.interest_run import CORE, LISTING_DAYS, SCORE_DAYS, connect, prepare
 from paper_scout.batch_population import MIN_TITLE_IDENTITY_LENGTH
 from paper_scout.deduplication import normalize_text
 from paper_scout.runtime_snapshot import STATE_PATHS
@@ -137,8 +137,10 @@ def collect(root, today=None):
         newest = date.fromisoformat(lists[0]["day"])
         listed = {r["day"]: r["complete"] for r in db.execute(
             "SELECT day,complete FROM interest_listings_v1 WHERE origin=? AND day<=?", (CORE, str(newest)))}
-        scored, = db.execute("SELECT COUNT(*) FROM interest_scores_v1 WHERE version=? AND step='score' AND day=?",
-                             (interest.VERSION, str(newest))).fetchone()
+        # Historical papers share the scores table and are not this list's work.
+        scored, = db.execute("""SELECT COUNT(*) FROM interest_scores_v1 s JOIN interest_papers_v1 p USING(paper)
+                                WHERE s.version=? AND s.step='score' AND s.day=? AND p.first_seen>=?""",
+                             (interest.VERSION, str(newest), str(newest - timedelta(days=SCORE_DAYS)))).fetchone()
         last = db.execute("SELECT report FROM interest_reports_v1 WHERE day=? ORDER BY rowid DESC LIMIT 1",
                           (str(newest),)).fetchone()
         last = json.loads(last["report"]) if last else {}

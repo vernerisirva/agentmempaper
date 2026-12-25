@@ -1,0 +1,79 @@
+name: Paper Scout history
+# Scores older library papers by interest with what the day's reading list left of its
+# share (paper_scout/interest_history.py). It adds nothing to the $2.50 a day, runs only
+# after the day's list is finished, and never calls OpenRouter or OpenAI. The scores stay
+# in the private state. Nothing is published, assessed, promoted or rejected.
+# To stop it, disable this workflow. Progress is kept.
+
+on:
+  # The reading list's run dispatches this one after it has queued its own deployment.
+  workflow_dispatch:
+  schedule:
+    # A second try for a day whose first run was cut short. It ends at once if nothing is left.
+    - cron: "40 13 * * *"
+
+permissions:
+  contents: read
+
+# The one lock every writer of the private state shares.
+concurrency:
+  group: paper-scout-refs/heads/main
+  cancel-in-progress: false
+  queue: max
+
+jobs:
+  score:
+    if: >-
+      github.repository == 'vernerisirva/agentmempaper' && github.ref == 'refs/heads/main' &&
+      github.run_attempt == 1
+    runs-on: ubuntu-latest
+    # Shorter than interest_budget.LIFETIME, so nothing can be billed after a hold expires.
+    # The last request ends after 34 minutes at the latest. The rest is for saving the scores.
+    timeout-minutes: 55
+    environment: github-pages
+    env:
+      PAPER_SCOUT_INTEREST_RUN: ""
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: python -m pip install --disable-pip-version-check -r requirements-dev.txt
+      - name: Restore private state
+        env:
+          PAPER_SCOUT_STATE_REPO: ${{ vars.PAPER_SCOUT_STATE_REPO }}
+          PAPER_SCOUT_STATE_TOKEN: ${{ secrets.PAPER_SCOUT_STATE_TOKEN }}
+        run: python .github/scripts/paper_scout_state.py restore
+      - name: Hold what the reading list left
+        id: open
+        run: python -m paper_scout.interest_history open >> "$GITHUB_OUTPUT"
+      - name: Save the hold before any request
+        id: checkpoint
+        if: steps.open.outputs.owner != ''
+        env:
+          PAPER_SCOUT_STATE_REPO: ${{ vars.PAPER_SCOUT_STATE_REPO }}
+          PAPER_SCOUT_STATE_TOKEN: ${{ secrets.PAPER_SCOUT_STATE_TOKEN }}
+        run: |
+          python .github/scripts/prepare_paper_scout_state.py data/paper_scout.sqlite3 data/deep_research/paper_scout.sqlite3 data/engram/paper_scout.sqlite3 data/computer_vision/paper_scout.sqlite3
+          python .github/scripts/paper_scout_state.py persist
+      - name: Score the next historical papers
+        id: score
+        if: steps.checkpoint.outcome == 'success'
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          PAPER_SCOUT_INTEREST_RUN: ${{ steps.open.outputs.owner }}
+        run: python -m paper_scout.interest_history score
+      - name: Release the unused share and save every receipt
+        if: always() && steps.checkpoint.outcome == 'success'
+        env:
+          PAPER_SCOUT_INTEREST_RUN: ${{ steps.open.outputs.owner }}
+          PAPER_SCOUT_STATE_REPO: ${{ vars.PAPER_SCOUT_STATE_REPO }}
+          PAPER_SCOUT_STATE_TOKEN: ${{ secrets.PAPER_SCOUT_STATE_TOKEN }}
+        run: |
+          python -m paper_scout.interest_run close
+          python .github/scripts/prepare_paper_scout_state.py data/paper_scout.sqlite3 data/deep_research/paper_scout.sqlite3 data/engram/paper_scout.sqlite3 data/computer_vision/paper_scout.sqlite3
+          python .github/scripts/paper_scout_state.py persist

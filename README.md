@@ -634,7 +634,8 @@ These checks reduce errors and do not exclude them.
 **What happens to a wrong explanation.** Its wrong statements are listed by fingerprint in
 [`interest_withdrawn.json`](config/interest_withdrawn.json). From then on every list, old or
 new, shows the authors' own words and says why. Publication stops if such a statement would
-appear again. The original output stays in the private state for audits.
+appear again. The match is by exact wording, so list only distinctive statements. A paraphrase
+of the same error is not recognised. The original output stays in the private state for audits.
 
 **What stays separate.** Each card shows reading relevance, scientific reliability and
 methodological limitations as three fields. The full-text review never moves a paper in
@@ -644,6 +645,30 @@ The normal daily run starts the [workflow](.github/workflows/interest-feed.yml) 
 end, whether or not it succeeded. The fallback cron is a second try. It spends only the
 [interest feed share](#interest-feed-share). Scores, texts and receipts stay in private
 `interest_*_v1` tables.
+
+## Historical interest scores
+
+On 23 December 2026 the owner conditionally approved scoring the older library as well.
+[`interest_history`](paper_scout/interest_history.py) scores papers that the topic filter
+called relevant or doubtful, newest month first, with the same prompt and scales as the
+daily list. Papers the filter rejected, the archived computer vision library, reserved
+papers and papers without an abstract are not sent.
+
+It runs [after the day's list is finished](.github/workflows/interest-history.yml) and
+spends what is left of that day's $2.50. Each answer is saved at once in
+`interest_scores_v1`, which is also the progress: a scored paper is never sent again, and
+the next run continues with the rest. One paper with several library records is sent once.
+A paper that two answers left out is asked about alone, and after four it is given up
+and counted. New papers keep priority: history waits while many of the day's papers are
+unscored, and leaves $0.50 for a second list if arXiv's listing was incomplete.
+
+Requests ask for Google's half-price
+[Flex tier](https://ai.google.dev/gemini-api/docs/flex-inference), which may refuse when
+Google is busy. The full price is held first, and only an answer that itself reports
+`flex` is charged half. After one refusal the rest of the run pays the normal price.
+
+`python -m paper_scout.interest_history progress` prints the counts. The scores stay in
+the private state. They publish nothing and change no assessment, receipt, queue or list.
 
 ## Automatic paper assessment
 
@@ -723,8 +748,9 @@ On 23 December 2026 the owner approved a separate share for the interest feed in
 these limits. No limit rises: $10 Google, $3 OpenRouter, $0 OpenAI, $13 combined.
 [`interest_budget`](paper_scout/interest_budget.py) may commit at most $2.50 of
 Google's $10 per UTC day. It first leaves $4.50 for science, less what science already
-used that day, and $0.50 for recovery. OpenRouter's $3 always stays with science. The
-backlog share is zero until the owner approves the next stage.
+used that day, and $0.50 for recovery. OpenRouter's $3 always stays with science.
+[Historical scoring](#historical-interest-scores) spends from the same $2.50 and adds
+nothing to it.
 
 Each run takes one hold, recorded as spent, and saves it before the first request.
 Requests move their maximum out of the hold and return what they did not use. An
@@ -735,8 +761,9 @@ Both count against the same Google limit. The one exception is a bill that canno
 trusted, such as an answer from another model. As for a scientific request, it closes
 Google for every use until someone reconciles it. These rows carry `benchmark=2`: they
 use no paper or experiment slot, and they do not count as scientific spending.
-The feed runs after the day's scientific run, so science spends first. Google's price
-doubles on 31 December 2026. If science then uses $8, at most $1.50 is left for the feed,
+The feed runs after the day's scientific run, so science spends first. Google's
+price doubles on 1 January 2027, and the ledger charges the new price from 31 December.
+If science then uses $8, at most $1.50 is left for the feed,
 and papers it cannot score wait for the next day.
 
 #### Preliminary notes and rollback

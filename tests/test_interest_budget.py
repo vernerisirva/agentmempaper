@@ -55,14 +55,28 @@ class LaneTests(unittest.TestCase):
         self.assertEqual({p: provider_budget.allowance(p) for p in LIMIT},
                          dict(google=10 * USD, openai=0, openrouter=3 * USD))
         self.assertEqual(sum(map(provider_budget.allowance, LIMIT)), 13 * USD)
-        self.assertLessEqual(lane.FEED + lane.BACKLOG + lane.SCIENCE + lane.RECOVERY, LIMIT["google"])
-        self.assertEqual(lane.BACKLOG, 0)
+        self.assertLessEqual(lane.FEED + lane.SCIENCE + lane.RECOVERY, LIMIT["google"])
+        self.assertEqual(lane.FEED, 5 * USD // 2)   # The history shares this. It adds nothing.
 
     def test_a_run_holds_its_whole_share_before_the_first_request(self):
         self.assertTrue(lane.open_run(self.path))
         self.assertEqual(self.used(), lane.FEED)
         # Nothing is left open, so the charge cannot follow the ledger into later days.
         self.assertFalse(self.sql("SELECT 1 FROM operational_provider_calls WHERE debit IS NULL"))
+
+    def test_only_an_answer_that_reports_the_half_price_is_charged_half(self):
+        ledger = lane.InterestLedger(self.path, lane.open_run(self.path))
+        full = ledger.reserve("full", request()) and ledger.settle("full", USAGE)
+        flex = request() | dict(service_tier=lane.FLEX)
+        self.assertEqual(ledger.reserve("half", flex), ledger.reserve("silent", request()))   # held at the full price
+        self.assertEqual(ledger.settle("half", USAGE, tier="flex"), -(-full // 2))
+        self.assertEqual(ledger.settle("silent", USAGE, tier="None"), full)
+        maximum = ledger.reserve("standard", flex)
+        self.assertEqual(ledger.settle("standard", USAGE, tier="standard"), full)
+        ledger.reserve("refused", flex)
+        self.assertEqual(ledger.settle("refused", {}, tier="flex"), maximum)   # no usage, so no discount
+        with self.assertRaisesRegex(CostCeilingExceeded, "unexpected_tier"):
+            ledger.reserve("priority", request() | dict(service_tier="priority"))
 
     def test_total_never_exceeds_the_hold_and_unused_money_returns(self):
         ledger = lane.InterestLedger(self.path, lane.open_run(self.path))

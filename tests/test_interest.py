@@ -71,7 +71,7 @@ class RequestTests(unittest.TestCase):
         paper = dict(title="T" * 200, abstract="x" * 9000)
         for body, count in ((I.payload("score", I.listing([paper] * 24)), 1), (I.payload("compare", I.listing([paper] * 12)), 1),
                             (I.payload("wildcard", I.listing([paper] * 20)), 1), (I.write_request(paper), 1),
-                            (I.check_request(paper, GOOD)[0], 1)):
+                            (I.check_request(paper, GOOD)[0], 1), (I.origin_request(paper, GOOD)[0], 1)):
             self.assertLess(bound("google", body, date(2027, 1, 5))[0], USD // 5)
 
     def test_malformed_repeated_and_out_of_range_entries_are_dropped(self):
@@ -103,6 +103,20 @@ class ExplanationTests(unittest.TestCase):
             with self.subTest(change):
                 self.assertIn(fragment, " ".join(self.problems(**change)))
 
+    def test_an_abbreviation_keeps_the_meaning_the_abstract_gives_it(self):
+        source = "RHAE rises to 80.1. We use a mixture-of-experts (MoE) model and the retrieval score (RS)."
+        for text, wrong in (("It raised relative horizon-adjusted exploration (RHAE) to 80.1.", True),
+                            ("It raised RHAE (relative horizon-adjusted exploration) to 80.1.", True),
+                            ("It raised RHAE to 80.1.", False), ("RHAE (six agents) rose to 80.1.", False),
+                            ("A mixture of experts (MoE) helps.", False), ("Two MoEs (mixtures of experts) help.", False), ("Retrieval scores (RSs) rise.", False),
+                            ("Two MoEs (methods of evaluation) help.", True),
+                            ("Tested on three model families (RHAE rose).", False), ("Our metric (RHAE) rises.", False)):
+            with self.subTest(text):
+                self.assertEqual(bool(I.spelled_out(text, source)), wrong)
+        text = dict.fromkeys(I.STATEMENTS, "It raised RHAE.") | dict(why="It raised relative horizon-adjusted exploration (RHAE).")
+        self.assertEqual(I.mechanical(text, TITLE, source, quotes=False),
+                         ["why explains RHAE as relative horizon adjusted exploration, which the abstract does not"])
+
     def test_a_quote_survives_latex_and_line_numbers_but_not_a_changed_word_or_number(self):
         source = "We find $N^* \\propto C^{0.70}$ here. Growth is invari-009 ant from012 7.0% to 95.3%."
         for quote, same in (("We find N* proportional to C^0.70", True), ("Growth is invariant from 7.0% to 95.3%", True),
@@ -130,6 +144,49 @@ class ExplanationTests(unittest.TestCase):
         self.assertEqual(I.verdict_problems(text, list(I.STATEMENTS)), ["concern was not checked"])
         rows[1] |= dict(verdict="contradicted", problem="It used BM25.")
         self.assertEqual(I.verdict_problems(json.dumps(dict(papers=rows)), ["what", "why", "idea"]), ["why: It used BM25."])
+
+    def test_every_finding_needs_its_own_passage_and_the_right_source(self):
+        source = ("Title of it. Swapping whole thoughts moves the answer in 61.0% of cases. On GPT-2, however, swapping $k$ "
+                  "directions moves only the readout, and speed rises $3.8\\times$. Two larger models were not edited at all.")
+        parts, whole = ["what", "concern"], "Swapping whole thoughts moves the answer in 61.0% of cases"
+        def found(*items):
+            base = dict(statement="WHAT", finding="", credited="", passage=whole, source="", verdict="same", problem="")
+            return I.origin_problems(json.dumps(dict(papers=[base | i for i in items])), parts, source)
+        for fine in ({}, dict(finding="moves 61% of answers"), dict(passage=f'"…{whole}…"'),
+                     dict(finding="Qwen3-4B moves 61% at pass@4, unlike an 8B model"),
+                     dict(finding="3.8x faster", passage="and speed rises 3.8x"),
+                     dict(finding="3.8x faster", passage="swapping k directions moves only the readout, and speed rises 3.8x"),
+                     dict(passage="On GPT-2, however … moves only the readout, and speed rises"),
+                     dict(passage="moves the answer in 61.0% of cases. On GPT-2, however, swapping $k$ directions"),
+                     dict(finding="2 models untested", passage="Two larger models were not edited")):
+            with self.subTest(fine):
+                self.assertEqual(found(fine), [])
+        for item, fragment in ((dict(verdict="other", problem="Directions did this."), "what: Directions did this."),
+                               (dict(verdict="wider"), "what: it credits"), (dict(verdict="absent"), "what: it credits"),
+                               (dict(passage="", finding="answers move"), "what: no passage"),
+                               (dict(passage="moves the answer"), "what: no passage"),
+                               # Words of two sentences, joined into a result that nobody reported.
+                               (dict(passage="Swapping whole thoughts … moves only the readout"), "what: no passage"),
+                               (dict(passage=whole.replace("61.0", "3.8")), "what: no passage"),
+                               (dict(passage=" ".join([source] * 3)), "what: no passage"),
+                               (dict(finding="moves 38% of answers"), "what: 38 is not")):
+            with self.subTest(item):
+                self.assertIn(fragment, " ".join(found(item)))
+        self.assertEqual(found({}, dict(statement="CONCERN", verdict="other", problem="Not edited.")), ["concern: Not edited."])
+        self.assertEqual(found(dict(statement="CONCERN")), ["what: the source of its finding was not named"])
+        for broken in (dict(statement="IDEA"), dict(statement=1), dict(verdict="fine"), dict(extra=1)):
+            with self.subTest(broken), self.assertRaises(ValueError):
+                found(broken)
+
+    def test_the_source_check_reads_the_whole_abstract_and_only_the_statements_shown(self):
+        paper = dict(title=TITLE, abstract=ABSTRACT)
+        body, parts = I.origin_request(paper, {"what": "A.", "idea": "B."})
+        system, content = (m["content"] for m in body["messages"])
+        self.assertEqual((parts, system), (["what", "idea"], I.ORIGIN))
+        for piece in (TITLE, I.one_line(ABSTRACT), "2 statements:\n[1] WHAT: A.\n[2] IDEA: B."):
+            self.assertIn(piece, content)
+        self.assertEqual(body["reasoning_effort"], "medium")
+        self.assertEqual(I.origin_request(paper, GOOD, quick=True)[0]["reasoning_effort"], "low")
 
     def test_a_round_number_is_not_covered_by_its_first_digit(self):
         self.assertIn("20", " ".join(I.mechanical(GOOD | dict(why="It improves success by 20%."), TITLE, "We use 2 sets. " + ABSTRACT)))

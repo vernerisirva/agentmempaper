@@ -1,6 +1,7 @@
 """The interest feed from listing to explained picks. A fake provider answers; nothing is sent."""
 from contextlib import closing, redirect_stderr, redirect_stdout
 from datetime import UTC, date, datetime, timedelta
+from hashlib import sha256
 from http.client import IncompleteRead
 import io
 import json
@@ -103,6 +104,10 @@ class FakeGemini:
     def check(self, content):
         count = int(re.search(r"(\d+) statements", content)[1])
         return dict(papers=[dict(n=i, risk="", evidence="", verdict="supported", problem="") for i in range(1, count + 1)])
+
+    def origin(self, content):
+        return dict(papers=[dict(statement="WHAT", finding="success rises by 12%", credited="the replay buffer", source="the replay buffer",
+                                 passage=GOOD["what_quote"], verdict="same", problem="")])
 
 
 def same_title(papers):
@@ -291,7 +296,7 @@ class RunTests(FeedCase):
         self.assertIsNone(row["text"])
         self.assertTrue(row["abstract"].startswith("We introduce a replay buffer"))
 
-    def explained(self, check, *, second=dict(why="You could set this beside your own way of learning.")):
+    def explained(self, check, *, second=dict(why="You could set this beside your own way of learning."), **steps):
         """Explain one paper on a fresh ledger. ``check`` names the statements that one check rejects."""
         self.path.unlink()
         self.setUpLedger()
@@ -303,7 +308,7 @@ class RunTests(FeedCase):
             bad = check(names, len(asked))
             return dict(papers=[dict(n=i, risk="", evidence="", problem="Too strong." if n in bad else "",
                                      verdict="overstated" if n in bad else "supported") for i, n in enumerate(names, 1)])
-        result = self.score(FakeGemini(check=answer, write=lambda c: next(texts)))
+        result = self.score(FakeGemini(check=answer, write=lambda c: next(texts), **steps))
         text = self.feed()[0]["text"]
         self.assertEqual((result["explained"], result["partly"]), (int(bool(text)), int(bool(text) and len(text) < 4)))
         return set(text) if text else None, asked
@@ -364,6 +369,60 @@ class RunTests(FeedCase):
 
     def test_a_rejection_is_recorded_when_the_repair_is_never_checked(self):
         self.kept_after(GOOD, GOOD | dict(what="You could set this beside your own way of learning."), checks=1)
+
+    def test_a_finding_from_another_experiment_is_repaired_or_not_shown(self):
+        def wrong(content):
+            answer = FakeGemini.origin(None, content)
+            answer["papers"][0].update(verdict="other", problem="The buffer raised it, not the new optimizer.")
+            return answer
+        self.intake(paper(1))
+        self.assertEqual(self.score(FakeGemini(origin=wrong))["explained"], 0)
+        # The general check accepted the text each time, so only the second question stopped it.
+        self.assertEqual([s for s, _ in self.model.sent if s in ("write", "check", "origin")],
+                         ["write", "check", "origin", "write"])
+        self.assertIn("what: The buffer raised it, not the new optimizer.", self.model.sent[-1][1])
+        attempt, = json.loads(self.rows("SELECT attempts FROM interest_texts_v1")[0][0])[:1]
+        self.assertNotEqual(attempt["check"], attempt["origin"])
+        kept = {r[0] for r in self.rows("SELECT reference FROM interest_calls_v1")}
+        self.assertLessEqual({attempt["check"], attempt["origin"]}, kept)
+
+    def test_both_questions_are_asked_even_if_the_first_already_rejects(self):
+        def wrong(content):
+            answer = FakeGemini.origin(None, content)
+            answer["papers"][0].update(verdict="other", problem="The buffer raised it.")
+            return answer
+        self.explained(lambda names, n: {"CONCERN"}, origin=wrong)
+        self.assertEqual([s for s, _ in self.model.sent if s in ("write", "check", "origin")][:4], ["write", "check", "origin", "write"])
+        repair = [c for s, c in self.model.sent if s == "write"][1]
+        self.assertIn("what: The buffer raised it.", repair)
+        self.assertIn("\n- concern: ", repair)   # One repair can correct what both found.
+        for attempt in json.loads(self.rows("SELECT attempts FROM interest_texts_v1")[0][0]):
+            self.assertEqual(attempt["wording"], interest.WORDING)
+
+    def test_the_wording_covers_every_instruction(self):
+        self.assertEqual(interest.WORDING, sha256((interest.WRITE + interest.CHECK + interest.ORIGIN).encode()).hexdigest()[:8])
+
+    def test_both_checks_must_answer(self):
+        self.intake(paper(1))
+        self.score(FakeGemini(origin=lambda c: HTTPError("u", 503, "x", {}, io.BytesIO())))
+        self.assertEqual(self.rows("SELECT COUNT(*) FROM interest_texts_v1"), [(0,)])
+        # A rejection by the other check is kept, or a later run could ask again until both agree.
+        shown, asked = self.explained(lambda names, n: {"WHAT"}, origin=lambda c: HTTPError("u", 503, "x", {}, io.BytesIO()))
+        self.assertEqual((shown, len(asked)), (None, 2))
+        self.assertEqual(self.rows("SELECT verified FROM interest_texts_v1"), [(0,)])
+        for unreadable in ("{", dict(papers=["text"]), dict(papers=[]), dict(papers=[dict(statement="WHAT")])):
+            self.explained(lambda names, n: set(), origin=lambda c: unreadable)
+            self.assertIsNone(self.feed()[0]["text"], unreadable)
+
+    def test_the_source_check_also_judges_what_remains(self):
+        def wrong_at_last(content):
+            answer = FakeGemini.origin(None, content)
+            if "CONCERN:" not in content:
+                answer["papers"][0].update(verdict="wider", problem="Only for one model.")
+            return answer
+        shown, asked = self.explained(lambda names, n: {"CONCERN"}, origin=wrong_at_last)
+        self.assertEqual((shown, len(asked)), (None, 3))
+        self.assertEqual(self.explained(lambda names, n: {"CONCERN"})[0], {"what", "why", "idea"})
 
     def test_a_missing_verdict_is_a_rejection(self):
         self.intake(paper(1))
@@ -510,9 +569,18 @@ class RunTests(FeedCase):
                          [("transport",), ("complete",)])
         self.assertEqual(self.rows("SELECT COUNT(*) FROM operational_provider_calls WHERE basis='reserved'"), [(1,)])
 
+    def test_more_is_left_for_the_list_once_the_price_has_doubled(self):
+        for day, share in ((30, .35), (31, .55)):
+            self.path.unlink()
+            self.setUpLedger()
+            self.moment = MORNING.replace(day=day)
+            with patch.object(run, "first_scores", wraps=run.first_scores) as first:
+                self.score()
+            self.assertAlmostEqual(first.call_args.kwargs["keep"] / (2.5 * USD), share, places=3)
+
     def test_scoring_leaves_money_for_the_list(self):
         self.intake(*(paper(n) for n in range(400)))
-        with patch.object(interest_budget, "FEED", 60 * USD // 100), patch.object(run, "TAIL", 70):
+        with patch.object(interest_budget, "FEED", 90 * USD // 100), patch.object(run, "TAIL", 70):
             result = self.score()
         self.assertLess(result["scored"], 400)
         self.assertEqual(result["explained"], result["listed"])

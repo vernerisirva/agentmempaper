@@ -626,9 +626,13 @@ another field, profession or public role who would do something differently. Man
 have few such papers, so its place can stay empty.
 
 **What is checked.** The writer first names the abstract's most important caveat. Its
-text needs faithful quotes and may not contain a number the abstract lacks. A separate
-request then judges each statement, and whether something important is missing. One
-repair is allowed. If a statement still fails, it is left out and the shorter text is
+text needs faithful quotes. It may not contain a number the abstract lacks, or a meaning for
+an abbreviation that the abstract does not give. A separate
+request then judges each statement, and whether something important is missing. Another
+one asks a single question: is each finding credited to the experiment, method, model,
+data and condition that produced it? It has to copy the passage that reports the finding,
+and code confirms that the passage and its numbers are in the abstract. One repair is
+allowed. If a statement still fails, it is left out and the shorter text is
 checked again as a whole. If the main finding fails, or something important would be
 missing, the page shows the authors' own words instead.
 These checks reduce errors and do not exclude them.

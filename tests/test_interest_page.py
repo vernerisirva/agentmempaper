@@ -121,6 +121,18 @@ class PageTests(FeedCase):
         self.data()
         self.assertNotIn("<script>alert", self.html())
 
+    def test_a_missing_statement_is_said_and_not_filled_in(self):
+        self.intake(paper(1))
+        def check(content):
+            answer = FakeGemini.check(None, content)
+            if "CONCERN: " in content:
+                answer["papers"][3].update(verdict="contradicted", problem="The abstract does report it.")
+            return answer
+        self.score(FakeGemini(check=check))
+        row = self.data()["lists"][0]["papers"][0]
+        self.assertEqual((row["summary"], row["limitations"]), (GOOD["what"], []))
+        self.assertIn("No limitation has been confirmed yet", self.html())
+
     def test_control_characters_do_not_reach_the_page(self):
         self.intake(paper(1, title="Replay \x00study\x0c 1"))
         self.score()

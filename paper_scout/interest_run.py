@@ -451,13 +451,33 @@ def similarity(papers):
 
 # --- Explanations ---------------------------------------------------------------------
 
+def _checked(client, paper, text):
+    """The receipt and the problems of one check, or nothing if no answer came."""
+    body, parts = interest.check_request(paper, text)
+    verdict = client.call("check", body, [paper["paper"]]) or client.call(
+        "check", interest.check_request(paper, text, quick=True)[0], [paper["paper"]])
+    if not verdict:
+        return None
+    try:
+        return verdict[0], interest.verdict_problems(verdict[1], parts)
+    except (KeyError, ValueError, TypeError):
+        return verdict[0], ["overall: the check was unreadable"]
+
+
 def explain(client, paper, today):
-    """Write, check and repair once. Only a fully supported text is ever shown."""
+    """Write, check and repair once. Only a text that passed its check as a whole is ever shown.
+
+    If the repair fails too, the statements nobody rejected are checked once more on their own.
+    A rejection is always recorded, even if a later answer never comes. Otherwise the next run
+    would ask about the same words again until a check agrees."""
     consequence = paper["steps"].get("wildcard", {}).get("affected", "") if paper.get("place") == "wildcard" else ""
     attempts, problems, final = [], (), None
+    judged = lambda: any("check" in a for a in attempts)
     for _ in range(2):
         answer = client.call("write", interest.write_request(paper, consequence=consequence, rejected=problems),
                              [paper["paper"]])
+        if not answer and judged():
+            break
         if not answer:
             return None  # Nothing was judged, so nothing is recorded. A later run asks again.
         try:
@@ -467,23 +487,29 @@ def explain(client, paper, today):
         if attempts and "check" in attempts[-1] and all(text[k] == attempts[-1]["text"][k] for k in interest.STATEMENTS):
             break  # The rejected text again. Asking until a check agrees would be no check.
         problems = interest.mechanical(text, paper["title"], paper["abstract"])
-        attempt = dict(write=answer[0], text=text, problems=problems)
+        attempt = dict(write=answer[0], text=text, problems=problems, wording=interest.WORDING)
         attempts.append(attempt)
         if not problems:
-            body, parts = interest.check_request(paper, text)
-            verdict = client.call("check", body, [paper["paper"]]) or client.call(
-                "check", interest.check_request(paper, text, quick=True)[0], [paper["paper"]])
+            verdict = _checked(client, paper, text)
+            if not verdict and judged():
+                break
             if not verdict:
                 return None
-            attempt["check"] = verdict[0]
-            try:
-                problems = interest.verdict_problems(verdict[1], parts)
-            except (KeyError, ValueError, TypeError):
-                problems = ["the check was unreadable"]
+            # Words that one check rejected stay rejected, even if the next one lets them pass.
+            before = interest.rejected([(a["text"], a["problems"]) for a in attempts if "check" in a])
+            attempt["check"], problems = verdict
+            problems = problems + [f"{k}: the same words were rejected before" for k in interest.STATEMENTS
+                                   if (k, text[k]) in before]
             attempt["problems"] = problems
             if not problems:
                 final = text
                 break
+    rest = None if final else interest.remainder([(a["text"], a["problems"]) for a in attempts if "check" in a])
+    if rest:
+        verdict = _checked(client, paper, rest)
+        if verdict:
+            attempts.append(dict(text=rest, check=verdict[0], problems=verdict[1], wording=interest.WORDING))
+            final = None if verdict[1] else rest
     if attempts:
         with client.lock, connect(client.path) as db, db:
             db.execute("INSERT OR IGNORE INTO interest_texts_v1 VALUES(?,?,?,?,?,?)",
@@ -615,7 +641,7 @@ def write_feed(path, today, feed, *, stopped=None):
                        ranks={k: round(v) for k, v in paper["ranks"].items()}, votes=paper["votes"],
                        text=known.get(paper["paper"]))
             if row["text"]:
-                row["text"] = {k: row["text"][k] for k in interest.STATEMENTS}
+                row["text"] = {k: row["text"][k] for k in interest.STATEMENTS if k in row["text"]}
             else:
                 row["abstract"] = interest.opening(paper["abstract"])
             if paper["place"] == "wildcard":
@@ -629,6 +655,7 @@ def write_feed(path, today, feed, *, stopped=None):
                 db.execute("INSERT OR REPLACE INTO interest_feeds_v1 VALUES(?,?,?,?)",
                            (str(today), interest.VERSION, now().isoformat(), json.dumps(dict(papers=papers))))
     return dict(day=str(today), listed=len(papers), explained=sum(bool(p["text"]) for p in papers),
+                partly=sum(0 < len(p["text"] or ()) < len(interest.STATEMENTS) for p in papers),
                 wildcard=any(p["place"] == "wildcard" for p in papers))
 
 

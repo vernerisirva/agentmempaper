@@ -118,11 +118,14 @@ class FeedCase(unittest.TestCase):
         for module in (run, interest_budget):
             self.enterContext(patch.object(module, "now", lambda: self.moment))
         self.enterContext(patch.object(daily_budget, "utc_day", lambda: self.moment.date()))
+        self.setUpLedger()
+        self.hidden = set()
+        self.enterContext(patch.object(run, "reserved", lambda root: lambda p: p["paper"] in self.hidden))
+
+    def setUpLedger(self):
         daily_budget.reserve_day(self.path, TODAY - timedelta(days=9), needs_router=False)
         with closing(sqlite3.connect(self.path)) as db, db:
             db.execute("DELETE FROM operational_daily_budget")
-        self.hidden = set()
-        self.enterContext(patch.object(run, "reserved", lambda root: lambda p: p["paper"] in self.hidden))
 
     def rows(self, query, *args):
         with closing(sqlite3.connect(self.path)) as db:
@@ -287,6 +290,80 @@ class RunTests(FeedCase):
         row, = self.feed()
         self.assertIsNone(row["text"])
         self.assertTrue(row["abstract"].startswith("We introduce a replay buffer"))
+
+    def explained(self, check, *, second=dict(why="You could set this beside your own way of learning.")):
+        """Explain one paper on a fresh ledger. ``check`` names the statements that one check rejects."""
+        self.path.unlink()
+        self.setUpLedger()
+        self.intake(paper(1))
+        texts, asked = iter([GOOD, GOOD | second]), []
+        def answer(content):
+            names = re.findall(r"^\[\d+\] ([A-Z]+):", content, re.M)
+            asked.append(names)
+            bad = check(names, len(asked))
+            return dict(papers=[dict(n=i, risk="", evidence="", problem="Too strong." if n in bad else "",
+                                     verdict="overstated" if n in bad else "supported") for i, n in enumerate(names, 1)])
+        result = self.score(FakeGemini(check=answer, write=lambda c: next(texts)))
+        text = self.feed()[0]["text"]
+        self.assertEqual((result["explained"], result["partly"]), (int(bool(text)), int(bool(text) and len(text) < 4)))
+        return set(text) if text else None, asked
+
+    def test_what_remains_of_an_explanation_is_checked_as_a_whole(self):
+        shown, asked = self.explained(lambda names, n: {"WHY", "CONCERN"})
+        self.assertEqual((shown, asked[2:]), ({"what", "idea"}, [["WHAT", "IDEA", "OVERALL"]]))
+        # The caution had one wrong word, but without it the rest would mislead.
+        shown, asked = self.explained(lambda names, n: {"CONCERN"} if "CONCERN" in names else {"OVERALL"})
+        self.assertEqual((shown, len(asked)), (None, 3))
+
+    def test_nothing_remains_without_the_finding_or_with_a_gap(self):
+        for bad in ({"WHAT", "CONCERN"}, {"OVERALL"}):
+            shown, asked = self.explained(lambda names, n: bad)
+            self.assertEqual((shown, len(asked)), (None, 2))
+
+    def test_words_that_any_check_rejected_are_not_shown(self):
+        self.assertIsNone(self.explained(lambda names, n: {"CONCERN"} if n == 1 else {"WHAT"})[0])
+        shown, asked = self.explained(lambda names, n: [{"CONCERN"}, {"IDEA"}, set()][n - 1])
+        self.assertEqual((shown, asked[2]), ({"what", "why"}, ["WHAT", "WHY", "OVERALL"]))
+
+    def test_repeated_words_stay_rejected_when_the_second_check_accepts_them(self):
+        shown, asked = self.explained(lambda names, n: {"CONCERN"} if n == 1 else set())
+        self.assertEqual((shown, asked[2]), ({"what", "why", "idea"}, ["WHAT", "WHY", "IDEA", "OVERALL"]))
+        self.assertIsNone(self.explained(lambda names, n: {"WHAT"} if n == 1 else set())[0])
+
+    def test_a_rejection_is_recorded_when_the_remainder_gets_no_answer(self):
+        self.intake(paper(1))
+        checks = []
+        def check(content):
+            checks.append(content)
+            if len(checks) > 2:
+                return HTTPError("u", 503, "x", {}, io.BytesIO())
+            answer = FakeGemini.check(None, content)
+            answer["papers"][3].update(verdict="overstated", problem="Too strong.")
+            return answer
+        texts = iter([GOOD, GOOD | dict(why="You could set this beside your own way of learning.")])
+        self.score(FakeGemini(check=check, write=lambda c: next(texts)))
+        self.assertEqual(self.rows("SELECT verified,text FROM interest_texts_v1"), [(0, None)])
+        self.score(FakeGemini())   # A later run, whose checks accept everything, may not ask again.
+        self.assertEqual(self.rows("SELECT verified,text FROM interest_texts_v1"), [(0, None)])
+
+    def kept_after(self, *texts, checks):
+        """One rejected text, then nothing but failures after ``checks`` answers, then a run that accepts everything."""
+        self.intake(paper(1))
+        gone, answers, seen = HTTPError("u", 503, "x", {}, io.BytesIO()), iter(texts), []
+        def check(content):
+            seen.append(content)
+            answer = FakeGemini.check(None, content)
+            answer["papers"][0].update(verdict="contradicted", problem="Another experiment.")
+            return answer if len(seen) <= checks else gone
+        self.score(FakeGemini(check=check, write=lambda c: next(answers, gone)))
+        self.score(FakeGemini())
+        self.assertEqual(self.rows("SELECT verified,text FROM interest_texts_v1"), [(0, None)])
+
+    def test_a_rejection_is_recorded_when_the_repair_fails(self):
+        self.kept_after(GOOD, checks=9)
+
+    def test_a_rejection_is_recorded_when_the_repair_is_never_checked(self):
+        self.kept_after(GOOD, GOOD | dict(what="You could set this beside your own way of learning."), checks=1)
 
     def test_a_missing_verdict_is_a_rejection(self):
         self.intake(paper(1))

@@ -13,11 +13,11 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>Progressive Agent Skill Generation via Reinforcement Learning</h1>
           <p class="hero-copy">Junhao Shen, Chengzhi Piao, Zhanqiu Zhang, Yiwen Guo, Hong Cheng</p>
           <div class="paper-detail-actions">
-            <a class="paper-link" href="https://arxiv.org/abs/2608.01678v4">Open paper</a>
+            <a class="paper-link" href="https://arxiv.org/abs/2608.01678v5">Open paper</a>
             <a class="paper-detail-link" href="progressive-agent-skill-generation-via-reinforcement-learning-c734066c.json">Download paper JSON</a>
           </div>
         </header>
@@ -52,16 +52,369 @@
             <p>Recent large language model agents often use external skills as modular procedural units that condition inference and improve complex task solving. Thus, automatically generating high-quality skills from documents or experience has become an important problem. Existing skill generation methods largely rely on heuris...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The manuscript presents a clear formulation of skill generation as progressive decision-making with a novel rollback reward mechanism, solid empirical evaluations across multiple domains, rigorous baselines, and transparent ablation studies.</p>
+      <p>The authors identify limitations explicitly, noting that the skill representation remains restricted to text-based procedural guidance and theoretical guarantees apply to local single-step edit comparisons rather than entire trajectory rollouts.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-25T06:10:33.892214+00:00.</p>
+        <p>Coverage: 114505 of 114505 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Recent large language model agents often use external skills as modular proce-
+dural units that condition inference and improve complex task solving. Thus,
+automatically generating high-quality skills from documents or experience has
+become an important problem. Existing skill generation methods largely rely on
+heuristics or pipeline-style consolidation, which must be specially designed for
+different evidence sources. In contrast, learning-based approaches offer a more
+unified way to model skill generation across heterogeneous sources. However,
+learning-based skill generation remains challenging because skills lack a natural
+supervision signal based on relevance or correctness; their value can largely be
+determined only by whether they improve the behavior of the agent on downstream
+tasks. To address this challenge, we propose Skill- α, a reinforcement learning
+method that learns a </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>unified policy for progressive skill generation. Specifically,
+we construct each skill by repeatedly applying the learned policy to successive
+source evidence and introduce a novel rollback reward that evaluates each edit
+by comparing downstream execution under the original and edited skills on an
+anchored query. Extensive experiments show that Skill-α generates more effective
+skills than methods based on heuristics or pipelines in both document-to-skill and
+experience-to-skill settings. Under the main GPT-4o worker, Skill-α improves av-
+erage downstream success rates over the strongest skill-generation baseline by 3.1
+points on CL-Bench and 6.7 points on tau2-bench. Further ablations and analysis
+validate the importance of rollback reward and progressive generation. Code is
+available athttps://github.com/ejhshen/skill-alpha.</blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>over-specific content, or leave the skill unchanged. We
+introduce rollback reward as the key training signal. After a candidate edit is applied, the original and
+edited skills are evaluated on the same evidence-related anchored query and compared by a task-level
+verifier, so that the reward reflects the local effect of changing the skill condition. In this way, Skill-α
+turns skill generation pipelines into a unified learning problem over local skill edits, enabling the skill
+generator to be trained with reinforcement learning.
+We evaluate Skill-α in both document- and experience-to-skill settings. Under the GPT-4o worker,
+Skill-α improves average downstream success rates over the strongest baselines by 3.1 points on
+CL-Bench (Dou et al., 2026) and 6.7 points on tau2-bench (Barres et al., 2026). On the fully unseen
+BFCL multi-turn benchmark (Patil et al., 2023), Skill- α is the only </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>generator. For an input X, GRPO samples a group of edit actions
+{Ai}Gi=1 from the old policy πϕold and assigns each action a scalar reward ri. The group-relative
+advantage is ˆ︁Ai = ri−mean({r1,...,rG})std({r1,...,rG}) . The policy is then optimized with the objective
+JGRPO(ϕ) =E
+[︄
+1
+G
+G∑︂
+i=1
+(︂
+min
+(︂
+ρi(ϕ)ˆ︁Ai,clip(ρ i(ϕ),1−ϵ,1 +ϵ) ˆ︁Ai
+)︂
+−βD KL(πϕ∥πref )
+)︂]︄
+, (1)
+whereρ i(ϕ) = πϕ(Ai|X)πϕold (Ai|X) ,π ref is the reference policy, andϵ, βare hyperparameters.
+Skill Generation Formalization.For each task family M, let p⋆M denote a conceptual query-
+conditioned joint distribution over evidence and high-quality teacher behavior. Let x1:T denote a
+sequence of T evidence units (e.g., document segments or batches of execution traces). For a source
+query q′, we sample x1:T ∼p ⋆M(· |q′) from its evidence marginal, while p⋆M(τ|q ′) denotes the
+corresponding teacher behavior marginal. Given </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We define the edit action space A={CREATE,UPDATE,MERGE,PRUNE,NOOP} . Each sampled
+action edits a single skill artifact. CREATEadds missing rules or procedures; UPDATEfixes incomplete
+or inaccurate rules; MERGEconsolidates overlapping content; PRUNEremoves misleading, overly
+specific, or redundant content; and NOOPleaves the skill unchanged when the current evidence
+provides no useful new information.
+The remaining challenge is edit-level reward assignment. Directly rewarding an edit by rolling out
+the worker agent with the edited skill is insufficient, since a correct downstream answer may come
+from the capability of the worker agent or from an easy query, rather than from the edit itself. Thus,
+we introduce rollback reward, which assigns credit by comparing the old and edited skills on the
+same anchored query. For an edit decision at step t, we attach an anchored query qanct selected </blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>from
+queries associated with the same evidence source, and a task-level verifier Vt. After applying At to
+obtainz t, the fixed worker answers the same anchored query under the original and edited skills:
+actrlt ∼π ψ(· |qanct , zt−1), a editt ∼π ψ(· |qanct , zt).(4)
+The verifier then assigns scalar feedback to the two outcomes,i.e., rctrlt =V t(actrlt ) and reditt =
+Vt(aeditt ). In our main setup, CL-Bench uses official task-specific rubrics, while SpreadsheetBench
+and tau2-bench use direct benchmark-side environment feedback on the same anchored evaluation
+query. In GRPO training, rollback rewards are assigned within each sampled action group. For a
+sampled candidateA (i)t , we write its edited verifier output asr editt,i . Formally,
+4
+Preprint.
+Table 1: Training template for Skill-α. The policy writes a reasoning trace and one structured edit
+action for the current skill and evidence. </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Detailed action format is shown in Table A1.
+system:Skill generation action policy.
+user:
+## Current SKILL.md
+&lt;skill&gt;current skill content&lt;/skill&gt;
+## Evidence
+&lt;evidence&gt;serialized source evidence&lt;/evidence&gt;
+assistant:
+&lt;think&gt;evidence-grounded diagnosis and edit rationale&lt;/think&gt;
+&lt;action&gt;{&quot;action&quot;: &quot;...&quot;, ...}&lt;/action&gt;
+Rrb(A(i)t ) =
+⎧
+⎪⎪⎪⎨
+⎪⎪⎪⎩
+1,ifA (i)t ̸=NOOPandr editt,i &gt; rctrlt ,
+1,ifA (i)t =NOOPand no other valid sampled edit achieves
+a verifier output larger thanr ctrlt ,
+0,otherwise.
+(5)
+This local reward provides edit-level credit assignment during RL, while full-task execution remains
+the evaluation target. Appendix A shows that, for non-NOOPedits, expected rollback reward preserves
+ideal-preference rankings under a calibrated verifier and gives an exact success-probability ordering
+for a binary verifier, providing a local justification for group-relative optimization.</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We train πϕ as a structured skill-editing policy by initializing it from instruction-tuned Qwen3-
+8B (Yang et al., 2025), warming it up with supervised skill-editing data, and then optimizing it
+with GRPO. Each sample contains the current skill zt−1 and an evidence batch xt, together with an
+anchored query qanct and verifier Vt. The policy observes only (zt−1, xt), while the anchored query
+and verifier are used exclusively to compute rollback reward. As shown in Table 1, the policy outputs
+a reasoning trace and one structured edit action for the current state. The input construction is shared
+across both evidence types. For document-to-skill, short contexts are used directly, while long contexts
+are decomposed into ordered natural segments and processed progressively. For experience-to-skill,
+evidence is built from trajectories sampled on the same training split used for Skill-α, then </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>we optimize the policy with GRPO while keeping the worker agent fixed as GPT-
+4o (OpenAI, 2024). For a local editing state (zt−1, xt), the old policy samples a group of candidate
+actions A(1)t , . . . , A(G)t ∼π ϕold (· |zt−1, xt). For CL-Bench, qanct is a training query associated with
+the same source context as the local editing state, and Vt is a GPT-5.5 (OpenAI, 2026) rubric judge
+instantiated with the official task-specific evaluation rules. For SpreadsheetBench and tau2-bench,
+qanct is sampled from unsuccessful or partially successful training trajectories in the same source
+group and excluded from the evidence of that state. Vt is the direct benchmark-side feedback returned
+by the same anchored execution interface. The current skill is evaluated once on the anchored query
+to obtain the control score rctrlt , and each edited skill is then evaluated with the same worker </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Benchmarks and Baselines.We evaluate Skill- α in both document- and experience-to-skill settings.
+For document-to-skill, we use CL-Bench (Dou et al., 2026). Training uses Rule System Application
+and Procedural Task Execution as source categories, and evaluation reports held-out tasks from these
+two categories together with the unseen categories Domain Knowledge Reasoning and Empirical
+Discovery &amp; Simulation. Since CL-Bench is evaluated with LLM-as-judge under task-specific rubrics,
+we use GPT-5.5 as the CL-Bench judge for all reported results. We compare against NOSKILL,
+Anthropic Skill-Creator (Anthropic, 2026), Progressive Prompt Skill, Ctx2Skill (Si et al., 2026), and
+AutoSkill (Yang et al., 2026). For experience-to-skill, we use SpreadsheetBench (Ma et al., 2024) and
+tau2-bench (Barres et al., 2026). SpreadsheetBench tests execution-based spreadsheet manipulation,
+while tau2-bench </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>tests workflow skill reuse across Airline, Retail, and Telecom. To evaluate transfer
+beyond the data used for training, we additionally use BFCL multi-turn (Patil et al., 2023) as an unseen
+experience-to-skill benchmark. No BFCL trajectory is used to train Skill-α. The experience baselines
+are NOSKILL, Anthropic Skill-Creator, Progressive Prompt Skill, ExpeL (Zhao et al., 2024), Agent
+Workflow Memory (AWM) (Wang et al., 2025c), Trace2Skill (Ni et al., 2026), SkillX (Wang et al.,
+2026a), and SkillPro (Mi et al., 2026). Baseline details are provided in Appendix B.2.
+Evaluation.All methods follow the same source-evidence and held-out-task protocol. For document-
+to-skill, every method receives the same source contexts and is evaluated on the same held-out tasks
+after injecting the generated skill into the worker. For experience-to-skill, the source trajectories
+are sampled once by GPT-4o </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>on the benchmark training split, and this source split is exactly the
+trajectory training split used by Skill-α; all automatic baselines receive the same trajectories, tool
+observations, and execution feedback for skill construction. During GRPO, Skill- α uses verifier
+feedback from anchored training queries to train the editor. At skill-generation time, the trained editor
+and the experience-to-skill baselines use the same feedback recorded in the source trajectories. We
+report same-worker evaluation with GPT-4o and cross-worker transfer to Claude-Sonnet-4.5 (An-
+thropic, 2025). Note that Claude-Sonnet-4.5 is used only as a downstream worker that consumes
+the same skills generated from the GPT-4o trajectory pool. We report pass rates on CL-Bench,
+SpreadsheetBench, tau2-bench, and BFCL multi-turn. Detailed benchmark splits, worker settings,
+and leakage-prevention rules are given in </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>CL-Bench↑
+Rule System
+Application
+Procedural Task
+Execution
+Domain Knowledge
+Reasoning
+Empirical Discovery
+&amp; Simulation Avg.
+Backbone: GPT-4o
+NOSKILL 21.824.30 5.13 3.02 8.57
+Anthropic Skill-Creator 14.55 5.38 4.07 4.02 7.01
+Progressive Prompt Skill 16.36 4.30 3.77 4.02 7.11
+AutoSkill 15.45 3.23 3.77 3.02 6.37
+Ctx2Skill 16.36 4.30 3.025.537.30
+Skill-α 20.91 9.68 5.885.03 10.38
+Backbone: Claude-Sonnet-4.5
+NOSKILL 17.27 2.15 4.83 6.53 7.70
+Anthropic Skill-Creator 15.45 1.08 4.688.047.31
+Progressive Prompt Skill 18.18 2.15 4.68 6.53 7.89
+AutoSkill 19.091.08 5.88 7.54 8.40
+Ctx2Skill 18.18 2.15 7.54 4.52 8.10
+Skill-α 19.09 3.23 7.84 8.04 9.55
+Table 3: Experience-to-skill results on SpreadsheetBench and tau2-bench. tau2-bench Avg. is the
+unweighted average over Airline, Retail, and Telecom. All numbers are pass rates (%), and↑ indicates
+that higher is better. Skills are generated from the </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>shared GPT-4o trajectory pool and then reused on
+held-out tasks under both worker backbones; Claude-Sonnet-4.5 is used only as a transfer worker.
+Best and second-best results within each backbone block are inboldand underlined .
+Method SpreadsheetBench↑ tau2-bench↑
+Airline Retail Telecom Avg.
+Backbone: GPT-4o
+NOSKILL 18.00 40.00 47.50 12.50 33.33
+Anthropic Skill-Creator 26.00 55.00 60.00 7.50 40.83
+Progressive Prompt Skill 18.00 45.00 60.00 10.00 38.33
+ExpeL 18.50 55.00 70.00 12.50 45.83
+AWM 20.00 40.00 72.50 15.00 42.50
+Trace2Skill 19.00 45.00 67.50 12.50 41.67
+SkillX 18.50 50.0080.0010.00 46.67
+SkillPro 15.50 55.00 72.50 20.00 49.17
+Skill-α 27.50 65.00 80.00 22.50 55.83
+Backbone: Claude-Sonnet-4.5
+NOSKILL 26.00 65.00 85.00 40.00 63.33
+Anthropic Skill-Creator 20.00 80.0080.00 37.50 65.83
+Progressive Prompt Skill 13.50 55.00 87.50 42.50 61.67
+ExpeL 31.00 60.00 85.00 40.00 61.67
+AWM </blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>advantage of Skill- α is even clearer in experience-to-
+skill. Under GPT-4o, it is best or tied-best on every reported metric, improving performance on
+SpreadsheetBench and achieving a tau2-bench average of 55.83. These gains suggest that Skill- α
+learns reusable execution strategies rather than merely recording experience or writing static rules.
+7
+Preprint.
+Table 4: Generalization to unseen domains on BFCL multi-turn. BFCL is excluded from training, and
+the trained generator is applied without parameter updates. Avg. is the unweighted average over the
+eight Sub-APIs. All numbers are pass rates (%), and ↑ indicates that higher is better. The settings of
+skill generation are the same as those in Table 3. Best and second-best results within each backbone
+block are inboldand underlined .
+Method BFCL multi-turn↑
+GorillaFileSystem VehicleControlAPI TradingBot TravelAPI MessageAPI TwitterAPI </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>TicketAPI MathAPIAvg.
+Backbone: GPT-4o
+NOSKILL 49.00 50.0072.00 59.0045.0061.8451.67 60.42 56.12
+Anthropic Skill-Creator 47.0058.0047.00 32.00 42.50 52.63 31.67 62.50 46.66
+Progressive Prompt Skill 29.00 41.00 68.00 39.00 51.25 6.58 46.67 47.92 41.18
+ExpeL 44.00 57.00 57.00 47.00 47.50 40.79 51.67 54.17 49.89
+AWM 47.00 57.00 58.00 44.00 52.50 47.37 43.33 54.17 50.42
+Trace2Skill 43.00 17.00 52.00 48.00 38.75 30.26 41.67 43.75 39.30
+SkillX 41.00 47.00 60.00 48.00 50.00 51.32 33.33 52.08 47.84
+SkillPro 44.00 56.00 65.00 50.00 55.0044.74 48.33 47.92 51.37
+Skill-α 51.0056.00 70.00 49.00 50.00 53.95 58.33 68.75 57.13
+Backbone: Claude-Sonnet-4.5
+NOSKILL 61.00 57.00 78.00 50.00 70.0048.68 40.0066.6758.92
+Anthropic Skill-Creator 62.00 67.00 57.00 25.00 60.00 51.32 18.33 64.58 50.65
+Progressive Prompt Skill 37.00 59.00 71.00 38.00 63.75 17.11 45.00 54.17 48.13
+ExpeL 54.00 62.00 69.00 43.00 60.00 </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>43.42 41.67 58.33 53.93
+AWM 61.00 65.00 65.00 34.00 65.00 47.37 31.67 60.42 53.68
+Trace2Skill 64.0023.00 65.00 37.00 51.25 32.89 20.00 56.25 43.67
+SkillX 55.00 58.00 63.00 44.00 65.00 47.37 46.67 52.08 53.89
+SkillPro 61.00 64.00 73.00 45.00 68.75 48.68 53.33 47.92 57.71
+Skill-α 59.0073.00 82.0047.00 66.2559.21 56.6760.4262.94
+Under Claude-Sonnet-4.5, Skill-α remains best or tied-best on SpreadsheetBench, Airline, Telecom,
+and the tau2-bench average, and stays close on Retail, showing that the learned skills transfer across
+workers even though Claude only consumes GPT-4o-generated skills.
+Generalization to Unseen Domains.Table 4 evaluates transfer to BFCL, which is fully excluded
+from Skill-α training. At test time, each method uses only BFCL source trajectories to construct
+Sub-API skills and is evaluated on disjoint held-out tasks, measuring out-of-distribution evidence-
+to-skill </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>generalization rather than task memorization. Skill- α achieves the highest average under
+both workers and is the only skill-generation method that exceeds NOSKILLin both settings. While
+several baselines incur negative transfer on the unseen domains, Skill-α achieves average gains of1.01
+and 4.02 points over NOSKILLunder GPT-4o and Claude-Sonnet-4.5, respectively. These results
+support the transfer of the learned policy to unseen evidence domains across worker backbones.
+Effectiveness of Training.To examine the effectiveness of training, we compare against two strong
+prompt baselines,i.e., Anthropic Skill-Creator and Progressive Prompt Skill. They can be competitive
+on individual columns under both backbones, but their gains are unstable across tasks and workers.
+Anthropic drops to 7.50 on Telecom, below the NOSKILLbaseline of 12.50, and Progressive drops
+to 13.50 on SpreadsheetBench, </blockquote></details></li><li><strong>Contribution clarity — pages 8–9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We study five ablations under the same evaluation protocol. &quot;SFT only&quot; removes RL and keeps only
+the supervised warm start. &quot;w/o rollback reward&quot; replaces rollback reward with direct verifier reward.
+&quot;w/o MERGE/PRUNE&quot; removes the structural consolidation and deletion actions from the edit space.
+&quot;w/o NOOP&quot; removes the abstention action and forces every step to modify the current skill. Direct
+Preference Optimization (DPO) (Rafailov et al., 2023) replaces GRPO with preference optimization
+on a fixed set of candidate edits scored against the same control.
+8
+Preprint.
+čaĎReward Dynamics of Different Ablation Variants during Training čbĎDistribution of Rollout Actions
+Figure 2: Training dynamics and rollout action distribution under the main ablations. Left: training
+reward over RL steps for Skill-α and its RL ablations. Right: action distribution accumulated over
+rollout steps. &quot;SFT only&quot; </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>is omitted because it has no RL rollout trajectory.
+Ablation Performance.Table 5 shows that the full model is strongest on all three benchmarks, which
+confirms that the benefit does not come from learning the output format alone. Without rollback
+reward, performance stays close to &quot;SFT only&quot;, which makes rollback reward the key signal tying a
+local edit to downstream improvement. DPO improves on direct reward across all three benchmarks.
+Its largest gain is on tau2-bench, where the average rises from 46.67% to 49.17%. Removing
+MERGE/PRUNEalso causes a clear drop, especially on the tau2-bench average, showing that skill
+generation requires explicit consolidation and deletion rather than continual accumulation alone.
+Removing NOOPstill leaves a relatively strong model, which rules out a trivial no-edit explanation,
+but the full model remains consistently better, indicating that NOOPis </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>useful as a group-level fallback
+when no sampled edit improves over the control.
+Table 5: Ablation study. CL-Bench Avg. averages CL-
+Bench categories, and tau2-bench Avg. averages Airline,
+Retail, and Telecom. All numbers are pass rates (%).
+Variant CL-Bench Avg.↑SpreadsheetBench↑tau2-bench Avg.↑
+Skill-α 10.38 27.50 55.83
+SFT only 5.21 15.00 44.17
+w/o rollback reward 3.68 17.00 46.67
+Offline DPO 4.06 18.50 49.17
+w/o MERGE/PRUNE 4.74 20.00 39.17
+w/o NOOP 9.55 22.00 53.33
+Training Dynamics &amp; Edit Behavior.
+Figure 2 explains the ablation results
+from a complementary perspective. Af-
+ter an initial drop, the reward of the full
+model gradually recovers and reaches
+the strongest performance in later train-
+ing. Together with its diverse action
+distribution, this trend suggests that the
+model learns an effective editing pol-
+icy rather than relying on a single high-
+reward action. </blockquote></details></li><li><strong>Contribution clarity — page 18</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>action applier normalizes headings and
+applies the sampled edit to the current Markdown skill without rewriting it into another action.
+Evidence and Anchored Queries.Anchored queries are reward-side metadata used only during
+RL training. They are never serialized into the evidence xt, exposed to the skill generator πϕ, or
+used during post-training skill generation. The same edit policy is trained across both evidence
+regimes, using source-specific evidence serialization and native task-level evaluation. For CL-Bench,
+evidence is serialized from training contexts. Short contexts are edited directly, while long contexts
+are processed as an ordered sequence of natural context segments; after each segment, the current
+skill is updated and passed to the next step. Each RL state is paired with a training query whose
+task reference belongs to the same source context. We use the task reference </blockquote></details></li><li><strong>Contribution clarity — page 18</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>attached to the state
+without filtering for an initially failed response, and GPT-5.5 scores the control and edited answers
+under the corresponding official rubric. For SpreadsheetBench and tau2-bench, evidence is serialized
+from training trajectories, tool observations, final outcomes, and feedback. We construct the anchor
+pool from unsuccessful or partially successful trajectories in the same source group, identified by an
+unsuccessful final status or a score below one, and shuffle this pool before selecting anchors. The
+anchor is used only to compare the control and edited skills through the benchmark environment. This
+selection provides local headroom for distinguishing candidate edits while keeping the anchor in the
+same task family as the evidence. Each experience batch contains four source traces in their original
+order, each trace contributes at most eight steps and3,000 </blockquote></details></li><li><strong>Contribution clarity — page 23</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>better. Skills are generated from the shared GPT-4o trajectory pool and
+evaluated with DeepSeek-V4-Flash only as the downstream worker. Best and second-best results are
+inboldand underlined , respectively.
+Method SpreadsheetBench↑ tau2-bench↑
+Airline Retail Telecom Avg.
+Backbone: DeepSeek-V4-Flash
+NOSKILL 31.00 80.0072.50 45.00 65.83
+Anthropic Skill-Creator 32.50 70.00 82.50 45.00 65.83
+Progressive Prompt Skill 29.50 75.00 75.0062.5070.83
+ExpeL 9.00 75.00 72.50 55.00 67.50
+AWM 29.50 60.00 70.00 52.50 60.83
+Trace2Skill 31.00 70.0085.0050.00 68.33
+SkillX 35.00 70.00 77.50 30.00 59.17
+SkillPro 30.50 70.00 77.50 52.50 66.67
+Skill-α 45.00 80.0080.00 57.50 72.50
+Table A6: Zero-shot transfer of frozen SpreadsheetBench skills to WikiTQ. Gains are percentage-
+point differences from NOSKILL.
+SpreadsheetBench skill Accuracy (%) Gain (pp)
+NOSKILL82.87 —
+Trace2Skill 82.91+0.04
+Anthropic </blockquote></details></li><li><strong>Contribution clarity — page 23</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Skill-Creator 83.65+0.78
+Progressive Prompt Skill 83.85+0.98
+Skill-α84.01+1.14
+training queries to train the editor. At skill-generation time, the trained editor and the experience-to-
+skill baselines use the same feedback recorded in the source trajectories. Main tables report GPT-4o
+same-worker evaluation and Claude-Sonnet-4.5 cross-worker transfer. Unless a baseline intrinsically
+defines another construction procedure, skill artifacts are generated once with GPT-4o and then reused
+for both worker backbones; Claude-Sonnet-4.5 is used only as a downstream worker and does not
+regenerate the skills. For CL-Bench, the final skill is appended to the original benchmark messages
+and the answer is graded by GPT-5.5 with the official task-specific rubrics. For SpreadsheetBench,
+tau2-bench, and BFCL, the final skill is inserted above the official benchmark task prompt while the
+original </blockquote></details></li><li><strong>Contribution clarity — page 23</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>environment harness, action parser, and checker remain unchanged. The local anchored-query
+comparison described in Section 4.2 is used only to compute RL training rewards, not the reported
+test metrics. No held-out queries, test rubrics, test trajectories, or test feedback are used for skill
+construction, reward design, or model selection. Therefore, all methods are compared under the same
+benchmark-side success criteria and worker-side prompting interface.</blockquote></details></li><li><strong>Contribution clarity — page 29</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>CL-Bench Rubric Judge Prompt.
+System:
+You are a strict CL-Bench rubric evaluator. Return only valid JSON.
+User:
+Evaluate the answer using the CL-Bench rubric protocol.
+Use the task-specific rubrics exactly as provided.
+Each rubric is binary.
+A task passes only if every rubric passes.
+This GPT-5.5 judge is used both for CL-Bench final evaluation and for CL-Bench rollback comparison
+during RL. The rubrics are not handwritten by us; they are the official task-specific rubrics attached
+to each CL-Bench task.
+Experience-Benchmark Skill Injection Prompt.
+## Reusable Skill Guidance
+The following skill was generated from train trajectories for
+method=&lt;method&gt;, group=&lt;group&gt;. Use it as reusable guidance.
+Do not assume any test answer from it.
+&lt;skills&gt;
+...
+&lt;/skills&gt;
+## Official Benchmark Task
+...
+SpreadsheetBench and tau2-bench both preserve their original task prompts and prepend only </blockquote></details></li><li><strong>Contribution clarity — page 31</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>F LIMITATIONS
+Skill-α has two main limitations. On the one hand, Appendix A characterizes local edit rankings under
+the stated assumptions; extending this analysis to complete skill-construction sequences remains
+future work. On the other hand, the current action space and skill representation are deliberately
+simple and text-centric. They work well for SKILL.md-style procedural guidance, but do not yet
+cover richer structured, multimodal, or executable skill artifacts.
+31</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +435,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>
@@ -98,7 +451,7 @@
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Provenance</p>
-            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-12-22</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-08-04 09:11:20</li><li>Last seen by Paper Scout: 2026-12-23 20:13:05</li></ul>
+            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-12-23</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-08-04 09:11:20</li><li>Last seen by Paper Scout: 2026-12-24 20:16:33</li></ul>
             <ul><li>arXiv: 2608.01678</li><li>arXiv IDs: 2608.01678</li></ul>
           </section>
           <section class="detail-panel">
@@ -106,7 +459,7 @@
             <p><a href="progressive-agent-skill-generation-via-reinforcement-learning-c734066c.json">Download paper JSON</a></p>
             <details class="paper-more">
               <summary>Citation text</summary>
-              <p>Progressive Agent Skill Generation via Reinforcement Learning. Junhao Shen, Chengzhi Piao, Zhanqiu Zhang, Yiwen Guo, Hong Cheng. 2026-08-03. https://arxiv.org/abs/2608.01678v4</p>
+              <p>Progressive Agent Skill Generation via Reinforcement Learning. Junhao Shen, Chengzhi Piao, Zhanqiu Zhang, Yiwen Guo, Hong Cheng. 2026-08-03. https://arxiv.org/abs/2608.01678v5</p>
             </details>
           </section>
         </section>

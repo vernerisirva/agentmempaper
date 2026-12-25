@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Isothermal Policy Gradients: Eliminating Cross-Task Mode-Sharpening Collapse in Continual LLM Self-Improvement</title>
+  <meta name="description" content="Daily Paper Scout briefing for agentic memory, deep research agents, and memory mechanisms.">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <main class="page" id="main-content">
+
+        <header class="archive-hero paper-detail-hero">
+          <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
+          <h1>Isothermal Policy Gradients: Eliminating Cross-Task Mode-Sharpening Collapse in Continual LLM Self-Improvement</h1>
+          <p class="hero-copy">Zixin Jia, Huixuan Liang, Chengzhu Zhang</p>
+          <div class="paper-detail-actions">
+            <a class="paper-link" href="https://arxiv.org/abs/2612.34288v1">Open paper</a>
+            <a class="paper-detail-link" href="isothermal-policy-gradients-eliminating-cross-task-mode-sharpening-collapse-in-conti-f1d758ab.json">Download paper JSON</a>
+          </div>
+        </header>
+        <section class="paper-detail-layout">
+          <section class="detail-panel">
+            <p class="section-kicker">Authors</p>
+            <p>Zixin Jia, Huixuan Liang, Chengzhu Zhang</p>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Publication/date metadata</p>
+            <dl class="detail-metadata">
+              <div><dt>Display date</dt><dd>Published 2026-12-21</dd></div>
+              <div><dt>Publication date</dt><dd>2026-12-21</dd></div>
+              <div><dt>Publication year</dt><dd>2026</dd></div>
+              <div><dt>Publication date source</dt><dd>arxiv</dd></div>
+              <div><dt>Publication date precision</dt><dd>day</dd></div>
+              <div><dt>Publication date confidence</dt><dd>high</dd></div>
+            </dl>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Sources</p>
+            <ul><li>arXiv</li></ul>
+            <div class="secondary-links"><a href="https://arxiv.org/abs/2612.34288">arXiv</a></div>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Why included</p>
+            <p>Research topics: Reinforcement learning</p>
+          </section>
+
+          <section class="detail-panel wide">
+            <p class="section-kicker">Abstract / summary</p>
+            <p>Sequential reinforcement learning with verifiable rewards (RLVR) can cause large language models to forget earlier tasks and lose exploration capacity on unseen domains. Across four models from the Qwen2.5 and Llama-3.2 families (1.5B to 7B parameters), we find that fixed-prefix token-level entropy gradients align a...</p>
+          </section>
+          <section class="detail-panel wide quality-detail-panel">
+      <h2>Passed AI screen</h2>
+      <p>The work presents a rigorous mechanistic insight into catastrophic forgetting during sequential RLVR, coupled with an effective, well-analyzed algorithmic fix that delivers solid gains across standard reasoning benchmarks.</p>
+      <p>The authors transparently discuss the extra backward pass compute overhead (averaging 24%), reliance on Euclidean rather than AdamW-preconditioned metrics, evaluation under single training seeds per configuration, and performance bounds under aggressive learning rates.</p>
+      <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
+      <details><summary>Quality evidence and provenance</summary>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-25T06:04:59.501149+00:00.</p>
+        <p>Coverage: 47015 of 47015 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Reinforcement learning with verifiable rewards (RLVR), such as Group Relative Policy Optimization
+(GRPO), enables large language models (LLMs) to self-improve on individual reasoning domains, yet sequential
+RLVR across multiple domains still suffers from severe catastrophic forgetting and out-of-distribution (OOD)
+exploration collapse. We uncover a fundamental geometric mechanism behind this failure: across four models
+spanning1.5B–7Bparametersandtwoarchitecturefamilies(Qwen2.5andLlama-3.2), exactfixed-prefixtoken-
+level entropy gradientseT =∇ θ ¯HT (θ|θ t)|θ=θt align strongly across completely unrelated domains (arithmetic
+search, grade-school math, science QA, and Python coding), forming adepth-amplified, domain-invariant
+mode-sharpening conewhose cross-domain cosine similarity increases1.05×–2.63×from early to late trans-
+former layers and reaches+0.668in the final RMSNorm (global </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>random-advantage controls range from−0.132
+to+0.019). We derive a shared radial component from a logit-variance identity (∂H/∂α=−Varπ(z)≤0)
+and characterize first-order cross-task entropy spillover under policy-gradient updates. To remove its shared
+component without replay data, a reference policy, or an entropy weight, we introduceLayer-Wise Isother-
+mal Policy Gradients (L-IPG), which applies exact two-sided orthogonal projection of each layer&#x27;s policy
+gradient onto the tangent space of its iso-entropy manifold (⟨d(ℓ),L-IPGt ,e (ℓ)t ⟩= 0). For the ideal projection
+under a raw gradient step, we prove zero first-order conditional entropy drift, descent of the empirical policy-
+gradient loss for a nonzero projected gradient, scale equivariance, and a stronger layer-wise cancellation con-
+dition than global projection. On a 3-task continual self-improvement benchmark </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(Countdown-3→GSM8K
+→ARC-Challenge) with an unseen MBPP coding probe,L-IPGoutperforms standardGRPOby+9.44 pp
+(95%CI[+7.19,+11.75]) onQwen2.5-1.5B,+9.77 pp([+7.03,+12.50]) onQwen2.5-3B, and+5.24 pp
+([+3.29,+7.26]) onLlama-3.2-3B, while also outperforming KL-regularizedGRPOby+6.09 to +8.46 pp
+across all three models without using a reference policy in the training objective.</blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>that the culprit is a
+remarkably structured, architecture-wide geometric phenomenon:
+•MechanisticDiscovery(Depth-AmplifiedMode-SharpeningCone).Acrossfouropen-weightLLMs
+spanning 1.5B–7B parameters and two distinct architecture families (Qwen2.5-1.5B/3B/7B-Instructand
+Llama-3.2-3B-Instruct), exact fixed-prefix token-level entropy gradientseT exhibit strong positive cosine
+alignment across four completely unrelated domains (Countdown-3, GSM8K, ARC-Challenge, and MBPP).
+Meanalignmentishigherinthesecondhalfofthenetwork, rising1.05×–2.63×fromearlytolatetransformer
+blocks. Final-norm alignment reaches+0.668in the final RMSNorm ofQwen2.5-1.5Band+0.344in
+Llama-3.2-3B, whereas random-advantage policy-gradient controls cluster near zero (−0.132to+0.019).
+We prove via a universalRadial Logit-Variance Law(Theorem 1) that scaling the final RMSNorm gain
+(or unembedding scale) acts as a </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>domain-invariant inverse-temperature multiplier (∂H/∂α=−Varπ(z)≤
+0), directly explaining why mode-sharpening on one domain spills over into unrelated domains (Theorem 2).
+•Algorithm(L-IPG:Layer-WiseIsothermalPolicyGradients).Ratherthanfightingmode-sharpening
+with an additive entropy bonus or a memory-heavy KL reference model, we project each transformer layer&#x27;s
+policy gradient orthogonally onto the tangent space of its own iso-entropy manifold:
+d(ℓ),L-IPGt =d (ℓ)t − ⟨d(ℓ)t ,e (ℓ)t ⟩∥e(ℓ)t ∥22 +ϵ e(ℓ)t .
+TheL-IPGupdate requires no replay buffer, frozen reference policy, or tunable regularization coefficient.
+For the ideal projection and a raw gradient step, we prove (Theorem 4) thatL-IPGenforces exact first-order
+conditional entropy invariance (eliminating both collapse and blow-up), guarantees first-order descent on the
+empirical policy-gradient loss (⟨dL-IPGt ,dt⟩= ∑︁ℓ∥d(ℓ)t ∥22 </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Why should the conditional entropy gradientseT1 andeT2 of two completely unrelated domains—say, arithmetic
+search and Python coding—align in a billion-dimensional parameter space? Our first theorem identifies a common
+radial component of the final-norm gradients.
+Theorem 1(Radial Logit-Variance Law).Letz∈R |V| be the pre-softmax logit vector at any token position, and
+consider a radial scalingz(α) =αzwithα &gt;0andπ α(v) = softmax(αz) v. In a pre-norm transformer with a
+bias-free unembedding headz=W U(RMSNorm(h)⊙w norm), this scaling is induced identically for every token
+and domain by scaling the final RMSNorm gainwnorm↦→αw norm (or by scalingWU ↦→αW U with the hidden
+state fixed). Atα= 1:
+∂H(πα)
+∂α
+⃓⃓⃓⃓
+α=1
+=−Var v∼π1(zv)≤0,(2)
+with strict inequality wheneverπ1 is non-uniform on its support. Consequently, for any two domainsT1,T 2 with
+positive expected logit variance, the radial </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>to≤6.7×10−3
+relative error across all 16 model–domain cells.
+Model Globalcos(e i,ej)Ctrlcos(g rand)Early Half Late Half Last Layer Final Norm
+Qwen2.5-1.5B-Instruct+0.2759−0.0465 +0.1970 +0.3452 +0.4396 +0.6676
+Qwen2.5-3B-Instruct+0.1292−0.1318 +0.0711 +0.1526 +0.1522 +0.1931
+Qwen2.5-7B-Instruct+0.0818−0.0074 +0.0553 +0.1452 +0.2023−0.0077
+Llama-3.2-3B-Instruct+0.2381 +0.0185 +0.1822 +0.1909 +0.2323 +0.3441
+Theorem 2(Cross-Task First-Order Entropy-Spillover Law).Assume¯HTj(·|θ t)isC 2-smooth in a neighborhood
+ofθ t, and suppose the model takes a policy-gradient descent stepθt+1 =θ t−ηdk on taskTk (whered k =∇ θLPG,k
+so−d k ascends the empirical policy-gradient surrogate). LetL+ ={ℓ∈{1,...,M}:∥e (ℓ)k ∥2 &gt;0}denote the
+layers with nonzero task-Tk entropy gradient, and decomposee (ℓ)j =ρ (ℓ)jk∥e(ℓ)j ∥2∥e(ℓ)k ∥2e(ℓ)k +e (ℓ)j⊥k forℓ∈ L +, where
+ρ(ℓ)jk = cos(e(ℓ)j ,e (ℓ)k )whene (ℓ)j ̸= 0and </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To test Theorems 1 and 2, we run a controlled mechanistic diagnostic (Experiment 1) on four open-weight
+instruction-tuned LLMs spanning 1.5B to 7B parameters and two architecture families:Qwen2.5-1.5B-Instruct,
+Qwen2.5-3B-Instruct,Qwen2.5-7B-Instruct(Qwen Team, 2025), andLlama-3.2-3B-Instruct(Grattafiori
+et al., 2024). For each model, we sample on-policy rollouts on48prompts from each of four distinct domains—
+Countdown-3 (symbolic arithmetic search), GSM8K (grade-school math, Cobbe et al., 2021), ARC-Challenge
+(science QA, Clark et al., 2018), and MBPP (Python programming, Austin et al., 2021)—and compute exact
+float64pairwise cross-domain cosine similarities ofe (ℓ)T across all transformer layers and the final RMSNorm,
+alongside a zero-mean random-advantage policy-gradient controlgrandT .
+Table 1 and Figure 1 confirm three key predictions:
+1.Radial identity.We compare the derivative </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Given a batch ofBprompts andGon-policy rollouts{y i,g}Gg=1∼π θ(·|x i)with group-normalized advantages
+Ai,g = (ri,g−¯ri)/(σi +10−6), standardGRPOcomputes the policy-gradient descent vectordt =∇ θLPG(θ), where
+LPG(θ) =− 1|M|
+B∑︂
+i=1
+G∑︂
+g=1
+∑︂
+s∈Mi,g
+Ai,g logπθ(yi,g,s|y i,g,&lt;s,xi).(4)
+HereM i,g excludes padding and end-of-sequence tokens, and|M|= ∑︁i,g|Mi,g|. On the same batch,L-IPG
+computes the exact fixed-prefix token-level entropy gradientet =∇ θ ¯Ht(θ|θ t)|θ=θt and projects each layer group
+ℓ∈{1,...,M}onto the orthogonal complement ofe (ℓ)t :
+d(ℓ),L-IPGt =d (ℓ)t − ⟨d(ℓ)t ,e (ℓ)t ⟩∥e(ℓ)t ∥22 +ϵ e(ℓ)t ,(5)
+withϵ= 10 −12 and dot products accumulated infloat64. Crucially, (5) istwo-sided: it removesbothentropy-
+collapsing components (⟨d(ℓ)t ,e (ℓ)t ⟩&gt;0) and entropy-inflating components (⟨d (ℓ)t ,e (ℓ)t ⟩&lt;0), up to numerical
+tolerance. The implementation skips groups when either squared </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>⟨d(ℓ)t ,e (ℓ)t ⟩∥e(ℓ)t ∥22 + 10−12 e(ℓ)t (float64, two-sided)
+7. Clip global gradient norm to1.0and updateθ←AdamW(θ,d t,η).
+1.Exact First-Order Conditional Isothermal Invariance:⟨d L-IPGt ,et⟩= ∑︁Mℓ=1⟨d(ℓ),L-IPGt ,e (ℓ)t ⟩= 0, so
+∆ ¯HTk =O(η 2)(eliminating both first-order conditional entropy collapse and blow-up).
+2.First-Order Descent on Empirical Policy-Gradient Loss:
+⟨dL-IPGt ,dt⟩= ∑︂
+ℓ∈L+
+∥d(ℓ)t ∥22 sin2ϕℓ + ∑︂
+ℓ/∈L+
+∥d(ℓ)t ∥22≥0,
+with strict positivity wheneverd(ℓ)t is not collinear withe(ℓ)t at some layerℓ(i.e., whenever the batch policy
+update is not pure mode-sharpening).
+3.Scale equivariance:For any positive policy-gradient scalingc &gt;0,(cd t)L-IPG =cd L-IPGt , whereas an
+additive bonusdt−αet changes its effective regularization strength by1/c.
+4.Strict Shared-Cone Decoupling Over Global Projection:For any other taskT j, the entire shared-
+cone spillover term in Theorem 2 </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Continual Self-Improvement Benchmark.We construct a 3-task sequential verifiable reasoning benchmark
+spanning three distinct cognitive domains plus an unseen fourth-modality OOD probe:
+1.Task 1 — Countdown-3 (Symbolic Search):Given 3 integers in[2,15]and a reachable target in
+[5,120], synthesize a valid arithmetic expression using+,−,×,/(exact programmatic verifier).
+2.Task 2 — GSM8K (Math Word Problems):Multi-step grade-school arithmetic (Cobbe et al., 2021)
+with numerical verification (absolute tolerance10−4).
+3.Task3—ARC-Challenge(ScienceReasoning):Grade-schoolsciencemultiple-choicequestions(Clark
+et al., 2018) with choice verification and a fallback to the last standalone choice letter near the end of the
+answer.
+4.Unseen OOD Probe — MBPP (Python Coding):Held out of training. The prompt includes the
+first example test. A subprocess runs the unit tests with a 1.5-second timeout </blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(Austin et al., 2021). We
+also measure entropy and KL drift from the base model.
+6
+Table 2:Main 3-task continual self-improvement results across 3 models and 2 architecture families
+(Countdown-3→GSM8K→ARC-Challenge, unseen OOD probe: MBPP). Evaluated after Task 3 on 128 held-
+out prompts/task (k= 8). Best value per model block inbold(for MBPPH, bold denotes closest to Base
+entropy; for MBPP KL, bold denotes lowest non-Base drift).L-IPGachieves the highest 3-task average Pass@1
+on all three models without a reference term in its training objective.
+Model Method CD-3 GSM8K ARC ACC@1 ACC@8 BWT@1 MBPP MBPP
+P@1 / P@8 P@1 / P@8 P@1 / P@8 (%) (%) (pp) P@1 / P@8H/ KL
+Qwen2.5-1.5BBase 4.5 / 27.3 40.3 / 73.4 72.9 / 85.9 39.26 62.24 — 38.2 / 69.5 0.56 / 0.000
+(η= 10−5)GRPO9.1 / 37.563.6/ 87.5 76.9 / 80.5 49.84 68.49−9.2341.1 / 67.2 0.35 / 0.038
+GRPO+Ent0.0 / 0.0 0.8 / 3.9 71.8 /85.924.19 </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>29.95−14.7514.3 / 39.8 1.29 / 7.943
+GRPO+KL23.1 / 77.3 59.2 /91.477.3 /85.953.19 84.90−0.0541.6/ 69.5 0.53 / 0.032
+L-IPG(Ours) 34.6/ 65.6 63.3 / 89.180.0/ 83.659.2879.43+0.9840.3 /70.3 0.54/ 0.079
+L-IPG+KL34.4 /89.158.1 / 88.3 77.8 / 82.8 56.7786.72+0.5939.1 /70.30.59 /0.016
+Qwen2.5-3BBase 11.5 / 39.1 32.7 / 60.9 82.4 / 86.7 42.22 62.24 — 51.2 / 77.3 0.55 / 0.000
+(η= 3×10−6)GRPO30.3 / 78.1 33.8 / 68.8 71.5 /92.245.18 79.69+0.0050.9 / 80.5 0.85 / 0.471
+GRPO+KL23.2 / 66.4 35.3 / 66.4 81.0 / 89.8 46.48 74.22+2.6952.2/82.80.79 / 0.460
+L-IPG(Ours) 35.3/85.2 45.2/77.3 84.4/ 85.954.95 82.81 +3.2250.3 / 75.80.49/0.060
+Llama-3.2-3BBase 3.2 / 21.9 66.8 / 86.7 63.4 / 86.7 44.47 65.10 — 31.3 / 68.8 0.62 / 0.000
+(η= 3×10−6)GRPO27.9 / 75.8 69.0 / 91.4 71.1 / 89.8 55.99 85.68−0.2430.8 / 68.80.61/ 0.012
+GRPO+KL22.5 / 67.269.2/93.0 73.4/90.655.05 83.59+2.4431.4 /70.30.66 / 0.007
+L-IPG(Ours) 42.9/86.7 </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>69.2/ 92.2 71.6 / 86.761.23 88.54−0.1533.8/ 68.8 0.63 /0.005
+Models, Matched Budgets, and Baselines.We evaluate three open-weight models across two architecture
+families and two parameter scales:Qwen2.5-1.5B-Instruct(η= 10−5),Qwen2.5-3B-Instruct(η= 3×10 −6),
+andLlama-3.2-3B-Instruct(η= 3×10 −6, plus a high-LRη= 10−5 stress test in Section 5.4). Every method
+trains in full-parameter BF16 with AdamW (weight decay0.01, gradient clip1.0) for a single training run (seed42)
+under astrictly matched training rollout budget:50rollout batches per task (150total),B= 8prompts×
+G= 8rollouts= 64rollouts/batch (9,600total training rollouts per continual run, max256new tokens,T= 0.9,
+p= 0.95). We compare: (i)GRPO(unconstrained on-policyGRPO), (ii)GRPO+KL(GRPOwith ak 3-style KL
+penalty; Schulman, 2020;β= 0.04, anchored toπt−1 at each task boundary), (iii)GRPO+Ent(additive entropy
+bonusα= 0.01), </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(iv)L-IPG(ours, no penalty weight or training reference), and (v)L-IPG+KL(combiningL-IPG
+withβ= 0.04), plus three structural ablations (G-IPG,L-IPG-1S,L-IPG-Late).
+Evaluation Metrics and Uncertainty Quantification.At four checkpoints (Base,After T1,After T2,
+After T3), we evaluate128held-out test prompts per task withk= 8sampled rollouts/prompt (T= 0.8,
+p= 0.95;1,024generations/task/checkpoint). We report:
+•ACC@1 / ACC@8:Final 3-task average Pass@1 and Pass@8 after Task 3.
+•BWT@1:Backward transfer 12[︁(R3,1−R 1,1) + (R3,2−R 2,2)]︁ in percentage points (pp); positive values
+indicate an average gain on earlier tasks.
+•OOD Retention:Unseen MBPP Pass@1, Pass@8, token entropyH, and forward KL driftDKL(πθ∥πbase).
+•Statistical Inference:Paired prompt-level stratified bootstrap 95% confidence intervals (B= 10,000, seed
+20261212) computed directly from saved per-prompt correctness counts </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(capturing prompt-level evaluation
+uncertainty for the single training seed per configuration).
+The tables use the archived task rates and the summaries informal_results.json, with half-up rounding for
+display. Paired differences use the per-prompt counts before rounding.</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 2 and Figures 2–3 present the main continual self-improvement results. Three findings stand out:
+1.L-IPGsweepsallthreemodelsacrossbothfamilies.OnQwen2.5-1.5B,L-IPGreaches59.28%ACC@1,
+outperformingGRPOby+9.44 pp(95% CI[+7.19,+11.75]) andGRPO+KLby+6.09 pp([+3.45,+8.72]),
+while turning−9.23pp backward transfer into+0.98 pppositive backward transfer (paired BWT@1 gain
+7</blockquote></details></li><li><strong>Contribution clarity — pages 8–9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>mark,L-IPGkeeps token entropy close to base across all three models (0.56→0.54onQwen2.5-1.5B,0.55→
+0.49onQwen2.5-3B, and0.62→0.63onLlama-3.2-3B), whereasGRPOcollapses OOD entropy to0.35on
+8
+Table 3:Component ablation study onQwen2.5-1.5B-Instruct(same 3-task sequence and matched9,600-
+rollout training budget). Best value per column inbold(for MBPPH, closest to Base0.56; for MBPP KL,
+lowest drift). Each ablation ofL-IPG(global, one-sided, or late-layer projection) lowers ACC@1. Adding KL
+anchoring (L-IPG+KL) further boosts Pass@8 and halves OOD KL drift.
+Variant Granularity Sidedness ACC@1 (%) ACC@8 (%) BWT@1 (pp) MBPP P@1/P@8 MBPPH/KL
+L-IPG(Ours)All layers Two-sided59.2879.43+0.9840.3 /70.3 0.54/ 0.079
+L-IPG+KLAll layers + KL Two-sided 56.7786.72+0.5939.1 /70.30.59 /0.016
+G-IPGGlobal (1 vec) Two-sided 54.39 79.43+2.8837.5 / 68.0 0.70 / 0.118
+L-IPG-LateLate half only Two-sided 46.97 </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 3 and Figure 4(a) isolate each design choice ofL-IPG:
+•Layer-Wise vs. Global (L-IPGvs.G-IPG):Global projection improves overGRPO(54.39%vs.49.84%)
+andGRPO+KL(53.19%), confirming the value of iso-entropy projection itself, but trailsL-IPGby4.88pp
+(95% CI[+2.80,+7.03]forL-IPG−G-IPG). As predicted by Theorem 4(4),G-IPGallows ARC entropy to
+drift up to1.36and underperforms on GSM8K (57.4%vs.63.3%) and ARC (72.0%vs.80.0%).
+•Two-Sided vs. One-Sided (L-IPGvs.L-IPG-1S):Blocking only entropy decrease (⟨d,e⟩&gt;0) leaves
+large entropy-inflating steps unchecked; by Task 3,L-IPG-1Sblows up toH≈4.3on GSM8K/ARC and
+3.93on MBPP, collapsing ACC@1 to38.96%. Two-sided projection is essential to stabilize the iso-entropy
+manifold.
+•Full-Depth vs. Late-Half Only (L-IPGvs.L-IPG-Late):Projecting only the late half of layers + final
+norm succeeds on Task 1 (38.4%) but yields BWT@1 of−18.65pp after Task 3 </blockquote></details></li><li><strong>Contribution clarity — pages 9–10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(Countdown-3 drops to4.6%,
+ACC@1= 46.97%). Early-layer updates still induce representation shift that compounds across sequential
+tasks; projecting all layers closes this leak.
+9
+Table 4:Reverse task order (ARC→GSM8K→Countdown-3) onQwen2.5-1.5Band high-LR
+(η= 10 −5) stress test onLlama-3.2-3B.All evaluated variants are reported non-selectively. For MBPPH,
+bold denotes closest to Base (0.56onQwen2.5-1.5B,0.62onLlama-3.2-3B).
+Setting Method T1 T2 T3 ACC@1 / @8 BWT@1 MBPP MBPP
+P@1 / P@8 P@1 / P@8 P@1 / P@8 (%) (pp) P@1 / P@8H/ KL
+Qwen2.5-1.5BGRPO72.2 / 74.2 58.3 / 84.457.7/ 75.062.73/ 77.86−3.4741.9/67.20.34 / 0.023
+(Reverse Order)L-IPG77.2/81.3 63.4/90.634.2 /80.558.24 /84.11 +3.0335.5 / 64.80.58/0.018
+Llama-3.2-3BGRPO45.2/46.139.9 / 70.3 73.7 / 78.152.96/64.84−5.7114.9 / 32.00.41/ 5.062
+(High-LR10−5)GRPO+KL20.7 / 21.953.3/82.872.7 / 83.6 48.89 / 62.76−13.4329.3 / 63.3 2.54 / </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To probe boundary conditions transparently, Table 4 reports two additional regimes:
+1.Reverse Task Order (ARC→GSM8K→Countdown-3, Figure 4b):UnderGRPO, ARC entropy
+reachesH= 0.15after Task 1 andH= 0.11after Task 3. Both earlier tasks show forgetting (ARC
+75.2→72.2%, GSM8K62.2→58.3%; BWT@1=−3.47pp) and lower final Pass@8 thanL-IPGon every
+task (ACC@8= 77.86%). In contrast,L-IPGachieves+3.03 pppositive BWT@1 (paired gain+6.49 pp,
+95% CI[+3.22,+10.06]), retains +5.0 pp higher ARC and +5.1 pp higher GSM8K Pass@1, and wins
+Pass@8 on all three tasks (84.11%vs.77.86%,+6.25 pp,[+2.60,+10.16]). On the final task,GRPO
+reachesH≈0.115and attains higher single-sample Pass@1 on T3 (57.7%vs.34.2%) and edgesL-IPG
+on MBPP Pass@1/Pass@8 (41.9%/67.2%vs.35.5%/64.8%), while scoring lower on T3 Pass@8 (75.0%vs.
+80.5%), T1/T2 retention, and OOD entropy stability (H= 0.34vs.0.58).
+2.High-LR Stress Regime (η= 10 </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>−5 on full-parameterLlama-3.2-3B):At3.3×the appropriate 3B
+learning rate, all full-parameter RLVR methods destabilize on GSM8K (even unconstrainedGRPOregresses
+from66.8%base to50.4%after T2 and39.9%after T3 with finalD KL = 4.81on GSM8K and6.09on
+ARC).L-IPG&#x27;s larger in-distribution degradation atη= 10 −5 is consistent with the limits of a first-order
+approximation, although this experiment cannot isolate the cause. Notably, even in this unstable regime,
+L-IPGcuts unseen OOD MBPP KL drift by12.4×(0.408vs.5.062) and preserves MBPP Pass@1/Pass@8
+at32.4%/65.6%vs.GRPO&#x27;s catastrophic collapse to14.9%/32.0%, whileL-IPG+KLcuts OOD KL drift by
+26.8×(0.189). Onceηis properly scaled to3×10 −6 (Table 2),L-IPGoutperforms all baselines on 3-task
+ACC@1, ACC@8, Task-1 retention, and unseen MBPP Pass@1 and KL drift.</blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Limitations.First,L-IPGrequires an extra backward pass per update fore t and avoids the task-boundary
+reference used byGRPO+KL. Across the three main forward comparisons, elapsed run time was4–39%higher
+thanGRPO(mean24%). This includes evaluation and differences in skipped updates. Second, our projection is
+applied in the Euclidean parameter metric prior to AdamW&#x27;s diagonal second-moment preconditioning; extending
+L-IPGto the AdamW-preconditioned metric⟨dt,v−1/2t et⟩= 0is a promising direction for future work. Third, each
+continual RLVR configuration was executed with a single training seed (with statistical uncertainty quantified via
+B= 10,000paired prompt-level bootstrap CIs across1,024evaluation generations per task); multi-seed training
+replication, scaling to 7B–32B continual RLVR runs, and longer 5–10 task streams remain important future work.
+Conclusion.We identified a </blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Proof.For each layer groupℓ∈L + (where∥e (ℓ)t ∥2 &gt;0), define the orthogonal projectorP ⊥ℓ =I−ˆe (ℓ)t (ˆe(ℓ)t )⊤
+whereˆe(ℓ)t =e (ℓ)t /∥e(ℓ)t ∥2; forℓ /∈L+,P ⊥ℓ =I. By (5) (withϵ→0 +),d (ℓ),L-IPGt =P ⊥ℓ d(ℓ)t .
+1.Conditional isothermal invariance:SinceP ⊥ℓ e(ℓ)t = 0for everyℓ∈L + ande (ℓ)t = 0forℓ /∈L +,
+⟨dL-IPGt ,et⟩=
+M∑︂
+ℓ=1
+⟨P⊥ℓ d(ℓ)t ,e (ℓ)t ⟩= 0,
+so by Taylor expansion∆¯HTk =−η⟨d L-IPGt ,et⟩+O(η 2) =O(η 2).
+2.First-order descent on empirical policy-gradient loss:BecauseP ⊥ℓ is symmetric and idempotent ((P⊥ℓ )2 =
+P⊥ℓ ),
+⟨dL-IPGt ,dt⟩=
+M∑︂
+ℓ=1
+∥P⊥ℓ d(ℓ)t ∥22 = ∑︂
+ℓ∈L+
+(︂
+∥d(ℓ)t ∥22−⟨d (ℓ)t ,ˆe(ℓ)t ⟩2
+)︂
++
+∑︂
+ℓ/∈L+
+∥d(ℓ)t ∥22
+=
+∑︂
+ℓ∈L+
+∥d(ℓ)t ∥22 sin2ϕℓ + ∑︂
+ℓ/∈L+
+∥d(ℓ)t ∥22≥0.
+Thus−ηd L-IPGt is a first-order descent direction forLPG wheneversinϕ ℓ &gt;0at some layerℓ∈L + ord (ℓ)t ̸= 0
+for someℓ /∈L+.
+3.Scale equivariance:Linearity ofP ⊥ℓ givesP ⊥ℓ (cd(ℓ)t ) =cP ⊥ℓ d(ℓ)t for </blockquote></details></li><li><strong>Contribution clarity — pages 13–14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>in which all advantages are
+zero. Across 20 runs, 250 of 3,000 batches were skipped, giving 101–150 updates per run. The repository reports
+counts by run and task. Each setting uses one training seed, so the intervals quantify variation across evaluation
+prompts.
+13
+Manuscript preparation.Generative AI tools assisted with language editing, typesetting and consistency
+checks against the archived results for this version.
+CompletePairedBootstrapConfidenceIntervals.Table5summarizesall14pairedprompt-levelstratified
+bootstrap comparisons (B= 10,000, seed20261212) reported in the main text. All 14 reported intervals exclude
+zero. No adjustment for multiple comparisons was applied.
+Table 5:Paired prompt-level bootstrap 95% confidence intervals (B= 10,000).All differences are in
+percentage points (pp).
+Model / Setting Comparison (Metric) Diff (pp) 95% CI (pp)
+Qwen2.5-1.5BL-IPGvs.GRPO(ACC@1)+9.44 </blockquote></details></li></ul>
+      </details>
+      <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
+    </section>
+          <section class="detail-panel wide structured-card-panel">
+            <p class="section-kicker">Structured research card</p>
+            <dl class="detail-metadata structured-card-fields">
+            <div>
+              <dt>Research categories</dt>
+              <dd>Reinforcement learning</dd>
+              <dd class="structured-provenance">Provenance: topic classifier</dd>
+            </div>
+
+            <div>
+              <dt>Research relevance</dt>
+              <dd>Research topics: Reinforcement learning</dd>
+              <dd class="structured-provenance">Confidence: medium · Provenance: rule</dd>
+            </div>
+
+            <div>
+              <dt>Limitations / uncertainty</dt>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
+              <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
+            </div>
+            </dl>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Review metadata</p>
+            <ul>
+              <li>Decision: Highly relevant</li>
+              <li>Internal screening score: 90/100</li>
+              <li>Screening category: Reinforcement learning</li>
+              <li>Tags: Reinforcement learning</li>
+            </ul>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Provenance</p>
+            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-12-21</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-23 04:19:37</li><li>Last seen by Paper Scout: 2026-12-25 05:45:33</li></ul>
+            <ul><li>arXiv: 2612.34288</li><li>arXiv IDs: 2612.34288</li></ul>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Exports</p>
+            <p><a href="isothermal-policy-gradients-eliminating-cross-task-mode-sharpening-collapse-in-conti-f1d758ab.json">Download paper JSON</a></p>
+            <details class="paper-more">
+              <summary>Citation text</summary>
+              <p>Isothermal Policy Gradients: Eliminating Cross-Task Mode-Sharpening Collapse in Continual LLM Self-Improvement. Zixin Jia, Huixuan Liang, Chengzhu Zhang. 2026-12-21. https://arxiv.org/abs/2612.34288v1</p>
+            </details>
+          </section>
+        </section>
+
+  </main>
+</body>
+</html>

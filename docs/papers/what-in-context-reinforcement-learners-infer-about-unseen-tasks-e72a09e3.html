@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment · Awaiting second AI review</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>What In-Context Reinforcement Learners Infer About Unseen Tasks</h1>
           <p class="hero-copy">Chang-Hoon Jeong, Kisung Shin, Hanwool Sul, Luna Sung-eun Jang, Byoung-Tak Zhang</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,321 @@
             <p>In-context reinforcement learning agents adapt to a new task from a prompt, and success on held-out tasks is often read as generalization. We study task families that differ in one continuous parameter, such as a target speed or a body mass, and ask what an agent infers when this parameter lies beyond the range of i...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>The first scientific assessment is complete; the independent second assessment is pending, so no promotion decision exists yet.</p>
-      <p>No promotion without an independent second assessment.</p>
+      <h2>Passed AI screen</h2>
+      <p>This paper exhibits high-standard scientific rigor, clear methodological controls, extensive sensitivity analyses, pre-declared gating checks, positive and negative controls, and precise theoretical positioning without overclaiming.</p>
+      <p>The study transparently documents limits: task variations are restricted to single continuous parameters, fixed-state probes pass gate thresholds on only a subset of families (relying on behavior elsewhere), statsC feature selection was screened post hoc (though verified via negative control), and scaling tests were confined to HalfCheetah-Vel.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: full_text.</p>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
         <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
-        <p>Assessed: 2026-12-24T06:23:15.587521+00:00.</p>
+        <p>Assessed: 2026-12-25T05:54:57.977099+00:00.</p>
         <p>Coverage: 146773 of 146773 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
-        <ul></ul>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>In-context reinforcement learning agents adapt to a new task from a prompt, and
+success on held-out tasks is often read as generalization. We study task families
+that differ in one continuous parameter, such as a target speed or a body mass, and
+ask what an agent infers when this parameter lies beyond the range of its training
+tasks. Because a wrong inference and a failed execution both lower return, we read
+the agent&#x27;s task estimate while the state is held fixed and only the prompt changes.
+Where this reading is reliable, the estimate of a prompted decision transformer
+stops at the edge of the training range, although the prompt contains the target.
+Larger models move the estimate slightly past the edge, but their behavior still
+stops there. A transformer conditioned on expert transitions moves its estimate
+partway beyond the edge, and classical context encoders stay inside the </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>An in-context reinforcement learning agent receives a few trajectories from a new task, its prompt,
+and must act well on that task without changing its weights. Sequence models trained on many
+related tasks can do this, and the papers that introduce them report success on held-out tasks (Xu
+et al., 2022; Lee et al., 2023; Wang et al., 2024; Wu et al., 2025; Polubarov et al., 2026). Whether
+this success is generalization depends on where the held-out tasks lie. In the common protocol they
+lie inside the range that the training tasks cover, so that combining what the agent learned on nearby
+training tasks solves them, which Kirk et al. (2023) call interpolation. A task beyond every training
+task cannot be solved this way, and the common protocol does not test it.
+We study this question in its simplest setting, in which each task family varies one continuous
+parameter, such as a target </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>speed, a heading, a goal position or a body mass. We ask what an agent
+infers when a new task&#x27;s parameter lies beyond the range of its training tasks, a question that return
+cannot answer. Suppose that one agent infers a speed at the edge of its training range and runs at that
+speed, while another infers the right speed but cannot run that fast. Both earn the same low return,
+so separating the two failures requires reading the agent&#x27;s task estimate, the task on which it acts. A
+transformer keeps this estimate implicit in its hidden states, where we read it with a linear probe fit
+on training tasks. While the agent acts, however, its hidden states also carry the visited states and
+the return-to-go token, and both depend on the task. Our main readout therefore holds the state and
+the return-to-go fixed and changes only the prompt.
+Read this way, the estimate follows the task inside the </blockquote></details></li><li><strong>Contribution clarity — pages 1–2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>convex hull of the training parameters, the
+smallest convex region that contains them, wherever the probe is accurate on training tasks. Beyond
+the hull it stops near the edge, which we call saturation (Figure 1), although a simple statistic of the
+∗Equal contribution.
+†Corresponding author.
+1
+arXiv:2612.32402v1  [cs.LG]  19 Dec 2026
+Published as a conference paper at ICLR 2027
+1 2 3 4
+target speed (m/s)
+training range
+task in
+the prompt
+agent&#x27;s estimate
+1 2 3 4
+target speed (m/s)
+1
+2
+3
+4achieved speed (m/s)
+expert
+Prompt-DT
+Figure 1:Asked for an unseen speed, the agent runs at the edge of its training range(Prompt-
+DT on HalfCheetah-Vel). In the left panel the training tasks (dots) span the raised training range,
+and the estimate (amber) for a task in the prompt that lies beyond the range (navy) stops at its edge.
+The right panel plots the achieved speed against the target speed for the </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>average cannot leave the hull (Yan et al.,
+2026b). Under this assumption of a convex readout, staying inside the hull costs return in proportion
+to the distance from the hull (Theorem 1). We do not show that the trained agents compute such an
+average. We show instead that the prompt itself imposes no such limit, because an affine readout
+of a prompt statistic has an error that does not grow with the distance from the hull, apart from a
+calibration term (Theorem 2). A variant of Prompt-DT built on such a readout moves its estimate
+beyond the hull (Section 6), which shows that a prompt statistic can carry the target there.
+A correct estimate, however, is not enough. Giving the frozen policy of this variant the code of
+the true target recovers much of the lost return below the hull but makes behavior worse above it
+(Section 7). Inference and execution therefore fail separately, and return </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>A task family is a set of MDPs that share their state and action spaces and differ in one continuous
+parameterθ∈Θ⊆R d. The parameter enters either the dynamics, as in hidden-parameter MDPs
+(Doshi-Velez &amp; Konidaris, 2016), or the reward. The hullH= conv{θ 1, . . . , θN }is the convex hull
+of the parameters of theNtraining tasks, which for a scalar parameter is simply the training range.
+Each evaluation task has a hull distanced(θ) = min u∈H ∥θ−u∥, and we call a task withd(θ) = 0
+in-distribution (ID) and a task withd(θ)&gt;0out-of-distribution (OOD), which adds one quantity
+per task to the usual train and test split (Kirk et al., 2023; Beck et al., 2025).
+Families and bands.We use fourteen families, eight in MuJoCo locomotion (Todorov et al., 2012)
+and six in MetaWorld manipulation (Yu et al., 2020), each with forty tasks of which twenty are
+training tasks. Ten families vary a reward </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The agents never output the task parameter, so we read their estimate in four ways, namely with two
+probes, with action inversion and from behavior.
+Probes.A probe is a ridge regression (Gurnee &amp; Tegmark, 2024) from the agent&#x27;s hidden states
+to the task parameter, fit on training tasks only, with the layer and the penalty chosen by cross-
+validation over tasks. Related work probes world states (Li et al., 2023) and extracts task vectors
+(Hendel et al., 2023), but a probe&#x27;s accuracy can reflect the probe as much as the representation
+(Hewitt &amp; Liang, 2019). Each probe therefore has an input control, the same probe fit on the input
+tokens before any attention. The rollout-state probe uses the agent&#x27;s own rollouts, whose visited
+states and return-to-go tokens both depend on the task, so it cannot attribute the estimate to the
+prompt. The fixed-state probe holds everything except the prompt </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>fixed, in one of two forms. The
+first-step probe uses the first time step, at which neither the observation nor the return-to-go depends
+on the task. The teacher-forced probe replays one reference trajectory under every task&#x27;s prompt,
+with the return-to-go fixed to its value on the reference task. For Prompt-DT the input control of a
+fixed-state probe then recovers nothing, so whatever the probe recovers comes from the prompt.
+The canonical window.We chose the canonical window, the first five steps of the teacher-forced
+replay, after seeing the first results, because the estimate moves farthest in it and the test is thus
+hardest for our claim. Appendix D reports the other windows.
+Action inversion and behavior.Action inversion takes as the estimate the task of the training-
+task expert whose action best matches the agent&#x27;s action. It fails where the experts act alike or the
+policy </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>advance and call a gain of at most 0.3 saturation, a gain of at least 0.7
+extrapolation and any gain between them partial recovery. On Ant-Goal we reportq, the fraction of
+the displacement from the nearest training goal to the true goal that the estimate recovers. A readout
+is read only if it passes a gate fixed before evaluation, a cross-validatedR 2 of at least 0.70 for a
+probe or a top-one accuracy of at least 0.70 for inversion. Readouts that fall just short of their gate
+are never read as results (Appendix D).
+As a positive control we also apply the fixed-state probe to statsC (Section 6), a variant whose
+estimate left the hull while it acted. Before this run we predicted a pooled gain of at least 0.7 in the
+canonical window (Appendix D.2).</blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Does the estimate leave the hull when the state is fixed?With the state held fixed, Prompt-DT&#x27;s
+estimate saturates on all three families on which its probe passes the gate (Table 1). Over both
+agents the probe passes on seven of the fourteen families, two of them in the canonical window
+4
+Published as a conference paper at ICLR 2027
+Table 1:With the state held fixed, the estimate stops at the hull edge.Teacher-forced probe,
+canonical window, constant return-to-go target, for every family and agent whose probe passes its
+gate. The gain is pooled over the held-out bands, except that Ant-Dir has one gain per side of the
+training sector, Ant-Goal hasq, and the MetaWorld gain starts from the edge of the training goal
+box. Six seeds, mean±standard deviation, and†marks a probe that passes in this window alone.
+Family Agent Held-out tasks ProbeR 2 Slope inside Gain beyond
+HalfCheetah-Vel </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Prompt-DT all bands 0.96 0.99±0.020.06±0.03
+mini-DPT all bands 0.96 0.98±0.000.46±0.08
+Ant-Dir Prompt-DT near band, below 0.90 0.99±0.00−0.26±0.09
+near band, above−0.75±0.22
+mini-DPT near band, below 0.89 0.99±0.010.28±0.30
+near band, above 0.24±0.23
+Ant-Goal Prompt-DT near band 0.98 0.99±0.010.32±0.03
+left-arc band 0.22±0.08
+mini-DPT near band 0.84 0.96±0.02−0.07±0.11
+left-arc band−0.07±0.11
+Hopper-Mass mini-DPT all bands 0.81 0.94±0.040.01±0.06
+Walker-Mass mini-DPT † all bands 0.71 0.95±0.03−0.67±0.10
+MetaWorld push mini-DPT † held-out band 0.72 0.96±0.03−0.21±0.08
+MetaWorld plate-slide mini-DPT held-out band 0.78 0.93±0.03−0.02±0.05
+alone. For Prompt-DT it passes only on HalfCheetah-Vel, Ant-Dir and Ant-Goal, so on the mass
+and friction families and on every MetaWorld family our evidence about Prompt-DT is behavioral.
+On HalfCheetah-Vel the far bands centered at 0.30 and 3.80 m/s are </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>MetaWorld
+push and plate-slide, it stays at or inside the edge.
+Does the probe read the prompt, and does the prompt contain the target?Two controls show
+that the fixed-state probe reads the prompt. With the state and the return-to-go fixed, removing the
+prompt leaves the probe nothing to recover, and replaying an out-of-hull reference trajectory gives
+the same stop at the edge (Appendix F.4). While the agent acts without a prompt, by contrast, the
+probe still reaches a cross-validatedR 2 between 0.29 and 0.67, because the return-to-go token falls
+by each step&#x27;s reward, which is why the canonical window is teacher-forced. On HalfCheetah-Vel
+the two return-to-go targets give acting readouts whose slopes and band means agree within 0.03
+(Appendix F.4). The prompt itself contains the target, since regressing the mean speed in Prompt-
+DT&#x27;s prompt on the target gives slopes of 1.01, 1.01 and </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>1.04 below, inside and above the hull
+(Appendix G). The estimate thus stops because of how the model uses the prompt, not because of
+what the prompt contains. Nor does the probe stop at the edge by construction. On statsC, the same
+probe under the same fixed states passes its gate and gives a pooled gain of 1.01 on HalfCheetah-Vel,
+above the 0.7 that we had predicted (Appendix D.2).
+Does behavior leave the hull?Behavior stops where the estimate stops (Table 2). On
+HalfCheetah-Vel Prompt-DT&#x27;s achieved speed follows the target inside the hull but reaches only
+2.99 m/s on the far band centered at 3.80 m/s (Appendix F.1). Its return there is−185 against−28
+on training tasks, whereas the expert&#x27;s return falls only from−22 to−32. Action inversion agrees
+with behavior wherever it passes its gate, which it does on HalfCheetah-Vel for both agents and on
+Ant-Goal for mini-DPT. The far-band </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>gate, as six-seed
+means with standard-deviation bars. The dashed lines mark the two cutoffs, hatched bars mark cells
+that pass in the canonical window alone, and the two Ant-Dir groups are the near bands below and
+above the training range.
+Table 2:Behavior stops where the estimate stops.Each task&#x27;s own return-to-go target, six seeds,
+mean±standard deviation. The upper part gives the slope inside the hull and the gain beyond it as
+in Table 1. The lower part gives MetaWorld success and the expert-relative gap, and‡marks a rate
+from the rollouts under the constant target, because the main rollouts of that cell did not log success.
+action inversion achieved speed or heading
+Family Agent Held-out tasks slope gain slope gain
+HalfCheetah-Vel Prompt-DT all bands 1.01±0.00−0.07±0.041.01±0.01−0.08±0.05
+mini-DPT all bands 1.02±0.010.52±0.041.05±0.020.63±0.15
+Ant-Dir Prompt-DT near band, below </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Since the prompt contains the target even where the estimate stops (Section 5), we change only how
+the prompt reaches the policy and keep the family, data, backbone and training budget of Prompt-
+DT, the control. The variant statsC replaces attention across episodes with a hand-designed prompt
+statistic that does not depend on the order of transitions (Zaheer et al., 2017). A learned affine map
+turns this statistic into a task code, and the code modulates the backbone through FiLM (Perez et al.,
+2018). The variant filmB, trained on HalfCheetah-Vel alone, keeps the task code but learns the
+statistic, and both variants add few parameters to the control (Appendix C). The two variants show
+only what a prompt statistic can pass to the policy, so they are not a test of whether attention causes
+the saturation, and we do not propose them as a method. We chose their statistics and families </blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>after
+seeing the held-out bands, and the negative control at the end of this section tests that choice.
+7
+Published as a conference paper at ICLR 2027
+Table 4:With statsC, estimate and behavior follow the target on one side.Slope of each readout
+against the target beyond the hull, or on the near band for Ant-Dir, under each task&#x27;s own return-
+to-go target with six seeds. The control is Prompt-DT, and bold marks the largest response in each
+row.
+below the hull or sector above the hull or sector
+Readout control filmB statsC control filmB statsC
+HalfCheetah-Vel
+action inversion 0.00±0.070.26±0.180.57±0.280.15±0.030.41±0.18−3.61±0.93
+rollout-state probe−0.01±0.050.29±0.150.58±0.160.15±0.040.45±0.100.93±0.17
+input control 0.03±0.060.10±0.09−0.13±0.430.08±0.020.24±0.10−2.46±0.55
+achieved speed−0.01±0.070.27±0.261.30±0.150.12±0.020.43±0.16−3.93±0.96
+Ant-Dir, near band
+rollout-state </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The intervention lets us give the policy the correct task code and ask whether behavior then leaves
+the hull. On HalfCheetah-Vel the code of statsC is an affine function of the mean prompt speed, so
+substituting the true target gives the oracle code exactly. The measured code, computed from the
+prompt, earns the same return as the oracle code in every band within seed variation (Appendix G),
+so we compare the oracle code with the boundary code, which belongs to the nearest training target.
+Whether the correct code helps depends on the side of the hull (Figure 3, left). Below the hull the
+oracle code closes 61 percent of the return gap between the boundary code and the expert. Above
+the hull it does worse than the boundary code. On the far band the policy runs at 0.80 m/s with the
+oracle code and at 2.99 m/s with the boundary code, while the expert reaches a return of−62. The
+reward </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Which readout stops at the edge even when the prompt contains the target? We analyze two idealized
+readouts rather than the trained agents, and Appendix A states every assumption. Write ˆθ(x)for the
+estimate formed from a promptxand ˆθatt(x)for its assumed convex component. WriteJ θ(π)for the
+return of a policyπon taskθ, with best valueJ ⋆(θ). Attention averages value vectors (Tsai et al.,
+2019), and our idealization, the convex readout, assumes that it averages the training parameters
+themselves, so that the average cannot leave their hull (Yan et al., 2026b). Theorem 1 gives the
+resulting cost in return.
+Theorem 1(Hull confinement and its return cost).Under Assumptions 1–4, suppose the convex
+component is ˆθatt(x) = ∑︁i wi(x)θi and the total residual has a finite uniform norm bound andoutward component at mostδout(θ). Suppose also that the prompt estimate is fixed during an </blockquote></details></li><li><strong>Contribution clarity — pages 9–10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>episode
+and that absolute suboptimality grows at least linearly with estimate error nearH. Then ˆθatt(x)∈
+H, the error is at leastd(θ)−δ out(θ)off the hull, and
+J ⋆(θ)−J θ(︁πˆθ(x0))︁ ≥cmax {︁0, d(θ)−δ out(θ)}︁,(1)
+which is at leastc(1−ρ)d(θ), linear in hull distance, whenever the outward slack is proportional,
+δout(θ)≤ρ d(θ)withρ∈[0,1).
+The theorem holds only under its assumptions, and we do not show that the trained agents compute
+a convex average. The convex readout is therefore one explanation consistent with the saturation
+of Section 5, not an established mechanism. With constants measured on HalfCheetah-Vel through
+9
+Published as a conference paper at ICLR 2027
+statsC as a surrogate, the bound of Equation (1) holds in every band and stays below the measured
+loss of Prompt-DT (Appendix G.6).
+Theorem 1 holds whether or not the prompt contains the parameter, and since it does (Section </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>5),
+we ask which readout can use it. Fix a per-transition feature mapϕintoR m and use its average
+ψ(c)as a summary that does not depend on the order of transitions (Zaheer et al., 2017). Theorem 2
+also assumes that thentransitions are independent. RequireE[ϕ(z t)] =Aθ+bon and off the hull,
+withAof full column rank. Fit(A, b)on calibration contexts from training tasks and invert it as
+R(c) = ˆ︁A+(ψ(c)− ˆb).
+Theorem 2(Affine readout, error uniform in hull distance up to a calibration term).Under Assump-
+tions 5–8, writeκ=∥A +∥andR H = max u∈H ∥u∥. Letε n(η)andε B(η′)be the deviations in
+Appendix A, and supposeκε B(η′)≤1/2. With probability at least1−η ′ over the calibration
+contexts, for everyθ∈Θ ev an independentc∼D θ satisfies, with probability at least1−η,⃦⃦R(c)−θ ⃦⃦ ≤2κ ε n(η) + 2κ εB(η′)(︁1 +R H +d(θ) )︁.(2)
+Independently of calibration, the population readoutR⋆(c) =A </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>For task families that vary one continuous parameter, our measurements give a consistent answer.
+With the state held fixed, Prompt-DT infers the task up to the hull edge and little beyond, and three
+classical encoders also keep their task vectors inside the hull. The probe does not impose this limit,
+since the estimate of statsC, read by the same probe under the same fixed states, follows the target
+beyond the hull on HalfCheetah-Vel. The estimate of mini-DPT leaves the hull partway, and larger
+models move the estimate farther out, while the behavior of Prompt-DT still stops at the edge and
+that of mini-DPT gets worse. A correct code recovers most of the lost return below the hull but
+slows the agent sharply above it, so inference and execution fail separately. Training on a wider
+range moves the edge outward but does not remove it, since the readouts respond far less beyond the
+new </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>edge.
+Two practices follow from these findings. A paper that claims generalization should state where
+each test task lies relative to the training region (Kirk et al., 2023). A paper that reports what an
+agent inferred should read the estimate with the state fixed, because return alone shows only the
+combined effect of inference and execution.
+Limitations.Our claims have six limits, and the first is that every family varies one continuous
+parameter, so discrete or structural task changes, mixtures of families and transfer across environ-
+ments are outside our protocol. Second, the fixed-state probe passes its gate for Prompt-DT only on
+HalfCheetah-Vel, Ant-Dir and Ant-Goal, so on the mass, friction and MetaWorld families our evi-
+dence about Prompt-DT is behavioral. Third, we chose the canonical window after the first results,
+as the fixed-state window in which the estimate moves </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>farthest. Fourth, we chose the statistics and
+families of the intervention after seeing the held-out bands, so its gains are a demonstration and not
+a forecast, although the negative control behaved as predicted. Fifth, both theorems are conditional,
+and statsC does not meet every assumption of Theorem 2. Sixth, the size and task-count sweeps
+cover HalfCheetah-Vel alone, and Ant-Goal has no far band.
+Open questions.Our results concern one family at a time, whereas Wang et al. (2025a) and Kirsch
+et al. (2023) train across structurally different tasks, and whether such diverse training lets the in-
+ferred parameter leave the hull of one family is an open question. It is also open which readout other
+than a convex average a sequence model can learn, and which policy can act on a code beyond its
+imitation data.
+10</blockquote></details></li><li><strong>Contribution clarity — page 24</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The fixed-state probe should be able to read an estimate that does leave the hull, because otherwise
+the saturation of Prompt-DT could reflect a limit of the probe. The variant statsC is a natural positive
+control, because its acting readouts on HalfCheetah-Vel follow the target beyond the hull on the
+lower side (Table 4). We apply the first-step and teacher-forced probes to the six statsC checkpoints
+of HalfCheetah-Vel and of Ant-Dir with the gate and cutoffs used for Prompt-DT. Before reading any
+result we recorded one prediction, a pooled gain of at least 0.7 on HalfCheetah-Vel in the canonical
+window.
+Table 10:Positive control.Fixed-state probes on statsC with Prompt-DT for reference, six seeds,
+mean±standard deviation. The gain is pooled over the held-out bands on HalfCheetah-Vel and
+given per side of the training sector on Ant-Dir, as in Table 1. A probe that fails its gate is not </blockquote></details></li><li><strong>Contribution clarity — page 24</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>read.
+Agent Fixed-state probe Held-out tasks ProbeR 2 Slope inside Gain beyond
+HalfCheetah-Vel
+statsC teacher-forced,t≤4all bands 1.00 1.00±0.001.01±0.00
+first step,t= 0all bands 1.00 1.00±0.000.99±0.01
+prompt removed−0.03n/a n/a
+Prompt-DT teacher-forced,t≤4all bands 0.96 0.99±0.020.06±0.03
+first step,t= 0all bands 0.97 0.98±0.020.05±0.08
+Ant-Dir
+statsC teacher-forced,t≤4near band, below 0.88 0.96±0.00−0.09±0.08
+near band, above 0.19±0.07
+first step,t= 0near band, below 0.92 0.99±0.010.25±0.23
+near band, above 0.33±0.14
+prompt removed−0.01n/a n/a
+Prompt-DT teacher-forced,t≤4near band, below 0.90 0.99±0.00−0.26±0.09
+near band, above−0.75±0.22
+first step,t= 0near band, below 0.89 0.99±0.01−0.37±0.26
+near band, above−0.80±0.17
+The result confirms the prediction (Table 10). On HalfCheetah-Vel the probe of statsC passes its
+gate, and its pooled gain is 1.01 in the canonical window and 0.99 </blockquote></details></li><li><strong>Contribution clarity — page 25</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>A readout that cannot recover the parameter on training tasks cannot be trusted beyond them, so
+we fixed two gates in advance. A probe passes at a cross-validatedR 2 of at least0.70on training
+tasks, and inversion passes at a top-1 identification rate of at least0.70. An agent is read only if its
+training-task return, scaled so that a random policy scores zero and the expert one, reaches0.80. A
+value in[0.60,0.70)is near the gate, and its slopes, band means and gains are never read as results.
+Table 12 applies the gates to the acting readouts and Table 13 to the fixed-state probe, each for all
+fourteen families and both agents. Near-gate cells carry a mark in Table 13 and in Table 31.
+Coverage of the Prompt-DT probe.Prompt-DT&#x27;s fixed-state probe passes its gate on three fam-
+ilies only, HalfCheetah-Vel, Ant-Dir and Ant-Goal. It passes no window on Humanoid-Dir, on
+the four mass and </blockquote></details></li><li><strong>Contribution clarity — page 27</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>of the training tasks&#x27; range in the direction of the true coordinate. A pass also
+requires the normalized error of the crossing coordinate to stay below one, with the shortest angular
+error on the circular families. The statistic uses no model output, so a crossing rate describes the
+statistic and the family and not any agent.
+Exclusions.The corrected screen excludes six families. On Humanoid-Dir the statistic fails once
+the circular prediction is unwrapped correctly, and its completed run supports no conclusion. On
+push the selected statistic never crosses, which rejects that summary and not the family. On the
+four mass and friction families no summary we tried crosses, including per-action response ratios
+and prompts of up to whole trajectories, which suggests that expert prompts excite the dynamics too
+little. These negative results bound the statistics we tried and do not show that </blockquote></details></li><li><strong>Contribution clarity — page 39</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The screen of Appendix E uses the held-out bands, so the choice of families could have favored
+the intervention. The negative control trains statsC on the five excluded families that had no statsC
+run, Hopper-Mass, Hopper-Friction, Walker-Mass, Walker-Friction and push. Each statistic is the
+one the training-only search had chosen before the screen excluded the family. statsC uses the
+hyperparameters of Table 8, six seeds per family, and is read with the control under the constant
+return-to-go target. The teacher-forced replay was not run here, so the fixed-state window is the
+first five acting steps, and the gate is applied to the full-episode acting probe. Before the results
+we predicted that statsC would fail the eligibility test or the probe gate, or else show an out-of-hull
+pooled gain not separated from the control&#x27;s, with a Welch|t|below2. The prediction holds in all
+five </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -98,7 +403,7 @@
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Provenance</p>
-            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-12-19</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-22 04:09:38</li><li>Last seen by Paper Scout: 2026-12-24 05:43:50</li></ul>
+            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-12-19</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-22 04:09:38</li><li>Last seen by Paper Scout: 2026-12-25 05:44:10</li></ul>
             <ul><li>arXiv: 2612.32402</li><li>arXiv IDs: 2612.32402</li></ul>
           </section>
           <section class="detail-panel">

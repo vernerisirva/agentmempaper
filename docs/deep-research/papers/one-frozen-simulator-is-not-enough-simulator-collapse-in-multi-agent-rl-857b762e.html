@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../../index.html">Research feed</a> <a href="../../most-cited.html">Most cited</a> <a href="../../trending.html">Trending AI &amp; LLM</a> <a href="../../leaderboard.html">Popularity leaderboard</a> <a href="../../coverage.html">Coverage</a> <a href="../../archive.html">Archive</a> <a href="../../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment · <a href="../../papers/one-frozen-simulator-is-not-enough-simulator-collapse-in-multi-agent-rl-857b762e.html">Current research card and receipt</a></p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>One Frozen Simulator Is Not Enough: Simulator Collapse in Multi-Agent RL</h1>
           <p class="hero-copy">Simon Yu, Nicholas Tomlin, Marwa Abdulhai, Ximing Lu, Derek Chong, Abe Hou, Dilara Soylu, Sergey Levine, Christopher D. Manning, Weiyan Shi</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,530 @@
             <p>Multi-agent reinforcement learning (MARL) for human-AI interaction usually trains the agent against a single large language model (LLM) that simulates the user. We show that agents trained this way can systematically fail to generalize, and we trace the failure to simulator collapse: the simulator LLM is mode-collap...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The work addresses an important failure mode in multi-agent post-training with grounded theoretical justifications, systematic empirical sweeps across multiple model families, and corroboration through independent human subject evaluations.</p>
+      <p>The manuscript transparently discusses limitations, including the compute overhead of dual-model updates, reliance on task-specific simulator rewards, fixed buffer architectures, and domain constraints (text-only, two-agent setups).</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-25T05:54:39.407124+00:00.</p>
+        <p>Coverage: 123521 of 123521 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Multi-agent reinforcement learning (MARL)
+for human-AI interaction usually trains the
+agent against a single large language model
+(LLM) that simulates the user. We show that
+agents trained this way can systematically fail
+to generalize, and we trace the failure tosim-
+ulator collapse: the simulator LLM is mode-
+collapsed, and a policy trained against it learns
+narrow strategies that exploit the simulator&#x27;s
+mode behavior; these strategies transfer poorly
+to unseen simulators and to real users. We
+formalize the collapse and propose two solu-
+tions.Verbalized Sampling, applied at infer-
+ence time, samples each simulator reply from a
+verbalized response distribution.Co-Training,
+applied during training similar to self-play, co-
+evolves the simulator as the policy, so the policy
+cannot exploit the mode behavior. A population
+variant samples the simulator for each rollout
+from a pool of </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>recent checkpoints. We validate
+both solutions on three benchmarks: Persua-
+sion for Good, τ 2-bench, and CooperBench.
+Verbalized Sampling improves held-out suc-
+cess by up to 9% over single-simulator RL,
+and Co-Training pushes gains further to 14%;
+the human study shows similar gain on real
+users. Both solutions also preserve the policy
+diversity that collapses under single-simulator
+RL. Overall, our findings on simulator collapse
+point to diverse simulators as a requirement for
+RL agents that serve real users. We release
+SCOPE 1, an open-source framework for Popu-
+lation Co-Training in multi-agent RL.</blockquote></details></li><li><strong>Contribution clarity — pages 1–2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>does well in dis-
+tribution but fails on real users whose behavior is
+more diverse and falls outside that mode, and it can
+end up worse than the untrained model (Figure 1).
+We call this failure modesimulator collapseand
+formalize it. Our analysis in Section 3 shows that
+the policy gradient is biased toward the simulator&#x27;s
+mode even when it does not vanish. Over training,
+repeated updates rank the policy&#x27;s trajectories by
+how well they exploit that mode and concentrate
+probability on a narrow exploit set. This accounts
+for the rapid drop in policy entropy we observe
+arXiv:2608.12253v4  [cs.CL]  21 Dec 2026
+Figure 1:Single-simulator RL collapses; Verbalized Sampling and Co-Training recover.The figure shows
+the result onτ 2-bench with Qwen3-4B-Instruct.(a)Held-out generalization: RL against a single frozen simulator
+peaks early, then starts collapsing.(b)Policy entropy: similarly, RL </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>against
+the current one.Population Co-Trainingextends
+this idea by sampling the simulator from a pool of
+past checkpoints (Berner et al., 2019; Vinyals et al.,
+2019), so that every batch mixes several versions
+of the simulator, which further increases diversity.
+Section 4 evaluates these solutions on Persuasion
+for Good (Wang et al., 2019) (adversarial dialogue),
+τ 2-bench (Barres et al., 2025) (collaborative task),
+and CooperBench (Khatua et al., 2026) (collabora-
+tive SWE). Single-simulator RL initially improves
+performance on Persuasion for Good and τ 2-bench,
+but these gains shrink as training continues and per-
+formance falls back toward the initial checkpoint.
+For Qwen3-4B-Instruct,Verbalized Samplingand
+Population Co-Trainingreach 1.20× and 1.35×
+the best-checkpoint τ 2-bench Retail success of
+single-simulator RL, respectively, and 1.76× and
+1.85× its P4G reward. On CooperBench, </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>popula-
+tion self-play with Qwen3.5-27B reaches 1.06×
+the success of cross-play against a single frozen
+partner, although cross-play against a frozen en-
+semble of three partners does slightly better. In the
+human study,Co-Trainingraises the τ 2 task score
+1.63× over single-simulator RL with real users,
+and improves P4G naturalness by 1.24 points on
+the Likert scale. During training,Verbalized Sam-
+pling,Co-Training, andPopulation Co-Training
+also maintain higher policy entropy than single-
+simulator RL.
+Our contributions are:</blockquote></details></li><li><strong>Contribution clarity — pages 3–4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Mode collapse.At a simulator turn, the user re-
+sponse is sampled from ϕψ(· |st, aπt ), and we call
+the most likely response at that turn the simulator&#x27;s
+mode:
+a⋆ϕ(s, aπ)∈arg maxaϕ ϕψ(aϕ |s, aπ),(3)
+and write ϵϕ(s, aπ) = 1−ϕ ψ(a⋆ϕ(s, aπ)|s, a π)
+for the probability that the simulator deviates from
+its mode, so a small ϵϕ means the simulator keeps
+emitting its mode. Aligned LLMs concentrate heav-
+ily on their mode, an effect usually called mode
+collapse (Jiang et al., 2025; Zhang et al., 2025a,b;
+GX-Chen et al., 2025).
+Definition 3.1(Simulator collapse on the training
+rollouts).For a policy πθ and a threshold ϵ⋆ ∈
+[0,1] , we say the simulator is ϵ⋆-collapsed on the
+training rolloutsif
+E(st,aπt )∼(πθ,ϕψ)
+[︁
+ϵϕ(st, aπt )]︁ ≤ϵ ⋆
+at the simulator turns visited by rollouts from
+(πθ, ϕψ).
+simulated user real user policy (agent)
+(a) Single-simulator RL
+one frozen simulator, one mode
+The policy </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Mode collapse affects the policy in two ways. It
+pulls the policy gradient toward the objective of
+a deterministic user who always gives the mode
+response (Theorem 3.2), and it strips out the simu-
+lator&#x27;s share of the reward variance, leaving the z-
+scored advantage to rank samples by how well they
+exploit the mode (Lemma 3.3). Policy mass then
+concentrates geometrically on the set Ax of mode-
+exploit strategies (Proposition 3.4, Corollary 3.5),
+and the resulting low-entropy policy does worse on
+real users whose behavior the strategies in Ax do
+not handle (Proposition 3.6). Appendix B gives the
+proofs.
+Gradient bias under collapse.Let Mϕ be the
+dialogue POMDP induced by ϕ, and let Mmode be
+the modified POMDP in which every simulator turn
+deterministically emits the mode a⋆ϕ(st, aπt ), with
+objective Jmode(θ). Since Mmode is determined by
+ϕψ alone, it does not change withπ θ.
+Theorem </blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>3.2(Simulator collapse induces mod-
+e-user optimization).Assume rewards are bounded
+in [0, Rmax] and the trajectory-level policy score
+satisfies ∥∑︁t ∇θ logπ θ(aπt |s t)∥ ≤B (e.g., un-
+der finite-length truncation and gradient clipping,
+Appendix B.2). Couple πθ in Mϕ and Mmode turn
+by turn (same task, same agent randomness, max-
+imal coupling at each simulator turn). Define the
+accumulated collapse error along the rollout as
+¯ϵH (θ) =E
+[︄ H∑︂
+t=1
+ϵϕ(st, aπt )
+]︄
+.(4)
+Write P θϕ and P θmode for the joint trajectory distri-
+butions under πθ in Mϕ and Mmode respectively.
+ThenD TV
+(︁
+P θϕ , Pθmode)︁ ≤¯ϵH (θ), and
+⃦⃦∇θJϕ(θ)− ∇θJmode(θ)⃦⃦ ≤2BR max ¯ϵH (θ).
+(5)
+By Theorem 3.2, the gradient need not vanish
+under collapse, but up to ¯ϵH (θ) it points toward
+the objective in which every user gives the mode
+response a⋆ϕ. The bound applies to the idealized
+REINFORCE gradient with a bounded </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>policy-
+gradient step on qk(y|x) with learning rate η and
+bounded Q-estimation errors, the log-odds of Ax
+satisfy
+log qk+1(Ax|x)qk+1(Acx|x) ≥log qk(Ax|x)qk(Acx|x) +g x,(7)
+where gx &gt;0 depends on η, the gap ∆x, and
+the simulator-collapse and estimation errors (Ap-
+pendix B.6 gives exact constants).
+Corollary 3.5(Entropy concentration).Iterating
+Eq. 7 gives
+qk(Ax |x)≥ 11 + 1−q0(Ax|x)q0(Ax|x) e−kgx ,(8)
+so the strategy distribution concentrates onto Ax
+geometrically fast ink.
+Strategy concentration shows up as a drop in the
+token-level entropy we measure in §3.3 only if the
+exploit strategies in Ax are themselves low-entropy
+text, such as fixed scripts or formulaic appeals.
+Late-training rollouts bear this out qualitatively:
+three rollouts that share a starting context end up
+nearly word-for-word the same (Appendix F.9).
+Transfer to real users.By Corollary 3.5, the
+trained policy </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We test these predictions on Persuasion for
+Good (Wang et al., 2019) and τ 2-bench (Barres
+et al., 2025). For each single-simulator run, we
+track the training reward, the policy entropy, and
+the eval reward on a panel Φeval of six simulators,
+three seen during training and three from unseen
+model families (Appendix C.4 gives the setup).
+Single-simulator RL collapses in practice.We
+train against three frozen simulators that differ in
+how strongly they concentrate on their mode (GPT-
+5-mini, Haiku-4.5, and Gemini-3-Flash), and Fig-
+ure 3 shows the results. Training reward climbs in
+every run and rises fastest against the most modal
+simulator. OOD eval peaks early and then declines
+in all three runs, though by very different amounts.
+Against the most modal simulator, Gemini-3-Flash,
+it ends below the untrained baseline. Against the
+least modal one, GPT-5-mini (the simulator we use
+in our </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The analysis in §3.2 relies on two assumptions, and
+each of our solutions targets one of them. The
+first is that the per-turn collapse error ϵϕ(st, aπt )
+stays near zero, in which case ¯ϵH (θ) in Theo-
+rem 3.2 approaches zero and ∇θJϕ approaches
+∇θJmode. The second is that the mode-exploit
+set Ax stays fixed during training, which lets the
+log-odds of Ax accumulate over k updates until
+Corollary 3.5 concentrates qk on Ax at geomet-
+ric rate gx. Under the reference-recovery assump-
+tion ( DTV(pVSϕ , P)≤η , Proposition 3.7), Ver-
+balized Sampling brings the policy gradient close
+to the reference-user gradient and away from the
+mode-user gradient that Corollary 3.5 requires. Co-
+Training instead moves Ax at every step, so the
+log-odds never have a fixed target to grow toward.
+Verbalized Sampling.A greedy query drives
+ϵϕ(s) toward zero because it always returns the
+simulator&#x27;s most likely </blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Tasks.In Persuasion for Good (P4G) (Wang
+et al., 2019), a persuader tries to convince a re-
+sistant donor to give to charity, with reward r=
+min(donation/2,1) . τ 2-bench (Barres et al., 2025)
+contains customer-service dialogues on retail and
+airline tasks, with binary success reported per split.
+In CooperBench (Khatua et al., 2026), two cod-
+ing agents coordinate on a multi-step task, also
+with binary success, and we use Qwen3.5-9B and
+Qwen3.5-27B because smaller models cannot com-
+plete the tasks. When the simulator is trained, its
+reward depends on the task. P4G uses its donation-based adversarial reward, and CooperBench uses
+its symmetric task-success reward. On τ 2-bench
+the simulator receives a SPICE-stylecurriculum
+reward (Liu et al., 2025b) that targets a within-
+batch variance of σ2 ≈0.25 . This choice matters,
+because in our τ 2-bench ablation adversarial and
+cooperative </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>simulator rewards both collapse the
+simulator onto a new mode and lower eval reward
+(Appendix F.8).
+Evaluation.We evaluate every 16 steps and keep
+the checkpoint with the best mean panel score. For
+P4G and τ 2-bench the panel has six simulators,
+three seen during training and three from unseen
+model families. CooperBench evaluates the policy
+in symmetric cross-play against Claude Haiku 4.5,
+GPT-5, and Gemini-3-Flash. Because the panel
+mean includes the training simulators, selecting on
+it leaks some training-simulator signal into check-
+point selection (Appendix C.4 lists the role of each
+panel model).
+Training.All methods use the policy update
+from §2 and are implemented in our framework
+SCOPE. In Co-Training, the same rollout updates
+both sides, with the simulator trained on the task-
+specific reward above, and Population Co-Training
+also samples the active simulator from a pool </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Q1: Does single-simulator RL collapse?It
+does, and the collapse is visible in the shape of
+the training curves more than in the headline num-
+bers. Table 1 reports the best held-out checkpoint,
+and for RL (Single) this checkpoint is clearly above
+Base in every cell (for Qwen3-4B-Instruct, 46.1 vs.
+40.4 on τ 2-Retail, 29.8 vs. 24.0 on Airline, and
+0.275 vs. 0.216 on P4G). Figure 4 shows that on
+τ 2-Retail this checkpoint is a transient peak, and
+performance falls back toward Base before train-
+ing ends. By the end of training, RL (Single) and
+Persona-Guided are within a few points of Base on
+both τ 2 splits; their best-checkpoint values in Ta-
+ble 1 describe a short-lived peak rather than where
+training settles. The population methods are still
+improving when training ends, so for them the best
+checkpoint is close to the final one. The collapse is
+milder on P4G at both model sizes, </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>likely because
+the continuous donation reward preserves within-
+batch variance, but the curve still declines from its
+peak (Appendix Figure 20). Since the evaluation
+panel consists of LLMs, we test transfer to real
+users separately (Q4).
+Q2: Do the two solutions recover the train-
+ing signal?Both do. On Qwen3-4B-Instruct,
+Verbalized Sampling raises τ 2-Retail from 46.1
+to 55.5, Airline from 29.8 to 36.9, and P4G re-
+ward from 0.275 to 0.484, without retraining ei-
+ther model. This is the mechanism the theory pre-
+dicts for VS: because the simulator is queried for
+a verbalized distribution at every turn, ϵϕ stays
+above zero and the modal-gradient term in The-
+orem 3.2 no longer dominates. Persona-Guided,
+which adds diversity only through the simulator&#x27;s
+prompt, gives a smaller gain (46.1→49.2 on Retail
+and 29.8→31.6 on Airline), so prompt-level diver-
+sity closes only part of the gap </blockquote></details></li><li><strong>Contribution clarity — pages 8–9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>that the simulator-
+level solutions do. Co-Training targets the other
+assumption: it moves the mode the policy would
+lock onto from one training step to the next, so
+the geometric concentration of Corollary 3.5 never
+has a fixed target. Retail and Airline rise further
+still, to 60.5 and 44.4. Population Co-Training im-
+proves on both solutions with 62.2 and 45.7, and it
+is the best method on every τ 2 split at both model
+sizes and on P4G at 4B. The one exception is P4G
+Table 1:User-simulator setting (P4G, τ 2-bench).Best evaluation-panel score across training, with the standard
+deviation over the six panel simulators as subscript. P4G reports reward r= min(donation/2,1) , and τ 2-bench
+reports success rate (%) on each split.Boldmarks the best and underline the second-best method for each model.
+Persona-Guided is N/A on P4G because the P4G task already conditions the simulator on </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>personas. The frozen
+ensemble uses K=3 to keep its cost comparable to the other methods, while Population Co-Training uses K=5 by
+default, and Appendix F.1 sweeps K∈ {1,3,5,10} . Appendix C.4 breaks down compute and memory by method.
+P4G τ 2-bench
+Model MethodReward↑Retail↑Airline↑
+Qwen3-4B-Instruct
+Base 0.216 ±0.03 40.4±3.1 24.0±2.8
+RL (Single) 0.275 ±0.12 46.1±5.2 29.8±4.3
++ Persona-Guided N/A 49.2 ±3.2 31.6±3.0
++ Ensemble Models (K=3) 0.394 ±0.04 57.1±3.4 40.1±3.6
++Verbalized Sampling0.484 ±0.05 55.5±3.8 36.9±3.5
++Co-Training0.438 ±0.05 60.5±3.9 44.4±4.0
++Population Co-Training 0.508 ±0.04 62.2±3.6 45.7±3.7
+Qwen3-8B
+Base 0.253 ±0.03 48.1±3.0 30.2±2.9
+RL (Single) 0.342 ±0.11 52.5±6.1 35.2±5.9
++ Persona-Guided N/A 55.7 ±3.1 37.4±3.0
++ Ensemble Models (K=3) 0.450 ±0.04 62.4±3.3 43.6±3.5
++Verbalized Sampling 0.587 ±0.05 60.7±3.5 40.2±3.4
++Co-Training0.556 ±0.05 66.1±3.7 </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>48.2±3.8
++Population Co-Training0.568 ±0.05 67.9±3.4 49.7±3.6
+Table 2:Symmetric cooperation (CooperBench).Best
+held-out success rate (%) across training against a panel
+of three partner models (Haiku 4.5, GPT-5, Gemini-3-
+Flash).Boldmarks the best and underline the second-
+best method for each model. ∗The Qwen3.5-27B
+runs train LoRA adapters on Tinker, so their per-step
+compute differs from the Qwen3.5-9B runs. Because
+CooperBench is symmetric, the paradigms of Table 1 be-
+come Cross-play (frozen partner), Self-play (one model
+in both roles), and Population self-play (partners drawn
+from recent self-play checkpoints).
+Method Qwen3.5-9B Qwen3.5-27B∗
+Success↑Success↑
+Base 23.7 47.8
+Cross-play (Haiku) 32.5 57.9
++ Cross-play Ensemble (K=3)36.5 62.3
++Self-play29.7 57.8
++Population self-play(ours) 33.3 61.5
+with Qwen3-8B, where VS (0.587) scores slightly
+above both Co-Training (0.556) and </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Population Co-
+Training (0.568). We suspect that the continuous
+donation reward suits Verbalized Sampling well
+enough that diversifying a single simulator already
+captures most of the available signal.
+Symmetric cooperation on CooperBench.P4G
+and τ 2-bench train a policy against a user simulator.
+CooperBench asks whether the contrast between a
+frozen partner and a co-evolving one also holds in
+symmetric cooperation, where both agents play the
+same role. Table 2 reports held-out success against
+a panel of three partner models (Claude Haiku 4.5,
+GPT-5, and Gemini-3-Flash). Here the picture is
+mixed. Cross-play with the frozen three-model
+ensemble is the strongest method at both scales
+(36.5 and 62.3), and population self-play is second
+(33.3 and 61.5), ahead of cross-play with a single
+Haiku partner ( 32.5 and 57.9) and of plain self-
+play (29.7 and 57.8). Across training, cross-play
+with </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>eval and keep entropy well above zero,
+and the twoCo-Trainingvariants show an entropy jump partway through training that comes from simulator updates.
+Ensemble (K=3) also improves eval, although its entropy decays late in training. Persona-Guided (Abdulhai et al.,
+2026; τ 2-bench only) falls between RL (Single) and the population methods. Curves average three seeds, and eval
+shading is±1σover the six evaluator models.
+Table 3:Q4: Human study on τ 2-bench and Per-
+suasion for Good.Columns report the τ 2-bench task
+outcome from the objective evaluator (in[0,1] ), the P4G
+donation amount, and naturalness on a 1–7 Likert scale
+for both tasks.Boldmarks the best and underline the
+second-best value in each column. ∗ p&lt;0.05, ∗∗ p&lt;0.01
+vs. RL (Single).
+τ 2-bench P4G
+MethodTask↑Natural↑Donation ($)↑Natural↑
+Base 0.41 ±0.22 4.77±1.89 0.51±0.60 3.93±1.91
+RL (Single) 0.43 ±0.31 5.11±1.63 0.46±0.72 </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>3.21±1.76
++Co-Training 0.70 ±0.43∗∗ 5.50±1.81 0.69±0.64 4.45±1.67∗∗
+Q4: Do the gains transfer to real users?We
+run a human study on τ 2-bench (retail split) and
+Persuasion for Good that compares three conditions
+per task (Base, RL (Single), and +Co-Training)
+with N=40 Prolific participants per cell. Each
+session records the task outcome, and participants
+then rate the dialogue in a survey. As Table 3 shows,
+Co-Training improves over RL (Single) on both the
+τ 2 task outcome (0.43→0.70 ) and P4G dialogue
+naturalness (3.21→4.45 ), and both differences
+are significant at p &lt;0.01. Appendix E gives the
+full design, sample sizes, and analysis plan.
+Further experiments.Appendix F reports the re-
+maining runs: additional training, eval, and entropy
+curves (Appendix F.4), the batch-level training di-
+agnostics behind §3.3 (Appendix F.3), Verbalized
+Sampling against the larger GPT-5 simulator </blockquote></details></li><li><strong>Contribution clarity — page 15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Fixed pool.The diversity of the frozen pool is
+bounded by the models we draw from, and the
+pool stays fixed during training. We leave adaptive
+curation of the pool to future work.
+LLM evaluation panel.Our evaluation panel
+consists of aligned LLMs that share RLHF-induced
+biases with the training simulators (Zhou et al.,
+2026). To test transfer to real users directly, we
+run a pre-registered human study on τ 2-bench and
+Persuasion for Good (Appendix E). The study com-
+pares Co-Training with the baselines for Qwen3-
+4B-Instruct only.
+Task-specific simulator reward.Co-Training
+depends on a simulator reward that preserves varia-
+tion across checkpoints (Appendix F.8). We give
+one such reward, which works on the benchmarks
+we tested, but we have not mapped which other
+rewards would also work.
+Compute overhead.Both solutions cost more
+than single-simulator RL. Verbalized Sampling
+adds rollout </blockquote></details></li><li><strong>Contribution clarity — page 15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>time, and Co-Training adds the most
+because it updates two models on the same rollouts
+(Appendix C.4). Some of this overhead is hard to
+avoid. A frozen, mode-collapsed simulator is un-
+likely to produce a policy that transfers to unseen
+partners, so any solution has to change the simula-
+tor&#x27;s distribution somewhere in the training loop.
+A smaller simulator pool, or Verbalized Sampling
+amortized across turns, could reduce the cost.</blockquote></details></li><li><strong>Contribution clarity — page 22</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>of τ 2-bench Ensemble
+training, with stable reward growth and entropy
+above1.5nats as the criteria.
+Models.The trainable agents are Qwen3-4B-
+Instruct-2507 and Qwen3-8B for the dialogue tasks
+and Qwen3.5-9B and Qwen3.5-27B for Cooper-
+Bench (Qwen Team, 2026). We access all frozen
+simulators through OpenRouter with the slugs in
+Table 7. Three of them are training simulators.
+Evaluation uses all six, including the three training
+models for completeness, and no evaluation-only
+model is ever used as a training simulator. Evalua-
+tor rollouts use greedy decoding (T=0 ), and train-
+ing rollouts are sampled atT=0.7.
+Compute and memory.Table 8 reports per-step
+training compute and peak GPU memory relative
+to RL (Single), measured on the colocated 8×H100
+layout (Appendix C.1). Every method trains for
+250 steps. The headline comparisons in Tables 1
+and 2 therefore match step count, while </blockquote></details></li><li><strong>Contribution clarity — page 22</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>per-step
+compute differs by method.
+The frozen-simulator methods (VS, Ensemble,
+Persona-Guided) do not back-propagate through
+the simulator and match RL (Single) in per-step
+training compute. VS decodes a verbalized dis-
+tribution over KVS=5 candidates at each simula-
+tor turn. This adds rollout time but no training
+FLOPs. Co-Training and Population Co-Training
+back-propagate through both sides on the same roll-
+out and roughly double per-step training compute.
+Population Co-Training keeps a FIFO buffer of
+K=5 recent simulator checkpoints with one active
+opponent at any step. Its per-step training compute
+equals that of Co-Training, and its cumulative pa-
+rameter memory grows with K. A 250-step run on
+τ 2-bench Retail (Qwen3-4B agent, 8×H100) takes
+∼280 GPU-hours for RL (Single) and ∼560 each
+for Co-Training and Population Co-Training.
+Our comparison isolates the effect of the </blockquote></details></li><li><strong>Contribution clarity — page 25</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>items:argument quality,empathy,
+manipulation(reverse-coded),engagement, andfu-
+ture donation likelihood. Both surveys close with
+an optional free-text field for examples and sugges-
+tions.
+Sample size and tests.Each (condition, task)
+cell uses N=40, for 3×2×40 = 240 total Prolific
+sessions. The cell size detects Cohen&#x27;sd≈0.55 on
+Likert outcomes at 80% power (α= 0.05 , Welch&#x27;s
+t). For donations, this corresponds to a detectable
+lift of $0.30 at the empirical donation standard de-
+viation of ∼$0.65 . Per-condition means are re-
+ported with 95% bootstrap percentile confidence in-
+tervals (10,000 resamples). The two pre-registered
+pairwise comparisons (Co-Training vs. Base; Co-
+Training vs. RL (Single)) use Welch&#x27;s t for con-
+tinuous and Likert outcomes and Fisher&#x27;s exact
+for binary completion, with Holm–Bonferroni step-
+down on the two pairwisep-values per panel.
+Verbalized Sampling </blockquote></details></li><li><strong>Contribution clarity — page 32</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Comes From
+Population Co-Training was the strongest method
+in all but one setting of Table 1. The theory sug-
+gests two conditions for this gain. The buffer
+must be wide enough to preserve real disagree-
+ment across checkpoints (Q3a, pool size K), and
+the simulator reward must keep each checkpoint
+informative instead of letting it collapse onto a new
+mode (Q3b, reward design). We test Q3a on P4G
+andτ 2-bench Retail and Q3b onτ 2-bench Retail.
+Pool size.Q3a asks how many checkpoints
+the population should hold. We sweep K∈
+{1,3,5,10} and save one checkpoint every four
+training steps (Figure 17). With K=1 the pool re-
+duces to a single moving target, while a larger K
+mixes in older checkpoints whose simulator lags
+behind the current one. K=5 and K=10 end close
+together and above K=1 and K=3, with K=5
+ahead on P4G and level with K=10 on τ 2-Retail.
+The gain from a larger pool therefore </blockquote></details></li><li><strong>Contribution clarity — page 35</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the reference-recovery assump-
+tion.The reference-recovery assumption
+DTV(pVSϕ , P)≤η is an empirical claim. It can
+fail if the simulator&#x27;s verbalized output systemati-
+cally misses behavior types, for example if the K
+candidates always come from the cooperative half
+of the response distribution. The most direct test
+would sample the simulator under VS, cluster the
+responses into behavior types, and compare the
+empirical distribution to a behavior-level reference.
+We report transcript inspections in Appendix F.9,
+but we do not measure behavior coverage quantita-
+tively. Reference recovery alone is not sufficient,
+because P must also place mass on behaviors the
+policy needs to transfer. Proposition F.1 formalizes
+one such asymmetry. The real-user step requires
+an additional assumption DTV(P, Preal)≤κ ,
+which VS itself does not establish and which our
+human study (Appendix E) does not </blockquote></details></li><li><strong>Contribution clarity — pages 35–36</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Q3b asks whether any simulator reward produces
+a moving target or whether the reward has to be
+shaped carefully. We compare three simulator re-
+wards (Table 9) with the K=3 ensemble baseline,
+which has no co-training (Figure 23). The adver-
+sarial and cooperative rewards both stop the target
+from moving, in opposite ways. Theadversarialre-
+ward (rϕ =−r π) collapses the simulator to ∼98%
+Figure 21:Verbalized Sampling mitigates simulator collapse against GPT-5-mini.Three seeds per setting.(a)
+Training reward. RL (Single) climbs higher than +VS, whose training reward is lower and noisier.(b)OOD eval
+reward on the six-model panel (±1σ shaded). RL (Single) peaks around step 100 and then declines, while +VS
+ends above RL (Single)&#x27;s peak and declines far less.(c)Policy entropy. RL (Single) collapses to near zero, while
++VS declines slowly and keeps entropy well above zero. VS reduces simulator </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +596,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

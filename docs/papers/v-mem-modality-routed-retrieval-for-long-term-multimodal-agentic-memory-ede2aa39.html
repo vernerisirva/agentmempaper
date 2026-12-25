@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>V-Mem: Modality-Routed Retrieval for Long-Term Multimodal Agentic Memory</h1>
           <p class="hero-copy">Dingyi Kang, Dongming Jiang, Yi Li, Guanpeng Li, Bingzhe Li</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,525 @@
             <p>Interaction between users and LLM agents is increasingly multimodal: conversations interleave text with images, and a later question may target either. Yet most agent memories are designed around text, and even the few that support multimodal conversations still fail on vision-related questions. We trace this failur...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The manuscript presents a clear, well-formulated architectural solution to a recognized challenge in multimodal agent memory, executes extensive empirical validation with controlled baseline comparisons, provides statistical validation and comprehensive ablations, and objectively articulates both system strengths and trade-offs.</p>
+      <p>The authors document key limitations including reliance on backbone capacity to sift through multi-round context windows, performance degradation under smaller 7B backbones, answer-time token overhead from vision anchor generation, and the lack of native multi-modal support for non-text audio/video lanes.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-25T06:18:03.253023+00:00.</p>
+        <p>Coverage: 87819 of 87819 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Interaction between users and LLM agents is increasingly
+multimodal: conversations interleave text with images, and
+a later question may target either. Yet most agent memories
+are designed around text, and even the few that support mul-
+timodal conversations still fail on vision-related questions.
+We trace this failure to an assumption behind thesimilarity
+searchtheyrelyon:intheindexspace,aqueryliesclosetothe
+relevant evidence that answers it. In multimodal settings, two
+gapsbreakit.Bythemodalitygap,aqueryliesclosertomem-
+ory content of its own modality than to evidence in another,
+even in a trained joint embedding space. By thesimilarity-
+relevance gap, the content most similar to a query is often
+not the evidence that answers it, most acutely when a query
+carriesbothtextandimageanditsevidenceresemblesneither
+partalone.WepresentV-Mem,amultimodalagenticmemory
+system that routes </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>retrieval by the modality of the query and
+that of the target evidence, both recognized from the query
+alone. To cross the modality gap, V-Mem organizes the con-
+versation into rounds and returns the target-modality content
+from the same round as the match, without comparing across
+modalities. To close the similarity-relevance gap, it searches
+with an LLM-generated anchor that sits closer to the relevant
+evidencethanthequerydoes:ahypotheticalcaptionforatext-
+only query seeking an image, and an enriched search anchor,
+thequerytextplusrelevantkeywordsextractedfromthequery
+image,whentheevidenceisreachableonlybycombiningthe
+two. On Mem-Gallery, V-Mem reaches an LLM-judge score
+of 0.82 versus 0.56 for the second best, with the largest mar-
+gin on questions carrying an image (0.87, no baseline above
+0.47); on LoCoMo it scores 0.69 versus 0.58.
+Code— https://github.com/Dingyi-Kang/V-Mem</blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>alone via a keyword rule. Because not every
+query needs to search over all stored text and images, and
+uniformsearchwouldinjectdistractingsignalsthatout-rank
+therelevantevidence,V-Memkeepsaseparateretrievallane
+permemorymodality,matchingtextagainsttextandimages
+against images, and activates only the lanes a case needs.
+When the query and its target evidence share a modality,
+onlythatlaneisactivated.Whentheyareindifferentmodal-
+ities, both lanes are activated, and V-Mem narrows each gap
+inturn.Tocrossthemodalitygap,V-Memorganizesthecon-
+versation into rounds, each a user-assistant exchange; since
+thecontentsharedwithinaroundislikelyrelevanttoonean-
+other,itsearcheswithinthelaneofthequery&#x27;smodality,finds
+thetopmatch,andreturnstheassociatedtarget-modalitycon-
+tentfromthesameroundasthematch,soitisabletoretrieve
+relevant evidence without comparing across modalities. </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To
+closethesimilarity-relevancegap,V-MempromptsanLLM
+to generate a search anchor closer to the relevant evidence
+than the query itself: ahypothetical captionfor a text-only
+query seeking an image, and anenriched search anchor, the
+query text plus relevant keywords extracted from the query
+image, when the evidence is reachable only by combining
+the two. The experimental results show that V-Mem outper-
+forms multimodal agentic memory baselines on the Mem-
+Gallery and LoCoMo benchmarks. On Mem-Gallery (Bei
+et al. 2026), it reaches an LLM-judge score of 0.82 versus
+0.56forthesecondbest,withthelargestmarginonquestions
+that carry an image (0.87, no baseline above 0.47); on Lo-
+CoMo (Maharana et al. 2024) it scores 0.69 versus 0.58 for
+thesecondbest.Beyondaccuracy,V-Membuildsinseconds
+with zero LLM tokens.</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Routed retrieval generalizes the similarity search of Eq. (2)
+alongthreeaxes:whatitsearchesover,whatitsearcheswith,
+and what itreturns. Writingc= Route(q)for the query&#x27;s
+case, retrieval becomes
+RV-Mem(q,M) = Π c
 
-        <ul></ul>
+top-k
+r
+Fuseℓ∈Lc Sℓ
+
+ac,ℓ(q),U c,ℓ
+
+.
+(3)
+Thecasecdecideswhichlanestoactivate(L c),andthecase
+togetherwiththelanedecideswhichunitswithinthatlaneto
+searchover(U c,ℓ ⊆ M)andwhattosearchwith(a c,ℓ(q),the
+raw query or an anchor generated by an LLM). Each active
+lane scores every round independently (Sℓ),Fusemerges
+the per-lane rankings into one, andΠc assembles the topk
+rounds into the content returned to the answer LLM. Eq. (2)
+is the special case of a single lane whose candidate set is all
+ofmemory,whoseanchoristherawquery,andwhosereturn
+map is the identity. The rest of this subsection specifies how
+V-Mem recognizes the case and what each case fixes (full
+procedure in </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Algorithm 1, Appendix B).
+Routing.V-Mem routes each query by its (query, target)
+modalitypair,activatingonlythelanesandstrategythatcase
+needs. It recognizes both modalities from the query alone,
+withnoLLMcall:thequerymodalityisdecidedbywhether
+an image is attached in the query, and the target modality is
+inferredbyakeywordrulethatclassifiesthequeryasasking
+foranimageorforafact(fullruleinAppendixB).Giventhat
+aqueryalwayscarriesthequestiontextitself,themodalityof
+thequeryiseitherpuretextortextwithanimage,neverimage
+alone. In contrast, its target evidence is either text or image.
+Thisgivesfourcases(Figure2):twosame-modalityretrievals
+(text→textandimage+text→image)andtwocross-modality
+retrievals (text→image and image+text→text). Routing this
+way keeps a lane from adding distractors to a case it doesn&#x27;t
+serve: activating the image lane would distract a text→text
+retrieval, and vice versa. </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Keeping separate lanes and routing
+by modalities enable V-Mem to apply the strategy each case
+calls for.
+Among the four cases, the two same-modality retrievals
+are direct: the query and its target evidence are in the same
+modality, so only the lane of the shared modality is acti-
+vated. The two cross-modality retrievals, text→image and
+image+text→text, however, face both the modality gap and
+the similarity-relevance gap at once. To address them, V-
+Mem activates both lanes and combines two mechanisms:
+matching through a shared round, and searching with an
+LLM-generated anchor. We explain each in turn below.
+Matchingthroughsharedrounds.Comparingaquerydi-
+rectlyagainstevidenceinanothermodalityisunreliable,and
+thus a way to reach that modality without cross-modal com-
+parison is needed. V-Mem crosses the modality gap </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>through
+rounds:itmatchesthequerywithinthelaneofitsownmodal-
+ity,findsthetopmatch,andreturnsthetarget-modalityunits
+from the same round as the match. Units in the same round
+co-occur and tend to be related, so the returned units are
+likely relevant to the query. For example, in Case 1 of Fig-
+ure 1, the matched plant photo cannot name its species, but
+theexchangebesideitdoes.V-Memappliesthismatchingin
+both cross-modality cases:
+•Text→image.Thequeryistext,soV-Memmatchesinthe
+text lane, restricted to the text of image-bearing rounds:
+searching all text would let rounds without images out-
+rankthosethatholdthetargetimage,andaroundwithout
+animagehasnothingtoreturn.Itthenreturnstheimages
+in the top rounds.
+•Image+text→text.The query carries an image, so V-
+Mem matches in the image lane, comparing the query
+image with stored images by similarity between their </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>vi-
+sualembeddings.Itthenreturnsthetextofthetoprounds.
+Every match stays within one modality, so V-Mem needs
+no learned cross-modal alignment; the round, not a shared
+embedding space, links the two modalities.
+Searching with an LLM-generated anchor.In multi-
+modal settings, the raw query often does not resemble the
+target evidence, so matching with it misses that evidence.
+What is needed is a search anchor that sits closer to the rele-
+vant evidence than the query does, and V-Mem obtains one
+by generating it with an LLM. It takes a different form in
+each cross-modality case (prompts in Appendix C):
+•Text→image.The query asks to retrieve a stored picture
+withoutprovidinganyreferenceimage.V-Memtherefore
+replacesthe query with an LLM-generated hypotheti-
+cal caption (hypo-caption), a caption the target image
+would plausibly have, and matches it against the </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>stored
+images&#x27;captions(Case2ofFigure1).Giventhatahypo-
+caption describes the one image the query is looking for,
+V-Memfirstcheckswhetherthequeryidentifiesanimage
+or counts images, based on a keyword rule with no LLM
+call; a counting query keeps the raw query text, because
+there is no single image for a caption to describe.
+•Image+text→text.The target evidence often resembles
+neither the query text nor the attached image alone, so
+finding it requires both. V-Mem therefore prompts a vi-
+sion LLM to extract, from the attached image, the key-
+words the answering turns are likely to contain, and ap-
+pends them to the query text. The text lane then searches
+with thisenriched anchor, which sits closer to the target
+evidence than the query text or the image alone (Case 3
+of Figure 1).
+Scoring and fusion.Each active lane carries one or </blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>more
+signals,thewaysitsunitscanbescored.Thetextlanescores
+its text with a dense embedding (ϕ) and a sparse BM25
+index. The image lane scores an image either by the visual
+embedding (ψ) of the raw image, when the query carries an
+image, or by the dense and sparse signals over the image&#x27;s
+caption,whenitdoesnot.LetJ c collectthesignalsthatcase
+cactivates. A signalj∈J c in laneℓscores the units ofUc,ℓ
+against that lane&#x27;s anchorac,ℓ(q)using its own encoderej:
+the dense and visual signals take cosine similarity,
+sj(u) = cos
+
+ej(ac,ℓ), ej(u)
+
+,(4)
+and the sparse signal uses BM25. Scores are computed per
+unit,butretrievalranksrounds,soundereachsignalaround
+takesthehighestscoreofitsunits.Becausethesignalssiton
+different scales (bounded cosine versus unbounded BM25),
+V-Memfusesthembyrankratherthanrawscore(Cormack,
+Clarke, and Buettcher 2009):
+Sj(r) = maxu∈rℓ sj(u),score(r) =
+X
+j∈Jc
+1
+κ+ rank </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>j(r) ,
+(5)
+wherer ℓ =r∩ Uc,ℓ collects the units of roundrthat lane
+ℓranks,S j(r)is the score roundrearns under signalj,
+rankj(r)is its position when all rounds are sorted by that
+score,andκisasmoothingconstant.Rankingputsthesignals
+onacommonfooting,sonosignaldominatesbyscale.Fusion
+returns the top-krounds underscore(r).
+Context assembly.What V-Mem returns depends on the
+query type. For most queries, it wraps each top round with
+its±1adjacent rounds into one time-ordered span: adjacent
+rounds tend to develop one topic, so a match&#x27;s neighbors of-
+tencompleteitsevidence,fromafollow-updetailtothenext
+hopofareasoningchain.Theseadjacentroundsserveasimi-
+larroletothelinksamongentitiesingraph-basedmemories.
+Aggregation questions call for the opposite: their evidence
+is scattered across many distant rounds. For example,&quot;how
+many different museums have we discussed?&quot;draws on the
+whole history. </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>by
+itsdescription.Inthesecond,theusersendsavoicemessage,
+whose transcript becomes a text unit of that round.
+Moreover, this memory construction is incremental: the
+updateoperatorUofEq.(1)appendseachnewround&#x27;sunits
+and encodes them locally, leaving the existing memory un-
+touched.Sinceeachroundisencodedonitsown,thememory
+canbebuiltastheconversationhappensratherthaninabatch
+passoverthehistory,anditneverneedsrebuildingasthehis-
+tory grows. Given no summarization or LLM extraction, the
+memory builds in seconds at zero token cost (§4.4).</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Benchmarks.We evaluate on two long-term
+conversational-memory benchmarks. Mem-Gallery (Bei
+et al. 2026) is multimodal: 20 multi-session dialogues with
+1,711 questions over nine categories. Three are visual:
+visual-centric search (VS), visual-centric reasoning (VR),
+and test-time learning (TTL), in which the query supplies a
+new image. The other six are text-centric: factual retrieval
+(FR), temporal reasoning (TR), multi-entity reasoning
+(MR), knowledge resolution (KR), conflict detection
+(CD), and answer refusal (AR). LoCoMo (Maharana
+et al. 2024) has 10 conversations with 1,986 questions
+over five categories (single-hop, multi-hop, temporal,
+open-domain, adversarial); following common practice we
+evaluate the four non-adversarial ones (1,540questions). It
+gives images only as caption text, which suffices for every
+image-related question. Mem-Gallery mainly tests retrieval
+across </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>modalities; LoCoMo tests retrieval within text.
+Baselines.Wecompareagainstthreememorysystemsthat
+differinhowtheyrepresentimages.Omni(Liuetal.2026a)is
+a graph- and summary-based memory that extracts memory
+units with an LLM and indexes images only through their
+captions. M2A (Feng et al. 2026) is an agentic memory that
+keeps each image as both a caption and an embedding, and
+retrieves by fusing dense, sparse, and image signals in an
+iterativeLLM-in-the-looppipeline.A-Mem(Xuetal.2025)
+is a text-only agentic memory that builds and evolves note
+abstractions with an LLM per turn.
+Metrics.Our primary metric is an LLM-as-judge score
+(0–1) fromgpt-4o-mini, which scores each answer in-
+dependently against the gold reference, so all systems are
+directly comparable. Also, we report lexical overlap (e.g.,
+F1, BLEU, and exact match) in Appendix G.
+Backbone model.We run each baseline using its </blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>original
+implementationand recommendedsettings. Withineachex-
+periment all systems share the same backbone and the same
+text and image encoders, so differences reflect memory de-
+sign rather than a stronger backbone or encoder. The main
+results usegpt-4o-miniand a locally served Qwen2.5-
+VL-32B backbone; Appendix E adds a smaller Qwen2.5-
+VL-7B.Everyanswerisscoredbythesamegpt-4o-mini
+judgeinallthreesettings,usingMem-Gallery&#x27;sofficialjudge
+prompt and, for LoCoMo, the prompt established by prior
+work (Jiang et al. 2026a).
+Table1:LLM-judgescoresonMem-Gallery,bycategoryandoverall,undertwobackbonemodels.Thejudgeisgpt-4o-mini
+throughout, so only the backbone differs between blocks. Within each block, the best score in each column is bold and the
+second best underlined. Lexical metrics are in Appendix G.
+System TTL VR VS AR CD KR MR FR TR Overall
+gpt-4o-minibackbone
+Omni (SimpleMem) 0.141 0.273 </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>0.658 0.796 0.438 0.531 0.840 0.801 0.736 0.561
+M2A 0.472 0.106 0.016 0.736 0.383 0.210 0.447 0.203 0.276 0.314
+A-Mem 0.163 0.261 0.319 0.802 0.364 0.488 0.820 0.758 0.301 0.460
+V-Mem (ours) 0.872 0.575 0.833 0.940 0.667 0.698 0.918 0.881 0.785 0.825
+Qwen2.5-VL-32B backbone
+Omni (SimpleMem) 0.190 0.420 0.735 0.837 0.414 0.654 0.891 0.854 0.8250.628
+M2A 0.540 0.118 0.033 0.867 0.278 0.080 0.296 0.123 0.012 0.287
+A-Mem 0.273 0.382 0.449 0.875 0.358 0.549 0.847 0.774 0.337 0.535
+V-Mem (ours) 0.912 0.695 0.869 0.886 0.475 0.710 0.900 0.8970.679 0.829
+Table 2: LLM-judge scores on LoCoMo, by category and
+overall. Best per column in bold, second best underlined.
+System S-hop M-hop Temp. Open Overall
+Omni (SimpleMem) 0.663 0.5550.442 0.440 0.583
+M2A 0.491 0.363 0.2740.4770.422
+A-Mem 0.572 0.423 0.485 0.331 0.512
+V-Mem (ours) 0.8180.550 0.5740.3750.690
+Implementation.V-Mem </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>V-Mem wins the LLM judge on both benchmarks.Ta-
+bles1and2reportLLM-judgescorespercategoryandover-
+all. On Mem-Gallery, V-Mem reaches 0.825, against 0.561
+for Omni, the strongest baseline, then 0.460 for A-Mem and
+0.314 for M2A. On LoCoMo it scores 0.690 against Omni&#x27;s
+0.583. The ordering is unchanged under a local Qwen2.5-
+VL-32Bbackbone:0.829forV-Mem,againstOmni&#x27;s0.628,
+A-Mem&#x27;s0.535and M2A&#x27;s0.287. There the visual mar-
+gin widens further, to0.912on provided-image questions
+where no baseline exceeds0.540, and Omni leads only on
+temporal reasoning (0.825versus0.679). Under a smaller
+7B backbone the ordering does change (Appendix E). Lex-
+ical metrics are in Appendix G: V-Mem wins every one on
+Mem-Gallery, while on LoCoMo they favor Omni&#x27;s longer,
+gold-style answers, which lexical overlap rewards regardless
+of correctness.
+The visual categories drive the Mem-Gallery gap.The
+largest </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>margins in Table 1 fall exactly where modality-
+matched evidence matters. On provided-image questions
+(TTL) V-Mem reaches 0.872 where no baseline exceeds
+0.472, and on visual reasoning (VR) 0.575 against at most
+0.273. The baselines store images as captions or as coarse
+cross-modal embeddings, so none can match a query image
+against the stored images. V-Mem does, and returns the text
+Table 3: Incremental ablation of the core design on Mem-
+Gallery,scoredbytheLLMjudge:thethreevisualcategories
+thesestepsmostaffect,plustheoverallscoreacrossallnine.
+Best per column in bold.
+Configuration TTL VR VS Overall
+Vanilla (all lanes, unit-level) 0.740 0.362 0.655 0.680
++ routing 0.708 0.356 0.647 0.689
++ matching through shared rounds0.8900.537 0.801 0.818
++ searching with a generated anchor 0.8720.575 0.833 0.825
+bound to the match in the same round. The advantage also
+holds on non-visual </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Building the design up.Table 3 rebuilds V-Mem from
+a naive multimodal retrieval baseline, one design decision
+per row, with the return budget held fixed throughout: every
+rowreturnsthesamenumberofmost-relevantitems,soeach
+step changes what those items are, never how many.Vanilla
+makesnodecisions:everylanethequeryphysicallysupports
+fires for every question, one uniform fusion ranks the mem-
+ory units, and the most relevant units are returned bare.+
+Routingaddsonlythe2×2caserecognitionandlaneassign-
+ment: same-modality cases keep the other modality&#x27;s lanes
+out,cross-modalcaseskeepboth,andeverylanestillsearches
+with the raw query.+ Matching through shared roundsre-
+turns the match&#x27;s whole round rather than bare units. This
+does more than add surrounding text: a text match can now
+returntheimagebesideitinthesameround,andviceversa.+
+Searchingwithageneratedanchorletsthelanessearchwith
+a </blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>hypothetical caption or an enriched search anchor instead
+of the raw query.
+Table4:Thecostofmemoryconstructionandqueryanswer-
+ing. Lower is better in every row, and the best is in bold.
+Phase Metric Omni M2A A-Mem V-Mem
+Mem-Gallery
+Build LLM tokens 2.77M 4.3B 6.92M0
+Build wall-clock 6.5h 73h 5.2h120s
+Answer tokens / QA 2,437 1.10M95910,086
+Answer seconds / QA 3.31 640.752.33
+LoCoMo
+Build LLM tokens 0.89M 133M 7.8M0
+Build wall-clock 1.9h 11h 5.3h18s
+Answer tokens / QA1,7837,827 2,710 2,302
+Answer seconds / QA 3.27 5.2 1.411.0
+Each step lands where it aims, and each unlocks the next.
+Routing lifts every text category at once (KR+0.043, MR
++0.049, FR+0.037), but leaves the visual categories flat
+and dips provided-image questions (TTL0.740→0.708).
+The reason for the dip is what routing switches off: Vanilla
+hadfiredeverylanethequerysupported,includingauxiliary
+ones that routing drops, and </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>those had been reaching some
+of the answering text by chance. 37 TTL questions lose it
+against20thatgain.Asformatchingthroughsharedrounds,
+it supplies that reach by design and is by far the largest
+step:+0.129overall, moving exactly the categories routing
+left behind (+0.182TTL,+0.181VR,+0.154VS). The
+generated anchor then adds+0.007overall, concentrated
+where it is triggered (+0.038VR,+0.032VS) and offset by
+a small cost on provided-image questions (−0.018TTL).
+Route, don&#x27;t fuse.Vanilla and + routing differ only in
+whetherlanesareassignedpercaseorallfireduniformly,and
+routing wins0.689to0.680while firing strictly fewer lanes.
+The per-case lane toggles in Appendix H (Table 11) show
+why no uniform fusion can win: a lane helps exactly when it
+carries discriminative signal for its case, and the same lane
+that adds+0.04in one case subtracts0.24in another. The
+same logic applies within a </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Buildistheclean,decisivewin.Table4reportsbuildand
+answer cost. Because V-Mem keeps the conversation bound
+rather than extracting it, its build calls no LLM: 0 tokens,
+in seconds. The baselines that build their memory with an
+LLM pay for it before any question is asked: Omni spends
+around 2.8M tokens and 6.5h, A-Mem around 6.9M tokens
+and 5.2h, and M2A&#x27;s iterative pipeline runs to 4.3B tokens
+and 73h. The cost also recurs as the conversation grows,
+because new content must be extracted too, while V-Mem&#x27;s
+buildstaysfree.Thezero-tokenbuildisadirectconsequence
+of the retrieval design, not a separate optimization.
+Answercost:adeliberate,modality-awaretradeoff.We
+are explicit that V-Mem does not win every token compar-
+ison. On Mem-Gallery it spends more answer-time tokens
+than the others on visual questions, because every image-
+bearing query triggers a vision call to extract relevant </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>context
+ratherthantraversingagraph,and,becausetheconversation
+is kept rather than extracted, it builds in seconds with zero
+LLMtokens.TheresultisamemorythatwinstheLLMjudge
+on both a multimodal and a text benchmark, most decisively
+on the visual questions where caption-only and cross-modal
+baselines collapse.
+Limitationsandscope.Ourevaluationisscopedtoimage-
+and-textconversationalmemory:audiomemoryistreatedas
+text, but neither benchmark contains audio, and treating au-
+dio or video as first-class retrievable modalities with their
+own lanes remains untested. V-Mem also depends on the
+backbone&#x27;s capacity. It reaches evidence by returning the
+memory content surrounding a match (the matched round
+togetherwithitsneighbors),andleavesthebackbonetopick
+the answer out of that context. A backbone that cannot use
+that content gains nothing from it, and may even be dis-
+tracted by it. With a locally </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>served Qwen2.5-VL-7B back-
+bone on Mem-Gallery, V-Mem only scores0.509against
+Omni&#x27;s0.534,reversingtheorderingitholdswithastronger
+backbone (Appendix E). Finally, the generated anchors are
+notfree.Bothaddtokensandlatencyatanswertime,andthe
+enriched anchor further needs a vision model, which runs
+whenever a query carries an image and seeks text. We see
+thisprinciple,matchingthroughsharedroundsandsearching
+with generated anchors, generalizing as multimodal agents
+accumulate richer, longer memories.</blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>ques-
+tion distributions.
+E Smaller Backbone Model
+The main results usegpt-4o-miniand a Qwen2.5-VL-
+32Bbackbone(Table1).TotestwhetherV-Mem&#x27;sadvantage
+survives a weaker answer model, we also ran Mem-Gallery
+withalocallyservedQwen2.5-VL-7B-Instruct(AWQ),hold-
+ingtheretrievalconfigurationandthegpt-4o-minijudge
+fixed. As in the 32B setting, each baseline&#x27;s memory is re-
+built with the backbone that will answer from it, because
+their construction calls the LLM; V-Mem&#x27;s build calls no
+LLM, so it reuses the same memory throughout.
+WiththesmallerbackboneV-Memnolongerleads:Omni
+is ahead on the judge and on every lexical metric, and V-
+Table7:Mem-GallerywithalocalQwen2.5-VL-7B-Instruct
+(AWQ) backbone, same retrieval configuration and same
+gpt-4o-minijudge.Bestpercolumninbold,secondbest
+underlined.
+System LLM-judge F1 BLEU EM
+Omni (SimpleMem)0.534 0.387 0.141 0.223
+V-Mem (ours) 0.509 0.324 0.115 </blockquote></details></li><li><strong>Contribution clarity — pages 13–14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Mem-Gallery,
+V-Memwinseverylexicalmetricaswell.OnLoCoMo,Omni
+winsthelexicalmetricswhilelosingthejudge.Thereasonis
+length:Omniemitslong,gold-styleanswerstringsthatinflate
+n-gramoverlapwiththereference,whereasV-Memanswers
+tersely, and the judge, which scores semantic correctness,
+prefersV-Mem.V-Memplacesthirdonthesemetrics,behind
+A-Mem as well. We therefore treat the LLM judge as the
+primary metric and report lexical scores for completeness.
+Table 9 breaks the lexical metrics down by category for
+both backbones. Undergpt-4o-minithe split is unusu-
+ally clean: V-Mem leads test-time learning, visual-centric
+reasoning, visual-centric search, answer refusal and conflict
+detectiononallthreemetrics,whileOmnileadsmulti-entity
+reasoning, factual retrieval and temporal reasoning on all
+three. Knowledge resolution is the only category that di-
+vides, with Omni ahead on F1 and BLEU and V-Mem </blockquote></details></li><li><strong>Contribution clarity — page 17</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>I Statistical Significance
+Every score in this paper is a mean over per-question LLM-
+judge outcomes, and all systems answer the same questions,
+sosystemdifferencesarepaired.Wequantifythemtwoways,
+both computed from the stored judge outputs without re-
+running any system. First, a paired bootstrap over questions:
+thequestionsetisresampledwithreplacement10,000times,
+eachsystem&#x27;smeanisrecomputedoneachresample,andthe
+2.5and97.5percentiles of the resampled difference give a
+95%confidence interval. Second, a two-sided sign-flip per-
+mutation test on the paired per-question differences (10,000
+permutations),whichmakesnoparametricassumptionabout
+the score distribution. On Mem-Gallery V-Mem&#x27;s overall
+score is0.825with a95%interval of[0.808,0.841]; on Lo-
+CoMo it is0.690with[0.672,0.710].
+Table15:Pairedbootstrapandsign-flippermutationtestson
+the per-question judge scores (10,000resamples </blockquote></details></li><li><strong>Contribution clarity — page 17</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>each).∆is
+the paired mean difference, the interval is its95%bootstrap
+confidenceinterval,andpistwo-sidedfromthepermutation
+test.Intheablationblockeachrowcomparesarungwiththe
+rung immediately above it.
+Comparison∆95% CIp
+Mem-Gallery(n= 1,711)
+V-Mem vs. Omni+0.263 [+0.240,+0.286]&lt;10 −4
+V-Mem vs. A-Mem+0.365 [+0.342,+0.388]&lt;10 −4
+V-Mem vs. M2A+0.511 [+0.488,+0.534]&lt;10 −4
+LoCoMo(n= 1,540)
+V-Mem vs. Omni+0.108 [+0.086,+0.129]&lt;10 −4
+V-Mem vs. A-Mem+0.179 [+0.157,+0.200]&lt;10 −4
+V-Mem vs. M2A+0.269 [+0.245,+0.293]&lt;10 −4
+Incremental ablation(Mem-Gallery,n= 1,711)
++routing+0.009 [−0.003,+0.021] 0.16
++shared rounds+0.129 [+0.111,+0.148]&lt;10 −4
++generated anchor+0.007 [−0.002,+0.015] 0.14
+Table15reportstheresults.Everymarginovereverybase-
+line,onbothbenchmarks,issignificantwellbeyondthecon-
+ventional threshold, and the smallest of them,+0.108over
+Omni on LoCoMo, has a confidence interval whose </blockquote></details></li><li><strong>Contribution clarity — pages 17–18</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>construction
+calls no LLM.
+•Hyperparameters.All values are fixed across every ex-
+perimentandlistedinTable5,withnoper-datasettuning.
+The one dataset-dependent element is the aggregation
+Algorithm 1: V-Mem Routed Retrieval. Routing fixes what
+tosearchover(U),whattosearchwith(anchorsA),andwhat
+toreturn(Π).
+Require:queryq= (q txt, qimg); encodersϕ, ψ; RRF con-
+stantκ; round budgetk; neighbor windowW
+1:c←Route(q), the case(m(q), m(u ⋆))inferred from
+the query alone
+2:ifc=img+txt→imgthen
+3:U ←images;A← {image laneψ:q img}
+4:else ifc=txt→imgthen
+5:ˆc←LLM(q txt);U ←image-bearing rounds
+6:A← {text lane:q txt;image lane (caption): ˆc}
+7:else ifc=img+txt→txtthen
+8:ˆw←LLM(q txt, qimg)(relevantkeywordsextracted
+from the query image)
+9:U ←all units;A← {image laneψ:
+qimg;text lane:q txt ∥ˆw}
+10:else
+11:U ←allunits;A← {text lane:q txt}(c=txt→
+txt)
+12:end if
+13:for each laneℓwith anchora∈A: scoreu∈ </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -88,7 +597,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

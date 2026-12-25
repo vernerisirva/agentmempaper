@@ -1,9 +1,11 @@
 """The public reading list. Relevance, reliability and limitations must never merge."""
+from contextlib import closing
 from datetime import timedelta
 from html import unescape
 import json
 from pathlib import Path
 import re
+import sqlite3
 import unittest
 from unittest.mock import patch
 
@@ -172,13 +174,27 @@ class PageTests(FeedCase):
         for _ in range(2):           # and it stays away each time the site is built
             row, = self.data()["lists"][1]["papers"]
             shown = self.html() + json.dumps(row)
-            for key in interest.STATEMENTS:
+            for key in filter(GOOD.get, interest.STATEMENTS):
                 self.assertNotIn(GOOD[key], shown)
             self.assertTrue(row["abstract"].startswith("We introduce a replay buffer"))
             self.assertIn("We introduce a replay buffer", self.html())
             self.assertIn("The generated explanation was withdrawn on 24 December 2026: It named the wrong experiment.", self.html())
             self.assertIn("Another finding about agents.", self.html())
         self.assertEqual((self.rows("SELECT * FROM interest_feeds_v1"), self.rows("SELECT * FROM interest_texts_v1")), before)
+
+    def test_a_checked_condition_is_shown_and_an_older_unchecked_note_is_not(self):
+        self.intake(paper(1))
+        self.score(FakeGemini(write=lambda c: GOOD | dict(condition="It holds only if every answer differs.")))
+        row, = self.data()["lists"][0]["papers"]
+        self.assertEqual([x["text"] for x in row["limitations"]], ["It holds only if every answer differs.", GOOD["concern"]])
+        self.assertIn("It holds only if every answer differs.", self.html())
+        with closing(sqlite3.connect(self.path)) as db, db:   # stored before conditions were checked
+            old = {k: v for k, v in GOOD.items() if k != "condition"} | dict(caveat="An unchecked note.")
+            db.execute("UPDATE interest_texts_v1 SET text=?", (json.dumps(old),))
+        self.score()   # makes the day's list again, with the old text
+        row, = self.data()["lists"][0]["papers"]
+        self.assertEqual((row["summary"], [x["text"] for x in row["limitations"]]), (GOOD["what"], [GOOD["concern"]]))
+        self.assertNotIn("An unchecked note.", json.dumps(self.data()) + self.html())
 
     def test_a_withdrawn_explanation_is_not_put_on_a_new_list(self):
         self.intake(paper(1))

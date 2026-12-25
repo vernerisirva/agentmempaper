@@ -10,7 +10,7 @@ ABSTRACT = ("We propose a memory index for agents. It answers 87.5% of queries, 
             "We prove a lower bound for tree search. Gains are associated with longer contexts. "
             "Our method is limited to English text.")
 TITLE = "A Memory Index for Agents"
-GOOD = dict(caveat="Only English text was tested.", what="A memory index answers 87.5% of queries on 3 datasets, against 71% for BM25.",
+GOOD = dict(condition="Only English text was tested.", what="A memory index answers 87.5% of queries on 3 datasets, against 71% for BM25.",
             what_quote="It answers 87.5% of queries, against 71% for BM25",
             why="You could use it as a stronger baseline for your own memory work.",
             idea="Test whether the index still helps when facts are replaced.", idea_quote="a memory index for agents",
@@ -110,6 +110,10 @@ class ExplanationTests(unittest.TestCase):
                             ("It raised RHAE to 80.1.", False), ("RHAE (six agents) rose to 80.1.", False),
                             ("A mixture of experts (MoE) helps.", False), ("Two MoEs (mixtures of experts) help.", False), ("Retrieval scores (RSs) rise.", False),
                             ("Two MoEs (methods of evaluation) help.", True),
+                            ("Its relative human-normalised action efficiency (RHAE) rose.", True),
+                            ("The relative horizon-adjusted exploration score (RHAE) rose.", True),
+                            ("RHAE (relative human-normalized action efficiency) rose.", True),
+                            ("It raised the score of six agents (RHAE).", False),
                             ("Tested on three model families (RHAE rose).", False), ("Our metric (RHAE) rises.", False)):
             with self.subTest(text):
                 self.assertEqual(bool(I.spelled_out(text, source)), wrong)
@@ -133,15 +137,63 @@ class ExplanationTests(unittest.TestCase):
         self.assertEqual(I.mechanical(GOOD | dict(what_quote="87.5% of queries — against"), TITLE,
                                       ABSTRACT.replace("87.5% of queries, against", "$87.5\\%$ of queries --- against")), [])
 
+    def test_numbered_findings_of_one_sentence_are_separate_results(self):
+        source = ("Across two models, we find: (1) shorter notes lose facts; (2) default prompts break after three updates; "
+                  "and (3) across four policies in simulated worlds, size matters more than policy. Code is public.")
+        for text, one in (("across four policies in simulated worlds, size matters more than policy", True),
+                          ("shorter notes lose facts", True), ("default prompts break ... after three updates", True),
+                          (source[:source.index(" Code")], True),   # a copy without gaps joins nothing itself
+                          ("prompts break after three updates; and (3) across four policies", True),
+                          ("shorter notes lose facts ... size matters more than policy", False)):
+            with self.subTest(text):
+                self.assertEqual(I.passage(text, source), one)
+        for quote in ("size matters more than policy", "three updates; and (3) across four policies"):
+            self.assertEqual(I.behind(dict(what_quote=quote), source), source[:source.index(" Code")])
+
+    def test_the_check_sees_each_sentence_of_the_finding_the_condition_and_the_whole_source(self):
+        paper = dict(title=TITLE, abstract="If all answers differ, the bound holds for three models. " + ABSTRACT)
+        text = GOOD | dict(what="The bound holds. It was tested on three models.", what_quote="the bound holds for three models")
+        body, parts = I.check_request(paper, text)
+        self.assertEqual(parts, ["what", "what", "condition", "why", "idea", "concern", "overall"])
+        content = body["messages"][1]["content"]
+        for piece in ("7 statements:\n[1] WHAT: The bound holds.\n[2] WHAT: It was tested on three models.\n[3] CONDITION: Only English",
+                      'part of the abstract: "If all answers differ, the bound holds for three models."'):
+            self.assertIn(piece, content)
+        rows = [dict(n=i, risk="", evidence="", verdict="overstated" if i == 2 else "supported", problem="") for i in range(1, 8)]
+        self.assertEqual(I.verdict_problems(json.dumps(dict(papers=rows)), parts), ["what: overstated"])
+        # Nothing is said about a source that cannot be found.
+        self.assertNotIn("part of the abstract", I.check_request(paper, text | dict(what_quote=""))[0]["messages"][1]["content"])
+
+    def test_rejected_words_are_recognised_wherever_they_stand(self):
+        words = ["Replay improves success by 12% everywhere."]
+        for text, found in ((dict(what="Agents learn. Replay improves success by 12% everywhere."), {"what"}),
+                            (dict(concern="Replay improves success by 12% everywhere. It was small."), {"concern"}),
+                            (dict(condition="replay  improves success by 12% everywhere"), {"condition"}),
+                            (dict(what="Replay improves success by 12% everywhere. 40 tasks were used."), {"what"}),
+                            (dict(what="Replay improves success by 12% in one test."), set())):
+            with self.subTest(text):
+                self.assertEqual(I.repeated(text, words), found)
+        # The end of a sentence that was cut at an abbreviation does not reject its repair.
+        self.assertEqual(I.repeated(dict(what="Replay helps in one test vs. GPT agents."), ["GPT agents."]), set())
+
+    def test_a_paper_can_have_no_condition(self):
+        for said, kept in (("none", ""), ("None.", ""), ("None stated.", ""), ("N/A", ""), ("None of the models was large.", "None of the models was large."), ("Only English text was tested.", "Only English text was tested.")):
+            text = I.parse_text(json.dumps(GOOD | dict(condition=said)))
+            self.assertEqual(text["condition"], kept)
+            self.assertEqual(I.mechanical(text, TITLE, ABSTRACT), [])
+        self.assertEqual(I.check_request(dict(title=TITLE, abstract=ABSTRACT), GOOD | dict(condition=""))[1],
+                         ["what", "why", "idea", "concern", "overall"])
+
     def test_a_missing_report_needs_no_quote(self):
         self.assertEqual(self.problems(concern="The abstract does not say how much memory the index uses.",
                                        concern_quote=""), [])
 
     def test_every_statement_needs_its_own_approval(self):
         rows = [dict(n=i, risk="", evidence="", verdict="supported", problem="") for i in (1, 2, 3)]
+        four = ["what", "why", "idea", "concern"]
         text = json.dumps(dict(papers=rows))
         self.assertEqual(I.verdict_problems(text, ["what", "why", "idea"]), [])
-        self.assertEqual(I.verdict_problems(text, list(I.STATEMENTS)), ["concern was not checked"])
+        self.assertEqual(I.verdict_problems(text, four), ["concern was not checked"])
         rows[1] |= dict(verdict="contradicted", problem="It used BM25.")
         self.assertEqual(I.verdict_problems(json.dumps(dict(papers=rows)), ["what", "why", "idea"]), ["why: It used BM25."])
 

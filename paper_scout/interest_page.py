@@ -91,7 +91,7 @@ def describe(paper, reviews):
     row = reviews(paper)
     review, text, ranks = row.get("review") or {}, paper.get("text") or {}, paper["ranks"]
     status, read = reading(row)
-    limits = [dict(source="Abstract", text=text["concern"])] if text.get("concern") else []
+    limits = [dict(source="Abstract", text=text[k]) for k in ("condition", "concern") if text.get(k)]
     first = "First full-text reader" if read else "Preliminary full-text note"
     for key, source in (("concerns", "Second full-text reader"), ("limitations", first)):
         if review.get(key):

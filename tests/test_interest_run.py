@@ -24,7 +24,7 @@ TODAY = MORNING.date()
 ABSTRACT = ("We introduce a replay buffer that lets agents reuse 40 failed trajectories. "
             "On two benchmarks it improves success by 12% over a baseline without replay. "
             "We test only simulated tasks.")
-GOOD = dict(caveat="only simulated tasks", what="Agents reuse 40 failed trajectories through a replay buffer, improving success by 12%.",
+GOOD = dict(condition="", what="Agents reuse 40 failed trajectories through a replay buffer, improving success by 12%.",
             what_quote="improves success by 12% over a baseline without replay",
             why="You could compare this with your own way of learning from failures.",
             idea="Try the same buffer on memory updates instead of actions.",
@@ -310,7 +310,7 @@ class RunTests(FeedCase):
                                      verdict="overstated" if n in bad else "supported") for i, n in enumerate(names, 1)])
         result = self.score(FakeGemini(check=answer, write=lambda c: next(texts), **steps))
         text = self.feed()[0]["text"]
-        self.assertEqual((result["explained"], result["partly"]), (int(bool(text)), int(bool(text) and len(text) < 4)))
+        self.assertEqual((result["explained"], result["partly"]), (int(bool(text)), int(bool(text) and len(text.keys() - {"condition"}) < 4)))
         return set(text) if text else None, asked
 
     def test_what_remains_of_an_explanation_is_checked_as_a_whole(self):
@@ -319,6 +319,15 @@ class RunTests(FeedCase):
         # The caution had one wrong word, but without it the rest would mislead.
         shown, asked = self.explained(lambda names, n: {"CONCERN"} if "CONCERN" in names else {"OVERALL"})
         self.assertEqual((shown, len(asked)), (None, 3))
+
+    def test_a_rejected_condition_is_not_shown(self):
+        second = dict(condition="It holds only for one model.", why="You could test it.")
+        shown, asked = self.explained(lambda names, n: {"WHY"} if n == 1 else set(), second=second)
+        self.assertEqual((shown, asked[1]), (set(interest.STATEMENTS), ["WHAT", "CONDITION", "WHY", "IDEA", "CONCERN", "OVERALL"]))
+        shown, asked = self.explained(lambda names, n: {"WHY"} if n == 1 else {"CONDITION"}, second=second)
+        self.assertEqual((shown, asked[2]), ({"what", "why", "idea", "concern"}, ["WHAT", "WHY", "IDEA", "CONCERN", "OVERALL"]))
+        # Without the condition the rest would mislead, so nothing is shown.
+        self.assertIsNone(self.explained(lambda names, n: {"WHY"} if n == 1 else {"CONDITION", "OVERALL"}, second=second)[0])
 
     def test_nothing_remains_without_the_finding_or_with_a_gap(self):
         for bad in ({"WHAT", "CONCERN"}, {"OVERALL"}):

@@ -654,7 +654,7 @@ def write_feed(path, today, feed, *, stopped=None):
                        ranks={k: round(v) for k, v in paper["ranks"].items()}, votes=paper["votes"],
                        text=known.get(paper["paper"]))
             if row["text"]:
-                row["text"] = {k: row["text"][k] for k in interest.STATEMENTS if k in row["text"]}
+                row["text"] = {k: row["text"][k] for k in interest.STATEMENTS if row["text"].get(k)}
             else:
                 row["abstract"] = interest.opening(paper["abstract"])
             if paper["place"] == "wildcard":
@@ -668,7 +668,7 @@ def write_feed(path, today, feed, *, stopped=None):
                 db.execute("INSERT OR REPLACE INTO interest_feeds_v1 VALUES(?,?,?,?)",
                            (str(today), interest.VERSION, now().isoformat(), json.dumps(dict(papers=papers))))
     return dict(day=str(today), listed=len(papers), explained=sum(bool(p["text"]) for p in papers),
-                partly=sum(0 < len(p["text"] or ()) < len(interest.STATEMENTS) for p in papers),
+                partly=sum(bool(p["text"]) and not p["text"].keys() >= set(interest.STATEMENTS) - {"condition"} for p in papers),
                 wildcard=any(p["place"] == "wildcard" for p in papers))
 
 

@@ -112,6 +112,7 @@ class ExplanationTests(unittest.TestCase):
                             ("Two MoEs (methods of evaluation) help.", True),
                             ("Its relative human-normalised action efficiency (RHAE) rose.", True),
                             ("The relative horizon-adjusted exploration score (RHAE) rose.", True),
+                            ("RHAE (relative human-normalized action efficiency) rose.", True),
                             ("It raised the score of six agents (RHAE).", False),
                             ("Tested on three model families (RHAE rose).", False), ("Our metric (RHAE) rises.", False)):
             with self.subTest(text):
@@ -137,15 +138,17 @@ class ExplanationTests(unittest.TestCase):
                                       ABSTRACT.replace("87.5% of queries, against", "$87.5\\%$ of queries --- against")), [])
 
     def test_numbered_findings_of_one_sentence_are_separate_results(self):
-        source = ("We find: (1) shorter notes lose facts; (2) default prompts break after three updates; and (3) across four "
-                  "policies in simulated worlds, size matters more than policy. Code is public.")
+        source = ("Across two models, we find: (1) shorter notes lose facts; (2) default prompts break after three updates; "
+                  "and (3) across four policies in simulated worlds, size matters more than policy. Code is public.")
         for text, one in (("across four policies in simulated worlds, size matters more than policy", True),
                           ("shorter notes lose facts", True), ("default prompts break ... after three updates", True),
+                          (source[:source.index(" Code")], True),   # a copy without gaps joins nothing itself
+                          ("prompts break after three updates; and (3) across four policies", True),
                           ("shorter notes lose facts ... size matters more than policy", False)):
             with self.subTest(text):
                 self.assertEqual(I.passage(text, source), one)
-        self.assertEqual(I.behind(dict(what_quote="size matters more than policy"), source),
-                         "(3) across four policies in simulated worlds, size matters more than policy.")
+        for quote in ("size matters more than policy", "three updates; and (3) across four policies"):
+            self.assertEqual(I.behind(dict(what_quote=quote), source), source[:source.index(" Code")])
 
     def test_the_check_sees_each_sentence_of_the_finding_the_condition_and_the_whole_source(self):
         paper = dict(title=TITLE, abstract="If all answers differ, the bound holds for three models. " + ABSTRACT)
@@ -162,7 +165,7 @@ class ExplanationTests(unittest.TestCase):
         self.assertNotIn("part of the abstract", I.check_request(paper, text | dict(what_quote=""))[0]["messages"][1]["content"])
 
     def test_a_paper_can_have_no_condition(self):
-        for said, kept in (("none", ""), ("None.", ""), ("Only English text was tested.", "Only English text was tested.")):
+        for said, kept in (("none", ""), ("None.", ""), ("None stated.", ""), ("N/A", ""), ("None of the models was large.", "None of the models was large."), ("Only English text was tested.", "Only English text was tested.")):
             text = I.parse_text(json.dumps(GOOD | dict(condition=said)))
             self.assertEqual(text["condition"], kept)
             self.assertEqual(I.mechanical(text, TITLE, ABSTRACT), [])

@@ -351,19 +351,19 @@ def quoted(quote, source):
     return len(quote.split()) >= 3 and _letters(quote) in _letters(source) and numbers <= _numbers(source)
 
 
-def _sentences(source):
-    """An abstract's sentences. Findings numbered (1), (2) and (3) in one sentence are separate results."""
-    return re.split(r"(?<=[.!?])\s+(?=[A-Z$\\(])|(?<=[;:,.])\s+(?:and\s+)?(?=\(\d\)\s)", source)
+def _sentences(source, *, numbered=False):
+    """An abstract's sentences. With ``numbered``, findings (1), (2) and (3) of one sentence are apart too."""
+    return re.split(r"(?<=[.!?])\s+(?=[A-Z$\\(])" + (r"|(?<=[;:,.])\s+(?=(?:and\s+)?\(\d\)\s)" if numbered else ""), source)
 
 
 def passage(text, source):
     """Whether a text is one passage of the source, with the numbers of just that place.
 
-    Words may be left out within one sentence, but never between two: that would join two results."""
+    Words may be left out within one sentence or numbered finding, but never between two: that would join two results."""
     parts = [p for p in re.split(r"\s*\[?(?:\.\.\.|…)\]?\s*", text.strip(" .…\"'“”‘’")) if p]
     if not parts or not 4 <= len(text.split()) <= 90:
         return False
-    sentences = _sentences(source)
+    sentences = _sentences(source, numbered=len(parts) > 1)
     for size in (1,) if len(parts) > 1 else (1, 2, 3, 4):
         places = [" ".join(sentences[i:i + size]) for i in range(len(sentences) - size + 1)]
         places = [p for p in places if all(_letters(part) in _letters(p) for part in parts)]
@@ -391,22 +391,25 @@ def _foreign(text, known):
     return {n for n in found if n not in known and not ("." in n and re.sub(r"\.?0+$", "", n) in known)}
 
 
+def _stands_for(words, short):
+    """Whether these words explain an abbreviation. RHAE has a letter less than "relative human-normalized action efficiency"."""
+    initials = iter("".join(w[0] for w in words).lower())
+    return (len(short) <= len(words) <= len(short) + 2 and words[0][0].lower() == short[0].lower()
+            and all(c in initials for c in short.lower()))
+
+
 def spelled_out(text, source):
     """Meanings given to an abbreviation, as in "mean squared error (MSE)", that the source does not give."""
     letters = lambda text: _letters(re.sub(r"(?<=[a-z]{2})s\b", "", text))   # a plural is the same meaning
     found, known = [], letters(source)
     for match in re.finditer(r"\(([A-Z][A-Za-z]*[A-Z])s?\)", text):
         before = re.findall(r"[A-Za-z]+", text[:match.start()])
-        for extra in range(3):   # "relative human-normalized action efficiency" has a word more than RHAE
-            words = before[-len(match[1]) - extra:]
-            initials = iter("".join(w[0] for w in words).lower())
-            if words and words[0][0].lower() == match[1][0].lower() and all(c in initials for c in match[1].lower()):
-                if letters(" ".join(words)) not in known:
-                    found.append(f"{match[1]} as {' '.join(words)}")
-                break
+        words = next((w for n in range(3) if _stands_for(w := before[-len(match[1]) - n:], match[1])), None)
+        if words and letters(" ".join(words)) not in known:
+            found.append(f"{match[1]} as {' '.join(words)}")
     for match in re.finditer(r"\b([A-Z][A-Za-z]*[A-Z])s? \(([^()]+)\)", text):
         words = re.findall(r"[A-Za-z]+", match[2])
-        if "".join(w[0] for w in words).lower() == match[1].lower() and letters(match[2]) not in known:
+        if _stands_for(words, match[1]) and letters(match[2]) not in known:
             found.append(f"{match[1]} as {match[2]}")
     return found
 
@@ -446,6 +449,13 @@ def mechanical(text, title, abstract, *, quotes=True):
 STATEMENTS = ("what", "condition", "why", "idea", "concern")
 
 
+def spoken(text):
+    """What a reader is shown, as it is checked. Each sentence of the main finding stands by itself, because a
+    check looks closely at one part of what it is given and passes the rest."""
+    return [(k, s) for k in STATEMENTS if text.get(k)
+            for s in (re.split(r"(?<=[.!?])\s+(?=[A-Z])", text[k]) if k == "what" else [text[k]])]
+
+
 def write_request(paper, *, consequence="", rejected=()):
     content = f"{one_line(paper['title'])}\n\n{one_line(paper['abstract'])[:ABSTRACT]}"
     if consequence:
@@ -466,12 +476,8 @@ def behind(text, abstract):
 
 
 def check_request(paper, text, *, quick=False):
-    """Close reading sometimes runs past its limit. The quick form asks the same with less thinking.
-
-    Each sentence of the main finding is asked about by itself, because a check looks closely at one part of
-    what it is given and passes the rest."""
-    asked = [(k, s) for k in STATEMENTS if text.get(k)
-             for s in (re.split(r"(?<=[.!?])\s+(?=[A-Z])", text[k]) if k == "what" else [text[k]])] + [("overall", OVERALL)]
+    """Close reading sometimes runs past its limit. The quick form asks the same with less thinking."""
+    asked = [*spoken(text), ("overall", OVERALL)]
     parts = [k for k, _ in asked]
     strong = strong_words(text, paper["title"], paper["abstract"])
     hint = f"\n\nThe abstract does not use these words, so check them with care: {'; '.join(strong)}." if strong else ""
@@ -521,34 +527,50 @@ def parse_text(text):
     if set(value) != set(keys) or not all(isinstance(value[k], str) for k in keys):
         raise ValueError("malformed explanation")
     value = {k: " ".join(clean(value[k]).split()) for k in keys}
-    return value | dict(condition="" if value["condition"].lower().strip(' ."') == "none" else value["condition"])
+    nothing = re.fullmatch(r"\W*(?:none|n/?a|no condition|not applicable)(?: stated| given| reported)?\W*", value["condition"], re.I)
+    return value | dict(condition="" if nothing else value["condition"])
+
+
+def failing(text, count):
+    """The numbers of the statements without a clear approval of their own. A missing verdict is a rejection."""
+    entries = parse_list("check", text, count)
+    return {n: entries.get(n) for n in range(1, count + 1) if n not in entries or entries[n]["verdict"] != "supported"}
 
 
 def verdict_problems(text, parts):
-    """Every statement needs its own clear approval. A missing verdict is a rejection."""
-    entries = parse_list("check", text, len(parts))
-    return [f"{key}: {entries[n]['problem'] or entries[n]['verdict']}" if n in entries else f"{key} was not checked"
-            for n, key in enumerate(parts, 1) if n not in entries or entries[n]["verdict"] != "supported"]
+    return [f"{parts[n - 1]}: {item['problem'] or item['verdict']}" if item else f"{parts[n - 1]} was not checked"
+            for n, item in failing(text, len(parts)).items()]
 
 
 def _failed(problems):
     return {p.split()[0].rstrip(":") for p in problems}
 
 
-def rejected(checked):
-    """Every statement, word for word, that a check rejected. ``checked`` is a list of (text, problems)."""
-    return {(k, text[k]) for text, problems in checked for k in _failed(problems) if k in text}
+def refused(step, answer, text, problems):
+    """The exact words that one check rejected: one sentence of the main finding, or a whole statement."""
+    if step == "check":
+        said = spoken(text)
+        return [said[n - 1][1] for n in failing(answer, len(said) + 1) if n <= len(said)]
+    return [text[k] for k in STATEMENTS if k in _failed(problems) and text.get(k)]
 
 
-def remainder(checked):
+def repeated(text, words):
+    """The statements that use words a check rejected, wherever those words stood at the time."""
+    words = set(map(plain, words))
+    whole = [(k, text[k]) for k in STATEMENTS if text.get(k)]
+    return {k for k, said in spoken(text) + whole if plain(said) in words}
+
+
+def remainder(attempts):
     """The most statements of one checked text that no check rejected, or nothing.
 
     The main finding must be among them, and that text must not have left out something important.
     A shorter text can mislead in a new way, so the caller has to check exactly this remainder
     before anyone sees it."""
-    bad = rejected(checked)
-    rest = [{k: text[k] for k in (*STATEMENTS, "what_quote") if text.get(k) and (k, text[k]) not in bad}
-            for text, problems in checked if "overall" not in _failed(problems)]
+    checked = [a for a in attempts if "check" in a]
+    words = [w for a in checked for w in a["refused"]]
+    rest = [{k: a["text"][k] for k in (*STATEMENTS, "what_quote") if a["text"].get(k) and k not in bad}
+            for a in checked if "overall" not in _failed(a["problems"]) for bad in [repeated(a["text"], words)]]
     return max((r for r in reversed(rest) if "what" in r), key=len, default=None)
 
 

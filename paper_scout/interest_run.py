@@ -458,7 +458,7 @@ def _checked(client, paper, text):
 
     The second is always asked too, so that one repair can correct everything that was found.
     A rejection counts even if the other check never answered. Otherwise a later run could ask until both agree."""
-    source, receipts, problems = f"{paper['title']}. {paper['abstract']}", {}, []
+    source, receipts, problems = f"{paper['title']}. {paper['abstract']}", dict(refused=[]), []
     for step, request, judge in (
             ("check", interest.check_request, interest.verdict_problems),
             ("origin", interest.origin_request, lambda answer, parts: interest.origin_problems(answer, parts, source))):
@@ -469,7 +469,9 @@ def _checked(client, paper, text):
             return (receipts, problems) if problems else None
         receipts[step] = answer[0]
         try:
-            problems += judge(answer[1], parts)
+            found = judge(answer[1], parts)
+            receipts["refused"] += interest.refused(step, answer[1], text, found)
+            problems += found
         except (AttributeError, KeyError, ValueError, TypeError):
             problems.append("overall: the check was unreadable")
     return receipts, problems
@@ -507,16 +509,15 @@ def explain(client, paper, today):
             if not verdict:
                 return None
             # Words that one check rejected stay rejected, even if the next one lets them pass.
-            before = interest.rejected([(a["text"], a["problems"]) for a in attempts if "check" in a])
+            before = interest.repeated(text, [w for a in attempts for w in a.get("refused", ())])
             receipts, problems = verdict
             attempt.update(receipts)
-            problems = problems + [f"{k}: the same words were rejected before" for k in interest.STATEMENTS
-                                   if (k, text[k]) in before]
+            problems = problems + [f"{k}: the same words were rejected before" for k in interest.STATEMENTS if k in before]
             attempt["problems"] = problems
             if not problems:
                 final = text
                 break
-    rest = None if final else interest.remainder([(a["text"], a["problems"]) for a in attempts if "check" in a])
+    rest = None if final else interest.remainder(attempts)
     if rest:
         verdict = _checked(client, paper, rest)
         if verdict:

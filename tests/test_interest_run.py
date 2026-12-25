@@ -339,6 +339,31 @@ class RunTests(FeedCase):
         shown, asked = self.explained(lambda names, n: [{"CONCERN"}, {"IDEA"}, set()][n - 1])
         self.assertEqual((shown, asked[2]), ({"what", "why"}, ["WHAT", "WHY", "OVERALL"]))
 
+    def said(self, first, second, bad):
+        """Two texts, and a first check that rejects one exact sentence. Later checks accept everything."""
+        self.path.unlink()
+        self.setUpLedger()
+        self.intake(paper(1))
+        texts, checks = iter([GOOD | first, GOOD | second]), []
+        def check(content):
+            checks.append(content)
+            return dict(papers=[dict(n=int(n), risk="", evidence="", problem="", verdict="overstated" if words == bad and len(checks) == 1
+                                     else "supported") for n, words in re.findall(r"^\[(\d+)\] [A-Z]+: (.*)$", content, re.M)])
+        self.score(FakeGemini(check=check, write=lambda c: next(texts)))
+        return self.feed()[0]["text"]
+
+    def test_a_rejected_sentence_does_not_return_in_other_company(self):
+        good, bad = "Agents reuse 40 failed trajectories.", "Replay improves success by 12% everywhere."
+        self.assertIsNone(self.said(dict(what=f"{good} {bad}"), dict(what=f"Agents can learn from failure. {bad}"), bad))
+        # The sentence that nobody rejected may stay.
+        self.assertEqual(self.said(dict(what=f"{good} {bad}"), dict(what=f"{good} Replay improves success by 12%."), bad)["what"],
+                         f"{good} Replay improves success by 12%.")
+
+    def test_rejected_words_do_not_return_under_another_heading(self):
+        words = "It was tested with one small model."
+        text = self.said(dict(condition=words), dict(concern=words), words)
+        self.assertEqual((set(text), text["concern"]), ({"what", "why", "idea", "concern"}, GOOD["concern"]))   # the first text's own
+
     def test_repeated_words_stay_rejected_when_the_second_check_accepts_them(self):
         shown, asked = self.explained(lambda names, n: {"CONCERN"} if n == 1 else set())
         self.assertEqual((shown, asked[2]), ({"what", "why", "idea"}, ["WHAT", "WHY", "IDEA", "OVERALL"]))

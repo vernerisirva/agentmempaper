@@ -191,6 +191,9 @@ class PageTests(FeedCase):
         with closing(sqlite3.connect(self.path)) as db, db:   # stored before conditions were checked
             old = {k: v for k, v in GOOD.items() if k != "condition"} | dict(caveat="An unchecked note.")
             db.execute("UPDATE interest_texts_v1 SET text=?", (json.dumps(old),))
+        self.score()   # makes the day's list again, with the old text
+        row, = self.data()["lists"][0]["papers"]
+        self.assertEqual((row["summary"], [x["text"] for x in row["limitations"]]), (GOOD["what"], [GOOD["concern"]]))
         self.assertNotIn("An unchecked note.", json.dumps(self.data()) + self.html())
 
     def test_a_withdrawn_explanation_is_not_put_on_a_new_list(self):

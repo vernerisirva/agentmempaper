@@ -17,16 +17,19 @@
      "place": "pick",
      "topic": "Self-evolving agents",
      "second": "Agent evaluation",
-     "summary": "RSIBench tests whether models can iteratively rewrite their open-source harness code using task trajectories without updating weights. Across 100 tasks, Claude Opus 5 improved held-out performance by 8.33 percentage points over its initial harness.",
-     "abstract": null,
-     "withdrawn": null,
+     "summary": null,
+     "abstract": "Recursive self-improvement (RSI) rests on a simple loop: an AI system improves itself, and each updated version repeats the process. As agent harnesses increasingly shape how language models use context, tools, and feedback, evolving those harnesses offers a plausible near-term way to realize this loop. But can today's agents improve their own harnesses? Do these gains generalize to unseen tasks? Which harness changes help?",
+     "withdrawn": {
+      "day": "2026-12-26",
+      "reason": "It presented a loss on held-out Science tasks as a problem of moving between domains. The abstract reports that loss for GPT-5.5 within Science. Transfer between domains was tested separately."
+     },
      "relevance": {
       "score": 96,
       "fit": "top 1%",
       "novelty": "top 4%",
       "ideas": "top 1%",
-      "why": "You could measure whether agent self-evolution generalizes to novel environments rather than overfitting harness modifications to the training tasks.",
-      "idea": "You could track which specific harness changes cause negative transfer across domains, such as the drop observed on held-out Science tasks.",
+      "why": null,
+      "idea": null,
       "terms_only": false
      },
      "reliability": {
@@ -36,14 +39,6 @@
       "impression": "top 14%"
      },
      "limitations": [
-      {
-       "source": "Abstract",
-       "text": "While Claude Opus 5 gained +8.33 pp on held-out tasks, GPT-5.5 gained only +0.55 pp overall, lost 8.33 pp on held-out Science tasks, and cross-domain transfer varied."
-      },
-      {
-       "source": "Abstract",
-       "text": "Evaluation relies on a single open-source harness codebase across seven models and 100 tasks."
-      },
       {
        "source": "First full-text reader",
        "text": "The authors thoroughly discuss key limitations, noting that runs are single-trajectory point estimates subject to baseline variance, that small task sample sizes preclude fine-grained rankings, and that attribution between recursive proposing versus search …"
@@ -99,16 +94,19 @@
      "place": "pick",
      "topic": "Agentic memory",
      "second": "Knowledge consolidation and supersession",
-     "summary": "In tests on 200 fictional users with one 27B model, a complete cascade eliminated all direct copies, but the deleted city was still recovered in 98.5% of requests from inferential residue.",
-     "abstract": null,
-     "withdrawn": null,
+     "summary": null,
+     "abstract": "Assistants built on large language model agents keep a long-term memory of what users tell them and keep rewriting it into summaries, entity indexes and inferred conclusions. When a user asks the assistant to delete an entry, the request is honoured only if the deleted fact can no longer be recovered from what the memory retains. Recent audits show that it often can, both from items derived from the deleted entry and from retained entries that support the same fact.",
+     "withdrawn": {
+      "day": "2026-12-26",
+      "reason": "It said that a deleted city was still recovered in 98.5% of requests after everything derived from the deleted entry was removed or rebuilt. That holds only when another entry names a well-known landmark that almost gives the city away. With no other entry to support it, the deleted value was never recovered after such a cleanup."
+     },
      "relevance": {
       "score": 94,
       "fit": "top 2%",
       "novelty": "top 6%",
       "ideas": "top 3%",
-      "why": "This could help you evaluate whether dependency tracking alone can satisfy deletion requests in agent memory, or if unlearning inferential links is also required.",
-      "idea": "You could test whether rewriting retained summaries with epistemic abstention prompts reduces the tendency to reintroduce deleted facts into long-term agent stores.",
+      "why": null,
+      "idea": null,
       "terms_only": false
      },
      "reliability": {
@@ -118,14 +116,6 @@
       "impression": "top 5%"
      },
      "limitations": [
-      {
-       "source": "Abstract",
-       "text": "when a single retained entry names a well-known landmark and the reader is told to give its best guess"
-      },
-      {
-       "source": "Abstract",
-       "text": "Evaluation used fictional users and only one 27B open-weight model."
-      },
       {
        "source": "First full-text reader",
        "text": "The authors explicitly address limitations, noting the reliance on synthetic templated facts, highly predictive landmark correlates, a single LLM model (Qwen3.8-27B) playing all roles with greedy decoding, and ceilings on control attribute metrics."
@@ -177,16 +167,19 @@
      "place": "pick",
      "topic": "Agentic memory",
      "second": "Knowledge consolidation and supersession",
-     "summary": "Sleep receipts wrap memory consolidation in signed, hash-chained epoch receipts. Tested on memorywire stores, the verifier detected 100% of four tamper classes and identified all 12 descendants of forgotten parents, adding 8% wall-clock overhead.",
-     "abstract": null,
-     "withdrawn": null,
+     "summary": null,
+     "abstract": "LLM agents that persist memory across sessions consolidate, merge, and expire records in background passes invisible to operators. To our knowledge, no existing agent-memory framework provides a mechanism for an external party to verify, after the fact, that a consolidation pass applied its declared rules correctly, that no records were tampered with between passes, or that forgotten records do not survive in merged descendants.",
+     "withdrawn": {
+      "day": "2026-12-26",
+      "reason": "It left out the fifth kind of tampering that was tested, which deletes the newest log entries. The abstract claims full detection only for the other four."
+     },
      "relevance": {
       "score": 93,
       "fit": "top 3%",
       "novelty": "top 4%",
       "ideas": "top 4%",
-      "why": "This could help you audit background memory consolidation passes and confirm that superseded or forgotten facts do not persist in merged memory representations.",
-      "idea": "You could apply signed epoch receipts to track lineage and rule adherence during continual knowledge consolidation across multiple evolving agent sessions.",
+      "why": null,
+      "idea": null,
       "terms_only": false
      },
      "reliability": {
@@ -195,16 +188,7 @@
       "detail": null,
       "impression": "top 8%"
      },
-     "limitations": [
-      {
-       "source": "Abstract",
-       "text": "Back-dated forgery attacks are detectable only when an external chain-head anchor is used alongside the signed receipt layer."
-      },
-      {
-       "source": "Abstract",
-       "text": "Evaluation is restricted to synthetic tamper classes, PurgeBench ground truth, and the memorywire storage framework."
-      }
-     ],
+     "limitations": [],
      "field": null
     },
     {
@@ -361,16 +345,19 @@
      "place": "reserve",
      "topic": "Knowledge consolidation and supersession",
      "second": "Agentic memory",
-     "summary": "Rerankers fail at direction-sensitive temporal selection. All nine evaluated page scorers pass 0/32 LongMemEval-S histories, while MemReranker-4B and BGE-Reranker-v2-M3 pass 0/100 MemConflict report pairs by unconditionally favoring the later report on 90 and 70 pairs.",
-     "abstract": null,
-     "withdrawn": null,
+     "summary": null,
+     "abstract": "Conversational memory systems frequently retrieve conflicting reports of past states, yet standard benchmark replays conflate delivering relevant evidence with selecting the report that matches a question's temporal direction. On LongMemEval-S (470 questions), MemReranker-4B raises accepted answers from 287 to 323 over hybrid fusion under a fixed reader and token budget; on 180 native MemConflict questions over full observed histories, it raises blind acceptance from 51 to 72.",
+     "withdrawn": {
+      "day": "2026-12-26",
+      "reason": "It said that two rerankers fail by favoring the later report. The abstract reports that preference for questions asked the next day. For questions asked 91 days later, the pairs where MemReranker-4B always chose the later report fell from 90 to 25 of 100, yet it still passed none."
+     },
      "relevance": {
       "score": 92,
       "fit": "top 5%",
       "novelty": "top 6%",
       "ideas": "top 9%",
-      "why": "This could change how you design agent memory by revealing that rerankers may silently fail at supersession, whereas delivering paired conflicting reports directly to the reader model helps.",
-      "idea": "You could provide both earlier and later conflicting memory entries to your reader model instead of trusting a single top-ranked retrieval item to resolve temporal supersession.",
+      "why": null,
+      "idea": null,
       "terms_only": false
      },
      "reliability": {
@@ -380,14 +367,6 @@
       "impression": "top 5%"
      },
      "limitations": [
-      {
-       "source": "Abstract",
-       "text": "under four-way date-swap tests that hold candidate pools, wording, and questions fixed across earlier and later directions"
-      },
-      {
-       "source": "Abstract",
-       "text": "Evaluation relies on constructed date-swap tests across two conversational memory datasets with small sample slices."
-      },
       {
        "source": "First full-text reader",
        "text": "The manuscript explicitly addresses its scope limitations, noting that natural conflict labels have low inter-annotator agreement, probes rely on curated rather than uniform samples, and evaluations are conducted on frozen open-weight models rather than …"

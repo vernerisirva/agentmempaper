@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>ECHO: Prune To Act, Trace To Learn With Selective Turn Memory In Agentic RL</h1>
           <p class="hero-copy">Zijun Xie, Binbin Zheng, Enlei Gong, Jihua Liu, Guanqun Zhao, Yuyang You, Lingfeng Liu, Jiayao Tang, Aoqi Hu, Xiaoliang Fu, Zeyu Chen</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,273 @@
             <p>Long-horizon language agents compress interaction histories to fit bounded context windows. Compression can discard evidence needed in later turns, prompting repeated tool calls and lengthening rollouts. It can also obscure which turns supplied the retained evidence,making it difficult to assign credit from the fina...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The manuscript presents an elegant conceptual advance linking agent context reconstruction directly to reinforcement credit routing. The experimental design is sound, provides extensive ablations and zero-shot transfer tests, and operates under transparent, objective verification metrics.</p>
+      <p>The authors explicitly discuss key limitations, noting that the final-trace approximation can fail to credit earlier steps in long multi-turn dependency chains and that positive-only updates may restrict broader exploration.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-26T06:00:14.371656+00:00.</p>
+        <p>Coverage: 38582 of 38582 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Long-horizon language agents compress interaction histories
+tofitboundedcontextwindows.Compressioncandiscardev-
+idence needed in later turns, prompting repeated tool calls
+andlengtheningrollouts.Itcanalsoobscurewhichturnssup-
+pliedtheretainedevidence,makingitdifficulttoassigncredit
+from the final outcome. We introduceECHO, which stores
+each completed tool turn as a compact, source-indexed mem-
+ory. The policy selects memories to reconstruct its context,
+and the learner uses the same source indices to route posi-
+tive outcome credit to the selected turns and their findings,
+the selection actions, and the final trajectory segment. On
+BrowseComp-Plus,ECHOachieves43.4%held-outaccuracy,
+compared with 28.9% for GRPO and 36.1% for the rolling-
+summarybaselineSUPO.Italsousesfewerturnsandproduces
+less fragmented rollouts than SUPO. Across dense and </blockquote></details></li><li><strong>Contribution clarity — pages 1–2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>turns,
+directlytrainingtheselectionpolicy.OnBrowseComp-Plus,
+amongreconstructedrolloutswithagolddocumentinmem-
+ory, the fraction whose final selection retained at least one
+gold-associatedturnrosefrom41.7%to78.6%withtraining.
+arXiv:2606.31650v6  [cs.LG]  24 Dec 2026
+Our main contributions are as follows:
+•We formulate a common reconstruction interface for
+context-managedmulti-turnRLanduseittocharacterize
+whichmethodspreservelinksfromreconstructedcontext
+to the turns that supplied its evidence.
+•We introduceECHO, which learns to select source-
+indexed turn memories to reconstruct a bounded context.
+The same selection identifies which historical actions re-
+ceivepositiveoutcomecredit,withoutaseparatecriticor
+additional rollouts.
+•On BrowseComp-Plus (Chen et al. 2025),ECHOim-
+proves held-out accuracy from 36.1% to 43.4% over the
+rolling-summary baseline SUPO on Qwen3-32B, with
+fewer turns </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>ECHOinstantiates source-indexed reconstruction with se-
+lective turn memory. The goal is to keep the active policy
+context compact without folding the distant prefix into a
+single untraceable state. To do so,ECHOseparates local
+turn compression from global context reconstruction: each
+completed turn is compressed independently into a source-
+indexed memory record, and the next policy context is re-
+constructed by selecting useful records from the resulting
+memory set.
+Source-indexed memory.After each completed tool-use
+turnu i = (ai, oi),ECHOasksthepolicytowriteacompact
+local finding:
+si ∼π θ(· |csumi ), m i = Parse(si).(8)
+Herec sumi containsthelatestcompletedturnandasummary
+instruction that asks the model to summarize only that turn.
+This finding is generated by the same policy being trained,
+ratherthanbyanexternalsummarizeroraseparatememory
+model. The memory record is
+ei = (i, αi, </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>mi),E j ={e i}i≤Kj−1 .(9)
+Theindexiisthesource-turnpointer,α iisacompactrender-
+ing of the action or tool call, andmi is the parsed last-turn
+finding. Unlike a rolling summary,Ej is a persistent, non-
+collapsing archive. Selection changes only the active view
+rendered into the next policy context; it does not delete un-
+selected records. Thus, every memory remains individually
+addressable at later reconstruction boundaries even after its
+raw observation is no longer placed in the active context.
+Memoryselection.Atacompressionboundarybeforeseg-
+mentj,ECHOlets the policy select historical memories
+that are useful for continuing the task. LetHbdj denote the
+bounded local state available at the boundary. The selection
+context is
+cselj =x⊕Φ local(H bdj ;B)⊕RenderList(E j)⊕x sel,
+(10)
+and the policy generates a selection action
+aselj ∼π θ(· |cselj ).(11)
+The instructionxsel asks the model to </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>output source indices
+of reusable evidence, constraints, failed attempts, or useful
+next-stepplans.Arepairoperatorconvertsthegeneratedtext
+into a valid bounded set:
+ˆIj =ρ B,S,K (︁Parse(aselj ),E j)︁ .(12)
+The operatorρ B,S,K removes malformed or out-of-range
+indices, deduplicates selections, keeps at mostSmodel-
+selected historical turns, and merges them with the latestK
+turns retained automatically. The rendered view is then vali-
+datedagainstthecontextbudget;arolloutismarkedoverlong
+if the bounded view still cannot be constructed. Thus, both
+memory writing and memory selection are policy-generated
+and trained within the same RL loop.
+Context reconstruction.The selected indices determine
+which memories are used for reconstruction:
+Ej[ ˆIj] ={e i ∈ Ej |i∈ ˆIj}.(13)
+For any turntin segmentj,ECHOreconstructs the policy
+context as
+cj,t =x⊕Render(E j[ ˆIj])⊕Φ local(H locj,t ;B), </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>ECHOuses a final-trace approximation for outcome-based
+learning: it routes credit through the source turns selected
+into the final reconstructed context, rather than recursively
+tracking all intermediate reconstruction dependencies. This
+finalreconstructiontracedefineswhichgeneratedtokensare
+eligible for positive outcome credit.
+For trajectoryn, letI (n)src be the source turns selected into
+the final reconstructed context under this final-trace approx-
+imation. Letjindex saved trajectory segments andqindex
+a generated response-token position within segmentj. For
+eachtoken,werecordfourtokenattributes:g (n)j,q markstrain-
+able policy tokens in the final saved segment,d(n)j,q gives the
+source turn of a normal assistant/action token,f(n)j,q gives
+the source turn of a generated memory-finding token, and
+b(n)j,q marksmemory-selectiontokens.ECHOdefinesthehard
+credit mask
+µ(n)j,q =1 [︁g(n)j,q = </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>1∨d (n)j,q ∈I (n)src ∨f (n)j,q ∈I (n)src ∨b (n)j,q = 1]︁.
+(15)
+The mask marks tokens eligible for positive credit: all train-
+abletokensinthefinaltrajectorysegment,actiontokensfrom
+selectedsourceturns,theirmemory-findingtokens,andgen-
+erated memory-selection spans. The final segment begins
+after the last context reconstruction and includes assistant
+reasoning, tool-call tokens, and the terminal response.
+For binary verifier rewards, the selected trace is reliable
+onlywhentherolloutisbetterthanthegroupbaseline.Ifthe
+rollout fails, selected turns may be irrelevant, misleading, or
+usefulbutmisused.Wethereforerouteonlythepositivepart
+of the group-relative advantage:
+A(n)+ = max(A(n),0), ˜︁A(n)j,q =µ (n)j,q A(n)+ .(16)
+BecausecreditismultipliedbyA (n)+ ,onlypositive-advantage
+rolloutsassignnonzerocredittothemaskedtokens.Memory-
+selection tokens are included in the eligible set because </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>they
+choose the memories that later successful decisions rely on.
+The per-trajectory traceable surrogate is
+J (n)ECHO(θ) = ∑︂
+j
+∑︂
+q
+˜︁A(n)j,q logπ θ
+(︂
+y(n)j,q |c (n)j , y(n)j,&lt;q
+)︂
+.
+(17)
+Thissurrogatehasthesamesimplifiedpolicy-gradientinter-
+pretationasEq.3,butreplacesdensetrajectory-wideweight-
+ingwiththetrace-maskedpositiveweight ˜︁A(n)j,q.Thus,ECHO
+turnssource-indexedreconstructionintoatoken-levelcredit-
+routing mechanism.</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We compareECHOwith the rolling-summary baseline
+SUPO(Luetal.2025)becausebothlearntomanagecontext
+during rollouts. SUPO summarizes earlier turns, whereas
+ECHOselects source-indexed turn memories and uses the
+same selection to route credit.
+We evaluate on BrowseComp-Plus, a long-horizon tool-
+use QA benchmark, and compare GRPO (Shao et al. 2024),
+SUPO-style rolling summarization (Lu et al. 2025), and
+ECHO. All methods use the same search and open-page
+tool environment, verifier, 8 rollouts per prompt, and 32k-
+token working context budget. For context-managed meth-
+ods, we allow at most 5 reconstruction rounds, which gives
+an effective interaction budget of up to 192k tokens while
+keeping each policy call within the 32k working context.
+ECHOautomatically retains the latest 3 turns and selects
+up to 8 additional historical source turns at each </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>spent on tool calls.
+Method Pass@1 (%) Avg. tool calls
+GRPO 28.9 11.6
+SUPO 36.1 61.8
+FoldGRPO 34.9 74.7
+ECHO43.445.7
+Table2:Held-outpass@1(%)andmeannumberoftoolcalls
+per question on BrowseComp-Plus for methods trained with
+Qwen3-32B.</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>On Qwen3-32B,ECHOachieves 43.4% held-out pass@1,
+comparedwith36.1%forSUPO,34.9%forFoldGRPO,and
+28.9% for GRPO (Table 2). As branches accumulated in
+FoldGRPO, more rollouts exceeded the 40K context limit
+of the main trajectory, contributing to a plateau in mid-to-
+latetraining.Figure3(a)showsthatSUPO&#x27;sturncountgrew
+rapidly during training. By the end of training,ECHOaver-
+aged49.8turnsperrolloutversus60.1forSUPO.Itsrollouts
+were also less fragmented, with a lower split rate (57.8% vs.
+85.5%) and fewer segments per rollout (3.13 vs. 4.18).
+On the Qwen3-30B-A3B-Instruct MoE backbone (Fig-
+ure 3(b)),ECHOfinished at approximately 35.0% accuracy,
+whileGRPOreached22.9%.SUPO&#x27;saccuracyfellto13.3%
+by step 50 as its turn count and split rate rose.ECHOmain-
+tained lower turn counts and split rates than SUPO over the
+shared training range.</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Memory ablations.Figure 4(a) studies how the memory
+component should be constructed and retrieved. Learned
+source selection outperforms static semantic top-kretrieval
+despite similarly compact contexts, showing that memory
+quality depends on policy-driven selection. Replacing com-
+pact findings with full observations yields no clear gain;
+local findings preserve reusable evidence without unneces-
+sary context growth. These results support source-indexed
+findings with learned selection.
+Credit-routing ablations.The credit ablations in Table 4
+keep context reconstruction fixed. in Table 4 keep context
+reconstruction fixed.Dense pos. creditremoves the posi-
+tivemaskwhileretainingpositive-onlyupdates.Entropyfell
+from 0.60 to 0.12 within 40 steps, and accuracy declined
+afterpeakingat33.7%.Denseneg.creditretainsthepositive
+mask and restores dense negative updates. Accuracy </blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>peaked
+at36.1%,butentropysurgedaroundstep80andtrainingcol-
+lapsed,consistentwithanimbalancebetweensparsepositive
+and dense negative updates.Masked neg. creditapplies the
+sourcemasktobothsignsandledtoearlyaccuracycollapse.
+Afailedrolloutcanstillcontainusefulevidence,sothismask
+can penalize useful turns.Dense pos. &amp; neg. creditrestores
+the standard GRPO rule, applying the signed group-relative
+Method Multi-Objective QA Code Generation Deep Information Seeking Avg.
+2-obj. 4-obj. 8-obj. 16-obj. Avg. CodeGym LoCoBench-Agent GAIA HLE FRAMES
+Backbone: Qwen3-32B-Instruct
+GRPO 38.6 39.8 35.8 29.0 35.8 32.8 67.7 25.2 8.8 24.8 33.6
+SUPO 40.9 36.4 36.4 34.7 37.1 35.4 68.1 25.2 9.2 26.8 34.8
+ECHO w/ top-kretrieval47.742.0 39.2 27.8 39.2 40.7 69.329.110.6 37.3 38.2
+ECHO w/ top-kretrieval &amp; w/o turn summary 40.9 44.3 35.8 35.5 39.1 40.3 69.5 23.3 10.0 31.3 36.8
+ECHO w/ dense pos. &amp; neg. credit 45.5 </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>42.0 39.2 22.7 37.4 38.1 68.2 25.2 8.8 30.8 35.6
+ECHO w/ dense pos. &amp; neg. credit &amp; turn-level IS 45.5 47.735.2 27.0 38.8 34.6 70.1 23.3 9.4 32.2 36.1
+ECHO47.745.5 41.5 36.1 42.7 41.4 70.4 29.1 11.4 39.1 40.2
+Backbone: Qwen3-30B-A3B-Instruct
+GRPO 27.3 26.1 27.3 16.2 24.2 20.3 65.7 23.3 7.8 19.1 25.9
+SUPO 25.0 30.7 27.3 18.2 25.3 27.3 65.1 23.3 8.0 17.0 26.9
+ECHO34.1 36.4 30.1 18.8 29.9 29.7 66.8 24.3 9.2 25.0 30.5
+Table3:Zero-shotgeneralizationresultsacrossvariousbenchmarks.Bolddenotesthebestperformanceandunderlined denotes
+the second-best.Dense signedadvantages apply positiveand negativegroup-relative advantages toall policytokens.Turn-level
+IS denotes importance-sampling ratios aggregated at the turn level.
+Variant Pass@1 (%) Avg. tool calls
+ECHO(full)45.851.2
+Memory ablations
+w/ Top-kretrieval 32.5 13.0
+w/ Top-kretrieval w/o turn sum. 37.3 17.8
+Credit ablations
+w/ dense pos. credit </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>ECHOuses final memory selection to narrow the set of
+historical turns eligible for positive credit. We test whether
+thissetretainsanswer-supportingevidenceusingtheofficial
+BrowseComp-Plusgold_docsannotations. Since selec-
+tion spans the full history, an intermediate document may
+help uncover a later source but no longer be needed in the
+final context. Recall over all retrievedevidence_docs
+would count its omission as a miss.
+We definegold-doc recallas the fraction of el-
+igible rollouts whose final selection includes at least one
+gold-associated turn. A rollout is eligible if reconstruction
+occurred and at least one such turn was available for selec-
+tion. On Qwen3-32B, recall rose from 41.7% (5/12) before
+RL to 78.6% (33/42) after RL. The trained selector thus re-
+tained annotated evidence more often when it was available.
+This supports using the selected set to guide credit </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The learned context-management behavior transfers beyond
+BrowseComp-Pluswithoutbenchmark-specifictraining(Ta-
+ble3).Thesescoresmeasurezero-shotagentictransferwithin
+the same agent-loop framework rather than bare-model gen-
+eration. On the dense backbone, replacing learned selection
+withtop-kretrievalreducedthetransferaveragefrom40.2%
+to 38.2%, and dense signed advantages reduced it to 35.6%.</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>ECHOlearnswhichpastfindingstoretainandreusesthese-
+lectionforcreditassignment.Source-indexedmemorieskeep
+earlier evidence accessible within a bounded context,reduc-
+ing repeated searches. The selected indices narrow the set
+ofhistoricalturnseligibleforpositivecreditatnoadditional
+attributioncost,whilealsotrainingtheselectionactions.Ex-
+periments show improved evidence retention, higher accu-
+racy, and fewer turns compared with rolling summarization,
+along with stronger zero-shot generalization.
+ECHO&#x27;screditassignmenthastwolimitations.First,with
+longer dependency chains, the final trace may omit early
+searches that enabled later discoveries, leaving them un-
+credited. Second, positive-only updates resemble sparse re-
+inforcementfine-tuningonsuccessfulpathsandmayencour-
+ageearlyconvergencetofamiliarstrategies.Futureworkwill
+explore tracing indirect contributions across reconstructions
+and </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +339,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

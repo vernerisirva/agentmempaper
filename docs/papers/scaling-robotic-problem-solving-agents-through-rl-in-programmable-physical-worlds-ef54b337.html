@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>Scaling Robotic Problem Solving Agents through RL in Programmable Physical Worlds</h1>
           <p class="hero-copy">Xiaowen Qiu, Qinhong Zhou, Diyi Hu, Keyue Jiang, Zeyuan Yang, Yuncong Yang, Jiaben Chen, Hongxin Zhang, Chunru Lin, Aneesh Sathe, Yian Wang, Sunli Chen, David Held, Jiajun Wu, Thomas L. Griffiths, Yejin Choi, Wojciech Matusik, Joshua B. Tenenbaum, Hanqing Zeng, Chuang Gan</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,332 @@
             <p>In the digital world, general-purpose coding agents devise, execute, and refine their own solutions over multiple turns. To bring that same flexibility to robot control, we introduce PRIME, a framework for multi-turn reinforcement learning (RL) in programmable physical worlds where both tasks and actions are program...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The work provides a well-executed, comprehensive investigation of training coding-agent VLMs for robotic manipulation using reinforcement learning in procedurally generated environments. Controls, zero-shot benchmarks, and physical hardware validation are sound and reproducible.</p>
+      <p>The authors transparently discuss key limitations, including substantial inference latency due to extended multi-turn reasoning, performance degradation across prolonged episode horizons, and the limited scale and procedural instruction requirements of real-world hardware deployments.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-26T06:05:59.671110+00:00.</p>
+        <p>Coverage: 55508 of 55508 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Output
+Figure1:PRIME writes code to control a robot over multiple turns.On a real xArm7, PRIME (a) reads the
+formula on the card and locates the axes drawn on the whiteboard, (b) computes the path of the curve in the
+frame of the board, and (c) draws the curve with one call. Purple marks turns with arm motion. The right panel
+shows zero-shot success on four benchmarks.
+Abstract.In the digital world, general-purpose coding agents devise, execute, and refine their own solutions
+over multiple turns. To bring that same flexibility to robot control, we introduce PRIME, a framework for multi-
+turn reinforcement learning (RL) in programmable physical worlds whereboth tasks and actions are programs.
+At each turn, the agent writes and executes Python to decide what to measure from raw RGB-D observations,
+how to compute a trajectory, and when to act. A separate coding agent builds 512 procedural </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>environments
+that generate task instances and verify success, scaling the range of training objectives without prescribing
+solutions. Using only binary success rewards in simulation, we train an open-weight 27B vision-language
+model without demonstrations, supervised fine-tuning, or external learned perception models. With the same
+prompt and Python interface, PRIME achieves 1.8–5.6×the base model&#x27;s zero-shot success rate across four
+held-out manipulation benchmarks (reaching 56.5% on LIBERO and 46.4% on RoboLab-120). Scaling from
+32 to 512 training environments at a fixed number of RL updates raises success by 25.8 percentage points
+on LIBERO and doubles it on RoboCasa. Compared with the base model, PRIME completes LIBERO tasks in
+fewer turns on average, yet is more likely to check the scene before retrying a failed grasp. Across 25 matched
+trials spanning five tasks on a real xArm7, </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>whereboth tasks and actions are programs. At each turn, the agent writes and executes code in a
+persistentPythonsession, drawingonitspretrainedcodingskillsanddelegatingnumericalcomputationto
+the interpreter [5, 6]. It works directly with rawRGB-D observations without external learned perception
+or grasping models. The agent decides how to interleave perception, computation, and control, how
+many actions to take in each turn, and when to reuse or revise earlier code.
+To train the agent to use this flexibility, we vary what the robot must accomplish. One procedure may
+suffice to clear a table across many layouts, whereas sorting the same objects also requires deciding
+where each belongs. Making tasks programmable lets us scale the range of objectives without prescribing
+solutions: one coding agent writes programs that generate problems and verify success, while the robot
+agent learns to </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>write programs that solve them. For sorting, the verifier checks that each object ends up
+in the correct container, leaving the order, grasps, and motions to the robot (Figure 3). We build 512
+procedural environments in MuJoCo [7], with a coding agent writing most of the environment code and
+humans verifying it.
+We train Qwen3.8-27B [8], an open-weight vision-language model, entirely in simulation without
+demonstrations or supervised fine-tuning. Within each episode, execution feedback guides code revisions;
+across repeated attempts at the same task instance, we compare binary outcomes so that only groups
+with both successes and failures provide a learning signal for every turn, including turns spent gathering
+information. Because this requires some initial success, the choice of action space matters from the start:
+fewer groups contain only failures when the model writes code than when </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>PRIME controls the robot by writing and executing Python (Figure 2). An episode is a multi-turn
+interaction. In each turn, the model receives the current robot state and RGB images from all cameras,
+reasons about the task, and submits one program through thepython_exec tool. The program has
+access to raw RGB-D observations through the robot API, including a 3D point cloud for each camera.
+The program runs in a Python session that persists for the whole episode. Its printed output and any
+error message are returned to the model at the start of the next turn, together with new images. The
+episode ends when the model calls thefinish tool. This setup mirrors how a coding agent works in a
+terminal [1, 2]: the agent runs code, reads what comes back, and decides what to run next.
+Robot API.Inside a program, the model can use general-purpose Python libraries and a small robot
+API (Table 2). The </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We construct 512 procedural environments in MuJoCo [7]. Each environment is a program that specifies
+how to generate a scene, what task to give the agent, and how to check for success. At every reset, it
+generates a new scene by sampling objects from an asset library through semantic queries (Figure 3).
+We refer to each generated scene as an instance. The asset library contains objects from open-source
+datasets such as Objaverse [49], curated and annotated by a coding agent with human verification.
+Environment authoring.To add an environment, a coding agent first proposes a task instruction, a
+success check, and a distribution over objects and their placements. It identifies potential shortcuts that
+would satisfy the check without accomplishing the intended task. We require the sampling ranges to
+be as broad as the task permits. A human reviews the proposal for consistency between the </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>policy.
+Randomization.Beyond the objects, each reset also samples the robot (Franka Panda, UR5e, xArm7,
+or ARX X5), the surrounding scene from iTHOR [50], and the pose of the third-person camera, which
+is sampled on a half circle around the center of the scene with a radius drawn from a fixed range. We
+further perturb the camera calibration and add depth noise modeled after real depth cameras. The
+language instruction is generated per instance and refers to the sampled objects.
+Success check and reward.Success is evaluated on the simulator state. The check constrains the final
+state. In the environment of Figure 3, for example, every object must rest inside the container assigned
+to its kind. Where needed, the check also constrains the process: another environment requires the robot
+to pick up an object before it opens a door. The reward is sparse and binary: the model receives 1 if </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the
+check passes at the end of the episode and 0 otherwise.</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We post-train Qwen3.8-27B [8] with reinforcement learning alone. There is no supervised fine-tuning
+stage and no demonstration data. All parameters of the model are updated.
+Rollouts.At each training step, we sample procedural environments and instance seeds uniformly at
+random, without a curriculum. For each sampled instance, the model runs a group of𝐺= 8 episodes
+from the same initial scene. An episode ends when the simulator reports success, when the model calls
+finish, or when its budget of turns, control steps, or generated tokens is used up. The reward is 1 for a
+successful episode and 0 otherwise. There is no other reward term and no penalty.
+Objective.We use group-relative advantages as in GRPO [21]. For an episode with reward𝑟𝑖 in a
+group with rewards𝑟1, . . . , 𝑟𝐺, the advantage is𝐴𝑖 = (𝑟𝑖−mean(𝑟))/std(𝑟) . We treat a whole episode
+as one token sequence and apply the same </blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>advantage𝐴𝑖 to every token that the model generates in it,
+including its reasoning and its code, with no discount across turns. Tool outputs and images are part of
+6
+Scaling Robotic Problem Solving Agents through RL in Programmable Physical Worlds
+the context but not of the loss. The loss is the REINFORCE objective [51] averaged over tokens, with no
+ratio clipping, no KL penalty, and no entropy bonus.
+A group in which all episodes succeed or all episodes fail gives no learning signal. Following DAPO [22],
+we discard such groups and keep sampling until a step has 32 groups with mixed outcomes, so each
+update uses 256 episodes. Rollout collection and training run asynchronously, which means that some
+episodes come from a slightly older policy. We correct for this lag with score centering [52] instead of
+importance weights.
+Training setup.We train for 100 steps with AdamW and a constant </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We evaluate three models, trained on 32, 128, and 512 procedural environments as described in Sec-
+tion 3.3. Unless stated otherwise, PRIME refers to the model trained on 512 environments.
+Benchmarks.We evaluate on four public manipulation benchmarks: LIBERO [10], RoboLab-120 [53],
+RoboDojo [54], and RoboCasa [11]. None of them is used in training, so all results on these benchmarks
+are zero-shot. The benchmarks cover both single-arm and bimanual robots.
+Baselines.Baseis Qwen3.8-27B before robot training. It is evaluated with the same interface and the
+same prompt as PRIME, so the difference between the two comes from training alone. For reference, we
+also list the results reported by PEAR [9], which trains the same base model with RL but outputs one
+end-effector pose per turn.
+Protocol.All our models use the interface and the prompt of Section 3.1. Success is decided by the
+success </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>check of each benchmark, and we report success rates. An episode ends when the model calls
+finish, or when it reaches the turn limit or the control-step budget. On RoboLab-120, we follow the
+default protocol. On LIBERO, RoboDojo, and RoboCasa, we allow more control steps than the default
+limits. On RoboDojo, we use the detailed instructions that the benchmark provides. On RoboCasa, we
+extend the instructions so that they state conditions of the success check that the original instructions
+leave implicit. For the success rates in Table 3, Base and PRIME use the same budgets and instructions.</blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Learning.Figure 4 shows the success rate on the training environments during training. It rises from
+about 15% at the start of training to 27% at step 100.
+Zero-shot transfer.Table 3 shows the main results. PRIME improves over the base model on all four
+benchmarks, although it is trained on none of them. The success rate rises from 19.0% to 56.5% on
+LIBERO, from 25.8% to 46.4% on RoboLab-120, from 2.1% to 11.7% on RoboDojo, and from 10.4% to
+33.3% on RoboCasa. Base and PRIME share the same interface and the same prompt, so these gains
+come from RL in the procedural environments.
+7
+Scaling Robotic Problem Solving Agents through RL in Programmable Physical Worlds
+Success rate
+10%
+15%
+20%
+25%
+30%
+0 20 40 60 80 100
+Training step
+27%
+Figure4: Success rate on the 512 training
+environments.
+Zero-shot success rate
+0%
+20%
+40%
+60%
+0 (Base) 32 128 512
+Number of training </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>environments
+19.0
+30.7
+41.5
+56.5
+LIBERO
+10.4
+16.7
+30.2
+33.3
+RoboCasa
+Figure5: Zero-shot success as the number of training
+environments increases at a fixed number of RL
+updates. Open markers show the base model before
+robot training.
+Table 3:Zero-shot success rate (%) on four public benchmarks. Base and PRIME are trained on none of them.
+†PEAR is trained on LIBERO. We report results from the original PEAR paper [9]. The last row adds new tools at
+test time (Section 4.8).
+Model LIBERO RoboLab-120 RoboDojo RoboCasa
+Base 19.0 25.8 2.1 10.4
+PEAR 74.4 † 37.3 – –
+PRIME 56.546.4 11.7 33.3
+PRIME + tools 61.5 51.7 17.4 –
+Table 3 also lists the results reported by PEAR for reference. LIBERO is part of the training set of PEAR,
+so its 74.4% there is not zero-shot. On RoboLab-120, which neither model is trained on and where both
+follow the default protocol, PEAR reports 37.3% and PRIME reaches </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We train three models on nested sets of 32, 128, and 512 procedural environments. The training recipe,
+the number of steps, and the number of episodes per step are the same for the three models, so they are
+trained on the same number of RL updates. A model trained on more environments therefore sees each
+environment less often.
+Figure 5 shows the zero-shot success rate on LIBERO and RoboCasa. On both benchmarks, the success
+rate increases with the number of training environments. On LIBERO, it rises from 30.7% with 32
+environments to 41.5% with 128 environments and 56.5% with 512 environments. On RoboCasa, it rises
+from 16.7% to 30.2% and 33.3%. Since the amount of training data is the same, these gains come from
+the diversity of the environments.</blockquote></details></li><li><strong>Contribution clarity — pages 8–9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We compare the code interface with the pose interface of PEAR [9], in which the model outputs one
+end-effector pose per turn. All comparisons use the same base model. Table 4 summarizes them.
+Before training.The base model already performs much better with the code interface. It reaches
+19.0% on LIBERO and 25.8% on RoboLab-120, against 1.6% and 5.4% reported for the pose interface [9].
+8
+Scaling Robotic Problem Solving Agents through RL in Programmable Physical Worlds
+Table 4:Code actions versus pose actions with the same base model.
+Pose Code
+Base model, LIBERO (%) 1.6 19.0
+Base model, RoboLab-120 (%) 5.4 25.8
+Time per training step (min)∼400 40–60
+Training success at step 30 (%) 9 19
+During training.We also train the base model with the pose interface on our 512 environments, with
+the same RL recipe. One training step takes about 400 minutes, against 40 to 60 minutes with the </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Can a coding agent turn its knowledge of collision geometry into a precise physical action? We test PRIME
+on single-shot billiards in simulation, without task-specific training or tools. The robot must strike the
+white ball with a paddle to send the red ball into a designated pocket. The agent can test candidate
+trajectories in code and revise its plan over multiple turns, but it has only one chance to execute the shot.
+Even a graze during setup counts.
+Task design.On 82% of direct shots, aiming at the red ball&#x27;s center would miss the pocket at the
+reference speed. Each layout has anaiming window, the range of strike angles that lead to success at that
+speed. The window varies in width from1.7∘ to 7.2∘ in the mixed set and from1.0∘ to 2.4∘ in the narrow
+set (25 layouts each). The third setting requires a rebound off a cushion and includes bothbank shots
+andkick shots.
+Comparisons.To </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>measure the effect of robot RL, we evaluate Qwen3.8-27B before and after training
+with the same Python interface, prompt, and inference budget. Both agents receive calibrated RGB views
+from the front and wrist cameras, without depth. For a system-level comparison, we evaluate three
+other agents built on the same backbone. PEAR [9] predicts end-effector poses, RoMA [45] uses motion
+primitives, and Fast-RUA [38] executes Python with access to 3D perception tools. These systems differ
+in both their training procedures and their interfaces.
+Results.With the Python interface held fixed, robot RL more than doubles the overall success rate from
+17.3% to 36.0% (Table 5). The gain is largest on narrow direct shots, where success triples from 12% to
+36%. It rises from 28% to 40% on mixed direct shots and from 12% to 32% on cushion shots.
+9</blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Scaling Robotic Problem Solving Agents through RL in Programmable Physical Worlds
+Table 5: Billiards success rates (%).Rates use all 25 scheduled layouts per setting. Both Fast-RUA modes use the
+same checkpoint.
+Agent Direct (mixed) Direct (narrow) Cushion Overall
+RoMA 0 0 0 0
+Fast-RUA, thinking off 0 0 0 0
+Fast-RUA, thinking on 0 0 0 0
+PEAR 0 8.0 8.0 5.3
+Qwen3.8-27B + our Python interface 28.0 12.0 12.0 17.3
+PRIME 40.0 36.0 32.0 36.0
+Table 6: Localization, calculation and execution on direct shots.We use the larger of the two ball-center errors.
+Localization metrics use trials with recoverable ball positions. For calculation, planning, and first contact, we
+report the fraction of all available trials with explicit evidence of each behavior.
+PEAR Fast-RUA (off) Fast-RUA (on) Qwen3.8 PRIME
+Median ball position error (mm) 35 5 5 12 4
+Both balls localized within 10mm 2% 96% 100% 46% </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>80%
+Ideal execution success rate 12% 64% 58% 58% 70%
+Computed collision geometry 88% 0% 32% 100% 98%
+Planned a viable shot 5% 0% 10% 32% 60%
+First contact during intended stroke 14% 10% 12% 54% 72%
+Completed the task 4% 0% 0% 20% 38%
+Where do shots go wrong?A missed shot can reflect errors in measuring the scene, choosing a
+direction, or executing the stroke. For direct shots, we annotate each trajectory up to the first motion of
+the white ball or the end of the trial if the ball never moves. Ground-truth positions, aiming windows
+and outcomes are hidden during annotation. To assess localization, we use the latest available estimates
+of both ball positions from each agent&#x27;s plans or perception tools.
+We recompute the aim offline using the sameghost-ballrule for every agent. The rule targets the position
+the white ball&#x27;s center should reach at impact to send the red ball toward the </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>What the agent learns from robot RL.Qwen3.8 already computes collision geometry on every direct
+shot. After robot RL, the fraction of direct shots with a viable plan rises from 32% to 60% (Table 6). Most
+of the net gain in direct-shot success comes from layouts where only one agent plans a viable shot. These
+results suggest that robot RL helps the agent translate its existing knowledge of collision geometry into
+more accurate shot plans.
+PRIME trains with RGB-D observations. Even with calibrated RGB images alone, it locates both balls
+within 10mm on 80% of direct shots, up from 46% for Qwen3.8. With the same ghost-ball rule and
+the true pocket position, replacing Qwen3.8&#x27;s ball estimates with PRIME&#x27;s raises the ideal execution
+success rate from 58% to 70% (Table 6). This suggests that improved spatial perception after robot RL
+contributes to more accurate shot planning.
+Even when both </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>reduces this failure rate to 6%.
+Changes in agent behavior.Table 7 compares Qwen3.8 and PRIME on LIBERO and RoboLab-120.
+Both use the same prompt and Python interface.
+In successful LIBERO episodes, PRIME spends fewer turns moving the robot than Qwen3.8 (8.0 vs. 14.7)
+and nearly as many observing or computing (8.4 vs. 8.6). It issues more commands per motion turn (2.4
+vs. 1.8). On RoboLab-120, PRIME also spends fewer turns moving (6.1 vs. 12.8) and more observing or
+computing (10.8 vs. 7.9). On tasks both models solve at least once, PRIME still averages fewer turns per
+successful episode on LIBERO (15.1 vs. 23.0) and RoboLab-120 (15.5 vs. 20.9).
+PRIME is more likely to hold an object on the first grasp and makes fewer grasp attempts per successful
+episode on both benchmarks. When a grasp fails, PRIME explicitly requests a new observation in its code
+11</blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Scaling Robotic Problem Solving Agents through RL in Programmable Physical Worlds
+Table 7: Behavior statistics on LIBERO and RoboLab-120.We count a grasp as holding an object if the gripper
+width after closing exceeds 5mm. Rows marked with*average over successful episodes. Arrows indicate the
+direction of change from Qwen3.8 to PRIME.
+LIBERO RoboLab-120
+Qwen3.8 PRIME Qwen3.8 PRIME
+Motion turns per episode* 14.7 8.0 12.8 6.1↓
+Other turns per episode* 8.6 8.4 7.9 10.8 –
+Motion commands per motion turn 1.8 2.4 1.8 3.0↑
+First grasp holds an object (%) 57.0 68.7 70.8 88.9↑
+Grasps per episode* 3.7 2.2 2.6 2.1↓
+Re-observes after a missed grasp (%) 67.3 95.2 78.8 99.4↑
+Episodes that define a function (%) 24.5 72.5 27.6 69.2↑
+a Swap two T-blocks RoboDojo b Mix a target color xArm7
+Initial axis
+−8.5°
+Width test
+−98.5°
+Pump Estimate Presses
+Blue 2.07 2
+Yellow 3.12 3
+Red −0.38 0
+Water 12 − 5 7
+for </blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We deploy PRIME on a real xArm7 without any real-robot data. The model and the interface are the
+same as in simulation. The robot has one wrist camera and one third-person camera. As a reference, we
+run the base model with the same interface and prompt.
+Table 8:Real-robot results on an xArm7. Each entry is the number of successful trials out of five.
+Task Base PRIME
+Stack Colored Blocks 2/5 5/5
+Swap Cup 2/5 4/5
+Marker to Penholder 0/5 4/5
+Reason and Pump 0/5 5/5
+Arch to Basket 3/5 5/5
+Total 7/25 23/25
+Tasks.We evaluate five tasks (Figure 7). In Stack Colored Blocks, the robot stacks three blocks in a
+color order given in the instruction. In Swap Cup, a block is covered by an inverted cup, and the robot
+moves it under another cup. In Marker to Penholder, the robot picks up a marker and places it in a pen
+holder. In Reason and Pump, the robot derives a number from the scene, either the </blockquote></details></li><li><strong>Contribution clarity — pages 13–14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>ratio of two line
+segments or the number of objects, and presses a pump that many times. In Arch to Basket, the robot
+puts an arch-shaped toy into a basket. Each task is run five times with different object placements, and
+both models are evaluated on the same placements. Success is judged by a human.
+13
+Scaling Robotic Problem Solving Agents through RL in Programmable Physical Worlds
+Results.Table 8 shows the results. PRIME succeeds in 23 of 25 trials, and the base model in 7 of 25.
+The gap is largest on Marker to Penholder and Reason and Pump, where the base model fails in all trials.
+Reason and Pump requires the model to compute a number from the scene before it acts, and PRIME
+succeeds in all five trials.
+Demonstrations.We also show four longer tasks in which the robot must measure and compute before
+it acts. They use detailed instructions and are not part of the 25 trials in Table </blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>General capabilities.RL in robot environments could damage the general abilities of the model. We
+therefore compare PRIME with the base model on nine benchmarks that do not involve robots [55–61].
+They cover reasoning, coding, instruction following, and visual understanding. Table 9 shows the results.
+The differences are small: every difference is within 2.3 points, and its 95% confidence interval contains
+zero. Robot training does not measurably change the general capabilities of the model.
+Table 9:Scores (%) on nine benchmarks that do not involve robots, before and after robot training.
+Benchmark Base PRIMEΔ
+AIME 2026 98.3 98.30.0
+GPQA Diamond 87.9 88.9+1.0
+LiveCodeBench 89.7 90.0+0.3
+IFBench 83.3 81.0−2.3
+MMMU (val) 82.0 81.9−0.1
+MMMU-Pro (standard) 76.5 75.5−1.0
+MMMU-Pro (vision) 75.1 74.9−0.2
+RealWorldQA 83.4 82.5−0.9
+ERQA 64.5 66.0+1.5
+New tools.PRIME is trained without perception </blockquote></details></li><li><strong>Contribution clarity — page 15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We presented PRIME, a framework for training general-purpose coding agents to control robots through
+multi-turn RL. Compared with predicting end-effector poses, writing code gives the base model a higher
+initial success rate and shortens each RL update. Scaling from 32 to 512 procedural environments
+improves zero-shot transfer at a fixed number of RL updates. Trained entirely in simulation, PRIME
+transfers to four held-out benchmarks and a real robot while retaining the general capabilities of the
+base model.
+Our analysis suggests that robot RL can build on computational abilities already present in general-
+purpose coding agents. Through physical interaction, agents learn to ground their computations in sensor
+observations, translate the results into feasible actions, and seek feedback when execution goes wrong.
+Programmable physical worlds provide a way to train these capabilities at </blockquote></details></li><li><strong>Contribution clarity — page 15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>scale while leaving the choice
+of solution to the agent.
+Limitations.First, PRIME is slow. The model reasons at length in every turn, and our training objective
+does not penalize the length of the reasoning or the number of turns. Second, our real-robot evaluation is
+limited to five tasks, and more complex real-world tasks currently require detailed instructions. Third, the
+reasoning of the model degrades when an episode becomes long. We leave faster inference, for example
+through an objective that accounts for the cost of reasoning, and training on more environments to future
+work.</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +398,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>
@@ -98,7 +414,7 @@
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Provenance</p>
-            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-12-21</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-25 05:43:52</li><li>Last seen by Paper Scout: 2026-12-25 05:43:52</li></ul>
+            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-12-21</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-25 05:43:52</li><li>Last seen by Paper Scout: 2026-12-26 05:42:17</li></ul>
             <ul><li>arXiv: 2612.33800</li><li>arXiv IDs: 2612.33800</li></ul>
           </section>
           <section class="detail-panel">

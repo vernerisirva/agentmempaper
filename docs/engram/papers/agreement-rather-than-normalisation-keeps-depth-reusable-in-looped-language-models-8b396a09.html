@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../../index.html">Research feed</a> <a href="../../most-cited.html">Most cited</a> <a href="../../trending.html">Trending AI &amp; LLM</a> <a href="../../leaderboard.html">Popularity leaderboard</a> <a href="../../coverage.html">Coverage</a> <a href="../../archive.html">Archive</a> <a href="../../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>Agreement rather than normalisation keeps depth reusable in looped language models</h1>
           <p class="hero-copy">Ivan Viakhirev, Kirill Borodin, Maxim Abramov, Grach Mkrtchian</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,353 @@
             <p>Looped language models apply one block of layers repeatedly, and the design pays off only if depth is reusable: loop steps beyond the trained budget must remain usable at inference. We ask whether that rests on normalising the state between loop steps, as the released Ouro models do, or on agreement between the loop...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The work meets a high standard of experimental control, transparent pre-registration criteria, and thorough statistical hygiene. It resolves a theoretical debate regarding normalisation in recurrent/looped transformers through careful negative controls, ablation, and mechanistic refits.</p>
+      <p>The manuscript candidly acknowledges its scope boundaries, noting that causal claims rest on 19M-76M parameter models on synthetic tasks, Huginn fails baseline competence gates, and tasks do not transfer across algorithmic depths.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-26T06:14:01.243721+00:00.</p>
+        <p>Coverage: 58942 of 58942 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Looped language models apply one block of layers repeatedly, and the design
+pays off only if depth is reusable: loop steps beyond the trained budget must
+remain usable at inference. We ask whether that rests on normalising the state
+between loop steps, as the released Ouro models do, or on agreement between
+the loop a model is trained with and the loop it is run with. On released weights
+this loop-boundary normalisation can be removed without adding parameters and
+with the readout path bit-identical, and the operation is an identity at one loop
+step, which serves as an implementation check. Removing it takes Ouro-1.4B
+and Ouro-2.6B to zero accuracy by the trained budget on a balanced binary task
+(chance 0.500). State-norm growth, the failure that prior accounts predict, is not
+the cause: the norm stays within a factor of 2.021 while the head commits to a
+single wrong token. Yet in </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>19M-parameter models trained from scratch on two
+synthetic tasks, 16 seeds per configuration, training without the normalisation is
+never worse than training with it and extrapolates better: the two are closest at the
+trained depth and separate on both sides of it (Cliff&#x27;sδup to0.867beyond the
+budget). Both results follow if agreement, and not the normalisation itself, is what
+keeps depth reusable. The damage sits in the readout together with the last layer
+of the block: in the models trained from scratch, refitting the head over the frozen
+modified loop recovers a third of the lost accuracy and plateaus, while refitting the
+last block layer with it recovers all of it. Finally, comparing looped with stacked
+depth at an equal inference loop count is confounded by unequal overshoot of the
+trained budget; at matched overshoot the advantage of looping vanishes on one
+task and shrinks on the </blockquote></details></li><li><strong>Contribution clarity — pages 1–2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>model-level normalisation to the final loop step leaves the readout path bit-identical
+and changes only the state that re-enters the loop, adds no parameters, and is an identity atr= 1,
+which checks the implementation.
+One rearrangement cannot separate two explanations. The first is that boundary normalisation is
+required, because without it the state diverges and the loop stops being reusable. The second is
+1
+arXiv:2610.31943v1  [cs.LG]  22 Oct 2026
+Preprint. Under review at ICLR 2027
+that agreement is required, because the readout is calibrated on the states that training produces,
+and any change to the loop topology moves its input off that distribution, in either direction. On
+released weights both predict the same outcome, since the training topology there is fixed, so we
+repeat the experiment on models trained from scratch with the topology set before training: fifty
+models per </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>failure through the scale of the
+state. The state norm of the damaged model changes by at most a factor of 2.021 over the whole
+grid, while readout entropy rises from 0.786 to 12.470 bits on a one-bit task and then falls back as
+the head commits to a single token outside the answer alphabet.
+Our contributions are the following.</blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(Huginn-3.5B, Ouro-1.4B, Ouro-2.6B), a measured topology audit, an identity check at
+r= 1, and measurements of readout entropy, logit margin, state norm per loop step and
+input-to-prediction mutual information (Sec. 4.1).</blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>fixed before training, on two task families, 16 seeds per configuration, an exact rank test
+and Cliff&#x27;sδ(Sec. 4.3).</blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>must agree&quot; in favour of the second, on four measurements: the state scale barely moves
+while accuracy collapses, the readout leaves the answer alphabet and then collapses onto a
+constant, a readout refit over a frozen loop plateaus at a third of the loss while refitting the
+last block layer with it returns all of it, and training without a boundary normalisation is
+better although both configurations agree with their own loop (Sec. 4.2–4.4).</blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>ing at equal absoluteKfavours whichever configuration has the larger trained loop count
+r0, although it is the one with less inference compute; at equal budget overshootK/r 0,
+which is also equal compute, the advantage of looping is not detectable oncircuitand
+shrinks without closing onhops(Sec. 4.5).</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The released checkpoints, Huginn-3.5B, Ouro-1.4B and Ouro-2.6B, carry the scale; the causal
+claims rest on models trained from scratch, from 19M parameters at six layers to 76M at twenty-
+four, where the topology is a flag set before training. The division is deliberate: sixteen independent
+training runs per configuration are not feasible at 3B parameters, and without them there is no rank
+test over seeds, so the two halves answer different questions (Table 1). We writerfor the inference-
+time loop count of released models andKfor that of models trained from scratch;r 0 is the trained
+budget in both cases.</blockquote></details></li><li><strong>Contribution clarity — pages 3–4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Byloop-boundary normalisationwe mean a normalisation applied to the state that leaves one loop
+iteration and enters the next. It is distinct from the normalisations inside the block, which both
+released models have and which Blayney et al. (2026) tabulate.
+We determine the placement by instrumentation. Every normalisation module in a loaded model
+is instrumented and its calls are counted over one forward pass at two loop counts; a module
+whose count grows with the loop count acts inside the loop, and a module called the same num-
+ber of times acts on the readout path. On released weights the audit returnsnorm in loopfor
+Ouro, with the model-level normalisation that produces the readout input called once per loop
+step, andreadout onlyfor Huginn. Since the instrument counts calls to normalisationmod-
+3
+Preprint. Under review at ICLR 2027
+ules,readout onlymeans that no such module is called </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>per loop step, not that no normalisation
+acts there; this matters only for the Huginn direction (Sec. 6).
+Two operations follow. For Ouro we restrict the model-level normalisation to the final loop step, so
+the readout path is bit-identical and only the state re-entering the loop changes; this is the operation
+our results rest on. For Huginn we apply the readout-path normalisation to the state before it re-
+enters the block (Sec. 4.1 and Sec. 6). In the models trained from scratch the same axis is a flag set
+before training, with a dedicated normalisation applied between iterations and skipped on the final
+one; unlike the released case, that normalisation has its own parameters instead of sharing them with
+the readout. At one loop step every one of these operations is an identity by construction, and we
+use that identity check as a gate: an arm whoser= 1numbers differ from its baseline </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We use three families of synthetic tasks with an exact per-instance depthd ⋆ and an independent
+width controlw. The answer is a single token, so arg-max metrics are defined without decoding.
+The familycircuitevaluates a Boolean circuit of depthd ⋆;hopsfollowsd ⋆ pointers through
+an in-context map with 26 possible answers;paraggcomputes the parity of a subset of answers.
+Instances are generated on a grid of cells(d ⋆, w); astratumis one cell and asplitthe evaluation
+instances of a family. The grid is materialised in two tiers, 100 instances per cell over the full
+grid and more on the pre-registered primary cell. The generator and the verifier are separate code,
+an instance that fails verification does not enter a split, and both binary families are balanced by
+construction at 50/50 in every stratum.</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Accuracy is the arg-max over the model&#x27;s full vocabulary compared with the gold answer token,
+reported against an explicit floor equal to the larger of random guessing within the answer alphabet
+and the best constant answer: 0.500 for the binary families and, forhops, 0.038 on released models,
+which answer over the 26-letter alphabet, and1/won models trained from scratch on a single cell
+of widthw; where the majority answer of a split beats chance, that majority floor is reported instead.
+The floor is defined within the alphabet and the arg-max is not, which matters for one reading: on a
+balanced binary family a constant answer within the alphabet scores 0.500, so an accuracy of zero
+means that the top token has left the answer alphabet, and the format statistics of App. A.7 keep
+that case separable from a wrong answer within it. We also report readout entropy in bits, the top-1
+minus </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>top-2 logit, the state norm per loop step, and, for collapse, the mutual information between
+input and arg-max prediction with the Miller-Madow correction, the modal share and the number of
+distinct predictions. On released weights we use an exact McNemar test on paired instances with a
+cluster bootstrap over (family,d ⋆, data seed) and a Holm correction; on models trained from scratch
+the unit of analysis is the training seed, 16 per configuration on the normalisation axis and 6 on the
+depth axis, with an exact Mann-Whitney test and Cliff&#x27;sδ; averaging over instances would treat one
+run as a thousand observations.
+A competence gate is fixed in advance: a pair of arm and family enters the analysis only if peak
+accuracy reaches 0.30 in absolute terms and exceeds the floor by more than 0.05, and the pairs that
+fail it are reported as such.</blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The identity check passes exactly: atr= 1the difference in accuracy and in readout entropy
+between an arm and its rearranged counterpart is0.0000in all nine pairs of arm and family zero-
+shot and all four few-shot, so everything atr &gt;1is a property of the loop and not of weight loading
+or answer scoring.
+Removing the boundary normalisation from Ouro breaks the model within the first loop steps. On
+circuitwith four in-context examples, Ouro-2.6B goes from 0.530 atr= 1to 0.500 atr= 2,
+0.058 atr= 3and zero, to three decimals, from the trained budget onward, while the unmodified
+4
+Preprint. Under review at ICLR 2027
+beyond trained
+budget
+1 2 4 8 16 32
+recurrence r at inference
+0.0
+0.2
+0.4
+0.6
+0.8accuracy
+chance
+circuit (2 answers)
+1 2 4 8 16 32
+recurrence r at inference
+0.00
+0.05
+0.10
+0.15
+0.20
+chance
+hops (26 answers)
+2.6B 1.4B
+Ouro, norm </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The literature on instability in looped models predicts a specific failure mode: with no boundary
+normalisation the residual stream grows without bound and the model fails because of the scale of
+the state. The prediction is not borne out on released weights. Across every cell of the grid and both
+arms with the operation applied, the ratio of the state norm atrto its value atr= 1stays below
+2.021, and the absolute norm stays in the range of the unmodified arms (Fig. 2, middle).
+The readout does change, in two stages. Entropy first rises, from 0.786 bits atr= 1to 12.470
+bits atr= 2, and stays near 12.267 bits up tor= 16, which on a vocabulary of roughly 15 bits
+is close to uniform over the whole vocabulary. In this stage the zero accuracy is the arg-max of a
+nearly flat head landing outside a two-token alphabet (Sec. 3.4): the head has stopped answering in
+format. Entropy then comes back </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>step
+0.0
+0.2
+0.4
+0.6accuracy
+chance
+dose
+r = 4
+r = 8
+r = 32
+Ouro-2.6B, as released Ouro-2.6B, norm removed Ouro-1.4B, as released Ouro-1.4B, norm removed
+Figure 2: Mechanism oncircuit; colours and line styles as in Fig. 1, shaded band beyond the
+trained budget. Left: readout entropy in bits, dotted line at the one bit of a uniform guess over two
+answers. Middle: state norm atrover state norm atr= 1. Right: Ouro-2.6B with the boundary
+normalisation applied everyk-th loop step and always on the last, at three depths; the response is
+a threshold. The arms with the normalisation removed lose the readout while their state scale stays
+within a factor of 2.021.
+A linear probe shows what kind of failure this is. We fit a fresh linear probe to the states of the same
+arm at the trained budgetr 0 = 4and read it on the same evaluation instances, so the two readings
+differ only in the head. </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>inference topologies by distance
+from the trained one, and agreement predicts accuracy that is non-increasing along that order. It is,
+at all 3 depths (Table 11): at the trained budget the model as released reads 0.642, every second
+step 0.496 (McNemarp= 3.1×10 −9) and every fourth or sparser zero, with readout entropy of
+0.95, 3.51 and 12.11 bits on a one-bit task. The response is a threshold, not a gradient: halving the
+frequency of the normalisation leaves the head at chance, anything sparser takes it to zero, out of the
+answer alphabet, and the state norm stays in range throughout.
+The pre-registered paired test used the gap between the probe and the model output and predicted
+a small gap for Ouro as released and a large one after the boundary normalisation is removed. The
+gap moves from small to large, reversing sign, in all four pairs of arm and family, with∆ =−0.591
+oncircuitfor </blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>DEPTH
+Two series of fifty training runs (32 on the normalisation axis, 18 on the depth axis; 16 seeds per
+configuration here), one oncircuitand one on a single cell ofhops(d ⋆ = 1, width 8; App. A.4
+says why one cell). All runs are competent by the pre-declared gate, with answer-token accuracy
+between 0.99 and 1.00 at the end of training. The two configurations differ only in whether the
+state is normalised at the end of every loop step and share the trained budgetr 0 = 4. We describe
+circuitfirst.
+6
+Preprint. Under review at ICLR 2027
+beyond trained
+budget
+1 2 4 8 16 32
+recurrence K at inference
+0.0
+0.2
+0.4
+0.6
+0.8
+1.0answer-token accuracy
+circuit
+1 2 4 8 16 32
+recurrence K at inference
+hops
+no boundary norm boundary norm
+Figure 3: Models trained from scratch with the loop topology fixed before training, oncircuit
+(left) and one cell ofhops(right); means over 16 seeds, bands one </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>standard deviation. Both config-
+urations sharer 0 = 4, so the comparison at equalKis free of the overshoot confound of Sec. 4.5.
+The curve with a boundary normalisation peaks at its trained depth and falls away on both sides; the
+curve without one stays above 0.948 fromK= 2toK= 16.
+The two are closest at exactly one depth, the one they were trained at: 0.999 without boundary
+normalisation against 0.963 with it,p= 0.012by the exact rank test over seeds (Table 4). The
+normalisation therefore does not prevent learning. At every other depth the gap is wider, and the
+arm with normalisation falls away in both directions: 0.713 at half the trained depth and 0.584 at
+eight times it, against 0.948 and 0.932 (Fig. 3). Below the budget both arms lose accuracy and the
+normalised one loses more: atK= 1, a single application of a six-layer block, 0.492 against 0.790
+(p= 2.2×10 −7).
+Beyond the </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>trained budget the normalised arm falls monotonically, to 0.772, 0.618 and 0.584 at two,
+four and eight times the budget, while the configuration without normalisation holds 0.997, 0.981
+and 0.932; the gap is widest at four times the budget. The effect is an interaction with the number of
+loop steps, and it separates the two sets of seeds almost completely, with Cliff&#x27;sδreaching0.867;
+each of the 3 depths beyond the budget is significant on its own (pfrom4.0×10 −6 to1.1×10 −5)
+and 3 of the 3 survive the Holm correction. The shape of the two curves is the result we rely on: the
+configuration with boundary normalisation peaks at the depth it was trained at and degrades on both
+sides of it, while the configuration without it holds above 0.981 from the trained depth to four times
+above it.
+The second task reproduces the shape with a smaller effect beyond the budget (Fig. 3, right; Table </blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>readout
+for the loop it has and what hurts it is a change to that loop, whatever the direction. It does not
+by itself explain the present section: both configurations here run with the loop they were trained
+with, and one still degrades beyond its budget. Agreement is therefore necessary and not sufficient,
+and the normalisation separates two arms that both satisfy it. The state norm points to how. The
+configuration without boundary normalisation lets its state norm grow across loop steps by a factor
+of4.84, from366to1772, and holds its accuracy almost unchanged acrossK; the one with nor-
+malisation holds the norm nearly constant, a factor of1.45, and degrades. If norm growth were the
+7
+Preprint. Under review at ICLR 2027
+cause of failure, the sign of this relation would be the other way round. A reading consistent with
+the sign is that growth of the residual stream damps the loop: the </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>If the readout is what the operation breaks, refitting the readout against the modified loop must
+recover accuracy without touching the computation. That test needs weights we control, so we run
+it on the models of Sec. 4.3 trained with boundary normalisation, on which the same operation is
+available. We freeze the loop, untie the unembedding from the input embedding, and train only it
+and the final normalisation for 300 steps, with no gradient entering the loop. At the trained depth this
+recovers 33% of the accuracy lost oncircuit(0.639 to 0.756, against 0.998 as trained,p= 0.031
+over 6 seeds) and 31% onhops(0.775 to 0.845,p= 0.062), and stays below the model as trained
+on both (p= 0.031,p= 0.062; exact signed-rank over seeds). The recovered third is a plateau:
+3000 steps move it from 33% to 35% oncircuit, and the unembedding alone gives the same
+curve (Table 12). Unfreezing in </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We fix the total number of layer applications per token at 24 and split it three ways: four loop steps
+of six layers, two of twelve, and one of twenty-four, the last an ordinary transformer without a loop.
+All three are trained without boundary normalisation; the four-step loop is the no-normalisation arm
+of Sec. 4.3 on a separate set of six seeds. Compared at equalKthe result is a tidy ordering in favour
+of looping, with 0.907, 0.838 and 0.490 atK= 32(Fig. 5, left). That ordering is an artefact. The
+one-step configuration has a trained budget ofr 0 = 1, soK= 32is a thirty-two-fold overshoot
+for it against an eight-fold overshoot for the four-step configuration, and the left panel compares
+configurations that have left their budgets by very different distances. Since all three apply 24 layers
+at their trained budget, equal overshoot is also equal inference compute (layers×K= 24K/r </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>0):
+the fixed-Kcomparison confounds overshoot with a four-fold difference in compute, and matching
+removes both at once. At matched overshoot the ordering is no longer detectable oncircuit
+(Fig. 5, Table 6): the three configurations lie within one standard deviation across seeds of each
+other, at 0.907, 0.918 and 0.828 at eight times the budget, and no pairwise test rejects. This is a
+statement about detectability at 6 seeds: the exact Mann–Whitney test at that size rejects at the 0.05
+level only for|δ| ≥0.72, and the observedδ= +0.33for the loop over the stack at eight times the
+budget lies inside that range.
+Onhopsthe confound is the same but a gap survives it and shrinks without closing (Table 7):
+the4×6loop reaches 0.957 against 0.733 for2×12(δ= 0.528,p= 0.180) and 0.737 for the
+1×24stack (δ= 0.778,p= 0.026). We apply no multiplicity correction on this axis and read it </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Scale and causality sit in different halves of the study: the causal half uses models of 19 to 76M
+parameters on two families of synthetic tasks, while the released models carry scale but cannot have
+their training topology varied. The effect on the normalisation axis is therefore established in sign
+in both halves and in magnitude only at the small scale.
+Competence of the released models is limited. In the zero-shot pass only Ouro oncircuitclears
+the floor; four in-context examples raisecircuitto 0.642 and 0.619 and lifthopsabove both
+floors, to 0.166 and 0.154 against a majority floor of 0.072, but not to the pre-declared threshold
+of 0.30, which stands:hopsenters as a secondary observation that fails the gate, and the headline
+result of Sec. 4.1 rests oncircuitfor both Ouro models; the collapse statement is unaffected,
+since it concerns the structure of the prediction and not its </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>correctness. Huginn fails the gate on
+all three families (Table 3), so the direction that adds a boundary normalisation to released weights
+remains untested. The answer-token convention is fixed per tokeniser (Huginn merges the space and
+the digit into one token, Ouro separates them); an earlier convention that scored the wrong token
+for Huginn was caught by the in-alphabet rate, and the failure survives the correction, so it is a
+competence limit under our prompt and not a scoring artefact. Accuracy is scored by arg-max over
+the full vocabulary (Sec. 3.4); we do not report the alphabet-restricted reading, recoverable from the
+logged top-5 tokens, and rely on the format statistics of App. A.7 to show that the released arms
+after the operation have left the answer format. The causal half runs on two of the three families;
+App. A.4 records whyparaggand the multi-cellhopsgrid are absent </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>and that nothing transfers
+to deeper task instances.
+The pre-registered primary cell was on the second evaluation tier and the few-shot pass computed
+the first tier only, so the paired gap test is reported on tier A at the samer= 32withn= 800to900
+paired instances per pair; direction and magnitude match the pre-registration, the number of cells
+and the sample size do not. Evaluation instances come from the materialised grid where it holds
+the trained cell and are otherwise generated with a disjoint index range (three of fourcircuit
+cells, thehopscell). In the widest configuration without boundary normalisation the state norm
+reaches 1772; our bfloat16 runs stayed stable, but we claim only that norm growth does not explain
+the failure, not that removing the normalisation is safe at any budget. We did not vary the readout
+normalisation, the axis of Sharma &amp; Vu (2026).</blockquote></details></li><li><strong>Contribution clarity — pages 9–10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>REPRODUCIBILITY STATEMENT
+The full code, with the protocol, task generators, verifiers, seeds and grids fixed in a single module
+and hashed into every logged row, will be released publicly after the review process. All numbers in
+9
+Preprint. Under review at ICLR 2027
+the text and in the tables are generated from the run ledgers by one script, and no number is typed by
+hand. The appendix lists the model configurations and training hyperparameters (Tables 1 and 2),
+the full accuracy grids (Tables 9 and 3) and every per-depth table behind the statistics in the text; the
+gate thresholds are in Sec. 3.4 and the arms that fail them are named in Sec. 6.</blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>configurationK=1K=2K=4K=8K=16K=32
+no boundary norm 0.790 0.948 0.999 0.997 0.981 0.932
+boundary norm 0.492 0.713 0.963 0.772 0.618 0.584
+Cliff&#x27;sδ+0.94 +1.00 +0.52 +0.84 +0.87 +0.86
+p(Mann–Whitney)2.2×10 −7 3.3×10 −9 0.012 1.1×10 −5 4.0×10 −6 5.3×10 −6
+Table 4: Models trained from scratch oncircuit: answer-token accuracy against the inference-
+time number of loop stepsK, averaged over 16 training seeds per configuration. Both configurations
+have six layers, four loop steps during training and 19M parameters. Cliff&#x27;sδand the exact Mann-
+Whitneypare computed over seeds, with the seed as the unit of analysis.</blockquote></details></li><li><strong>Contribution clarity — page 15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The twocircuitpairs pass the competence gate and the twohopspairs do not and are reported
+as observations. Oncircuitthe gap moves from−0.101to+0.490for Ouro-2.6B (∆ =−0.591,
+95% cluster bootstrap interval[−0.609,−0.567], McNemarp= 1.0×10 −140,n= 800) and from
+−0.011to+0.516for Ouro-1.4B; onhops∆is−0.110for both models, to three decimals.
+model taskngap, as released gap, surgery∆[95% CI]p
+Ouro-1.4B circuit 800−0.011 +0.516−0.527 [−0.569,−0.490] 1.5×10 −126∗
+Ouro-1.4B hops 900−0.104 +0.006−0.110 [−0.185,−0.055] 4.9×10 −32∗
+Ouro-2.6B circuit 800−0.101 +0.490−0.591 [−0.609,−0.567] 1.0×10 −140∗
+Ouro-2.6B hops 900−0.049 +0.061−0.110 [−0.222,−0.031] 5.0×10 −29∗
+Table 8: The pre-registered paired test in full. The gap is the frozen probe minus the model output
+on the same instance; the prediction fixed before the first forward pass was a small gap for Ouro as
+released and a large one after the </blockquote></details></li><li><strong>Contribution clarity — page 16</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>circuitK=1K=2K=4K=8 ∗ K=16 ∗ K=32 ∗
+as trained 0.578 0.742 0.998 0.864 0.621 0.601
+loop-boundary norm removed 0.578 0.626 0.639 0.701 0.708 0.710
++ readout refit 0.671 0.718 0.756 0.765 0.728 0.729
+recovered — 78% 33% 39% — —
+pvs removed 0.031 0.062 0.031 0.031 0.625 0.625
+pvs as trained 0.031 0.312 0.031 0.094 0.562 0.562
+hopsK=1K=2K=4K=8 ∗ K=16 ∗ K=32 ∗
+as trained 0.385 0.875 1.000 0.980 0.880 0.810
+loop-boundary norm removed 0.385 0.600 0.775 0.805 0.805 0.830
++ readout refit 0.415 0.825 0.845 0.860 0.870 0.870
+recovered — 82% 31% 31% 87% —
+pvs removed 0.906 0.062 0.062 0.125 0.062 0.062
+pvs as trained 0.906 0.031 0.062 0.094 1.000 0.844
+Table 10: Three arms on the same loop weights of the models trained from scratch with boundary
+normalisation: as trained, after the normalisation is removed, and after refitting the readout against
+the modified loop. The refit trains only the final </blockquote></details></li><li><strong>Contribution clarity — page 17</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>circuit, refit steps 0 30 100 300 1000 3000
+unembedding, accuracy 0.639 0.729 0.744 0.751 0.755 0.761
+unembedding, recovered 0% 25% 29% 32% 33% 34%
++ final norm, accuracy 0.639 0.726 0.742 0.756 0.756 0.765
++ final norm, recovered 0% 25% 29% 33% 33% 35%
++ last loop block, accuracy 0.639 0.791 0.869 0.940 0.982 0.996
++ last loop block, recovered 0% 43% 65% 85% 96% 100%
+hops, refit steps 0 30 100 300 1000 3000
+unembedding, accuracy 0.775 0.845 0.855 0.845 0.870 0.865
+unembedding, recovered 0% 31% 36% 31% 42% 40%
++ final norm, accuracy 0.775 0.845 0.860 0.845 0.870 0.860
++ final norm, recovered 0% 31% 38% 31% 42% 38%
++ last loop block, accuracy 0.775 0.995 1.000 1.000 1.000 1.000
++ last loop block, recovered 0% 98% 100% 100% 100% 100%
+Table 12: Recovery of the accuracy lost to the operation, by number of refit steps and by what is
+unfrozen: the unembedding alone; plus the final </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +419,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

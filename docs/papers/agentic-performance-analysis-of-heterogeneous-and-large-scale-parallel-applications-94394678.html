@@ -13,11 +13,11 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Structured paper detail</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>Agentic Performance Analysis of Heterogeneous and Large-Scale Parallel Applications</h1>
           <p class="hero-copy">Dragana Grbic</p>
           <div class="paper-detail-actions">
-            <a class="paper-link" href="https://arxiv.org/abs/2612.38436v1">Open paper</a>
+            <a class="paper-link" href="https://arxiv.org/abs/2612.38436v2">Open paper</a>
             <a class="paper-detail-link" href="agentic-performance-analysis-of-heterogeneous-and-large-scale-parallel-applications-94394678.json">Download paper JSON</a>
           </div>
         </header>
@@ -44,7 +44,7 @@
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Why included</p>
-            <p>Peripheral candidate: discusses agentic AI system architecture, but does not clearly study persistent agent memory.</p>
+            <p>Research topics: Agentic AI</p>
           </section>
 
           <section class="detail-panel wide">
@@ -52,16 +52,449 @@
             <p>Performance tools for parallel applications produce profiles and traces from tens of thousands of processes, attributed to calling contexts on CPUs and GPUs, and interpreting them requires expertise in how they were measured. AI agents can write code and reason over data, but when they read performance databases dir...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Possible topical match</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The manuscript delivers a rigorous systems and methodology contribution at the intersection of AI agents and HPC performance engineering, backed by extensive empirical evaluation on exascale workloads and controlled baseline comparisons.</p>
+      <p>The work acknowledges dependencies on HPCToolkit trace formats, the necessity of human domain expert verification for ambiguous hardware/system causes, and potential agent hallucinations regarding unpopulated profile identifiers.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-26T06:10:20.947930+00:00.</p>
+        <p>Coverage: 82934 of 82934 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — pages 1–2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>paper, we show how hpcanalysis, a programmatic in-
+terface for scalable performance analysis, can be paired with an AI
+agent to automate the analysis of heterogeneous and large-scale
+parallel applications. We define an application-agnostic analysis
+methodology that guides the agent to read only the slices of data
+each analysis step requires. We use this agentic workflow to ana-
+lyze two parallel applications in depth: a QMCPACK [34] execution
+on a heterogeneous Aurora compute node, and a LAMMPS [ 57]
+execution across 32,768 MPI ranks on Frontier. Finally, we evaluate
+arXiv:2612.38436v2  [cs.DC]  24 Dec 2026
+the benefit of the programmatic interface and the analysis method-
+ology in a controlled experiment that compares an agent working
+on raw performance data with an agent that uses the interface and
+is guided by the methodology.
+This paper makes the following contributions:
+• Agentic </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>performance analysis.We show how an AI
+agent paired with a programmatic interface and guided
+by an analysis methodology can drive the performance
+analysis of parallel applications.
+• An application-agnostic analysis methodology.We
+define a methodology that orders the analysis from the
+smallest performance data to the largest, and we use it to
+guide the agent when analyzing applications.
+• Case studies across scales and domains.We apply the
+agentic workflow to a smaller-scale scientific simulation
+and an extreme-scale molecular dynamics execution, in
+which the agent discovered machine-wide stalls that spread
+across 4,096 compute nodes within 60 milliseconds.
+• A controlled evaluation.We show that an agent that
+uses a programmatic interface and is guided by an anal-
+ysis methodology achieves substantially higher analysis
+accuracy than an agent working on raw performance data.
+The </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>expressions to raw IDs, caches the extracted data slices, and
+returns them as HpcDataFrame [25] tables, a Pandas-compatible
+abstraction that can execute on CPUs or on NVIDIA, AMD, and
+Intel GPUs throughcuDF[46],hipDF[4], or aSYCL[56] backend.
+Three properties make hpcanalysis a suitable foundation for
+agent-driven performance analysis. First, it lets the agent control
+the volume of performance data it reads: each analysis step reads
+only the slices of data it needs, so the working set stays small re-
+gardless of the size of the entire performance database. Second, the
+programmatic interface is compact and textual: a query expression
+is a short string that composes naturally, which makes it a conve-
+nient target for translating questions posed in natural language,
+and every result produced by the agent can be traced to a script
+that invokes theQuery API. Third, the interface encodes how </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Figure 1 shows our analysis workflow: a user poses analysis ques-
+tions in natural language, an AI agent translates them into query
+expressions that the hpcanalysis framework understands, the
+framework extracts the requested slices of performance data, and
+the agent carries out the analysis and reports its findings. We used
+Claude Code [7], an agentic coding assistant, running the Claude
+Opus 5 model with a one-million-token context window. The work-
+flow divides the work between the user and the agent. The user
+defines an analysis methodology, instructs the agent how to apply
+it, and verifies its results; the agent carries out the analysis. In this
+section, we describe the analysis methodology (Section 3.1), how
+we guided the agent to apply it (Section 3.2), and how we verified
+its results (Section 3.3).</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Our analysis methodology is an application-agnostic sequence of
+analysis steps. It begins with the overall structure of the program
+execution and progressively narrows to the code regions, parallel
+execution contexts, and time intervals that explain its performance.
+Because the volume of performance data grows from the descriptive
+sections to the performance profiles and execution traces, we order
+the analysis steps from the smallest data to the largest. Each step
+reads only the slices of data that its analysis question requires, and
+its result determines what the next step reads:
+(1) Establish the structure of the measurement from the de-
+scriptions of performance metrics and parallel execution
+contexts.
+(2) Extract the pruned calling context tree and the summary
+profile, identify the execution phases and dominant code
+regions, and classify the execution time by activity.
+(3) Examine </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We guided the agent in three stages: we introduced it to the
+hpcanalysis framework, taught it our analysis methodology, and
+calibrated it on executions whose performance we already under-
+stood.
+Introducing the framework.We instructed the agent to install
+the hpcanalysis framework in a virtual environment and to read
+its source code together with its interface specification. The agent
+primarily used the Query API , which lets it translate questions
+posed in natural language into query expressions.</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Agentic Performance Analysis of Heterogeneous
+and Large-Scale Parallel Applications
+Teaching the analysis methodology.We instructed the agent to
+read, step by step, the analysis methodology described in Section 3.1,
+which specifies which types of performance data to examine first,
+how to proceed from the structure of the measurement to the per-
+formance profiles and execution traces, and how to keep the volume
+of data it reads small.
+Calibration.We calibrated the agent on applications whose per-
+formance we already understood. We asked the agent to analyze
+two scaling studies of OpenMC [53] on Polaris [10, 11], one increas-
+ing the number of MPI ranks and one increasing the number of
+OpenMP threads, both up to 32 parallel workers, and a 100,000-rank
+execution of AMG [27, 61] on Aurora. For both applications, we
+read the agent&#x27;s performance reports and the code it generated,
+checking </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>When analyzing applications, we verified the agent&#x27;s results in
+several ways.
+Inspecting the generated code.Every analysis the agent performs
+is a script that invokes the hpcanalysis interface, so every result
+can be traced to explicit code. For all case studies, we checked
+whether the scripts called the appropriateQuery API methods with
+correct query expressions and applied the correct transformations
+to the resulting DataFrame tables.
+Cross-checking with hpcviewer.We opened the same perfor-
+mance databases in hpcviewer to confirm that the agent&#x27;s results
+from the performance profiles matched, and compared the agent&#x27;s
+reconstruction of time-varying behavior against hpcviewer&#x27;s trace
+view.
+Domain expertise.We judged whether the agent&#x27;s results were
+plausible based on our experience in measuring and analyzing the
+performance of parallel applications. For the case studies presented
+in </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Sections 4 and 5, we discussed the results with a domain expert
+familiar with the analyzed applications.
+Re-executing the generated code.For several analyses, we re-
+executed the agent&#x27;s generated code and checked intermediate
+results; for example, we verified that the slices of execution traces
+it extracted, resolved through the calling context tree, yielded the
+code regions reported in its analysis.
+Repeated sessions.For several analyses, we started a fresh ses-
+sion with a new instance of the agent, repeated the analysis, and
+compared and verified the results.</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>simulation waiting application compute runtime, system
+Figure 2: CPU time in the QMCPACK execution, split by exe-
+cution phase (left) and by kind of activity (right). The setup
+of spline orbitals accounts for 77% of the total CPU time; the
+two largest categories of activity are OpenMP barrier spin-
+ning and MPI communication.
+seven OpenMP worker threads, and an MPI progress thread—and
+driving one GPU stream. We measured the workload twice, once
+with CPU time as the sampling source and once with real time. In
+the remainder of this section, we call these two measurements the
+CPU-time and the real-time databases.
+After instructing the agent how to use the analysis methodology
+described in Section 3.1, we asked it to apply the methodology to
+the QMCPACK workload. In this section, we describe what the
+agent automatically discovered about the workload. All figures in
+this section were </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Regions
+To determine where the execution spends its time, the agent exam-
+ined the CPU-time database and grouped the CPU time by execution
+phase, as shown in Figure 2 on the left. The CPU time metric counts
+only the time a thread spends executing on a core. Of the total
+accumulated CPU time, the setup of spline orbitals accounts for
+77%, the Monte Carlo phase that performs the actual science ac-
+counts for 19.8%, and the remainder is spent constructing the Ewald
+Hamiltonian, in initialization and finalization, and in the rest of the
+setup.
+Grouping the same CPU time by kind of activity, as shown in
+Figure 2 on the right, revealed that only a quarter of the CPU time is
+application compute. The largest single category is OpenMP barrier
+spinning at 35.2%, followed by MPI communication at 27.9%. The
+simulation phase is well served: it is short, it is where the GPUs are
+used, and it accounts </blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To determine what the six GPU streams were doing, the agent
+aggregated the GPU metric families—kernel execution, memory
+allocation, memory copies, and synchronization. Across the execu-
+tion, the GPUs are busy only 10.7% of the time, and the idleness
+is not spread evenly: the GPUs are starved during the serial setup
+phase and then saturated while the Monte Carlo simulation runs.
+Spline value, gradient, Laplacian
+Spline ratios for the NLPP
+Spline table upload
+Determinant LU inversion
+Delayed update (GEMM)
+52.8 s 60.7%
+21.7 s 25.0%
+6.2 s 7.2%
+4.6 s 5.3%
+1.5 s 1.7%
+GPU time by the QMCPACK component that issued it
+39.9 12.9
+12.9 8.8
+kernel execution data movement
+Figure 3: GPU time in the QMCPACK execution, attributed to
+the component that issued it and split into kernel execution
+and data movement. Two spline evaluation routines account
+for 86% of GPU time, and a third of all GPU time is </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>GPU Streams
+The summary profile describes the execution as a whole. To deter-
+mine whether the work is evenly spread across MPI ranks, CPU
+threads, and GPU streams, the agent compared performance met-
+rics across parallel profiles. For this analysis, it used the real-time
+database, because a thread that is blocked or waiting consumes
+no CPU time and would otherwise vanish from the comparison.
+Thread time is well balanced across the six MPI ranks, with a co-
+efficient of variation of 0.007%. GPU time is less balanced, with a
+coefficient of variation of 2.6% for total GPU operation time and
+14.8% for data movement, as shown in Figure 4 on the right.
+The imbalance is not in how long the threads are alive but in
+what they do while they are. The left panel of Figure 4 shows the
+difference. The main thread spends 72% of its time in MPI. OpenMP
+worker threads spend 89% of their time waiting at </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>from Traces
+The results so far came from performance profiles, which record
+how much time was spent in each code region but not when it
+was spent. To determine the latter, the agent reconstructed the
+execution timeline from the execution traces in the CPU-time data-
+base. Figure 6 shows the reconstructed timeline, in which the agent
+separated the six main threads from the 42 OpenMP worker threads.
+The reconstructed timeline confirms the phase boundaries the
+performance profiles implied and puts exact timestamps on them.
+The setup phase runs from 1.6 to 121.3 seconds, the simulation
+phase from 122.8 to 135.6 seconds, and the whole execution finishes
+in 135.7 seconds. Within the setup phase, the main threads spend
+77% of their time in MPI, while the OpenMP worker threads spend
+14% of their time spinning at an OpenMP barrier and record no
+samples after that. They record no samples because </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>that simulates the motion of atoms, molecules, and particles. The
+workload ran on 4,096 compute nodes with eight MPI ranks per
+node, one for each graphics compute die, for a total of 32,768 MPI
+ranks. We measured the workload by sampling on the real-time
+timer and intercepting the HIP runtime, so that both the CPU and
+the GPU costs of every MPI rank were recorded. The resulting
+performance database contains 3.5 TB of data, of which 3.0 TB are
+execution traces. As in our first case study, we asked the agent
+to apply the analysis methodology described in Section 3.1 to the
+LAMMPS workload. All figures in this section were generated by
+the agent.</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Stages
+Since the performance database is too large to read at once, the
+agent read it in stages, ordered from the smallest data to the largest,
+as the analysis methodology recommends. This way, each stage
+guides the analysis and decides what to read next. Table 1 lists each
+stage and the amount of data it returned.
+The first two stages are inexpensive, and the agent used them
+to establish the shape of the execution before examining any par-
+allel profiles or execution traces. Requesting metric descriptions
+returned all collected performance metrics, and requesting profile
+descriptions returned all parallel execution contexts: MPI ranks,
+CPU threads, and GPU streams. Requesting the calling context tree
+while pruning line statements and loops reduced the tree size from
+845,114 calling contexts to 262,930 function nodes, preserving the
+information the analysis needed. The agent then </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The summary profile shows where time is spent; the parallel profiles
+show how it is distributed across parallel execution contexts. The
+agent analyzed the distribution of MPI time, time waiting for the
+GPU, and GPU work across all 32,768 MPI ranks. Table 2 lists the
+per-rank distribution of compute work and waiting.
+The time spent in the Lennard-Jones (LJ) pair GPU kernel, which
+consumes the majority of GPU kernel execution time in the time-
+step loop, varies across MPI ranks by only 0.75%. Therefore, no
+MPI rank is slow because it was given more GPU work. In contrast,
+MPI time varies by 2.8%, time waiting for the GPU by 8.4%, and
+time spent in Kokkos::initialize by 27.7%. Figure 8 shows the
+correlation between different compute and waiting times. MPI time
+and time waiting for the GPU are almost perfectly anti-correlated
+(𝑟=− 0.96), and their sum varies across MPI ranks by only 0.56%: </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Traces
+To understand the time-varying behavior of the execution, the
+agent segmented the main-thread execution traces of the eight rep-
+resentative MPI ranks into time steps. Each time step was counted
+from an entry into initial_integrate, which LAMMPS executes
+exactly once per step. Segmentation produced 110,609 time steps
+over an 845.3-second loop, with neighbor lists rebuilt every 20 steps,
+as shown in Figure 9. The median step takes 3.04 ms, the mean step
+takes 7.64 ms, and the 99th-percentile step takes 32.5 ms. Position 0</blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 3 shows that a few time steps ran more than a hundred
+times longer than the median. Extracting every wait longer than
+0.3 seconds from the execution traces revealed 37 stalls on one
+0 16 31
+grid x
+0
+16
+31grid y
+z = 0
+0 16 31
+grid x
+z = 8
+0 16 31
+grid x
+z = 16
+0 16 31
+grid x
+z = 24
+0 30 60 ms
+milliseconds after the first MPI rank blocked
+each square is one MPI rank; 1,024 MPI ranks per panel; panels are four slices of the third coordinate
+Figure 10: How the 4.1-second stall spread through the ma-
+chine in the LAMMPS execution. One MPI rank per compute
+node is placed on LAMMPS&#x27;s32 × 32× 32process grid. Four
+slices of the third coordinate ( 𝑧= 0, 8, 16, 24) are shown, col-
+ored by when each MPI rank blocked relative to the first.
+traced MPI rank, and the same 37 stalls appeared on all eight traced
+MPI ranks. The agent discovered that these stalls are scattered
+irregularly through the </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>as
+shown in Figure 10. The stall is a wave. It begins in a small region of
+the process grid, around cells (0–2, 21–25, 16–18), and reaches the
+far side of the machine within 60 ms. Every MPI rank then waits
+the same4 .135± 0.007seconds, and entry and exit times correlate
+at 0.87, so MPI ranks are released in roughly the order in which
+they blocked.
+The agent ruled out the obvious explanations. The cause is not
+ordinary drift between MPI ranks: just before the stall, the MPI
+ranks were within 19.2 ms of one another, and then they blocked
+over a 60 ms window, on average 40.1 ms after starting their last
+step, in an order unrelated to their earlier positions. Nor is the cause
+one slow MPI rank: all selected MPI ranks spent the entire stall
+inside MPI, and the longest any of them spent outside MPI was
+48 ms, just after the stall ended. Nor is it a single stuck message:
+the first 16 MPI </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The case studies showed that an agent paired with thehpcanalysis
+framework and guided by our analysis methodology can drive the
+analysis of parallel applications in depth and detect critical per-
+formance features. However, they did not evaluate how much the
+interface and the guidance themselves contribute to the analysis.
+An agent does not needhpcanalysisto read a performance data-
+base: every HPCToolkit database ships with a specification of its
+format, and an agent can write its own readers from it. We therefore
+compared three configurations of the same agent:
+• No interface and no guidance.The agent was given only
+the performance database. It read the format specification
+shipped inside it and wrote its own readers.
+• Interface without guidance.The agent was given the
+performance database and the hpcanalysis framework,
+but no guidance about the analysis methodology described
+in </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Section 3.1.
+• Interface with guidance.The agent was given the per-
+formance database, the hpcanalysis framework, and the
+guidance about the analysis methodology described in Sec-
+tion 3.1; this is the configuration we used for the case stud-
+ies.
+With each configuration, we analyzed the QMCPACK execution
+on Aurora and the LAMMPS execution on Frontier, performing four
+analysis runs per configuration on each execution. Each analysis
+run was a fresh session of the same Claude Opus 5 model, in its
+own working directory and with no memory of the other sessions.
+Each analysis run received a single prompt asking the agent to
+examine the performance database and report key findings. Every
+configuration recovered the parallel topology, the total CPU time,
+the wall-clock time reconstructed from the execution traces, the
+share of time in each execution phase, and the dominant code
+regions. For </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To test whether the benefit carries over to other executions, we
+analyzed seven performance databases of six additional applications:
+a GEM [20] execution across 8 MPI ranks on one compute node
+with GPU offload on Frontier; a GAMESS [12] execution across 40
+MPI ranks on five compute nodes with load imbalance on Frontier;
+and CNS-libParanumal [19], AMR-Wind [36], CosmicTagger [1],
+and OpenMC [ 53] executions, each on one compute node with
+four NVIDIA A100 GPUs on Polaris. For CNS-libParanumal, we
+collected two performance databases; the second one was measured
+with GPU instruction sampling instead of GPU activity timing. We
+compared two configurations: the agent alone, which wrote its
+own readers and worked on raw performance data, and the agent
+with the interface and the guidance. We ran four repetitions of each
+configuration on each performance database, each in a fresh session
+of the </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>same model with no memory of the others, and with the same
+prompt asking about the overall performance of the execution.
+Before running any configuration, we examined each perfor-
+mance database and prepared a checklist of its performance features,
+including the collected performance metrics, the parallel topology,
+the critical code regions, the major bottlenecks, the distribution
+across MPI ranks, CPU threads, and GPU streams, load imbalances,
+time-varying behavior within and across execution traces, the root
+of the calling context tree that holds the main function and the
+execution time under that root, and the performance profiles that
+collected no samples. Across the seven performance databases, the
+checklists contain 75 items. For each performance database, we also
+prepared three error items, 21 in total, that describe common anal-
+ysis mistakes, such as reporting per-thread real </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Agentic Performance Analysis of Heterogeneous
+and Large-Scale Parallel Applications
+Table 5: What each agent configuration established about
+seven performance databases of six additional applications.
+Recovered: checklist items reported; Wrong: wrong asser-
+tions made. A: agent alone; B: agent with the interface and
+the guidance.
+Recovered Wrong
+Performance database Items A B A B
+GEM, 8 MPI ranks on 1 compute node 9 7 9 0 0
+GAMESS, 40 MPI ranks on 5 compute nodes 11 9 11 0 0
+CNS-libParanumal 11 7 9 1 0
+CNS-libParanumal, GPU instruction sampling 12 8 9 1 1
+AMR-Wind 11 9 11 0 0
+CosmicTagger 12 8 9 1 1
+OpenMC 9 7 8 1 0
+All seven performance databases 75 55 66 4 2
+reporting the exclusive cost of GPU kernel execution as stored in
+the performance database instead of deriving it. A configuration is
+credited with an item when most of its four runs report it.
+Table 5 shows the results. The agent </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>alone recovered 55 of the
+75 items, while the agent with the interface and the guidance recov-
+ered 66. The agent alone also made four wrong assertions, while
+the agent with the interface and the guidance made two. Five of
+the items that only the configuration with the interface and the
+guidance recovered concern the shape of the calling context tree.
+For performance databases with more than one root, this configu-
+ration correctly stated what each root holds, while the agent alone
+did not do so for any such database. The difference was most pro-
+nounced for the GAMESS execution, whose performance database
+has three roots, including a thread pool waiting at barriers and the
+application&#x27;s own work: the agent alone reported a single CPU time
+summed across all roots and did not recover the execution time
+under the main function.
+The second difference is consistency. The agent alone </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>could
+detect critical performance features such as critical code regions,
+major bottlenecks, load imbalances, and empty performance pro-
+files, but not always in the majority of its analysis runs, which is
+what earns credit. The configuration with the interface and the
+guidance detected these features in every analysis run. Given a
+single prompt about the overall performance, an agent that uses
+the hpcanalysis framework and follows our analysis methodol-
+ogy therefore detects performance features more consistently and
+accurately. This configuration recovered 66 items from that single
+prompt alone; the remaining items could likely be recovered by
+directing the agent at specific performance features.</blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>In this paper, we presented an agentic workflow for analyzing
+the performance of heterogeneous and large-scale parallel applica-
+tions with the hpcanalysis framework. We defined an application-
+agnostic analysis methodology that proceeds from the structure of
+the measurement to the performance profiles and execution traces,
+and we instructed the agent how to apply it when analyzing ap-
+plications with hpcanalysis, reading only the slices of data that
+each analysis step requires.
+Using this agentic workflow, we analyzed two executions in
+depth. For a hybrid CPU–GPU execution of QMCPACK on Aurora,
+the agent examined major bottlenecks, execution phases, GPU uti-
+lization, data movement, and load balance across MPI ranks, CPU
+threads, and GPU streams, and reconstructed the execution&#x27;s time-
+varying behavior from execution traces. Among other findings, it
+discovered that the GPUs were busy </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>only 10.7% of the time and
+that the OpenMP worker threads spent most of their time waiting
+for the main thread of each MPI rank, which did the actual work.
+For an execution of LAMMPS on Frontier across 32,768 MPI ranks,
+which produced 3.5 TB of performance data, the agent read the
+database in stages and discovered that the waiting across MPI ranks
+reflects coupling rather than load imbalance, with MPI time and
+time waiting for the GPU anti-correlated at−0.96; that nearly half
+of the time-step loop time is the excess of slow steps over their
+typical length; and that machine-wide stalls can begin in a small
+region of the process grid and spread across the whole machine
+within 60 ms.
+Finally, we compared an agent that works on raw performance
+data with an agent that uses the hpcanalysis framework and our
+analysis methodology. On seven performance databases of six ad-
+ditional parallel </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>applications, the agent with the interface and the
+guidance recovered 66 of 75 checklist items, against 55 for the agent
+alone, and made two wrong assertions instead of four. These re-
+sults show that an interface that encodes how performance data
+was measured, together with a detailed methodology for analyz-
+ing it, makes agent-driven performance analysis more accurate
+and more consistent, and practical at the scale of today&#x27;s largest
+supercomputers.
+Use of Generative AI
+All figures in the case studies were generated by Claude Code, as
+stated in the paper. The text was written by the authors, who also
+used Claude Code for light editing and polishing, such as correcting
+grammar and reorganizing text.</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -69,20 +502,20 @@
             <p class="section-kicker">Structured research card</p>
             <dl class="detail-metadata structured-card-fields">
             <div>
-              <dt>Research relevance</dt>
-              <dd>Review candidate</dd>
-              <dd class="structured-provenance">Confidence: low · Provenance: rule</dd>
+              <dt>Research categories</dt>
+              <dd>Agentic AI</dd>
+              <dd class="structured-provenance">Provenance: topic classifier</dd>
             </div>
 
             <div>
-              <dt>Relation to agentic memory</dt>
-              <dd>Agentic-AI connection exists, but memory focus is weak or indirect</dd>
-              <dd class="structured-provenance">Confidence: low · Provenance: rule</dd>
+              <dt>Research relevance</dt>
+              <dd>Research topics: Agentic AI</dd>
+              <dd class="structured-provenance">Confidence: medium · Provenance: rule</dd>
             </div>
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>
@@ -90,15 +523,15 @@
           <section class="detail-panel">
             <p class="section-kicker">Review metadata</p>
             <ul>
-              <li>Decision: Possible match</li>
-              <li>Internal screening score: 45/100</li>
-              <li>Screening category: Memory architecture or policy</li>
-              <li>Tags: untagged</li>
+              <li>Decision: Highly relevant</li>
+              <li>Internal screening score: 99/100</li>
+              <li>Screening category: Agentic AI</li>
+              <li>Tags: Agentic AI</li>
             </ul>
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Provenance</p>
-            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-12-23</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: deterministic screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-24 05:47:31</li><li>Last seen by Paper Scout: 2026-12-24 05:47:31</li></ul>
+            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-12-24</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-24 05:47:31</li><li>Last seen by Paper Scout: 2026-12-26 05:40:48</li></ul>
             <ul><li>arXiv: 2612.38436</li><li>arXiv IDs: 2612.38436</li></ul>
           </section>
           <section class="detail-panel">
@@ -106,7 +539,7 @@
             <p><a href="agentic-performance-analysis-of-heterogeneous-and-large-scale-parallel-applications-94394678.json">Download paper JSON</a></p>
             <details class="paper-more">
               <summary>Citation text</summary>
-              <p>Agentic Performance Analysis of Heterogeneous and Large-Scale Parallel Applications. Dragana Grbic. 2026-12-23. https://arxiv.org/abs/2612.38436v1</p>
+              <p>Agentic Performance Analysis of Heterogeneous and Large-Scale Parallel Applications. Dragana Grbic. 2026-12-23. https://arxiv.org/abs/2612.38436v2</p>
             </details>
           </section>
         </section>

@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>ActView: Policy-Controlled Evidence Exposure for Knowledge Graph Agents</h1>
           <p class="hero-copy">Yifeng Chen</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,474 @@
             <p>Knowledge-graph agents often retrieve more relations or entities than can fit in the model prompt. Most systems expose only a fixed subset of the retrieved information and discard the rest. This can hide evidence needed for the next reasoning step and can produce incorrect computations when a displayed preview is tr...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The manuscript presents a clearly motivated, well-formulated architecture for KG agents with rigorous empirical validation and controlled baseline comparisons.</p>
+      <p>The authors explicitly note dependency on benchmark executable queries for supervision compilation, deterministic KG backend replaying capabilities, and the need for relation catalog construction on new schemas.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-26T06:08:16.656343+00:00.</p>
+        <p>Coverage: 37160 of 37160 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Knowledge-graph agents often retrieve more relations or en-
+tities than can fit in the model prompt. Most systems expose
+only a fixed subset of the retrieved information and discard
+the rest. This can hide evidence needed for the next reason-
+ing step and can produce incorrect computations when a dis-
+played preview is treated as the complete result. We call this
+mismatch between what the model sees and what the back-
+endstorestheobservation–executiongap.ActViewaddresses
+this gap by separating evidence exploration from graph exe-
+cution. The model progressively explores a structured view
+of the available relations, while the backend always applies
+selected operations to complete intermediate results. We also
+transform benchmark programs into training interactions that
+includetherequiredexplorationstepsandverifythatthesein-
+teractions can be executed correctly on the knowledge </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>graph.
+Across fixed 1,000-question evaluations, ActView achieves
+exact-match scores of 87.5 on CWQ, 92.2 on WebQSP, 91.3
+on GrailQA, and 90.0 on KQA Pro. Compared with matched
+fixed-view baselines, ActView improves by 13.1 points on
+CWQ and 17.5 points on KQA Pro. Across all four bench-
+marks, it converts 98.2–99.8% of source programs into valid
+training interactions. Its advantage grows as backend results
+become larger, while total token usage decreases.
+Project repository— https://github.com/esen113/ActView</blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Tool-augmented language models answer knowledge-
+intensive questions by retrieving external evidence and se-
+lecting executable actions. Knowledge graphs are attractive
+backends because their typed entities and relations support
+deterministic, auditable multi-step operations. A common
+KGagentrepeatedlyretrievescandidaterelationsorentities,
+places a bounded representation of the result in the prompt,
+and asks the language model to select the next graph opera-
+tion(Sunetal.2024;Luoetal.2024;Chenetal.2024;Jiang
+et al. 2025; Chen et al. 2026).
+Whenaretrievalresultexceedstheavailablecontext,exist-
+ing systems typically expose a fixed relation list and a small
+preview of the retrieved entities. Thisfixed viewis selected
+before the model knows which evidence its next decision
+Copyright©2027, Association for the Advancement of Artificial
+Intelligence (www.aaai.org). All rights </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>reserved.
+willrequire.Itcanthereforefailintwoways.First,arelation
+neededforthenextactionmayexistinthebackendbutbeab-
+sentfromtheprompt.Second,ifthedisplayedentitypreview
+islatertreatedasthecompleteinputtoagraphoperation,the
+system computes over only part of the retrieved result. We
+callthismismatchbetweenboundedmodel-visibleevidence
+and complete backend state theobservation–execution gap.
+ActView addresses this gap by separating what the model
+inspects from what the backend computes. Relations avail-
+able from a backend result are organized into a reusable hi-
+erarchy, and the model progressively opens only the branch
+relevant to its next decision. Once a concrete relation be-
+comes visible, the backend executes the selected operation
+overthecompletestoredresult.Everynewlyproducedresult
+is exposed through the same interface, allowing multi-step
+reasoning without serializing all </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>intermediate entities.
+This interaction interface also changes how training su-
+pervision must be constructed. Benchmark datasets provide
+executable programs that specify which graph operations
+produce an answer, but they do not specify the observation
+stepsneededtomakeeachoperationavailabletoabounded-
+view agent (Talmor and Berant 2018; Yih et al. 2016; Gu
+et al. 2021; Jiang et al. 2025; Chen et al. 2026). Building
+on prior program-to-plan compilation, our compiler inserts
+the requiredExpandactions before each graph operation.
+It then retains a trajectory only when every target action is
+supported by the prompt available at that step and the full
+trajectory re-executes correctly on the KG.
+The online interface requires a stable organization of re-
+lations, rather than a particular KG naming convention. The
+CWQ, WebQSP, and GrailQA experiments use Freebase,
+whose structured relation </blockquote></details></li><li><strong>Contribution clarity — pages 1–2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>identifiers provide a deterministic
+way to construct the hierarchy. To test whether ActView de-
+pendsonthisconvention,weadditionallyevaluateKQAPro,
+a benchmark over a Wikidata-derived knowledge base (Cao
+et al. 2022). For KQA Pro, a fixed LLM constructs the rela-
+tionhierarchyoncefromrelationlabels,afterwhichthemap-
+ping remains unchanged throughout compilation, training,
+andinference.Onmatcheddevelopmentquestions,ActView
+improves exact match from 72.5 to 90.0, providing evidence
+that the interface remains effective across KG schemas and
+hierarchy-construction methods.
+Our contributions are:
+•Policy-controlled KG interaction.We formulate the
+arXiv:2612.33402v1  [cs.AI]  20 Dec 2026
+observation–execution gap between bounded model-
+visible evidence and complete backend state, and intro-
+duce ActView, which progressively exposes relation ev-
+idence while preserving exact execution over </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>complete
+intermediate results.
+•Active-view supervision.We extend program-to-plan
+compilation with the observation actions required by
+the ActView interface. The resulting trajectories are re-
+tainedonlywhentheirtargetactionsaresupportedbythe
+decision-time prompts and their execution can be repro-
+duced on the KG.
+•Cross-KG validation.We conduct controlled exper-
+iments across four benchmarks and two catalog-
+construction regimes: deterministic Freebase hierarchies
+and an independently induced KQA Pro hierarchy.
+ActViewimprovesmatchedfixed-viewvariants,converts
+more than 98% of executable programs into valid train-
+inginteractions,andprovideslargergainsasbackendstate
+grows while reducing cumulative token usage.
+Task Setup and the Observation–Execution
+Gap
+Bounded-View KG Interaction
+LetG= (E,R,F)be a knowledge graph, whereEis the
+set of entities,Ris the set of directed relation types, </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>view
+decision-sufficientwhen it contains every symbolic argu-
+ment required by the next action. Here, symbolic arguments
+include state identifiers, relations, classes, and attributes ex-
+plicitly written in an action. Under this decision-time visi-
+bility requirement, if a required relation is absent from the
+prompt, the agent cannot issue a grounded execution action
+until its observation has been updated. ActView performs
+this evidence-acquisition step explicitly throughExpand.
+ActView: Progressive Relation Views with
+Exact Execution
+System Overview
+ActView answers a question through an iterativeExpand–
+Execute–Finishloop. At each step, the backend maintains
+one or more complete resultsSi. The prompt shows a short
+state identifier, a summary of each result, and the relation
+categories currently available from it.
+The model can take three types of actions.Expandopens
+one visible </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>relation category without traversing the KG. An
+execution action applies a visible relation or set operation to
+thecompletebackendresultandregistersitsoutputasanew
+result.Finishreturns the answer. The model decides which
+evidence to inspect and which operation to invoke; the KG
+engine performs the complete set computation required by
+that operation.
+Thisdecompositionisdeliberate.Afixed-viewagentmust
+make a single high-branching choice from the relations se-
+lected in advance, whereas ActView replaces that choice
+with a sequence of smaller decisions, each supported by the
+relation evidence currently shown to the model.
+Anexecutionactioncreatesanewresult,andthesameloop
+then repeats. Because every entity-valued output re-enters
+the same interface, multi-step reasoning does not require a
+different interaction protocol for singleton entities and large
+intermediate sets. The model refers to </blockquote></details></li><li><strong>Contribution clarity — pages 2–3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the result through its
+state identifier rather than serializing or reproducing all of
+its members. We call the categories and concrete relations
+currently shown in the prompt thevisible frontier.
+Thus,Expandcontrols what relation evidence enters the
+prompt, while execution controls what the backend com-
+putes. Figure 1 illustrates one iteration of this loop.
+Relation Catalog and Result-Specific Trees
+Arelation catalog, denoted byC, is a global, fixed mapping
+from every KG relation to a category path. For a particular
+backend resultS i, the backend first collects its complete
+outgoing or incoming relation inventory:
+Rd(Si) = Unique
+(︄ ⋃︂
+e∈Si
+Reld(e)
+)︄
+,(1)
+Figure 1: A real CWQ case study of progressive relation-tree expansion and exact execution. Retrieving regions containing
+Littleton produces a backend resultS1 with five candidate regions, while the trajectory encounters up to 442 </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>backend relations.
+The target predicate is present in the backend graph but absent from the prompt beforeExpandopens theLocationbranch
+of the fixed relation catalog. The model then selectsco2_emissions_commercial; exact execution, value filtering, and
+traceable reverse traversal identifyJefferson County. The Freebase relation catalog used in this experiment is constructed once
+and is independent of the question and gold query; non-semantic formatting retries are omitted.
+Here,d∈ {out,in}andRel d(e)⊆ Ris the set of rela-
+tion types incident to entityein directiond. Projecting this
+inventory onto the global catalog produces a result-specific
+relation tree:
+Td(Si) = Project
+(︁
+Rd(Si),C
+)︁
+.(2)
+Project(I,C)prunestheglobalcatalogtothecategorypaths
+whose leaf relations belong to inventoryI. The visible fron-
+tier defined above is the part ofTd(Si)currently shown to
+the model.
+Freebase </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>represents knowledge through typed entities
+and relations (Bollacker et al. 2008). In our Freebase
+dump, we constructC FB by deterministically parsing dot-
+separated relation identifiers into category paths. For exam-
+ple,people.person.place_of_birthmapstoPeo-
+ple→Person→Place of Birth.Eachrelationisassigned
+to one fixed path. Oversized categories are recursively di-
+vided or paginated; we use a leaf budget of eight relations
+and a maximum depth of four.
+ActView is agnostic to catalog source but requires the
+mapping to remain fixed across compilation, training, and
+inference. For KQA Pro, a fixed LLM assigns each global
+relationlabeltoonecategorypathonceoffline;theresulting
+mapping is frozen before trajectory compilation.
+The tree is only an index over the underlying KG. It re-
+placesonebroadrelation-selectiondecisionwithasequence
+of smaller, coarse-to-fine choices.
+Progressive Relation </blockquote></details></li><li><strong>Contribution clarity — pages 3–4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Expansion
+Given a visible categoryc, the model may invoke
+Expand(Si, c, d)(3)
+to reveal the next level of that category for resultSi and
+directiond. The updated frontier may contain finer subcate-
+goriesoraboundedblockofconcreterelations.Ifthebranch
+remains large, it may be expanded again.
+Expandchanges only the relation information shown in
+the next prompt. It does not traverse the KG, modifySi, or
+produceanewentityresult.Aconcreterelationmaybeused
+by an execution action only after it appears in the visible
+frontier.
+Exact Execution over Complete Results
+Once relationris visible, the backend computes
+Sj = HopG(Si, r, d).(4)
+Algorithm 1Program-to-interaction compilation
+Require:questionq, executable queryp, KGG
+1:normalizep; initialize source results and trajectory
+2:foreach operatoruin execution orderdo
+3:resolve backend resultS i
+4:get required relationrand directiond
+5:forhiddenconr&#x27;s </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>catalog pathdo
+6:applyExpand(S i, c, d)
+7:end for
+8:execute the graph operation over completeS i
+9:register entity-valued outputs as backend results
+10:end for
+11:emitFinish; certify and retain the trajectory
+over the complete resultSi. The resulting entity set is regis-
+teredunderafreshstateidentifierj.Thepromptmaydisplay
+a small preview to help the model understand the result, but
+that preview is never used as an operator input. The same
+rule applies to filtering, intersection, difference, ordering,
+and aggregation.
+Progressiveexpansiondetermineswhichrelationevidence
+the model sees; exact execution preserves the semantics of
+the graph computation. Internally, a result may be stored
+explicitly or as a replayable expression so that later actions
+can be verified.
+TrainingActView
+Program-to-Interaction Compilation
+This is not a direct linearization of the executable query
+(Jiang et al. </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>2025; Chen et al. 2026): the compiler must
+alsosynthesizetheobservationactionsthatmakeeachgraph
+operator legal from the agent&#x27;s current prompt.
+Benchmark executable queries (Talmor and Berant 2018;
+Yih et al. 2016; Gu et al. 2021) specify which graph oper-
+ations produce the answer, but they assume a global view
+of the KG. They do not specify how a bounded-view agent
+makes each required relation visible.
+For every required relation, our compiler follows its fixed
+catalog path, inserts the missingExpandactions, and emits
+the graph operation only after the relation is visible. Each
+entity-valuedoutputisregisteredasanewbackendresultfor
+subsequent steps.
+Trajectorycertification.FollowingGraphExplorer&#x27;sVis-
+ibility Check (Chen et al. 2026), every state identifier, rela-
+tion,class,orattributeexplicitlyreferencedbyatargetaction
+must appear in the decision-time prompt. A trajectory fails
+if </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>this condition is violated at any step. After active-view
+augmentation, we also replay the trajectory against the KG:
+every non-initial state identifier must be produced by an ear-
+lieraction,everyoperationmustexecutesuccessfully,andthe
+final result must match the original executable query. Only
+trajectories satisfying both conditions are retained.
+ActView therefore uses the same decision-time visibility
+criterion as Graph Explorer; its higher pass rate comes from
+constructing the required view throughExpand, rather than
+relaxing the certification standard.
+Policy Learning and Inference
+LetD cert be the set of retained certified trajectories. For a
+trajectoryτ∈ D cert,a t is its target action at stept,v≤t is
+the model-visible interaction context up to that step, andπθ
+is the action policy. We optimize
+L(θ) =−
+∑︂
+τ∈D cert
+∑︂
+t
+logπ θ(at |q, </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>v≤t).(5)
+Atinference,themodelreceivesonlythequestion,initialized
+sourceresults,thevisiblefrontier,anditsinteractionhistory.
+The compiler and gold executable query are absent.</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Benchmarks and models.Following Graph Explorer
+(Chen et al. 2026), we evaluate all in-house methods on
+thesamefixed1,000-questionsubsetssampledwithseed42.
+This preserves question-level comparability with the prior
+system.Allin-housemethodsuseexactlythesameexamples,
+answernormalization,andevaluator.CWQcontainscomplex
+compositionalquestions(TalmorandBerant2018);WebQSP
+providesFreebasesemanticparsesforquestionsderivedfrom
+WebQuestions(Yihetal.2016);andGrailQAevaluatesi.i.d.,
+compositional,andzero-shotgeneralization(Guetal.2021).
+KQAProcontains117,970questionspairedwithexecutable
+KoPLprogramsandSPARQLqueriesoveradenseWikidata-
+derived KB (Cao et al. 2022). For controlled evaluation, we
+sample 1,000 questions uniformly from its official develop-
+mentsplitusingseed42andusethesamequestionIDsforthe
+fixed-viewandActViewsettings.FollowingpriorKGagents,</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Setting Method CWQ WebQSP GrailQA
+LLM-only
+IO Prompt (Brown et al. 2020) 37.6 63.3 29.4
+CoT (Wei et al. 2022) 38.8 62.2 28.1
+SC (Wang et al. 2023b) 45.4 61.1 29.6
+Fine-tuned
+KG-augmented LLMs
+UniKGQA (Jiang et al. 2023b) 51.2 79.1 –
+TIARA (Shu et al. 2022) – 75.2 73.0
+RE-KBQA (Cao et al. 2023) 50.3 74.6 –
+DecAF (Yu et al. 2023) 70.4 82.1 68.4
+RoG (Luo et al. 2024) 62.6 85.7 –
+Prompting KG-augmented
+LLMs (GPT-3.5/others)
+KD-CoT (Wang et al. 2023a) 50.5 73.7 –
+KB-BINDER (Li et al. 2023) – 74.4 50.6
+StructGPT (Jiang et al. 2023a) 54.3 72.6 –
+ToG (Sun et al. 2024) 57.1 76.2 68.7
+Plan-on-Graph (Chen et al. 2024) 63.2 82.0 76.5
+Prompting KG-augmented
+LLMs (GPT-4)
+Interactive-KBQA (Xiong, Bao, and Zhao 2024) 59.2 72.5 –
+ToG (Sun et al. 2024) 67.6 82.6 81.4
+Plan-on-Graph (Chen et al. 2024) 75.0 87.3 84.7
+Qwen3-8B methods
+(same subset/evaluator)
+ToG (Sun et al. 2024) 38.6 65.2 –
+Plan-on-Graph </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(Chen et al. 2024) 56.8 66.8 –
+Qwen3-8B (Yang et al. 2025) 39.2 63.1 71.4
+Graph Explorer (BE) (Chen et al. 2026) 78.4 86.1 –
+ActView (Ours; FT) 87.5 92.2 91.3
+Table 1: Exact-match Hits@1 (%). The first four blocks follow Plan-on-Graph (Chen et al. 2024). Qwen3-8B CWQ/WebQSP
+baselines are reproductions from Graph Explorer (Chen et al. 2026); GrailQA Qwen3-8B is evaluated in house. The final block
+shares fixed subsets and evaluators. BE denotes best effort.
+Method Score
+BART-SPARQL (Cao et al. 2022) 89.68
+KG-Agent (Jiang et al. 2025) 92.15
+Fixed View 72.5
+ActView (Ours) 90.0
+Table 2: KQA Pro exact-match accuracy (%).
+all controlled methods are initialized with the benchmark-
+provided topic entities linked to each question (Chen et al.
+2026). We fine-tune Qwen3-8B (Yang et al. 2025) using a
+parameter-efficient rank-96 LoRA adapter (Hu et al. </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>2022)
+ontheautomaticallycompiledtrajectories.ForKQAPro,we
+randomly sample 10,000 questions from its official training
+split of 94,376 examples. For GrailQA, the initial entity and
+classanchorsaretakenfromthebenchmark-annotatedgraph
+query. We report this result as a schema-oracle setting; after
+initialization, the model uses the same ActView interface as
+on the other benchmarks.
+Metrics.Following Plan-on-Graph (Chen et al. 2024),
+we report exact-match Hits@1 on CWQ, WebQSP, and
+GrailQA. For KQA Pro, we follow prior work and re-
+port exact-match accuracy. Our Qwen3-8B methods use the
+same answer normalization and evaluator; invalid, unfin-
+ished,halted,orskippedtrajectoriesarecountedasincorrect.
+Comparison Methods
+Table 1 compares four method families on the Free-
+base benchmarks: LLM-only prompting, fine-tuned KG-
+augmented models, prompting-based KG agents, </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>and
+Qwen3-8Bsystems.Thefirstfourblockscoverrepresentative
+published systems, while the final block provides a focused
+Qwen3-8Bcomparison.Thefinalblocksharesfixedquestion
+subsets,answernormalization,andevaluator.Thepublished
+GraphExplorerbest-effortresultisincludedasasame-subset
+reference;Table3providestheprotocol-matchedsystemab-
+lation. For GrailQA, both methods use the schema-oracle
+initialization described above.
+Table 2 extends the comparison to KQA Pro with BART-
+SPARQL, KG-Agent, Fixed View, and ActView.
+Overall Performance
+Within the matched Qwen3-8B block, Table 1 shows that
+ActView obtains 87.5 Hits@1 on CWQ, 92.2 on WebQSP,
+and 91.3 on GrailQA. Relative to Graph Explorer (BE), it
+improves from 78.4 to 87.5 on CWQ and from 86.1 to 92.2
+on WebQSP, gains of 9.1 and 6.1 points. The gains over
+the matched Plan-on-Graph results are 30.7 and 25.4 points,
+while those over ToG are 48.9 </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>and 27.0 points. Compared
+with untuned Qwen3-8B, the complete ActView system im-
+proves by 48.3 points on CWQ, 29.1 on WebQSP, and 19.9
+on GrailQA, where the score increases from 71.4 to 91.3.
+The cross-paper rows provide a complementary compar-
+ison. ActView is numerically above the strongest published
+value shown in each column—75.0 on CWQ, 87.3 on We-
+bQSP, and 84.7 on GrailQA—by 12.5, 4.9, and 6.6 points,</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Setting View Interface Hits@1
+ActView w/o active view Non-expandable 74.4
+ActView ProgressiveExpand87.5
+Table 3: Active-view interface ablation on CWQ. Removing
+the active view reverts both inference-time relation expo-
+sure and trajectory compilation to a fixed, non-expandable
+interface. The comparison therefore evaluates the coupled
+ActView system rather thanExpandin isolation. This cou-
+pledablationisdistinctfromtheGraphExplorer(BE)system
+reported in Table 1.
+respectively.The91.3GrailQAresultshouldadditionallybe
+interpreted under its schema-oracle initialization.
+On KQA Pro, Table 2 shows a 17.5-point controlled im-
+provementfrom72.5withFixedViewto90.0withActView
+on identical random-1K development questions. ActView
+also exceeds BART-SPARQL at 89.68 and is within 2.15
+points of KG-Agent at 92.15. Together with the controlled
+gain, these results support portability to the frozen </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>ef-
+fect.Wenexttestthetraining-sideconsequence:whetherex-
+ecutable benchmark programs yield valid supervision under
+bounded observations.
+On CWQ and WebQSP, both compilers use the same
+sourceprogramsandcertificationcriteria.Thefixedviewre-
+jects a trajectory when a required symbol is absent from the
+serializedprompt,whereasActViewfirstinsertsthemissing
+Expandactions.Table4reportstheresultingcertifiedyield.
+LetN source be the number of source questions with
+benchmark-provided executable queries, and letNVC∩Exec
+be the number for which compilation produces a trajectory
+that passes both the Visibility Check and execution replay.
+CertYield = NVC∩Exec
+Nsource
+.(6)
+ActView certifies more than 98% of source programs
+across all four benchmarks, including 99.8% under the in-
+dependently induced KQA Pro catalog. This shows that the
+Compiler CWQ WQSP GQA KQA Pro
+Graph Explorer 74.40 84.60 – </blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>separately.
+To measure retrieval load independently of either model,
+we deterministically replay each benchmark-provided gold
+executable query. At every step, before relation grouping,
+member sampling, or prompt serialization, we record the
+complete candidate relation setRgoldt (q)and the complete
+intermediate entity setSgoldt (q). We define
+R(q) = max
+t
+|Rgoldt (q)|, N(q) = max t |Sgoldt (q)|.
+(7)
+The workload subset contains questions whose gold query
+can be replayed with complete structured logs. Thus,R(q)
+andN(q)measure the size of the backend state along the
+gold reasoning path rather than the amount of information
+showntoeithermodel.Table5reportsperformanceonnested
+high-load slices defined by these two quantities.
+Figure 2: Hits@1 at different context lengths. ActView sur-
+passes the fixed-view baseline from 8K onward and ap-
+proaches saturation by </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>decrease by 43.2% and
+45.1%,reducingcumulativetokensperquestionby5.1%and
+14.1%, respectively. Progressive expansion therefore trades
+one broad, context-heavy decision for more short, targeted
+decisions without increasing cumulative token usage. This
+analysis does not measure wall-clock latency.</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>ActViewcurrently assumes access to benchmark-provided
+executable queries, such as SPARQL, from which we syn-
+thesize interaction trajectories for supervised fine-tuning, as
+CWQ slice Size Fixed ActView∆
+Rel. 20% (R≥214) 20.0 69.4 91.3 +21.9
+Rel. 10% (R≥261) 10.1 63.6 91.9 +28.3
+Rel. 5% (R≥303) 5.0 61.2 95.9 +34.7
+Node 20% (N≥23) 20.3 46.7 90.5 +43.7
+Node 10% (N≥65) 10.0 30.6 85.7 +55.1
+Node 5% (N≥191) 5.0 6.1 89.8+83.7
+WebQSP slice Size Fixed ActView∆
+Rel. 20% (R≥148) 20.3 88.0 97.6 +9.6
+Rel. 10% (R≥215) 9.9 86.9 96.7 +9.8
+Rel. 5% (R≥260) 4.9 83.3 96.7 +13.3
+Node 20% (N≥14) 20.0 59.3 94.3 +35.0
+Node 10% (N≥44) 9.9 37.7 91.8 +54.1
+Node 5% (N≥122) 5.0 25.8 83.9+58.1
+Table 5: Hits@1 on nested slices of increasing backend re-
+trievalload.Sizeisthepercentageofthecorrespondinggold-
+query workload subset.R(q)stresses decision-time relation
+selection, whereasN(q)stresses preservation of </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +540,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>
@@ -98,7 +556,7 @@
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Provenance</p>
-            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-12-20</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-25 05:44:02</li><li>Last seen by Paper Scout: 2026-12-25 05:44:02</li></ul>
+            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-12-20</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-25 05:44:02</li><li>Last seen by Paper Scout: 2026-12-26 05:42:24</li></ul>
             <ul><li>arXiv: 2612.33402</li><li>arXiv IDs: 2612.33402</li></ul>
           </section>
           <section class="detail-panel">

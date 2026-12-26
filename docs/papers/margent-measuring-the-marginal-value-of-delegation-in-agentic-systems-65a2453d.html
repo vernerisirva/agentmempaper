@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>MARGENT: Measuring the Marginal Value of Delegation in Agentic Systems</h1>
           <p class="hero-copy">Yuning Yang, Jingxuan Li, Yizhou Zhao, Linfan Zhang, Longhao Jin, Manling Li, Han Liu, Ying Nian Wu</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,268 @@
             <p>Agentic systems increasingly rely on specialized agents to improve reasoning, but each additional interaction consumes computation and may leave an answer unchanged or even corrupt a correct one. Existing systems often follow fixed interaction patterns or select calls using query features and model confidence. These...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The manuscript presents a sound, well-controlled experimental formulation addressing multi-agent delegation redundancy, backed by rigorous ablations, matched-budget replay controls, and transparent reporting of mixed outcomes in recursive training.</p>
+      <p>The authors clearly acknowledge constraints, including testing exclusively on multiple-choice formats with a single model family, keeping sub-agents frozen, and leaving latency and offline computational costs unmeasured.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-26T06:02:51.679794+00:00.</p>
+        <p>Coverage: 70189 of 70189 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Agentic systems increasingly rely on specialized agents to improve reasoning,
+but each additional interaction consumes computation and may leave an answer
+unchanged or even corrupt a correct one. Existing systems often follow fixed
+interaction patterns or select calls using query features and model confidence.
+These signals do not directly establish whether another agent can improve the
+candidate answer already under consideration. This raises a fundamental question:
+When is additional intelligence worth it?We introduce MARGENT, a trainable
+framework for a manager that must either commit to its current answer or delegate
+to a sub-agent. By comparing commitment and delegation from the same manager-
+generated state, MARGENT measures the marginal value of a call and distills
+shortest successful branches into supervision for useful delegation and timely
+stopping. Re-collecting these </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>worth it?
+We study this question through a manager that either commits to its current candidate or delegates
+to a sub-agent, revises the candidate, and decides again. We introduce MARGENT to measure
+delegation value by comparing commitment and delegation branches from the same question, history,
+and candidate (Figure 1). Their correctness reveals whether a call repairs, preserves, or damages
+the answer. Gold labels score branches during collection and are never available to the deployed
+manager.
+Turning these measurements into supervision requires distinguishing useful calls from unnecessary
+ones. Terminal correctness alone cannot do so when both commitment and delegation succeed.
+MARGENT selects a shortest successful path: a correct candidate supplies a direct-commit target;
+an incorrect candidate supplies a shortest measured rescue when one exists. Only the manager is
+fine-tuned, </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>For a question x, let the state at turn t be st = (x, ht,ˆyt, Ut), containing the interaction history ht,
+the manager&#x27;s current candidate answer ˆyt, and the set Ut of sub-agents already used. The manager
+policyπ θ chooses
+ut ∈ U(st) ={commit} ∪ {delegate(a) :a∈ A \Ut},(1)
+where A is the set of available sub-agents. A commitment terminates the trajectory and submits ˆyt as
+the final answer. A delegation adds the selected sub-agent&#x27;s output to ht, after which the manager
+revises its candidate answer and chooses again.
+The interface permits any finite collection of sub-agents. In our experimental instantiation, A=
+{EXTRACTOR,REASONER,VERIFIER} . The Extractor identifies decision-relevant facts and their
+polarity, the Reasoner decomposes the problem and identifies missing reasoning steps, and the Verifier
+audits the current candidate answer. The sub-agents are frozen and return structured </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Let C(s t,commit)∈ {0,1} indicate whether committing the current candidate answer is correct.
+For a one-step delegation probe, we force the manager to delegate to sub-agent a, expose its response
+to the manager, and then force the manager to revise and commit without another delegation. Denote
+the correctness of this branch by C(s t,delegate(a)) . The marginal value of delegating to a at state
+st is
+∆(st, a) =C(st,delegate(a))−C(s t,commit)∈ {−1,0,+1}.(2)
+A value of +1 is arescue(correction), 0 means that the delegation does not change correctness,
+and −1 is acorruption. Thus, marginal value is specific to both the current reasoning state and
+the selected sub-agent, rather than being determined by the query or sub-agent identity alone. The
+quantity measures the effect of the complete delegation operation—calling the sub-agent, revising the
+candidate answer, and committing—under the </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>fixed revision protocol; it is not an intrinsic measure of
+sub-agent capability.
+For each training question, the manager first uses greedy decoding to produce an initial candidate
+answer without delegation. From this shared root state, data collection forces direct commitment and
+delegation to each available sub-agent. The gold answer is used only to score the resulting terminal
+branches and is never shown to the manager or sub-agents.
+We also evaluate ordered sequences of distinct sub-agents up to depth D≤3 . For an incorrect initial
+answer, search stops after evaluating all sequences at the first successful depth. For an initially correct
+answer, one-step probes are sufficient to measure corruption, since commitment is already the shortest
+successful choice. Appendix A gives the collection algorithm.
+A one-call effect does not determine the value of every longer sequence: a call with </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Let Σ(s) contain the measured sequences from root s, including immediate commitment ϵ, and let cσ
+denote their terminal correctness. Define the successful subset and shortest successes as
+Σ+(s) ={σ∈Σ(s) :c σ = 1},
+Σ∗(s) = arg min
+σ∈Σ+(s)
+|σ|. (3)
+We take the argmin of an empty set to be empty. If commitment is correct,Σ∗(s) ={ϵ} because it
+has length zero. Otherwise, we sample one shortest successful sequence uniformly from Σ∗(s), using
+a fixed example-specific seed for ties.
+A correct candidate answer therefore produces a direct-commit target. An incorrect candidate
+answer produces one sampled shortest rescue if at least one measured delegation sequence succeeds.
+States for which no measured sequence succeeds do not produce a routing label: the observations
+establish neither a successful delegation target nor a correct final answer. This avoids teaching direct
+commitment merely because </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>every measured alternative also fails.
+Each selected trajectory supervises the manager&#x27;s delegation decisions and final commitment. To
+prevent the training set from being dominated by directly correct examples, we cap the number of
+commit trajectories at ρ times the number of rescue trajectories; we treat ρ as a data-construction
+hyperparameter and sweep it in Section 4. Supervised fine-tuning on these selected trajectories
+produces the learned manager policy πθ. The objective supervises the manager&#x27;s response tokens,
+including tool calls and final commitments; preceding messages and sub-agent responses are masked
+(Appendix A). Intermediate drafts are also supervised, including an incorrect draft before a successful
+rescue. SFT can therefore change both the initial candidate and its subsequent revision. The sub-
+agents remain frozen. The single-pass procedure collects branches once </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Tasks and models.We use MedQA [Jin et al., 2021], MMLU-Pro [Wang et al., 2024], GPQA [Rein
+et al., 2024], and AQuA-RAT [Ling et al., 2017], covering medical, broad-knowledge, scientific, and
+mathematical multiple-choice reasoning. The manager is Qwen3.5-9B [Qwen Team, 2026]. Three
+role-specific LoRA sub-agents [Hu et al., 2022] from the same model family provide extraction,
+reasoning, and verification. Branch probes and sub-agent responses use greedy decoding. Each
+benchmark has its own collection and manager training run.
+Data and model selection.We collect 400 root states per task, except GPQA with 200. Maximum
+search depth is three for MedQA and AQuA-RAT, and two for MMLU-Pro and GPQA. We vary the
+commit-to-rescue cap ρ∈ {0,0.5,1,2,3} , with an additional condition retaining all commits. Depth,
+ρ, and checkpoint selection precede the final MedQA, MMLU-Pro, and AQuA-RAT evaluations. </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>All
+four evaluation pools are disjoint from collection; GPQA-Diamond-100 also serves as its development
+pool. Fixed-role comparisons and ablations use development data. Appendix B gives pool sizes and
+the evaluation protocol.
+TasknCandidate MARGENT Gain (pp) Calls
+MedQA 500 73.479.8+6.4 0.460
+AQuA-RAT 254 37.476.8+39.4 0.780
+MMLU-Pro 500 49.660.2+10.6 0.352
+GPQA† 100 42.054.0+12.0 0.510
+All four – 50.6 67.7 +17.1 0.526
+Excluding GPQA – 53.5 72.3 +18.8 0.531
+Table 1: Candidate-to-final accuracy on collection-disjoint pools (single runs). MedQA, MMLU-Pro,
+and AQuA-RAT use checkpoints fixed before their final evaluation;†GPQA-Diamond-100 also serves
+as its development pool and is excluded from the second macro average. Accuracy and gains are
+in percent and percentage points, respectively. &quot;Candidate&quot; is the answer the same manager would
+submit before its first delegation. This is a </blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>within-policy repair comparison, not a comparison with an
+independent no-tool baseline.
+Comparisons and metrics.We compare the learned policy with its own pre-call candidate, always
+calling the Verifier, and forcing all three roles. The latter two use the same manager and sub-agent
+pool; the always-Verifier baseline does not supply the pre-call candidate to its audit. These are
+5
+workflow comparisons, not matched-input routing baselines. Candidate removal holds the calling
+policy fixed, and replay compares allocation with the role and call budget fixed. The oracle selects
+the best measured branch using gold labels and is used only to analyze available value. We report
+exact-match accuracy and mean sub-agent calls, with equal weighting across tasks. Calls measure
+delegation frequency. The iterative study additionally reports input-plus-output tokens per question
+(Appendix E.4); latency is </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Improvement over the current candidate.On collection-disjoint questions (Table 1), accuracy
+rises from 50.6% for the manager&#x27;s initial candidate to 67.7% after selective delegation, with 0.526
+calls per question. All four tasks improve; AQuA-RAT has the largest gain, from 37.4% to 76.8%.
+This within-policy comparison measures the complete process of selecting calls and revising the
+same manager&#x27;s candidate. The development comparisons below examine alternative accuracy–call
+trade-offs.
+Comparing selected calls with forced collaboration.Higher-call policies average 73.2% accuracy
+at 1.034 calls, compared with 73.6% at three calls for forced-all delegation (Appendix Figure 5).
+MMLU-Pro matches the forced-all result with 1.065 calls, and AQuA-RAT exceeds it by 5.9 points
+with 1.031 calls. Forced-all accuracy is higher by 1.5 points on MedQA and 6.0 on GPQA. GPQA
+also has the largest oracle </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Figure 2: Most available value is concentrated in short paths, but roles differ.(a)Questions answered
+correctly by direct commitment, one call, or an additional call; the first-call share is the fraction of
+total measured oracle gain captured at depth one.(b)Net accuracy change from one forced role call,
+relative to commitment from the same candidate state. The Verifier is strongest on average, while
+some roles have negative net value. Exact values are in Tables 4 and 5.
+One call captures most oracle gain.Figure 2(a) compares immediate commitment ( A0), the
+best one-call branch (A1), and the best branch within the search depth ( AD). The best single-call
+oracle captures 91.7% of the measured gain on average and over 90% on three tasks. A second call
+adds 0.5–4.5 accuracy points; a third adds no oracle gain in the primary MedQA and AQuA-RAT
+collections. The concentration of gain at depth </blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>one explains why short successful trajectories can
+supply effective delegation targets. The oracle uses gold labels to select branches; the learned manager
+must make this selection from its current state.
+The best role depends on the current problem.Figure 2(b) shows the net value of each one-step
+intervention. The Verifier is strongest on average, but the roles are not interchangeable: the Reasoner
+6
+adds 6.8 points on MedQA and loses 4.3 on AQuA-RAT, while the Extractor is near zero or negative
+on most tasks. Moreover, the Reasoner rescues 12 MedQA and 9 MMLU-Pro examples that the
+Verifier does not. These rankings depend on the evaluated sub-agent checkpoints and role-specific
+inputs: only the Verifier receives the candidate. Complementary rescues provide alternative successful
+paths for learning selective delegation. Appendix A gives the resulting distribution of commitment
+and rescue </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Useful delegation requires both finding repairable errors and avoiding damage to correct answers. At
+the higher-call development points, corrections account for 19.0–48.0% of examples and corruption
+for 2.4–4.5% (Appendix C.1). We examine three components of this process.
+Selecting useful opportunities.With the role and call count fixed, the selected subset on MedQA
+achieves higher accuracy than the central 95% of 2,000 random-allocation replays. MMLU-Pro and
+GPQA fall within their respective ranges (Appendix C.2). These are allocation distributions, not
+trained-policy confidence intervals; evidence for useful selection is strongest on MedQA.
+Using the candidate in the audit.Removing only the candidate supplied to the Verifier on AQuA-
+RAT reduces accuracy from 81.1% to 74.0% at the same call budget. Correction decreases while
+corruption changes little. Holding routing fixed thus shows </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>that the current answer helps the Verifier
+produce useful repair evidence (Appendix C.1).
+Learning when to stop.Increasing the commit cap ρ reduces calls in every controlled pair. On
+MedQA at depth two, calls fall from 1.000 to 0.405 while accuracy falls from 85.0% to 82.0%; on
+MMLU-Pro at depth one, fewer calls accompany higher accuracy. The trade-off is task-dependent,
+and changingρalso changes training-set size (Appendix C.3).</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Because marginal value depends on the current manager, model updates may change which trajectories
+should supervise the next update. A recursive self-improvement (RSI) extension tests this implication
+of the same candidate-conditioned formulation (Figure 3).
+Static versus refreshed supervision.Starting from a first distilled manager S1, static training reuses
+initial labels, while dynamic training re-collects trajectories as the manager changes. We compare
+SFT-only with SFT+FA-GRPO iterations; FA-GRPO updates are retained only after development-set
+selection. The RSI study uses its ownS 1 and evaluation configurations (Table 12).
+At round three (Appendix Table 12), dynamic SFT improves MMLU-Pro accuracy by 6.4 points over
+static SFT (p &lt;0.001, paired within one run). MedQA retains the same accuracy with fewer calls;
+AQuA-RAT gains accuracy with slightly more calls. GPQA does not </blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>improve. The full comparison
+7
+Figure 4: Mean inference tokens per question for the base system, the first distilled manager S1, and
+round-three dynamic RSI with SFT+FA-GRPO. Counts include input and output tokens; percentages
+indicate reductions relative to the base system. Most of the reduction occurs during initial distillation.
+Relative to S1, further RSI reduces token use on MedQA, changes it little on MMLU-Pro and
+AQuA-RAT, and increases it on GPQA.
+includes a higher-call Success condition with the highest accuracy on three tasks; it represents a
+different operating point, not evidence that dynamic training dominates (Appendix E.1).
+Longer iteration is not uniformly beneficial: round-five dynamic SFT underperforms round three on
+all three tasks evaluated at that round. Appendix E gives the full trajectories, fixed-S1 label controls,
+and paired comparisons.</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Our experiments focus on multiple-choice reasoning with one manager model family and three
+frozen sub-agent roles. Open-ended tasks require richer success criteria, and larger agent pools may
+require selective branch sampling. Most configurations use one training run; the multi-seed analysis
+covers one MedQA setting. GPQA&#x27;s evaluation pool also serves for development, as specified in the
+evaluation protocol.
+The resource analysis measures inference calls and tokens. Execution latency and the offline costs
+of branch collection and training are outside these measurements. Deployment-scale efficiency also
+depends on how these costs are amortized across subsequent queries.
+8</blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 3 lists the sizes of the primary branch collections, development pools, and final policy evalua-
+tions. MedQA has four choices, MMLU-Pro ten, GPQA four, and AQuA-RAT five. The primary
+oracle analysis uses depth three for MedQA and AQuA-RAT and depth two for MMLU-Pro and
+GPQA. A separate GPQA depth-three collection is excluded from this comparison because it uses
+different roots.
+Checkpoints are fixed before the final MedQA, MMLU-Pro, and AQuA-RAT runs. For MedQA,
+the selected seed is the one closest to the replicated configuration&#x27;s mean, rather than the best seed.
+GPQA-Diamond-100 is collection-disjoint but also used for development. Final policy evaluations
+and development comparisons are identified separately throughout the paper. Collection disjointness
+alone does not establish development–evaluation independence.
+13</blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>GPQA 200 2 100 100 †
+AQuA-RAT 400 3 254 254
+Table 3: Dataset sizes and primary search depth D. Collection counts refer to the branch analyses.
+†The GPQA evaluation pool is also used for development. Collection disjointness does not by itself
+establish development–evaluation disjointness.
+Fixed-role comparisons.The always-Verifier baseline forces a single audit on each question.
+Forced-all uses the order Extractor, Reasoner, Verifier. Both retain the same manager and role pool as
+their corresponding learned-policy comparison. The always-Verifier baseline does not pass the current
+candidate to the audit, whereas ordinary policy calls request it. The candidate-removal experiment
+keeps the learned policy checkpoint and call budget fixed, changing only that audit input.
+Data separation.Four data roles matter: sub-agent SFT, manager branch collection, development
+selection, and final </blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>evaluation. The counts in Table 3 describe the latter three; they do not establish
+disjointness from the sub-agent SFT examples. Such disjointness requires example-level identities,
+rather than different configuration names alone. The GPQA development overlap is explicitly retained
+in both single-pass and iterative results.
+Comparison scope.The primary collection uses greedy probes and task-specific managers. Single-
+pass final evaluations, low-call development policies, higher-call development policies, replay con-
+trols, and iterative S1 are distinct conditions. A policy&#x27;s pre-call candidate is an internal reference
+for answer repair. Forced policies change the interaction workflow, and the Verifier input is asym-
+metric; their difference from the learned policy cannot be attributed to routing alone. The fixed
+Extractor–Reasoner–Verifier order represents one workflow, not an </blockquote></details></li><li><strong>Contribution clarity — page 17</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>At the selected development points, call gaps are 0.381 for MedQA, 0.296 for MMLU-Pro, 0.067 for
+GPQA, and 0.102 for AQuA-RAT. The small GPQA gap indicates relatively little separation between
+correct and incorrect candidates. In one depth-two GPQA configuration, 16% of examples receive
+more than one call.
+Table 9 reports the matched-budget replay comparisons. Each analysis fixes the role and number of
+calls, randomizes the called subset, and recomputes accuracy over 2,000 resamples. The intervals
+describe the random-allocation distribution; they are not confidence intervals for the learned policy&#x27;s
+test accuracy. The accuracy achieved by the learned allocation on MedQA exceeds its interval;
+MMLU-Pro and GPQA fall within theirs. This supports useful subset selection on MedQA while
+leaving the other two comparisons inconclusive.</blockquote></details></li><li><strong>Contribution clarity — pages 17–18</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>training-set sizes need not match. &quot;all&quot; retains
+every available commit example.
+On MMLU-Pro at depth one, calls fall from 0.475 to 0.390 while accuracy rises from 64.0% to
+65.0%. Retaining all commits on AQuA-RAT reduces calls by 37.4% but loses 12.6 accuracy points.
+Changing ρ changes both label balance and training quantity, so these comparisons do not separate
+their effects.
+17
+For one fixed MedQA SFT configuration, three training seeds give an accuracy of(80.5±1.0)% , with
+calls on (51.7±4.3)% of questions (mean ± sample SD; Table 14A). The latter is a call probability.
+Table 6 reports this call probability as 0.517; interpreting it as mean calls additionally requires that
+each question has at most one request. Seed variation is confined to this MedQA configuration; other
+task-level operating points are single runs.</blockquote></details></li><li><strong>Contribution clarity — page 20</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(%) 52.5 55.5 47.051.7±4.3
+B. Paired evaluation contrasts: accuracy difference in points (p)
+Contrast MedQA MMLU-Pro GPQA AQuA-RAT
+Dynamic−Static (R3 SFT only) 0.0 (1.00)+6.4(&lt;0.001)−1.0(0.83)+3.1(0.19)
+Dynamic: with−without FA-GRPO (R3) 0.0 (1.00)+4.2(0.003)+1.0(0.78)−0.4(0.93)
+Dynamic: R5−R3 (SFT only)−1.2(0.33)−3.0(0.04) –−6.3(&lt;0.001)
+S1 twice (FA-GRPO run−SFT run)+0.4(0.28)−0.4(0.28) 0.0 (1.00)−0.4(0.74)
+Table 14: Training-seed variation and paired uncertainty. Panel A uses depth two, 400 collection
+questions, and ρ= 3 ; SD is the sample standard deviation across seeds. Panel B uses single RSI runs
+and two-sided paired bootstrap tests (10,000 resamples, unadjusted). A dash indicates no round-five
+condition.
+on three tasks. It occupies a different accuracy–call operating point from the lower-call dynamic
+condition; higher accuracy alone does not establish more selective </blockquote></details></li><li><strong>Contribution clarity — page 21</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 14 separates two forms of uncertainty. Panel A reports three training seeds for the original
+MedQA development setting; it does not replicate the RSI conditions. Panel B reports paired
+comparisons within single RSI runs, using a two-sided paired bootstrap with 10,000 resamples
+and unadjusted p-values. These comparisons measure uncertainty across examples, not across
+independently trained RSI models.
+The paired comparisons describe MMLU-Pro&#x27;s round-three gains within the evaluated runs. They
+are exploratory and do not cover all model-selection decisions or training variation. The two S1
+evaluations differ by up to 0.4 points; greedy decoding alone does not establish identical predictions
+across serving conditions. These discrepancies cannot be interpreted as training-seed uncertainty or
+evidence of an FA-GRPO effect.</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +334,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>
@@ -98,7 +350,7 @@
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Provenance</p>
-            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-12-21</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-25 05:43:53</li><li>Last seen by Paper Scout: 2026-12-25 05:43:53</li></ul>
+            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-12-21</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-25 05:43:53</li><li>Last seen by Paper Scout: 2026-12-26 05:42:17</li></ul>
             <ul><li>arXiv: 2612.33775</li><li>arXiv IDs: 2612.33775</li></ul>
           </section>
           <section class="detail-panel">

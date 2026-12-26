@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Assessment unavailable · Retry deferred during cooldown</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>SQCAD: Lifecycle-Aware Authorization for Scope-Qualified Persistent Memory in Long-Term Agents</h1>
           <p class="hero-copy">Shenshen Gao, Junrui Wei, Zhao Zhang, Ju Zhang</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,265 @@
             <p>Agent-memory systems typically rank records by their usefulness to the current query, but persistent authorization asks whether a record may continue influencing future decisions. We formalize persistent authorization as a sequential decision problem and prove that any binary rule reading a scalar score incurs unavo...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Assessment unavailable</h2>
-      <p>The first scientific assessment is complete; the independent second assessment is pending, so no promotion decision exists yet.</p>
-      <p>No promotion without an independent second assessment.</p>
+      <h2>Passed AI screen</h2>
+      <p>The work meets high scientific standards by providing theoretical proofs, exact mathematical decompositions, transparent ablations (including admitting null and negative effects on downstream accuracy), and reproducible artifact manifests.</p>
+      <p>The manuscript transparently details critical limitations, including the synthetic nature of LifecycleBench, the family confounding where held-out mechanism families collapse in-sample gains, the reliance on frozen adapter runs rather than native reproductions, and the lack of full-trajectory natural data.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: full_text.</p>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
         <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
-        <p>Assessed: 2026-12-25T06:02:28.830077+00:00.</p>
+        <p>Assessed: 2026-12-26T05:56:38.419736+00:00.</p>
         <p>Coverage: 121385 of 121385 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
-        <ul></ul>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Agent-memory systems typically rank records by their usefulness to the current query, but persistent authorization
+asks a different question: whether a record may keep influencing decisions that have not arrived. Relevance is calibrated
+on recorded use, whereas authorization is a claim about decisions that history has not yet settled; refining the first does
+not by itself answer the second. To address this problem we formalize persistent authorization as a sequential decision
+problem, first proving that any binary rule reading a score incurs unavoidable worst-case regret when it conflates
+states whose optimal keep/archive decisions differ, and deriving an exact fixed-continuation decomposition separating
+representation loss from execution error. Guided by both results, we propose SQCAD, a lifecycle controller whose
+qualification, authorization, competitive access, and bounded recovery </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>a decomposition into representation and execution loss, and a paired setting
+that observes both branches under one continuation.
+We supply all three. Guided by the first two, we build the controller and release the instrument on which each
+term is measurable: the bound fixes which distinctions the qualification state has to carry, and the decomposition
+decides whether a remaining loss calls for a richer state or a better rule. SQCAD (Scope-Qualified Competitive Access
+Decay) is that controller. It represents each record with a qualified evidence state: lineage, scope/version, validity, and
+censoring/recovery. LifecycleBench supplies the instrument, pairing keep/archive futures under one continuation so
+that both loss terms become separately computable.
+Contributions.
+• A qualification state, and what it must record(Section 3, evaluated here on the binary keep/archive decision).
+The </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>bound fixes which distinctions cannot be dropped; SQCAD carries them as explicit state and separates
+persistent permission from temporary exposure, so an archived record can answer one query without being
+reauthorized. One of those fields, retained rather than discarded, moves the measured floor by an order of
+magnitude on the failure mode it targets, and leaves the floor unchanged outside that mode (Section 4.4).
+• A lower bound for score-only commitment(Theorem 1). When a score conflates two states whose optimal
+persistent actions have opposite signs, every randomized score-only rule incurs worst-case regret bounded away
+from zero, so the obstruction belongs to the information rather than to the policy.
+• An exact decomposition of commitment regret(Theorem 2). Under a fixed continuation, regret splits into
+an irreducible information term I(Z) and a nonnegative execution term E(h;Z) , </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>separating an inadequate
+representation from a rule that uses its input badly.
+• A paired-intervention instrument(Section 4). LifecycleBench, a released benchmark of 225 counterfactual
+worlds scoring both branches of every keep/archive action under a common continuation, with a provenance
+ledger separating native values from matched-contract adapters (Appendix D).</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The first question is whether any scalar can serve at all. Afiberof a score is the set of states the score maps to one value,
+and the answer is no whenever a fiber holds states that disagree about the commitment. The bound is not a statement
+that scalarization fails as such: a sufficient scalar such as E[∆|Z] has no opposite-sign fiber and the bound is vacuous
+for it. The obstruction is a score that loses the sign-relevant distinction, not the scalar format. That sufficient scalar
+is evaluator-side: it is defined from the branch contrast the controller is trying to decide, so it cannot be an input at
+decision time. The design question is therefore which observable distinctions approximate it, not whether a scalar can
+represent it in principle. We do not claim that the five fields are necessary; they are one observable refinement, and the
+experiments test which distinctions move which </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>term.
+Theorem 1(Score-fiber lower bound).Fix the utility, horizon, and continuation. Suppose a score Rt maps two states to
+the same value, while ∆t(x+)≥m + &gt;0 and ∆t(x−)≤ −m− &lt;0 . Every possibly randomized binary commitment
+rule observing onlyR t(x)has worst-case regret at least
+m+m−
+m+ +m −
+.(3)
+If the score induces keep probability p, the regret is at least (1−p)m + on the first state and at least pm− on the
+second, so the best a rule can do is balance them, which gives the bound. The premise is essential: a score that already
+preserves the commitment contrast need not fail. This is a worst-case statement: it says a score must fail somewhere,
+not how the resulting loss divides. The next subsection gives its fixed-continuation counterpart, and the two coincide
+under the balancing weightsπ + =m −/(m+ +m −).</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Fix a continuation policy π and a distribution over worlds with integrable branch values, and let W be a world drawn
+from it. Let ∆(W) =V π(W,keep)−V π(W,archive). A controller observes only Z=q(W) and chooses a binary
+action h(Z). Define µ(z) =E[∆(W)|Z=z] , A(z) =E[∆(W) + |Z=z] , and B(z) =E[(−∆(W)) + |Z=z] .
+The representation-level Bayes action is h∗Z(z) =keep when µ(z)≥0 and archive otherwise. Regret R(h) is the
+expected difference between the better paired branch and the branch selected by h. Controller randomization is
+independent ofWconditional onZ.
+Theorem 2(Fixed-continuation regret decomposition).For any possibly randomized binary controller restricted to Z,
+R(h) =E[min{A(Z), B(Z)}] +E[|µ(Z)|Pr{h(Z)̸=h ∗Z(Z)|Z}].(4)
+The first term, I(Z) , is the minimum regret among controllers restricted toZ. The second term, E(h;Z) , is the excess
+regret from their decisions. </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Section 2 fixes what a persistent commitment must distinguish; this section fixes how the controller decides. SQCAD
+carries one qualified evidence state per memory and commits one action from it. Figure 1 shows the pipeline end to
+end: qualification turns public evidence into a certified interval on the commitment contrast, authorization commits a
+persistent action from where that interval sits relative to zero, and a bounded guard allocates scarce query-time access
+without changing persistent permission. An interactive walkthrough in the supplementary release traces all four steps
+on four constructed decisions, so the pipeline can be inspected rather than only read.</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>For each memory and decision scope, the state records evidence and its contradictions, lineage links, scope/version,
+validity, and periods of unavailability. The controller turns that state into an interval [L, U]on the commitment contrast
+∆t (keep minus archive, Eq. (1)), and where the interval sits relative to zero names a qualification:positiveif L &gt;0,
+negativeif U &lt;0 ,unresolvedif it straddles zero, andmismatchif the record falls outside the decision scope. The
+comparison is strict: an interval touching zero stays unresolved, because reading a boundary case as certified would
+silently widen the error rate the certificate declares. The interface builds the interval from successful probes: with¯∆n the
+mean of n observed contrasts and σ their sub-Gaussian scale, [ ¯∆n −b n, ¯∆n +b n] with bn =σ √︁2 log(π2n2/(3α))/n
+contains the true contrast with probability at least 1−α simultaneously </blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We use LoCoMo (Maharana et al., 2024) (1,986 questions over 10 conversations), LongMemEval-S (Wu et al., 2024)
+(500 questions), and LifecycleBench (225 seeded worlds, 25 per mechanism family), which gives every controller the
+same action space and regret reference by providing paired keep/archive futures under a common continuation. The
+binary instantiation evaluates persistent authorization on the authorization-shaped benchmark; on the retrieval-shaped
+arXiv preprint 6
+pair the interface arbitrates access under a fixed reader budget, where its cost result is measured. SQCAD&#x27;s interface
+also permits probe and defer, and budgeted probes occur in the fixed continuation, but model-selected probe/defer
+branches are outside this contract. Only the evaluator reads hidden futures; the controller sees public inputs only, and
+no gold label is exposed to the model.
+We evaluate five backbones: </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>On LoCoMo (Table 1), SQCAD (SP guard) attains the highest frozen F1 on every backbone, 0.2766–0.3182, at
+hit/recall 0.6773/0.6210, while authorizing roughly a fortieth of ActMem&#x27;s 13,343.8 tokens at the higher F1. At the fixed
+12-item budget the two guards authorize 323.9 and 330.3 tokens, and the untransformed control 329.9, so the 97.6%
+saving is relative to ActMem&#x27;s full-store adapter rather than a quantity produced by the keep/archive decision; we report
+it as a budget and accounting property. The untransformed control falls below ActMem on every backbone (Table 4,
+Appendix B), which locates the gain in the recorded view and budget combination rather than in the authorization
+machinery alone. The decay-only baseline is the instructive cost case: its official decay core authorizes 822.8 tokens,
+2.5× either guard, to reach 0.0440–0.0749, below ActMem on every backbone and above both </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>0.0624 0.0717 0.0525 389.7 822.8
+SQCAD (FIR guard) 0.2626 0.2995 0.2643 0.2774 0.2842 0.6358 0.5831213.8330.3
+SQCAD (SP guard)0.2768 0.3182 0.2766 0.2941 0.2981 0.6773 0.6210214.7323.9
+Physical stored bytes are not reduced by archiving: 13,343.8 on LoCoMo.
+LongMemEval-S is where the frozen comparisons resolve (Table 2): 34 of 40 tests are significant under Holm
+correction applied within dataset, of which 32 favour SQCAD and 2 favour ActMem, under the conditional assumptions
+in Appendix F. Of the 32 SQCAD-favoring comparisons, 30 are against the Memory Worth, Trivium and Oblivion
+adapters; the two against ActMem are both on Terra. The guards authorize roughly a 46th of the 74,092.1 tokens
+ActMem authorizes, about 2% of physical storage. On each backbone the better of the two guards is no more than
+0.038 below the strongest adapter where the pair trails; the FIR guard alone trails by </blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>0.0430 on Qwen, and on Terra the
+guards are ahead by 0.1155. This is not an equivalence claim: the difference is paid in reader context, not correctness.
+ActMem leads on Qwen and Claude, FIR on GLM and Terra, SP on DeepSeek; the guards are never strictly ordered.
+The decay-only baseline costs 5,894.2 tokens, 3.7 × the guards, to land at 0.0430–0.1346, and its recall of 0.0439
+against a hit rate of 0.3854 is the sharper tell. A fixed-view authorization-removal ablation (Appendix B.2) changes
+full-run F1 by at most 0.039 in point estimate; because literal removal also enlarges the eligible set, the matched-budget
+arXiv preprint 7
+controls are the relevant test. On the full data those controls differ by about 0.019 F1: on LongMemEval-S they are
+ties, while on LoCoMo both random and relevance selection are slightly better than lifecycle selection, so we do not
+claim a selection benefit. The </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>ablation is QA-neutral in six of eight 20-trace comparisons. We therefore attribute the F1
+differences here to the view and packing rather than to the keep/archive decision, and we do not claim an accuracy gain
+from authorization.
+Table 2: LongMemEval-S: answer F1 per backbone, with the exposure and cost columns fixed before generation,
+identical across backbones. Bold marks the better of the two SQCAD guards within each backbone and the best
+SQCAD operating point per shared cost axis; neither denotes an overall win.
+Answer F1↑Shared exposure and cost
+Method Qwen DeepSeek GLM Claude Terra Hit↑Recall↑Ctx.↓Auth.↓
+ActMem (Zhang et al., 2026b) 0.4184 0.4505 0.2951 0.4690 0.3139 0.9729 0.3461 746.2 74,092.1
+Memory Worth (Simsek, 2026) 0.1127 0.0705 0.0787 0.0672 0.0793 0.0708 0.0350 1,942.5 1,942.5
+Trivium (Chang, 2026) 0.1029 0.0592 0.0708 0.0600 0.0779 0.0479 0.0276 1,753.4 </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 5 (Appendix B) resolves deterministic policy differences by mechanism family, and the appendix retains the
+remaining policies and continuation switches alongside it. The three SQCAD policies, qualification, qualification with
+lineage, and probe-willing, change the initial commitment rule under the same follow-on environment.
+The family breakdown is sharp and interpretable. Lineage eliminates version-update regret entirely, from 74.4 to 0;
+because the families are equally sized, version update contributes 89.8% of the qualification policy&#x27;s total regret (macro
+mean 9.22, median 0, mean excluding version update 1.06; Appendix F.2 varies that weighting), so lineage removes a
+single well-identified failure mode rather than producing a diffuse improvement. Probe-willing reduces hitchhiker and
+neutral regret at the cost of a small harmful-stale loss. The generator exposes an explicit </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>same-scope version conflict
+and the lineage rule detects exactly that condition.
+The continuation ablation fixes the initial lineage-aware action and changes only the subsequent rollout, so no-
+lineage retains the initial lineage-informed choice. Censoring dominates this layer: disabling it raises regret from
+0.94 to 11.0, a twelvefold increase, while no-lineage, no-probe, no-qualification, and no-restore leave the aggregate
+unchanged (Table 9). The load-bearing follow-on component in these worlds is therefore the one that tracks which
+records were unavailable when a decision was made, not the ones that re-rank access.
+Why the deterministic rules lead.The rules resolve worlds the family label cannot. Collapsing any controller to one
+action per mechanism family leaves the LLM rows unchanged, at 2.56 to 2.66 regret, but raises probe-willing from
+0.0634 to 1.7196. Those are exactly the two </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We replay the released public-only rules on the same paired worlds under three nested summaries: query-target token
+overlap; that overlap with scope compatibility and visible correction; and those fields plus a live lexical lineage
+counterpart. All exclude world IDs, family labels, and hidden outcomes. Table 3 verifies Theorem 2 for rules restricted
+to each summary. Scope qualification lowers the rule&#x27;s execution error from 8.05 to 7.50 without moving the information
+floor at 1.72, a pure execution improvement. Adding lineage lowers the floor to 0.0634 and leaves 0.258 execution
+regret: an information improvement. Five-fold held-out lookup attains the same floors on unseen worlds, but refitting
+with a whole mechanism family held out removes the ordering: all three summaries reach 1.9851 (Table 16). The floors
+are in-family quantities.
+Table 3: Offline decomposition on 225 paired worlds. </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Each released public rule observes only its listed summary.
+Information is the empirical minimum regret for that summary, execution is excess rule regret, and bold marks the
+lowest loss. These are lexical public replay controls, distinct from the simulator policies and LLM adapters.
+Public summary / rule Cells Information Execution Regret
+Overlap / relevance 5 1.7196 8.0546 9.7743
++ scope, correction / qualify 6 1.7196 7.4966 9.2162
++ lineage / qualify-lineage 80.0634 0.2579 0.3213</blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>control.
+We replay relevance (keep at overlap at least two), qualify (keep when scope-compatible and not visibly corrected),
+and qualify-lineage (additionally require no live counterpart). The evaluator checks that each rule&#x27;s action is constant
+within each representation cell before applying the theorem. Table 3 reports all three controls; the identity residual is
+below 10−12. The public lexical lineage rule has regret 0.3213, whereas the simulator&#x27;s recorded lineage rule has regret
+0.9443. Their implementations differ, so these are separate controls, not replacement scores.
+To separate in-sample information floors from rule fitting, we also estimate each cell&#x27;s mean contrast using four
+folds and select a sign on the fifth. Five folds use SHA-256 ID ordering balanced within mechanism family. IDs and
+families determine the split only; each held-out decision uses its public summary and </blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>violate the theorem&#x27;s premise.
+The five-fold diagnostic above is balanced within mechanism family, so every held-out cell is seen in training
+and the out-of-fold regret reproduces the in-sample floor. Table 16 asks the stronger question by refitting with one
+whole mechanism family held out: a world whose cell does not appear in the other eight receives the training-wide
+mean contrast, which keeps the assigned action constant within the family and the rule measurable with respect to the
+summary. In sample the lineage summary reduces regret from 9.7743 to 0.3213; under family shift all three summaries
+reach 1.9851 and the in-sample ordering disappears. This 1.9851 is the regret of a rule fitted without the held-out family,
+not an information floor; it should not be read as the 0.0634 floor worsening to 1.9851. The per-family detail locates
+the reason: the lineage cells that carry the </blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>version-update contrast are specific to that family, so a rule fitted on the
+other eight assigns its fallback action there and returns that family&#x27;s undivided floor of 14.9065. The offline summaries
+are accordingly family-confounded: their cells do not carry a sign that is invariant across mechanism families, which
+bounds what the in-sample floors establish, and which is the diagnostic a natural-trajectory corpus would have to
+displace. We therefore treat the lineage result as a benchmark-specific diagnostic of version-conflict resolution, not as
+evidence that it transfers to independently designed mechanisms. On the R3 unseen-geometry holdout (20 episodes per
+cell, with held-out entity, task difficulty, and shifted rescue/flip slots), the lineage gate reduces qualification regret from
+118.68 to 0 on version update/update before and leaves every other family unchanged; the benefit is </blockquote></details></li><li><strong>Contribution clarity — page 17</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The ablation holds the FIR/SP view, the candidate-generation rule, packing and the item budget fixed and removes
+only the write-time keep/archive decision. Auth-off retains every visible message, so authorized memory becomes the
+full stream. The fixed quantities are therefore the view and the selection machinery, not the eligible set: removing the
+write-time decision enlarges the set from which the guard selects, so this is not a literal fixed-pool comparison. The
+decisive checks are the full 500-trace LongMemEval-S runs for five backbones (DeepSeek-V4-Flash, GLM-5.3-Flash,
+Qwen3-8B, GPT-5.6-terra, and Claude Sonnet 5), paired by trace with a 5,000-draw paired bootstrap. A separate
+cross-backbone panel uses the first 20 traces and four backbones (DeepSeek-V4-Flash, GLM-5.3-Flash, Claude Haiku
+5.5, and GPT-5.6-terra) to keep the cross-backbone cost bounded; the full Claude row uses </blockquote></details></li><li><strong>Contribution clarity — pages 18–19</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>exclude zero. At fixed size on LoCoMo, both
+arXiv preprint 19
+random and relevance selection are slightly better than the lifecycle selection; the effect is about 0.019 F1. It is small
+relative to the view-level differences, but we report it rather than claim a general absence of effect. Because literal
+removal also enlarges the eligible set, it is not a clean test of the authorization decision; we report it as a descriptive
+check. On the full 500 traces, DeepSeek/FIR gives auth-off a 0.0197 F1 advantage (CI [−0.0367,−0.0029] ); GLM/FIR
+is a tie whose point estimate also favors removal (0.0013, CI [−0.022,+0.020] ); Qwen/FIR is borderline (0.0188,
+CI [−0.041,+0.003] ); Terra/FIR is a tie whose point estimate also favors removal (0.0150, CI[−0.0411,+0.0102] );
+Claude Sonnet 5/FIR is also a tie (−0.0060, CI [−0.0244,+0.0127] ). All five full-run point estimates favor auth-off;
+only </blockquote></details></li><li><strong>Contribution clarity — page 19</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>random
+and relevance selection are slightly better than lifecycle selection (Qwen: −0.0175 [−0.0286,−0.0046] and −0.0193
+[−0.0288,−0.0093] ; DeepSeek relevance: −0.0173 [−0.0299,−0.0039] ). We therefore do not find evidence of a QA
+benefit from authorization; the matched-control differences are small and, on LoCoMo, slightly favor the controls.
+Authorization is a cost-side and lifecycle-decision mechanism, not an accuracy mechanism.</blockquote></details></li><li><strong>Contribution clarity — page 19</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We instantiate the released anytime qualification certificate on all 225 worlds with α= 0.05 , five
+noisy observations per world, and a 14-cell cluster bootstrap. The observation model is Gaussian around the cell-mean
+public-summary estimate, with the residual scale as σ; this is an evaluator-side diagnostic, not a real-probe deployment.
+Table 7 reports coverage, wrong-sign and abstention. In distribution the lineage interval undercovers at the nominal 95%
+level: its point estimate is 0.868 and its 95% interval upper end is 0.937. The overlap and scope point estimates are 0.878
+and 0.863, and the overlap interval reaches 0.956, so all three coverage point estimates are below 0.95. Wrong-sign is at
+most 0.001 for all three, where wrong-sign is the fraction of all 225 worlds whose interval commits to the wrong sign
+rather than the fraction of committed decisions. Lineage reduces </blockquote></details></li><li><strong>Contribution clarity — page 19</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>abstention from 0.903 to 0.595. Under a whole-family
+holdout, coverage falls to 0.462–0.682 and wrong-sign becomes non-zero, matching the representation limit in Table 5.
+Table 7: Certificate coverage on the 225 LifecycleBench worlds (α= 0.05 , five observations, 14-cell cluster bootstrap).
+In-family rows use five-fold within-family calibration; holdout rows leave out one mechanism family. Brackets are 95%
+cluster-bootstrap intervals. Wrong-sign is the fraction of all 225 worlds whose interval commits to the wrong sign;
+abstention is the fraction unresolved.
+Public summary In-family coverage Wrong-sign Abstention Family-holdout coverage / wrong-sign
+Overlap 0.878 [0.761, 0.956] 0.000 0.903 0.462 [0.201, 0.724] / 0.022
+Scope qualification 0.863 [0.761, 0.941] 0.000 0.699 0.682 [0.423, 0.881] / 0.022
+Lineage refinement 0.868 [0.776, 0.937] 0.000 0.595 0.607 [0.298, 0.841] / 0.087
+We also </blockquote></details></li><li><strong>Contribution clarity — page 22</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>matched-contract values, and no row enters a best/second-best ranking.
+System Native scope and metric Local implementation Protocol deviation Evidence tier
+MemGPT / Letta (Packer
+et al., 2023; Letta Team,
+2025)
+Hierarchical context paging;
+stateful agent memory
+Literature and software reference No execution attempted; no lifecycle
+action replay
+Related work only
+Generative Agents (Park
+et al., 2023)
+Memory streams, reflection,
+social simulation
+Literature reference Native task is not an authorization
+decision
+Related work only
+MemoryBank (Zhong et al.,
+2024)
+Long-term dialogue memory
+with temporal/importance cues
+Literature reference Native dialogue protocol differs Related work only
+SimpleMem (Liu et al.,
+2026)
+Lifelong agent memory built by
+write-time compression
+Official code inspected at commit
+16912523; only its
+keyword-inclusion rule was
+transportable
+The compression and </blockquote></details></li><li><strong>Contribution clarity — page 25</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>under
+its null; constructed families are not a random sample of all possible mechanisms. The small number of clusters
+limits inferential resolution, and for these two datasets it removes it rather than reducing it: with nine LifecycleBench
+families the smallest attainable two-sided sign-flip p-value is 2/512 = 0.0039, and with ten LoCoMo conversations it is
+2/1024 = 0.0020, so within a 40-comparison family the smallest attainable Holm value is0.156 and 0.078 respectively.
+Neither dataset can reject at any effect size, and we report both as descriptive point estimates rather than as tested nulls.
+LongMemEval-S contains shared answer-session sources. We group questions into 495 connected components of
+shared answer-session IDs and use 32,768 Monte Carlo cluster sign assignments with the plus-one correction. However,</blockquote></details></li><li><strong>Contribution clarity — page 30</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 16: Leave-one-mechanism-family-out refitting on the 225 released worlds. Each summary is fitted on eight
+mechanism families and evaluated on the ninth, so the held-out family contributes no cell of its own to the rule that
+decides it, and every world whose cell is absent falls back to the training-wide mean contrast. In sample the three
+summaries are ordered by a factor of 30; under family shift they are identical. The diagnostic is evaluator-side, adds no
+model calls, and changes no frozen score.
+Public summary / rule In-sample regret Held-out-family regret
+Overlap / relevance 9.7743 1.9851
++ scope, correction / qualify 9.2162 1.9851
++ lineage / qualify-lineage 0.3213 1.9851
+Table 16 refits each offline summary with one mechanism family held out, as described in Appendix A.2. The artifact
+records the per-family regrets and the count of worlds whose cell was absent from training </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -104,7 +353,7 @@
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Provenance</p>
-            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-12-24</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-25 05:41:04</li><li>Last seen by Paper Scout: 2026-12-25 05:45:49</li></ul>
+            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-12-24</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-25 05:41:04</li><li>Last seen by Paper Scout: 2026-12-26 05:44:28</li></ul>
             <ul><li>arXiv: 2612.40302</li><li>arXiv IDs: 2612.40302</li></ul>
           </section>
           <section class="detail-panel">

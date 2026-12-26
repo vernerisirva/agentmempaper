@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>Group-Reflective Self-Distillation for Agentic Reinforcement Learning</h1>
           <p class="hero-copy">Binbin Zheng, Zijun Xie, Guanqun Zhao, Enlei Gong, Xing Ma, Xiaoliang Fu, Zeyu Chen</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,474 @@
             <p>Reinforcement learning with verifiable rewards (RLVR) is effective for training large language model agents. However, terminal rewards provide only coarse trajectory-level supervision, leaving successful behaviors, recurring mistakes, and incidental choices entangled in the same outcome signal. Existing agentic self...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The methodology is technically rigorous and well-scoped, providing a solid solution to credit assignment in agentic RLVR. The evaluation spans multiple environments, distinct model sizes, extensive baselines, and thorough ablation studies without major methodology gaps.</p>
+      <p>The work relies on an auxiliary LLM judge (DeepSeek-V4-Flash) during training to score reflections, and guidance modulation requires prompt groups containing both successful and failed rollouts to take effect.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-26T06:11:45.524053+00:00.</p>
+        <p>Coverage: 41208 of 41208 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Reinforcementlearningwithverifiablerewards(RLVR)isef-
+fective for training large language model agents. However,
+terminal rewards provide only coarse trajectory-level super-
+vision, leaving successful behaviors, recurring mistakes, and
+incidental choices entangled in the same outcome signal. Ex-
+isting agentic self-distillation methods enrich sparse supervi-
+sion with natural-language skills, but skills retrieved exter-
+nally or extracted from a single trajectory by stronger models
+may mismatch current experience, exceed the policy&#x27;s capa-
+bility, or remain path-specific. We propose Group-Reflective
+Self-Distillation (GRSD), which derives capability-aligned
+and outcome-discriminative guidance from the policy&#x27;s own
+verified rollouts. For each prompt, the policy reflects on each
+verified trajectory in an on-policy group, and a stop-gradient
+snapshot contrasts the resulting reflections </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>from successful
+and failed rollouts to construct group-level privileged guid-
+ance. Conditioned on this guidance, a self-teacher refines
+turn-level credit assignment by modulating outcome-based
+advantages while preserving the verifier-determined learning
+direction. Experiments across multiple agentic environments
+andmodelscalesdemonstratethatGRSDconsistentlyoutper-
+forms competitive baselines and generalizes more effectively
+to unseen tasks.</blockquote></details></li><li><strong>Contribution clarity — pages 1–2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>may still
+include useful behaviors, single-trajectory skills may cap-
+ture path-specific details rather than the behavioral patterns
+that truly distinguish success from failure. These limitations
+raise two key challenges. First,how can the policy derive
+capability-aligned guidance from its own on-policy expe-
+rience?Second,how can it contrast rollouts to identify
+success-critical behaviors and recurring failure modes?
+To address these challenges, we proposeGRSD,Group-
+ReflectiveSelf-Distillation for agentic reinforcement learn-
+arXiv:2607.28076v3  [cs.AI]  24 Dec 2026
+ing. For each prompt,GRSDsamples a group of on-policy
+rollouts and performs self-reflection on each verified trajec-
+tory. Specifically, the policy identifies outcome-critical de-
+cisions, explains how they contribute to success or failure,
+and summarizes concrete behaviors to reinforce or avoid. A
+stop-gradient snapshot of </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the same policy then contrasts re-
+flections from successful and failed rollouts and synthesizes
+them into compact group-reflective guidance. This policy-
+native construction better aligns the resulting guidance with
+the capability of the policy being optimized, while the
+success–failure contrast encourages it to capture outcome-
+discriminative behavioral patterns. During optimization, the
+group-reflective guidance serves as privileged context for a
+self-teacher that assigns turn-specific credit by modulating
+outcome-based advantages without changing their verifier-
+determined signs. By enabling the policy to derive reusable
+guidance from its own verified experience and internalize it
+duringoptimization,GRSDestablishesanexperience-driven
+loop for agentic self-evolution.
+Our main contributions are as follows.
+•WeproposeGRSD,whichlearnspolicy-nativereflections
+from verified trajectories </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>shared KL regularization toward the fixed
+reference policy is omitted from all displayed objectives.
+Since the sameA i is assigned to all action tokens inτi,
+vanillaGRPOdoesnotdistinguishhowindividualtoolcalls,
+observation-dependent decisions, or intermediate reasoning
+steps contribute to the final outcome.
+Group-Reflective Guidance Construction
+GRSDconstructsprivilegedguidanceintwostages.StageA
+addressescapabilityalignmentbygeneratingapolicy-native
+reflectionfromeachverifiedtrajectory,whosecontentserves
+as a trajectory-level skill. Stage B addresses path speci-
+ficitybycontrastingskillsfromsuccessfulandfailedrollouts
+of the same prompt and synthesizing compact, outcome-
+discriminative guidance.
+Stage A: Policy-Native Self-Reflection.After trajectory
+τi is completed and its outcomebi is verified, the same roll-
+out policy follows the reflection instructionpref to extract </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>a
+trajectory-level skill, formally expressed as:
+si ∼π θold (· |x, τi, bi, pref ).(3)
+The instruction elicits a structured reflection that identifies
+outcome-critical turns, relates them to the final verified out-
+come, and distills concrete behaviors to reinforce or avoid.
+Sinces i is generated by a snapshot of the policy being op-
+timized rather than by a stronger external analyzer, it re-
+mains policy-native and aligned with the policy&#x27;s current
+skill-induction capability. The reflection objective in § fur-
+ther improves the quality of these reflection-derived skills.
+To supervise reflection quality, a fixed external judgeJ
+assigns each reflection a scalar score:
+rrefi =J(s i, τi, bi)∈ {0,1,2,3}.(4)
+The judge evaluates whether the identified turns are con-
+sistent with the verified outcome and whether the resulting
+reflection is specific, well-grounded, and actionable. It pro-
+vides </blockquote></details></li><li><strong>Contribution clarity — pages 3–4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>only this scalar score and never generates or revises
+the reflection content. We compute the reflection advantage
+using the same normalization operator as Eq. (1):Arefi =
+NormG(rrefi ). This provides the reflection tokens with their
+ownlearningsignal,distinctfromthetask-executionreward.
+StageB:Group-LevelGuidanceConstruction.Foreach
+promptx, we partition all valid reflection-derived skills by
+their verified labelsbi:
+S +x ={s i |b i = 1},S −x ={s i |b i = 0}. (5)
+Let ¯θ= sg(θ old)denote the stop-gradient rollout-policy
+snapshot. It contrasts the two skill sets and synthesizes
+prompt-specific guidance:
+zx ∼π ¯θ
+(︁
+· |x,S+x ,S −x , pguide)︁ .(6)
+The instructionpguide asks the policy to retain recurring be-
+haviorsassociatedwithsuccess,identifymistakesassociated
+with failure, and organize them into a concise DO/AVOID
+guide. By contrasting skills across the two outcome groups,
+zx emphasizes </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>behavioral differences that are more likely to
+be outcome-critical while suppressing idiosyncratic details
+from individual trajectories. Stage A is learned through re-
+flectionrewards,whereasStageBisadetachedconstruction:
+no gradient flows through the sampled guidancezx, which
+is treated as fixed privileged context for subsequent turn-
+levelcreditrefinement.Thetwostagesaretreateddifferently
+because training Stage A develops a reusable ability to ex-
+tract actionable skills from experience, which may facilitate
+the emergence of stronger task-solving capabilities, whereas
+detaching Stage B prevents a prompt-specific aggregation
+objective from competing with task execution.
+We enable guidance-based credit refinement only for
+prompt groups that contain both successful and failed roll-
+outs:
+mx =1
+[︁
+|S +x |&gt;0∧ |S −x |&gt;0 ]︁ .(7)
+When either set is empty, we setmx = 0, and Eq. (11)
+reduces to </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>ˆ︁Ai,t =A i; the task objective therefore falls back
+to standard GRPO. The guidance is used only to construct
+training signals and is never provided at inference time.
+Turn-Level Self-Distillation
+Followingpriorworkonturn-levelcreditassignmentinagen-
+ticRL(Zhongetal.2026),weusethegroup-reflectiveguid-
+ance as privileged information to refine the trajectory-level
+GRPOadvantageintoturn-specificcredit.Foreachsampled
+turn, we construct a plain student context and a guidance-
+augmented teacher context:
+cstui,t =C(x, Hi,t), c teai,t =C(x, zx, Hi,t).(8)
+The same stop-gradient policyπ¯θ evaluates thesamesam-
+pled action tokens under both contexts. Their mean log-
+likelihood difference quantifies how the group-reflective
+guidance changes the policy&#x27;s support for the sampled turn:
+∆i,t = 1Li,t
+Li,t∑︂
+k=1
+[︂
+logπ ¯θ
+(︁
+yi,t,k |y i,t,&lt;k, cteai,t )︁
+−logπ ¯θ
+(︁
+yi,t,k |y i,t,&lt;k, cstui,t )︁]︂. (9)
+We </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>align this difference with the outcome-derived update
+direction by definingqi,t = sign(A i)∆i,t. For a successful
+rollout, a turn is upweighted when guidance increases its
+likelihood; for a failed rollout, it is penalized more strongly
+whenguidancedecreasesitslikelihood.Aconflictingteacher
+signal instead reduces the update magnitude.
+Wemapq i,t toazero-centeredrelativelikelihoodchange,
+normalize it by the mean absolute magnitude over all valid
+turns in the same prompt group, and clip the result to obtain
+a bounded modulation score:
+ˆ︁qi,t = clip
+(︄
+eqi,t −1
+1
+|Tx|
+∑︁
+(j,t′)∈Tx |eqj,t′ −1|+ϵ gap ,− ˆ︁G, ˆ︁G
+)︄
+(10)
+whereT x contains all valid action turns from the rollouts of
+promptx, andϵ gap &gt;0is a numerical stabilizer.
+Finally,weleveragethisscoretorefinethetrajectory-level
+advantage into a turn-specific advantage:
+ˆ︁Ai,t =A i (1 +λˆ︁qi,t mx),(11)
+whereλcontrols the self-distillation </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>strength andmx is the
+mixed-outcome mask defined above. We constrainλˆ︁G≤1
+so that the modulation cannot reverse the sign ofAi. As a
+result,theverifierdeterminestheupdatedirection,whilethe
+privilegedbranchadjuststheturn-specificadvantageaccord-
+ingtoeachturn&#x27;sestimatedcontributiontothefinaloutcome.
+Overall Optimization Objective
+ThefullGRSDobjectivejointlyimprovestaskexecutionand
+the policy&#x27;s ability to reflect on its verified experience:
+L(θ) =L task(θ) +αL ref (θ),(12)
+whereαcontrolsthecontributionofreflectionlearning.The
+tasklossfollowstheclippedGRPOobjective,butreplacesthe
+trajectory-level advantageAi with the turn-level modulated
+advantage ˆ︁Ai,t:
+Ltask(θ) =−E
+[︄
+1
+G
+G∑︂
+i=1
+1
+Ni
+Ti∑︂
+t=1
+Li,t∑︂
+k=1
+min
+(︂
+ρi,t,k ˆ︁Ai,t,
+clip(ρi,t,k,1−ε,1 +ε) ˆ︁Ai,t
+)︂]︄
+.
+(13)
+Here, ˆ︁Ai,t is shared by the action tokens within turntbut
+different across turns of the same trajectory.
+The reflection </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>loss optimizes only the reflection tokens
+sampled in Stage A. It uses the same GRPO surrogate as
+Eq. (2), applied to the reflection sequencesi with its inde-
+pendently normalized advantageArefi :
+Lref (θ) =L refGRPO(θ;A ref ).(14)
+Thetwoobjectivessupervisedisjointtokensets:L task up-
+datestask-trajectorytokens,whereasL ref trainsreflectionto-
+kenss i.Thegroup-levelguidanceconstructionandteacher–
+student evaluations are treated as stop-gradient, while the
+externaljudgeservessolelytoprovidereflectionrewardsfor
+Lref. WithinLtask, privileged guidance affects optimization
+only through detached credit modulation and is not used as
+a generation target.</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Method ALFWorld Search-based QA WebShop
+Pick Look Clean Heat Cool Pick2 Avg NQ Triv Pop Hotp 2Wiki MuS Bam Avg Score Succ
+Backbone: Qwen3-1.7B
+Vanilla 21.9 33.3 0.0 9.1 4.5 5.9 11.7 26.9 43.2 33.6 23.2 20.1 6.4 8.9 29.2 43.3 4.7
+Skill-Prompt 28.2 50.0 8.7 0.0 4.8 0.0 14.8 27.9 46.9 36.7 23.9 20.0 6.7 9.3 30.4 30.7 6.3
+OPSD 28.2 46.7 4.8 0.0 0.0 12.5 17.2 0.7 0.6 0.4 0.4 0.9 0.0 0.0 0.5 45.5 7.8
+GRPO 86.5 91.7 88.9 90.0 85.0 68.2 84.4 43.459.9 46.338.833.613.264.9 43.7 82.2 64.4
+RLSD 81.1 84.6100.084.287.055.6 82.0 42.7 59.3 46.1 38.7 35.0 13.1 65.3 43.7 77.0 57.0
+Skill-SD 88.9 77.8 88.9 83.3 73.789.585.2 42.1 57.5 46.5 36.7 33.3 12.1 65.3 42.7 84.565.6
+SDAR 93.578.6 95.7 81.0 80.0 73.7 85.2 41.9 57.646.936.9 34.0 13.1 65.7 43.1 80.0 63.3
+GRSD (Ours) 92.5 100.0 100.0 91.381.3 88.2 92.2 41.860.045.8 38.136.412.266.1 43.8 84.5 66.4
+Backbone: Qwen2.5-3B-Instruct
+Vanilla 60.0 50.0 6.3 0.0 </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>0.0 9.1 19.5 25.2 47.4 31.8 25.8 25.8 7.6 62.1 31.6 4.9 1.6
+Skill-Prompt 74.2 31.3 4.8 11.8 0.0 13.6 26.6 27.7 39.5 30.2 20.1 17.6 4.6 9.3 25.7 1.2 0.0
+OPSD 56.7 42.9 17.4 10.0 17.2 27.6 29.7 0.1 0.3 0.8 0.1 0.6 0.0 0.0 0.3 11.6 2.3
+GRPO 100.0 81.8 95.758.8 70.6 65.2 82.0 38.5 57.943.936.4 35.3 12.0 64.1 42.1 83.2 65.6
+RLSD 100.076.9 90.5 69.2 61.5 75.0 80.5 41.2 57.8 42.2 36.4 34.4 13.6 64.9 41.8 84.2 71.9
+Skill-SD 100.066.7 82.6 85.7 63.0 57.1 77.3 41.7 58.7 43.5 37.6 36.9 13.4 64.9 43.2 77.3 65.6
+SDAR 100.066.7 93.3 76.572.270.8 83.6 48.8 61.543.5 44.338.4 17.2 23.5 45.5 84.8 64.8
+GRSD (Ours) 100.081.3 91.388.270.8 85.7 86.7 49.459.9 42.9 43.8 42.8 20.0 66.5 46.3 86.9 76.5
+Backbone: Qwen2.5-7B-Instruct
+Vanilla 45.2 27.3 13.8 8.3 4.8 0.0 18.0 25.5 50.2 29.0 28.6 29.0 10.1 62.5 32.6 2.3 0.0
+Skill-Prompt 46.7 42.9 18.5 15.8 9.1 6.3 24.2 32.7 53.1 37.9 28.9 28.1 8.6 58.5 36.3 2.3 </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>1.6
+OPSD 71.4 40.0 25.0 40.0 16.7 19.2 35.9 1.2 1.6 1.7 0.7 2.4 0.1 0.4 1.4 5.5 2.3
+GRPO 100.087.5 88.9 78.681.883.3 88.3 45.2 63.5 45.1 42.3 39.8 19.3 71.4 46.6 83.3 74.2
+RLSD 100.090.9 92.6 75.0 81.0 68.2 84.8 47.4 63.4 44.5 44.4 36.4 19.5 71.0 45.8 87.4 76.6
+Skill-SD 93.1 66.7100.093.3 70.4 78.3 84.4 45.8 62.4 44.5 43.1 40.5 19.1 69.8 46.4 85.9 73.4
+SDAR 100.066.7100.0 94.179.288.089.8 47.0 63.7 43.645.444.1 20.971.8 47.8 89.6 78.1
+GRSD (Ours) 100.0 100.0 100.093.4 66.7 82.492.2 47.5 65.6 49.644.5 47.120.7 72.1 50.5 91.6 82.8
+Table 1: Main results across three backbones. We report success rate (%) on ALFWorld, accuracy (%) on Search-based QA,
+and normalized Score/Success (%) on WebShop.Bestresults are in bold and second-bestresults are underlined.
+question answering, and web navigation. ALFWorld (Shrid-
+haretal.2020)isatext-basedembodiedenvironmentaligned
+with the ALFRED benchmark. </blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>GPUs under identical backbones, environ-
+ment wrappers, rollout budgets, and schedules. We adopt
+AdamWwithalearningrateof1×10 −6,aGRPOgroupsize
+ofG= 8, a KL coefficient of0.01, and a mini-batch size of
+256turns. For ALFWorld, we follow the GiGPO split (Feng
+et al. 2026) with16tasks per batch, prompt/response limits
+of2,048/512tokens, and at most50environment steps. For
+Search-basedQA,wefollowSearch-R1(Jinetal.2025),use
+E5(Wangetal.2022)forretrieval,andtrainonNQandHot-
+potQA with128tasks per batch,4,096/512tokens, and at
+most4environmentsteps.ForWebShop,weuse1,000train-
+ing tasks with16per batch,4,096/512tokens, and at most
+15environment steps. ForGRSD, we setλ= 0.5, ˆ︁G= 0.2,
+andα= 0.01. During training, a fixed DeepSeek-V4-Flash
+judgewithtemperature0scoreseachtrajectoryreflectionon
+a four-point scale.
+0 100 200 300 400 500 600
+Training Steps
+0.0
+0.2
+0.4
+0.6
+0.8
+1.0Val Success Rate </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>GRPO
+Skill-SD
+SDAR
+GRSD (Ours)
+320 400 480 560
+Training Steps
+0.56
+0.64
+0.72
+0.80
+0.88
+0 100 200 300 400 500 600
+Training Steps
+-0.5
+-0.4
+-0.3
+-0.2
+-0.1
+0.0
+Teacher–Student Gap Skill-SD
+SDAR
+GRSD (Ours)
+(a) Overall success rate (b) Mean teacher–student gap
+Figure2:TrainingdynamicsonALFWorldusingQwen3-1.7B.(a)Validationsuccessrateovertrainingsteps.(b)Meanteacher–
+student gap ¯∆under the two conditioning contexts.
+Main Results
+GRSDachieves the strongest aggregate performance.
+Table1showsthatGRSDsubstantiallysurpassesVanillaand
+Skill-Prompt across all three environments and backbones,
+demonstrating benefits beyond inference-time skill augmen-
+tation.Averagedacrossbackbones,itoutperformsGRPOby
+5.5%on ALFWorld and2.7%on Search-based QA, while
+improving WebShop score and success by4.8%and7.2%,
+respectively.Italsoachievesthebestaggregateresultamong
+GRPO, OPSD, and RLSD for every environment </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>and back-
+bone.
+GRSDfurther advances skill-based self-distillation.
+Compared with the stronger of Skill-SD and SDAR for each
+backbone,GRSDimproves ALFWorld overall success by
+4.2%and WebShop success by5.5%on average, while re-
+taining the best cross-backbone averages on Search-based
+QA and WebShop score. Although gains vary by subset,
+GRSDattains the strongest overall performance under all
+three backbones. These results support the benefit of con-
+trastingpolicy-nativereflectionsacrosssuccessfulandfailed
+rollouts.ThemodestgainonSearch-basedQAisstatistically
+significant (exact McNemar test,p= 0.0068). On ALF-
+World with Qwen3-1.7B,GRSDachieves a mean success
+rate of91.9±0.4%across three training seeds, compared
+with88.1±0.9%for OPID and85.5±1.1%for GiGPO.
+Training Dynamics
+Figure2comparesthetrainingdynamicsofGRSDwithrep-
+resentative baselines on ALFWorld. All methods </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>improve
+rapidlyearlyintraining,whereasGRSDcontinuestoimprove
+afterthebaselinesbegintoplateauandultimatelyreachesthe
+highest validation success rate. The enlarged window from
+Step 300 onward shows that this advantage persists through
+the second half of training rather than arising from a tran-
+sient peak.GRSDalso maintains a smaller absolute mean
+teacher–student gap than Skill-SD and SDAR across nearly
+all training steps. This indicates that its privileged context
+induces a smaller shift from the policy&#x27;s native action like-
+lihoods, a trend consistent with more compatible guidance
+and smoother late-stage optimization.
+Variant ALFWorld SearchQA WebShop
+Avg Avg Score Succ
+GRSD (full) 92.2 43.8 84.5 66.4
+Guidance construction
+w/o group-reflective guidance 85.2 42.4 79.0 59.4
+w/o group aggregation 89.8 42.7 83.2 65.6
+w/o failed reflectionsS−x 88.3 43.1 82.2 62.5
+Leave-one-out guidance 91.6 </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>– – –
+Advantage modulation
+w/ token-level 89.1 43.4 83.0 64.1
+w/ trajectory-level 85.9 42.9 79.6 61.0
+GRPO + reflection loss 85.7 – – –
+Table 2: Ablation of group-reflective guidance construction
+and advantage modulation inGRSDusing Qwen3-1.7B.
+Leave-one-out excludes the scored trajectory&#x27;s reflection;
+GRPO + reflection loss uses no turn-level modulation.
+Ablation Studies
+Effectiveness of group-reflective guidance.We evaluate
+three guidance variants:w/o group-reflective guidancere-
+placesz x with a standard reference solution,w/o group ag-
+gregationbypassesStageBandusesunaggregatedtrajectory
+reflections, andw/o failed reflectionsconstructsz x using
+onlyS +x .AsshowninTable2,allthreevariantsdegradeper-
+formance, confirming their complementary roles. Replacing
+group-reflective guidance causes substantial drops of7.0%
+onALFWorldandWebShopsuccessand5.5%onWebShop
+score, demonstrating the </blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>value of guidance derived from the
+current on-policy rollout group. Bypassing group aggrega-
+tion reduces ALFWorld performance by2.4%and degrades
+the other metrics, supporting Stage B in consolidating pat-
+ternsacrosstrajectories.Excludingfailedreflectionsleadsto
+3.9%dropsonALFWorldandWebShopsuccessanda2.3%
+decreaseinWebShopscore,showingthatfailuremodespro-
+vide essential information beyond successful behavior.
+Turn-level modulation provides the best granularity.
+We compare token-level modulation over individual action
+tokens with trajectory-level modulation using one shared
+rollout factor. Both degrade all metrics: token-level mod-
+ulation reduces ALFWorld and WebShop success by3.1%
+0 200 400 600
+Training Steps
+0.0
+0.2
+0.4
+0.6
+0.8
+1.0Val Success Rate
+External model
+Policy-native (Ours)
+(a) Overall success rate
+0 200 400 600
+Training Steps
+-0.3
+-0.2
+-0.1
+0.0
+Teacher–Student Gap External </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>settingα=
+0.01achievesthestrongestlate-stageperformance,indicating
+thatlearningtoreflectonthepolicy&#x27;sbehaviorgraduallyim-
+provessubsequenttaskbehavior.Freezingreflection-specific
+learningatα= 0limitslaterbenefits,whileα= 0.001pro-
+vides insufficient supervision to effectively shape reflective
+behavior. In contrast,α= 0.1causes the auxiliary reflec-
+tionobjectivetocompeteexcessivelywithtaskoptimization,
+diverting learning capacity from task completion.
+Effectofthedistillationstrengthλ.Figure4(b)compares
+λ∈ {0.1,0.5,1.0}. A smallλleaves turn-level advantages
+Pick Look Clean Heat Cool Pick2 Avg
+50
+60
+70
+80
+90
+100
+Success Rate (%)
+79.2
+66.7
+77.4
+87.0
+71.4
+64.7
+75.4
+75.0
+72.2
+77.4
+87.0
+76.2
+76.5
+77.6
+83.3
+77.9
+77.4
+91.3
+85.7
+88.2
+83.6
+GRPO SDAR GRSD (Ours)
+Figure5:GeneralizationperformanceontheALFWorldUn-
+seen split.GRSDachieves the highest overall success rate,
+with particularly large gains </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>on Pick2 and Cool.
+closetotheoriginaltrajectory-levelsignal,limitingdecision-
+level differentiation, whereas an overly largeλexcessively
+reshapes them based on potentially noisy teacher–student
+discrepancies. The best performance atλ= 0.5shows that
+moderatemodulationintroducesinformativeturn-levelcredit
+while preserving the verifier-grounded trajectory signal.
+Generalization on ALFWorld Unseen
+Figure 5 evaluates generalization on the ALFWorld Unseen
+split.GRSDachieves an average success rate of83.6%, out-
+performing GRPO and SDAR by8.2%and6.0%, respec-
+tively. The largest gains occur on Pick2 and Cool, where
+GRSDexceeds GRPO by23.5%and14.3%, and SDAR
+by11.7%and9.5%, respectively. By contrasting successful
+andfailedpolicy-nativereflections,GRSDcapturessuccess-
+critical behaviors and recurring failure modes while reduc-
+ing trajectory-specific details. Internalizing this </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>capability-
+compatible guidance encourages more transferable decision
+principles, leading to stronger performance on unseen tasks.</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +540,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

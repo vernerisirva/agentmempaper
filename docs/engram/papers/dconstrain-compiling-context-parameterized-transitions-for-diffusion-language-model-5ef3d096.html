@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../../index.html">Research feed</a> <a href="../../most-cited.html">Most cited</a> <a href="../../trending.html">Trending AI &amp; LLM</a> <a href="../../leaderboard.html">Popularity leaderboard</a> <a href="../../coverage.html">Coverage</a> <a href="../../archive.html">Archive</a> <a href="../../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment · <a href="../../papers/dconstrain-compiling-context-parameterized-transitions-for-diffusion-language-model-e253aee0.html">Current research card and receipt</a></p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>DConstrain: Compiling Context-Parameterized Transitions for Diffusion Language Model Constrained Decoding</h1>
           <p class="hero-copy">Shidong Cao, Jing Ma, Wenhao Chai, Yuchen Tian, Lun Du, Da Zheng</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,441 @@
             <p>Diffusion language models (DLMs) decode multiple tokens in parallel, so individually valid tokens can be incompatible together under a schema. Exact joint inference over a grammar graph enforces compatibility, but it requires token-labeled successors across many hypothetical parser configurations. Encoding stacks an...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>This paper tackles a well-defined, critical bottleneck in diffusion language model decoding with strong theoretical foundations, rigorous correctness proofs, extensive benchmark validation, and practical systems-level optimizations. The evidence provided is robust, thorough, and fully supports the claimed contributions.</p>
+      <p>The authors transparently document limitations, including failure modes on JSONSchemaBench due to unsupported complex schema keywords (e.g., oneOf branch disjointness, general allOf) and note that warm compilation can theoretically still suffer combinatorial growth under extreme nesting depth or canvas ambiguity.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-26T06:10:40.968670+00:00.</p>
+        <p>Coverage: 133264 of 133264 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Diffusion language models (DLMs) decode multiple tokens in parallel, so individually
+valid tokens can be incompatible together under a schema. Exact joint inference over a
+grammar graph enforces compatibility, but it requires token-labeled successors across
+many hypothetical parser configurations. Encoding stacks and field histories in compiled
+states can cause exponential growth, which forces prior exact decoders to fix property
+orders and exclude valid outputs. We presentDConstrain, which compiles schemas into
+context-parameterized transition programs. Cold compilation specializes token consumption
+to local grammar states while retaining context-dependent stack operations, environment
+guards, and caller-dependent deferred parsing symbolically. Tracking field histories as
+runtime values supports arbitrary property order without enumerating field subsets
+offline. At runtime, warm </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>compilation binds reached configurations to these programs
+to construct exact successors, overlapping with the model forward pass because graph
+construction requires no model scores. Furthermore,token-effect groupingmerges tokens
+with identical compiled effects before runtime contexts are bound, so groups are reused
+across stacks and environments even when concrete successors differ. Objective-specific
+score aggregation and token restoration provably preserve both the Viterbi optimum and
+the token-labeled path distribution of ungrouped inference. Across three benchmarks and
+two DLM families, DConstrain compiles 100% of BFCL schemas under arbitrary property
+orders, whereas an optimized finite-state baseline compiles only 71.30–85.81%. Under
+arbitrary property order, it reduces BFCL end-to-end decoding latency by 6.65–46.26 ×
+with 100% schema validity and raises DiffusionGemma&#x27;s BFCL </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>accuracy from 37.27%
+under fixed order to 81.56%.</blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>JSON object. After the first brace closes the inner
+object, parsing the remaining brace requires returning to the caller. If the parent still lacks a required field,
+the token is rejected; otherwise, it may close the parent. The return point depends on the stack, and field
+completion depends on the parsing environment. These contexts can share one compiled procedure: check
+field completion, return to the caller, and resume parsing the remaining bytes. Rather than precomputing
+successors for every combination of stack and field history, we compile how to compute them with the
+runtime context left as a parameter. This separation allows exact successors to be constructed at runtime
+without enumerating all possible contexts during compilation.
+Building on this insight, we proposeDConstrain, which compiles schemas intocontext-parameterized
+transition programs(Figure 1).Cold </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>compilationspecializes token consumption to local grammar states:
+it precomputes byte-level parsing and local transitions wherever inputs are known, and retains context-
+dependent stack operations, environment guards, and deferred parsing symbolically. Tracking field histories
+as runtime values supports arbitrary property order without enumerating field subsets offline. At runtime,
+warm compilationinstantiates these programs for configurations reachable in the current canvas, resolves
+context-dependent operations, and constructs the exact successor relations required for joint inference. Since
+warm graph construction does not require model scores, it overlaps with the model forward pass. Finally,
+token-effect groupingidentifies equivalent compiled token effects during cold compilation, before runtime
+contexts are bound. The resulting groups can be reused across different stacks and </blockquote></details></li><li><strong>Contribution clarity — pages 2–3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>environments, sharing
+successor computation even when the concrete successors differ across contexts. Objective-specific score
+aggregation and token restoration preserve the exact Viterbi optimum and token-labeled path distribution.
+2
+Our contributions are summarized as follows:
+• Successor-Construction Bottleneck.We identify token-labeled successor construction as the primary
+scalability bottleneck in automata-based DLM decoding. Materializing context-specific transitions
+incurs combinatorial growth with nesting and field histories. Even CFGs can require exponential size
+for arbitrary permutations of distinct fields, motivating fixed property orders in prior exact decoders.
+• Context-Parameterized Compilation.We introduce context-parameterized transition programs paired
+with a two-stage compiler and compile-time token-effect grouping. We prove that program execution
+preserves the </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>reference successor relation and that grouping preserves both the Viterbi optimum
+and the full token-labeled path distribution of ungrouped inference. The compiled programs can be
+reused by any constrained-decoding algorithm that consumes token-labeled grammar successors.
+• Exact Unordered Decoding.Across three structured-output benchmarks and multiple DLM tokeniz-
+ers, DConstrain substantially improves compilation coverage and latency under arbitrary property
+order. On BFCL, exact unordered constraints also improve task accuracy over both fixed-order
+constraints and unconstrained decoding.</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>canvas.
+To avoid expensive online parsing during propagation, finite-state pipelines such as DINGO (Suresh et al.,
+2025) precompute token-level transitions offline duringcold compilation. Given a materialized finite state
+space QG, a dense transition table stores an entry for each of the |QG ||V |state–token pairs, turning each
+online query into a table lookup. However, flattening runtime contexts into explicit finite states duplicates
+shared grammar logic and precomputes transitions for contexts that a canvas may never reach. The
+following propositions quantify this state explosion.
+Proposition 3.1(Context expansion; Appendix A.5).Let Qloc be the set of local grammar states, g&gt; 1the
+number of continuation-frame symbols, dmax the stack-depth bound, and B the maximum number of environment
+values per local-state–stack pair. A context-expanded state space contains
+Sdmax ≤ </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>|Qloc|B
+dmax
+∑
+ℓ=0
+gℓ =O |Qloc|B g dmax  (3)
+states. In particular, for bounded-depth brackets of g types, a minimal complete DFA requires1 + ∑dmaxℓ=0 gℓ =Θ(g dmax )
+states. A dense context-expanded transition table therefore stores Sdmax |V |entries, whereas a factorized compiler
+stores at most|Q loc||V |local-state–token entries.
+Proof sketch.Each context-expanded state pairs a local state with a stack of depth at most dmax over g
+frame symbols and one environment value; counting these triples yields Eq. (3). For bounded-depth
+brackets, any two distinct stacks of open brackets require distinct closing sequences. By the Myhill–Nerode
+theorem (Hopcroft et al., 2007), a minimal complete DFA must assign a separate state to every valid stack
+plus one sink state, which bounds the number of table entries required.
+Proposition 3.1 leaves the environment factor B abstract. When a schema </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>includes unordered object
+properties, B itself grows exponentially, and replacing finite automata with context-free grammars does not
+avoid this blow-up.
+Proposition 3.2(Unordered properties; Appendix A.5).For every k≥ 1, there exists an object schema with k
+required unordered properties such that every DFA accepting its valid serializations has at least2 k states, and every
+context-free grammar generating them has size2 Ω(k). A factorized compiler instead requires only O(k) local grammar
+states for this object and tracks its field history in a k-bit runtime environment value.
+Proof sketch.Any two prefixes that have written different subsets of required fields admit different sets of
+valid completions, so the Myhill–Nerode theorem separates all 2 k subsets. For the CFG bound, intersecting
+the schema language with a regular language that fixes field values and counts, and then projecting </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>DConstrain compiles schemas intocontext-parameterized transition programs(Figure 1). These programs
+implement the successor interface in Eq. (4), independently of the downstream constrained-decoding
+algorithm. Cold compilation specializes token consumption to local grammar states while leaving the
+runtime context unbound and retaining context-dependent operations symbolically (Section 4.1). Warm
+compilation executes these programs for reached configurations to construct exact successors (Section 4.2).
+Token-effect grouping partitions tokens by their canonical compiled effects during cold compilation and
+reuses these partitions during warm compilation (Section 4.3). Appendices A.3 and A.5 provide correctness
+and complexity analyses.
+6</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Given a target schema G, DConstrain represents local grammar rules as a recursive transition network
+(RTN) (Woods, 1970), keeping the call stack s and parsing environment e outside the RTN as runtime
+context. Specifically, we decompose the environment as e= (d , η), where d tracks the active container
+depth and η tracks the choice environment (such as the written-field history), giving the full configuration
+c= (q, s, d, η). Cold compilation specializes token consumption to each local grammar state and token pair
+(q,v)while leaving(s,d,η)unbound:
+(q,v)
+ColdCompile
+− − − − − − − → E(q,v) ={Pk}
+Kq,v
+k=1. (5)
+Each program Pk = (Ik,1; . . .; Ik,ℓk ) is an ordered symbolic execution alternative for consuming v from q.
+Its guards may reject a concrete runtime context, and its continuation may depend on a caller selected by
+the incoming stack. Cold compilation evaluates byte matching and local </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>grammar operations wherever
+their inputs are known, retaining context-dependent operations and the input and execution state needed
+to resume deferred parsing. The resulting programs take two forms: residual programs with a deferred
+caller-dependent continuation, and compact summaries with a statically determined target state.
+When token consumption or token-boundary processing must pop a return frame from the incoming stack,
+the caller needed to continue parsing is unknown during cold compilation. The compiler resolves pushes
+and pops whose return destinations can be determined locally. At the first return that requires the incoming
+stack, it records aresidual programwith the remaining token input and the current symbolic execution state.
+Warm compilation uses the concrete stack to resume the caller-dependent continuation. A shared program
+can therefore compute exact successors even </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>when its final local state cannot be determined offline.
+When a program does not require a caller from the incoming stack s, symbolic execution reduces it to a
+compact summary P= (q′, ρ, ∆, m, Ω). Here q′ is the resulting local grammar state, and ρ is the sequence
+of new return frames pushed (and not yet popped) while consuming v. The integers ∆ and m record the
+net change and minimum intermediate change in container depth d. Finally, Ω is an ordered sequence of
+environment guards and updates on η, such as verifying that field a has not yet appeared and recording its
+presence. During warm compilation, binding a summary P to a concrete runtime context (s, d, η) evaluates
+directly to
+Bind(P;s,d,η) =
+(
+{(q′,s∥ρ,d+∆,Ω(η))},d+m≥0,Ω(η)̸=⊥,
+∅, otherwise,
+(6)
+where ∥ appends frames to the stack and ⊥ indicates a violated guard (see Appendix A.3 for the full
+specification with auxiliary </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>metadata). For these summaries, binding evaluates the remaining guards and
+updates under (s, d, η) and constructs the successor without recompiling grammar logic for that context.
+Together, summaries and residuals allow configurations with the same local state q to reuse E(q , v) even
+when their successors differ.
+The choice environment is likewise handled through guarded runtime operations. For an object with k
+fields under arbitrary property order, η stores the set of written fields as a runtime bitmask, while the
+compiled operator Ω encodes the guards for field uniqueness and required-field completion. A single
+program set E(q , v) is shared across the 2 k possible field histories, so cold compilation does not enumerate
+those subsets as local grammar states. Concrete histories remain runtime values, and program execution
+preserves the order and scope of their guards and updates.</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>execution preserve the reference
+successor relation, including caller-dependent continuations.
+Theorem 4.1(Exact successor construction; Appendix A.3).For every reached configuration c and candidate
+token v, warm compilation returns
+bTG (c,v) =T G (c,v)(8)
+under the reference parser semantics. Consequently, running grammar propagation with bTG reproduces the exact
+layers {Ci} and transitions {Ei} of Eq. (1) from the same initial set C0 and candidate sets {V ti }. Under the same
+acceptance or continuation condition, both graphs admit the exact same token-labeled window language.</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Parameterized programs share transition logic across runtime contexts, but evaluating candidate tokens
+separately at each reached configuration retains the vocabulary factor in Eq. (2). We extend token
+aggregation in finite-state inference (Dang &amp; Ermon, 2026) to context-parameterized programs: during cold
+compilation, tokens are grouped by their canonical compiled effects at each local state, before any concrete
+stack or environment is bound. For an unconstrained string rule, for example, many text tokens compile to
+the same continuation program (Figure 1). We define the grouping relation at local stateqby
+v1 ∼q v2 ⇐ ⇒Canon(E(q,v 1)) =Canon (E(q,v 2)) . (9)
+Cold compilation records the partition Πq =V/∼ q. Canonicalization retains instruction order, operands,
+stack and environment operations, and execution-relevant boundary and residual metadata. Canonical
+equality is a sufficient, not </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>necessary, condition for identical successor sets under every admissible runtime
+context (Appendix A.3). The same partition can therefore be reused across different stacks and environments,
+even though their concrete successor sets may differ.
+The offline partition Πq is shared by all configurations with local state q. At position i, the candidate set
+selects its active groups, Πtq,i ={G∈Π q :G∩ Vti ̸=∅} . For each reached configuration c= (q, s, e) and
+active group G∈Π tq,i, warm compilation evaluates the successor relation once using any representative
+tokenv G ∈G∩ Vti :
+bTG (c,G) = bTG (c,v G),v G ∈G∩ Vti . (10)
+Using these representative successor sets, warm compilation directly constructs one group-level edge
+(c, G, c′) for each returned successor c′ ∈ bTG (c, G), without first materializing the corresponding token-level
+edges. This yields the grouped transition layer
+EΠi = (c,G,c </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(13)
+Sum-product inference weights each group-level edge by Mi(G), whereas max-product inference uses
+mi(G). For any fixed source configuration c, the active groups are disjoint and all tokens within each group
+have the same successor set. These objective-specific reductions therefore preserve the weighted transition
+operator betweencand every successor configurationc ′ for⊕ ∈ {+, max}:
+A⊕i (c,c ′) = M
+v∈V ti :c ′∈TG (c,v)
+pi(v) =
+M
+G∈Πtq(c),i :c ′∈ bTG (c,G)
+r⊕i (G),r +i =M i,r maxi =m i. (14)
+After selecting a group-level edge, DConstrain restores a token v∈G∩ V ti according to the same inference
+objective. Sum-product restoration is applied to selected groups with positive mass Mi(G)&gt; 0. The
+restoration rules are
+Pr(v|G) = pi(v)Mi(G) (sum-product),v∈arg maxv′∈G∩V ti pi(v′)(max-product). (15)
+The following theorem shows that grouping preserves weighted inference.
+Theorem 4.2(Grouping </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>preserves inference; Appendix A.4).Let Πq be the token-effect partitions of Eq. (9), and
+assume a positive partition function and exact arithmetic. Under both chain and tree inference, grouped sum-product
+inference with the restoration rule in Eq. (15) preserves both the partition function and the exact token-labeled path
+distribution of ungrouped inference. Furthermore, grouped max-product inference attains the exact Viterbi optimum
+and recovers every optimal token sequence when all ties are retained.
+Solver-agnostic inference interface.Because DConstrain preserves the exact successor relationT G (c, v)
+and both weighted transition operators, the same grouped graph representation supports different automata-
+based solvers. Appendix D.2 evaluates both Viterbi decoding and the tree-based sampling algorithm of
+Dang &amp; Ermon (2026).
+Runtime integration.Because neither warm compilation nor </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 1 evaluates cold compilation under fixed and arbitrary property order, with nesting depth limited to
+four for comparability with the finite-state baselines. The BFCL runtime evaluation uses two complementary
+cohorts. Table 2 counts cold admission, runtime completion, strict-schema validity, and official semantic
+accuracy over all 2,495 cases; TPS and TPF use each row&#x27;s completed cases. Table 3 defines a common
+runtime-success cohort independently for each model and property-order condition by intersecting the four
+reported methods within that condition. Schema-invalid completions remain in each cohort. DINGO-Opt
+compiles 71.30% of BFCL schemas with LLaDA2.2 and 85.81% with DiffusionGemma under Any-order.
+Table 2 reports its Any-order outcomes on the full pool. Including it in the intersection would substantially
+shrink the common-success cohorts in Table 3; Table 6 compares </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>DINGO-Opt and DConstrain on their
+paired successful cases. Each order condition has its own common-success cohort. Appendix B.2 specifies
+the accounting rules.
+Cold-compilation efficiency.DConstrain reduces compilation cost across both tokenizers and all datasets.
+Under fixed order and depth four, it is 3.88–4.83 × faster than DINGO-Opt on paired cases, even though
+DINGO-Opt already shares our C++ pipeline and CSR representation (Appendix B.3). The gap widens
+under arbitrary property order: DConstrain keeps 100% compilation coverage on BFCL and CFB, whereas
+DINGO-Opt loses substantial coverage. On the cases that both methods compile, DConstrain remains 3.54–
+10.39× faster. On JSB, most remaining DConstrain failures with the LLaDA2.2 tokenizer come from JSON
+Schema features outside the supported fragment, such as oneOf exclusivity and general allOf intersection
+(13.7% of all schemas); </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>4.8% exceed compilation resource or construction budgets (Appendix D.5). Mature
+engines also support only part of this benchmark: on its GitHub-Hard split, XGrammar and Guidance
+declare support for 69% and 60% of the schemas (Geng et al., 2025).
+Runtime completion and throughput.DConstrain completes all 2,495 cases with 100% strict-schema
+validity under both models and both property-order settings (Table 2). On the common cohorts in Table 3,
+it has the highest TPS among the constrained methods in all four settings. Its TPS is 1.56–17.03 × that of
+LAVE-Opt and 13.15–30.21× that of EPIC-Opt. Under Schema-order, it reduces overhead above Native-Opt
+by 10.14× for LLaDA2.2 and 21.75 × for DiffusionGemma relative to DINGO-Opt. On the paired Any-order
+cohorts in Table 6, DConstrain reduces end-to-end latency by 6.65 × and 46.26×, and solve latency per
+forward by 26.40×and 108.54×, </blockquote></details></li><li><strong>Contribution clarity — pages 10–11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>respectively.
+10
+Table 1.Cold-compilation performance on BFCL, JSONSchemaBench (JSB), and ComplexFuncBench (CFB). Suc-
+cess@180s is the fraction of all attempted schemas compiled successfully within 180 s; P50/P95 use each method&#x27;s
+successful cases. DINGO-Opt ∗ retains DINGO&#x27;s finite-state strategy with the same engineering optimizations as
+DConstrain (Appendix B.3). Speedup † is the row method&#x27;s mean latency divided by DConstrain&#x27;s on paired successful
+cases; timeouts count only toward Success@180s.
+LLaDA2.2 DiffusionGemma
+Method Success(%)P50(s)P95(s)Speedup † Success(%)P50(s)P95(s)Speedup †
+BFCL — fixed order
+DINGO 90.3 54.30 132.90 92.9×91.7 38.45 115.41 140.4×
+NFA 82.5 61.30 148.50 113.4×86.0 45.52 122.17 167.4×
+DINGO-Opt∗ 100.02.21 5.64 3.92×100.01.20 3.29 3.88×
+DConstrain 100.0 0.58 1.48 — 100.0 0.31 0.82 —
+BFCL — any order
+DINGO-Opt∗ 71.30 5.85 12.25 9.43×85.81 3.76 14.16 </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>10.39×
+DConstrain 100.0 0.66 1.23 — 100.0 0.41 0.90 —
+JSB — fixed order
+DINGO 67.7 38.00 129.11 85.0×67.7 31.97 96.34 122.9×
+NFA 63.7 45.26 128.40 102.8×71.3 30.71 113.85 114.0×
+DINGO-Opt∗ 74.8 2.51 70.50 4.83×77.6 1.65 37.66 4.53×
+DConstrain 81.4 0.60 14.14 — 83.3 0.37 8.27 —
+CFB — fixed order
+DINGO 34.8 115.18 159.24 121.9×44.7 84.73 124.04 174.6×
+NFA 32.5 131.29 175.14 132.0×74.0 116.63 171.69 221.9×
+DINGO-Opt∗ 100.04.66 7.34 4.02×100.02.21 3.02 3.96×
+DConstrain 100.0 1.17 1.78 — 100.0 0.56 0.76 —
+CFB — any order
+DINGO-Opt∗ 9.9 7.63 16.69 8.12×13.7 2.90 9.40 3.54×
+DConstrain 100.0 0.99 1.41 — 100.0 0.80 1.16 —
+Table 6 reports end-to-end and per-forward solver latency on the DConstrain/DINGO-Opt common-success
+cohorts. Warm compilation overlaps the model forward pass. In every plotted setting of Figure 2, at least
+94% of warm-compilation calls finish within the mean forward time. </blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Property order changes task accuracy.Schema-order is a substantive decoding restriction for DLMs. On
+the full 2,495-case BFCL pool in Table 2, allowing arbitrary property order raises DConstrain&#x27;s semantic
+accuracy from 72.71% to 81.60% for LLaDA2.2 and from 37.27% to 81.56% for DiffusionGemma: gains of
+8.89 and 44.29 percentage points, respectively, with 100% schema validity throughout. Native-Opt accuracy
+changes by only −0.12 and +0.16 points under the corresponding prompt conditions. The much larger
+constrained-decoding gains indicate that fixing the field order excludes schema-valid outputs that the
+models prefer. These comparisons use the same full pool; the separately selected cohorts in Table 3 support
+within-order comparisons. The higher LLaDA2.2 TPS in the Any-order common panel reflects its easier
+case composition: the shared cohort contains 2,149 cases, compared with 2,448 </blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>accuracy (Acc.) use 2,495 as the denominator; TPS and TPF use each row&#x27;sNcompleted cases.
+Schema-order
+DiffusionGemma LLaDA2.2
+MethodN
+Cold
+(%)
+Run
+(%)
+Valid.
+(%) TPF
+Acc.
+(%) TPS
+Overhead
+(%)↓N
+Cold
+(%)
+Run
+(%)
+Valid.
+(%) TPF
+Acc.
+(%) TPS
+Overhead
+(%)↓
+Native-Opt2495—100.0089.50 8.0476.39 165.14 0.0 2495—100.0094.877.40 80.80 752.25 0.0
+Verification-based
+LAVE-Opt 2272100.0091.06 91.06 6.05 36.71 ↓39.68 6.00 2652.3 2480100.0099.40 99.40 4.67 72.55 ↓8.25 221.51 239.6
+EPIC-Opt 2024100.0081.12 80.92 2.94 36.63 ↓39.76 3.43 4714.6 2463 98.88 98.72 98.72 5.62 63.41 ↓17.39 24.80 2933.3
+Automata-based
+DINGO-Opt2495 100.00 100.00 100.008.11 37.19 ↓39.20 23.13 614.02495 100.00 100.00 100.006.86 72.63 ↓8.17 101.32 642.4
+DConstrain 2495 100.00 100.00 100.00 8.13 37.27 ↓39.12 130.47 5.64× 26.6 23.10× 2495 100.00 100.00 100.00 6.89 72.71 ↓8.09 437.94 4.32× 71.8 8.95×
+Any-order
+DiffusionGemma </blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>LLaDA2.2
+MethodN
+Cold
+(%)
+Run
+(%)
+Valid.
+(%) TPF
+Acc.
+(%) TPS
+Overhead
+(%)↓N
+Cold
+(%)
+Run
+(%)
+Valid.
+(%) TPF
+Acc.
+(%) TPS
+Overhead
+(%)↓
+Native-Opt2495—100.0090.34 8.14 76.55167.90 0.0 2495—100.0094.95 7.21 80.68736.38 0.0
+Verification-based
+LAVE-Opt 2408 97.07 96.51 96.47 7.71 79.20 ↑2.65 9.50 1667.4 2420 97.07 96.99 96.99 5.74 79.24 ↓1.44 313.71 134.7
+EPIC-Opt 2212 92.38 88.66 88.18 7.44 74.71 ↓1.84 6.28 2573.6 2151 86.41 86.21 86.21 6.09 65.05 ↓15.63 37.35 1871.6
+Automata-based
+DINGO-Opt 2141 85.81 85.81 85.81 8.13 69.85 ↓6.70 2.96 5572.3 1779 71.30 71.30 71.308.1159.30 ↓21.38 42.39 1637.2
+DConstrain 2495 100.00 100.00 100.00 8.15 81.56 ↑5.01 103.82 35.07× 61.7 90.28× 2495 100.00 100.00 100.00 8.10 81.60 ↑0.92 386.70 9.12× 90.4 18.10×
+Bold marks the best values within each model and order panel, including ties, and highlights DConstrain overhead. Acc. subscripts
+show percentage-point </blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Valid.
+(%) TPF
+Acc.
+(%) TPS
+Overhead
+(%)↓
+Valid.
+(%) TPF
+Acc.
+(%) TPS
+Overhead
+(%)↓
+Native-Opt 89.70 7.0778.50 145.71 0.094.977.42 81.04 754.40 0.0
+Verification-based
+LAVE-Opt100.005.89 48.19 ↓30.31 6.76 2055.5100.004.67 72.74 ↓8.30 221.32 240.9
+EPIC-Opt 99.73 3.19 48.72 ↓29.78 3.81 3724.4100.005.63 64.65 ↓16.39 25.00 2917.6
+Automata-based
+DINGO-Opt100.00 7.1348.88 ↓29.62 21.48 578.4100.006.95 72.99 ↓8.05 93.03 710.9
+DConstrain 100.00 7.13 48.88 ↓29.62 115.10 5.36× 26.6 21.75× 100.00 6.95 72.99 ↓8.05 443.47 4.77× 70.1 10.14×
+Any-order
+DiffusionGemma(N=2,201)LLaDA2.2(N=2,149)
 
-        <ul></ul>
+Valid.
+(%) TPF
+Acc.
+(%) TPS
+Overhead
+(%)↓
+Valid.
+(%) TPF
+Acc.
+(%) TPS
+Overhead
+(%)↓
+Native-Opt 91.467.8179.46165.63 0.095.53 7.41 82.78756.59 0.0
+Verification-based
+LAVE-Opt100.007.43 83.55 ↑4.09 9.92 1569.7100.005.75 82.60 ↓0.18 315.63 139.7
+EPIC-Opt 99.45 7.51 84.55 ↑5.09 6.30 2529.0100.006.09 75.48 ↓7.30 37.34 </blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>1926.2
+Automata-based
+DConstrain 100.00 7.81 84.87 ↑5.41 110.50 49.9 100.00 8.22 83.15 ↑0.37 490.98 54.1
+Bold marks the best values within each model and order panel, including ties, and highlights DConstrain overhead. Acc. subscripts
+show percentage-point changes from Native-Opt:↑indicates an increase and↓a decrease. Overhead is
+(TPSNative-Opt/TPS−1)×100%. Under Schema-order, DConstrain TPS and Overhead subscripts give throughput speedups and
+overhead-reduction factors over DINGO-Opt, respectively. The Any-order comparison with DINGO-Opt appears in Table 6. TPS/TPF
+accounting follows Table 2. The -Opt suffix denotes our implementation optimizations and decoding adaptations for the baselines.
+Table 4.Compiler ablations on BFCL with arbitrary property order. Values are means; gray numbers are ratios to the
+full system.
+Variant Cold (s)↓Solve (ms)↓Memory (MiB)↓
+Full (any order) 0.72 3.72 </blockquote></details></li><li><strong>Contribution clarity — pages 14–15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>5.94
+w/o Two-Stage Env 10.52(14.61×)3.83(1.03×)20.97(3.53×)
+w/o Local-State Reuse 1.87(2.60×)3.75(1.01×)12.98(2.19×)
+w/o Token Grouping 0.96(1.33×)25.32(6.81×)24.42(4.11×)
+unsuccessful check triggers resampling, a smaller batch, or recovery. Parallel batch verification reduces the
+number of sequential checks, but a failed batch still requires additional selection and validation. This cost
+depends on how often proposals are accepted, whereas automata-based inference resolves compatibility
+within the weighted graph. Native DLM refinement can revise temporarily incompatible assignments.
+Maintaining feasibility of committed updates restricts these denoising trajectories, and proposal filtering
+14
+Table 5.Compiled representation statistics with the LLaDA2.2 tokenizer.
+Dataset Method States Edges (10 3) Recorded payload (MB)
+Mean P50 P95 P50 P95
+BFCL DINGO 228.74 524.77 1 226.27 54.20 </blockquote></details></li><li><strong>Contribution clarity — page 16</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We presented DConstrain, a compiler for constrained decoding in diffusion language models. Finite-state
+compilers expand runtime contexts into states. For unordered properties, this blow-up is exponential
+even for context-free grammars, so existing exact decoders fix the property order. DConstrain instead
+compiles reusable context-parameterized transition programs, which keep the stack and the field history
+as runtime parameters and still give joint inference exact successors. Warm compilation and grammar
+propagation overlap the model forward pass, and token-effect grouping shrinks the graph while preserving
+the ungrouped graph&#x27;s Viterbi optimum and token-labeled path distribution. Together, these choices
+substantially improve compilation coverage and latency and reduce constrained-decoding overhead while
+preserving schema validity and task accuracy. They also make arbitrary property </blockquote></details></li><li><strong>Contribution clarity — page 30</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>order
+Native-Opt 94.87 85.42 — 89.50 1948.23 —
+DINGO-Opt100.0264.23 32.45100.012874.32 216.72
+DConstrain 100.0 115.21 2.29× 3.16 10.27× 100.0 2521.42 5.11× 9.95 21.78×
+BFCL — any order
+DINGO-Opt100.0813.20 74.18100.0145529.00 3195.39
+DConstrain 100.0 122.35 6.65× 2.81 26.40× 100.0 3145.64 46.26× 29.44 108.54×
+JSB — fixed order
+Native-Opt 73.7 169.42 — 55.3 1894.82 —
+DINGO-Opt100.02282.87 172.57100.054323.33 853.25
+DConstrain 100.0 327.61 6.97× 11.78 14.65× 100.0 5388.21 10.08× 34.17 24.97×
+decoding budgets count as runtime failures; schema-invalid completions count against validity but remain
+completed runs.
+Throughput accounting.For the main BFCL tables, TPF is the number of model non-stop token IDs
+divided by all generation forwards for the selected cases. CPU-generated completion text is excluded
+from model-token counts. The Overhead columns report inverse-TPS overhead over </blockquote></details></li><li><strong>Contribution clarity — pages 37–38</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We further analyze the remaining DConstrain compilation failures on JSONSchemaBench with the LLaDA2.2
+tokenizer. Table 11 categorizes all 1,072 failed schemas out of 5,754, corresponding to an 18.6% failure rate
+and an 81.4% success rate. Most failures arise from unsupported schema semantics rather than compiler
+execution failures: semantic-coverage limitations account for 789 cases (13.7% of the full benchmark and
+73.6% of all failures). Resource limits account for another 274 cases (4.8% of the benchmark), primarily
+RSS exhaustion and the 180 s compilation timeout. Only nine cases (0.2%) are attributable to known
+implementation errors or unresolved compiler behavior.
+The dominant failure modes therefore reflect the current supported schema fragment rather than failures of
+37
+Table 12.Targeted semantic audit of 305 historical DConstrain rejections. All counts refer to schemas. </blockquote></details></li><li><strong>Contribution clarity — pages 38–39</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>of the current system.
+Limitations.DConstrain substantially reduces the cost of nested constraints during cold compilation by
+retaining a symbolic RTN representation rather than expanding stack contexts into finite states, and this
+representation can in principle express context-free structure. However, factorization does not eliminate the
+38
+worst-case complexity of joint inference. During warm compilation, uncertainty over unresolved token
+choices can propagate across the decoding canvas and induce a rapidly growing set of reachable runtime
+contexts; in the worst case, this expansion can still be exponential in nesting depth or other sources of
+branching. DConstrain therefore extends the practical nesting depth substantially relative to finite-state
+baselines, but it does not provide unbounded or uniformly efficient compilation for arbitrary deeply nested
+grammars.
+39</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +507,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

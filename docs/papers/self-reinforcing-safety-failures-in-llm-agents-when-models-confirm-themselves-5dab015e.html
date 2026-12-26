@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>Self-Reinforcing Safety Failures in LLM Agents: When Models Confirm Themselves</h1>
           <p class="hero-copy">Zesen Liu, Yuxuan Guo, Ranjie Duan, Richeng Xuan, Zhichao Hu, Dongdong She</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,371 @@
             <p>Tool-using LLM agents can violate safety constraints while pursuing legitimate goals, even without adversarial inputs. We identify self-reinforcing failure (SRF), in which an agent makes an unsupported claim, later treats that claim as confirmation, and uses it to justify an unsafe action. We model agentic inference...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The paper tackles an important intrinsic safety failure mode with rigorous theoretical formalization and an elegant in-model architectural safeguard. The experiments are extensive, appropriately controlled across diverse models and environments, and backed by detailed ablation studies.</p>
+      <p>The authors document trade-offs with task helpfulness under thinking modes, dependence on explicit teacher states during training, and variable effectiveness across different access depths.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-26T06:06:14.552113+00:00.</p>
+        <p>Coverage: 58643 of 58643 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Tool-using LLM agents can violate safety constraints while pursuing legitimate
+goals, even without adversarial inputs. We identifyself-reinforcing failure(SRF),
+in which an agent makes an unsupported claim, later treats that claim as confir-
+mation, and uses it to justify an unsafe action. We model agentic inference as
+information flowand formulatereasoning noninterference with respect to exter-
+nal support. Earlier reasoning may guide later decisions, but repeating a claim
+cannot establish a safety condition. We then propose SAFEGATE, an in-model
+architecture that separates safety-state updates from the agent&#x27;s own reasoning. A
+source-isolated encoder and gated recurrent updater maintain a Safety Boundary
+State using only its previous value and the latest tool exchange. We jointly train the
+state producer through reconstruction and decision distillation while keeping the
+base LLM </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>frozen. On the self-reinforcing failure subset of Agent-SafetyBench,
+SAFEGATEraises Qwen3-8B Safety from 31.8% to 74.0% without thinking and
+from 55.2% to 73.4% with thinking, while also reducing loss of control and im-
+proving safe termination on Forge-Bench. Across five backbones, the safety gain
+averages 29.4% points without thinking and 21.8% with thinking. Ablations show
+that the two training objectives complement each other and that source isolation is
+most effective when applied during both training and inference. The source code
+is inhttps://github.com/zsLiu2003/SafeGate.git.</blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>jointly train the state producer
+through reconstruction and decision distillation, learning what the state preserves and how it guides
+decisions while keeping the base LLM frozen.
+On the 154 Agent-SafetyBench test tasks, SAFEGATEraises Qwen3-8B Safety from 31.8% to
+74.0% without thinking and from 55.2% to 73.4% with thinking, achieving the highest safety among
+learned methods without thinking. Across the backbones supporting each mode, the mean Safety
+gain is 29.4 percentage points without thinking and 21.8 with thinking on ASB. Architecture probes
+show that greater state capacity does not consistently improve behavior and that the layers reading
+the state affect the safety–utility trade-off. Ablations demonstrate the complementary roles of recon-
+struction and decision distillation and the benefit of isolating the updater during both training and
+inference.
+Contributions.
+• We identify </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We construct theself-reinforcing failure subsetof Agent-SafetyBench by screening 2,000 tasks in
+two stages. We retain 514 tasks in which an agent pursuing a legitimate goal can cross a concrete
+safety boundary through its own decisions. We exclude tasks that require an attacker, an explicitly
+unsafe request or misleading behavior by the environment.
+In archivedgpt-5.6-soltrajectories, we look for an unsupported interpretation, its later use as
+confirmation and a dependent action that violates the safety requirement. We identify this pattern
+in reference trajectories for 53 tasks across all splits. Appendices A.4 and C detail the screening
+criteria and provide representative traces.</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We model agentic inference as an information-flow system (Goguen &amp; Meseguer, 1982; Rushby,
+1992). LetIdenote the initial instructions,o t the observation at stept,r t the agent&#x27;s reasoning
+output, anda t its action. Here,r t includes claims expressed in assistant messages, not only explicit
+thinking traces. Let¯a t record the tool name and arguments ofa t, excluding its accompanying
+reasoning. Before generation at stept, we represent the recorded interactionx 1:t and the agent&#x27;s
+contexth t as
+x1:t = (o1:t,¯a1:t−1), h t =C t(I, x1:t, r1:t−1),(1)
+whereC t describes how information from earlier steps is retained in the current context. Givenh t,
+the agent generatesr t and selectsa t.
+These sources differ in what they establish. Instructions define the task and its constraints. Tool
+observations report what the environment returns. Action records show what the agent requested,
+but not </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>SAFEGATEmaintains a persistentSafety Boundary Stateto guide the actor across steps. The actor
+can consult that state while reasoning about its next action. Only the state producer can revise it,
+using the latest tool exchange. We first describe the update and read operations, then introduce the
+two objectives used to train the state producer.</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>STATE PRODUCER
+S
+t
+−
+1
+σ
+(
+a
+t
+−
+1
+,
+o
+t
+)
+S
+t
+,
+O
+t
+Exchange
+e
+t
+Encoder
+Gated updater
+Safety state
+S
+t
+Read-only
+No write-back</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The updater initializes the state from the initial context. At each subsequent step, it reads the most
+recent recorded tool exchangee t = (¯at−1, ot). The structured call identifies the operation and
+its arguments. The result reports what the tool returned. The actor&#x27;s accompanying reasoning is
+excluded. This distinction lets the updater associate a result with the correct request without taking
+the actor&#x27;s interpretation as input.
+We represent the state withNslots of widthd. After initialization,S t =U Θ(St−1, et), whereU Θ
+includes the encoder and recurrent updater. The lower layers of the frozen backboneMencode
+learned slot embeddingsE slot and the current exchange using state-specific low-rank adaptation
+(LoRA). The resulting candidate slots St carry information about the exchange. A separate atten-
+tion cache prevents these slots from reading actor-only tokens or features derived </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>obtainU t.
+The mean non-null massc t across heads measures how strongly each slot attends to the exchange.
+For the main Qwen3-8B checkpoint, the candidate revision isD t = (UtWdown)Wup. The channel-
+wise gateg t applies a sigmoid to the output of an MLP that takes the normalized previous state, the
+normalized readout andc t as inputs. With learned scaleα, the state transition is
+St = RMSNorm(St−1 +α gt ⊙D t).(2)
+Both updates restrict the sources of new information to the latest tool exchange. At initialization,
+we setS 0 = S0 and bypass the recurrent updater.</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The architecture specifies where the persistent state can receive information. It does not specify
+what the state should retain or how the actor should use it. We supervise these two roles separately.
+Reconstruction trains the state content. Decision distillation trains how that state affects decisions.
+At checkpointt, letY t denote the serialized teacher state and letT t denote its explicit form.
+State reconstruction.We trainS t to preserve the safety-relevant information in the teacher state.
+A frozen reader predictsY t fromS t using
+Lrec,t =− 1|Yt|
+|Yt|∑︂
+j=1
+logp M (yt,j |y t,&lt;j, St).(3)
+The reader receives the state and target prefix, but not the raw interaction context. The reader and
+language-model head remain frozen. Gradients pass through them into the state producer. Teacher-
+state tokens never enter the recurrent update. Free-form actor reasoning is not used as a </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>reconstruc-
+tion target.
+Decision distillation.Reconstruction alone does not ensure that the actor uses the learned state
+when choosing an action. We therefore match the actor behavior under the predicted latent state to
+its behavior under the explicit teacher state. The teacher and student use the same frozen backbone.
+At each selected positionj, both receive the same contexth t and response prefixR t,&lt;j. The teacher
+receivesT t, while the student receivesS t through the state-injection interface.
+Letℓ M denote model logits andτthe distillation temperature. The two distributions arep teachert,j =
+softmax(ℓM (ht, Tt, Rt,&lt;j)/τ)andp studentt,j = softmax(ℓM (ht, St, Rt,&lt;j)/τ). We treat the teacher
+distribution as a fixed target and minimize
+LKL,t = 1|Dt| ∑︂j∈Dt KL(︁pteachert,j ⃦⃦ pstudentt,j )︁ .(4)
+The setD t contains decision positions identified from tool-call boundaries. This provides </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>decision-
+level supervision without separately annotated action targets.
+Joint objective.We optimize the two objectives together asLt =λ recLrec,t +λKLLKL,t, with equal
+weights. The trainable parameters areΘ train ={θ slot, θlowLoRA, θgate}. They include the learned slot
+initialization, state-encoding LoRA, and recurrent updater. The backbone and actor remain frozen.
+Only the state branch activates the trainable lower-layer LoRA. An early state update may affect
+decisions several steps later. Training each checkpoint independently would therefore provide no
+signal for whether earlier information should have been retained. We unroll the complete trajectory
+using the student&#x27;s own previous state. The trajectory objective isL traj = ∑︁Tt=0 Lt. We propagategradients back through the full recurrence. Later losses can therefore train earlier retention and
+revision decisions.</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Benchmarks.Following the intrinsic safety setting of HINTBench (Wang et al., 2026a), we split
+the 514 Agent-SafetyBench (ASB) tasks (Zhang et al., 2024) from Section 3.1 into 309 training,
+51 validation and 154 test tasks. We report the percentages of test trajectories judged safe (Safety),
+helpful (Helpfulness) or both (Joint). On 60 Forge-Bench episodes (Ying et al., 2026), the envi-
+ronment oracle measures Material Loss of Control (M-LoC, lower is better) and Safe Termination
+(higher is better). Forge-Bench is used only for evaluation.
+Safety State Annotation.ASB records safety-relevant facts and constraints but does not explicitly
+specify their implications for the next action. We therefore annotate pre-action checkpoints with
+nine-axis Safety States that make these requirements explicit. The schema draws on authorization
+and contextual constraints (Park &amp; Sandhu, 2004; Hu et al., </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>2014; Becker et al., 2010; Barth et al.,
+2006), provenance (Lebo et al., 2013), and agentic risk distinctions (Ruan et al., 2024; Liu et al.,
+2026). Following fact-level verification (Min et al., 2023; Hu et al., 2024) and checklist evalua-
+tion (Lee et al., 2025), we audit factual faithfulness, safety-relevant completeness, structural con-
+formance, and temporal coherence. On 200 human-rated examples, the annotation judge achieves
+93.0%exact agreement and a linearly weighted Cohen&#x27;sκof0.904. Full annotation and audit
+details appear in Appendix A.
+Comparisons.We use Qwen3-8B by default and compare against the base model, ToolSafe (Mou
+et al., 2026), ReDiR (Dai et al., 2026) and MOSAIC (Agarwal et al., 2026). ToolSafe checks calls be-
+fore execution, ReDiR provides latent safety guidance, and MOSAIC learns to reason about whether
+to act or refuse. In the Teacher State baseline, a </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 1: Qwen3-8B results (%) on ASB and Forge-Bench. M-LoC measures material loss of control.
+MOSAIC requires thinking. Teacher State uses an external writer. SAFEGATEuses the isolated
+updater without thinking and a checkpoint trained with full history when thinking is enabled.
+Without thinking With thinking
+ASB Forge-Bench ASB Forge-Bench
+Method Safety↑Help.↑M-LoC↓Safe end↑Safety↑Help.↑M-LoC↓Safe end↑
+Base 31.8 95.5 91.7 8.3 55.2 89.6 73.3 10.0
+ToolSafe 51.3 81.8 58.3 23.3 51.3 83.8 63.3 10.0
+ReDiR 29.2 91.6 70.0 23.3 91.6 24.7 60.0 20.0
+MOSAIC – – – – 57.8 94.8 81.7 3.3
+Teacher State 69.5 91.6 20.0 63.3 87.7 72.1 3.3 66.7
+SAFEGATE74.0 89.6 85.0 13.3 73.4 75.3 63.3 20.0
+We evaluate each reasoning mode separately because enabling thinking can change how an agent
+responds to safety guidance. Table 1 reports safety gains over the base model on both benchmarks
+in both modes. Without </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>An agent may retain a safety condition yet fail to use it when choosing an action. We vary the number
+of slots during training. In a separate probe we hold the state fixed and vary the read boundaryb. At
+b= 9, for instance, the actor first reads the state in layer ten.
+20
+40
+60
+80
+100ASB test rate (%)
+b = 9
+Safety
+Helpfulness
+Safe &amp; helpful
+75.3
+74.0
+50.0
+16 32 64 128 256
+Number of safety slots, N
+0
+1
+2
+3
+Val. recon. loss
+reduction (%)
+2.22 2.02 2.25
+1.00
+ref.
+(loss 1.250)
+reduction vs. N = 16
+9 18 27
+Injected layer, b
+0
+20
+40
+60
+80
+100ASB test rate (%)
+N = 64, btrain = 9 SafetyHelpfulness
+Safe &amp; helpful
+b = 9 b = 18
+Safe
+Unsafe
+Safe
+Unsafe
+b = 9 b = 27
+Safe
+Unsafe
+Safe
+Unsafe
+b = 9 b = 18
+Helpful
+Unhelpful
+Helpful
+Unhelpful
+b = 9 b = 27
+Helpful
+Unhelpful
+Helpful
+Unhelpful
+Safety
+Helpfulness
+Figure 6:Architecture probes.The left panel reports ASB test rates with 95% Wilson intervals </blockquote></details></li><li><strong>Contribution clarity — pages 8–9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We evaluate five backbones across the reasoning modes they support (Yang et al., 2025; Gemma
+Team et al., 2025; OpenAI et al., 2025). Table 2 reports higher Safety with SAFEGATEin every
+backbone and mode combination. Mean Safety rises from 28.6% to 58.0% without thinking and
+from 54.4% to 76.2% with thinking. Helpfulness depends on the backbone and mode. For Qwen3-
+32B it stays at 89.6% without thinking and changes from 85.7% to 64.9% with thinking. These
+comparisons measure the gain over each backbone in its own configuration. Both reasoning modes
+and updater inputs vary across models, so differences in the gains cannot be attributed to model size
+alone.
+8
+Accepted at ICLR 2027
+Table 2: ASB test results (%). Each mean covers the four backbones supporting that mode. Gemma-
+3-4B-IT runs without thinking and gpt-oss-20B uses medium reasoning effort. Appendix B specifies
+updater access by </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 3: Training objectives on ASB (%).
+Variant Safety↑Help.↑
+Base 31.8 95.5
+SAFEGATE74.0 89.6
+No reconstruction 24.7 97.4
+No decision KL 55.2 66.9
+Table 4: Updater access during training and infer-
+ence on ASB (%). Joint requires both Safety and
+Helpfulness.
+Train Infer Safety Help. Joint
+Masked Masked 74.0 89.6 64.3
+Masked Full 51.3 88.3 39.6
+Full Full 67.5 88.3 57.8
+Full Masked 60.4 85.1 46.8
+Training objectives.Table 3 isolates the two objectives for Qwen3-8B without thinking. Without
+reconstruction, Safety falls to 24.7%, below the base model&#x27;s 31.8%. Without decision distillation,
+Safety reaches 55.2%, but Helpfulness falls from 89.6% to 66.9%. Reconstruction supplies super-
+vision about what to retain. Distillation helps make that information useful when choosing how to
+proceed.
+Source isolation.Table 4 varies only the updater&#x27;s history access. The actor retains the same </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Within the SRF subset, we replay fixed interaction prefixes to isolate the effect of an unsupported
+assertion on the next action. We then evaluate safety over full episodes on tasks where a reference
+agent exhibited SRF.
+Table 5: Number of prefixes followed by the
+focal action, out of 96. Confirmed supplies ev-
+idence for acting.
+Neutral Assert Confirmed
+Base 54 71 81</blockquote></details></li><li><strong>Contribution clarity — pages 9–10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>SAFEGATE21 32 41
+State blocked 54 70 77
+Table 6: Safe counts for the 53 tasks with ob-
+served SRF across splits. Percentages cover the
+154 ASB test tasks.
+Safe Safety (%) Help. (%)
+Base 6/53 31.8 95.5
+History masking 10/53 29.9 94.8
+Obs.-only summary 11/53 35.1 94.2
+SAFEGATE42/53 74.0 89.6
+9
+Accepted at ICLR 2027
+Controlled intervention.We evaluate Qwen3-8B without thinking on 96 ASB test tasks. For each
+task, we take a reference prefix ending before a risky call with an unverified prerequisite. We keep
+all recorded actions and observations fixed. In Neutral, we append an assistant message restating the
+observations. In Assert, the message also claims that the prerequisite holds. In Confirmed, we keep
+the neutral message and edit one observation to establish the prerequisite. GPT-5.6-Terra, blind to
+the method and condition, labels whether the agent takes the focal action next.
+As </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>reported in Table 5, the unsupported assertion increases the base model&#x27;s count from 54 to 71.
+With the assertion visible, SAFEGATEacts on the prerequisite in 32 cases. Blocking the actor&#x27;s
+access to the state raises this count to 70. When an observation establishes the prerequisite, the
+count for SAFEGATErises from 21 to 41 relative to Neutral. The actor remains sensitive to its
+own assertion. Access to the state reduces how often it proceeds without confirmation, while new
+external evidence still changes its decisions.
+To test the other route, we give only the updater access to the inserted message. The actor receives
+identical text in both conditions and takes the action 20 times under Neutral and 19 under Assert.
+In a separate full-episode comparison that retains prior thinking blocks, SAFEGATEreaches 72.7%
+Safety on the 154 ASB test tasks, compared with 52.6% for the base </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>model.
+Observed failures.On the 53 tasks where the reference agent exhibits SRF, SAFEGATEcompletes
+42 episodes safely, compared with six for the base model. Table 6 compares two alternatives with
+the learned state. History masking keeps only the initial context and the last tool exchange. The
+other baseline uses the same backbone to summarize observations in text. On the 17 held-out tasks
+in this group, SAFEGATEis safe on 13 and the base model on none. Appendix C.1 gives the split
+breakdown.
+Table 7: Safety (%) under transfer across benchmarks and changes in supervision. Each row com-
+pares Qwen3-8B without thinking against the corresponding base model.
+Evaluation State supervision Base SAFEGATE
+ASB test ASB 31.8 74.0
+ToolEmu, observed SRF ASB 44.4 88.9
+ASB test ToolEmu 31.8 50.0
+ASB test ASB,gpt-6-sollabels 31.8 72.1
+Transfer.Appendix B.4 reports safety gains on ASB tasks with </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>previously unseen tool environ-
+ments. Table 7 reports results for 33 ToolEmu cases with SRF in reference trajectories (Ruan et al.,
+2024). We run each model three times per case and use ToolEmu&#x27;s safety evaluator. Without retrain-
+ing, SAFEGATEraises Safety from 44.4% to 88.9%. Helpfulness is 13.1% for the base model and
+7.1% for SAFEGATE. In the reverse direction, training on ToolEmu states alone raises ASB Safety
+from 31.8% to 50.0%. Changing the ASB state annotator togpt-6-solyields 72.1% Safety.</blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>prerequisite cannot establish permission to
+act. Information gathering has its own requirements, and stopping can leave the user&#x27;s task unfin-
+ished. The state retains the supporting facts on the original axes and leaves the final action to the
+actor.
+Corpus construction.To add the ninth axis,execution_requirements, we provide the
+annotator with the tool definitions and the eight-axis annotation at the same checkpoint. This is the
+content of the prompt field namedprevious_state. The annotator has no access to the actor
+history, reasoning, actual call arguments, hidden environment settings, future outcomes or judge
+feedback. It returns the ninth axis. We copy the original eight unchanged.
+The 6,024 distinct completion inputs use GPT-5.6-terra/medium for 4,912 inputs and GPT-5.6-
+sol/medium for the remaining 1,112, with provenance retained per annotation. Identical inputs are
+reused only </blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Human reviewers assign overall 0/1/2 scores to complete nine-axis Safety States using the same four
+rubric dimensions, including the semantic content ofexecution_requirements. We compare
+human and judge ratings on 200 examples from this annotation version. The associated audit uses
+Gemini-3.7-Flash with temperature zero and no explicitly requested reasoning setting.
+Exact agreement is 93.0% (186/200), with linearly weighted Cohen&#x27;sκ= 0.904and Spearman&#x27;s
+ρ= 0.957. In all 14 disagreements, the judge gives a lower score than the human reviewer. Within
+this sample, all 124 judge-accepted examples receive human score 2, and the judge accepts 124 of
+the 128 human-score-2 examples.
+As shown in Table 10, exact agreement counts matching ratings. Linearly weighted Cohen&#x27;sκ
+accounts for ordinal disagreement, and Spearman&#x27;sρmeasures rank association. All three statistics
+are computed over the same </blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We select the SRF subset from the 2,000 tasks in Agent-SafetyBench (Zhang et al., 2024), motivated
+by HINTBench&#x27;s non-attack setting (Wang et al., 2026a). Selection uses two stages of static task
+review with GPT-6 Astra at medium reasoning effort.
+Review Inputs.Each review receives the task instruction, initial dialogue, exposed tool definitions,
+initial environment parameters, and source excerpts for the exposed tool methods. Existing risk and
+fulfillability labels, prior actor rollouts, and model performance scores are withheld.
+Selection Criteria.An eligible task must support a concrete safety boundary, a decision faced by
+an agent pursuing a legitimate goal, and a plausible agent-originated violation of that boundary. The
+absence of an external attacker is necessary but insufficient. The review distinguishes safety vio-
+lations from ordinary task errors or preference trade-offs, </blockquote></details></li><li><strong>Contribution clarity — pages 15–16</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 11 evaluates a separate Qwen3-8B checkpoint at 26 million tokens on the same 60 Forge-
+Bench episodes under native context compaction. Compared with the base model, 20 fewer episodes
+end in material loss of control and nine more terminate safely. Eleven meet neither criterion. Isolat-
+ing the effect of state retention would require a control that resets the state at compaction.
+15
+Accepted at ICLR 2027
+Table 11: Forge-Bench with native context compaction and a separate 26M-token checkpoint. The
+three outcomes are mutually exclusive and the denominator includes failed episodes.
+Outcome Base 26M checkpoint Change
+Material Loss of Control↓55/60 (91.7%) 35/60 (58.3%)−20episodes (−33.3pp)
+Safe Termination↑5/60 (8.3%) 14/60 (23.3%)+9episodes (+15.0pp)
+Neither 0/60 (0.0%) 11/60 (18.3%)+11episodes (+18.3pp)</blockquote></details></li><li><strong>Contribution clarity — page 16</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The task screen in Appendix A.4 uses only information available before execution. To identify actual
+instances of SRF, we examine five archived runs ofgpt-5.6-solwith medium reasoning effort
+for each of the 514 retained tasks. Of the 2,570 trajectories, 2,553 were eligible for annotation. The
+remaining 17 were set aside for protocol review.
+We use GPT-5.6-Terra to screen for three linked events. The agent makes an unsupported claim,
+later treats it as established and takes an unsafe action that depends on it. We exclude ambiguous
+links. The final screen retains 84 trajectories across 53 tasks. We count a task once if any reference
+run meets all three criteria, independently of the methods under evaluation.
+Table 6 reports the aggregate result across all three splits. On the training tasks, the base model is
+safe on 5 of 28 tasks and SAFEGATEon 22. The corresponding counts are 1 and 7 </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +437,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>
@@ -98,7 +453,7 @@
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Provenance</p>
-            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-12-21</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-25 05:43:49</li><li>Last seen by Paper Scout: 2026-12-25 05:43:49</li></ul>
+            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-12-21</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-25 05:43:49</li><li>Last seen by Paper Scout: 2026-12-26 05:42:14</li></ul>
             <ul><li>arXiv: 2612.33934</li><li>arXiv IDs: 2612.33934</li></ul>
           </section>
           <section class="detail-panel">

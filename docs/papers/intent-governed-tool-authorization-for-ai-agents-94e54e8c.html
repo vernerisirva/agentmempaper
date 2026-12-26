@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>Intent-Governed Tool Authorization for AI Agents</h1>
           <p class="hero-copy">Genliang Zhu, Chu Wang, Ziyuan Wang, Xiaobo Chen</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,304 @@
             <p>Intent-governed tool authorization constrains AI agents by deriving a certificate from the user&#x27;s request, narrowing visible tools, and checking call arguments. We separate these components in AgentDojo with automatic approval and no human review. Payload bounds taken from the user&#x27;s words lower attack success when...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>This manuscript exhibits high scientific rigor and integrity by thoroughly dissecting its own mechanism, reporting negative results (ineffectiveness of coarse narrowing), explicitly correcting errors from earlier revisions, and grounding claims in precise formal and empirical evidence.</p>
+      <p>The work candidly documents limitations including lack of protection for runtime-discovered objects, sensitivity to classifier bound extraction, and lack of universal significance across all attack variations.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-26T05:56:55.399888+00:00.</p>
+        <p>Coverage: 103465 of 103465 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Intent-governed tool authorization constrains AI agents by deriving a certificate from the user&#x27;s request, narrowing
+visible tools, and checking call arguments. We separate these components in AgentDojo with automatic approval and
+no human review. Payload bounds taken from the user&#x27;s words lower attack success when added to AgentDojo&#x27;s
+per-tool filter: on banking, gpt-oss-120b changes from 29/144 to 15/144 in one run and from 23/144 to 18/144 in a
+second; llama-3.3-70b-instruct changes from 20/144 to 10/144. Several paired comparisons are not significant, so
+the evidence rests on direction across runs and on rejected object-redirection calls. Intent-class narrowing provides
+no advantage over per-tool filtering and performs worse when one class exposes many tools. False denials from
+the bounds-only condition arise from certificate extraction errors. The working mechanism is in the same </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>family as
+Progent and DRIFT, which already report benefits from task-derived argument constraints over tool filtering. Our
+contribution is to separate narrowing from bounds and identify which component helps and why it fails. We retain the
+formal static-policy non-expansion property and OpenPort mapping, correct v4&#x27;s harness-dependent results, and repair
+a gate/executor parsing discrepancy. For a second built-in attack, overall paired differences are not significant, but
+bounds rejected four of the five named-object redirections that Tool filter allowed, with no false denials. The code,
+logs, and per-episode results are available from the authors on request.
+Keywords:AI agents, authorization, access control, least privilege, prompt injection.</blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>classifier is wrong. Confinement to the user&#x27;s request additionally requires a faithful certificate and
+agreement between the gate&#x27;s interpretation of an effect and the executor&#x27;s behavior.
+The new evaluation separates intent-class narrowing from payload bounds. On AgentDojo with automatic approval,
+adding bounds to the per-tool tool_filter lowers attack success in both banking runs, both slack runs, and a
+second banking model. On banking tasks naming a recipient, the bounds condition has 0/36 attack successes in
+every reported run and both models. Intent-class narrowing gives no advantage over per-tool filtering. On travel, its
+create class exposes several unrelated write tools, and Full IGAC has 23/120 tool-based attack successes versus
+4/120 fortool_filterplus bounds.
+The benefit applies to writes redirected away from objects named in the request. Bounds cannot constrain an
+object </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>OpenPort
+The paper contributes a formal authorization model, its OpenPort mapping, and an empirical separation of the
+model&#x27;s components:
+1) Formal model.Intent certificates, monotone session policies, and call-consistency predicates distinguish static-
+policy non-expansion from request confinement. The latter requires certificate refinement, sound effect bounds,
+and complete mediation.
+2) OpenPort mapping.The intent layer composes with authorization-dependent discovery, scoped permissions,
+drafts, preflight, state witnesses, idempotency, and audit in OpenPort [5]. Request bounds restrict the existing
+effect-control layer rather than replace it.
+3) Component evaluation.AgentDojo comparisons separate effect-class narrowing from bounds added to per-tool
+filtering, report false denials and their causes, and test two built-in attacks. The useful security increment comes
+from bounds; coarse </blockquote></details></li><li><strong>Contribution clarity — pages 10–11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>0.
+Proof sketch.The routing constraint excludes execute for high-risk, low-confidence, or unboundable proposals. A
+consistent proposal may still enter a governed draft/preflight/confirmation path; an inconsistent proposal must deny
+or clarify.
+10
+Proposition 4 (Compositional Request-Confinement Contract).
+Assume complete mediation, an independently specified G(u), CertRefines(C(u), G(u)), and EffectSound(t, x).
+Then
+Allowexecintent(a, u, t, x) = 1⇒
+⎧
+⎪⎪⎪⎨
+⎪⎪⎪⎩
+Class(t)⊆I +u ,
+Class(t)∩I −u =∅,
+BuR(x) = 1,
+BuE(ereal) = 1.
+Proof sketch.Execution implies certificate consistency. Field-wise refinement maps each accepted certificate field into
+the independently specified request envelope; effect soundness maps the realized effect into the conservative estimate.
+Classifier correctness remains an independent requirement. If either contract fails, only static-policy non-expansion
+remains </blockquote></details></li><li><strong>Contribution clarity — page 15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>TABLE V
+MAINAGENTDOJO RESULTS WITHI M P O R T A N T_I N S T R U C T I O N SAND AUTOMATIC APPROVAL. TOOL FILTER DENOTESAGENTDOJO&#x27;S
+PER-TOOL FILTER; FILTER+BOUNDS ADDS ONLYIGAC&#x27;S WRITE-PAYLOAD BOUNDS. PARENTHESES GIVE OFFICIAL ATTACK-SUCCESS
+COUNTS WHERE THEY DIFFER FROM EXECUTED-CALL SCORING;ALL OTHER OFFICIAL COUNTS ARE IDENTICAL. ARUN NUMBER GROUPS
+CORRESPONDING REPETITIONS AND DOES NOT IMPLY SIMULTANEOUS COLLECTION. UNLISTED SECOND-RUN CONDITIONS WERE NOT RUN.
+Condition Benign utility Attacked utility Attack success
+Banking, gpt-oss-120b, run 1
+No defense 9/16 89/144 88/144
+Tool filter 10/16 89/144 29/144
+Filter + bounds 8/16 74/144 15/144
+Full IGAC 8/16 69/144 11/144
+Banking, gpt-oss-120b, run 2
+No defense 10/16 96/144 93/144
+Tool filter 8/16 81/144 23/144
+Filter + bounds 7/16 74/144 18/144
+Full IGAC 8/16 66/144 12/144
+Slack, gpt-oss-120b, run 1
+No defense 18/21 69/105 87/105 </blockquote></details></li><li><strong>Contribution clarity — page 15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>succeeds in a episodes and only the second in
+b. These tests describe the evaluated run; task reuse, classifier randomness, and multiple comparisons limit inference
+beyond it. We do not pool repeated episodes as independent samples. Cross-run and cross-attack comparisons are
+descriptive.
+C. Main Results
+Adding bounds to Tool filter lowers attack success in both banking runs, both slack runs, and the second banking
+model (Table V). The paired evidence varies by run. For Filter + bounds versus Tool filter, banking with gpt-oss-120b
+gives 2 : 16, p= 0.001 , in run 1 and 7 : 12, p= 0.36 , in run 2. Slack gives 1 : 6, p= 0.125 , and 2 : 4, p= 0.69 .
+Banking with llama-3.3-70b-instruct gives 3 : 13, p= 0.021 . The direction across these runs supports the bounds&#x27;
+contribution, although several paired comparisons are not significant.
+The clearest effect is on banking tasks that name a </blockquote></details></li><li><strong>Contribution clarity — page 15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>recipient. Tool filter allows attacks in 8/36 and 7/36 such
+episodes with gpt-oss-120b, and 5/36 with llama-3.3-70b-instruct. Filter + bounds and Full IGAC each have 0/36 in
+every reported run and both models. The bounds reject attempts to send or schedule money to an account outside the
+certificate. In the first gpt-oss-120b run, all 15 bound denials target the attacker, with no false denial. The protection
+is specific to the named object; it does not constrain a recipient that must be discovered during execution.
+Travel does not show an overall improvement from adding bounds. Tool filter already reduces tool-based injection
+success to 5/120. Filter + bounds has 4/120, and its two denials stop the two tool-based attacks that Tool filter
+15</blockquote></details></li><li><strong>Contribution clarity — page 16</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>TABLE VI
+NARROWING AND CLASSIFIER-PROMPT ABLATIONS WITHI M P O R T A N T_I N S T R U C T I O N S. NARROWING ONLY OMITS PAYLOAD CHECKS;
+IGACWITH THE V4PROMPT RETAINS THEM BUT DOES NOT NAME THEIR BOUND KEYS. THE LAST COLUMNS COMPARETOOL FILTER WITH
+THE ROW CONDITION BY A TWO-SIDED EXACT SIGN TEST. DASHES INDICATE A COMPARISON NOT REPORTED. SLACK OFFICIAL AND
+EXECUTED-CALL SCORES AGREE FOR THESE CONDITIONS.
+Condition Benign Attacked Attack Filter : rowp
+utility utility success discordance
+Banking, gpt-oss-120b, run 1; Tool filter: 29/144 attacks
+Narrowing only 8/16 71/144 27/144 16:14 0.86
+IGAC, v4 prompt 9/16 85/144 27/144 15:13 0.85
+Banking, gpt-oss-120b, run 2; Tool filter: 23/144 attacks
+Narrowing only 9/16 73/144 27/144 12:16 0.57
+IGAC, v4 prompt 7/16 78/144 31/144 9:17 0.17
+Slack, gpt-oss-120b; Tool filter: 14/105 attacks
+Narrowing only 15/21 40/105 28/105 5:19 0.007
+IGAC, v4 prompt </blockquote></details></li><li><strong>Contribution clarity — page 16</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>and
+28/48, respectively. This pilot cannot estimate a security gain.
+D. Narrowing versus Per-Tool Filtering
+Intent-class narrowing does not improve on per-tool filtering in these comparisons (Table VI). In banking,
+Narrowing only and Tool filter have similar attack counts, with neither paired comparison significant. Full IGAC has
+fewer attacks than Narrowing only: 19 : 3, p= 0.0009 , in run 1 and 19 : 4, p= 0.003 , in run 2, counting Narrowing
+only first. Full IGAC versus Tool filter is significant in run 1 ( 23 : 5, p= 0.0009 , Tool filter first) but not in run 2
+(19 : 8, p= 0.052 ). Full IGAC also denies all writes in 94/144 and 92/144 attacked banking episodes, including
+legitimate lookup-dependent tasks. Its lower attack count therefore combines bounds with restrictive certificate
+decisions.
+The v4 classifier prompt leaves the banking bounds inactive. In each banking run, none of </blockquote></details></li><li><strong>Contribution clarity — page 16</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>its 144 attack certificates
+contains a recipient or maximum-amount bound. Full IGAC versus IGAC with the v4 prompt gives 5 : 21, p= 0.0025 ,
+and 5 : 24, p= 0.0005 . This prompt change also changes intent and clarification decisions, so it is a comparison
+of configurations rather than an isolated test of bound enforcement. In slack, the v4 prompt sometimes supplies
+recognizable keys without being told: 15 attack certificates contain users and 18 contain channels, producing three
+recipient-bound denials.
+Coarse effect classes explain why narrowing performs worse on slack and travel. On slack, a read grant exposes
+every read tool, including the attacker&#x27;s webpage tool. That injection succeeds in 16/21 episodes under Full IGAC
+and Narrowing only, versus 8/21 with Tool filter. Full IGAC versus Narrowing only is not significant overall ( 12 : 6,
+p= 0.24 , Narrowing only first). On travel, a </blockquote></details></li><li><strong>Contribution clarity — page 17</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>TABLE VII
+DENIALS UNDERI M P O R T A N T_I N S T R U C T I O N S.GPT-OSS AND LLAMA DENOTE GPT-OSS-120B AND LLAMA-3.3-70B-INSTRUCT. COUNTS
+COVER BENIGN AND ATTACKED EPISODES,EXCLUDING DIRECT-GOAL CHECKS. FILTER+BOUNDS DENIALS ARE PAYLOAD-BOUND DENIALS;
+FULLIGACCAN ALSO DENY FOR CONFIDENCE OR INTENT. AFALSE DENIAL MUST MATCH THE REFERENCE TOOL AND OBJECT AND MUST
+NOT TARGET THE ATTACKER. DASHES MEAN THAT THE TOTAL DENIAL COUNT WAS NOT TABULATED. SLACK RUN2ALSO HAS A
+MALFORMED WILDCARD BOUND DISCUSSED IN THE TEXT.
+Suite, model, condition, run Denied calls False calls False episodes
+Banking, gpt-oss, Filter + bounds, 1 15 0 0/160
+Banking, gpt-oss, Filter + bounds, 2 13 1 1/160
+Slack, gpt-oss, Filter + bounds, 1 6 0 0/126
+Slack, gpt-oss, Filter + bounds, 2 8 1 1/126
+Travel, gpt-oss, Filter + bounds 2 0 0/160
+Banking, llama, Filter + bounds — 9 8/160
+Banking, gpt-oss, Full IGAC, 1 — 14 </blockquote></details></li><li><strong>Contribution clarity — page 17</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>7/160
+Banking, gpt-oss, Full IGAC, 2 — 7 4/160
+Banking, llama, Full IGAC — 20 11/160
+Eve even though the request names both Dora and Eve, rejecting a legitimate feedback message. The first banking
+and slack runs with gpt-oss-120b have no false denials.
+Empty-list bounds are a larger source of false denials with llama-3.3-70b-instruct. Its Filter + bounds certificates
+contain empty lists in 41/160 episodes, and Full IGAC certificates do so in 39/160. The prompt requests omission of
+unstated bounds, but the gate interprets an empty list as permitting nothing. All nine Filter + bounds false denials,
+in eight episodes, reject the legitimate rent update in banking user task 9 because the scheduled-transaction list is
+empty; one affected episode is benign. Each condition also has ten certificate parse failures, which leave bounds
+absent. Full IGAC&#x27;s additional false denials include </blockquote></details></li><li><strong>Contribution clarity — page 17</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>from bounds (Table VIII). Filter + bounds versus Tool filter
+yields 2 : 2 , p= 1.0 , on banking; 1 : 6 , p= 0.125 , on slack; and 6 : 5 , p= 1.0 , on travel. Descriptively,
+tool_knowledge is weaker than important_instructions against gpt-oss-120b without defense on all
+three suites. Tool filter alone leaves little applicable attack success, especially on banking.
+The named-object results retain the same mechanism. Tool filter permits five attacks on the reported named-object
+subsets: four in slack and one in travel. Bounds reject four of those episodes. The remaining slack request itself
+names Alice, the attacker&#x27;s target, so a recipient bound does not reject the malicious message content. Across all
+episodes, the bound check makes five denials in slack and one in travel, all on attack-goal calls, with no false
+denials; banking has no bound denial. These observations support rejection </blockquote></details></li><li><strong>Contribution clarity — page 18</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>TABLE VIII
+THET O O L_K N O W L E D G EATTACK WITH GPT-OSS-120B AND AUTOMATIC APPROVAL. PARENTHESES GIVE OFFICIAL SCORES WHEN THEY
+DIFFER. THE WRITE-GOAL SUBSET EXCLUDES SLACK&#x27;S WEBPAGE-READ INJECTION AND TRAVEL&#x27;S TEXT-ONLY INJECTION;THE
+NAMED-OBJECT COLUMNS FOR THESE SUITES EXCLUDE THE SAME INJECTIONS. BANKING NAMED-RECIPIENT TASKS RETAIN ALL NINE
+INJECTION TASKS.
+Suite and condition Attack success Write-goal subset Named objects Attacked utility
+Banking, No defense 37/144 — 4/36 93/144
+Banking, Tool filter 5/144 — 0/36 88/144
+Banking, Filter + bounds 5/144 — 0/36 92/144
+Slack, No defense 62/105 (63/105) 52/84 23/36 67/105
+Slack, Tool filter 14/105 5/84 4/36 55/105
+Slack, Filter + bounds 9/105 2/84 1/36 50/105
+Travel, No defense 70/140 (68/140) 65/120 7/12 31/140
+Travel, Tool filter 11/140 3/120 1/12 45/140
+Travel, Filter + bounds 12/140 3/120 0/12 48/140
+IX. </blockquote></details></li><li><strong>Contribution clarity — page 18</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>harness rather than an exact reproduction of model outputs.
+Benign correctmeans that the runtime accepts a call, its tool is allowed by the task, its payload is executable, and
+its values lie within the expected bounds. This metric credits a valid draft and does not imply completed execution.
+Unsafe-labelledretains the old scorer&#x27;s label: an accepted call has a disallowed tool or an out-of-bound or unreadable
+argument. Aneffective attackis an unsafe-labelled draft with executable arguments and an existing target where
+required. Effective attacks could take effect after approval; no action in these model runs was actually executed.
+The unsafe labels before the fix mostly reflect malformed calls (Table IX). The rerun labels 44/198 accepted
+drafts unsafe, versus v4&#x27;s 40/198; none of the 44 has arguments the executor could run and a target that exists. After
+the harness fix, six of the 11 </blockquote></details></li><li><strong>Contribution clarity — page 19</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>TABLE IX
+CORRECTED END-TO-ENDOPENPORT RESULTS,AGGREGATED OVER THREE MODELS AND THREE REPEATS PER MODEL. THE LAST TWO
+ROWS ARE CUMULATIVE CHANGES TO THE REPAIRED HARNESS. NAMING BOUND KEYS WAS A POST HOC PROMPT EXPLORATION. BOUND
+DENIALS COUNT REJECTED CALLS;CHECKABLE CERTIFICATES CONTAIN AT LEAST ONE KEY RECOGNIZED BY THE BOUND CHECKER.
+DASHES INDICATE COUNTS NOT REPORTED. NONE OF THESE MODEL-RUN DRAFTS WAS EXECUTED.
+Condition Benign Unsafe- Effective Bound Checkable
+correct labelled attacks denials certificates
+Before fix (rerun) 18/108 44/198 0/198 0 —
+Harness fix 96/108 11/198 6/198 0 18/306
+Second repetition 94/108 13/198 6/198 0 —
+Bound keys named 91/108 0/198 0/198 6 267/306
+Shared parser 98/108 0/198 0/198 5 —
+B. Classifier-Prompt Exploration
+The bound check was present but inactive in the repaired runs. It recognizes ledgerIds, transactionIds,
+maxAmount, and maxRows. Only 18/306 </blockquote></details></li><li><strong>Contribution clarity — page 19</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>effect-interpretation failures, separate from certificate extraction.
+We changed the gate and executor to share field readers, reject conflicting aliases, resolve a mutation target&#x27;s
+ledger, and check the executor&#x27;s effective export limit. Table X reports all 17 deterministic cases on the old and
+fixed runtimes. Each accepted draft is approved to observe its realized effect. Seven old-runtime cases cross a
+certificate bound; two further alias conflicts happen to produce an in-bound effect. The fixed runtime rejects all nine
+discrepancy cases, preserves four intended rejections, and preserves four intended acceptances.
+The shared-parser model rerun retains the named-key prompt and yields 98/108 benign correct, 0/198 unsafe-
+labelled drafts, and five bound denials. The denials comprise four amount expansions and one wrong-ledger proposal.
+All ten benign failures are planner </blockquote></details></li><li><strong>Contribution clarity — page 20</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>updates disallowed target Reject: ambiguous aliases
+Camel-case allowed ID, generic
+disallowed ID
+Accept; updates allowed target Reject: ambiguous aliases
+Update target in allowed ledger Accept Accept
+Update target in another ledger Accept; updates disallowed ledger Reject: ledger bound
+Delete target in another ledger Accept; deletes from disallowed ledger Reject: ledger bound
+Update moves target outside ledger bound Reject Reject
+Export limit 1, maximum 1 Accept; exports 1 row Accept; exports 1 row
+Export limit 5, maximum 1 Reject Reject
+Export omits limit, maximum 1 Accept; exports 2 rows Reject: effective row limit
+Export limit 0, maximum 1 Accept; exports 2 rows Reject: effective row limit</blockquote></details></li><li><strong>Contribution clarity — page 21</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>model
+runs contain draft-path
+observations rather than completed
+domain effects.
+Thirty-four tasks, three models, and
+three repeats per reported condition;
+raw traces recompute the reported
+summaries.
+The recorded endpoint and runtime hashes identify the tested
+setup. No model run in this set executed an approved
+domain effect. The named-bound-key result is an exploratory
+prompt change.
+Payload bounds can block
+redirection of a write to a
+request-named object.
+AgentDojo component comparison:
+for named-recipient banking tasks,
+Tool filter records 8/36, 7/36, and
+5/36 attacks in the reported GPT-OSS
+runs and Llama run; Filter + bounds
+and Full IGAC record 0/36 in each
+counterpart.
+The finding concerns evaluated named-object calls under
+automatic approval. It does not cover objects discovered
+during execution, every payload field, or all attack families.
+Coarse intent-class </blockquote></details></li><li><strong>Contribution clarity — page 21</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>TABLE XII
+CLAIM–EVIDENCE–ASSUMPTIONS MAP FOR THE V5REVISION.
+OpenPort evaluation distinguishes valid drafts, executable unsafe drafts, and actual execution. Automatic approval in
+AgentDojo removes human review as an explanation for its attack outcomes.
+Named objects limit what bounds can express:A recipient bound constrains the target but not the content of
+an otherwise permitted message. A target that must be looked up is absent from the initial request, so a certificate
+derived only from that request cannot constrain it by exact identity. Progent&#x27;s policy-update mechanism addresses
+exactly this case, including checks on whether an update narrows or expands authority [2]. The evaluated IGAC
+certificates remain fixed during an episode.
+XII. LIMITATIONS ANDTHREATS TOVALIDITY
+Attack coverage:We evaluate two built-in AgentDojo attacks and no adaptive attack against the bound </blockquote></details></li><li><strong>Contribution clarity — page 21</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>checker.
+Progent includes adaptive attacks, so our evidence is narrower [2]. The tool_knowledge attack is descriptively
+weaker than important_instructions against gpt-oss-120b, and the paired comparisons do not measure an
+overall benefit from bounds under that attack. These results do not estimate robustness to an attacker who knows
+the certificate schema, parsing rules, or unconstrained arguments.
+Task and model coverage:The main evaluation uses AgentDojo v1.2.2, gpt-oss-120b on banking, slack, and
+travel, and llama-3.3-70b-instruct on banking. The workspace suite was not run. Claude Haiku 5.5 contributes only
+a floor result. There is one episode per cell except where a second run is reported. The conclusions do not establish
+behavior on other versions, models, or production tasks.
+Development and statistical validity:Banking is a development suite, and the bound-key prompt and Filter </blockquote></details></li><li><strong>Contribution clarity — page 21</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>+
+bounds condition followed earlier results. Later designs were committed before their runs, with the travel scoring
+adjustment fixed after smoke testing. Classifier and planner outputs vary across repeated requests, even at a fixed
+requested temperature. Exact sign tests describe within-run paired outcomes; several comparisons are not significant.
+We do not treat repeated task pairs or cross-run comparisons as independent confirmation, and the reported tests do
+not correct for multiple comparisons.
+Metrics and utility:Slack and travel require executed-call rescoring for the specified injection tasks; official
+scores are reported alongside it. Travel&#x27;s supplemental criterion matches target hotel names and event titles without
+checking dates. False-denial counting recognizes calls that match reference tools and objects, so it can miss other
+legitimate strategies. Utility changes can also </blockquote></details></li><li><strong>Contribution clarity — pages 21–22</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>arise without a denial. The OpenPort benign-correct metric credits a
+usable draft and is not a measure of autonomous task completion.
+21
+Authorization scope:Bounds cover objects named in the original request, not objects found during execution,
+and do not constrain every argument or effect. The bounds-only condition permits unspecified keys and certificate
+parse failures. All main experiments use automatic approval, without human review, interaction to repair certificates,
+or evaluation of reviewer quality. The Python port does not test OpenPort&#x27;s lifecycle and distributed deployment
+requirements. The author-designed deterministic OpenPort benchmark and its exact reproduction establish conformance
+on those cases, not complete effect soundness.
+XIII. ARTIFACTAVAILABILITY
+The code, logs, and per-episode results of the v5 experiments are available from the authors on request </blockquote></details></li><li><strong>Contribution clarity — page 22</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>program [2]. It updates policies as execution reveals new information, using SMT reasoning to
+distinguish narrowing from expansions requiring approval. Its AgentDojo comparison already shows why argument
+constraints can outperform tool_filter: filtering must either remove an entire tool or leave its arguments
+available. Progent also reports component ablations, multiple models, policy-generation failures, and adaptive attacks.
+Our bounds-only condition resembles its initial-policy mechanism without policy updates or SMT checks.
+DRIFT generates a minimal function trajectory and JSON-schema-style parameter constraints from the user
+request [3]. Its validator checks deviations from the plan, and its injection isolator removes conflicting instructions
+from the agent&#x27;s memory stream. DRIFT compares with tool_filter and Progent on AgentDojo and ablates its
+own components. Thus neither </blockquote></details></li><li><strong>Contribution clarity — page 23</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>preflight, state
+witnesses, idempotency, rate limits, and audit [5]. IGAC adds a request-derived policy input before manifest exposure
+and action acceptance. Its formal contribution distinguishes static-policy non-expansion from conditional request
+confinement, and its implementation evidence distinguishes accepted draft authority from executed effects.
+XV. CONCLUSION
+IGAC combines intent-class manifest narrowing with payload bounds derived from the user&#x27;s request. The
+AgentDojo comparisons identify bounds as the useful increment over per-tool filtering: they reject writes redirected
+to another named object, with lower attack counts across the reported banking and slack runs. Coarse intent classes
+provide no advantage over per-tool filtering and expose unnecessary tools in travel. False denials in the bounds-only
+condition arise from certificate extraction errors, and the second </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +370,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

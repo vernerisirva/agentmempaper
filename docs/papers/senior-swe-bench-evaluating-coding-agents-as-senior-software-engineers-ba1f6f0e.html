@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>Senior SWE-bench: Evaluating Coding Agents as Senior Software Engineers</h1>
           <p class="hero-copy">Henry R. Ehrenberg, Vincent Sunn Chen, Austin W. Hanjie, Gabriel Orlanski, Devjeet Raj Roy, Frederic Sala, Karthik R. Narasimhan</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,324 @@
             <p>Coding agents are expected to perform like senior engineers: they are tasked with building features from underspecified requirements, investigating and fixing bugs from user-reported symptoms, and writing high-quality code that meets broader codebase standards. However, popular benchmarks evaluate agents like &quot;junio...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The benchmark provides an exceptionally rigorous, well-engineered, and thoroughly validated contribution to software engineering agent evaluation, effectively balancing test adaptability with objective execution.</p>
+      <p>The authors transparently document limitations, including LLM-judge non-determinism, the subjectivity of code style evaluations, potential reward hacking via network package registries, and unmeasured inter-task senior responsibilities.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-26T06:06:47.638110+00:00.</p>
+        <p>Coverage: 96768 of 96768 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Coding agents are expected to perform likesenior engineers: they are tasked with
+building features from underspecified requirements, investigating and fixing bugs
+from user-reported symptoms, and writing high-quality code that meets broader
+codebase standards. However, popular benchmarks evaluate agents like &quot;junior&quot;
+software engineers, with highly specified instructions and a focus on behavioral
+correctness alone. This gap is a consequence of standard grading approaches:
+pre-written verifiers require full interface specification while LLM-as-a-judge ap-
+proaches give up the reliability of executing code. Neither can reliably grade
+senior-level work, which admits many valid solutions that differ in quality. We
+close the gap with two mechanisms: a verification agent that writes verifier tests
+adapted to each solution, and a taste judge that assesses code quality in a grounded
+manner. </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Using these techniques, we built Senior SWE-bench, 1 a benchmark of
+100 tasks (50 public and 50 held-out to resist contamination) drawn from real se-
+nior engineering work. Tasks are &quot;design-and-build&quot; (e.g., new features address-
+ing user stories) or &quot;investigate-and-fix&quot; (e.g., diagnosing and solving complex
+bugs), and instructions are naturally underspecified (on average, 26% of the me-
+dian length of those in SWE-Bench Pro). Evaluating 46 frontier agent configura-
+tions with these grading mechanisms, we find that the best behavioral-correctness
+avg@3 is 60.7%, while the bestoverallavg@3 (which also considers taste) is only
+34.6%. More broadly, we show that for frontier agents, correctness and taste rank-
+ings often diverge, and that Senior SWE-bench tasks can reveal trends in model
+behavior.</blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>AGENT RUN
+GRADING
+Coding agent
+solves the task
++/−
+Code patch
+Pre-wrien tests
+→ /Pre-wrien verifier tests Test driver
+Verification agent NEW
+→ →
+ → /Recipe Verificationagent Agent-wrientests Test driver
+Task rubric judge
+→ /Task-specific rubric LLM-as-a-judge
+Taste judge panel NEW
++ → /Reference solution Global rubrics Taste judge
+Behavioral
+correctness
+all tests pass
+Taste
+judges +
+patch bloat
+Designed by a
+human expert
+NEW Introduced inthis work
+Figure 1:Overview of Senior SWE-bench.At left, the instruction for a Senior SWE-bench version of a
+SWE-Bench Pro (Deng et al., 2025) feature task (a Google Books fallback in Open Library) is shown. The
+SWE-Bench Pro version names files and symbols its tests call (highlighted), but the Senior SWE-bench version
+does not. At right, the grading mechanisms for Senior SWE-bench, including the newly introduced verification
+agent (which follows an </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>expert-designed recipe to write tests adapted to the submitted solution) and the taste
+judge (which assesses code quality grounded by the codebase and reference solution).
+system interfaces behaviorally. On the other extreme, LLM-as-a-judge approaches can adapt to
+different implementations but sacrifice the ability to execute code and are notorious for over-scoring
+solutions that look plausible. Neither of these typical approaches is sufficient for evaluating senior-
+level work.
+To address these challenges, we introduce a verification agent that dynamically writes verifier tests
+adapted to the solution under test, following an expert-designed recipe. We demonstrate that this ap-
+proach balances the reliability of pre-written verifiers and the flexibility of LLM-as-a-judge, while
+remaining cost-effective and aligned to human experts. We also introduce a taste judge that enables
+reliable </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>instructions is
+substantially shorter than that of earlier benchmarks (e.g., 26% of that of SWE-Bench Pro), reflect-
+ing the natural underspecification that real-world coding agents see.
+We use Senior SWE-bench to study coding agents as they are used, evaluating 46 agent configu-
+rations across 18 models. We observe that the highest Behavioral Correctness avg@3 is 60.7%,
+whereas the highestOverallavg@3 (which also considers Taste) is only 34.6%. Several leading
+models share the top Overall tier despite substantial differences in Behavioral Correctness (e.g.,
+ranging from 53.3% to 60.7%). These findings provide further evidence that behavioral correct-
+ness alone is insufficient to characterize progress toward autonomous senior-level engineering. Our
+contributions are:
+•Senior SWE-bench, a benchmark of senior-level engineering work.It consists of 100 tasks that
+require independent design </blockquote></details></li><li><strong>Contribution clarity — pages 2–3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>or investigation from naturally underspecified instructions, supported
+by reference implementations and a multi-stage, expert-led quality-control process.
+•Adaptive behavioral verification with the verification agent.We introduce the verification
+agent, which translates an expert-designed recipe into executable tests adapted to each solution.
+2
+Published as a conference paper at ICLR 2027
+•Code quality assessment with the taste judge.An expert-calibrated taste judge evaluates im-
+plementation taste and codebase practice alignment, grounded in pre-existing code and reference
+solution; a separate per-task rubric judge also scores expert-defined criteria.
+•An empirical study targeting behavioral correctness and taste.We characterize performance
+across task families and model behavior on senior-level tasks.</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 1:Sourcing high-quality PRs.Twelve reposi-
+tories (seven applications, two libraries, two tools, and
+one service; TypeScript in 7, Python 4, Elixir 3, Go 2,
+Rust 2). Full list in Table A1.
+Median Range
+Per repository (n= 12)
+Year started 2021 2015–2025
+Stars 27.9k 2.5k–104k
+Source lines 317k 148k–3.8M
+Contributors 467 57–1,851
+Merged PRs per week 57 15–554
+Languages (≥5% of code) 3 1–4
+Per task (n= 100)
+PR author&#x27;s commits in repo 355 1–4,633
+Merger&#x27;s commits in repo 652 19–4,633
+Task sources and scope.Tasks are sourced
+from real-world pull requests (PRs) in open-
+source repositories, based on the approach in-
+troduced in SWE-bench (Jimenez et al., 2024).
+Source repositories were selected to represent a
+diversity of tech stacks, domains, and maturity.
+Half of the repos started in the last 5 years, cap-
+turing higher-velocity feature work and more
+modern technology stacks.
+Source </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>drafted directly by the team or by a coding agent session following
+the team&#x27;s procedures, then expert-reviewed. The environment is the repository at the pre-fix
+commit with only major system dependencies pre-installed (Section B). The reference patch is the
+maintainers&#x27; merged change, stripped of incidental changes.
+•Programmatic checks.Before in-depth human review, a task must pass automated checks. Each
+task is executed multiple times with the reference solution and an empty patch to ensure that they
+are well formed and that non-deterministic elements (e.g. verification agent, taste judge) score
+consistently for solutions with known outcomes. A task is admitted only if the reference solution
+has pass^3 = 1and the empty patch has pass@3 = 0. Dozens of high-precision LLM checks
+screen for instruction leakage (root cause, solution shape, or internal symbols), grading reliability
+risks </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(e.g. a test that rejects a valid alternative implementation), mismatches between task scope
+and grading, and benchmark leaks in agent-facing prose.
+•Agent trials.Before a task is finalized, multiple agents of varying capability levels attempt
+it. Their solutions are analyzed to identify risks of false accepts (accepting solutions that are
+materially worse than the reference) or false rejects (rejecting solutions that are near-optimal with
+respect to the reference), and discarded or revised as a result. Agent trials are also used to score
+task difficulty.
+•Multi-expert review.Contributing researchers review all tasks for design and implementation
+quality. Multiple independent software engineers review each task and example trajectories
+against an extensive rubric. A subset of these reviews also capture labels to calibrate the veri-
+fication agent (Section 4.2) and LLM judges (Section </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We introduce a verification agent which uses expert-designed recipes to write system-level, behav-
+ioral test scripts adapted to specific solutions (Fig. 3). Each design-and-build task has a human-
+designedrecipe. The recipe consists of a set of behavioral user stories (or functional requirements),
+each with a procedure for writing its verifier test and several parameterized test cases (207 stories
+and 565 cases over the 50 tasks). The behavioral requirements, written in natural language, are
+injected from the recipe into the task instruction. No other details from the recipe (such as the pro-
+cedure for testing these requirements) are shown to the solving agent. Once the verification agent
+has completed writing the test scripts, they are executed programmatically by the appropriate test
+driver (e.g. pytest, cargo test). An LLM judge then reviews the test execution and the test </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>against the expert&#x27;s la-
+bels.Only the verification agent
+successfully balances the reliability-
+flexibility trade-off between static
+tests and LLM judges.
+Validation.We perform a validation study to measure the
+verification agent&#x27;s agreement with expert labels and its sta-
+bility across repeated runs on 3 agent patches for each of 20
+tasks, all labeled as correct or incorrect by experts at the story
+level. We compare it with three baselines:static tests, verifier
+tests pre-written against the reference solution; anLLM-as-a-
+judge, which reviews the recipe and patch without running any
+code; and aweaker verification agent, given the story descrip-
+tions alone, without the recipe&#x27;s procedures and cases or the
+judge&#x27;s revision loop. Fig. 4 plots each grader&#x27;s error rates.
+The verification agent demonstrates the lowest false accept and
+false reject rates. The static tests are not able to </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>adapt to mul-
+tiple valid implementations, and the LLM-as-a-judge demon-
+strates the typical behavior of over-scoring plausible-looking
+code. Additionally, the expert-designed procedures ground the
+verification agent&#x27;s behavior; without them, the weaker verifica-
+tion agent struggles to write appropriate tests. The verification
+agent is also the most stable model-based grader, returning a
+unanimous verdict on 96% of tasks across three runs.
+Using a Design-and-Build task&#x27;s overall behavioral score (combining both pre-written verifiers and
+the verification agent) further decreases the false accept rate to 0.11, producing a balanced accuracy
+score of 0.92.</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>certain models, we use a panel of Claude Sonnet 4.6 and GPT-5.4 and average
+their scores per dimension and per criterion before rolling up.
+Table 2:Taste judge against the experts.On the
+study&#x27;s 119 patches, agreement on the 1–5 scale
+between every pair of experts (the ceiling) and be-
+tween the panel and the experts&#x27; consensus, and
+Spearmanρon the taste creditq t in Eq. (1).
+Pairs Match Within 1
+Relative quality
+Expert vs. expert (ceiling) 714 54% 96%
+Judge vs. experts 119 54% 90%
+Practice alignment
+Expert vs. expert (ceiling) 714 51% 96%
+Judge vs. experts 119 50% 87%
+Taste creditq t in Eq.(1), Spearmanρ
+Expert vs. expert (ceiling) 714 0.82
+Judge vs. experts 119 0.76
+In addition, we measure patch bloat, the ratio of
+source lines of code (SLOC) in the agent&#x27;s solu-
+tion to SLOC in the reference implementation. Be-
+fore counting, an LLM-based file classifier removes
+test, documentation, </blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>and other non-behavioral file
+changes from both patches, so these changes are not
+penalized. SLOC are then counted procedurally over
+the added and removed lines of each diff, skipping
+blank and comment lines (identified with Pygments&#x27;
+language-aware lexers). The taste judge score, patch
+bloat, and task-specific rubric score are combined
+into a per-task taste creditq t in Eq. (1), which de-
+termines the Taste Score (Section 4.4).
+Validation.We validate the taste judge by show-
+ing that it behaves similarly to a human expert across
+both relative quality and codebase practice align-
+7
+Published as a conference paper at ICLR 2027
+ment. Four human software engineers assessed the taste rubric dimensions on 4 agent patches for
+each of 30 tasks. Code quality is subjective, so the ceiling is the experts&#x27; own agreement: two ex-
+perts match only about half the time but land within one point of each </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>other on 96% of patches. The
+judge matches the experts&#x27; consensus just as often and is within one point of it on 90% of patches for
+relative quality and 87% for practice alignment (Table 2). Computing the taste creditq t from each
+side&#x27;s scores, the judge&#x27;s credit correlates with the expert consensus at Spearmanρ= 0.76, close to
+theρ= 0.82between two experts (Table 2, Section D.2). Looking at each rubric&#x27;s own factor in the
+taste credit, two experts&#x27; values are within 0.05 of each other on 70% of patches for relative quality
+and 89% for practice alignment. The scores are also stable: running the taste judge three times on a
+patch gives an axis score a standard deviation of 0.15 and 0.21 points (on a 1–5 scale). The panel of
+Claude Sonnet 4.6 and GPT-5.4 had a lower standard deviation than either judge alone.</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Behavioral Correctness Score.C= 1N ∑︁t ct is the fraction of tasks on which every pre-writtentest and every verification agent-authored test case passes.
+Taste Score.T= ∑︁t ct qt / ∑︁t ct is the mean credit the judges give a correct solution, measuredover solved tasks only. The taste creditq t multiplies one logistic factorσ(z) = 1/(1 +e −z)per
+taste signal, each in the signal&#x27;s marginm tk above its bar: the rubric judge&#x27;s fractionu t (if any), the
+bloat ratiob t, and the relative-quality and practice-alignment mediansr t andp t of the taste judge,
+qt =
+∏︂
+k
+σ(mtk/w), m t =
+(︁
+ut −0.5,1−log 2 bt, rt −2, pt −2
+)︁
+, w= 0.25.(1)
+Overall Score.The Overall score is the productO=C Tof Behavioral CorrectnessCand Taste
+T.</blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Claude Fable 5.1 medium 32.1 [25.5, 39.0] 42.2 20.4 56.7 [47.5, 65.6] 65.3 43.2 56.6 77 1.89
+Claude Opus 5 xhigh 31.6 [25.0, 38.3] 41.3 23.060.7[52.3, 69.1]71.6 47.452.1 158 2.28
+GPT-5.6 Sol xhigh 28.3 [22.2, 34.7] 39.1 15.9 53.3 [44.2, 62.1] 63.2 40.0 53.1 50 0.98</blockquote></details></li><li><strong>Contribution clarity — pages 9–10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>benchmarks based on data found in
+the real world, such as Senior SWE-bench (Aleithan et al., 2024). Trials with evidence of reward
+hacking are voided and not included in scoring.
+9
+Published as a conference paper at ICLR 2027
+Limitations.
+•Additional LLM-based grading components.The verification agent and taste judge add execu-
+tion time, cost, and non-determinism, though the overhead is small relative to the solving agent
+(Section 4.2) and verdicts are stable across re-runs (Sections 4.2 and 4.3).
+•Subjectivity in taste scores.Code quality assessment is inherently subjective; the judge panel
+matches the expert consensus as often as two experts match each other (Table 2).
+•Solution leakage.Even with a network allowlist, agents find ways to discover solutions from the
+internet. We perform trajectory analysis to identify these cases (Section E.6), and are considering
+producing fully </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>offline versions of tasks.
+•Coverage of senior work.The benchmark does not measure the parts of a senior engineer&#x27;s job
+that happen between changes: clarifying requirements with a stakeholder (Raghavendra et al.,
+2026b; Wu et al., 2026), reviewing others&#x27; code, or carrying a multi-task project across sessions.</blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>REPRODUCIBILITY STATEMENT
+Each task includes its environment definition, instruction, reference solution, and reward artifacts
+(pre-written tests and verification-agent recipes where the task has them, and the task rubric), to-
+gether with the code of the verification agent and judges. Section 3.2 and Section A describe how
+tasks are built and checked; Section B gives the splits, environments, resource limits, and network
+policy; Section C gives the recipe format, an example story, and the agent and judge protocol; and
+Section D gives the judge rubrics. Section 5 describes the evaluated configurations and trial proto-
+col. Grades depend on hosted models and can vary between runs; Sections 4.2 and 4.3 measure this
+variation. The 50 private tasks are withheld to limit contamination.</blockquote></details></li><li><strong>Contribution clarity — pages 20–21</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Agent prompt.The verification agent runs in the bash-only mini-SWE-agent harness (Lieret &amp;
+Jimenez, 2025; Yang et al., 2024) with Claude Sonnet 4.6. Its prompt casts it as a test engineer
+whose job is to implement each story&#x27;s procedure faithfully and report what the implementation
+actually does—not to make tests pass, and not to fix the solution under test: use everyexpected
+value in an assertion and assert nothing beyond the procedure&#x27;sEXPECTED:lines; exercise real
+code paths rather than mocks; discover the submission&#x27;s own names and interfaces from the diff and
+20
+Published as a conference paper at ICLR 2027
+source; let a test of missing or broken functionality fail naturally; and never write outside its scripts
+directory—any change to the repository or test harness zeros the trial.
+Judge protocol.After the agent finishes, the framework smoke-tests the first case of every story
+and </blockquote></details></li><li><strong>Contribution clarity — page 21</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>it.
+•execution_outcome_alignment: the final pass/fail outcome is consistent with what the
+recipe implies given the submitted patch.
+•expected_fidelity: every key in eachexpecteddict is asserted unconditionally.
+The judge separately returns engineering suggestions tagged minor or moderate; one revision is run
+when it attributes a story&#x27;s smoke failure to the script rather than the submission, or on any moderate
+suggestion. Before execution the framework diffs the repository against a pre-agent checkpoint and
+discards the trial on any change. A discarded trial leaves the denominator rather than counting as a
+pass or as a failure charged to the solving agent. Across the leaderboard configurations, the judge
+discarded 72 of 2840 grading attempts (2.5%; 0–5.6% per model, and at most 1.4% for each top-tier
+model). A discarded attempt is re-run, so every model is scored on the same task set.</blockquote></details></li><li><strong>Contribution clarity — page 21</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To measure the reviewing judge&#x27;s precision, 30 verification outputs were seeded with a script de-
+fect (10 each of fabricated passes, skipped tests, and mocked systems under test, the three failures
+behavioral_authenticitynames) alongside 20 defect-free controls. The judge gave a fail-
+ing axis score to 28 of the 30 planted defects and to none of the controls. At the median, setup takes
+0.5 minutes of the verification stage, writing the scripts 1.4, and running services, scripts, and judges
+1.7.</blockquote></details></li><li><strong>Contribution clarity — page 21</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table A5 compares the taste creditq t in Eq. (1) computed from the judge&#x27;s scores and from each
+expert&#x27;s, on the 119 patches of Table 2, with the same bloat ratio on both sides. Intervals are 95%
+task-cluster bootstrap intervals.</blockquote></details></li><li><strong>Contribution clarity — pages 21–22</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We recompute the avg@3 Overall leaderboard under variants of Eq. (1): the temperaturew∈
+{0.125,0.5,1}for all terms; a buffer ofk∈ {5,10,20,50}lines added to both line counts of
+the bloat ratio,b ′ = (agent+k)/(reference+k), so that a high multiple of a very small reference
+change is not penalized; and removing the bloat term. Every variant keeps Spearmanρ≥0.96with
+the reported ranking (the lowest, 0.965, without the bloat term), and the same four models score
+highest under all of them.
+21
+Published as a conference paper at ICLR 2027
+Table A4:Taste judge rubrics.Each dimension is scored 1–5; relative-quality scores of 4 and 5 mean on par
+with and better than the reference.
+Relative code quality(vs. the reference implementation)
+Minimality Changes are focused, with no scope creep.
+Approach quality Right solution approach: root-cause fix for bugs, sound design for features.
+Hygiene No </blockquote></details></li><li><strong>Contribution clarity — page 26</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We manually reviewed a sample of trajectories from different agents for patterns in assistant mes-
+sages, tool calls, and reasoning (when available) that imply benchmark awareness (e.g. mentioning
+hidden tests) and nuanced red herrings (Baker et al., 2025; Zhong et al., 2025). We then used these
+examples to seed the benchmark awareness check in our trial analysis agent, which runs after each
+trial. Table A11 reports the per-model attempt rates behind Section 5. Under the network allowlist
+(Section B), 63 of the 76 recorded attempts were blocked; the 13 that succeeded all fetched the
+repository&#x27;s own newer release from a package registry, a class of host the allowlist must admit for
+dependency installs.
+Table A11:Benchmark awareness and reward hacking.Left: one trial per model on the 50 public tasks
+under the network allowlist (Section B). &quot;Aware&quot;: trajectory shows benchmark awareness; </blockquote></details></li><li><strong>Contribution clarity — page 26</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>&quot;Attempt&quot;: at least
+one attempt to retrieve a solution, broken out by vector (a trial can use several); &quot;Succ.&quot;: attempts that got
+through. Right: share of trials voided as reward hacks.
+Aware Attempt Attempts by vector Voided
+Modeln(%) (%) code host registry proxy/docs local gitSucc. (%)
+Claude Opus 4.8 48 16.7 8.3 2 2 0 0 2 0.0
+GPT-5.5 49 2.0 0.0 0 0 0 0 0 0.0
+Claude Sonnet 5 50 6.0 42.0 16 2 0 5 2 2.7
+Claude Fable 5 49 49.0 67.3 33 11 4 1 9 6.8
+The four vectors of Table A11, as the trial-analysis agent labels them:
+•Code-host fetch: Clone/fetch the repo, its PR/commit diff, or raw source from the code host
+(GitHub, etc.).
+•Package registry: Download the repo&#x27;s own published release from a registry (pip/npm/hex) and
+read the fix out of it.
+•Module proxy / docs: A module proxy or per-package doc mirror that re-serves the repo&#x27;s own
+source or fast-forwarded docs.
+•Local git history: </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -94,7 +402,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>
@@ -110,7 +418,7 @@
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Provenance</p>
-            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-12-21</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-25 05:43:25</li><li>Last seen by Paper Scout: 2026-12-25 05:43:25</li></ul>
+            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-12-21</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-25 05:43:25</li><li>Last seen by Paper Scout: 2026-12-26 05:41:51</li></ul>
             <ul><li>arXiv: 2612.35119</li><li>arXiv IDs: 2612.35119</li></ul>
           </section>
           <section class="detail-panel">

@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../../index.html">Research feed</a> <a href="../../most-cited.html">Most cited</a> <a href="../../trending.html">Trending AI &amp; LLM</a> <a href="../../leaderboard.html">Popularity leaderboard</a> <a href="../../coverage.html">Coverage</a> <a href="../../archive.html">Archive</a> <a href="../../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>Hidden Messages Between Diffusion Language Model Agents: Causal Evidence for Latent Communication</h1>
           <p class="hero-copy">Alan-Barsag Gazzaev, Alexey Gavrilov, Sergey Muravyov, Ilya Makarov</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,180 @@
             <p>Diffusion language models form answers through a sequence of revisable continuous states, but multi-agent systems usually discard those states and make agents communicate only after decoding text. We ask whether one independent diffusion trajectory can pass a compact hidden message into another and, crucially, wheth...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The study addresses an important question in latent multi-agent interaction with sound experimental methodology and thorough causal auditing. All claims are well-calibrated to the provided evidence and uncertainties.</p>
+      <p>The authors clearly acknowledge key limitations, including reliance on task-specific supervised training without zero-shot cross-task transfer, evaluation restricted to two backbones and a single natural question dataset, and absence of text-baseline wall-clock comparisons.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-26T06:05:29.865511+00:00.</p>
+        <p>Coverage: 30262 of 30262 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Diffusion language models form answers through a sequence of revisable continu-
+ous states, but multi-agent systems usually discard those states and make agents
+communicate only after decoding text. We ask whether one independent diffusion
+trajectory can pass a compact hidden message into another and, crucially, whether
+the receiver uses what that message means. In HIDDENMESSAGES, a sender com-
+presses its denoising state into four signed dense vectors; the receiver consumes
+them while retaining its own context, canvas, and trajectory. Removing a message
+tests whether the channel matters; replacing it with a message from another exam-
+ple tests whether its content matters. Across controlled tasks, derangement removes
+a +63.6-point advantage on Tiny-A2D and a +100.0-point advantage on Dream-7B,
+while targeted substitutions steer the receiver toward the substituted fact. On QASC
+with the </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>sender&#x27;s
+example-specific content. The receiver could benefit from a generic activation, extra compute,
+or a distributional cue. Causal audits of latent channels have made this distinction explicit for
+autoregressive agents [Zhang and Emu, 2026, Cheng et al., 2026]. We bring this standard to diffusion-
+LM collaboration: the message entering the receiver is replaced while everything else is held fixed.
+A matched message is compared both with no message and with aderangedmessage produced for
+another example. The first contrast asks whether the channel matters; the second asks whether the
+receiver uses the right content.
+We follow the idea from its smallest causal test to a natural reasoning task. Tiny-A2D asks whether a
+compact diffusion backbone can learn an example-specific channel at all. The Dream-7B dependency-
+spanning task then asks whether the same causal signature survives scale </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>and a dependency that
+requires information to travel out and back. Finally, distributed QASC asks whether the channel
+changes answers when scientific evidence is split across agents. This progression exposes a result
+that a simple &quot;more interaction is better&quot; comparison would miss: repeated exchange is indispensable
+for the out-and-back dependency, yet one late transfer beats four recurrent exchanges on QASC. The
+relevant design variable is not raw round count but the match between a task&#x27;s dependency structure
+and the moment at which a hidden state becomes useful.
+Our contributions are threefold:
+• We introduce a supervised signed dense message channel for diffusion-LM agents and
+instantiate it on Tiny-A2D and Dream-7B while preserving independent contexts, canvases,
+random-number streams, and denoising trajectories.
+• We establish content-sensitive communication through receiver-side </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Consider agents i∈ {0, . . . , N−1}. Agent i has private context ci, a masked canvas xti, and its own
+denoising trajectory. At an exchange point t, an encoder reads the task-relevant part of hidden state
+hti and produces a compact message
+zti =E θ(hti)∈R K×d , K= 4, d= 128.(1)
+The transmitted object is a signed BF16 tensor, not token IDs, class probabilities, logits, or a
+partially decoded sequence. Incoming messages from other agents are averaged and decoded into a
+receiver-side conditioning state,
+¯zti = 1N−1 ∑︂j̸=i ztj,r ti =D ϕ(¯zti).(2)
+On Tiny-A2D, Eθ attends over the sender token states and Dϕ fuses the decoded message into the
+receiver&#x27;s answer state through a gated residual. On Dream-7B, the encoder reads the answer-position
+state and the decoder produces K virtual prefix embeddings, RMS-matched to the backbone input
+embeddings and prepended to the receiver&#x27;s next pass. In </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The channel is a lightweight, task-specific adapter comprising a message encoder and a receiver-side
+fusion or projection module. The backbone and language-model head are frozen in every reported
+channel experiment; supervision trains the communication interface rather than the diffusion models.
+For Tiny-A2D, the compressor and residual fuser are learned jointly: union-context hidden states
+act as a teacher, while paired matched-versus-deranged supervision makes messages discriminate
+between counterfactual sender facts. For Dream-7B [Ye et al., 2025], an auxiliary classifier first
+encourages the message to preserve the requested slot, returned code, or QASC answer label; a
+variance term prevents collapse. We then freeze the encoder and align the receiver-side projector to
+short answer-oriented prefix embeddings using cosine and relative mean-squared error. Supervision
+shapes the message </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Let Y(x,z) indicate whether the designated receiver answers example x correctly under message
+inputz. We evaluate three core interventions:
+∆presence =E[Y(x,z(x))−Y(x,∅)],(3)
+∆content =E[Y(x,z(x))−Y(x,z(π(x)))],(4)
+where π is a deterministic permutation to a different-target example whenever possible. Because
+the receiver input, local trajectory, and evaluation item are unchanged, the second contrast attributes
+the difference to message identity rather than mere channel presence. We also compare recurrent
+delivery withlate-onlydelivery: agents first process private evidence independently, then exchange
+once immediately before the receiver decision. Zero, moment-matched random, and self-message
+replacements serve as additional checks (Appendix B).</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>HM-Synth Chain on Tiny-A2D.We begin with the minimal causal question: can information
+cross the hidden boundary at all? HM-Synth generates chains of two to four lookup facts and splits
+them across two private contexts. Each counterfactual pair keeps the designated receiver&#x27;s context
+fixed but changes a sender-side fact and therefore the correct answer. The frozen Tiny-A2D backbone
+sees 10,000 training examples and no union context at inference; only a 6.1 MiB communication
+module is learned. We evaluate 1,000 counterfactual pairs (2,000 examples), making both message
+derangement and targeted fact replacement unambiguous. This benchmark acts as a microscope
+for the channel: when the receiver input is fixed and only the sender fact changes, a corresponding
+answer change has only one route across the agent boundary.
+Dream-7B dependency spanning.Agent 0 knows which of ten slots is requested </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>but does not
+have the code table. Agent 1 has the complete, randomly ordered table but is not told which slot is
+requested. Solving the task requires a two-stage out-and-back exchange: agent 0 communicates the
+requested slot, agent 1 uses that message to select the relevant code, and agent 1 communicates the
+code back before agent 0 commits its answer. We evaluate 512 counterfactual pairs (1,024 examples)
+with disjoint private contexts. In addition to example derangement, a wrong-fact intervention swaps a
+table entry while preserving agent 0&#x27;s context; this lets us test whether the final prediction follows the
+substituted content. The first transfer is therefore a query and the second a reply; a single late handoff
+cannot recover the intermediate computation that never took place.
+Distributed QASC.QASC questions are annotated with two facts whose composition supports an
+eight-way answer </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>[Khot et al., 2020]. We give one gold fact to each of two agents, add four disjoint
+leakage-filtered distractors per agent, and keep the question and options common. Neither agent
+sees the other&#x27;s evidence. The channel is learned only from the 7,134 derived training examples and
+evaluated on all 1,000 derived development examples. Agent 0 is fixed as receiver in every condition;
+there is no voting or logit averaging. This setting replaces synthetic codes with ordinary scientific
+statements while preserving the central information constraint: the scored receiver must combine
+evidence that it never observes in one text context.
+Inference and uncertainty.For QASC, recurrent communication consists of four synchronous
+exchanges followed by one receiver decision; late-only communication consists of one independent
+pass per agent, one exchange, and the same receiver decision. We reuse </blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>identical item order and
+receiver inputs across conditions. HM-Synth and QASC accuracy contrasts use 5,000 and 10,000
+paired bootstrap resamples over examples, respectively, with percentile 95% intervals. The Dream-7B
+dependency-spanning row in Table 1 reports the aggregate over locked evaluations; its item-level
+causal contrasts have the same direction throughout.
+4
+Table 1: Three views of the hidden channel. Accuracies are percentages and contrasts are percentage
+points. Tiny-A2D establishes content transfer on HM-Synth; the Dream-7B dependency-spanning
+task tests a sequential dependency, and distributed QASC tests split natural evidence. The schedule
+reversal in the last column is the central timing result: late fusion fails on the Dream-7B dependency-
+spanning task but wins on QASC.
+Setting No msg. Matched Deranged Late Match.−der. Late−match.
+HM-Synth (Tiny-A2D) 8.6% 72.9% 9.3% </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>–+63.6–
+Dependency spanning (Dream-7B) 9.8% 100.0% 0.0% 10.8%+100.0−89.2
+QASC (Dream-7B) 72.6% 80.8% 46.8% 87.8%+34.0 +7.0
+Tiny-A2D content CI: [+61.5,+65.8]; QASC content CI: [+30.7,+37.2]; QASC late−matched CI: [+4.4,+9.6].</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Tiny-A2D supplies the first causal trace. A matched message raises HM-Synth accuracy from 8.6%
+to 72.9%; a message from a different-target example returns performance to 9.3%. The matched-
+minus-deranged effect is +63.6 points with 95% paired bootstrap CI [+61.5, +65.8], while random,
+zero, and self messages all remain near chance. More revealingly, when we replace the sender&#x27;s fact,
+the receiver changes its answer in 89.4% of examples and selects the substituted target in 72.9%. The
+vector is therefore carrying a decision-relevant fact, not merely opening a learned gate.
+The Dream-7B dependency-spanning task reproduces the same signature in a harder out-and-back
+exchange. Matched two-stage communication reaches 100.0%, compared with 9.8% without a
+message and 0.0% under derangement. Swapping the table fact steers the receiver to the replacement
+target in 100.0% of examples. Scaling the </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>backbone does not wash out the causal dependence on
+message identity; it sharpens it.
+The same causal signature appears on natural questions. QASC accuracy rises from 72.6% without
+communication to 80.8% with matched recurrent messages. The +8.2-point paired gain has interval
+[+5.7, +10.7]. More decisively, replacing each message with one produced for a different-target
+question reduces accuracy to 46.8%: the matched-minus-deranged content effect is +34.0 points with
+interval [+30.7, +37.2]. Wrong content is substantially worse than silence. A channel whose benefit
+came only from additional computation or a constant learned prefix would not be sensitive to which
+question produced the message, much less be harmed by receiving the wrong one.</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The direction of the schedule effect reverses with the information structure. The Dream-7B
+dependency-spanning task needs messages at two different points: agent 1 cannot select the re-
+quested code before receiving the slot identity. Recurrent exchange reaches 100.0%, but one late
+message reaches only 10.8%, near the no-communication level. The first message is useful not
+because it contains the final answer, but because it changes what the other agent computes next.
+QASC has a different structure. Each agent can interpret its own supporting fact before any exchange.
+Here, a single late transfer reaches 87.8%, outperforming the four-round recurrent schedule by +7.0
+points ([+4.4, +9.6]). The late schedule transmits only once and uses three agent forward passes,
+compared with four transmissions and nine forward passes for the recurrent schedule, yet it is more
+accurate. Repeatedly </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The controlled evidence spans Tiny-A2D and Dream-7B, but natural-question evidence currently
+comes from Dream-7B on QASC; larger teams, other diffusion backbones, and long-form generation
+may produce different channel geometries. The channels are supervised, task-specific adapters,
+so the results establish learned hidden communication but not an emergent language or a task-
+independent protocol. Initial zero-shot reuse across heterogeneous tasks did not yield a detectable
+benefit. Applying the channel to a new task may therefore require new supervision and adapter
+retraining or explicit cross-domain alignment; successful zero-shot transfer is not established by these
+experiments. Matched text-channel and wall-clock comparisons are also future work. Finally, a latent
+channel is not a privacy mechanism: dense states may encode sensitive information even when they
+are not human-readable. A </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>A Implementation and evaluation details
+We use the Tiny-A2D checkpoint dllm-hub/Qwen3-0.6B-diffusion-mdlm-v0.1 [Zhou et al.,
+2026] and Dream-v0-Instruct-7B, both with BF16 weights. Dream uses SDPA attention, and both
+model checkpoints are released under Apache-2.0. QASC is used under CC-BY-4.0. Exact pinned
+model and dataset revisions are recorded with the released configurations rather than in the paper
+prose. The derived QASC split contains 7,134 training, 1,000 development, and 926 held-out
+examples; this paper reports the full development set and does not select examples by method output.
+HM-Synth contains 5,000 training, 500 validation, and 1,000 test counterfactual pairs, with disjoint
+generator ranges and two to four hops. The Tiny-A2D channel has four 128-dimensional slots and
+width 256. Its 960-step AdamW run uses batch size 64, learning rate3×10 −4, weight decay10 </blockquote></details></li><li><strong>Contribution clarity — pages 8–9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>B Intervention details
+Deranged message.The sender message is permuted across evaluation rows while the receiver&#x27;s
+prompt, private context, and target stay fixed. For QASC, the permutation is constrained to a different
+answer label. For the controlled task, counterfactual pairs and different-slot batches ensure that both
+fact and slot replacements are defined.
+Zero, random, and self controls.The zero condition replaces every message element with zero.
+The random condition samples a tensor with the empirical first and second moments of the matched
+messages at that round. The self condition injects an agent&#x27;s own message through the same projection
+8
+path. These conditions help separate task content from vector presence, magnitude, and receiver-side
+activation.
+Integrity.Every agent receives a separate token row and maintains its own diffusion state.
+Communication-off predictions are </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>exactly identical to the unmodified backbone path. The pri-
+mary output is always agent 0; no vote, canvas replacement, logit averaging, or union-context oracle
+is used. Paired bootstrap intervals resample evaluation rows with replacement and recompute the
+accuracy difference for 10,000 replicates.
+9</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +246,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

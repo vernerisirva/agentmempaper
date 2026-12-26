@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>Value-Flow DPO: Single-Stage Preference Optimization Provably Equivalent to RLHF</h1>
           <p class="hero-copy">Tian Xu, Bohan Yang, Chenyang Wang, Runze Wang, Zhiheng Yao, Yi-Chen Li, Pengyuan Wang, Yang Yu</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,425 @@
             <p>Direct preference optimization (DPO) aligns language models in a single training stage, offering a simpler and more stable alternative to the two-stage pipeline of reinforcement learning from human feedback (RLHF). Yet despite being derived from the RLHF objective, DPO fails to reproduce the desirable properties of...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The work presents a rigorous theoretical contribution pinpointing a key theoretical disconnect between DPO and RLHF, provides solid mathematical proofs, and validates the resulting method comprehensively across both language modeling alignment and continuous control tasks with well-controlled baselines.</p>
+      <p>The authors identify that VfDPO requires on-policy rollouts during training, introducing additional computational generation overhead compared to purely offline single-stage methods like standard DPO.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-26T06:07:20.105099+00:00.</p>
+        <p>Coverage: 78047 of 78047 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>condition that the reward class of RLHF and the policy class of DPO are isomorphic. However,
+neither work examines whether this condition holds in general or how it can be enforced. These gaps
+motivate the following question:
+Question
+What is the theoretical source of the discrepancy between DPO and RLHF, and can it be eliminated to
+obtain a single-stage method that is provably equivalent to RLHF?
+Contributions.This paper answers this question affirmatively through a systematic theoretical analysis of
+DPO. Our contributions are threefold.
+First, we put the two empirical discrepancies between DPO and RLHF discussed above on a rigorous
+theoretical footing. Regarding on-policy learning, we prove that RLHF can identify the optimal action at
+states absent from the preference dataset, since its on-policy rollouts carry the training signal to the states
+the policy visits; DPO, whose training </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>signal is confined to the preference data, leaves the policy at such
+states arbitrary (Proposition 1). Regarding reference regularization, we prove that the DPO policy can drift
+arbitrarily far from the reference policy no matter how the regularization coefficient is tuned, whereas the
+RLHF policy always stays within a bound that tightens as the coefficient grows (Proposition 2). These results
+turn previously observed empirical gaps into provable differences, establishing that DPO is not equivalent to
+RLHF.
+Second, we pinpoint the root cause of this inequivalence in DPO&#x27;s derivation and eliminate it, restoring
+equivalence with RLHF. Specifically, we find that the key step of the derivation, a change of variables from
+rewards to Q-functions (which in turn determine policies), silently drops the reward-boundedness constraint
+that makes RLHF&#x27;s KL-regularized RL stage well posed. In the </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>space of Q-functions, this constraint takes the
+form of a Bellman constraint, and reinstating it yieldsValue-Flow Direct Preference Optimization(VfDPO). We
+prove that VfDPO is equivalent to RLHF and therefore inherits its bound on the divergence from the reference
+policy (Theorem 1). In practice, VfDPO enforces the Bellman constraint through a temporal-difference
+(TD) penalty (Sutton, 1988) evaluated on on-policy rollouts. This penalty induces avalue flow, after which
+the method is named: it propagates both the successor Q-values and the reference log-probability into the
+current Q-value, thereby carrying out KL-regularized RL through dynamic programming. To our knowledge,
+VfDPO is the first single-stage preference optimization method that is provably equivalent to RLHF.
+Third, we validate these theoretical claims through experiments on LLM alignment, with three main </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>difference below
+by showing that RLHF can identify the optimal action at states not covered by the preference data, whereas
+DPO cannot.
+Proposition 1.Suppose that πRLHF is the RLHF policy learned by solving Eq.(2)andπDPO is the DPO policy
+learned by solving Eq.(3). There exists an MDPM with a deterministic optimal policyπ⋆, preference dataset
+Dpref and reference policyπref such that for a statesuncovered byDpref,
+πRLHF(π⋆(s)|s)&gt;π RLHF(a|s),∀a̸=π ⋆(s).
+In contrast,π DPO exhibits an arbitrary distribution on such a state.
+The proof of Proposition 1 is presented in Appendix B.1. Proposition 1 shows that DPO is not equivalent to
+RLHF: RLHF can identify the optimal action at states beyond the preference data, whereas DPO cannot. The
+reason is structural. Because RLHF optimizes the policy on on-policy rollouts, its training signal reaches
+every state the policy can visit, including those </blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>policy close toπref effectively.
+Without this control, DPO tends to overfit the limited preference dataset and forget the broader knowledge
+encoded in the reference policy (Gheshlaghi Azar et al., 2024), which can result in an alignment tax.
+Proposition 2 formalizes this difference.
+Proposition 2.Suppose that πRLHF is the RLHF policy learned by solving Eq.(2)andπDPO is the DPO policy
+learned by solving Eq.(3). For anyC,β&gt;0 , there exists an MDPM, preference datasetDpref and reference
+policy πref such that DKL(πDPO,π ref)&gt;C . In contrast, for any MDPM, preference datasetDpref and reference
+policyπ ref, the RLHF policy satisfies thatDKL(πRLHF,π ref)≤(H(R max −R min))/β.
+4
+The proof of Proposition 2 is presented in Section B.2. Proposition 2 shows that the DPO policyπDPO can
+drift arbitrarily far fromπref in KL divergence no matter howβ is tuned, whereasπRLHF always stays within
+a bound </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>pref
+[︃
+logσ
+(︃
+β
+H∑︁
+h=1
+log πQ(awh |swh )πref(awh |swh ) −β H∑︁h=1 log πQ(alh|slh)πref(alh|slh))︃]︃ .(6)
+We find that the issue lies precisely in the change of variables fromr to Q in Step II. The original reward-
+learning objective in Eq. (1) is optimized overboundedreward functions, which keeps the subsequent KL-
+regularized RL problem well posed. Oncer is replaced byQ, however, the Q-function in Eq. (6) ranges freely
+over all functions, and nothing constrains the induced rewardrQ(sh,a h):=Q(s h,a h)−βlog(π ref(ah|sh))−
+VQ(sh+1) (Rafailov et al., 2024) to remain bounded. It is exactly this loss of reward boundedness that breaks
+the equivalence between DPO and RLHF and gives rise to the two differences identified in Section 3, as
+explained below.
+Remark 1.Reward boundedness is not a mere technicality. Without it, fitting the preference data in DPO
+drives the implicit reward toward+∞ </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The diagnosis in Section 4.1 attributes the failure of DPO&#x27;s derivation to a single omission: the change of
+variables drops the reward-boundedness constraint. Repairing the derivation therefore amounts to reinstating
+exactly this constraint, that is, restricting the optimization in Eq. (6) to Q-functions whose induced rewardrQ
+remains bounded. This yields the following method, which we callValue-Flow Direct Preference Optimization
+(VfDPO), after the value flow induced by its constraint (see the remarks below):
+max
+Q
+E(s1,τw,τl )∼D pref
+[︃
+logσ
+(︃
+β
+H∑︁
+h=1
+log πQ(awh |swh )πref(awh |swh ) −β H∑︁h=1 log πQ(alh|slh)πref(alh|slh))︃]︃
+s.t.Q(s h,a h)−βlogπ ref(ah|sh)−V Q(sh+1)∈[R min,R max],∀(s h,a h)∈ S × A.
+(7)
+Since Q corresponds to the logits of a language model, this constraint imposes reward boundedness directly
+on the model&#x27;s logits. We call it theBellman constraint, as it is an </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>VfDPO by solving Eq.(7)andπ ̂︀Q is the corresponding
+softmax policy. Then the following hold:
+(a) Equivalence to RLHF:π̂︀Q is the optimal solution to the RLHF problem in Eq.(2).
+(b) Bounded KL divergence:π ̂︀Q satisfiesD KL(π ̂︀Q,π ref)≤H(R max −R min)/β.
+The proof of Theorem 1 is presented in Section C.1. In sharp contrast to Propositions 1 and 2, which establish
+that DPO is not equivalent to RLHF, VfDPO, obtained by enforcing the Bellman constraint, is equivalent to
+RLHF. As a consequence, VfDPO inherits exactly the same KL-divergence bound established for RLHF in
+Proposition 2. Unlike DPO, VfDPO thus keeps the learned policy provably close toπref, which alleviates the
+forgetting of knowledge encoded in the reference model. To our knowledge, VfDPO is the first single-stage
+preference optimization method that is provably equivalent to RLHF.
+Remark 4.Shi et al. (2026), Swamy et al. </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Having established the theoretical formulation of VfDPO and its equivalence to RLHF, we now turn to a
+practical implementation for LLM training. We enforce the Bellman constraint in Eq. (7) through a squared-
+error penalty that carries out backward dynamic programming: it pullsQ(s h,a h) toward the Bellman target
+βlogπ ref(ah|sh) +VQ(sh+1), thereby keeping the induced rewardrQ(sh,a h) bounded. Crucially, this penalty
+is evaluated onon-policy rolloutsfreshly sampled from the current policyπQθ, so that the training signal
+extends to states beyond the preference dataset. Combining this penalty with the preference objective in
+Eq. (7) yields the following training objective:
+LVfDPO (θ):=E (s1,τw,τl )∼D pref
+[︃
+logσ
+(︃
+β
+H∑︁
+h=1
+log πQθ (awh |swh )πref(awh |swh ) −β H∑︁h=1 log πQθ (alh|slh)πref(alh|slh))︃]︃
+−αE τ∼Don
+[︃ H∑︁
+h=1
+(︁
+Qθ(sh,a h)−βlogπ ref(ah|sh)−SG (︀VQθ (sh+1))︀)︁2
+]︃
+.(8)
+Here </blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>θ denotes the parameters of the LLM,Qθ denotes its logits,Don denotes the on-policy rollouts generated
+by πQθ, and α&gt;0 controls the strength of the penalty. The penalty takes the form of a temporal-difference
+7
+(TD) objective (Sutton, 1988) with TD targetβlogπ ref(ah|sh) +SG(︀VQθ (sh+1))︀, whereSG denotes the stop-
+gradient operator. We train the LLM by maximizingLVfDPO (θ) with standard gradient-based optimization,
+as outlined in Algorithm 1.
+Algorithm 1Value-Flow Direct Preference Optimization (VfDPO)
+Input: Preference datasetDpref ={(s 1,τ w,τ l)}, reference policyπref, regularization coefficientβ, penalty
+coefficientα, learning rateη, number of iterationsK
+1:fork=1, . . . ,Kdo
+2:Sample a mini-batch of preference data{(s 1,τ w,τ l)}fromD pref
+3:Generate on-policy rolloutsD on by runningπ Qθ on the prompts in the mini-batch
+4:ComputeL VfDPO (θ)in Eq. (8) using the mini-batch </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 1 reports the results on AlpacaEval 2 and Arena-Hard. On both models, VfDPO outperforms DPO and
+its variants on all metrics except one, where it slightly trails ORPO. The gains over DPO are consistent and
+grow on the stronger model: on Llama3.2-3B-Instruct, VfDPO improves the AlpacaEval 2 LC win rate by
+3.72 points (a 15.1% relative improvement); on Qwen2.5-7B-Instruct, it improves the LC win rate by 7.13
+points (17.3%) and the Arena-Hard SC win rate by 6.3 points (13.1%). These gains support the empirical
+effectiveness of VfDPO, which combines preference optimization with a TD penalty evaluated on on-policy
+rollouts.
+Moreover, VfDPO outperforms the RLHF methods PPO and GRPO on six of the eight metrics and remains
+close on the other two. This suggests that VfDPO retains the benefits of RLHF while avoiding the instability
+of a separate reward-modeling stage.</blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Llama3.2-3B-Instruct Qwen2.5-7B-Instruct
+AlpacaEval 2 Arena-Hard AlpacaEval 2 Arena-Hard
+WR(%) LC(%) Len. WR(%) SC(%) WR(%) LC(%) Len. WR(%) SC(%)
+SFT 21.80 21.61 2002 9.9 11.4 35.57 38.55 1933 46.8 40.8
+IPO 25.03 24.87 2067 11.7 13.3 42.36 42.72 2036 52.1 47.0
+SimPO 24.78 24.94 1966 12.7 14.3 36.77 39.36 1950 46.9 41.4
+ORPO 22.24 22.29 1970 13.415.037.02 40.25 1926 47.8 43.5
+DPO 25.59 24.63 3361 12.6 13.9 46.52 41.31 2477 55.3 48.2
+VfDPO28.76 28.35225113.814.4 50.6248.44218860.2 54.5
+GRPO 23.42 27.20 1803 13.7 14.7 48.82 43.74 2271 52.9 42.2
+PPO 23.17 27.93 1775 11.5 14.351.1847.67 2205 50.5 38.4
+Table 1: Preference benchmark results. On AlpacaEval 2, we report the win rate (WR), length-controlled
+win rate (LC), and average response length (Len.). On Arena-Hard, we report the win rate (WR) and
+style-controlled win rate (SC). The best result in each column (excluding Len.) is in bold. </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>VfDPO achieves
+the best result in six of the eight win-rate metrics.
+0 150 300 450
+Training step
+0
+100
+200
+300
+KL divergence
+DPO VfDPO
+Figure1: KLdivergencebetweenthepolicy
+and the reference model during training.
+The KL divergence of DPO keeps growing,
+whereas that of VfDPO stabilizes at a much
+lower level.
+We next examine whether VfDPO effectively controls the KL
+divergence from the reference model, as predicted by Theo-
+rem1(b). AsshowninFigure1, theKLdivergenceofDPOkeeps
+growing and fluctuates sharply, peaking above 300, whereas
+that of VfDPO quickly stabilizes at around 125 and remains
+there for the rest of training. This contrast mirrors our theory.
+Consistent with Proposition 2, the DPO policy drifts far from
+the reference policy. In VfDPO, by contrast, the Bellman con-
+straint continually propagates the reference log-probability into
+the Q-values, anchoring the policy to the </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>reference model and
+keeping its KL divergence under control.
+The lower KL divergence observed for VfDPO translates directly
+into less forgetting and a lower alignment tax. We evaluate
+general capabilities on seven benchmarks: GPQA Diamond,
+MMLU, ARC-C, HellaSwag, WinoGrande, GSM8K, and MATH.
+As shown in Figure 2, DPO underperforms the reference model
+on all seven benchmarks. VfDPO outperforms DPO on every
+benchmark and stays close to the reference model: it preserves performance on ARC-C and WinoGrande, and
+even improves over the reference model on GPQA Diamond and GSM8K. Averaged over the seven benchmarks,
+VfDPO effectively eliminates the alignment tax, with a 0.27-point increase for VfDPO compared with a
+3.76-point drop for DPO.</blockquote></details></li><li><strong>Contribution clarity — pages 10–11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Finally, Figure 3 tracks the summed log-probabilities of the chosen and rejected responses during training.
+DPO exhibits a pronounced squeezing effect: the log-probabilities of both chosen and rejected responses
+10
+GPQA-Diamond
+18
+24
+30
+36
+Score (%)
+32.8
+36.4
+33.3
+MMLU
+60
+66
+72
+78
+72.3
+73.5 74.1
+ARC-C
+78
+84
+90
+96
+83.7
+89.8
+89.8
+HellaSwag
+72
+78
+84
+90
+78.1
+82.3
+85.4
+WinoGrande
+60
+66
+72 69.5
+71.6
+71.4
+GSM8K
+72
+78
+84
+76.1
+85.4
+81.4
+MATH
+60
+66
+72
+78
+69.9
+71.6 73.3
+SFT DPO VfDPO
+Figure 2: Performance on general-capability benchmarks after alignment. DPO falls 3.76 points below the
+reference model on average, whereas VfDPO exceeds it by 0.27 points, eliminating the alignment tax.
+drop sharply early in training and continue to decline thereafter. VfDPO substantially slows this decline,
+keeping the log-probability of the chosen responses markedly higher than that of DPO throughout training.
+This </blockquote></details></li><li><strong>Contribution clarity — page 21</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Proof. We begin by proving the first claim. We first show thatr ̂︀Q is a feasible and optimal solution to the RLHF
+reward learning problem Eq. (1). By the constraint in Eq. (7), the implicit rewardr ̂︀Q(sh,a h)∈[R min,R max]
+for all(sh,a h), so r ̂︀Q ∈ R. Moreover, substitutingrQ for r in Eq. (1), the reward learning objective becomes
+E(s1,τw,τl )∼D pref
+[︁
+logσ
+(︁
+rQ(τw)−r Q(τl))︁]︁
+=E (s1,τw,τl )∼D pref
+[︃
+logσ
+(︃ H∑︁
+h=1
+(︀
+rQ(swh ,a wh )−r Q(slh,a lh))︀
+)︃]︃
+,
+which is exactly the objective of Eq. (7). Sincê︀Q maximizes this objective over allQ∈ Qsatisfying rQ ∈ R,
+it follows thatr̂︀Q maximizes the RLHF reward learning objective overR,
+r ̂︀Q ∈argmaxr∈R E(s1,τw,τl )∼D pref
+[︃
+logσ
+(︃ H∑︁
+h=1
+r(s wh ,a wh )−
+H∑︁
+h=1
+r(s lh,a lh)
+)︃]︃
+.
+Then we show that̂︀Q satisfies the Bellman optimality equation for the KL-regularized RL problem with
+rewardr ̂︀Q. According to the definition of the </blockquote></details></li><li><strong>Contribution clarity — page 23</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Following the Instruct setting of SimPO (Meng et al., 2024), we construct a preference dataset for each
+model using prompts from the binarized UltraFeedback dataset. Specifically, we sample multiple responses
+to each prompt from the corresponding SFT model, score them withArmoRM-Llama3-8B-v0.1, and select
+the highest-scoring and lowest-scoring responses as the preferred and dispreferred responses, respectively.
+This procedure produces preference pairs that better match the initial policy&#x27;s response distribution. The
+resulting preference dataset is fixed during training; VfDPO additionally generates fresh on-policy rollouts to
+evaluate its Bellman penalty.</blockquote></details></li><li><strong>Contribution clarity — page 23</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Implementations.We use the implementations of IPO, SimPO, ORPO and DPO in ms-swift 4.0.4, and
+implement VfDPO within the same framework. For SimPO, we setcpo_alpha=0 to use the pure preference
+objective without an auxiliary SFT loss. PPO and GRPO are implemented using verl 0.7.1. For each model,
+the direct preference optimization methods use the same initial checkpoint and the same preference dataset
+described in Section 6. VfDPO combines this preference data with rollouts from the policy being optimized,
+as specified in Algorithm 1.
+Training configuration.We use full-parameter fine-tuning with BF16 precision. The base training configu-
+ration for the ms-swift experiments is summarized in Table 2. We train for one epoch with a learning rate of
+10−6 and cosine decay, without warmup. The optimizer is fused AdamW with weight decay0.1, momentum
+coefficients (0.9, 0.95) and numerical </blockquote></details></li><li><strong>Contribution clarity — pages 24–25</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Preference benchmarks.We evaluate instruction-following and conversational quality using the official
+implementations of AlpacaEval 2 and Arena-Hard v0.1. For AlpacaEval 2, we report the raw win rate (WR)
+and length-controlled win rate (LC); for Arena-Hard v0.1, we report WR and the style-controlled win rate
+(SC). These controlled metrics help account for response-length and formatting biases in pairwise judgments.
+24
+Method Objective to minimize Grid-search range
+IPOE Dpref
+[︀
+(dθ − 12β )2]︀ β:{0.01, 0.05, 0.1, 0.2}
+SimPO−E Dpref logσ
+(︀
+β(zwθ − zlθ)−γ )︀ β:{1.0, 2.0, 3.0}
+γ:{0.5, 1.0, 1.2}
+ORPOE Dpref
+[︀
+− zwθ −λlogσ(ω wθ −ω lθ)]︀ λ:{0.1, 0.2, 0.5, 1.0}
+DPO−E Dpref logσ(βd θ)β:{0.01, 0.02, 0.05, 0.1}
+PPO−E τ∼π θ̂︀r(τ) +βKLDKL(πθ,π ref)β KL:
+{0.0001, 0.0005, 0.001, 0.005}
+GRPO−E τ∼π θ̂︀r(τ) +βKLDKL(πθ,π ref)β KL:{0.001, 0.005, 0.01, 0.02}
+VfDPO−E Dpref logσ(βd θ) +αB(θ)β:{0.01, 0.02, </blockquote></details></li><li><strong>Contribution clarity — page 25</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The retirement schedule of the GPT-4o model recommended by AlpacaEval raises a reproducibility concern
+for evaluations that depend on its continued availability. We therefore use DeepSeek v3.2 as the AlpacaEval 2
+judge. To assess this choice, we apply the judge-quality evaluation procedure provided by the official
+25</blockquote></details></li><li><strong>Contribution clarity — page 26</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Benchmark Implementation Judge Metrics
+AlpacaEval 2 Official DeepSeek v3.2 WR, LC
+Arena-Hard v0.1 Official GPT-4.1-2025-04-14 WR, SC
+Table 5: Evaluation frameworks, judge models and reported metrics for preference evaluation. WR denotes
+raw win rate, LC denotes length-controlled win rate, and SC denotes style-controlled win rate.
+Evaluator Humanagreement (%) Spearmancorr. Pearsoncorr. Bias Variance Preferlonger Preferlists Preferfirst
+GPT-4 69.17 0.97 0.93 28.40 14.62 0.68 0.73 0.50
+DeepSeek v3.2 68.26 0.92 0.82 29.94 11.12 0.67 0.70 0.52
+GPT-4 Turbo 65.73 0.78 0.77 33.90 23.65 0.61 0.57 0.53
+Humans 65.66 1.00 1.00 0.00 34.34 0.64 0.60 0.52
+Claude 65.32 0.93 0.90 32.41 18.48 0.66 0.67 0.49
+text-davinci-003 64.08 0.85 0.83 33.80 22.72 0.70 0.66 0.47
+Table 6: Judge quality measured using the official AlpacaEval evaluation procedure. The final three columns
+give the probabilities of </blockquote></details></li><li><strong>Contribution clarity — page 26</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>preferring a longer answer, an answer with a list, and the first answer, respectively.
+DeepSeek v3.2 has human agreement and ranking correlations comparable to the GPT-4 evaluators in this
+comparison.
+AlpacaEval repository, comparing agreement with human judgments, correlations with human-based model
+rankings, bias, variance and preference tendencies.
+Table 6 reports the results. DeepSeek v3.2 achieves a human agreement rate of68.26%, compared with
+69.17% for GPT-4 and65.73% for GPT-4 Turbo. Its Spearman and Pearson correlations are0.92 and 0.82,
+respectively, between those of GPT-4 and GPT-4 Turbo. These results indicate that DeepSeek v3.2 provides
+judgments of comparable quality to the GPT-4 evaluators considered here. Its measured preferences for
+longer answers, lists and the first answer are also similar in magnitude to those of these evaluators. We use
+the same DeepSeek judge for </blockquote></details></li><li><strong>Contribution clarity — pages 27–28</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Results on MuJoCo.Figure 5 presents the performance of the three algorithms on the MuJoCo environments.
+First, on all five tasks, VfDPO outperforms DPO and achieves performance comparable to or even better
+27
+0.0 0.5 1.0 1.5 2.0
+Training Steps 1e6
+0
+1000
+2000
+3000
+Eval reward
+Hopper
+0.0 0.5 1.0 1.5 2.0
+Training Steps 1e6
+0
+1000
+2000
+3000
+4000
+Eval reward
+Walker2d
+0.0 0.5 1.0 1.5 2.0
+Training Steps 1e6
+0
+1000
+2000
+3000
+4000
+Eval reward
+Ant
+0.0 0.5 1.0 1.5 2.0
+Training Steps 1e6
+0
+1000
+2000
+3000
+4000
+5000
+Eval reward
+HalfCheetah
+0.0 0.5 1.0 1.5 2.0
+Training Steps 1e6
+0
+25
+50
+75
+100
+125
+150
+Eval reward
+Swimmer
+DPO RLHF VfDPO
+Figure 5: Performance curves with respect to training steps on 5 MuJoCo tasks.
+than RLHF, demonstrating its effectiveness. The limited final performance of DPO relative to VfDPO can be
+attributed to VfDPO&#x27;s use of online interaction and Bellman constraints leading to </blockquote></details></li><li><strong>Contribution clarity — page 28</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>generalization beyond
+preference datasets. This observation is consistent with the theoretical analysis in Proposition 1.
+Second, by eliminating the explicit reward function, VfDPO achieves more stable training and better final
+performance than RLHF. VfDPO maintains stable performance throughout training, whereas the wide shaded
+regions around the RLHF training curves indicate high variance. As shown in Table 7, VfDPO achieves better
+or comparable final performance relative to RLHF across all environments, demonstrating its effectiveness.
+Environment DPO RLHF VfDPO (Ours)
+Hopper 496.3±44.01622.3±182.52848.6±119.3
+Walker2d 169.8±62.31369.1±842.63275.3±93.2
+Ant 190.2±101.44227.7±87.03916.0±84.3
+HalfCheetah 195.9±85.94770.5±22.25230.4±78.4
+Swimmer 106.0±23.781.3±47.0143.1±3.2
+Table 7: Performance on five MuJoCo tasks. The reported results are mean±standard deviation over five
+random </blockquote></details></li><li><strong>Contribution clarity — page 29</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Environment Oracle Reward DPO RLHF VfDPO
+Can 16.3±10.2110.7±4.52.7±3.647.5±9.26
+Lift 26.1±15.9143.0±12.823.5±32.282.2±6.37
+Table 8: Task success rates on RoboMimic. The reported results are obtained by averaging the mean and
+standard deviation over five independent random seeds. Oracle Reward denotes training with the ground-
+truth environment reward.
+29</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +491,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>
@@ -98,7 +507,7 @@
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Provenance</p>
-            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-12-21</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-25 05:43:47</li><li>Last seen by Paper Scout: 2026-12-25 05:43:47</li></ul>
+            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-12-21</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-25 05:43:47</li><li>Last seen by Paper Scout: 2026-12-26 05:42:12</li></ul>
             <ul><li>arXiv: 2612.34066</li><li>arXiv IDs: 2612.34066</li></ul>
           </section>
           <section class="detail-panel">

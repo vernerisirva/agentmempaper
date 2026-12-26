@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Assessment inconclusive</p>
           <h1>NetPilot: A Tool-Augmented LLM Agent for Gate-Level Netlist Analysis and Transformation</h1>
           <p class="hero-copy">Yonghao Wang, Zebang Zhou, Yutao Wang, Chengxi Li</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,261 @@
             <p>Large language models (LLMs) have demonstrated considerable potential in automating complex engineering tasks through natural language interaction and tool-assisted reasoning. However, applying LLM-based agents to electronic design automation (EDA) remains challenging due to the structural complexity of gate-level n...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Assessment inconclusive</h2>
+      <p>While the engineering architecture for EDA tool augmentation is solid and transparently reported, the empirical evaluation lacks essential baseline comparisons (such as baseline agents or ablation of routing/evidence components) and relies on a benchmark where over 92% of instructions require only a single tool call, creating scientific uncertainty regarding the scoped impact of the planning and evidence management contributions.</p>
+      <p>The authors explicitly note validation exceptions on ten queries, parameter syntax failure modes, and that equivalence checking was turned off in the evaluated fast mode.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-26T06:03:36.338935+00:00.</p>
+        <p>Coverage: 37713 of 37713 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Large language models (LLMs) have demonstrated considerable
+potential in automating complex engineering tasks through nat-
+ural language interaction and tool-assisted reasoning. However,
+applying LLM-based agents to electronic design automation (EDA)
+remains challenging due to the structural complexity of gate-level
+netlists, the need for precise circuit manipulation, and the depen-
+dencies among multi-step instructions. In this work, we present
+a tool-augmented LLM agent for netlist question answering (QA),
+analysis, and transformation. The proposed framework integrates
+intent-aware tool routing, adaptive task planning, and structured ev-
+idence management to translate natural language instructions into
+executable EDA operations. By combining the reasoning capabili-
+ties of LLMs with deterministic circuit analysis and synthesis tools,
+our framework supports structural queries, formal </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>verification, and
+logic optimization while maintaining design consistency across
+interactions. Experimental results on 67 test cases comprising 458
+natural language instructions demonstrate that our agent achieves
+prompt-level success rates of 82.97% and 93.67% using GPT-4o-mini
+and Claude Haiku 4.5, respectively, highlighting the potential of
+tool-augmented LLM agents for automated netlist analysis and
+manipulation.
+Keywords
+Netlist, electronic design automation, tool calling, agent
+1 Problem and Design Rationale
+The objective of this project is to develop an LLM-based agent
+capable of answering natural language questions and performing
+operations on gate-level Verilog netlists. Given a Verilog design
+and a sequence of natural language instructions, the agent is re-
+quired to understand user intent, execute the corresponding EDA
+operations, and return accurate responses. Supported </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>historyH𝑡 stores intermediate results
+and previous operations to support subsequent context-dependent
+instructions.
+Framework Overview.Fig. 2 illustrates the overall architecture
+of the proposed netlist QA agent. Given a natural language in-
+struction, the LLM controller identifies the user intent and selects
+relevant execution routes through an intent-aware routing mecha-
+nism. Depending on the operational dependencies, the agent either
+directly invokes an appropriate EDA tool or decomposes the in-
+struction into multiple executable subtasks.
+The selected operations are performed through a unified library
+of 47 registered EDA tools, supported by a circuit backend inte-
+grating structural netlist representations, OpenTimer, and Berkeley
+ABC. The execution results are validated and stored as structured
+evidence associated with the corresponding design version.
+During execution, compact </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>NetPilot: A Tool-Augmented LLM Agent for Gate-Level Netlist Analysis and Transformation
+Table 1: Overview of the 47 registered EDA tools and their supported functionalities.
+Category # Registered Tools Functionality
+Design Management 3testcase_begin,load_design,write_design Session initialization, netlist loading
+and export.
+Structural Queries 7count_gates,find_gates,gate_info,list_ports,
+find_signals,signal_info,collection_op
+Gate and signal inspection,
+structural statistics, and collection
+operations.
+Connectivity Analysis 6get_fanin_cone,get_fanout_cone,get_shared_fanin_cone,
+find_signals_with_fanout,find_signals_by_cone_size,
+get_buffer_tree_info
+Fanin and fanout analysis, shared
+logic extraction, and buffer tree
+inspection.
+Path and Depth Analysis </blockquote></details></li><li><strong>Contribution clarity — pages 3–4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The proposed agent integrates a diverse set of EDA tools cover-
+ing structural analysis, connectivity queries, formal verification,
+and netlist transformation. Exposing all available tools to the LLM
+simultaneously increases the context overhead and introduces ambi-
+guity among tools with similar functionalities. To address this issue,
+we employ an intent-aware routing mechanism that dynamically
+selects a small subset of relevant tools for each user instruction.
+Given a natural language instruction𝑞𝑡 , the available tool set
+T , and the execution historyH𝑡−1 , the routing module evaluates
+candidate actions based on semantic relevance and operational
+Wang et al.
+dependencies. The top-𝐾candidate routes are selected as
+C𝑡 =TopK 𝑎𝑖∈T∪{𝑎 plan}𝑆(𝑎 𝑖,𝑞 𝑡,H 𝑡−1),(4)
+where𝑆(·) denotes the routing priority score,𝑎plan represents the
+task planning action, and𝐾is set to 3 in our implementation.
+The </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>In multi-turn netlist interactions, intermediate execution results
+often provide essential information for subsequent instructions.
+However, certain EDA operations, such as fanin cone extraction
+and path enumeration, may generate large collections of gates and
+signals. Directly incorporating these results into the LLM context
+introduces substantial token overhead and increases the difficulty
+of managing intermediate information.
+To address this issue, we introduce a structured evidence man-
+agement mechanism that separates complete execution results from
+their compact representations. Each successful domain tool invo-
+cation generates a structured runtime object, which can be repre-
+sented as
+𝑜𝑖 =(ℎ 𝑖,𝑎 𝑖,𝜃 𝑖,𝐷 𝑖,𝑒 𝑖),(15)
+whereℎ𝑖 denotes a unique object identifier, 𝑎𝑖 represents the in-
+voked tool,𝜃𝑖 denotes the corresponding parameters,𝐷𝑖 contains
+the execution results, and𝑒𝑖 </blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Unlike conventional question answering tasks, netlist interactions
+may involve successive modifications to the underlying circuit. Con-
+sequently, previously generated structural information may become
+outdated after a circuit transformation. Directly reusing such infor-
+mation can lead to incorrect analysis or unintended modifications
+to the circuit.
+To maintain consistency across interactions, the framework asso-
+ciates each structural result with its corresponding design version.
+Wang et al.
+Whenever a circuit modification is committed, the design version
+is updated, and structural objects associated with previous versions
+become invalid for subsequent circuit operations.
+Given the current design version𝑒𝑡 , the set of version-compatible
+structural objects is defined as
+H struct𝑡 ={𝑜 𝑖∈H 𝑆𝑡 |𝑒 𝑖 =𝑒 𝑡},(16)
+whereH 𝑆𝑡 denotes the collection of stored structural objects. Addi-
+tional </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To evaluate the effectiveness of the proposed agent, we conduct
+experiments on a benchmark consisting of 67 test cases and 458 nat-
+ural language instructions [2]. Each test case contains a gate-level
+Verilog netlist and a sequence of instructions covering structural
+analysis, connectivity queries, functional verification, logic trans-
+formation, and design optimization.
+Unlike independent question answering tasks, the instructions
+within each test case share a common circuit state. An instruc-
+tion may depend on intermediate results generated by previous
+operations or modifications made to the underlying netlist. Conse-
+quently, the benchmark evaluates both the agent&#x27;s ability to exe-
+cute individual instructions and its capability to manage multi-step,
+context-dependent interactions.
+To characterize the computational requirements of the bench-
+mark, we categorize the instructions </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>according to the number of
+tool invocations specified in their reference execution flows. As
+summarized in Table 2, the benchmark contains four types of exe-
+cution patterns, ranging from historical result reuse to multi-step
+tool execution.
+Among the 458 instructions, 422 (92.14%) can be completed
+through a single tool invocation in the reference flows, including de-
+sign management operations. The remaining 36 instructions require
+either multiple tool invocations or historical result reuse. Specifi-
+cally, 23 instructions involve multiple interdependent operations,
+while 13 instructions can be answered directly using previously
+generated execution results.
+Table 2: Distribution of benchmark instructions according
+to the number of required tool invocations in the reference
+flows.
+Execution Pattern Number Ratio Calls
+Historical Result Reuse 13 2.84% 0
+Single-Tool Execution 422 92.14% </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Experimental Setup.We evaluate the proposed framework using
+two lightweight large language models, GPT-4o-mini and Claude
+Haiku 4.5, to investigate its performance under different reasoning
+and tool-calling capabilities. Both models are evaluated on the
+same benchmark using a common EDA backend and validation
+framework.
+The experiments employ intent-based tool matching, flat pa-
+rameter schemas, automatic tool visibility, and isolated answer-
+generation contexts. The residual planner is disabled in the eval-
+uated configuration. Each instruction is subject to a maximum
+execution time of 300 seconds. The evaluation is conducted in fast
+mode, in which independent equivalence checking of circuit trans-
+formations is disabled [4].
+Evaluation Metrics.We evaluate the agent from two comple-
+mentary perspectives: instruction-level execution accuracy and
+case-level task completion. In addition, </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>we measure the computa-
+tional resources consumed during agent execution.
+ThePrompt Success Rate (PSR)measures the proportion of natural
+language instructions that satisfy their corresponding validation
+criteria:
+PSR=
+𝑁 passprompt
+𝑁 totalprompt×100%,(17)
+where𝑁 passprompt and𝑁 totalprompt denote the number of successfully com-
+pleted instructions and the total number of instructions, respec-
+tively.
+TheCase Success Rate (CSR)measures the proportion of test cases
+in which all evaluated instructions are successfully completed:
+CSR= 𝑁 passcase
+𝑁 totalcase ×100%,(18)
+where𝑁 passcase represents the number of fully successful test cases
+and𝑁 totalcase represents the total number of test cases.
+PSR reflects the agent&#x27;s ability to understand and execute indi-
+vidual instructions, while CSR provides a stricter assessment of its
+reliability throughout a complete multi-turn netlist interaction.</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>NetPilot: A Tool-Augmented LLM Agent for Gate-Level Netlist Analysis and Transformation
+Table 3: Overall performance and execution efficiency of
+the proposed agent using different LLM backbones. The best
+result for each metric is highlighted in bold.
+Metric GPT-4o-mini Claude Haiku 4.5
+Task Completion
+Successful Prompts 380/458429/458
+PSR (%)↑82.9793.67
+Successful Cases 29/6753/67
+CSR (%)↑43.2879.10
+Execution Efficiency
+LLM Requests↓1,052945
+Total Tokens↓5,623,6676,424,843
+Execution Time (s)↓4,890.844,123.60
+To evaluate execution efficiency, we additionally report the total
+number of LLM requests, token consumption, and elapsed execution
+time. Instructions affected by timeouts, validation exceptions, or
+incomplete execution are retained in the evaluation denominator.</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Overall Performance.Table 3 summarizes the experimental re-
+sults of the proposed framework with the two LLM backbones. The
+agent achieves competitive instruction-level performance across
+both models, successfully completing more than 80% of the bench-
+mark instructions.
+Specifically, the GPT-4o-mini-based agent successfully completes
+380 out of 458 instructions, achieving a PSR of 82.97%. With Claude
+Haiku 4.5 as the backbone, the number of successfully completed
+instructions increases to 429, corresponding to a PSR of 93.67%.
+This represents an improvement of 10.70 percentage points in
+instruction-level success rate.
+A more substantial difference is observed in case-level perfor-
+mance. The GPT-4o-mini-based agent successfully completes 29
+out of 67 test cases, achieving a CSR of 43.28%, whereas the Claude
+Haiku 4.5-based agent completes 53 test cases, achieving a CSR
+of 79.10%. The </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To identify the limitations of the proposed framework, we examine
+unsuccessful instructions and intermediate execution logs. The
+observed failures can be associated with tool parameter generation,
+execution evidence selection, and benchmark validation.
+Tool Parameter Errors.Accurate parameter generation is es-
+sential for reliable interaction between LLMs and EDA tools. Cer-
+tain operations, such as logic remapping, constant propagation,
+and buffer insertion, support multiple execution modes with dif-
+ferent parameter constraints. Incorrect parameter combinations
+may result in rejected tool invocations and additional reasoning
+iterations.
+The GPT-4o-mini-based agent produces 298 tool-error events
+across 42 instructions, whereas the Claude Haiku 4.5-based agent
+produces only one tool-error event, caused by a missing gate ar-
+gument in Case 76. The substantial difference suggests that </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>response. Although both results indicate
+zero dangling gates, the selected evidence fails to establish that the
+requested removal operation has been performed.
+This example highlights the importance of maintaining explicit
+associations between user instructions, tool invocations, and their
+corresponding execution results. It also motivates the use of struc-
+tured evidence management and terminal transformation records
+to support reliable answer generation.
+Validation Limitations.Both models encounter identical val-
+idation exceptions on ten instructions, including three path exis-
+tence queries and seven logic-depth queries. These exceptions are
+retained as unsuccessful outcomes in the reported results.
+Consequently, the reported success rates reflect the end-to-end
+performance of the agent, EDA backend, and validation framework.
+They should be interpreted within the evaluated </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>configuration, par-
+ticularly because independent transformation equivalence checking
+is disabled in fast mode.
+Overall, the experimental results demonstrate the feasibility of
+employing lightweight LLMs for natural language-driven netlist
+analysis and transformation. Further improvements in parameter
+constraint handling, evidence selection, and validation robustness
+may enhance the reliability of complex multi-turn EDA workflows.</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The project treats a circuit operation and its use as evidence as
+distinct decisions. Explicit handles constrain the scope of a rewrite,
+and version checks prevent a later edit from using an obsolete
+collection. The same mechanism lets a follow-up question refer to a
+completed mutation. A controlled evaluation of the current router
+should report these two workloads separately, alongside single-call
+prompts, to reveal whether improvements come from planning or
+from better use of stored results.</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +327,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>
@@ -98,7 +343,7 @@
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Provenance</p>
-            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-12-21</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-25 05:43:22</li><li>Last seen by Paper Scout: 2026-12-25 05:43:22</li></ul>
+            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-12-21</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-25 05:43:22</li><li>Last seen by Paper Scout: 2026-12-26 05:41:49</li></ul>
             <ul><li>arXiv: 2612.35246</li><li>arXiv IDs: 2612.35246</li></ul>
           </section>
           <section class="detail-panel">

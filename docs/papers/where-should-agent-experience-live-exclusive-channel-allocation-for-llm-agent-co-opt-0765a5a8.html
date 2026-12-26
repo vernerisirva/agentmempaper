@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>Where Should Agent Experience Live? Exclusive Channel Allocation for LLM Agent Co-Optimization</h1>
           <p class="hero-copy">Shaohua Hu, Yaohui Jin, Hao He</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,326 @@
             <p>LLM agents store execution experience from trajectories in two media: model parameters and an external harness. Existing co-optimization methods update the two media according to a fixed topology, without considering that the same trajectory update can have different effects in different media. We find that using th...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The study offers a well-scoped algorithmic idea accompanied by thorough experimental controls, rigorous ablation of alternative composition models (NN oracle), and detailed failure analyses of route predictability.</p>
+      <p>The authors document key limitations, specifically the computational overhead of evaluating two candidates at every training step, failed attempts to replace paired validation with ex-ante feature-based logistic routers, and unmodeled trajectory batch ordering effects.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-26T06:08:04.325979+00:00.</p>
+        <p>Coverage: 51328 of 51328 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>LLM agents store execution experience from
+trajectories in two media: model parame-
+ters and an external harness. Existing co-
+optimization methods update the two media
+according to a fixed topology, without consid-
+ering that the same trajectory update can have
+different effects in different media. We find that
+using the same batch of trajectories to update
+different media induces different agent behav-
+iors, which motivates the medium-allocation
+problem: which medium should carry the ex-
+perience borne by a batch of trajectories. We
+proposeExclusive Channel Allocation(ECA),
+which compares the two agents that update dif-
+ferent media from the same batch of trajecto-
+ries at each step and allocates each batch to
+the better one. On AutomationBench and App-
+World, ECA outperforms the strongest baseline
+by 4.5 and 3.1 points, respectively, supporting
+the necessity of the allocation problem </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>advance
+and never test whether the same batch would have
+done better in the other medium; gated schemes
+also discard an update that fails its gate, wasting
+the failure experience its trajectories carried.
+To study whether the update medium affects
+agent performance, we reduce co-optimization to
+a per-batch allocation problem over the update
+medium and design Exclusive Channel Allocation
+(ECA). Each batch of trajectories Tt produces two
+candidates: SAt updates only the harness, and SBt
+updates only the weights. Both are scored on the
+same validation set, and only the better one is kept;
+when the weights lose, their update is undone. The
+topology is therefore not fixed: which branch a
+batch takes changes from step to step with the val-
+idation results. Unlike existing co-optimization
+methods, this comparison does not ask whether an
+update beats the current state but where the batch
+does </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Figure 2 summarizes the procedure: each batch Tt
+yields a proposed harness edit ht+1 and a tentative
+weight update θt+1. These form the two candidates
+SAt and SBt , each of which changes exactly one
+channel.
+Let V be a held-out validation set and let
+MV (h, θ)be the score of a complete agent state
+on V . We evaluate both candidates with the same
+greedy decoding, rollout budget, tool interfaces,
+and runtime:
+MV (SAt ) =M V (ht+1, θt),
+MV (SBt ) =M V (ht, θt+1).
+Because the two candidates are generated from the
+same rollout batch and evaluated under the same
+conditions, the comparison controls for task diffi-
+culty, environment, and scoring rubric. It therefore
+measures the marginal effect of the storage medium
+rather than differences between two data sources.
+This pairing also differs from comparing check-
+points across training stages, where channel effects
+are confounded with data and </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>policy drift.
+The allocation rule commits one branch, selected
+by the validation scores:
+St+1 =S rtt ,
+rt =
+{︄
+A, M V (SAt )&gt; MV (SBt ),
+B,otherwise.
+(5)
+If SAt wins, the experience is stored in h: the pro-
+posed harness is adopted and the RL update is
+rolled back. If SBt wins, the experience is stored in
+θ: the RL update is kept and the harness proposal
+is rejected. When no changed harness proposal
+exists, SAt is undefined and SBt is selected directly.
+The losing candidate may be materialized temporar-
+ily for measurement, but it is never committed to
+the deployed trajectory. Exclusive allocation is
+therefore not an ensemble or a post-hoc checkpoint
+selector; it is a step-level decision about where the
+current batch&#x27;s experience should live. The rule
+3</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Datasets and metrics.We evaluate on two interac-
+tive tool-use environments and score them program-
+matically from final states, without an LLM judge.
+AutomationBench (Shepard and Salimans, 2026)
+simulates 47 SaaS tools and contains 600 public
+workflow tasks across six business domains. We
+use the public task set and make a domain-stratified
+split: 400 tasks for training, 30 for validation, and
+140 for testing; the 200 simple warm-up tasks are
+excluded. Its score is the fraction of passed official
+assertions. AppWorld (Trivedi et al., 2024) has 9
+apps and 457 APIs, with each task owning a private
+database snapshot. We use its official train pool (90
+tasks), sample 30 stratified validation tasks from
+the development pool, evaluate on all 168 normal
+test tasks, and reserve 100 shuffled challenge tasks
+for evaluation only. Its score is the fraction of
+passed state-based unit tests. In both </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>environments,
+this dense partial score is used as the RL reward,
+as the validation criterion for checkpoint selection,
+and as the primary test metric. For behavioral diag-
+nostics, we report execution error rate, invalid-tool
+rate, and average tool calls per episode.
+Baselines and controls.We compare six methods.
+Basekeeps the initial harness and frozen weights.
+Harness-only updates only the harness.RL-only
+updates only model weights.Harness+RLper-
+forms open-loop alternating updates without can-
+didate validation, corresponding to WHALE (Kim
+et al., 2026).Harness-gated+RLgates only the
+harness proposal against the incumbent harness
+under the current model, corresponding to V ACE
+(Qi et al., 2026). Our ECA method, which com-
+pares the two mutually exclusive candidates pro-
+duced from the same batch. All optimized methods
+run for 30 steps with the same rollout budget, tool
+interface and </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the optimized agent.
+Evaluation.For each optimized method, we select
+the checkpoint with the highest validation score ,
+then evaluate it on the test split three times.</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Tables 1 and 2 report the same six methods under
+the repeated greedy-evaluation protocol. Exclusive
+allocation gives the best mean partial score on both:
+0.4545 on AutomationBench and 0.5292 on Ap-
+pWorld. Relative to RL-only, it gains 5.5 points
+on AutomationBench and 3.1 points on AppWorld.
+Open-loop stacking is not a safe substitute: Har-
+ness+RL is below RL-only on both benchmarks.
+Gating only the harness channel is also unstable: it
+improves over RL-only on AutomationBench but
+falls below it on AppWorld. These patterns sup-
+port the central claim that storage allocation should
+be measured per batch rather than imposed by a
+fixed combination rule. Compared with Harness-
+gated+RL, ECA can retain the harness-side expe-
+rience that a one-sided gate would discard; com-
+pared with Harness+RL, Harness-only, and RL-
+only, which fix the storage medium in advance,
+ECA flexibly chooses which </blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>medium should ex-
+press the experience deposited at each step. To-
+gether, these two advantages give ECA the best
+performance on both benchmarks.
+Operational metrics give a more mixed picture.
+On AutomationBench, open-loop co-update has the
+fewest tool calls but a lower partial score, while
+exclusive allocation has a higher invalid-tool rate
+than RL-only. On AppWorld, exclusive allocation
+has the lowest execution-error rate and the fewest
+tool calls, but its invalid-tool rate is still higher than
+RL-only. Thus fewer tool calls and lower error
+rates are not sufficient for a higher score: more tool
+calls can give the model more room to explore, and
+a higher error rate can supply error feedback from
+which the model can adjust.
+5
+Table 1: AutomationBench test results.
+Method Acc Invalid tool Tool calls
+Base0.3476±0.0116 0.0714 13.69
+Harness-only0.3695±0.0119 0.1405 </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>12.15
+RL-only0.3992±0.01900.069013.64
+Harness+RL (Kim et al., 2026)0.3953±0.0222 0.107110.19
+Harness-gated+RL (Qi et al., 2026)0.4099±0.0105 0.1000 14.41
+ECA(ours)0.4545±0.0127 0.1381 12.81
+Table 2: AppWorld test results.
+Method Acc Execution error Invalid tool Tool calls
+Base0.2804±0.0079 0.5097 0.0675 26.54
+Harness-only0.3738±0.0180 0.5927 0.1111 21.54
+RL-only0.4987±0.0060 0.41230.053616.84
+Harness+RL (Kim et al., 2026)0.4732±0.0116 0.3875 0.0556 23.15
+Harness-gated+RL (Qi et al., 2026)0.4377±0.0114 0.5027 0.0694 19.38
+ECA(ours)0.5292±0.00620.35460.075415.13
+Table 3: Training dynamics statistics for the early and
+late phases. A/B reports the steps selecting the harness-
+only / weight-only candidate. Early and late use the first
+and last 15 steps.
+Metric AutomationBench AppWorld
+steps A/B11/19 10/20
+steps A early4 5
+steps A late7 5
+Val. acc early0.457 0.432
+Val. acc late0.503 0.558</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Figure 3 and Table 3 summarize the training-time
+dynamics of exclusive allocation. On Automa-
+tionBench, A is selected 11/30 times (4/15 early,
+7/15 late), and the mean validation accuracy rises
+from 0.457 to 0.503. On AppWorld, A is selected
+10/30 times (5/15 in both halves), and the mean
+validation accuracy rises from 0.432 to 0.558. B
+is selected more often overall, but the A share is
+Table 4: Within-batch effects and overlap diagnostics
+on both benchmarks. ∆ rows are mean per-step differ-
+ences from OO; I is the interaction; the last three rows
+are item-level overlap between the fixes of A, B, and
+N N(Section 4.3.2).
+Metric AutomationBench AppWorld
+∆H =A−OO+0.0006 +0.0054
+∆M =B−OO+0.0047 +0.0233
+∆HM =N N−OO+0.0034 +0.0012
+I= ∆ HM −∆ H −∆ M −0.0019−0.0275
+max(A, B)−OO+0.0200 +0.0409
+Jaccard(A,B)0.341 0.391
+N Nmisses union106/254 62/130
+N Nunique fixes39 13
+not fixed: it shifts upward </blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The main tables compare final checkpoints, but
+they do not show the candidates that the gate com-
+pares at each step. We therefore ran a diagnostic
+replication on both benchmarks, in which every
+step materializes all four cells: OO= (h t, θt),
+A= (h t+1, θt), B= (h t, θt+1), and N N=
+(ht+1, θt+1). Here N Nis the direct composition
+of the two same-batch candidates, not a sequen-
+6
+0.35
+0.40
+0.45
+0.50
+0.55Validation score
+AutomationBench: validation score
+kept
+A (harness)
+B (weights)
+0.25
+0.30
+0.35
+0.40
+0.45
+0.50
+0.55
+0.60Validation score
+AppWorld: validation score*
+kept
+A (harness)
+B (weights)
+0 5 10 15 20 25 30
+Training step
+0.0
+0.2
+0.4
+0.6
+0.8
+1.0P(route = A)
+A: 11/30 (36.7%)
+early A: 4/15  late A: 7/15
+AutomationBench: rolling A-route share (window=5)
+0 5 10 15 20 25 30
+Training step
+0.0
+0.2
+0.4
+0.6
+0.8
+1.0P(route = A)
+A: 10/30 (33.3%)
+early A: 5/15  late A: 5/15
+AppWorld: rolling </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>MV (OO))−(M V (A)−M V (OO))−(M V (B)−
+MV (OO)) =M V (N N)−M V (A)−M V (B) +
+MV (OO), averaged over the defined steps (those
+where all four cells exist). I &gt;0 indicates synergy,
+I &lt;0 antagonism, and I≈0 additivity. On Au-
+tomationBench, I=−0.0019 , positive on 15 steps
+and negative on 15; on AppWorld, I=−0.0275 ,
+not distinguishable from zero. Both datasets show
+near-zero, directionally unstable interaction, so the
+channels are approximately additive and stacking
+is not consistently better or worse.
+Given approximate additivity, is it necessary to
+consider all three candidates together? ECA com-
+mits max(A, B), while a three-way oracle would
+commit max(A, B, N N). On AutomationBench,
+the three-way oracle adds 0.0084 over the two-way
+choice ( 0.0284 vs. 0.0200). This advantage is
+mechanical: if N Nwere exchangeable with A
+and B, randomly labeling one of the three cells
+as N Nwould already </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>If the A/B decision were predictable from pre-
+decision features, an ex ante router could avoid
+materializing both candidates. We test this on
+the 30 AutomationBench steps that contain a har-
+ness candidate. The input xt is a 23-dimensional
+feature vector available before the decision: 16
+batch-level rollout statistics (reward mean and
+standard deviation, zero-score rate, near-miss
+rate, full-success rate, group-advantage statistics,
+degenerate-group rate, no-tool rate, mean tool
+calls and turns, repeated-action rate, mean trajec-
+tory tokens, invalid-tool rate, and task-information
+lengths) and 7 state-level features (step index, previ-
+ous route, route persistence, current harness length,
+recent A win rate, previous A/B margin, and previ-
+ous OO trend). On AppWorld, three batch-level fea-
+tures are unavailable, so its input has 20 dimensions.
+The 23 features and the evaluation metrics </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>has the least negative regret (−0.0132), mainly be-
+cause it predicts the majority classB; on AppWorld
+the logistic(batch) model has the least negative re-
+gret (−0.0146) but still trails always-B (−0.0111)
+in both regret and accuracy. Thus pre-decision fea-
+tures are insufficient to predict the better candidate;
+AppWorld&#x27;s smaller sample (17 test steps) makes
+its estimates less precise. Because the router does
+not improve on the realized random baseline, the
+random-routing run provides a downstream refer-
+ence: a variant that commits A or B uniformly at
+random, without paired validation, is above Base
+on AppWorld but well below ECA, and below Base
+on AutomationBench (Table 6).</blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Although ECA improves performance and is the
+best method under the same training data budget, it
+evaluates two candidates at every step and therefore
+requires additional sampling time. We also tried to
+avoid this cost by predicting the better candidate
+from training-time metrics, but the prediction failed
+and performance degenerated to that of random
+routing. Moreover, because each update changes
+the agent that samples the next batch, the order of
+the training data may itself affect training; we do
+not consider this variable in this work.</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +392,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>
@@ -98,7 +408,7 @@
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Provenance</p>
-            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-12-21</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-25 05:43:37</li><li>Last seen by Paper Scout: 2026-12-25 05:43:37</li></ul>
+            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-12-21</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-25 05:43:37</li><li>Last seen by Paper Scout: 2026-12-26 05:42:02</li></ul>
             <ul><li>arXiv: 2612.34481</li><li>arXiv IDs: 2612.34481</li></ul>
           </section>
           <section class="detail-panel">

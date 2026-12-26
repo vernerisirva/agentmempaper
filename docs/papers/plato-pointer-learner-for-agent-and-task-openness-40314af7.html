@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>PLATO: Pointer Learner for Agent and Task Openness</h1>
           <p class="hero-copy">Alireza Saleh Abadi, Leen-Kiat Soh, Daniel Alan Redder, Adam Eck, Prashant Doshi</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,291 @@
             <p>Open agent systems (OASYS) are pervasive in the real world. In these systems, the sets of agents and tasks change over time. Such agent openness (AO) and task openness (TO) pose a fundamental challenge to multi-agent reinforcement learning, which typically assumes fixed state and action spaces. Existing methods addr...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The work addresses an important and difficult open multi-agent problem with sound mathematical foundations and rigorous empirical methodology. The experimental design adheres to robust RL protocols (disjoint seeds, hyperparameter tuning budgets, matched statistical testing) and clearly establishes performance advantages.</p>
+      <p>The authors candidly acknowledge evaluation within a single benchmark domain (wildfire suppression), lack of testing at massive scale (beyond 50 simultaneous tasks), and the absence of frame openness or partial observability modeling.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-26T06:06:32.341398+00:00.</p>
+        <p>Coverage: 115400 of 115400 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Open agent systems (OASYS) are pervasive in the real world. In these systems,
+the sets of agents and tasks change over time. Such agent openness (AO) and
+task openness (TO) pose a fundamental challenge to multi-agent reinforcement
+learning, which typically assumes fixed state and action spaces. Existing meth-
+ods address openness partially: padding and masking approaches introduce artifi-
+cial bounds, while recent graph- or hypergraph-based methods handle one type
+of openness and make restrictive assumptions. In this paper, we introduce a
+pointer network-based actor combined with a centralized graph neural network
+(GNN) critic, trained with multi-agent proximal policy optimization under a cen-
+tralized training and decentralized execution schema. In this method, which we
+refer to as Pointer Learner for Agent and Task Openness (PLATO), the pointer-
+based actor yields distributions </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>2008], and we
+train it using multi-agent proximal policy optimization (MAPPO) [Yu et al., 2022]. PLATO reasons
+about both TO and AO by learning a content-based pointing policy as introduced in pointer networks
+[Vinyals et al., 2015]. Agents point to tasks via query–key attention over the currently available tasks
+only, so the action distribution adapts as agents or tasks enter and leave without the need to retrain
+or bound the action and task sets.
+The main contributions of this paper are: (1)PLATO, the first MARL architecture to handle both
+AO and TO jointly via content-based pointing, without fixed bounds or retraining; (2) aTaAgO-
+MGformalization extending prior task-open formulations, with formal guarantees that PLATO is
+permutation invariant and well defined over the resulting unbounded state and action spaces (Ap-
+pendix A.1 and A.2, respectively); (3) anempirical evaluationof </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We define thetask- and agent-open Markov game (TaAgO-MG), a generalization of TaO-MG
+(see Section 2.2) to consider both AO and TO. Since both the task and agent sets may change over
+time, the feasibility and utility of each task-action depend on the current tasks and team composition.
+Thus, a practical policy should evaluate the currently available tasks and the current team context,
+rather than assume a fixed, immutable set of actions.
+In the following, we instantiate the Markov game using the popular wildfire suppression domain
+[Chandrasekaran et al., 2016, Kakarlapudi et al., 2022, Anil et al., 2025, Eck et al., 2020, Patino et al.,
+2025] that exhibits both TO and AO. Briefly, the environment is a grid where firefighter agents are
+stationed in fixed positions and each fire is a task with a location and size [Patino et al., 2025]. Fires
+may ignite (e.g., from lightning or spread), </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>burn out, or be extinguished by firefighters, changing the
+set of active tasks and creatingtask openness. At each timestep, an agent chooses to either fight a
+fire or remain idle (NO-OP); it may also exit the environment when it is out of suppressant, creating
+agent openness. Rewards also vary: larger fires are more challenging to put out and rewarding, new
+fires create suppression opportunities, while burnouts and spread alter potential gains and losses.
+Consider:
+TaAgO-MG≜⟨M, X, N,Ψ⟩,
+whereXandNare the changing sets of tasks and agents, respectively, instead of a fixed set. We
+extend the generatorΨfrom MOHITO [Anil et al., 2025] to also includeN. Specifically, we treatΨ
+as a generator that takes the base gameMand the current open sets(X t, Nt)and returns the time-
+indexed game, i.e.,M t := Ψ(M, Xt, Nt). This lets us account for arbitrary deterministic change
+that new agents bring to </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>PLATO is a CTDE method for multi-agent systems with TO and AO, whose architecture is shown in
+Figure 1. PLATO&#x27;s core novelty is reformulating action selection from fixed-index classification to
+content-based pointing: each agent forms a context vector (query) and selects among the currently
+available tasks by matching this query against task feature vectors (keys). The policy output size is
+determined by the current task set, so tasks and agents can appear or disappear without retraining or
+architectural changes, keeping the policy well defined as openness changes the environment.</blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The pointer actor is the decentralized policy used at execution time. It supports TO by producing
+a policy whose support matches the currently available tasks, and supports AO by conditioning
+decisions on a permutation-invariant summary of the current team. The actor (1) deterministically
+factorso ti into an agent-feature matrix and a task-feature matrix, (2) encodes the current agent set
+into a fixed-dimensional query, (3) encodes each available task into a key, and (4) applies additive
+cross-attention to obtain a categorical distribution over the available task-actions.
+4
+Figure 1:PLATO architecture for OASYS.PLATO operates under CTDE: orange components are used only
+during the centralized training, and blue components during the decentralized execution. The PointerActor
+scores available tasks by attending from a team-summary query to task keys (Section 4.1). The GNNCritic
+estimates </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>In TaAgO-MG, the observation of thei th agent at timet,o ti, is its local view of the global state,
+Statet, restricted to the current agent setN t and task setX t that are visible or relevant to agenti.
+The preprocessor factorso i into an agent-feature matrixo tN ∈R |N t|×fN and a task-feature matrix
+otX ∈R |X t|×fX . In these feature matrices, rows correspond toi&#x27;s observation of tasks and other
+agents, similar to node factorization for MOHITO&#x27;s critic graph [Anil et al., 2025].
+Algorithm 1PLATO: POINTERACTOR, GNN CRITIC ANDTRAINING
+1:Inputs:environmentEnv, horizonT, actor parametersθ, critic parametersϕ, initial observation vectorO 0
+2:fort= 1. . . Tdo
+3:a ti ∼POINTERACTOR(o ti)∀i∈N t
+4:O t,State t, rt ←Env(a t)
+5: ˆV t ←GNNCRITIC(State t;ϕ); store(·)
+6: compute GAE ˆAt; updateθby PPO-clip; updateϕby MSE( ˆV t, ˆRt)
+7:end for
+8:procedurePOINTERACTOR(O ti)
+9:o tN , otX ←PREPROCESSOR(O </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The single critic requires centralized training and estimatesV ϕ(st). It represents the open global
+state as a bipartite agent–task graph whose node sets vary with|N t|and|X t|. Agent and task
+features are embedded into a shared latent space, message passing propagates relational information
+across agent–task edges, and pooling yields a fixed-size graph summary that is mapped to a scalar
+value. This avoids fixed-size concatenation and supports variable numbers of agents and tasks.
+GraphG t =⟨X t,N t,E t⟩encodes the state, State t, at timet, where (1)X t ∈R |X t|×fX aretask
+nodesand containf X many features, describing each task at timet; (2)N t ∈R |N t|×fN areagent
+nodesand containf N many features, describing each agent at timet; and (3)E t includes undirected
+edges between all agent–task pairs which have an action,{⟨n, x⟩|n∈ Nt andx∈ Xt}.
+We build a critic network using a graph </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Under openness the agent and task sets vary over time, yet PLATO operates on this unbounded
+space of states with a single fixed set of parameters. The actor and critic arewell definedif each
+maps every state to exactly one output – a single action distribution for the actor and a single value
+for the critic, regardless of how many agents and tasks are present or how they are ordered. We state
+this in Theorem 1 and prove it in Appendix A.2.
+Lemma 1(Encoder Permutation Invariance).Each team statistic is permutation invariant,MLP s
+operates on the aggregate, andMLP x operates on task observations independently. Therefore, the
+agent and task encodings are permutation invariant.
+The proof for this lemma is in Appendix A.1.
+Theorem 1(PLATO is well defined).The actor and critic are permutation invariant per Lemma 1
+and Appendix A.2. The MLPs act on observations independently or on aggregates. </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We train PLATO under CTDE using MAPPO [Yu et al., 2022, Schulman et al., 2017] with a cen-
+tralized critic and a single shared policy, while at execution time only the decentralized pointer
+actor is used. The actor is optimized with the PPO clipped objective [Schulman et al., 2017].
+The critic uses the standard PPO clipped value regression loss, and we compute advantages with
+the generalized advantage estimation (GAE) [Schulman et al., 2015] (Alg. 1, line 6). All actor
+(θ={MLP S,MLP X ,W K,W q}) and critic (ϕ={MLP X ,MLP N , M LPv,GCNs}) components
+are standard differentiable modules optimized jointly. The per-timestep training cost holds all neural
+network dimensions constant and scales only with the number of active agents|N t|and active tasks
+|X t|, analyzed in Section 4.4 (Theorem 2, proof in Appendix A.5).</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We evaluate PLATO, available athttps://github.com/oasys-mas/PLATO, against four sophisticated
+baselines and four naive heuristic-based baselines across TO and AO configurations on2×3,3×3,
+and4×4grids in our experiments. Note that we distinguishnativeevaluation (training and testing
+on the same grid) fromzero-shotevaluation (deploying a trained policy on an unseen gridwithout
+retraining); see Appendix C.2 and C.2.1 for setup illustrations and zero-shot details. Also, additional
+native and zero-shot results are in Appendix C.7.
+Domain and Setups.We use the WILDFIREdomain [Patino et al., 2025] (Appendix C.1): anr×c
+grid where firefighter agents at fixed positions suppress fires given finite suppressant.Endogenous
+TOarises from firespread(existing fires probabilistically ignite neighboring cells);exogenous TO
+fromrandom ignitions; andAOfrom stochastic suppressant depletion triggering an </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>agent&#x27;s exit-
+and-refill cycle. At each step, agents may suppress a fire in their range or selectNO-OP. The
+extinguishment of a fire of intensitysyields+2 s while a burnout costs−2 s to an agent. We define
+four setups (S0–S3) over a fixed 100-step horizon (Table 6, Appendix C.3): S0 is aclosedbaseline
+(no spread, no ignitions, unlimited suppressant); S1 addsendogenous TO(spread prob. =0.6, refill
+prob. =1.0); S2 introducesexogenous TO(ignition prob. =0.6, refill prob. =0.8); S3 combines
+both S1 and S2 with refill prob.=0.6, the most demanding joint AO+TO condition. Openness event
+counts and grid configuration details are in Appendix C.4 and C.5.
+Models and Baselines.Our method isPLATO, as defined in Algorithm 1. The four sophisticated
+baselines are:DGN[Jiang et al., 2018] andDICG[Li et al., 2021] represent state-of-the-art MARL
+methods for dynamic coordination but assume a fixed set of </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>agents and tasks during training;MO-
+HITO[Anil et al., 2025] is the closest prior method explicitly designed for TO; andDeepSets[Za-
+heer et al., 2017] is a permutation-invariant set encoder that, like PLATO, ingests variable-sized
+agent and task sets, but scores tasks from a pooled set embedding through a fixed-index head rather
+than by content-based pointing. We also use four naive baselines to contextualize gains from coordi-
+nation versus simple rule-based behavior:NOOPalways selectsNO-OP, providing a lower bound;
+Randomsamples uniformly from available actions;Strongestprioritizes the highest-intensity fires,
+representing an urgency-driven heuristic; andWeakestprioritizes the lowest-intensity fires, reflect-
+ing an immediacy-driven strategy.
+Metrics.We evaluate policy performance usingepisode return(average cumulative reward per
+episode) and policy efficiency usingreward per fight </blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>action. Additionally, we report on domain-
+specific metrics such asburnouts,putouts, and NOOP usage by the firefighters for each test in
+Appendix C. Charts report mean±std across 150 evaluation episodes (50 seeds per checkpoint,
+3 checkpoints per method). We determine significance with a Shapiro-Wilk-adaptive two-sided
+test [Wilcoxon, 1945, Shapiro and Wilk, 1965] (two-sided pairedt-test or Wilcoxon signed-rank,
+selected by Shapiro-Wilk normality pre-test at the same Bonferroni-correctedα; see Appendix C.6),
+with Bonferroni correction [Hochberg and Tamhane, 1987] (α= 0.05/methods). We report the best
+results for each learned policy from Optuna hyperparameter tuning [Akiba et al., 2019]. Details on
+tuning, seeding, and compute resources are in Appendix B and C.6 (Table 10).
+7
+trained and tested on3×3 trained and tested on4×4
+Model S0 S1 S2 S3 S0 S1 S2 S3
+PLATO 8.00±0.00 7.52±1.46 </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>112.83±12.62 80.53±19.66 12.00±0.00 19.47±9.33 228.81±21.99 149.35±27.33
+DICG 8.00±0.00 5.97±2.53 59.75±13.69 40.83±15.90 12.00±0.00 12.11±3.95 128.63±21.97 74.39±23.54
+DGN 7.63±1.17 5.52±2.81 44.59±15.02 31.56±16.62 11.79±0.90 10.83±4.83 82.99±20.57 64.16±19.27
+MOHITO 8.00±0.00 3.04±3.64 42.36±19.89 47.24±18.24 12.00±0.00 6.11±6.36 41.97±28.71 33.91±19.85
+DeepSets 8.00±0.00 6.61±2.32 80.55±20.75 59.36±17.12 12.00±0.00 13.76±6.57 165.93±22.92 111.67±26.78
+NOOP −8.00±0.00 −8.00±0.00 −12.00±0.00 −12.00±0.00 −12.00±0.00 −12.00±0.00 −16.00±0.00 −18.00±0.00
+Random 6.00±2.46 4.48±3.49 11.48±16.06 0.88±12.96 9.20±3.16 3.20±4.44 49.76±21.11 35.52±22.49
+Weakest 8.00±0.00 7.76±0.96 70.36±22.66 37.44±1.72 12.00±0.00 10.36±3.12 137.36±20.15 49.40±0.93
+Strongest 8.00±0.00 7.28±1.75 24.24±29.13 13.92±20.38 12.00±0.00 7.68±4.75 161.24±12.37 80.64±11.78
+Table 1: Performance: Episode return (mean±std). </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Performance. Table 1 shows (1) PLATO achieves the highest return in S2 and S3 on the3×3
+grid with statistical significance, while performing as well as top baselines in S1, and (2) PLATO
+outperforms all baselines in S1–S3 with statistical significance on the4×4grid. Furthermore, in
+S0 (no openness), all smart methods except DGN match. DeepSets is the strongest sophisticated
+baseline, with performance only second to PLATO among learned methods in S1–S3 on the3×3
+and4×4grids, yet PLATO&#x27;s advantage over it stays significant in S2–S3 on both grids. Results on
+the2×3grid are in Appendix C.7.
+Efficiency. Table 2 shows PLATO attains the highest reward per fight–i.e., policy efficiency–on the
+3×3grid in S0, S2, and S3 with statistical significance while Weakest is the best in S1. On the
+4×4grid, PLATO leads S2–S3 and MOHITO leads S0, with statistical significance. PLATO&#x27;s per-
+formance remains </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>positive across all grids and setups. Results on the2×3grid are in Appendix C.7.
+Generalizability. Here we empirically evaluate PLATO&#x27;s performance in zero-shot generalization
+by deploying learned policies on a different unseen grid without retraining, where the same team
+faces different fires and novel positions (see Appendix C.2.1). Table 3 reports the zero-shot episode
+returns for both training sizes. When trained on2×3, (1) and applied to3×3: PLATO leads S1–S2
+with statistical significance, (2) and applied to4×4: DICG leads S1 while PLATO and DeepSets are
+statistically tied (no significant best) in S2 and MOHITO collapses to negative returns in S2. When
+trained on3×3, (1) and applied to5×5: PLATO leads S1–S3 with statistical significance, and (2)
+and applied to4×4: DICG leads S1. Also, DGN is among the two weakest learned methods in
+most open zero-shot settings. Additional zero-shot </blockquote></details></li><li><strong>Contribution clarity — pages 8–9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>results are in Appendix C.7.2.
+Ablation.For our ablation studies, we testfourvariants from a factorial design crossing two encoder
+choices (MLP, LSTM) with two scorer choices (additive, dot-product):(mlp+add),(mlp+dot),
+(lstm+add), and(lstm+dot). Table 4 reports the native and zero-shot episode-return results. Ad-
+ditional metrics are in Appendix C.8. Our analysis is driven by questions such asQ1: Does tem-
+8
+trained on2×3and tested (zero-shot) on3×3 trained on2×3and tested (zero-shot) on4×4
+Model S0 S1 S2 S3 S0 S1 S2 S3
+PLATO 9.97±0.33 6.83±2.87 80.75±12.65 4.95±28.12 11.73±2.51 5.31±9.89 64.11±15.58 13.68±36.62
+DICG 10.00±0.00 3.44±3.15 60.63±15.37 25.31±18.21 11.27±1.97 8.17±10.17 59.04±16.85 48.69±18.48
+DGN 7.07±2.77 2.91±2.46 51.84±12.29 27.16±18.51 4.11±3.64 4.23±8.86 39.61±25.76 44.88±21.18
+MOHITO 3.87±2.88 0.96±3.12 24.39±26.92 −4.63±13.48 3.41±2.08 −1.65±4.33 −13.17±9.09 </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>23.24±22.84
+DeepSets 8.56±2.19 5.28±3.56 70.15±17.49 22.47±26.03 7.65±3.41 0.44±5.05 61.12±19.69 49.72±24.19
+trained on3×3and tested (zero-shot) on4×4 trained on3×3and tested (zero-shot) on5×5
+Model S0 S1 S2 S3 S0 S1 S2 S3
+PLATO 9.65±2.70 5.23±9.58 49.17±25.38 57.36±14.29 7.76±2.98 2.48±6.17 80.79±21.55 50.40±26.18
+DICG 10.00±1.47 8.13±8.42 61.88±13.04 51.36±16.28 9.23±1.85 0.07±4.47 41.51±18.04 21.51±19.15
+DGN 6.80±3.88 −0.57±5.45 47.85±19.51 35.93±26.71 6.69±3.78 −2.80±4.19 28.29±14.36 14.21±18.18
+MOHITO 11.20±1.84 −1.72±6.56 34.68±30.94 55.77±15.25 9.52±1.95 −0.43±4.14 40.79±22.12 25.36±21.85
+DeepSets 10.80±2.91 1.48±7.63 62.24±12.28 59.16±14.92 7.84±2.68 −0.40±4.64 56.92±22.19 33.84±22.62
+Table 3: Generalizability: Episode return (mean±std), zero-shot transfer. Bold indicates statistically sig-
+nificant best performance within each setup (Shapiro-Wilk-adaptive two-sided test; </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Actors and tasks seldom stay the same over a period of time. We introducedPLATO, which com-
+bines (i) a pointer-network actor that produces action distributions specific to the current model of an
+open system and invariant to the order of agents and tasks in that system, and (ii) a central GNN critic
+which interprets a novel bipartite agent–task state representation for open games with one action per
+task. This design enables policies to succinctly encode actions over a large dynamic space. It does
+this without padding-based bounds or retraining. We formalized the task and agent open setting with
+TaAgO-MG and proved that PLATO is well-defined and permutation-invariant over TaAgO-MG&#x27;s
+unbounded state and action spaces (Appendix A.2).
+PLATO demonstrates significant improvement over padded MARL and prior open methods on many
+of our wildfire experiments. These results, combined with </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>significant zero-shot generalization, show
+PLATO learns a robust policy that reasons about openness. Our ablations revealed an unexpected
+behavior. Excluding temporal memory improved our zero-shot results in simple settings.
+This study is limited. Our evaluation is confined to a single domain. Wildfire is one of the few
+established testbeds exhibiting AO and both forms of TO. Many state-of-the-art MARL techniques
+are incompatible with dynamic spaces. We compared against the strongest permutation-invariant
+baselines, though they are not transformers. How well a transformer-based MARL technique would
+compare is an open question. The largest system we evaluate has six agents and at most a few dozen
+tasks. PLATO&#x27;s behavior with fifty or more tasks is unknown. We suspect ambivalence between
+similar tasks and a diffuse softmax would especially complicate learning with many present </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>tasks.
+Future work could involve loosening assumptions about the environment and a further study of
+temporal memory under openness. Partial observability and agent type openness present challenging
+relaxations to consider. These directions will bring PLATO closer to reliable and performant policies
+for real-world systems.
+10</blockquote></details></li><li><strong>Contribution clarity — page 20</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>with dual Intel Xeon Gold 6348 CPUs at 2.60 GHz, for a total of 56 CPU cores. The cluster nodes
+used the Linux kernel version 4.18.0-553.89.1.el8 10.x86 64. Experiments were performed strictly
+on CPU compute using the free-range-zoo library introduced by Patino et al. [2025]. Each indi-
+vidual training run (one method, one grid, one setup) takes approximately 3–5 days of CPU time.
+The full experimental suite (covering all methods, grids, setups, and Optuna tuning trials) required
+approximately 6,000–10,000 CPU-days in total.
+Hyperparameter tuning.We tune all methods with Optuna [Akiba et al., 2019] using a Tree-
+structured Parzen Estimator (TPE) sampler with a shared budget of 50 trials per method. Each
+trial trains for 2,000 episodes and is evaluated on 15 validation episodes; the trial objective is
+the mean validation return on the3×3grid under S3, the most challenging setup. For </blockquote></details></li><li><strong>Contribution clarity — page 20</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>each
+method, the search space is anchored to the default hyperparameters reported in its published code-
+base, with ranges that bracket those defaults on a log scale for learning rates and a linear scale
+for bounded scalars. Specifically, learning rates are searched over[10 −5,10 −2](PLATO, DICG)
+or[10 −5,10 −3](MOHITO) and[10 −4,10 −2](DGN); hidden dimensions over{64,128,256}
+(PLATO, DGN, DICG) or{32,64,128}(MOHITO); batch sizes over{512,1024,2048,4096}
+(PLATO),{256,512,1024,2048}(DGN),{512,1024,2048}(DICG), or{16,32,64,128}(MO-
+HITO); and entropy coefficients, gradient clipping, and exploration schedules similarly bracketing
+each method&#x27;s reported defaults. This ensures each baseline is given a fair and equal opportunity to
+find its best configuration in our environment, independently of its original domain.
+Seeding protocol.We use a three-tier seeding protocol, following established </blockquote></details></li><li><strong>Contribution clarity — page 20</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>reproducibility prac-
+tice in deep RL [Henderson et al., 2018] with respect to openness. Theglobal seed(42) initializes
+all network parameters and algorithm-level randomness (PyTorch, NumPy, Python random) once
+per run. Thetrain seed(300) resets the environment at the start of every training episode, so the
+policy is always trained from a consistent initial fire configuration; within-episode stochasticity (fire
+spread, random ignitions, and stochastic refills) still varies across episodes, exposing the policy to
+diverse dynamics under a fixed start. Theexecution seedjointly seeds both the environment and
+all random-number generators at the start of each evaluation episode, making every episode ex-
+actly reproducible from its seed alone; we assignN=50distinct sequential seeds per checkpoint
+(200,201, . . . ,249). All three seed ranges are disjoint by construction, so the policy is never </blockquote></details></li><li><strong>Contribution clarity — page 25</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>episode
+return of checkpointθ k on setupsand seedi.
+We select the top three checkpoints for each method byˆµk over the second half of training and report
+mean±std over their aggregated evaluation episodes.
+Statistical test procedure.We use aShapiro-Wilk-adaptive two-sided test[Wilcoxon, 1945,
+Shapiro and Wilk, 1965] for all significance claims: for each comparison, we apply a Shapiro-
+Wilk normality pre-test (at the same Bonferroni-correctedαas the primary test) to the per-seed
+differences; if the test fails to reject normality (p≥α), we use the two-sided pairedt-test; if it
+rejects normality (p &lt; α), we use the two-sided Wilcoxon signed-rank test. Because every method
+is evaluated on the same fixed seed set, each seed produces one matched observation per method
+under identical stochastic conditions; pairing by seed removes this shared variance and is strictly
+more powerful than an </blockquote></details></li><li><strong>Contribution clarity — page 25</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>unpaired test on the same data [Montgomery, 2017]. For the empirically best
+modelaand any competitorb, we form per-seed differences over their shared seed setS ab,
+t=
+¯δ
+sδ/
+√︁
+|Sab|
+, ¯δ= 1|Sab| ∑︂s∈Sab δs, δ s =r a(s)−r b(s),(10)
+wheres δ is the sample standard deviation of{δ s}; differences are negated for cost metrics (lower is
+better). A model isboldedonly when it significantly outperformseveryother model in the compar-
+ison family; no cell is bolded when no model qualifies.
+Bonferroni correction and comparison families.We apply Bonferroni correctionα=
+0.05/k[Hochberg and Tamhane, 1987], wherekis the number of models in thecomparison family
+for each table. Bonferroni requires no assumptions on the dependence structure among tests and
+is the most conservative choice; with the smallkvalues used here, the power cost is negligible.
+We define three families, each scoped to the </blockquote></details></li><li><strong>Contribution clarity — page 25</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>scientific question of the corresponding table or figure
+(Table 10):
+•Main results: all native grids(Tables 1, 2, and appendix metric tables): allk= 9models
+(PLATO (MLP-Additive), DGN, MOHITO, DICG, DeepSets, NOOP, Random, Weakest,
+Strongest) givingα= 0.05/9 = 0.00556. The family is per table (per metric, per grid),
+consistent with standard practice in empirical MARL [Demˇsar, 2006].
+•Zero-shot generalization(Table 3, Appendix C.7.2): naive baselines have no learned pol-
+icy and do not participate in the generalization question; the family isk= 5smart models
+(PLATO, DGN, MOHITO, DICG, DeepSets), givingα= 0.05/5 = 0.01.
+•Ablation study(Table 4 in main text; additional metrics in Appendix C.8): only PLATO
+variants are compared; thek= 4variants are (mlp+add) (as reference), (mlp+dot),
+(lstm+add), and (lstm+dot), givingα= 0.05/4 = 0.0125.</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +357,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

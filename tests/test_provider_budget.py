@@ -46,7 +46,8 @@ class DirectBudgetTests(unittest.TestCase):
         self.assertEqual(prices("openai", MINI, DAY), (750, 4500))
         self.assertEqual(prices("openai", NANO, DAY), (200, 1250))
         for provider, model, day in (("google", MINI, DAY), ("openai", "latest", DAY),
-                                    ("google", GEMINI, date(2027, 2, 1))):
+                                    ("google", GEMINI, date(2026, 12, 18)), ("google", GEMINI, date(2027, 3, 27)),
+                                    ("openai", MINI, date(2027, 2, 1)), ("openrouter", GEMINI, DAY)):
             with self.assertRaises(CostCeilingExceeded):
                 prices(provider, model, day)
         for option in (dict(tools=[]),dict(max_tokens=True),dict(max_tokens=4097),dict(messages=[])):

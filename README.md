@@ -852,14 +852,20 @@ Only a completely settled, approved batch may enter Radar. After a publication
 failure rebuild from the saved receipts without a new assessment or note request.
 
 Direct calls reserve each escaped request byte plus 4,096 framing tokens at the
-full input rate, plus the full output cap. Prices were reviewed December 19, 2026.
-[Gemini 3.8 Flash](https://aistudio.google.com/docs/pricing#gemini-3.8-flash)
-uses $0.75/$3.75 per million input/output tokens. The guard steps to $1.50/$7.50
-on December 31 UTC, a day early for timezone safety. For
+full input rate, plus the full output cap.
+[Gemini 3.8 Flash](https://aistudio.google.com/docs/pricing#gemini-3.8-flash), checked
+December 26, 2026, uses $0.75/$3.75 per million input/output tokens "through December 31, 2026"
+and $1.50/$7.50 "starting January 1, 2027". The guard steps up on December 31 UTC, a day early
+for timezone safety. The page names no end date, so this price is trusted for 90 days, through
+March 26, 2027. For
 [OpenAI](https://developers.openai.com/api/docs/pricing) snapshots dated March 17,
-2026, GPT-5.4 mini uses $0.75/$4.50 and nano uses $0.20/$1.25. Direct prices
-expire after January 31, 2027. Review published rates then, and on any pricing
-announcement. Unknown or expired rates block that model. Providers must honor
+2026, GPT-5.4 mini uses $0.75/$4.50 and nano uses $0.20/$1.25, checked December 19, 2026.
+OpenAI is suspended, so these still expire after January 31, 2027. Unknown or expired rates
+block that model. To renew a price, compare `RATES` in
+[`provider_budget`](paper_scout/provider_budget.py) with the provider's page and move
+`VERIFIED` to that day. [`expiry`](paper_scout/expiry.py) warns in the daily run and on the
+[coverage page](https://vernerisirva.github.io/agentmempaper/coverage.html) from 30 days
+before, more strongly in the last 7. A warning never stops a run. Providers must honor
 their published prices and output limits. External usage on unrelated clients
 cannot be bounded by Paper Scout. Use dedicated project credentials.
 
@@ -1118,7 +1124,7 @@ python3 -m unittest discover -s tests -p '*.py'
 
 The Paper Scout Backfill workflow runs a separate unpaid recovery on Monday through Saturday. It shares the private-state writer lock with the weekly and daily runs and receives no scientific credentials. To pilot one date, dispatch the backfill workflow with `history_only=true` and `historical_days=1`. The usual Sunday recovery still scans 30 days of broad listings and 45 days of specialist searches.
 
-Recovery starts immediately before the 30-day window and works back to January 1, 2026. A calendar in private SQLite tracks each date through December 31 as it ages out of the window. Two dates per run are the default, with a hard maximum of three. Missing dates take priority over dates that have just aged out. One slot retries a previous incomplete date. Each date starts at four pages of 250 records. Retries can grow to 16 pages. A day closes only when the reported total, raw count, unique IDs and complete metadata agree. A permanently capped or malformed date remains visible for investigation. The monitor covers the union of cs.AI, cs.CL, cs.LG and cs.MA, using the existing topical classifier.
+Recovery starts immediately before the 30-day window and works back to January 1, 2026. A calendar in private SQLite tracks every date, in any year, as it ages out of the window. Two dates per run are the default, with a hard maximum of three. The first slot always continues the backward sweep. The second goes to a date that no daily or weekly listing verified while it was recent, or that failed before. A missed date in 2027 therefore never waits for the sweep of 2026, and never delays it by more than one slot per run. Each date starts at four pages of 250 records. Retries can grow to 16 pages. A day closes only when the reported total, raw count, unique IDs and complete metadata agree. A permanently capped or malformed date remains visible for investigation. The monitor covers the union of cs.AI, cs.CL, cs.LG and cs.MA, using the existing topical classifier.
 
 An overlapping [arXiv API](https://info.arxiv.org/help/api/user-manual.html) lookup sorts older submissions by last update. It checks up to four pages of 250 for updates since three UTC dates ago. Coverage can be incomplete after outages or a busy interval. Queries are serial and spaced at least three seconds apart. A provider failure stops further history queries for that run. New relevant papers follow normal selection, suppression and budget controls. Recovery discoveries do not displace current digest items unless separately sighted by the ordinary monitor.
 
@@ -1132,6 +1138,6 @@ Operational reports include attempts and outcomes per queue. The budget summary 
 
 ### Discovery coverage
 
-[Coverage](https://vernerisirva.github.io/agentmempaper/coverage.html) and its [aggregate download](https://vernerisirva.github.io/agentmempaper/data/coverage.json) use verified, distinct 2026 submission dates. The latest rolling observation replaces earlier overlapping windows. A complete historical recovery supplies the cross-library new and known counts. The recovery planner skips verified rolling dates checked at least seven UTC days after submission. Future dates, unscanned dates, incomplete scans and confirmed empty days have different meanings. Revision observations never fill a submission day.
+[Coverage](https://vernerisirva.github.io/agentmempaper/coverage.html) and its [aggregate download](https://vernerisirva.github.io/agentmempaper/data/coverage.json) use verified, distinct submission dates since January 1, 2026, grouped by year with the current year first. The latest rolling observation replaces earlier overlapping windows. A complete historical recovery supplies the cross-library new and known counts. The recovery planner skips verified rolling dates checked at least seven UTC days after submission. Future dates, unscanned dates, incomplete scans and confirmed empty days have different meanings. Revision observations never fill a submission day.
 
 Feed totals count manuscript groups once. The historical and recent or trending split reflects full automatic eligibility at publication, including papers beyond the bounded acquisition walk. Daily rows aggregate documented attempts and completions, list daily attempt debits separately and measure queue growth from consecutive closing observations. Clearance requires 14 consecutive reconciled closed UTC dates. Each day's rate is the smaller of observed queue decline and completions minus arrivals. Report an estimate only for a positive mean above 2.16 standard errors. This is a conservative stability check on a short series, with no guarantee of future capacity.

@@ -484,6 +484,11 @@ jobs:
           fi
           echo "No private state, snapshot or credential-shaped value in published output."
 
+      - name: Warn about expiring prices and settings
+        if: ${{ !cancelled() && !inputs.deploy_only }}
+        continue-on-error: true
+        run: python -m paper_scout.expiry
+
       - name: Write run summary
         if: always()
         env:

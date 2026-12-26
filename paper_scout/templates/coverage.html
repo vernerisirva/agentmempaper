@@ -38,6 +38,7 @@ thead th{font-weight:600;color:var(--muted);font-size:.8rem;border-bottom-color:
 .bounded{max-height:22rem}.bounded thead th{position:sticky;top:0;z-index:1;background:var(--paper)}.bounded thead th:first-child{z-index:2}
 .scroll:focus-visible,summary:focus-visible{outline:2px solid var(--green);outline-offset:3px}
 meter{width:5rem;vertical-align:middle;accent-color:var(--green)}
+.notice{border-left:3px solid #b5852a;padding:.4rem .8rem;background:#fbf4e4}.notice.urgent{border-color:#a3261d;background:#fbe9e4;font-weight:650}
 details{margin-top:1rem}summary{cursor:pointer;font-weight:650;color:var(--green)}
 @media(max-width:38rem){.rolling th,.rolling td{white-space:normal;padding:.5rem .3rem}.rolling th:first-child{padding-left:0}}
 tbody tr:hover,tbody tr:hover th{background:#edf2eb}footer{margin:2rem 0}
@@ -47,16 +48,17 @@ tbody tr:hover,tbody tr:hover th{background:#edf2eb}footer{margin:2rem 0}
 <body><header>$navigation</header><main>
 <p class="kicker">Paper Scout · $asof UTC</p>
 <h1>Discovery coverage</h1>
-<p>Which 2026 submission dates has Paper Scout checked? Each square represents one UTC day in arXiv’s cs.AI, cs.CL, cs.LG and cs.MA listings. A scan measures what arXiv returned at the time.</p>
+$notices
+<p>Which submission dates since January 2026 has Paper Scout checked? Each square represents one UTC day in arXiv’s cs.AI, cs.CL, cs.LG and cs.MA listings. A scan measures what arXiv returned at the time.</p>
 <div class="stats"><div><strong>$scanned</strong>Days scanned</div><div><strong>$incomplete</strong>Incomplete days</div><div><strong>$unscanned</strong>Unscanned days</div><div><strong>$queued</strong>Papers queued</div></div>
 <div class="legend"><span><i class="scanned"></i>Scanned</span><span><i class="incomplete"></i>Incomplete</span><span><i class="unscanned"></i>Unscanned</span><span><i class="future"></i>Future ($future)</span></div>
-<div aria-label="2026 submission dates">$grids</div>
+<div aria-label="Submission dates by year">$grids</div>
 <div id="day" role="status">Select a day to see its scan date, source and measured counts.</div>
 <p class="note">Recent submissions can appear after indexing delays. Unscanned means no recorded scan. Incomplete dates lack a verified total, a full retrieval or complete screening. Neither state implies zero papers.</p>
 <section><h2>Monthly discovery</h2>
 <p>Counts cover the scanned days only. No monthly totals are extrapolated. A paper is eligible here when it passes topical screening. Scientific assessment comes later.</p>
 <div class="scroll" tabindex="0"><table aria-label="Measured discovery by submission month"><thead><tr>
-<th>2026</th><th>Scanned</th><th>Incomplete</th><th>Unscanned</th><th>Retrieved</th><th>Eligible</th><th>Recovery days</th><th>New</th><th>Known</th></tr></thead><tbody>$rows</tbody></table></div>
+<th>Submitted</th><th>Scanned</th><th>Incomplete</th><th>Unscanned</th><th>Retrieved</th><th>Eligible</th><th>Recovery days</th><th>New</th><th>Known</th></tr></thead><tbody>$rows</tbody></table></div>
 <p class="note">Each day is counted once. Recovery days are the subset with a cross-library identity check. New and known refer only to eligible papers on those days. A dash means no measurement.</p></section>
 <section><h2>Scientific assessment</h2>
 <p>Across the current public feed, $completed papers have a completed scientific outcome, including $promoted that passed the AI screen. There are $held held papers and $revised with an earlier version assessed.</p>

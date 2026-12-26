@@ -4,7 +4,7 @@ Prices are integer nanodollars/token. No grants, discounts or cache hits assumed
 OpenRouter keeps its existing authoritative day counter and server-side caps.
 """
 from contextlib import closing
-from datetime import date
+from datetime import date, timedelta
 from decimal import Decimal
 from hashlib import sha256
 import json
@@ -19,6 +19,20 @@ LIMIT = {"google": 10 * USD, "openai": 5 * USD, "openrouter": 3 * USD}
 TOTAL = 18 * USD
 MINI = "gpt-5.4-mini-2026-03-17"
 NANO = "gpt-5.4-nano-2026-03-17"
+FLASH = "gemini-3.8-flash"
+
+#: Paid list prices in nanodollars per input and output token, each from its first UTC day.
+#: Google doubles its price on 1 January 2027. That is charged a day early, because the page
+#: names no timezone. Sources are in the README.
+RATES = {("google", FLASH): ((date(2026, 12, 19), 750, 3750), (date(2026, 12, 31), 1500, 7500)),
+         ("openai", MINI): ((date(2026, 12, 19), 750, 4500),),
+         ("openai", NANO): ((date(2026, 12, 19), 200, 1250),)}
+#: The day a person last compared RATES with the provider's own page. After the last trusted
+#: day every request is refused. To renew, check the page, correct RATES and move VERIFIED.
+VERIFIED = {"google": date(2026, 12, 26), "openai": date(2026, 12, 19)}
+TRUSTED_DAYS = 90
+#: OpenAI is suspended, so its first review date was not extended.
+EXPIRES = {"google": VERIFIED["google"] + timedelta(days=TRUSTED_DAYS), "openai": date(2027, 1, 31)}
 
 
 def allowance(provider):
@@ -43,13 +57,11 @@ def study_limit(day, reference, payload, refs):
 
 
 def prices(provider, model, day):
-    # Sources and review dates in README. Step up early to cover a price
-    # boundary in another timezone. Refuse stale rates pending a new review.
-    if date(2026, 12, 19) <= day <= date(2027, 1, 31):
-        if (provider, model) == ("google", "gemini-3.8-flash"):
-            return (750, 3750) if day < date(2026, 12, 31) else (1500, 7500)
-        if provider == "openai" and model in (MINI, NANO):
-            return (750, 4500) if model == MINI else (200, 1250)
+    """The price of one UTC day. An unknown model, an early day or an unreviewed price is refused."""
+    if day <= EXPIRES.get(provider, date.min):
+        for first, *rate in reversed(RATES.get((provider, model), ())):
+            if day >= first:
+                return tuple(rate)
     raise CostCeilingExceeded(provider + "_price_unavailable")
 
 

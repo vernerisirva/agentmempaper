@@ -7,7 +7,7 @@ from unittest.mock import Mock
 
 from paper_scout.config import TRACK_SITES
 from paper_scout.fetchers.arxiv import ArxivFetcher
-from paper_scout.history import Catalog, plan_days, recover, SCHEMA, END
+from paper_scout.history import Catalog, plan_days, recover, SCHEMA
 from paper_scout.models import ClassificationResult, PaperCandidate, SourceFetchResult
 from paper_scout.revisions import previous_manuscripts
 from paper_scout.state import PaperStore
@@ -37,18 +37,18 @@ class HistoryTest(unittest.TestCase):
         self.screen = Mock()
         self.screen.classify.return_value = YES
 
-    def scan(self, n=1, now=NOW):
-        return recover(self.paths, n, observed=now, fetcher=self.fetch, screen=self.screen)
+    def scan(self, n=1, now=NOW, verified=()):
+        return recover(self.paths, n, observed=now, fetcher=self.fetch, screen=self.screen, verified=verified)
 
-    def test_bounds_and_entire_year_terminate_across_restarts(self):
+    def test_bounds_and_entire_sweep_terminate_across_restarts(self):
         with self.main._connect() as db:
             db.executescript(SCHEMA)
             for bad in [0, 4]:
                 with self.assertRaises(ValueError):
-                    plan_days(db, END, bad)
+                    plan_days(db, NOW.date(), bad)
             today = date(2027, 2, 1)
-            for n in range(365):
-                first = END - timedelta(days=n)
+            for n in range(367):
+                first = date(2027, 1, 2) - timedelta(days=n)
                 self.assertEqual(plan_days(db, today, 3)[0], first)
                 db.execute("INSERT INTO arxiv_scan_days VALUES(?,?,1,1,0,0,0,0,NULL)",
                            (first.isoformat(), NOW.isoformat()))
@@ -64,7 +64,8 @@ class HistoryTest(unittest.TestCase):
         self.assertEqual(self.main.paper_count(), 0)
         self.fetch.submission_day.side_effect = [SourceFetchResult(0, [], available=0),
                                                 SourceFetchResult(1, [item()], available=1)]
-        rows = self.scan(2, NOW+timedelta(days=1))["days"]
+        # The rolling listing has verified the date that aged out today.
+        rows = self.scan(2, NOW+timedelta(days=1), {date(2026,11,16)})["days"]
         self.assertEqual([d["day"] for d in rows], ["2026-11-14", "2026-11-15"])
         self.assertTrue(all(d["complete"] for d in rows))
         self.assertEqual(rows[1]["added"], 1)

@@ -256,7 +256,7 @@ class LaneTests(unittest.TestCase):
             self.assertIsNone(lane.open_run(self.path))
 
     def test_a_stale_price_table_stops_the_run_before_anything_is_held(self):
-        self.moment = datetime(2027, 2, 1, 7, tzinfo=UTC)
+        self.moment = datetime(2027, 3, 27, 7, tzinfo=UTC)
         with self.assertRaises(CostCeilingExceeded):
             lane.open_run(self.path)
         self.assertFalse(self.sql("SELECT 1 FROM sqlite_master WHERE name='interest_runs_v1'"))

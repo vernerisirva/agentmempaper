@@ -18,7 +18,6 @@ from paper_scout.revisions import observe_revision
 from paper_scout.state import PaperStore
 
 START = date(2026, 1, 1)
-END = date(2026, 12, 31)
 MAX_DAYS = 3
 DAY = timedelta(days=1)
 
@@ -34,22 +33,26 @@ CREATE TABLE IF NOT EXISTS arxiv_revision_runs (
 
 
 def plan_days(db, today, limit, verified=()):
-    """Continue below the oldest attempt. Reserve a slot for the least recent failure."""
+    """Continue below the oldest attempt. Reserve a slot for a missed or failed date.
+
+    The daily and weekly listings cover the newest dates, in any year. A date that aged out
+    without a verified listing is missed. It must not wait for the sweep to reach January 2026,
+    and the sweep must not wait for it."""
     if not 1 <= limit <= MAX_DAYS:
         raise ValueError(f"history requires 1 to {MAX_DAYS} days")
-    last = min(END, today - timedelta(days=settings()["discovery"]["recovery_days"]))
+    last = today - timedelta(days=settings()["discovery"]["recovery_days"])
     rows = db.execute("SELECT day,complete FROM arxiv_scan_days ORDER BY checked_at,day").fetchall()
     attempted = {date.fromisoformat(d) for d, _ in rows}
     retry = [date.fromisoformat(d) for d, done in rows if not done and date.fromisoformat(d) <= last]
     missing = [last - i*DAY for i in range((last-START).days+1)
                if last-i*DAY not in attempted and last-i*DAY not in verified]
-    # New dates age out of the rolling window while the initial sweep is in flight.
-    # Do not let them push January indefinitely out of reach.
     cursor = min(attempted, default=last+DAY)
-    missing.sort(key=lambda d: d >= cursor)
+    sweep, missed = [d for d in missing if d < cursor], [d for d in missing if d >= cursor]
     if limit == 1 and rows and rows[-1][1] and retry:
         return retry[:1]
-    return (missing[:1] + retry[:1] + missing[1:] + retry[1:])[:limit]
+    # A missed date is tried once and then counts as failed, so it cannot hold up the retries.
+    other = missed + retry
+    return (sweep[:1] + other[:1] + sweep[1:] + other[1:])[:limit]
 
 
 def _refresh(store, key, paper, match, now):

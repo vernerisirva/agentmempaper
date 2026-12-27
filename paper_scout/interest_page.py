@@ -1,8 +1,10 @@
 """Publish the reading list. No provider is contacted and no private state is changed.
 
-Three things stay apart on every card: how well a paper fits the reader, what is known
-about its scientific reliability, and its methodological limitations. The score for the
-first never includes the result of a full review, and a poor review never hides a paper.
+Every card keeps apart what the authors report, in their own sentences, and what a model
+wrote: the topic, why it might matter to the reader and an idea to try. How well a paper
+fits the reader, its methodological limitations and its scientific assessment are separate
+too. The reading score never includes the result of a full review, and a poor review never
+hides a paper.
 """
 from datetime import date, timedelta
 from html import escape
@@ -11,7 +13,7 @@ from pathlib import Path
 import re
 from string import Template
 
-from paper_scout import interest
+from paper_scout import authors, interest
 from paper_scout.interest_run import CORE, LISTING_DAYS, SCORE_DAYS, connect, prepare
 from paper_scout.batch_population import MIN_TITLE_IDENTITY_LENGTH
 from paper_scout.deduplication import normalize_text
@@ -91,7 +93,7 @@ def describe(paper, reviews):
     row = reviews(paper)
     review, text, ranks = row.get("review") or {}, paper.get("text") or {}, paper["ranks"]
     status, read = reading(row)
-    limits = [dict(source="Abstract", text=text[k]) for k in ("condition", "concern") if text.get(k)]
+    limits = [dict(source="AI note on the abstract", text=text["concern"])] if text.get("concern") else []
     first = "First full-text reader" if read else "Preliminary full-text note"
     for key, source in (("concerns", "Second full-text reader"), ("limitations", first)):
         if review.get(key):
@@ -100,7 +102,8 @@ def describe(paper, reviews):
         title=paper["title"], url=paper["url"] if str(paper["url"]).startswith("https://") else None,
         published=paper["published"], place=paper["place"], topic=paper["topic"],
         second=None if paper["second"] in ("none", paper["topic"]) else paper["second"],
-        summary=text.get("what"), abstract=None if text else paper["abstract"], withdrawn=paper.get("withdrawn"),
+        about=text.get("about"), reported=[text[k] for k in ("finding", "limit") if text.get(k)],
+        abstract=None if text else paper["abstract"], withdrawn=paper.get("withdrawn"), earlier=bool(text.get("earlier")),
         relevance=dict(score=round(paper["score"]), fit=_place(ranks["relevance"]), novelty=_place(ranks["novelty"]),
                        ideas=_place(ranks["inspiration"]), why=text.get("why"), idea=text.get("idea"),
                        terms_only=paper["terms_only"]),
@@ -110,12 +113,19 @@ def describe(paper, reviews):
 
 
 def _current(db, paper):
-    """A stored list keeps what was generated. What it shows leaves out an explanation withdrawn since."""
-    notice = interest.withdrawal(paper.get("text"))
-    if not notice:
-        return paper
+    """A stored list keeps what was generated then. The page leaves out an explanation withdrawn since, and
+    shows the authors' sentences where an older one had a generated summary of the result."""
+    kept = paper.get("text")
+    row = kept and db.execute("""SELECT text,abstract FROM interest_texts_v1 JOIN interest_papers_v1 USING(paper)
+                                 WHERE paper=? AND version=? AND verified=1""", (paper["paper"], interest.VERSION)).fetchone()
+    stored = json.loads(row["text"]) if row else {}
+    notice = interest.withdrawal(kept) or interest.withdrawal(stored)   # a list may hold only a part of the stored text
+    if kept and "finding" not in kept and not notice:
+        kept = interest.shown(stored | kept, row["abstract"]) if row else None
+    if kept and not notice:
+        return paper | dict(text=kept)
     row = db.execute("SELECT abstract FROM interest_papers_v1 WHERE paper=?", (paper["paper"],)).fetchone()
-    return paper | dict(text=None, abstract=interest.opening(row["abstract"]) if row else "", withdrawn=notice)
+    return paper | dict(text=None, abstract=authors.opening(row["abstract"]) if row else paper.get("abstract", ""), withdrawn=notice)
 
 
 def _strings(value):
@@ -158,26 +168,36 @@ def _card(paper, *, lead=False):
     title = f'<a href="{escape(paper["url"], quote=True)}">{title}</a>' if paper["url"] else title
     topic = paper["field"] if paper["place"] == "wildcard" else " · ".join(filter(None, (paper["topic"], paper["second"])))
     gone = paper["withdrawn"]
-    summary = p(paper["summary"], ' class="what"') if paper["summary"] else (
-        p(paper["abstract"], ' class="what"') + '<p class="note">The authors’ own opening. ' + (
-            f'The generated explanation was withdrawn on {escape(_day(gone["day"]))}: {escape(gone["reason"])}' if gone else
-            "No generated summary has passed the check against the abstract.") + "</p>")
+    about = f'<div class="about"><h3>What it is about <span>AI description</span></h3>{p(paper["about"])}</div>' if paper["about"] else ""
+    if paper["reported"]:
+        words = "<p class=\"note\">The abstract adds elsewhere:</p>".join(f"<blockquote>{escape(x)}</blockquote>" for x in paper["reported"])
+        heading, note = "What the authors report", p(
+            "The AI text on this card was written before 28 December 2026, when it could still restate a result. "
+            "Rely on the quoted sentences." if paper["earlier"] else "", ' class="note"')
+    else:
+        words = f'<blockquote>{escape(paper["abstract"])}</blockquote>'
+        heading = "How the authors begin"
+        note = p(f'The generated explanation was withdrawn on {_day(gone["day"])}: {gone["reason"]}' if gone else
+                 "No generated text has passed the check against the abstract.", ' class="note"')
     terms = '<p class="flag">The abstract leans on fashionable terms and says little about what was done.</p>' if fit["terms_only"] else ""
     review = escape(known["full_text"])
     if known["detail"]:
         review += f' <a href="{escape(known["detail"], quote=True)}">See the review</a>'
     limits = "".join(f'<p><b>{escape(x["source"])}:</b> {escape(x["text"])}</p>' for x in paper["limitations"])
-    idea = f'<p><b>To try:</b> {escape(fit["idea"])}</p>' if fit["idea"] else ""
+    why = "Why it might matter to you <span>AI</span>" if fit["why"] else "Reading relevance"
+    idea = f'<div><dt>Research idea to try <span>AI</span></dt><dd>{p(fit["idea"])}</dd></div>' if fit["idea"] else ""
     return f"""<article{' class="lead"' if lead else ''}>
-<p class="meta">{escape(topic)} · {escape(_day(paper["published"]))}</p>
+<p class="meta">{escape(topic)} · {escape(_day(paper["published"]))} · reading relevance {fit["score"]}/100</p>
 <h2>{title}</h2>
-{summary}
+{about}
+<div class="reported"><h3>{heading} <span>quoted from the abstract</span></h3>{words}{note}</div>
 <dl>
-<div><dt>Reading relevance <span>{fit["score"]}/100</span></dt><dd>{p(fit["why"])}{idea}
+<div><dt>{why}</dt><dd>{p(fit["why"])}
 <p class="note">Topic fit {fit["fit"]} · novelty {fit["novelty"]} · reusable ideas {fit["ideas"]}</p>{terms}</dd></div>
-<div><dt>Scientific reliability</dt><dd><p>{review}</p>
-<p class="note">Credibility judged from the abstract alone: {known["impression"]}. Provisional.</p></dd></div>
+{idea}
 <div><dt>Methodological limitations</dt><dd>{limits or "<p>No limitation has been confirmed yet. That does not mean there is none.</p>"}</dd></div>
+<div><dt>Independent scientific assessment</dt><dd><p>{review}</p>
+<p class="note">Credibility judged from the abstract alone: {known["impression"]}. Provisional.</p></dd></div>
 </dl></article>"""
 
 

@@ -21,7 +21,7 @@ import time
 from urllib.error import HTTPError
 from urllib.request import Request, build_opener
 
-from paper_scout import daily_run, interest, interest_budget
+from paper_scout import authors, daily_run, interest, interest_budget
 from paper_scout.batch_population import identities
 from paper_scout.deduplication import normalize_text
 from paper_scout.http import _NoRedirect
@@ -464,39 +464,42 @@ def similarity(papers):
 # --- Explanations ---------------------------------------------------------------------
 
 def _checked(client, paper, text):
-    """The receipts and the problems of both checks, or nothing if one of them gave no answer.
-
-    The second is always asked too, so that one repair can correct everything that was found.
-    A rejection counts even if the other check never answered. Otherwise a later run could ask until both agree."""
-    source, receipts, problems = f"{paper['title']}. {paper['abstract']}", dict(refused=[]), []
-    for step, request, judge in (
-            ("check", interest.check_request, interest.verdict_problems),
-            ("origin", interest.origin_request, lambda answer, parts: interest.origin_problems(answer, parts, source))):
-        body, parts = request(paper, text)
-        answer = client.call(step, body, [paper["paper"]]) or client.call(
-            step, request(paper, text, quick=True)[0], [paper["paper"]])
-        if not answer:
-            return (receipts, problems) if problems else None
-        receipts[step] = answer[0]
-        try:
-            found = judge(answer[1], parts)
-            receipts["refused"] += interest.refused(step, answer[1], text, found)
-            problems += found
-        except (AttributeError, KeyError, ValueError, TypeError):
-            problems.append("overall: the check was unreadable")
-    return receipts, problems
+    """The receipt of the check, the words it rejected and its reasons. No answer and an unreadable one give no verdict."""
+    for quick in (False, True):
+        body, parts = interest.check_request(paper, text, quick=quick)
+        answer = client.call("check", body, [paper["paper"]])
+        if answer:
+            try:
+                return answer[0], interest.refused(answer[1], text), interest.verdict_problems(answer[1], parts)
+            except (AttributeError, KeyError, ValueError, TypeError):
+                pass
+    return None
 
 
 def explain(client, paper, today):
-    """Write, check and repair once. Only a text that passed its check as a whole is ever shown.
+    """Write, check and repair once. The result is copied from the abstract by code, never written by a model.
 
-    If the repair fails too, the statements nobody rejected are checked once more on their own.
+    A statement that fails twice is left out. Without a quotation that can stand alone there is no card.
     A rejection is always recorded, even if a later answer never comes. Otherwise the next run
     would ask about the same words again until a check agrees."""
     consequence = paper["steps"].get("wildcard", {}).get("affected", "") if paper.get("place") == "wildcard" else ""
-    attempts, problems, final = [], (), None
+    attempts, problems = [], ()
     judged = lambda: any("check" in a for a in attempts)
-    for _ in range(2):
+
+    def examine(attempt):
+        """Whether a check gave its verdict. What one rejected stays rejected, even if the next one lets it pass."""
+        text = attempt["text"]
+        verdict = _checked(client, paper, {k: v for k, v in text.items() if k not in attempt["dropped"]})
+        attempt["asked"] = True
+        if not verdict:
+            return False
+        before = interest.repeated(text, [w for a in attempts for w in a.get("refused", ())])
+        again = ["quoted"] if interest.misquoted(text, attempts) else []
+        attempt.update(check=verdict[0], refused=verdict[1], problems=attempt["problems"] + verdict[2] + [
+            f"{k}: the same words were rejected before" for k in [*sorted(before), *again]])
+        return True
+
+    for last in (False, True):
         answer = client.call("write", interest.write_request(paper, consequence=consequence, rejected=problems),
                              [paper["paper"]])
         if not answer and judged():
@@ -504,35 +507,26 @@ def explain(client, paper, today):
         if not answer:
             return None  # Nothing was judged, so nothing is recorded. A later run asks again.
         try:
-            text = interest.parse_text(answer[1])
-        except (KeyError, ValueError, TypeError):
-            break
-        if attempts and "check" in attempts[-1] and all(text[k] == attempts[-1]["text"][k] for k in interest.STATEMENTS):
+            text = interest.parse_text(answer[1], paper["abstract"])
+        except (KeyError, ValueError, TypeError) as exc:
+            problems = [*problems, str(exc)]
+            continue
+        if judged() and all(text[k] == attempts[-1]["text"][k] for k in interest.CARD):
             break  # The rejected text again. Asking until a check agrees would be no check.
         problems = interest.mechanical(text, paper["title"], paper["abstract"])
-        attempt = dict(write=answer[0], text=text, problems=problems, wording=interest.WORDING)
+        dropped = sorted({p.split()[0] for p in problems})
+        attempt = dict(write=answer[0], text=text, dropped=dropped, problems=problems, wording=interest.WORDING)
         attempts.append(attempt)
-        if not problems:
-            verdict = _checked(client, paper, text)
-            if not verdict and judged():
-                break
-            if not verdict:
-                return None
-            # Words that one check rejected stay rejected, even if the next one lets them pass.
-            before = interest.repeated(text, [w for a in attempts for w in a.get("refused", ())])
-            receipts, problems = verdict
-            attempt.update(receipts)
-            problems = problems + [f"{k}: the same words were rejected before" for k in interest.STATEMENTS if k in before]
-            attempt["problems"] = problems
-            if not problems:
-                final = text
-                break
-    rest = None if final else interest.remainder(attempts)
-    if rest:
-        verdict = _checked(client, paper, rest)
-        if verdict:
-            attempts.append(dict(text=rest, **verdict[0], problems=verdict[1], wording=interest.WORDING))
-            final = None if verdict[1] else rest
+        if problems and not last:
+            continue
+        if not examine(attempt) or not attempt["problems"]:
+            break
+        problems = attempt["problems"]
+    if attempts and not judged() and "asked" not in attempts[-1]:
+        examine(attempts[-1])   # The repair was unusable. The first draft may still hold good statements.
+    if attempts and not judged():
+        return None
+    final = interest.approved(attempts)
     if attempts:
         with client.lock, connect(client.path) as db, db:
             db.execute("INSERT OR IGNORE INTO interest_texts_v1 VALUES(?,?,?,?,?,?)",
@@ -542,10 +536,13 @@ def explain(client, paper, today):
 
 
 def texts(db):
-    """The explanations that may be shown. One without words has only the abstract to show."""
-    rows = {r["paper"]: json.loads(r["text"]) if r["verified"] else None for r in db.execute(
-        "SELECT paper,verified,text FROM interest_texts_v1 WHERE version=?", (interest.VERSION,))}
-    return {paper: None if interest.withdrawal(text) else text for paper, text in rows.items()}
+    """What a card may show of each explanation. One without words has only the abstract to show."""
+    known = {}
+    for row in db.execute("""SELECT paper,verified,text,abstract FROM interest_texts_v1 JOIN interest_papers_v1 USING(paper)
+                             WHERE version=?""", (interest.VERSION,)):
+        text = json.loads(row["text"]) if row["verified"] else None
+        known[row["paper"]] = None if interest.withdrawal(text) else interest.shown(text, row["abstract"])
+    return known
 
 
 # --- The run --------------------------------------------------------------------------
@@ -664,10 +661,8 @@ def write_feed(path, today, feed, *, stopped=None):
                        terms_only=paper["item"]["terms_only"], score=round(value(paper), 1),
                        ranks={k: round(v) for k, v in paper["ranks"].items()}, votes=paper["votes"],
                        text=known.get(paper["paper"]))
-            if row["text"]:
-                row["text"] = {k: row["text"][k] for k in interest.STATEMENTS if row["text"].get(k)}
-            else:
-                row["abstract"] = interest.opening(paper["abstract"])
+            if not row["text"]:
+                row["abstract"] = authors.opening(paper["abstract"])
             if paper["place"] == "wildcard":
                 row["wildcard"] = {k: paper["steps"]["wildcard"][k] for k in ("field", "theory")}
             papers.append(row)
@@ -679,7 +674,7 @@ def write_feed(path, today, feed, *, stopped=None):
                 db.execute("INSERT OR REPLACE INTO interest_feeds_v1 VALUES(?,?,?,?)",
                            (str(today), interest.VERSION, now().isoformat(), json.dumps(dict(papers=papers))))
     return dict(day=str(today), listed=len(papers), explained=sum(bool(p["text"]) for p in papers),
-                partly=sum(bool(p["text"]) and not p["text"].keys() >= set(interest.STATEMENTS) - {"condition"} for p in papers),
+                partly=sum(bool(p["text"]) and not p["text"].keys() >= set(interest.STATEMENTS) for p in papers),
                 wildcard=any(p["place"] == "wildcard" for p in papers))
 
 

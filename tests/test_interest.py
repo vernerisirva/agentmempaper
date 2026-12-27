@@ -10,8 +10,8 @@ ABSTRACT = ("We propose a memory index for agents. It answers 87.5% of queries, 
             "We prove a lower bound for tree search. Gains are associated with longer contexts. "
             "Our method is limited to English text.")
 TITLE = "A Memory Index for Agents"
-GOOD = dict(condition="Only English text was tested.", what="A memory index answers 87.5% of queries on 3 datasets, against 71% for BM25.",
-            what_quote="It answers 87.5% of queries, against 71% for BM25",
+GOOD = dict(finding="We propose a memory index for agents. It answers 87.5% of queries, against 71% for BM25, on three datasets.",
+            limit="Our method is limited to English text.", about="An index that helps agents find stored memories, tested against keyword search.",
             why="You could use it as a stronger baseline for your own memory work.",
             idea="Test whether the index still helps when facts are replaced.", idea_quote="a memory index for agents",
             concern="It was tested on English text only.", concern_quote="limited to English text")
@@ -71,7 +71,7 @@ class RequestTests(unittest.TestCase):
         paper = dict(title="T" * 200, abstract="x" * 9000)
         for body, count in ((I.payload("score", I.listing([paper] * 24)), 1), (I.payload("compare", I.listing([paper] * 12)), 1),
                             (I.payload("wildcard", I.listing([paper] * 20)), 1), (I.write_request(paper), 1),
-                            (I.check_request(paper, GOOD)[0], 1), (I.origin_request(paper, GOOD)[0], 1)):
+                            (I.check_request(paper, GOOD)[0], 1)):
             self.assertLess(bound("google", body, date(2027, 1, 5))[0], USD // 5)
 
     def test_malformed_repeated_and_out_of_range_entries_are_dropped(self):
@@ -84,22 +84,47 @@ class ExplanationTests(unittest.TestCase):
     def problems(self, **changes):
         return I.mechanical(GOOD | changes, TITLE, ABSTRACT)
 
+    def answer(self, **changes):
+        text = {k: v for k, v in GOOD.items() if k not in ("finding", "limit")}
+        return I.parse_text(json.dumps(dict(first=2, last=2, limit=5) | text | changes), ABSTRACT)
+
     def test_a_faithful_text_passes(self):
         self.assertEqual(self.problems(), [])
 
+    def test_the_result_is_copied_from_the_abstract_and_never_written(self):
+        self.assertEqual(self.answer(), GOOD)   # "It answers" brings the sentence that says what "it" is.
+        self.assertFalse({"finding", "what"} & I.SCHEMAS["write"]["properties"].keys())
+        for wrong in (dict(first=0), dict(first=3, last=2), dict(last=9), dict(first=1, last=5), dict(limit=7), dict(first="2"),
+                      dict(first=True), dict(finding="It answers 99% of queries.")):
+            with self.subTest(wrong), self.assertRaises(ValueError):
+                self.answer(**wrong)
+
+    def test_generated_statements_may_not_tell_a_result(self):
+        for key, value in (("about", "An index that answers 87.5% of queries."), ("why", "It shows that keyword search is weak."),
+                           ("idea", "Use it, because it outperforms BM25."), ("about", "It significantly helps agents."),
+                           ("concern", "It fails on 12% of queries."), ("concern", "It reveals that long contexts hurt.")):
+            with self.subTest(value):
+                self.assertIn(key + " ", " ".join(I.results(key, value)))
+                self.assertTrue(self.problems(**{key: value}))
+        for key, value in (("about", "A test of whether Opus 5 and Qwen2.5-7B can improve an 8B model at pass@4."),
+                           ("why", "If the finding holds, you could drop keyword search."), ("concern", "Only 3 datasets and one 1.5B model were used."),
+                           ("idea", "Try to find which memories an agent needs.")):
+            with self.subTest(value):
+                self.assertEqual(I.results(key, value), [])
+
     def test_strong_words_guide_the_check_and_do_not_reject_a_fair_paraphrase(self):
-        text = GOOD | dict(what="The index guarantees correct answers.", why="We prove a bound you can use.")
-        self.assertEqual(I.strong_words(text, TITLE, ABSTRACT), ['WHAT says "guarantee"'])
+        text = GOOD | dict(about="An index that guarantees correct answers.", why="We prove a bound you can use.")
+        self.assertEqual(I.strong_words(text, TITLE, ABSTRACT), ['ABOUT says "guarantee"'])
         self.assertNotIn("guarantee", " ".join(I.mechanical(text, TITLE, ABSTRACT)))
         body, _ = I.check_request(dict(title=TITLE, abstract=ABSTRACT), text)
-        self.assertIn('WHAT says "guarantee"', body["messages"][1]["content"])
+        self.assertIn('ABOUT says "guarantee"', body["messages"][1]["content"])
 
     def test_invented_numbers_and_quotes_are_found_without_a_model(self):
-        for change, fragment in ((dict(what="It answers 95% of queries."), "95"),
-                                 (dict(what_quote="It answers 95% of queries"), "what_quote"),
+        for change, fragment in ((dict(concern="Only 95 queries were used."), "95"),
+                                 (dict(idea_quote="It answers 95% of queries"), "idea starts from a quote"),
                                  (dict(concern=""), "empty"), (dict(why="word " * 40), "longer"),
                                  (dict(idea="See https://example.org"), "link"),
-                                 (dict(concern_quote=""), "concern_quote")):
+                                 (dict(concern_quote=""), "concern starts from a quote")):
             with self.subTest(change):
                 self.assertIn(fragment, " ".join(self.problems(**change)))
 
@@ -117,8 +142,7 @@ class ExplanationTests(unittest.TestCase):
                             ("Tested on three model families (RHAE rose).", False), ("Our metric (RHAE) rises.", False)):
             with self.subTest(text):
                 self.assertEqual(bool(I.spelled_out(text, source)), wrong)
-        text = dict.fromkeys(I.STATEMENTS, "It raised RHAE.") | dict(why="It raised relative horizon-adjusted exploration (RHAE).")
-        self.assertEqual(I.mechanical(text, TITLE, source, quotes=False),
+        self.assertEqual(self.problems(why="It could raise relative horizon-adjusted exploration (RHAE)."),
                          ["why explains RHAE as relative horizon adjusted exploration, which the abstract does not"])
 
     def test_a_quote_survives_latex_and_line_numbers_but_not_a_changed_word_or_number(self):
@@ -131,58 +155,54 @@ class ExplanationTests(unittest.TestCase):
     def test_number_words_and_typography_are_the_same_number_or_quote(self):
         for shown, source in (("90,000 rollouts", "90k rollouts"), ("90k rollouts", "90,000 rollouts"),
                               ("7% of cases", "7.0% of cases"), ("100% of loops", "stops all loops")):
-            text = dict.fromkeys(I.STATEMENTS, "It uses " + shown)
-            self.assertEqual(I.mechanical(text, TITLE, source, quotes=False), [], shown)
-        self.assertEqual(self.problems(what="It answers 87.5% of queries on three datasets."), [])
-        self.assertEqual(I.mechanical(GOOD | dict(what_quote="87.5% of queries — against"), TITLE,
+            self.assertEqual(I._foreign("It uses " + shown, I._numbers(source)), set(), shown)
+        self.assertEqual(self.problems(concern="Only 3 datasets were used."), [])
+        self.assertIn("20", " ".join(self.problems(concern="Only 20 datasets were used.")))   # not covered by its first digit
+        self.assertEqual(I.mechanical(GOOD | dict(idea_quote="87.5% of queries — against"), TITLE,
                                       ABSTRACT.replace("87.5% of queries, against", "$87.5\\%$ of queries --- against")), [])
 
-    def test_numbered_findings_of_one_sentence_are_separate_results(self):
-        source = ("Across two models, we find: (1) shorter notes lose facts; (2) default prompts break after three updates; "
-                  "and (3) across four policies in simulated worlds, size matters more than policy. Code is public.")
-        for text, one in (("across four policies in simulated worlds, size matters more than policy", True),
-                          ("shorter notes lose facts", True), ("default prompts break ... after three updates", True),
-                          (source[:source.index(" Code")], True),   # a copy without gaps joins nothing itself
-                          ("prompts break after three updates; and (3) across four policies", True),
-                          ("shorter notes lose facts ... size matters more than policy", False)):
-            with self.subTest(text):
-                self.assertEqual(I.passage(text, source), one)
-        for quote in ("size matters more than policy", "three updates; and (3) across four policies"):
-            self.assertEqual(I.behind(dict(what_quote=quote), source), source[:source.index(" Code")])
-
-    def test_the_check_sees_each_sentence_of_the_finding_the_condition_and_the_whole_source(self):
-        paper = dict(title=TITLE, abstract="If all answers differ, the bound holds for three models. " + ABSTRACT)
-        text = GOOD | dict(what="The bound holds. It was tested on three models.", what_quote="the bound holds for three models")
+    def test_the_check_sees_each_statement_the_quotation_and_the_whole_source(self):
+        paper = dict(title=TITLE, abstract=ABSTRACT)
+        text = GOOD | dict(about="An index for agents. It is compared with keyword search.")
         body, parts = I.check_request(paper, text)
-        self.assertEqual(parts, ["what", "what", "condition", "why", "idea", "concern", "overall"])
-        content = body["messages"][1]["content"]
-        for piece in ("7 statements:\n[1] WHAT: The bound holds.\n[2] WHAT: It was tested on three models.\n[3] CONDITION: Only English",
-                      'part of the abstract: "If all answers differ, the bound holds for three models."'):
+        self.assertEqual(parts, ["about", "about", "why", "idea", "concern", "quoted"])
+        system, content = (m["content"] for m in body["messages"])
+        self.assertEqual(system, I.CHECK)
+        for piece in ("6 statements:\n[1] ABOUT: An index for agents.\n[2] ABOUT: It is compared with keyword search.\n[3] WHY: ",
+                      f'Quoted on the card: "{GOOD["finding"]}"', f'as a limit: "{GOOD["limit"]}"', "ABSTRACT: " + I.one_line(ABSTRACT),
+                      "[6] QUOTED: " + I.QUOTED):
             self.assertIn(piece, content)
-        rows = [dict(n=i, risk="", evidence="", verdict="overstated" if i == 2 else "supported", problem="") for i in range(1, 8)]
-        self.assertEqual(I.verdict_problems(json.dumps(dict(papers=rows)), parts), ["what: overstated"])
-        # Nothing is said about a source that cannot be found.
-        self.assertNotIn("part of the abstract", I.check_request(paper, text | dict(what_quote=""))[0]["messages"][1]["content"])
+        self.assertNotIn("as a limit", I.check_request(paper, GOOD | dict(limit=""))[0]["messages"][1]["content"])
+        rows = [dict(n=i, risk="", evidence="", verdict="outcome" if i == 2 else "supported", problem="") for i in range(1, 7)]
+        self.assertEqual(I.verdict_problems(json.dumps(dict(papers=rows)), parts), ["about: outcome"])
+        self.assertEqual(I.refused(json.dumps(dict(papers=rows)), text), ["It is compared with keyword search."])
+        self.assertEqual((body["reasoning_effort"], I.check_request(paper, GOOD, quick=True)[0]["reasoning_effort"]), ("medium", "low"))
 
     def test_rejected_words_are_recognised_wherever_they_stand(self):
         words = ["Replay improves success by 12% everywhere."]
-        for text, found in ((dict(what="Agents learn. Replay improves success by 12% everywhere."), {"what"}),
+        for text, found in ((dict(about="Agents learn. Replay improves success by 12% everywhere."), {"about"}),
                             (dict(concern="Replay improves success by 12% everywhere. It was small."), {"concern"}),
-                            (dict(condition="replay  improves success by 12% everywhere"), {"condition"}),
-                            (dict(what="Replay improves success by 12% everywhere. 40 tasks were used."), {"what"}),
-                            (dict(what="Replay improves success by 12% in one test."), set())):
+                            (dict(why="replay  improves success by 12% everywhere"), {"why"}),
+                            (dict(about="Replay improves success by 12% everywhere. 40 tasks were used."), {"about"}),
+                            (dict(about="Replay improves success by 12% in one test."), set())):
             with self.subTest(text):
                 self.assertEqual(I.repeated(text, words), found)
-        # The end of a sentence that was cut at an abbreviation does not reject its repair.
-        self.assertEqual(I.repeated(dict(what="Replay helps in one test vs. GPT agents."), ["GPT agents."]), set())
+        for text in ("It compares replay vs. plain search on long tasks.", "It uses contrastive learning.", "It is by Li et al. Results differ.",
+                     'It is called "memory."', "(It uses two seeds.)"):
+            with self.subTest(text):   # short sentences and abbreviations too
+                self.assertIn(("about", text), I.spoken(dict(about=f"Studies agents. {text}")))
+                self.assertEqual(I.repeated(dict(about=f"Studies agents. {text} We like it."), [text]), {"about"})
 
-    def test_a_paper_can_have_no_condition(self):
-        for said, kept in (("none", ""), ("None.", ""), ("None stated.", ""), ("N/A", ""), ("None of the models was large.", "None of the models was large."), ("Only English text was tested.", "Only English text was tested.")):
-            text = I.parse_text(json.dumps(GOOD | dict(condition=said)))
-            self.assertEqual(text["condition"], kept)
-            self.assertEqual(I.mechanical(text, TITLE, ABSTRACT), [])
-        self.assertEqual(I.check_request(dict(title=TITLE, abstract=ABSTRACT), GOOD | dict(condition=""))[1],
-                         ["what", "why", "idea", "concern", "overall"])
+    def test_a_rejected_quotation_does_not_return_with_less_around_it(self):
+        before = [dict(check="c", problems=["quoted: Only simulated."], text=dict(finding="A wins. B loses.", limit="C is slow."))]
+        for text, bad in ((dict(finding="A wins.", limit=""), True), (dict(finding="B loses.", limit="C is slow."), True),
+                          (dict(finding="A wins. B loses. We used two seeds.", limit=""), False), (dict(finding="D wins.", limit="C is slow."), False)):
+            with self.subTest(text):
+                self.assertEqual(I.misquoted(text, before), bad)
+
+    def test_a_quote_may_copy_the_cleaned_text(self):
+        source = r"The bound is $\widetilde{O}(\log n)$ for all $n$ agents."
+        self.assertEqual(I.mechanical(GOOD | dict(idea_quote="bound is Õ(log n) for all n agents", concern_quote="bound is Õ(log n)"), TITLE, source), [])
 
     def test_a_missing_report_needs_no_quote(self):
         self.assertEqual(self.problems(concern="The abstract does not say how much memory the index uses.",
@@ -190,71 +210,26 @@ class ExplanationTests(unittest.TestCase):
 
     def test_every_statement_needs_its_own_approval(self):
         rows = [dict(n=i, risk="", evidence="", verdict="supported", problem="") for i in (1, 2, 3)]
-        four = ["what", "why", "idea", "concern"]
+        four = ["about", "why", "idea", "concern"]
         text = json.dumps(dict(papers=rows))
-        self.assertEqual(I.verdict_problems(text, ["what", "why", "idea"]), [])
+        self.assertEqual(I.verdict_problems(text, four[:3]), [])
         self.assertEqual(I.verdict_problems(text, four), ["concern was not checked"])
         rows[1] |= dict(verdict="contradicted", problem="It used BM25.")
-        self.assertEqual(I.verdict_problems(json.dumps(dict(papers=rows)), ["what", "why", "idea"]), ["why: It used BM25."])
+        self.assertEqual(I.verdict_problems(json.dumps(dict(papers=rows)), four[:3]), ["why: It used BM25."])
 
-    def test_every_finding_needs_its_own_passage_and_the_right_source(self):
-        source = ("Title of it. Swapping whole thoughts moves the answer in 61.0% of cases. On GPT-2, however, swapping $k$ "
-                  "directions moves only the readout, and speed rises $3.8\\times$. Two larger models were not edited at all.")
-        parts, whole = ["what", "concern"], "Swapping whole thoughts moves the answer in 61.0% of cases"
-        def found(*items):
-            base = dict(statement="WHAT", finding="", credited="", passage=whole, source="", verdict="same", problem="")
-            return I.origin_problems(json.dumps(dict(papers=[base | i for i in items])), parts, source)
-        for fine in ({}, dict(finding="moves 61% of answers"), dict(passage=f'"…{whole}…"'),
-                     dict(finding="Qwen3-4B moves 61% at pass@4, unlike an 8B model"),
-                     dict(finding="3.8x faster", passage="and speed rises 3.8x"),
-                     dict(finding="3.8x faster", passage="swapping k directions moves only the readout, and speed rises 3.8x"),
-                     dict(passage="On GPT-2, however … moves only the readout, and speed rises"),
-                     dict(passage="moves the answer in 61.0% of cases. On GPT-2, however, swapping $k$ directions"),
-                     dict(finding="2 models untested", passage="Two larger models were not edited")):
-            with self.subTest(fine):
-                self.assertEqual(found(fine), [])
-        for item, fragment in ((dict(verdict="other", problem="Directions did this."), "what: Directions did this."),
-                               (dict(verdict="wider"), "what: it credits"), (dict(verdict="absent"), "what: it credits"),
-                               (dict(passage="", finding="answers move"), "what: no passage"),
-                               (dict(passage="moves the answer"), "what: no passage"),
-                               # Words of two sentences, joined into a result that nobody reported.
-                               (dict(passage="Swapping whole thoughts … moves only the readout"), "what: no passage"),
-                               (dict(passage=whole.replace("61.0", "3.8")), "what: no passage"),
-                               (dict(passage=" ".join([source] * 3)), "what: no passage"),
-                               (dict(finding="moves 38% of answers"), "what: 38 is not")):
-            with self.subTest(item):
-                self.assertIn(fragment, " ".join(found(item)))
-        self.assertEqual(found({}, dict(statement="CONCERN", verdict="other", problem="Not edited.")), ["concern: Not edited."])
-        self.assertEqual(found(dict(statement="CONCERN")), ["what: the source of its finding was not named"])
-        for broken in (dict(statement="IDEA"), dict(statement=1), dict(verdict="fine"), dict(extra=1)):
-            with self.subTest(broken), self.assertRaises(ValueError):
-                found(broken)
-
-    def test_the_source_check_reads_the_whole_abstract_and_only_the_statements_shown(self):
-        paper = dict(title=TITLE, abstract=ABSTRACT)
-        body, parts = I.origin_request(paper, {"what": "A.", "idea": "B."})
-        system, content = (m["content"] for m in body["messages"])
-        self.assertEqual((parts, system), (["what", "idea"], I.ORIGIN))
-        for piece in (TITLE, I.one_line(ABSTRACT), "2 statements:\n[1] WHAT: A.\n[2] IDEA: B."):
-            self.assertIn(piece, content)
-        self.assertEqual(body["reasoning_effort"], "medium")
-        self.assertEqual(I.origin_request(paper, GOOD, quick=True)[0]["reasoning_effort"], "low")
-
-    def test_a_round_number_is_not_covered_by_its_first_digit(self):
-        self.assertIn("20", " ".join(I.mechanical(GOOD | dict(why="It improves success by 20%."), TITLE, "We use 2 sets. " + ABSTRACT)))
-
-    def test_the_authors_words_keep_their_signs(self):
-        for source, shown in (("We find p < 0.05 and a gain > 10% on two tasks.",) * 2,
-                              (r"It costs \$0.12 per run, against $3 and $5 before.", "It costs $0.12 per run, against $3 and $5 before."),
-                              (r"With $x<y$ we <i>gain</i> 5\% on $N$ runs.", "With x<y we gain 5% on N runs.")):
-            self.assertEqual(I.opening(source), shown)
-
-    def test_the_fallback_is_the_authors_own_opening(self):
-        text = I.opening(ABSTRACT, 90)
-        self.assertTrue(ABSTRACT.startswith(text))
-        self.assertTrue(text.endswith("."))
-        self.assertLess(len(I.opening("word " * 900)), 760)
-        self.assertEqual(I.opening("Error falls by $12\\%$ on $N \\times L$ grids when x < 3."), "Error falls by 12% on N × L grids when x < 3.")
+    def test_an_older_summary_gives_way_to_the_sentences_it_was_made_from(self):
+        old = dict(condition="Only English.", what="The index answers nearly all queries.", what_quote="87.5% of queries, against $71$% for",
+                   why="You could use it.", idea="It outperforms BM25, so try it.", concern="Only 3 datasets were used.")
+        self.assertEqual(I.shown(old, ABSTRACT), dict(finding=GOOD["finding"], earlier=True, why="You could use it.", concern="Only 3 datasets were used."))
+        # No check read these sentences alone, so the two before them come along.
+        last = I.shown(old | dict(what_quote="limited to English text"), ABSTRACT)["finding"]
+        self.assertTrue(last.startswith("We prove a lower bound") and last.endswith("English text."))
+        lean = "We build Tether. It is small. It keeps facts. It has rules. It wins twice. It ends here."
+        self.assertEqual(I.shown(old | dict(what_quote="It wins twice"), lean)["finding"], "We build Tether. It is small. It keeps facts. It has rules. It wins twice.")
+        self.assertIsNone(I.shown(old | dict(what_quote="It answers 99% of everything"), ABSTRACT))
+        self.assertIsNone(I.shown(old | dict(what_quote=""), ABSTRACT))
+        self.assertIsNone(I.shown(None, ABSTRACT))
+        self.assertEqual(I.shown(GOOD, ABSTRACT), {k: v for k, v in GOOD.items() if not k.endswith("_quote")})
 
 
 if __name__ == "__main__":

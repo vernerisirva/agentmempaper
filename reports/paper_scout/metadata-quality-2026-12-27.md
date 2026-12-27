@@ -10,7 +10,7 @@
 - **Highly relevant with generic/peripheral reasons:** 0
 - **Future or imprecise source dates:** 6
 - **Persistent-memory reason without explicit memory evidence:** 0
-- **High-scoring agentic-AI papers without explicit memory evidence:** 190
+- **High-scoring agentic-AI papers without explicit memory evidence:** 192
 - **Maybe papers with core memory phrases:** 57
 
 ## Year-Only Publication Dates
@@ -92,6 +92,8 @@
 
 ## High-Scoring Agentic-AI Papers Without Explicit Memory Evidence
 
+- **Harness Engineering: Anatomy, Architecture, and Evolution of Coding Agents -- A Source-Code Study of Eleven Systems** — relevant, 2026-07-15, precision=day, source=openalex
+- **Towards trustworthy agentic AI: a comprehensive survey of safety, robustness, privacy, and system security** — relevant, 2026-04-29, precision=day, source=openalex
 - **DESIGN AND DEVELOPMENT OF AN AGENTIC AI FRAMEWORK FOR AUTONOMOUS AND ADAPTIVE WORKFLOW AUTOMATION** — relevant, 2026-12-24, precision=day, source=openalex
 - **Recursive Self-Improvement of Agentic Systems for Spacecraft Rendezvous Trajectory Design** — relevant, 2026-12-24, precision=day, source=arxiv
 - **Agentic AI in Project Management** — relevant, 2026-12-24, precision=day, source=arxiv
@@ -140,8 +142,6 @@
 - **THE SECURITY RISKS OF AGENTIC AI: AUTONOMOUS DECISION-MAKING, SYSTEM VULNERABILITIES, AND CYBER GOVERNANCE** — relevant, 2026-12-11, precision=day, source=openalex
 - **Agentic Artificial Intelligence for Distributed Large Multimodal Models** — relevant, 2026-12-11, precision=day, source=arxiv
 - **Agentic AI: A Human-Centric Autonomous Multi-Agent Framework for Intelligent Decision Making Using Large Language Models** — relevant, 2026-12-10, precision=day, source=openalex
-- **Understanding Business Values and Challenges to Design an Innovative Agentic AI Solution in FinTech Data Governance** — relevant, 2026-12-10, precision=day, source=arxiv
-- **From AI-ready to Agent-ready: Towards New Paradigm of Scientific Data Sharing in Agentic AI Era** — relevant, 2026-12-09, precision=day, source=arxiv
 
 ## Maybe Papers With Core Memory Phrases
 

@@ -24,12 +24,13 @@ TODAY = MORNING.date()
 ABSTRACT = ("We introduce a replay buffer that lets agents reuse 40 failed trajectories. "
             "On two benchmarks it improves success by 12% over a baseline without replay. "
             "We test only simulated tasks.")
-GOOD = dict(condition="", what="Agents reuse 40 failed trajectories through a replay buffer, improving success by 12%.",
-            what_quote="improves success by 12% over a baseline without replay",
+GOOD = dict(first=2, last=2, limit=3, about="A buffer that lets agents learn from their own failed attempts.",
             why="You could compare this with your own way of learning from failures.",
             idea="Try the same buffer on memory updates instead of actions.",
             idea_quote="a replay buffer that lets agents reuse 40 failed trajectories",
             concern="It was tested only on simulated tasks.", concern_quote="We test only simulated tasks")
+FINDING = ("We introduce a replay buffer that lets agents reuse 40 failed trajectories. "
+           "On two benchmarks it improves success by 12% over a baseline without replay. We test only simulated tasks.")
 FLAT = {k: [1] * 101 for k in interest.SCALES}
 
 
@@ -104,10 +105,6 @@ class FakeGemini:
     def check(self, content):
         count = int(re.search(r"(\d+) statements", content)[1])
         return dict(papers=[dict(n=i, risk="", evidence="", verdict="supported", problem="") for i in range(1, count + 1)])
-
-    def origin(self, content):
-        return dict(papers=[dict(statement="WHAT", finding="success rises by 12%", credited="the replay buffer", source="the replay buffer",
-                                 passage=GOOD["what_quote"], verdict="same", problem="")])
 
 
 def same_title(papers):
@@ -244,7 +241,7 @@ class RunTests(FeedCase):
         feed = self.feed()
         places = [p["place"] for p in feed]
         self.assertEqual((places.count("pick"), places.count("reserve"), places.count("wildcard")), (5, 5, 1))
-        self.assertTrue(all(p["text"]["concern"] for p in feed))
+        self.assertTrue(all(p["text"]["concern"] and p["text"]["finding"] in ABSTRACT for p in feed))
         topics = [p["topic"] for p in feed if p["place"] != "wildcard"]
         self.assertLessEqual(max(map(topics.count, topics)), run.TOPIC_CAP)
         spent, = self.rows("SELECT SUM(debit) FROM operational_provider_calls")[0]
@@ -281,63 +278,103 @@ class RunTests(FeedCase):
         self.intake(*(paper(n) for n in range(24)))
         self.assertEqual(self.score(FakeGemini(score=cut))["scored"], 24)
 
-    def test_an_unsupported_explanation_is_repaired_once_then_replaced_by_the_abstract(self):
+    def test_an_explanation_whose_quotation_misleads_is_repaired_once_then_replaced_by_the_abstract(self):
         def refuse(content):
-            count = int(re.search(r"(\d+) statements", content)[1])
-            return dict(papers=[dict(n=i, risk="", evidence="", verdict="overstated" if i == 1 else "supported",
-                                     problem="Too broad.")
-                                for i in range(1, count + 1)])
+            answer = FakeGemini.check(None, content)
+            answer["papers"][-1].update(verdict="overstated", problem="It leaves out the test on real tasks.")
+            return answer
+        texts = iter([GOOD, GOOD | dict(first=1, last=1, limit=0)])
         self.intake(paper(1))
-        result = self.score(FakeGemini(check=refuse))
+        result = self.score(FakeGemini(check=refuse, write=lambda c: next(texts)))
         self.assertEqual(result["explained"], 0)
-        self.assertEqual([s for s, _ in self.model.sent].count("write"), 2)
-        self.assertIn("Too broad.", [c for s, c in self.model.sent if s == "write"][1])
+        self.assertEqual([s for s, _ in self.model.sent if s in ("write", "check")], ["write", "check"] * 2)
+        self.assertIn("quoted: It leaves out the test on real tasks.", [c for s, c in self.model.sent if s == "write"][1])
         row, = self.feed()
         self.assertIsNone(row["text"])
         self.assertTrue(row["abstract"].startswith("We introduce a replay buffer"))
 
-    def explained(self, check, *, second=dict(why="You could set this beside your own way of learning."), **steps):
+    def explained(self, check, *, second=dict(why="You could set this beside your own way of learning."), first=None):
         """Explain one paper on a fresh ledger. ``check`` names the statements that one check rejects."""
         self.path.unlink()
         self.setUpLedger()
         self.intake(paper(1))
-        texts, asked = iter([GOOD, GOOD | second]), []
+        texts, asked = iter([GOOD | (first or {}), GOOD | second]), []
         def answer(content):
             names = re.findall(r"^\[\d+\] ([A-Z]+):", content, re.M)
             asked.append(names)
             bad = check(names, len(asked))
             return dict(papers=[dict(n=i, risk="", evidence="", problem="Too strong." if n in bad else "",
                                      verdict="overstated" if n in bad else "supported") for i, n in enumerate(names, 1)])
-        result = self.score(FakeGemini(check=answer, write=lambda c: next(texts), **steps))
+        result = self.score(FakeGemini(check=answer, write=lambda c: next(texts)))
         text = self.feed()[0]["text"]
-        self.assertEqual((result["explained"], result["partly"]), (int(bool(text)), int(bool(text) and len(text.keys() - {"condition"}) < 4)))
+        self.assertEqual((result["explained"], result["partly"]), (int(bool(text)), int(bool(text) and not set(interest.STATEMENTS) <= set(text))))
         return set(text) if text else None, asked
 
-    def test_what_remains_of_an_explanation_is_checked_as_a_whole(self):
+    ALL = ["ABOUT", "WHY", "IDEA", "CONCERN", "QUOTED"]
+
+    def test_the_shown_result_is_the_authors_whole_passage(self):
+        self.intake(paper(1))
+        self.score()
+        self.assertEqual(self.feed()[0]["text"], dict(finding=FINDING) | {k: GOOD[k] for k in interest.STATEMENTS})
+        self.assertIn(FINDING, ABSTRACT)
+        self.assertEqual([s for s, _ in self.model.sent if s in ("write", "check")], ["write", "check"])
+
+    def test_a_rejected_statement_is_left_out_and_the_rest_needs_no_new_check(self):
         shown, asked = self.explained(lambda names, n: {"WHY", "CONCERN"})
-        self.assertEqual((shown, asked[2:]), ({"what", "idea"}, [["WHAT", "IDEA", "OVERALL"]]))
-        # The caution had one wrong word, but without it the rest would mislead.
-        shown, asked = self.explained(lambda names, n: {"CONCERN"} if "CONCERN" in names else {"OVERALL"})
-        self.assertEqual((shown, len(asked)), (None, 3))
+        self.assertEqual((shown, asked), ({"finding", "about", "idea"}, [self.ALL] * 2))
+        # A statement that only the first check rejected may be repaired.
+        shown, asked = self.explained(lambda names, n: {"WHY"} if n == 1 else set())
+        self.assertEqual((shown, len(asked)), ({"finding", *interest.STATEMENTS}, 2))
 
-    def test_a_rejected_condition_is_not_shown(self):
-        second = dict(condition="It holds only for one model.", why="You could test it.")
-        shown, asked = self.explained(lambda names, n: {"WHY"} if n == 1 else set(), second=second)
-        self.assertEqual((shown, asked[1]), (set(interest.STATEMENTS), ["WHAT", "CONDITION", "WHY", "IDEA", "CONCERN", "OVERALL"]))
-        shown, asked = self.explained(lambda names, n: {"WHY"} if n == 1 else {"CONDITION"}, second=second)
-        self.assertEqual((shown, asked[2]), ({"what", "why", "idea", "concern"}, ["WHAT", "WHY", "IDEA", "CONCERN", "OVERALL"]))
-        # Without the condition the rest would mislead, so nothing is shown.
-        self.assertIsNone(self.explained(lambda names, n: {"WHY"} if n == 1 else {"CONDITION", "OVERALL"}, second=second)[0])
-
-    def test_nothing_remains_without_the_finding_or_with_a_gap(self):
-        for bad in ({"WHAT", "CONCERN"}, {"OVERALL"}):
-            shown, asked = self.explained(lambda names, n: bad)
-            self.assertEqual((shown, len(asked)), (None, 2))
+    def test_a_statement_that_breaks_a_rule_twice_is_left_out(self):
+        result = dict(about="It improves success by 12%.")
+        shown, asked = self.explained(lambda names, n: set(), first=result, second=result)
+        self.assertEqual((shown, asked), ({"finding", "why", "idea", "concern"}, [self.ALL[1:]]))
+        # The repair was asked for before anything was spent on a check.
+        self.assertEqual([s for s, _ in self.model.sent if s in ("write", "check")], ["write", "write", "check"])
+        self.assertIn("about gives a number (12)", [c for s, c in self.model.sent if s == "write"][1])
 
     def test_words_that_any_check_rejected_are_not_shown(self):
-        self.assertIsNone(self.explained(lambda names, n: {"CONCERN"} if n == 1 else {"WHAT"})[0])
-        shown, asked = self.explained(lambda names, n: [{"CONCERN"}, {"IDEA"}, set()][n - 1])
-        self.assertEqual((shown, asked[2]), ({"what", "why"}, ["WHAT", "WHY", "OVERALL"]))
+        # The same words again stay rejected, although the second check accepts them.
+        shown, asked = self.explained(lambda names, n: {"CONCERN"} if n == 1 else set())
+        self.assertEqual((shown, len(asked)), ({"finding", "about", "why", "idea"}, 2))
+        # The same quotation again stays rejected too, and without one there is no card.
+        self.assertIsNone(self.explained(lambda names, n: {"QUOTED"} if n == 1 else set())[0])
+        # So does a part of it. One that says more may pass.
+        alone = dict(first=1, last=1, limit=0)
+        self.assertIsNone(self.explained(lambda names, n: {"QUOTED"} if n == 1 else set(), second=alone)[0])
+        shown, _ = self.explained(lambda names, n: {"QUOTED"} if n == 1 else set(), first=alone, second={})
+        self.assertEqual(shown, {"finding", *interest.STATEMENTS})
+        # A repair whose quotation fails leaves the first text without its rejected statement.
+        shown, _ = self.explained(lambda names, n: {"WHY"} if n == 1 else {"QUOTED"}, second=dict(first=1, last=1, limit=0))
+        self.assertEqual(shown, {"finding", "about", "idea", "concern"})
+
+    def test_an_unreadable_check_is_no_verdict(self):
+        good, seen = FakeGemini.check, []
+        def check(content):
+            seen.append(content)
+            return "{" if len(seen) < 2 else good(None, content)
+        self.intake(paper(1))
+        self.assertEqual(self.score(FakeGemini(check=check))["explained"], 1)   # the second form of the question answered
+        self.assertEqual(self.rows("SELECT COUNT(*) FROM interest_calls_v1 WHERE step='write'"), [(1,)])
+        self.path.unlink()
+        self.setUpLedger()
+        self.intake(paper(1))
+        self.score(FakeGemini(check=lambda c: "{"))
+        self.assertEqual(self.rows("SELECT * FROM interest_texts_v1"), [])   # a later run asks again
+        self.assertEqual(self.score(FakeGemini())["explained"], 1)
+
+    def test_an_unusable_repair_does_not_cost_the_first_draft(self):
+        texts = iter([GOOD | dict(why="long " * 50), GOOD | dict(first=9, last=9)])
+        self.intake(paper(1))
+        self.score(FakeGemini(write=lambda c: next(texts)))
+        self.assertEqual(set(self.feed()[0]["text"]), {"finding", "about", "idea", "concern"})
+
+    def test_the_second_check_cannot_save_a_rejected_topic_sentence(self):
+        for words in ("It compares replay vs. plain search on long tasks.", "It uses contrastive learning."):
+            with self.subTest(words):
+                same = dict(about=f"Studies a replay memory. {words}")
+                self.assertNotIn("about", self.said(same, same | dict(why="You could test it."), words))
 
     def said(self, first, second, bad):
         """Two texts, and a first check that rejects one exact sentence. Later checks accept everything."""
@@ -353,37 +390,15 @@ class RunTests(FeedCase):
         return self.feed()[0]["text"]
 
     def test_a_rejected_sentence_does_not_return_in_other_company(self):
-        good, bad = "Agents reuse 40 failed trajectories.", "Replay improves success by 12% everywhere."
-        self.assertIsNone(self.said(dict(what=f"{good} {bad}"), dict(what=f"Agents can learn from failure. {bad}"), bad))
+        good, bad = "Agents reuse their own failed trajectories.", "Replay helps every agent everywhere at once."
+        self.assertNotIn("about", self.said(dict(about=f"{good} {bad}"), dict(about=f"Agents can learn from failure. {bad}"), bad))
         # The sentence that nobody rejected may stay.
-        self.assertEqual(self.said(dict(what=f"{good} {bad}"), dict(what=f"{good} Replay improves success by 12%."), bad)["what"],
-                         f"{good} Replay improves success by 12%.")
+        self.assertEqual(self.said(dict(about=f"{good} {bad}"), dict(about=f"{good} Replay may help."), bad)["about"], f"{good} Replay may help.")
 
     def test_rejected_words_do_not_return_under_another_heading(self):
         words = "It was tested with one small model."
-        text = self.said(dict(condition=words), dict(concern=words), words)
-        self.assertEqual((set(text), text["concern"]), ({"what", "why", "idea", "concern"}, GOOD["concern"]))   # the first text's own
-
-    def test_repeated_words_stay_rejected_when_the_second_check_accepts_them(self):
-        shown, asked = self.explained(lambda names, n: {"CONCERN"} if n == 1 else set())
-        self.assertEqual((shown, asked[2]), ({"what", "why", "idea"}, ["WHAT", "WHY", "IDEA", "OVERALL"]))
-        self.assertIsNone(self.explained(lambda names, n: {"WHAT"} if n == 1 else set())[0])
-
-    def test_a_rejection_is_recorded_when_the_remainder_gets_no_answer(self):
-        self.intake(paper(1))
-        checks = []
-        def check(content):
-            checks.append(content)
-            if len(checks) > 2:
-                return HTTPError("u", 503, "x", {}, io.BytesIO())
-            answer = FakeGemini.check(None, content)
-            answer["papers"][3].update(verdict="overstated", problem="Too strong.")
-            return answer
-        texts = iter([GOOD, GOOD | dict(why="You could set this beside your own way of learning.")])
-        self.score(FakeGemini(check=check, write=lambda c: next(texts)))
-        self.assertEqual(self.rows("SELECT verified,text FROM interest_texts_v1"), [(0, None)])
-        self.score(FakeGemini())   # A later run, whose checks accept everything, may not ask again.
-        self.assertEqual(self.rows("SELECT verified,text FROM interest_texts_v1"), [(0, None)])
+        text = self.said(dict(why=words), dict(concern=words), words)
+        self.assertEqual((set(text), text["concern"]), ({"finding", "about", "idea", "concern"}, GOOD["concern"]))   # the first text's own
 
     def kept_after(self, *texts, checks):
         """One rejected text, then nothing but failures after ``checks`` answers, then a run that accepts everything."""
@@ -392,7 +407,7 @@ class RunTests(FeedCase):
         def check(content):
             seen.append(content)
             answer = FakeGemini.check(None, content)
-            answer["papers"][0].update(verdict="contradicted", problem="Another experiment.")
+            answer["papers"][-1].update(verdict="overstated", problem="Only for simulated tasks.")
             return answer if len(seen) <= checks else gone
         self.score(FakeGemini(check=check, write=lambda c: next(answers, gone)))
         self.score(FakeGemini())
@@ -402,61 +417,23 @@ class RunTests(FeedCase):
         self.kept_after(GOOD, checks=9)
 
     def test_a_rejection_is_recorded_when_the_repair_is_never_checked(self):
-        self.kept_after(GOOD, GOOD | dict(what="You could set this beside your own way of learning."), checks=1)
+        self.kept_after(GOOD, GOOD | dict(first=1, last=1, limit=0), checks=1)
 
-    def test_a_finding_from_another_experiment_is_repaired_or_not_shown(self):
-        def wrong(content):
-            answer = FakeGemini.origin(None, content)
-            answer["papers"][0].update(verdict="other", problem="The buffer raised it, not the new optimizer.")
-            return answer
+    def test_an_unreadable_answer_of_the_writer_is_asked_for_once_more(self):
+        texts = iter([GOOD | dict(first=9, last=9), GOOD])
         self.intake(paper(1))
-        self.assertEqual(self.score(FakeGemini(origin=wrong))["explained"], 0)
-        # The general check accepted the text each time, so only the second question stopped it.
-        self.assertEqual([s for s, _ in self.model.sent if s in ("write", "check", "origin")],
-                         ["write", "check", "origin", "write"])
-        self.assertIn("what: The buffer raised it, not the new optimizer.", self.model.sent[-1][1])
-        attempt, = json.loads(self.rows("SELECT attempts FROM interest_texts_v1")[0][0])[:1]
-        self.assertNotEqual(attempt["check"], attempt["origin"])
+        self.assertEqual(self.score(FakeGemini(write=lambda c: next(texts)))["explained"], 1)
+        self.assertIn("neighbouring sentences", [c for s, c in self.model.sent if s == "write"][1].rsplit("rejected", 1)[1])
+
+    def test_each_attempt_keeps_its_receipts_and_instructions(self):
+        self.explained(lambda names, n: {"CONCERN"})
+        attempts = json.loads(self.rows("SELECT attempts FROM interest_texts_v1")[0][0])
         kept = {r[0] for r in self.rows("SELECT reference FROM interest_calls_v1")}
-        self.assertLessEqual({attempt["check"], attempt["origin"]}, kept)
-
-    def test_both_questions_are_asked_even_if_the_first_already_rejects(self):
-        def wrong(content):
-            answer = FakeGemini.origin(None, content)
-            answer["papers"][0].update(verdict="other", problem="The buffer raised it.")
-            return answer
-        self.explained(lambda names, n: {"CONCERN"}, origin=wrong)
-        self.assertEqual([s for s, _ in self.model.sent if s in ("write", "check", "origin")][:4], ["write", "check", "origin", "write"])
-        repair = [c for s, c in self.model.sent if s == "write"][1]
-        self.assertIn("what: The buffer raised it.", repair)
-        self.assertIn("\n- concern: ", repair)   # One repair can correct what both found.
-        for attempt in json.loads(self.rows("SELECT attempts FROM interest_texts_v1")[0][0]):
-            self.assertEqual(attempt["wording"], interest.WORDING)
-
-    def test_the_wording_covers_every_instruction(self):
-        self.assertEqual(interest.WORDING, sha256((interest.WRITE + interest.CHECK + interest.ORIGIN).encode()).hexdigest()[:8])
-
-    def test_both_checks_must_answer(self):
-        self.intake(paper(1))
-        self.score(FakeGemini(origin=lambda c: HTTPError("u", 503, "x", {}, io.BytesIO())))
-        self.assertEqual(self.rows("SELECT COUNT(*) FROM interest_texts_v1"), [(0,)])
-        # A rejection by the other check is kept, or a later run could ask again until both agree.
-        shown, asked = self.explained(lambda names, n: {"WHAT"}, origin=lambda c: HTTPError("u", 503, "x", {}, io.BytesIO()))
-        self.assertEqual((shown, len(asked)), (None, 2))
-        self.assertEqual(self.rows("SELECT verified FROM interest_texts_v1"), [(0,)])
-        for unreadable in ("{", dict(papers=["text"]), dict(papers=[]), dict(papers=[dict(statement="WHAT")])):
-            self.explained(lambda names, n: set(), origin=lambda c: unreadable)
-            self.assertIsNone(self.feed()[0]["text"], unreadable)
-
-    def test_the_source_check_also_judges_what_remains(self):
-        def wrong_at_last(content):
-            answer = FakeGemini.origin(None, content)
-            if "CONCERN:" not in content:
-                answer["papers"][0].update(verdict="wider", problem="Only for one model.")
-            return answer
-        shown, asked = self.explained(lambda names, n: {"CONCERN"}, origin=wrong_at_last)
-        self.assertEqual((shown, len(asked)), (None, 3))
-        self.assertEqual(self.explained(lambda names, n: {"CONCERN"})[0], {"what", "why", "idea"})
+        self.assertEqual(len(attempts), 2)
+        for attempt in attempts:
+            self.assertLessEqual({attempt["write"], attempt["check"]}, kept)
+            self.assertEqual((attempt["wording"], attempt["refused"]), (interest.WORDING, [GOOD["concern"]]))
+        self.assertEqual(interest.WORDING, sha256((interest.WRITE + interest.CHECK).encode()).hexdigest()[:8])
 
     def test_a_missing_verdict_is_a_rejection(self):
         self.intake(paper(1))
@@ -540,14 +517,14 @@ class RunTests(FeedCase):
             def check(self, content):
                 answer = super().check(content)
                 if efforts[-1] == "medium":
-                    answer["papers"][0].update(verdict="overstated", problem="Too broad.")
+                    answer["papers"][-1].update(verdict="overstated", problem="Too broad.")
                 return answer
         self.intake(paper(1))
         self.assertEqual(self.score(Lenient())["explained"], 0)
         self.assertEqual(efforts, ["medium"])
 
     def test_a_repair_that_only_corrects_a_quote_is_checked(self):
-        texts = iter([GOOD | dict(what_quote="words that are not in it"), GOOD])
+        texts = iter([GOOD | dict(idea_quote="words that are not in it"), GOOD])
         self.intake(paper(1))
         self.assertEqual(self.score(FakeGemini(write=lambda c: next(texts)))["explained"], 1)
         self.assertEqual([s for s, _ in self.model.sent].count("check"), 1)

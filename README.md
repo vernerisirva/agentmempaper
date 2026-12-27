@@ -625,18 +625,28 @@ wildcard, with two papers per topic and one per story. A wildcard must name peop
 another field, profession or public role who would do something differently. Many days
 have few such papers, so its place can stay empty.
 
-**What is checked.** The writer first names the condition that most limits the finding. It is
-checked like every other statement and shown under methodological limitations. The writer's
-text needs faithful quotes. It may not contain a number the abstract lacks, or a meaning for
-an abbreviation that the abstract does not give. A separate
-request then judges each statement, the main finding sentence by sentence, and whether something important is missing. Another
-one asks a single question: is each finding credited to the experiment, method, model,
-data and condition that produced it? It has to copy the passage that reports the finding,
-and code confirms that the passage and its numbers are in the abstract. One repair is
-allowed. If a statement still fails, it is left out and the shorter text is
-checked again as a whole. If the main finding fails, or something important would be
-missing, the page shows the authors' own words instead.
-These checks reduce errors and do not exclude them.
+**Who says what.** A result is shown only in the authors' words. The writer names the
+sentences of the abstract that report the main finding, and the one that limits it most.
+Code copies them ([`authors.py`](paper_scout/authors.py)): whole sentences in one unbroken
+piece, with the neighbour they lean on ("Under this protocol …") and the one that takes
+something back ("However, …"). A limit from elsewhere in the abstract stands apart. LaTeX
+becomes readable signs, groups become parentheses, and a sentence with a command that the
+code does not know is never quoted. The model writes only what is marked as AI: what the paper is about, why it might matter to
+the reader, an idea to try and a caution about the evidence.
+
+**What is checked.** Generated text may not tell a result. Code rejects numbers, common
+wording that reports an outcome, unfaithful quotes and meanings for an abbreviation that the
+abstract does not give. A separate request then judges each statement, and whether the
+quoted sentences could mislead when read alone. One repair is allowed. A statement that
+fails again is left out. A sentence or quotation that a check rejected once stays rejected,
+also when it returns inside another text or with less around it. If the quotation fails, the
+page shows the authors' opening sentences instead. Copied sentences cannot credit a finding
+to the wrong experiment, so the second paid check that looked for this is gone. These checks
+reduce errors and do not exclude them.
+
+Until 27 December 2026 the finding was a generated summary, and 13 of the 40 explanations
+written that way had to be withdrawn. Lists from that time now show the sentences each summary was made from and the two
+before them. Their other AI texts are older too and may restate a result, so the card says so.
 
 **What happens to a wrong explanation.** Its wrong statements are listed by fingerprint in
 [`interest_withdrawn.json`](config/interest_withdrawn.json). From then on every list, old or
@@ -644,8 +654,9 @@ new, shows the authors' own words and says why. Publication stops if such a stat
 appear again. The match is by exact wording, so list only distinctive statements. A paraphrase
 of the same error is not recognised. The original output stays in the private state for audits.
 
-**What stays separate.** Each card shows reading relevance, scientific reliability and
-methodological limitations as three fields. The full-text review never moves a paper in
+**What stays separate.** Each card shows the authors' finding, the AI texts, reading
+relevance, methodological limitations and the independent scientific assessment as
+separate fields. The full-text review never moves a paper in
 this list, and doubts never remove one.
 
 The normal daily run starts the [workflow](.github/workflows/interest-feed.yml) at its

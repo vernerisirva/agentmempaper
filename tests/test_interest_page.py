@@ -10,7 +10,7 @@ import unittest
 from unittest.mock import patch
 
 from paper_scout import interest, interest_page as page, interest_run as run
-from test_interest_run import FakeGemini, FeedCase, GOOD, TODAY, paper
+from test_interest_run import ABSTRACT, FINDING, FakeGemini, FeedCase, GOOD, TODAY, paper
 
 
 class PageTests(FeedCase):
@@ -47,7 +47,7 @@ class PageTests(FeedCase):
         row = next(p for p in papers if " 44 " in p["title"])
         self.assertIn("The two AI readers disagreed", row["reliability"]["full_text"])
         self.assertEqual([x["source"] for x in row["limitations"]],
-                         ["Abstract", "Second full-text reader", "First full-text reader"])
+                         ["AI note on the abstract", "Second full-text reader", "First full-text reader"])
         self.assertIn("The baseline is much weaker", self.html())
 
     def test_an_unread_paper_says_so(self):
@@ -55,7 +55,9 @@ class PageTests(FeedCase):
         self.score()
         row, = self.data()["lists"][0]["papers"]
         self.assertEqual((row["reliability"]["full_text"], row["reliability"]["read"]), (page.UNREAD, False))
-        for label in ("Reading relevance", "Scientific reliability", "Methodological limitations"):
+        for label in ("What it is about <span>AI description", "What the authors report <span>quoted from the abstract",
+                      "Why it might matter to you <span>AI", "Research idea to try <span>AI", "Methodological limitations",
+                      "Independent scientific assessment", "reading relevance"):
             self.assertIn(label, self.html())
 
     def test_radar_states_without_a_result_are_not_presented_as_one(self):
@@ -100,9 +102,10 @@ class PageTests(FeedCase):
         self.intake(paper(1))
         self.score(FakeGemini(check=lambda c: dict(papers=[])))
         row, = self.data()["lists"][0]["papers"]
-        self.assertIsNone(row["summary"])
+        self.assertEqual((row["reported"], row["about"]), ([], None))
+        self.assertIn("How the authors begin", self.html())
         self.assertIn("We introduce a replay buffer", self.html())
-        self.assertIn("No generated summary has passed", self.html())
+        self.assertIn("No generated text has passed", self.html())
         self.assertNotIn(GOOD["why"], self.html())
 
     def test_missing_listings_and_unscored_papers_are_admitted(self):
@@ -132,7 +135,7 @@ class PageTests(FeedCase):
             return answer
         self.score(FakeGemini(check=check))
         row = self.data()["lists"][0]["papers"][0]
-        self.assertEqual((row["summary"], row["limitations"]), (GOOD["what"], []))
+        self.assertEqual((row["reported"], row["limitations"]), ([FINDING], []))
         self.assertIn("No limitation has been confirmed yet", self.html())
 
     def test_control_characters_do_not_reach_the_page(self):
@@ -162,48 +165,100 @@ class PageTests(FeedCase):
         self.moment += timedelta(days=1)
         run.record_listing(self.path, self.moment.date(), run_listing([paper(2, title="A later study of something else")], True),
                            today=self.moment.date())
-        other = GOOD | dict(what="Another finding about agents.", why="You could read it.", idea="Try it.", concern="It used few tasks.")
+        other = GOOD | dict(about="Another study about agents.", why="You could read it.", idea="Try it.", concern="It used few tasks.")
         self.score(FakeGemini(write=lambda c: other))
         return self.rows("SELECT * FROM interest_feeds_v1"), self.rows("SELECT * FROM interest_texts_v1")
 
     def test_a_withdrawn_explanation_leaves_every_list_and_stays_in_the_private_record(self):
         before = self.two_days()
         lists = self.data()["lists"]
-        self.assertEqual((len(lists), lists[1]["papers"][0]["summary"]), (2, GOOD["what"]))
+        self.assertEqual((len(lists), lists[1]["papers"][0]["reported"]), (2, [FINDING]))
         self.withdraw(GOOD["why"])   # One wrong statement withdraws the whole explanation.
         for _ in range(2):           # and it stays away each time the site is built
             row, = self.data()["lists"][1]["papers"]
             shown = self.html() + json.dumps(row)
-            for key in filter(GOOD.get, interest.STATEMENTS):
+            for key in interest.STATEMENTS:
                 self.assertNotIn(GOOD[key], shown)
             self.assertTrue(row["abstract"].startswith("We introduce a replay buffer"))
             self.assertIn("We introduce a replay buffer", self.html())
             self.assertIn("The generated explanation was withdrawn on 24 December 2026: It named the wrong experiment.", self.html())
-            self.assertIn("Another finding about agents.", self.html())
+            self.assertIn("Another study about agents.", self.html())
         self.assertEqual((self.rows("SELECT * FROM interest_feeds_v1"), self.rows("SELECT * FROM interest_texts_v1")), before)
 
-    def test_a_checked_condition_is_shown_and_an_older_unchecked_note_is_not(self):
+    #: As explanations were stored before 28 December 2026, with a generated summary of the result.
+    OLD = dict(condition="It holds for simulated tasks only.", what="Replay makes agents better at everything.",
+               what_quote="improves success by 12% over a baseline", why="You could use the buffer.", idea="Because it outperforms, use it.",
+               idea_quote="x", concern="Only two benchmarks were used.", concern_quote="On two benchmarks")
+
+    def older(self, **changes):
+        """A list and an explanation from before the change, and nothing of what a run would store today."""
         self.intake(paper(1))
-        self.score(FakeGemini(write=lambda c: GOOD | dict(condition="It holds only if every answer differs.")))
-        row, = self.data()["lists"][0]["papers"]
-        self.assertEqual([x["text"] for x in row["limitations"]], ["It holds only if every answer differs.", GOOD["concern"]])
-        self.assertIn("It holds only if every answer differs.", self.html())
-        with closing(sqlite3.connect(self.path)) as db, db:   # stored before conditions were checked
-            old = {k: v for k, v in GOOD.items() if k != "condition"} | dict(caveat="An unchecked note.")
+        self.score()
+        old = self.OLD | changes
+        feed = self.feed()
+        feed[0]["text"] = {k: old[k] for k in ("condition", "what", "why", "idea", "concern")}
+        with closing(sqlite3.connect(self.path)) as db, db:
             db.execute("UPDATE interest_texts_v1 SET text=?", (json.dumps(old),))
-        self.score()   # makes the day's list again, with the old text
+            db.execute("UPDATE interest_feeds_v1 SET feed=?", (json.dumps(dict(papers=feed)),))
+        return self.rows("SELECT * FROM interest_feeds_v1"), self.rows("SELECT * FROM interest_texts_v1")
+
+    def test_an_older_list_shows_the_authors_sentences_and_not_its_summary(self):
+        before = self.older()
+        source = FINDING.removesuffix(" We test only simulated tasks.")   # nobody had chosen the limiting sentence then
         row, = self.data()["lists"][0]["papers"]
-        self.assertEqual((row["summary"], [x["text"] for x in row["limitations"]]), (GOOD["what"], [GOOD["concern"]]))
-        self.assertNotIn("An unchecked note.", json.dumps(self.data()) + self.html())
+        self.assertEqual((row["reported"], row["about"], row["relevance"]["why"], row["relevance"]["idea"]),
+                         ([source], None, self.OLD["why"], None))
+        for gone in ("what", "condition", "idea"):
+            self.assertNotIn(self.OLD[gone], json.dumps(row) + self.html())
+        self.assertIn("written before 28 December 2026", self.html())
+        self.score()   # a run that makes the day's list again shows the same
+        again, = self.data()["lists"][0]["papers"]
+        self.assertEqual((again["reported"], again["earlier"]), ([source], True))
+        self.assertEqual(self.rows("SELECT * FROM interest_texts_v1"), before[1])
+
+    def test_an_older_withdrawal_still_works_when_its_words_are_no_longer_shown(self):
+        self.older()
+        self.withdraw(self.OLD["what"])
+        for again in (False, True):
+            if again:
+                self.score()
+            row, = self.data()["lists"][0]["papers"]
+            self.assertEqual((row["reported"], row["relevance"]["why"], row["limitations"]), ([], None, []))
+            self.assertTrue(row["abstract"].startswith("We introduce a replay buffer"))
+
+    def test_a_withdrawal_reaches_a_list_that_kept_only_other_words(self):
+        # A run after the change lists an older text without its summary. The summary is withdrawn later.
+        self.older()
+        self.score()
+        self.assertNotIn("what", self.feed()[0]["text"])
+        self.assertEqual(self.data()["lists"][0]["papers"][0]["relevance"]["why"], self.OLD["why"])
+        self.withdraw(self.OLD["what"])
+        self.assertIsNone(self.data()["lists"][0]["papers"][0]["relevance"]["why"])
+
+    def test_an_older_summary_without_its_source_shows_the_authors_opening(self):
+        self.older(what_quote="words that are not there at all")
+        row, = self.data()["lists"][0]["papers"]
+        self.assertEqual((row["reported"], row["relevance"]["why"]), ([], None))
+        self.assertTrue(row["abstract"].startswith("We introduce a replay buffer"))
+
+    def test_every_reported_result_is_one_unbroken_piece_of_the_abstract(self):
+        self.intake(*(paper(n) for n in range(12)))
+        self.score()
+        rows = self.data()["lists"][0]["papers"]
+        self.assertTrue(rows)
+        for row in rows:
+            for part in row["reported"]:
+                self.assertIn(part, ABSTRACT)
+                self.assertIn(f"<blockquote>{part}</blockquote>", self.html())
 
     def test_a_withdrawn_explanation_is_not_put_on_a_new_list(self):
         self.intake(paper(1))
-        self.withdraw("  " + GOOD["what"].upper().replace(" ", "\n"))
+        self.withdraw("  " + GOOD["about"].upper().replace(" ", "\n"))
         self.score()
         feed, = self.feed()
         self.assertIsNone(feed["text"])
         self.assertTrue(feed["abstract"].startswith("We introduce a replay buffer"))
-        self.assertIsNone(self.data()["lists"][0]["papers"][0]["summary"])
+        self.assertEqual(self.data()["lists"][0]["papers"][0]["reported"], [])
 
     def test_publication_stops_rather_than_show_a_withdrawn_statement(self):
         self.two_days()
@@ -212,7 +267,7 @@ class PageTests(FeedCase):
         self.withdraw(GOOD["idea"])
         with patch.object(page, "_current", lambda db, p: p), self.assertRaisesRegex(ValueError, "withdrawn"):
             page.publish(self.root)
-        for broken in (dict(reason=" "), dict(statements=[]), dict(statements=[GOOD["what"]]), dict(withdrawn="yesterday")):
+        for broken in (dict(reason=" "), dict(statements=[]), dict(statements=[GOOD["about"]]), dict(withdrawn="yesterday")):
             self.withdraw(GOOD["idea"], **broken)
             with self.subTest(broken), self.assertRaises(ValueError):
                 page.publish(self.root)
@@ -235,12 +290,17 @@ class PublicSiteTests(unittest.TestCase):
              "e423df2808bb4b421b8ad3969d786f7edc77907be4466369e768bb60e292098d",
              "462e437e622204d2389feee83402bc578faaed00d68c01bcfafed2037bc2c58a",
              "91a386b70ec1d86d17eec147d717da857605c090296df2924edb2068ad1bfa4d",
-             "c07b1ac96b8d2b128298db6733d37581c7096bc44ad6bc9f52576abcc1ad6722"}
+             "c07b1ac96b8d2b128298db6733d37581c7096bc44ad6bc9f52576abcc1ad6722",
+             "79d470f85b28ed0bf92ce86c8a5b187a2bc37ce2078cc307b00488cf31d41864",
+             "c77117c9643f9b8fc2dbe463dafeeaedbf0ef5cabe44587732479f72b812efec",
+             "6d664430cf86f99ac78cef5fad5a20845265820eee6ae578ed9c60a8b129d7b2",
+             "10b5ef5a9a2ad0e1cf6c10a191668f834f11af2f61d75a7da51fa940569e5d39",
+             "b4b945229e45645f3d70a9a0c054879695b155f751ba43d6b60da176811e7b4b"}
 
     @staticmethod
     def marks(html):
-        """Fingerprints of every paragraph a reader sees, without its label."""
-        texts = re.findall(r"<p[^>]*>(.*?)</p>", html, re.S)
+        """Fingerprints of every paragraph and quotation a reader sees, without its label."""
+        texts = re.findall(r"<(?:p|blockquote)\b[^>]*>(.*?)</(?:p|blockquote)>", html, re.S)
         return {interest.fingerprint(unescape(re.sub(r"<b>.*?</b>|<[^>]+>", "", text))) for text in texts}
 
     def test_no_withdrawn_explanation_is_in_the_published_files(self):
@@ -253,7 +313,7 @@ class PublicSiteTests(unittest.TestCase):
     def test_the_search_recognises_each_statement_on_a_card(self):
         row = dict(paper="arxiv:1", title="T", url=None, published="2026-12-20", place="pick", topic="JEPA", second="none",
                    terms_only=False, score=90, ranks=dict(relevance=90, novelty=90, inspiration=90, credibility=90),
-                   text={k: f"{k} & a “quoted” claim < 5%." for k in interest.STATEMENTS})
+                   text={k: f"{k} & a “quoted” claim < 5%." for k in interest.CARD})
         found = self.marks(page._card(page.describe(row, lambda p: {})))
         for text in row["text"].values():
             self.assertIn(interest.fingerprint(text), found)

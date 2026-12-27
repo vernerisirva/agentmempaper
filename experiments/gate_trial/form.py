@@ -22,7 +22,8 @@ is an integrity problem to report. You do not decide whether the paper is admitt
 question by itself, from what the manuscript reports, and do not adjust one answer to balance
 another. Judge a paper by the standard of its own kind: a proof, a survey, a negative result or a
 position paper does not need an experiment that its claims do not need. Author names, institutions
-and venues are not evidence. If the manuscript does not say something, say so instead of guessing.
+and venues are not evidence. The text was extracted from a file: figures are missing and some tables may
+be broken, which is not the paper's fault. If the manuscript does not say something, say so instead of guessing.
 Cite passages by their B number only, for example B0012. Keep every note to 25 words or fewer. Do
 not write URLs. Return only the structured answers, without hidden reasoning."""
 
@@ -35,10 +36,14 @@ not print. Do not calculate or estimate.
 - claim: the result in 20 words or fewer.
 - says: difference if the paper claims that two sides differ, no_difference if it claims that they do not.
 - stated_as: fact, or hedged if the abstract or conclusion itself marks it as tentative or not significant.
-- value_a and value_b: the side the claim favours or studies, and the side it is compared with, on the same measure.
+- value_a and value_b: the side the claim favours or studies, and the side it is compared with, on the same
+measure and with their units. For a claim about an average over several benchmarks, use the printed averages.
+If none are printed, leave the numbers empty instead of picking one benchmark.
 - runs_a and runs_b: how many independent repeats (seeds, runs, task orders, folds) are behind each value. Test items are not repeats.
-- spread_a and spread_b: the printed spread of each side over those repeats. For a range give both ends, such as 57.5-63.8. If the paper prints a spread only elsewhere, for the same system and measure, use that one.
-- spread_kind: sd, se, ci95 (half width), range, unnamed or none.
+- spread_a and spread_b: the printed spread of each side over those repeats, with its unit. After a plus-minus
+sign give only the number behind the sign. For a range or an interval give both ends, such as 57.5 to 63.8. If the
+paper prints a spread only elsewhere, for the same system and measure, use that one.
+- spread_kind: sd, se, ci95, range, unnamed (printed without saying which) or none.
 - spread_runs: how many repeats the spread itself is based on.
 - diff_low and diff_high: the printed 95 percent interval of the difference between the sides.
 - p_value: the printed p value of this comparison.
@@ -46,7 +51,8 @@ not print. Do not calculate or estimate.
 - wins and trials: in how many of how many repeats side a was better, if printed.
 - own_numbers: agree if the paper's own numbers for this comparison point the way the abstract says, oppose if they point the other way, unclear otherwise.""",
 "scorer": """scorer: what decides the headline outcome? objective: tests, known answers, environment
-success, measured time or cost, or a proof. people: human ratings. model: a model's judgement or
+success, measured time or cost, a proof, or a benchmark's own published grader that compares an answer with
+a known one, even if that grader is a model. people: human ratings. model: any other judgement by a model, or
 model-written labels, even when a script does the counting. no_outcome: the paper reports none.""",
 "support": """support: if people, an audit or a second measure checked the main claim or its labels, what
 did the check find? Give the result as a number in the note, including the parts that failed.
@@ -54,11 +60,12 @@ confirms. fails_in_part: it fails on a property that the main claim needs. other
 different claim. planned_only: the check is described but no result is given. none: no check is reported.""",
 "consistency": """consistency: compare the abstract and the conclusion with the tables, figures and
 appendix. agrees. minor_gap: a number, scope or omission that leaves the main claim standing.
-contradicted: a stated result, a stated method step or the main recommendation is contradicted by the
-paper's own numbers or text. Missing evidence is not a contradiction. For contradicted, cite both passages.""",
+contradicted: the paper's own numbers or text contradict a main result, a method step that the main claim
+rests on, or the main recommendation. A wrong secondary number is a minor_gap, and missing evidence is not a
+contradiction. For contradicted, cite both passages.""",
 "selection": """selection: were the settings, checkpoints, examples or test items behind the headline
-chosen using the test items or the systems being tested? no. disclosed: yes, and the paper says so where
-it reports the headline. denied_or_hidden: yes, but the paper denies it, or it shows only when two
+chosen using the test items or the systems being tested? no. disclosed: yes, and the paper says so
+plainly, wherever that is. denied_or_hidden: yes, but the paper denies it, or it shows only when two
 passages are compared. not_stated. For denied_or_hidden, cite both passages.""",
 "comparison": """comparison: take the comparison behind the main reported gain. Is there another
 difference between the two sides (component, input, tool, model, training data, tuning, decoding, budget,

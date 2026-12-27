@@ -28,9 +28,10 @@ Cite passages by their B number only, for example B0012. Keep every note to 25 w
 not write URLs. Return only the structured answers, without hidden reasoning."""
 
 QUESTIONS = {
-"effects": """effects: list up to three results that the abstract or the conclusion states as the
-paper's own measured gain, loss or absence of a difference, most important first. Leave the list
-empty if there is none, for example in a proof or a survey. Copy numbers exactly as the manuscript
+"effects": """effects: list up to three measured comparisons that the abstract or the conclusion states
+as the paper's own result, most important first. A comparison has two sides: a gain, a loss or no
+difference between them. A score that the paper only reports, without saying what it is better, worse or
+equal to, is not a comparison. Leave the list empty if there is none, for example in a proof or a survey. Copy numbers exactly as the manuscript
 prints them, for the comparison that the claim is about. Use an empty string for anything it does
 not print. Do not calculate or estimate.
 - claim: the result in 20 words or fewer.
@@ -50,10 +51,12 @@ paper prints a spread only elsewhere, for the same system and measure, use that 
 - paired: yes if the paper compares the sides on the same seeds, items or orders pair by pair, no if it says they were separate, otherwise not_stated.
 - wins and trials: in how many of how many repeats side a was better, if printed.
 - own_numbers: agree if the paper's own numbers for this comparison point the way the abstract says, oppose if they point the other way, unclear otherwise.""",
-"scorer": """scorer: what decides the headline outcome? objective: tests, known answers, environment
-success, measured time or cost, a proof, or a benchmark's own published grader that compares an answer with
-a known one, even if that grader is a model. people: human ratings. model: any other judgement by a model, or
-model-written labels, even when a script does the counting. no_outcome: the paper reports none.""",
+"scorer": """scorer: what decides the first result in your effects list, or the paper's main outcome
+if that list is empty? Ignore how secondary outcomes are scored. objective: tests, exact comparison with known
+answers, environment success, measured time or cost, or a proof. published_grader: a model that compares each
+answer with a known correct answer by a benchmark's own published grading instructions, whichever model runs
+them. people: human ratings. model: any other judgement by a model, or model-written labels, even when a script
+does the counting. no_outcome: the paper reports none.""",
 "support": """support: if people, an audit or a second measure checked the main claim or its labels, what
 did the check find? Give the result as a number in the note, including the parts that failed.
 confirms. fails_in_part: it fails on a property that the main claim needs. other_claim: it tests a
@@ -82,8 +85,9 @@ under selection, and a model judge that nobody checked under support. corroborat
 paper gives the result of a measurement that does not depend on that evaluator, and direction says whether
 that result supports, partly supports or contradicts the headline claim. Use not_applicable for both if
 nothing was reused.""",
-"reasons": """reasons: list up to four further points that matter for trusting the main claim and that no
-answer above already covers. An empty list is a normal answer. Limitations, which are shown to the reader but
+"reasons": """reasons: list up to four further points that matter for trusting the main claim. Do not repeat
+what an answer above covers, such as an unchecked model judge, weak statistics, a contradiction, a hidden
+selection or a reused evaluator. An empty list is a normal answer. Limitations, which are shown to the reader but
 do not count against the paper: no_intervals, one_run, copied_baselines (labelled as copied), narrow_scope
 (stated by the paper), unreleased (data or code), missing_condition, other_limitation. Serious problems,
 which need a cited passage and must concern the main contribution: no_contribution (nothing beyond what the
@@ -99,7 +103,7 @@ paper, is contradicted by its own evidence, or is presented in a way that would 
 }
 
 ANSWERS = {
-    "scorer": ("objective", "people", "model", "no_outcome"),
+    "scorer": ("objective", "published_grader", "people", "model", "no_outcome"),
     "support": ("confirms", "fails_in_part", "other_claim", "planned_only", "none"),
     "consistency": ("agrees", "minor_gap", "contradicted"),
     "selection": ("no", "disclosed", "denied_or_hidden", "not_stated"),

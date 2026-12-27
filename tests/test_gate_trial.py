@@ -4,6 +4,7 @@ from datetime import UTC, date, datetime, timedelta
 from hashlib import sha256
 import json
 from pathlib import Path
+import random
 import sqlite3
 import tempfile
 import unittest
@@ -165,6 +166,59 @@ class MoneyTests(TrialCase):
             db.execute("UPDATE gate_trial_runs_v1 SET closed='x',outcome='interrupted'")
         self.assertIsNone(self.open())
         self.assertEqual(self.reasons, ["no_money_left_today"])
+
+    def test_no_course_of_events_can_spend_more_than_the_approved_total(self):
+        """Every allowed day, three runs a day, expensive requests, failures and lost runs. The need is far above the cap."""
+        self.plan["cases"] = [dict(self.plan["cases"][1], case=f"G{i:02d}", repeat=i <= 10) for i in range(1, 61)]
+        self.contexts = {c["case"]: (self.context, self.coverage, "raw") for c in self.plan["cases"]}
+        empty, highest = self.path.read_bytes(), 0
+        for seed in range(12):
+            rng, billed = random.Random(seed), []
+            self.path.write_bytes(empty)
+
+            def debit(provider, payload, day, usage, maximum):
+                billed.append(maximum if rng.random() < .5 else rng.randint(1, maximum))
+                return billed[-1]
+
+            def provider(name, body):
+                if rng.random() < .15:
+                    raise HTTPError("u", 503, "busy", {}, None)
+                return Provider(self.context)(name, body)
+            with patch.object(trial, "bound", lambda *a: rng.randint(USD // 10, USD // 2)), patch.object(trial, "debit", debit):
+                for day in (trial.FIRST + timedelta(days=i) for i in range((trial.LAST - trial.FIRST).days + 1)):
+                    if day != DAY:
+                        self.production(day, router=rng.uniform(1, 2.6), google=rng.uniform(1, 5), interest=rng.uniform(0, 4))
+                    for hour in (8, 11, 15):
+                        self.clock(day, hour)
+                        owner = self.open((rng.uniform(0, 2.6), None))
+                        with closing(sqlite3.connect(self.path)) as db:
+                            self.assertLessEqual(trial.committed(db), trial.CAP)
+                        if owner:
+                            saved = self.path.read_bytes()
+                            trial.Runner(self.path, owner, self.plan, provider).run(self.contexts)
+                            if rng.random() < .2:
+                                self.path.write_bytes(saved)   # The run is lost, but its requests were billed.
+                            else:
+                                trial.close(self.path, owner)
+                        self.assertLessEqual(sum(billed), trial.CAP)
+                        self.assertLessEqual(self.google(day), 10 * USD)
+                        self.assertLessEqual(self.router(day), 3 + 1e-9)
+                    with closing(sqlite3.connect(self.path)) as db:
+                        highest = max(highest, trial.committed(db))
+        self.assertGreater(highest, trial.CAP * .95)   # The cap was really what stopped it.
+
+    def test_the_days_outside_the_reservation_have_no_money_of_their_own(self):
+        self.assertEqual((trial.FIRST, trial.LAST), (date(2026, 12, 27), date(2027, 1, 5)))
+        self.assertEqual(trial_hold.DAYS, (date(2026, 12, 28), date(2027, 1, 3)))
+        for day in (date(2026, 12, 27), date(2027, 1, 4), date(2027, 1, 5)):
+            with self.subTest(day):
+                self.assertEqual(trial_hold.usd(self.path, day), 0)
+                self.production(day, router=2.9, google=9.4, interest=0)
+                self.clock(day)
+                owner = self.open()
+                self.assertEqual(self.rows("SELECT google_hold,openrouter_hold FROM gate_trial_runs_v1 WHERE owner=?", owner),
+                                 [(0, 10 ** 8)])   # Ten cents that production left, and nothing on Google.
+                trial.close(self.path, owner)
 
     def test_a_request_that_does_not_fit_is_not_sent(self):
         owner = self.open()

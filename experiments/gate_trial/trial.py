@@ -52,7 +52,7 @@ LATEST_HOUR = 22
 #: One answer may take this long in all, so that a slow response cannot hold the shared lock.
 ANSWER_SECONDS = 240
 STOP_AFTER = 3
-RETRY = {"transport", *(f"http_{c}" for c in (408, 429, 500, 502, 503, 504))}
+RETRY = {"transport", "provider_error", "envelope", *(f"http_{c}" for c in (401, 402, 403, 408, 429, 500, 502, 503, 504))}
 
 
 def now():
@@ -138,7 +138,7 @@ def _reference(case, role, repeat, attempt):
     return f"{form.VERSION}-{case}-{role}-{repeat}-{attempt}"
 
 
-def _google_room(db, day):
+def _google_room(db, day, observed=0):
     """What production leaves on Google today, after every reserve and the reading list's unused share."""
     used = provider_budget._totals(db, day)
     science, = db.execute("""SELECT COALESCE(SUM(COALESCE(debit,maximum)),0) FROM operational_provider_calls
@@ -147,7 +147,7 @@ def _google_room(db, day):
                           WHERE benchmark=? AND ? BETWEEN day AND ended""", (interest_budget.LANE, str(day))).fetchone()
     # OpenRouter's $3 always belongs to the scientific walk, and the shared key can have used more than that.
     spent, = db.execute("SELECT spent FROM operational_daily_budget WHERE day=?", (str(day),)).fetchone()
-    combined = (sum(map(provider_budget.allowance, LIMIT)) - max(LIMIT["openrouter"], math.ceil(spent * USD))
+    combined = (sum(map(provider_budget.allowance, LIMIT)) - max(LIMIT["openrouter"], math.ceil(max(spent, observed) * USD))
                 - sum(used.values()))
     return min(combined, provider_budget.allowance("google") - used.get("google", 0)) - (
         max(0, interest_budget.SCIENCE - science) + max(0, interest_budget.share(day) - lane) + interest_budget.RECOVERY)
@@ -187,7 +187,7 @@ def open_run(path, plan, *, router_usage=None, reasons=None):
         wanted["adjudicator"] = wanted["adjudicator"][:max(0, ROUTER_PER_DAY - sent)]
         wanted["primary"] = wanted["primary"][:GOOGLE_PER_RUN]
         left = CAP - committed(db)
-        google = min(HOLD["google"], _google_room(db, day), left) if wanted["primary"] else 0
+        google = min(HOLD["google"], _google_room(db, day, router_usage[0] if router_usage else 0), left) if wanted["primary"] else 0
         google = max(0, google)
         router = 0
         if wanted["adjudicator"] and router_usage is not None:

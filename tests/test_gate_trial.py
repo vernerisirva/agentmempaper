@@ -150,6 +150,9 @@ class MoneyTests(TrialCase):
             db.execute("UPDATE operational_daily_budget SET spent=4.0")
             self.assertAlmostEqual(trial._google_room(db, DAY) / USD, -0.1)
         self.assertIsNone(self.open())
+        with closing(sqlite3.connect(self.path)) as db, db:
+            db.execute("UPDATE operational_daily_budget SET spent=2.4")
+        self.assertIsNone(self.open((4.0, None)))   # Other use of the shared key, known only to OpenRouter.
 
     def test_it_never_commits_more_than_the_approved_total(self):
         with closing(sqlite3.connect(self.path)) as db, db:
@@ -331,6 +334,16 @@ class IdentityTests(TrialCase):
         self.assertNotRegex(text, r"arxiv|doi|title|stratum|decision|pass|hold")
         for c in json.loads(text)["cases"]:
             self.assertEqual(set(c), {"case", "receipt", "repeat", "requests"})
+
+    def test_the_order_depends_on_private_receipts_only(self):
+        papers = [dict(receipt=str(i), stratum=s, context_id="same", decision="x", paper=f"{s}{i}")
+                  for s in sample.QUOTA for i in range(40)]
+        drawn = sample.draw(papers)
+        self.assertEqual((len(drawn), sum(p["repeat"] for p in drawn)), (60, 10))
+        self.assertEqual({s: sum(p["stratum"] == s for p in drawn) for s in sample.QUOTA}, {s: n for s, (n, _) in sample.QUOTA.items()})
+        self.assertEqual(sample.draw(papers[::-1]), drawn)
+        other = sample.draw([dict(p, receipt="x" + p["receipt"]) for p in papers])
+        self.assertNotEqual([p["paper"] for p in other], [p["paper"] for p in drawn])
 
     def test_the_public_manifest_cannot_be_matched_with_public_data(self):
         """The site publishes context identifiers with titles, and a paper's text could rebuild its requests."""

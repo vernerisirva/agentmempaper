@@ -68,8 +68,9 @@ def tag(raw, body):
     return hmac.new(sha256(b"gate-trial-key|" + raw.encode()).digest(), body, sha256).hexdigest()
 
 
-def rank(context_id, purpose="draw"):
-    return sha256((SEED + purpose + "|" + context_id).encode()).hexdigest()
+def rank(paper, purpose="draw"):
+    """The random order. It uses the private receipt, because the site's public data could rebuild any other."""
+    return sha256((SEED + purpose + "|" + paper["receipt"]).encode()).hexdigest()
 
 
 def assessments(root, blocked=lambda key: False):
@@ -145,12 +146,12 @@ def frame(root, exposed_csv):
 def draw(papers):
     chosen = []
     for name, (size, repeated) in QUOTA.items():
-        members = sorted((p for p in papers if p["stratum"] == name), key=lambda p: rank(p["context_id"]))
+        members = sorted((p for p in papers if p["stratum"] == name), key=rank)
         if len(members) < size:
             raise ValueError("too few papers in " + name)
         for i, paper in enumerate(members[:size]):
             chosen.append(dict(paper, repeat=i < repeated, frame=len(members)))
-    chosen.sort(key=lambda p: rank(p["context_id"], "order"))
+    chosen.sort(key=lambda p: rank(p, "order"))
     return [dict(p, case=f"G{i:02d}") for i, p in enumerate(chosen, 1)]
 
 

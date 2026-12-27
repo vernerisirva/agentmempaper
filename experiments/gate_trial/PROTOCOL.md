@@ -245,8 +245,10 @@ has arrived.
 Two papers from earlier work were read by both reviewers on 27 December to test the form. All four answers were
 valid at the first try, and the copied numbers matched the papers. Three questions were made clearer because of
 what the answers showed: a benchmark's own published grader is now an answer of its own, a score without a comparison
-is no longer listed as a result, and the scorer question names the result it is about. A second test follows with the
-clearer questions. These papers are not in the sample.
+should no longer be listed as a result, and the scorer question names the result it is about. The same two papers were
+then read again with the clearer questions. All four answers were valid, the grader was recognised, and an unchecked
+side measure no longer held a paper. Neither paper is in the sample. The two tests cost $0.19, which counts
+towards the $8.70.
 
 ## Changes after freezing
 

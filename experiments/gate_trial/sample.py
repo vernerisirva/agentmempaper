@@ -1,7 +1,7 @@
 """Draws the 60 development papers and freezes the exact requests. Run once, before any request.
 
     python -m experiments.gate_trial.sample draw STATE_ROOT PRIVATE_ROSTER EXPOSED_CSV
-    python -m experiments.gate_trial.sample test STATE_ROOT PRIVATE_ROSTER PAPER...
+    python -m experiments.gate_trial.sample test STATE_ROOT PRIVATE_ROSTER T1=PAPER...
 
 "test" writes a manifest with papers that earlier work already used, to check that both providers
 accept the form. Their answers are never part of the results.
@@ -189,9 +189,9 @@ def main(command, root, roster, *rest):
         print(json.dumps(dict(frame=Counter(p["stratum"] for p in papers), exclusions=counts,
                               drawn=Counter(p["stratum"] for p in chosen))))
     elif command == "test":
-        latest = {key: receipt(raw) for _, _, key, _, raw in assessments(root, lambda key: key not in rest)}
-        write(root, [dict(case=f"T{i}", paper=key, repeat=False, receipt=latest[key])
-                     for i, key in enumerate(rest, 1)], roster)
+        papers = dict(reversed(item.split("=", 1)) for item in rest)
+        latest = {key: receipt(raw) for _, _, key, _, raw in assessments(root, lambda key: key not in papers)}
+        write(root, [dict(case=case, paper=key, repeat=False, receipt=latest[key]) for key, case in papers.items()], roster)
     else:
         raise SystemExit("unknown command")
     freeze()

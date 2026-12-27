@@ -4,7 +4,7 @@ import json
 import random
 import unittest
 
-from experiments.gate_trial import analysis, form, rules
+from experiments.gate_trial import analysis, form, power, rules, sample
 from experiments.gate_trial.rules import decide, effect_status, findings
 
 
@@ -145,6 +145,7 @@ class DecisionTests(unittest.TestCase):
     def test_limitations_are_shown_and_do_not_hold(self):
         for a in (answer(reasons=form.LIMITATIONS[:4]), answer([effect()]), answer(consistency="minor_gap"),
                   answer(selection="disclosed"), answer(comparison="credited_to_one_part"), answer(scorer="model", support="confirms"),
+                  answer(scorer="published_grader"),
                   answer([dict(NOISY, stated_as="hedged")]), answer([effect(p_value="0.01"), NOISY]),
                   answer(reuse=dict(signal_reuse="materially_reused", corroboration="present", direction="supports"))):
             with self.subTest(rules.shown(a)):
@@ -201,20 +202,20 @@ class AnalysisTests(unittest.TestCase):
     def test_a_perfect_gate_is_supported_and_a_copy_of_the_present_one_is_not(self):
         truth = lambda i: i % 4 != 0
         good = analysis.analyse(*self.build(truth, truth), draws=400)
-        self.assertEqual(good["recommendation"], "supports_activation")
+        self.assertEqual(good["conclusion"], dict(evidence="better", screen="met", recommendation="supports_activation"))
         self.assertEqual(good["main"]["proposed"]["weighted"], dict(false_acceptance=0, false_rejection=0, j=1))
         self.assertTrue(all(c["met"] for c in good["criteria"].values()))
         self.assertEqual((good["main"]["only_proposed_right"], good["main"]["only_existing_right"]), (25, 0))
         same = analysis.analyse(*self.build(truth, lambda i: i < 40), draws=400)
-        self.assertEqual(same["recommendation"], "do_not_activate")
         self.assertEqual(same["main"]["change_in_j"]["value"], 0)
+        self.assertEqual(same["conclusion"]["screen"], "not_met")
         json.dumps(good)
 
     def test_a_gate_that_only_holds_more_is_not_better(self):
         result = analysis.analyse(*self.build(lambda i: i % 4 != 0, lambda i: False), draws=400)
         self.assertEqual(result["main"]["proposed"]["weighted"]["false_acceptance"], 0)
         self.assertEqual(result["main"]["proposed"]["weighted"]["j"], 0)
-        self.assertEqual(result["recommendation"], "do_not_activate")
+        self.assertNotIn("supports", result["conclusion"]["recommendation"])
 
     def test_weights_undo_the_oversampling(self):
         # Every held paper is right, a quarter of the passes is wrong: 100 of the 160 bad papers in the frame pass.
@@ -229,6 +230,10 @@ class AnalysisTests(unittest.TestCase):
                 answers[f"G{i:02d}", r, "primary"] = None
         result = analysis.analyse(roster, answers, readers, third, draws=100)
         self.assertEqual(result["main"]["papers"], 56)
+        # A hold by the other reviewer does not save an incomplete paper, or only passes could go missing.
+        answers["G05", 0, "primary"], answers["G05", 0, "adjudicator"] = None, answer(consistency="contradicted")
+        self.assertEqual(analysis.analyse(roster, answers, readers, third, draws=50)["main"]["papers"], 55)
+        answers["G05", 0, "primary"] = answers["G05", 0, "adjudicator"] = answer()
         self.assertAlmostEqual(result["missing"], 5 / 140)
         self.assertEqual(result["repeats"]["decision"]["n"], 9)
         self.assertTrue(result["criteria"]["same_decision_in_at_least_eight_of_ten_repeats"]["met"])
@@ -236,7 +241,10 @@ class AnalysisTests(unittest.TestCase):
             answers[f"G{i:02d}", 1, "primary"] = None
         few = analysis.analyse(roster, answers, readers, third, draws=100)["criteria"]
         self.assertEqual(few["same_decision_in_at_least_eight_of_ten_repeats"]["met"], None)
-        self.assertEqual(result["sensitivity"]["a_missing_answer_counts_as_held"]["papers"], 60)
+        bounds = {k: v for k, v in result["sensitivity"].items() if k.startswith("papers_with")}
+        self.assertEqual([v["papers"] for v in bounds.values()], [60] * 4)
+        gain = {k.rsplit("count_")[1]: v["change_in_j"]["value"] for k, v in bounds.items()}
+        self.assertGreater(gain["for_the_new_gate"], gain["against_the_new_gate"])
 
     def test_repeats_are_compared_overall_and_for_each_question(self):
         roster, answers, readers, third = self.build(lambda i: i % 4 != 0, lambda i: i % 4 != 0)
@@ -247,7 +255,34 @@ class AnalysisTests(unittest.TestCase):
         self.assertEqual(result["repeats"]["questions"]["consistency"]["n"], 20)
         self.assertLess(result["repeats"]["questions"]["consistency"]["share"], 1)
         self.assertEqual(result["repeats"]["questions"]["selection"]["share"], 1)
-        self.assertEqual(result["recommendation"], "do_not_activate")
+        self.assertEqual(result["conclusion"]["screen"], "not_met")
+
+    def test_inconclusive_is_not_worse(self):
+        met = {k: dict(met=True) for k in analysis.CRITERIA}
+        missed = dict(met, holds_at_least_half_of_the_passes_both_readers_reject=dict(met=False))
+        unclear = dict(met, frees_no_more_rightly_than_wrongly_held_papers=dict(met=None))
+
+        def said(interval, criteria=met, papers=60):
+            return analysis.conclusion(criteria, dict(papers=papers, change_in_j=dict(interval=interval)))
+        for interval, evidence in (([.05, .5], "better"), ([-.1, .4], "inconclusive"), ([-.2, .1], "inconclusive"),
+                                   ([-.2, .09], "no_meaningful_gain"), ([-.4, -.05], "worse"), (None, "inconclusive")):
+            for criteria in (met, missed, unclear):
+                with self.subTest(interval=interval):
+                    self.assertEqual(said(interval, criteria)["evidence"], evidence)
+        self.assertEqual(said([-.1, .4], missed), dict(evidence="inconclusive", screen="not_met",
+                                                       recommendation="inconclusive_no_change_on_this_evidence"))
+        self.assertEqual(said([.05, .5], missed)["recommendation"], "better_overall_but_a_criterion_is_open")
+        self.assertEqual(said([.05, .5], unclear)["screen"], "cannot_be_judged")
+        self.assertEqual(said([-.4, -.05], papers=analysis.ENOUGH - 1)["evidence"], "inconclusive")
+        self.assertEqual([k for k in ("worse", "better") if "supports" in said([.1, .2] if k == "better" else [-.2, -.1])["recommendation"]], ["better"])
+
+    def test_simulated_trials_rarely_call_a_better_gate_worse(self):
+        row = power.scenario("some weak passes", 0.1, 60, draws=200)
+        self.assertLessEqual(row["worse"], 0.05)
+        self.assertLessEqual(row["truth_above_interval"] + row["truth_below_interval"], 0.2)
+        self.assertAlmostEqual(row["true_change"], 0.1)
+        strata = {s: n for s, (n, _) in sample.QUOTA.items()}
+        self.assertEqual((set(power.FRAME), sum(power.FRAME.values()), sum(strata.values())), (set(strata), 645, 60))
 
     def test_small_statistics_are_right(self):
         self.assertAlmostEqual(analysis.exact_mcnemar(1, 9), 0.021484375)

@@ -19,14 +19,20 @@ from experiments.gate_trial import form, rules, trial
 from paper_scout.provider_budget import USD
 
 GOOD = ("well_supported", "useful_with_limitations")
-BOOTSTRAP, SEED = 10_000, 20261227
+DRAWS, SEED = 10_000, 20261227
+#: Prior weight of each of the four cells of a group (should pass or not, passes or not): one paper in all.
+PRIOR = 0.25
+#: The smallest gain in J that would be worth a change of the production gate.
+MEANINGFUL = 0.10
+#: Below this many papers with every answer, the trial cannot decide anything.
+ENOUGH = 48
 QUESTIONS = (*form.ANSWERS, "reuse", "main_effect", "serious", "overall")
 #: The approved go criteria (first three) and the ones that the protocol adds.
 CRITERIA = {
     "holds_at_least_half_of_the_passes_both_readers_reject": 0.5,
     "holds_at_most_a_tenth_of_the_passes_both_readers_accept": 0.1,
     "frees_no_more_rightly_than_wrongly_held_papers": None,
-    "better_weighted_discrimination": 0.0,
+    "meaningful_gain_in_weighted_discrimination": MEANINGFUL,
     "same_decision_in_at_least_eight_of_ten_repeats": 0.8,
     "at_most_one_in_twenty_answers_missing": 0.05,
 }
@@ -77,9 +83,35 @@ def rates(cases, gate, weights):
     return dict(false_acceptance=fa, false_rejection=fr, j=None if None in (fa, fr) else 1 - fa - fr)
 
 
-def comparison(cases, frame, draws=BOOTSTRAP):
+def uncertainty(strata, frame, draws):
+    """Plausible changes of both rates and of J in the frame, given the papers of each group.
+
+    Every group gets a Dirichlet posterior over its four cells. Unlike resampling, this does not take a cell
+    that is empty in six papers for impossible.
+    """
+    rng, result = random.Random(SEED), dict(false_acceptance=[], false_rejection=[], j=[])
+    cells = [(w, d) for w in (True, False) for d in ("pass", "hold")]
+    groups = [(frame[s], v[0]["existing"], [sum((c["worthy"], c["proposed"]) == cell for c in v) + PRIOR for cell in cells])
+              for s, v in strata.items()]
+    for _ in range(draws):
+        old, new = defaultdict(float), defaultdict(float)
+        for size, existing, weights in groups:
+            shares = [rng.gammavariate(w, 1) for w in weights]
+            for (worthy, decision), x in zip(cells, shares):
+                x *= size / sum(shares)
+                old[worthy, existing] += x
+                new[worthy, decision] += x
+        good, bad = (sum(new[w, d] for d in ("pass", "hold")) for w in (True, False))
+        fa = (new[False, "pass"] - old[False, "pass"]) / bad
+        fr = (new[True, "hold"] - old[True, "hold"]) / good
+        for k, v in zip(result, (fa, fr, -fa - fr)):
+            result[k].append(v)
+    return result
+
+
+def comparison(cases, frame, draws=DRAWS):
     """Both gates on the same papers. Weights undo the deliberate oversampling of some strata."""
-    cases = [c for c in cases if c["proposed"] != "no_decision"]
+    cases = [c for c in cases if c["complete"]]
     strata = defaultdict(list)
     for c in cases:
         strata[c["stratum"]].append(c)
@@ -94,19 +126,13 @@ def comparison(cases, frame, draws=BOOTSTRAP):
             unweighted=rates(cases, gate, plain), weighted=rates(cases, gate, weights),
             false_acceptance_interval=wilson(table[False, "pass"], bad),
             false_rejection_interval=wilson(table[True, "hold"], good))
-    rng, sampled = random.Random(SEED), defaultdict(list)
-    for _ in range(draws):
-        again = [rng.choice(v) for v in strata.values() for _ in v]
-        old, new = rates(again, "existing", weights), rates(again, "proposed", weights)
-        for k in ("false_acceptance", "false_rejection", "j"):
-            if None not in (old[k], new[k]):
-                sampled[k].append(new[k] - old[k])
+    changes = uncertainty(strata, frame, draws)
     for k in ("false_acceptance", "false_rejection", "j"):
         old, new = (result[g]["weighted"][k] for g in ("existing", "proposed"))
-        values = sorted(sampled[k])
+        values = sorted(changes[k])
         result["change_in_" + k] = dict(
             value=None if None in (old, new) else new - old,
-            interval=[values[int(len(values) * q)] for q in (0.025, 0.975)] if len(values) >= draws / 2 else None)
+            interval=[values[int(len(values) * q)] for q in (0.025, 0.975)] if values else None)
     right = lambda c, gate: (c[gate] == "pass") == c["worthy"]
     better = sum(right(c, "proposed") and not right(c, "existing") for c in cases)
     worse = sum(right(c, "existing") and not right(c, "proposed") for c in cases)
@@ -145,29 +171,37 @@ def settle(readers, third):
 def criteria(cases, both, whole, repeats, missing):
     """Each go criterion with its figure and whether it is met. None means that the sample cannot say."""
     held = lambda group: share(sum(c["proposed"] == "hold" for c in group), len(group))
-    passes = [c for c in both if c["existing"] == "pass" and c["proposed"] != "no_decision"]
-    freed = [c for c in cases if c["existing"] == "hold" and c["proposed"] == "pass"]
+    passes = [c for c in both if c["existing"] == "pass" and c["complete"]]
+    freed = [c for c in cases if c["existing"] == "hold" and c["proposed"] == "pass" and c["complete"]]
     wrongly, rightly = sum(c["worthy"] for c in freed), sum(not c["worthy"] for c in freed)
     same = sum(a == b for a, b in repeats)
     values = [held([c for c in passes if not c["worthy"]]), held([c for c in passes if c["worthy"]]),
               [rightly, wrongly], whole["change_in_j"]["value"], [same, len(repeats)], missing]
-    tests = [lambda v: v >= 0.5, lambda v: v <= 0.1, lambda v: v[0] <= v[1], lambda v: v > 0,
+    tests = [lambda v: v >= 0.5, lambda v: v <= 0.1, lambda v: v[0] <= v[1], lambda v: v >= MEANINGFUL,
              # Eight must agree. Too few decisions to tell is not a pass.
              lambda v: True if v[0] >= 8 else False if v[1] - v[0] >= 3 else None, lambda v: v <= 0.05]
     return {name: dict(value=v, met=None if v is None else t(v)) for name, v, t in zip(CRITERIA, values, tests)}
 
 
-def recommendation(met, whole):
-    """The rule fixed in advance. The owner decides about activation, whatever this says."""
-    if any(c["met"] is False for c in met.values()):
-        return "do_not_activate"
+def conclusion(met, whole):
+    """What the trial shows, fixed in advance. The owner decides about activation, whatever this says.
+
+    evidence comes from the interval of the change in J alone, screen from the criteria alone. A gate that misses
+    a criterion is not thereby worse, and an interval that includes zero is not evidence against it.
+    """
     interval = whole["change_in_j"]["interval"]
-    if all(c["met"] for c in met.values()) and interval and interval[0] > 0:
-        return "supports_activation"
-    return "larger_confirmation_first"
+    evidence = ("inconclusive" if whole["papers"] < ENOUGH or not interval else
+                "better" if interval[0] > 0 else "worse" if interval[1] < 0 else
+                "no_meaningful_gain" if interval[1] < MEANINGFUL else "inconclusive")
+    values = [c["met"] for c in met.values()]
+    screen = "not_met" if False in values else "cannot_be_judged" if None in values else "met"
+    recommendation = {"worse": "do_not_activate_it_is_worse", "no_meaningful_gain": "do_not_activate_no_meaningful_gain",
+                      "better": "supports_activation" if screen == "met" else "better_overall_but_a_criterion_is_open"
+                      }.get(evidence, "inconclusive_no_change_on_this_evidence")
+    return dict(evidence=evidence, screen=screen, recommendation=recommendation)
 
 
-def analyse(roster, answers, readers, third, draws=BOOTSTRAP, hosts=None):
+def analyse(roster, answers, readers, third, draws=DRAWS, hosts=None):
     """answers: {(case, repeat, role): answer or None}. readers: {case: [reader, reader]}. third: {case: reader}."""
     frame, cases, reference, hosts = roster["frame"], [], settle(readers, third), hosts or {}
     if set(readers) != {c["case"] for c in roster["cases"]}:
@@ -178,7 +212,7 @@ def analyse(roster, answers, readers, third, draws=BOOTSTRAP, hosts=None):
         opinions = readers[name]
         worthy = [o["category"] in GOOD for o in opinions]
         cases.append(dict(
-            case=name, stratum=paper["stratum"], existing=paper["decision"], proposed=rules.decide(*pair),
+            case=name, stratum=paper["stratum"], complete=None not in pair, existing=paper["decision"], proposed=rules.decide(*pair),
             category=rules.category(*pair), reference=reference[name],
             worthy=reference[name] in GOOD, deepseek_hosts=[hosts.get((name, i)) for i in (0, 1)], readers_agree=worthy[0] == worthy[1],
             readers=[o["category"] for o in opinions],
@@ -219,14 +253,17 @@ def analyse(roster, answers, readers, third, draws=BOOTSTRAP, hosts=None):
             gate_yes=sum(g for g, _ in rows), any_reader_agrees=sum(g and any(r) for g, r in rows),
             both_readers_yes=sum(all(r) for _, r in rows), gate_finds_them=sum(g and all(r) for g, r in rows))
     return dict(
-        cases=cases, main=whole, criteria=met, recommendation=recommendation(met, whole),
+        cases=cases, main=whole, criteria=met, conclusion=conclusion(met, whole),
         sensitivity={
             "only_papers_both_readers_agree_on": comparison(both, frame, draws),
             "only_misleading_papers_should_be_held": comparison(
                 [dict(c, worthy=c["reference"] != "misleading_or_unsupported") for c in cases], frame, draws),
-            "a_missing_answer_counts_as_held": comparison(
-                [dict(c, proposed="hold" if c["proposed"] == "no_decision" else c["proposed"]) for c in cases], frame, draws)},
-        variants={v: comparison([dict(c, proposed=c["variants"][v]) for c in cases], frame, 2000) for v in rules.VARIANTS},
+            **{"papers_with_a_missing_answer_" + how: comparison([dict(c, complete=True, proposed=c["proposed"] if c["complete"] else {
+                "count_as_held": "hold", "count_as_passed": "pass", "count_for_the_new_gate": "pass" if c["worthy"] else "hold",
+                "count_against_the_new_gate": "hold" if c["worthy"] else "pass"}[how]) for c in cases], frame, draws)
+               for how in ("count_as_held", "count_as_passed", "count_for_the_new_gate", "count_against_the_new_gate")}},
+        variants={v: comparison([dict(c, proposed=c["variants"][v], complete=(
+            c["variants"][v] != "no_decision" if v in ("primary_only", "adjudicator_only") else c["complete"])) for c in cases], frame, 2000) for v in rules.VARIANTS},
         categories=[[c["reference"], c["category"]] for c in cases],
         repeats=dict(decision=agreement(outcomes), one_reviewer={k: agreement(v) for k, v in roles.items()},
                      questions={q: agreement(single[q]) for q in QUESTIONS}),

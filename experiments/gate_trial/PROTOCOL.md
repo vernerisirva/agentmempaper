@@ -116,39 +116,114 @@ quoted passages.
 
 - confusion tables, false acceptance and false rejection rates for both gates, as counted and weighted back
   to the frame, because held papers and rare kinds were deliberately drawn more often;
-- the change in the sum of both rates (Youden's J) with a 95 percent interval from 10,000 stratified resamplings, and an
-  exact McNemar test on the papers where only one gate is right;
+- the change in Youden's J, which is one minus both error rates, with a 95 percent interval, and an exact
+  McNemar test on the papers where only one gate is right. The interval comes from 10,000 draws of a Dirichlet
+  posterior for each group with a prior worth one paper, weighted to the frame. Plain resampling was replaced
+  before any sample paper was sent, because simulations showed its upper end to be too low, which could have made
+  an inconclusive result look like evidence against the gate;
 - agreement between the two reviewers, between the two readers and between the first and second reading,
   overall and for each question, with Cohen's kappa;
 - for each finding, how often a reader confirms it and how often it misses what both readers see;
-- the same results for papers on which both readers agree, for holding only misleading papers, and for
-  counting missing answers as held;
+- the same results for papers on which both readers agree, for holding only misleading papers, and for four
+  ways of counting missing answers;
 - the variants named in `rules.py`. They are exploratory. Among them is the simple rule that calls any gain below
   the seed deviation noise.
 
-## Criteria
+## Acceptance criteria
 
-The trial speaks for the proposed gate only if all of these hold:
+The first three were approved with the trial, the others are added here. All six must hold:
 
-1. it holds at least half of the passed papers that both readers would hold;
+1. the proposed gate holds at least half of the passed papers that both readers would hold;
 2. it holds at most a tenth of the passed papers that both readers would pass;
 3. among held papers it frees, those that should be held do not outnumber those that should pass;
-4. the weighted change in J is above zero;
+4. the weighted change in J is at least 0.10;
 5. at least eight of the ten repeated papers get the same decision. Three differences fail it, and anything
    between cannot be judged;
 6. at most one answer in twenty is missing.
 
-If one fails, the recommendation is not to activate. If all hold and the interval of the change in J lies above
-zero, the trial supports activation. If all hold but the interval includes zero, or a criterion cannot be
-judged, the recommendation is a larger confirmation first. The owner decides in every case.
+## Smallest improvement that matters
 
-## What the result can and cannot show
+A gain of 0.10 in J. It means, for example, that of 100 papers that should be held ten more are held, while no
+more good papers are lost. Changing the production gate splits the archive into papers judged by the old and by the
+new rules, and a smaller gain would not be worth that. The value is a judgment, set before any sample paper was sent.
 
-- The criteria are a strict screen for a small sample. In simulations a gate that improves J by about 0.4 still
-  fails it one time in four, and supports activation one time in three. A gate without skill never got support. So a failure
-  means "did not pass this screen", not "is worse".
-- The interval of the change in J is approximate. In simulations it covered the true value in 79 to 91 percent
-  of cases, with nearly all misses on the high side.
+## Expected power
+
+`power.py` simulates whole trials with known error rates and judges them by the frozen rules. The table assumes
+that 30 percent of the present passes and 65 percent of the present holds should be held, that the new gate holds
+6 percent of good papers, that both readers agree on 80 percent, that nine of ten repeats agree and that 2 percent of
+answers are missing (800 trials a row).
+
+| True change in J | Shown to be better | Better and all criteria met | Inconclusive | No meaningful gain | Shown to be worse |
+|---:|---:|---:|---:|---:|---:|
+| 0 | 3% | under 1% | 85% | 9% | 2% |
+| +0.1 | 11% | 2% | 84% | 4% | under 1% |
+| +0.2 | 28% | 9% | 71% | 1% | 0% |
+| +0.3 | 51% | 20% | 49% | under 1% | 0% |
+| +0.4 | 74% | 39% | 26% | 0% | 0% |
+| +0.5 | 91% | 56% | 9% | 0% | 0% |
+
+The standard error of the change is about 0.16. So the trial can reliably show only a large improvement: 80 percent
+power needs a true gain of about 0.45. **An improvement of the smallest meaningful size will most likely end as
+inconclusive.** With fewer or more weak papers among the passes the figures shift, but not this conclusion. The interval
+held the true value in 91 to 98 percent of the trials of every scenario. A gate with a true gain of 0.1 or more was
+called worse in under 1 percent.
+
+## What each outcome means
+
+The conclusion has two separate parts. `evidence` comes only from the interval of the change in J, `screen` only
+from the six criteria.
+
+| Evidence | When | What may be said |
+|---|---|---|
+| better | the whole interval is above 0 | The proposed gate discriminates better. If the screen is met, the trial supports activation. If not, the report names the criterion that is open |
+| inconclusive | the interval includes 0 and reaches 0.10 or more, or fewer than 48 papers have every answer | The trial cannot tell. **This is not evidence that the proposed gate is inferior.** Nothing changes, and the report says what a larger confirmation would need |
+| no meaningful gain | the interval includes 0 but stays below 0.10 | An improvement worth a change is unlikely |
+| worse | the whole interval is below 0 | The proposed gate discriminates worse. Only this counts as evidence of inferiority |
+
+A missed criterion alone never means "worse". It means that the gate as it stands did not pass this screen. The
+report states the estimate, its interval and the evidence label together, and never a missed criterion alone.
+
+Whatever the outcome, the owner decides. No code path activates the proposed gate.
+
+## Missing answers
+
+- A request that fails, or whose answer breaks the format, gets one retry in a later run. After that the answer is missing.
+- The main comparison uses only papers with an answer from both reviewers. A paper that one reviewer holds is left
+  out too when the other's answer is missing. Otherwise only passes could go missing, which would favour holds.
+  The weights are computed from the papers that remain.
+- Four further comparisons show how much missing answers could matter: all such papers held, all passed, all
+  counted for the new gate and all counted against it.
+- Every missing answer is listed with its technical reason. More than one in twenty fails criterion 6, which speaks about
+  reliability, not about judgment.
+- If the money or the days run out, the unsent papers are a random part of the sample. Below 48 complete papers
+  the evidence is inconclusive, whatever the numbers say.
+- A repeat with a missing answer cannot count as agreement.
+- The readers' judgments cost nothing, so a missing one is made up. The analysis refuses to run without all of them.
+
+## Money and days
+
+At most $8.70 in all, counting failed and interrupted requests at their largest possible cost, inside the
+unchanged daily limits (Google $10, OpenRouter $3, OpenAI $0). The technical tests count too. The runner
+holds money before it sends anything, and a hold is never larger than what is left of the $8.70. It uses
+the price of the day (Google's price doubles in the ledger on 31 December) and starts only after the day's scientific
+walk. It leaves production's reserves on Google alone.
+
+The runner may work on more days than production reserves money for. This is intended:
+
+| Days | OpenRouter | Why |
+|---|---|---|
+| 27 December | only what production left | The technical tests and the first Gemini readings, before Google's price rises. Production had finished |
+| 28 December to 3 January | ordinary reviews leave $0.50 of the $3 | The seven approved days, ten DeepSeek papers a day |
+| 4 and 5 January | only what production left | Retries and repeats that are still open. Nothing is reserved |
+
+The days at both ends add time, not money. Every request on any day counts against the same $8.70. Google requests are
+always paid from what production, recovery and the reading list leave free. On all days fresh Tier 1 papers may
+use the whole $3. Papers are sent in one random order. The runner stops for good after 5 January or once every answer
+has arrived.
+
+## What else the result cannot show
+
 - Criteria 1 to 3 and the McNemar test describe this sample, in which held papers and rare kinds are
   overrepresented. Only the weighted rates describe the frame.
 - The reference measures whether claims are supported. The present gate also asks for contribution, positioning
@@ -161,14 +236,13 @@ judged, the recommendation is a larger confirmation first. The owner decides in 
   paired comparison.
 - DeepSeek is served by different hosts, which have differed before. The host of every answer is shown.
 
-## Money and order
+## Technical tests before freezing
 
-At most $8.70 in all, counting failed and interrupted requests at their largest possible cost, inside the
-unchanged daily limits (Google $10, OpenRouter $3, OpenAI $0). The runner holds money before it sends
-anything, uses the price of the day (Google's price doubles in the ledger on 31 December) and starts only
-after the day's scientific walk. It leaves production's reserves on Google alone. For seven days, 28 December
-to 3 January, ordinary reviews leave $0.50 of OpenRouter's $3 to the trial. Fresh Tier 1 papers may still use
-all of it. Papers are sent in one random order, so an early end leaves a random part of the sample.
+Two papers from earlier work were read by both reviewers on 27 December to test the form. All four answers were
+valid at the first try, and the copied numbers matched the papers. Three questions were made clearer because of
+what the answers showed: a benchmark's own published grader is now an answer of its own, a score without a comparison
+is no longer listed as a result, and the scorer question names the result it is about. A second test follows with the
+clearer questions. These papers are not in the sample.
 
 ## Changes after freezing
 

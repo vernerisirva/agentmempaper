@@ -621,7 +621,7 @@ class AcquisitionWalk(unittest.TestCase):
         return type("A", (), {"execution": {"outcome": outcome, "calls": calls},
                               "quality_status": status})()
 
-    def walk(self, nominees, results, budget=None):
+    def walk(self, nominees, results, budget=None, hold=0.0):
         """Run the walk with a scripted result per canonical id."""
         from paper_scout import cli
         from paper_scout.operational_run import OperationalMetrics, TrackSelection
@@ -647,8 +647,35 @@ class AcquisitionWalk(unittest.TestCase):
 
         with patch.object(cli, "PaperStore", fake_store), \
              patch.object(cli, "assess_and_store_candidate", fake_assess):
-            cli._assess_selected(nominees, configs, budget, metrics, summaries)
+            cli._assess_with_hold(nominees, configs, budget, metrics, summaries, hold)
         return metrics, budget, seen, summaries
+
+    def test_a_hold_stops_ordinary_reviews_but_never_a_fresh_tier_one_paper(self):
+        from dataclasses import replace
+        names = [f"p{i}" for i in range(1, 9)]
+        for fresh in ("fresh_core", "core_debt"):
+            nominees = [replace(self.nominee("agent_memory", i, name), **{fresh: name in ("p6", "p8")})
+                        for i, name in enumerate(names, 1)]
+            results = {name: self.fake_assessment("success", gemini=1, openrouter=1, cost=.25) for name in names}
+            def run(hold):
+                return self.walk(nominees, results, RunBudget(max_per_track=9, max_per_run=9, openrouter_ceiling_usd=1.5), hold)
+            with self.subTest(fresh):
+                metrics, budget, seen, summaries = run(.5)
+                self.assertEqual(seen, ["p1", "p2", "p3", "p4", "p6", "p8"])
+                self.assertAlmostEqual(budget.openrouter_spend_usd, 1.5)
+                self.assertEqual((budget.held_usd, budget.openrouter_ceiling_usd), (0, 1.5))
+                self.assertEqual(metrics.papers_walked + metrics.nominees_not_walked, len(names))
+                self.assertEqual([k["canonical_id"] for k in summaries["agent_memory"].skipped_before_model], ["p5", "p7"])
+                self.assertTrue(budget.stopped_reason.startswith("openrouter_"))
+                self.assertEqual(run(0)[2], names[:6])
+
+    def test_a_hold_does_not_reopen_a_walk_that_stopped_for_another_reason(self):
+        from dataclasses import replace
+        nominees = [replace(self.nominee("agent_memory", i, f"p{i}"), core_debt=i == 3) for i in (1, 2, 3)]
+        results = {f"p{i}": self.fake_assessment("success", gemini=1, openrouter=1, cost=None) for i in (1, 2, 3)}
+        metrics, budget, seen, _ = self.walk(nominees, results, RunBudget(max_per_track=9, max_per_run=9), .5)
+        self.assertEqual((seen, budget.stopped_reason), (["p1"], "unknown_model_cost"))
+        self.assertEqual(metrics.papers_walked + metrics.nominees_not_walked, 3)
 
     def test_shared_slots_allow_one_busy_track_to_use_six(self):
         from dataclasses import replace

@@ -1,0 +1,376 @@
+"""The gate trial's money, identity and order, with a scripted provider and a temporary private ledger."""
+from contextlib import closing
+from datetime import UTC, date, datetime, timedelta
+from hashlib import sha256
+import json
+from pathlib import Path
+import sqlite3
+import tempfile
+import unittest
+from unittest.mock import patch
+from urllib.error import HTTPError
+
+import yaml
+
+from experiments.gate_trial import form, sample, trial
+from paper_scout import interest_budget, provider_budget, trial_hold
+from paper_scout.evidence_context import build_evidence_context
+from paper_scout.provider_budget import USD
+from test_paper_scout_scientific_gate import manuscript
+
+ROOT = Path(__file__).parent.parent
+WORKFLOW = ROOT / ".github/workflows/gate-trial.yml"
+DAY = date(2026, 12, 28)
+
+
+def answer(context, **changes):
+    first, second = [f"B{b.sequence:04d}" for b in context.blocks[:2]]
+    calm = lambda value: dict(answer=value, note="", evidence_ids=[first])
+    value = dict(context_id=context.context_id, effects=[], scorer=calm("objective"), support=calm("confirms"),
+                 consistency=dict(calm("agrees"), evidence_ids=[first, second]), selection=calm("no"),
+                 comparison=calm("matched"),
+                 reuse=dict(evaluator="", signal_reuse="not_applicable", corroboration="not_applicable",
+                            direction="not_applicable", note="", evidence_ids=[]),
+                 reasons=[], overall=dict(answer="well_supported", note=""))
+    return value | changes
+
+
+class Provider:
+    """Answers each request from a script and remembers every wire body."""
+
+    def __init__(self, context, script=()):
+        self.context, self.script, self.sent = context, list(script), []
+
+    def __call__(self, provider, body):
+        self.sent.append((provider, body))
+        step = self.script.pop(0) if self.script else "good"
+        if isinstance(step, Exception):
+            raise step
+        payload = json.loads(body)
+        text = step if isinstance(step, str) and step != "good" else json.dumps(answer(self.context))
+        usage = dict(prompt_tokens=3000, completion_tokens=900, total_tokens=3900, cost=0.02)
+        if provider == "google":
+            usage.pop("cost")
+        data = dict(model=payload["model"], provider="Wafer", usage=usage,
+                    choices=[dict(finish_reason="stop", message=dict(content=text))])
+        return json.dumps(data | (step if isinstance(step, dict) else {})).encode()
+
+
+class TrialCase(unittest.TestCase):
+    def setUp(self):
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        self.path = Path(folder.name) / "state.sqlite3"
+        self.context = build_evidence_context('fixture', manuscript()[0])
+        self.coverage = dict(words=1000)
+        requests = {f"{r}-{a}": sha256(sample.wire(form.request(r, self.context, self.coverage, retry=a == 2))).hexdigest()
+                    for r in form.MODELS for a in (1, 2)}
+        self.plan = dict(cases=[dict(case=c, context_id=self.context.context_id, repeat=c == "G01", requests=requests)
+                                for c in ("G01", "G02", "G03")])
+        self.contexts = {c["case"]: (self.context, self.coverage) for c in self.plan["cases"]}
+        with closing(sqlite3.connect(self.path)) as db, db:
+            db.execute("""CREATE TABLE operational_daily_budget(day TEXT PRIMARY KEY, spent REAL NOT NULL DEFAULT 0,
+                owner TEXT, started INTEGER NOT NULL DEFAULT 0, attempts INTEGER NOT NULL DEFAULT 0, candidates TEXT)""")
+            db.execute("CREATE TABLE operational_provider_days(day TEXT PRIMARY KEY, scout_router REAL)")
+            interest_budget._tables(db)
+        self.production(DAY)
+        self.clock(DAY)
+
+    def clock(self, day, hour=9):
+        moment = datetime(day.year, day.month, day.day, hour, tzinfo=UTC)
+        for target, value in (("experiments.gate_trial.trial.now", moment), ("paper_scout.daily_budget.utc_day", day)):
+            patcher = patch(target, lambda value=value: value)
+            patcher.start()
+            self.addCleanup(patcher.stop)
+
+    def production(self, day, router=2.4, google=4.6, interest=4.0):
+        """A finished scientific walk and finished interest scoring."""
+        with closing(sqlite3.connect(self.path)) as db, db:
+            db.execute("INSERT INTO operational_daily_budget VALUES(?,?,NULL,0,90,NULL)", (str(day), router))
+            db.execute("INSERT INTO operational_provider_days VALUES(?,?)", (str(day), router))
+            for kind, usd in ((0, google), (interest_budget.LANE, interest)):
+                db.execute("INSERT INTO operational_provider_calls VALUES(?,?,?,'google','m',?,1,?,?,?,'estimated')",
+                           (f"{day}-{kind}", "p", str(day), int(usd * USD), kind, str(day), int(usd * USD)))
+
+    def rows(self, query, *values):
+        with closing(sqlite3.connect(self.path)) as db:
+            return db.execute(query, values).fetchall()
+
+    def open(self, usage=(0, None)):
+        self.reasons = []
+        return trial.open_run(self.path, self.plan, router_usage=usage, reasons=self.reasons)
+
+    def cycle(self, provider, usage=(0, None)):
+        owner = self.open(usage)
+        self.assertIsNotNone(owner, self.reasons)
+        runner = trial.Runner(self.path, owner, self.plan, provider, pause=0)
+        runner.run(self.contexts)
+        trial.close(self.path, owner)
+        return runner
+
+    def google(self, day=DAY):
+        with closing(sqlite3.connect(self.path)) as db:
+            return provider_budget._totals(db, day).get("google", 0)
+
+    def router(self, day=DAY):
+        return self.rows("SELECT spent FROM operational_daily_budget WHERE day=?", str(day))[0][0]
+
+
+class MoneyTests(TrialCase):
+    def test_the_hold_is_booked_before_any_request_and_the_rest_returns(self):
+        before, router = self.google(), self.router()
+        owner = self.open()
+        google, held = self.rows("SELECT google_hold,openrouter_hold FROM gate_trial_runs_v1")[0]
+        self.assertEqual(self.google() - before, google)
+        self.assertAlmostEqual(self.router() - router, held / USD)
+        self.assertLessEqual(self.router(), 3.0 + 1e-9)
+        trial.Runner(self.path, owner, self.plan, Provider(self.context), pause=0).run(self.contexts)
+        trial.close(self.path, owner)
+        spent = dict(self.rows("SELECT provider,SUM(debit) FROM gate_trial_calls_v1 GROUP BY provider"))
+        self.assertEqual(self.google() - before, spent["google"])
+        self.assertAlmostEqual(self.router() - router, spent["openrouter"] / USD)
+        self.assertAlmostEqual(self.rows("SELECT scout_router FROM operational_provider_days")[0][0], self.router())
+        self.assertEqual(spent["openrouter"], 3 * int(0.02 * USD))
+        with closing(sqlite3.connect(self.path)) as db:
+            self.assertEqual(trial.committed(db), sum(spent.values()))
+
+    def test_the_reserves_of_production_are_left_alone(self):
+        for google, interest, room in ((4.6, 4.0, 0.9), (2.0, 4.0, 1.0), (4.6, 1.0, 0.9), (7.0, 4.0, 0)):
+            with self.subTest(google=google, interest=interest), closing(sqlite3.connect(self.path)) as db:
+                db.execute("DELETE FROM operational_provider_calls")
+                for kind, usd in ((0, google), (interest_budget.LANE, interest)):
+                    db.execute("INSERT INTO operational_provider_calls VALUES(?,'p',?,'google','m',?,1,?,?,?,'estimated')",
+                               (str(kind), str(DAY), int(usd * USD), kind, str(DAY), int(usd * USD)))
+                self.assertAlmostEqual(max(0, trial._google_room(db, DAY)) / USD, room)
+
+    def test_it_never_commits_more_than_the_approved_total(self):
+        with closing(sqlite3.connect(self.path)) as db, db:
+            trial.tables(db)
+            db.execute("INSERT INTO gate_trial_runs_v1 VALUES('old','2026-12-27','2026-12-27T10:00:00+00:00','x','interrupted',?,0,0,0,'[]')",
+                       (trial.CAP - USD // 10,))
+        self.open()
+        self.assertEqual(self.rows("SELECT SUM(google_hold+openrouter_hold) FROM gate_trial_runs_v1"), [(trial.CAP,)])
+        with closing(sqlite3.connect(self.path)) as db, db:
+            db.execute("UPDATE gate_trial_runs_v1 SET closed='x',outcome='interrupted'")
+        self.assertIsNone(self.open())
+        self.assertEqual(self.reasons, ["no_money_left_today"])
+
+    def test_a_request_that_does_not_fit_is_not_sent(self):
+        owner = self.open()
+        with closing(sqlite3.connect(self.path)) as db, db:
+            db.execute("UPDATE gate_trial_runs_v1 SET google_left=1,openrouter_left=1")
+        provider = Provider(self.context)
+        trial.Runner(self.path, owner, self.plan, provider, pause=0).run(self.contexts)
+        self.assertEqual(provider.sent, [])
+
+    def test_an_interrupted_run_counts_its_whole_hold_and_its_requests_as_tried(self):
+        self.open()
+        held = self.rows("SELECT google_hold+openrouter_hold FROM gate_trial_runs_v1")[0][0]
+        self.assertIsNone(self.open())
+        self.assertEqual(self.reasons, ["trial_run_active"])
+        tomorrow = DAY + timedelta(days=1)
+        self.production(tomorrow)
+        self.clock(tomorrow)
+        self.assertIsNotNone(self.open())
+        with closing(sqlite3.connect(self.path)) as db:
+            self.assertGreater(trial.committed(db), held)
+        self.assertEqual({r[0] for r in self.rows("SELECT status FROM gate_trial_calls_v1")}, {"lost"})
+        planned = json.loads(self.rows("SELECT planned FROM gate_trial_runs_v1 WHERE closed IS NULL")[0][0])
+        self.assertEqual({p[3] for p in planned if p[2] == 0}, {2})
+
+    def test_missing_usage_keeps_the_largest_possible_cost(self):
+        self.cycle(Provider(self.context, [dict(usage=None)] * 6))
+        self.assertEqual(self.rows("SELECT COUNT(*) FROM gate_trial_calls_v1 WHERE debit!=maximum"), [(0,)])
+
+    def test_a_bill_above_the_bound_or_from_another_model_stops_that_provider(self):
+        for step in (dict(model="another"), dict(usage=dict(prompt_tokens=9 ** 9, completion_tokens=1, total_tokens=9 ** 9 + 1))):
+            with self.subTest(step):
+                self.setUp()
+                provider = Provider(self.context, [step])
+                runner = self.cycle(provider)
+                self.assertEqual(runner.stopped, dict(google="bill_disputed"))
+                self.assertEqual([p for p, _ in provider.sent].count("google"), 1)
+                self.assertIsNone(self.open())
+                self.assertEqual(self.reasons, ["provider_bill_disputed"])
+
+    def test_deepseek_waits_when_openrouters_own_usage_is_unknown_or_high(self):
+        for usage, held in ((None, 0), ((2.95, None), 0.05), ((0, 0.01), 0.01)):
+            with self.subTest(usage):
+                self.setUp()
+                self.open(usage)
+                self.assertAlmostEqual(self.rows("SELECT openrouter_hold FROM gate_trial_runs_v1")[0][0] / USD, held)
+
+
+class OrderTests(TrialCase):
+    def test_it_waits_for_production(self):
+        cases = {"science_has_not_run_today": "UPDATE operational_daily_budget SET attempts=0",
+                 "science_reservation_open": "UPDATE operational_daily_budget SET owner='x'",
+                 "interest_run_active": "INSERT INTO interest_runs_v1 VALUES('i','2026-12-28','a','2026-12-28T09:30:00+00:00',NULL,NULL)"}
+        for reason, change in cases.items():
+            with self.subTest(reason):
+                self.setUp()
+                with closing(sqlite3.connect(self.path)) as db, db:
+                    db.execute(change)
+                self.assertIsNone(self.open())
+                self.assertEqual(self.reasons, [reason])
+
+    def test_it_only_runs_on_the_approved_days_and_not_near_midnight(self):
+        self.clock(date(2027, 1, 6))
+        self.assertIsNone(self.open())
+        self.assertEqual(self.reasons, ["outside_the_approved_days"])
+        self.clock(DAY, hour=22)
+        self.assertIsNone(self.open())
+        self.assertEqual(self.reasons, ["too_late_today"])
+
+    def test_a_suspended_provider_stops_the_trial(self):
+        with patch("paper_scout.provider_suspension.suspended", lambda p: p == "openrouter"):
+            self.assertIsNone(self.open())
+        self.assertEqual(self.reasons, ["provider_suspended"])
+
+    def test_a_repeat_is_the_same_request_on_a_later_day(self):
+        first = Provider(self.context)
+        self.cycle(first)
+        self.assertEqual(len(first.sent), 6)
+        self.assertIsNone(self.open())
+        self.assertEqual(self.reasons, ["nothing_pending"])
+        tomorrow = DAY + timedelta(days=1)
+        self.production(tomorrow)
+        self.clock(tomorrow)
+        again = Provider(self.context)
+        self.cycle(again)
+        self.assertEqual(len(again.sent), 2)
+        self.assertLessEqual(set(again.sent), set(first.sent))
+        self.assertIsNone(self.open())
+
+    def test_deepseek_reads_at_most_ten_papers_a_day(self):
+        self.plan["cases"] = [dict(self.plan["cases"][1], case=f"G{i:02d}") for i in range(1, 13)]
+        self.contexts = {c["case"]: (self.context, self.coverage) for c in self.plan["cases"]}
+        provider = Provider(self.context)
+        self.cycle(provider)
+        self.assertEqual([p for p, _ in provider.sent].count("openrouter"), 10)
+        self.assertEqual([p for p, _ in provider.sent].count("google"), 12)
+        self.assertIsNone(self.open())
+
+
+class IdentityTests(TrialCase):
+    def test_a_changed_request_is_refused(self):
+        owner = self.open()
+        self.coverage["added"] = 1
+        provider = Provider(self.context)
+        with self.assertRaisesRegex(ValueError, "differs from the frozen"):
+            trial.Runner(self.path, owner, self.plan, provider, pause=0).run(self.contexts)
+        self.assertEqual(provider.sent, [])
+
+    def test_one_retry_and_then_no_more(self):
+        self.plan["cases"] = self.plan["cases"][1:2]
+        provider = Provider(self.context, ["not json", "not json", "not json", "not json"])
+        self.cycle(provider)
+        self.assertEqual([p for p, _ in provider.sent], ["google", "google", "openrouter", "openrouter"])
+        self.assertIn(form.RETRY.split(".")[0], json.loads(provider.sent[1][1])["messages"][0]["content"])
+        self.assertIsNone(self.open())
+        self.assertEqual(self.reasons, ["nothing_pending"])
+
+    def test_a_transport_failure_resends_the_same_bytes(self):
+        self.plan["cases"] = self.plan["cases"][1:2]
+        provider = Provider(self.context, [HTTPError("u", 503, "busy", {}, None)])
+        self.cycle(provider)
+        self.assertEqual(provider.sent[0], provider.sent[1])
+        rows = self.rows("SELECT attempt,status,detail,debit=maximum FROM gate_trial_calls_v1 WHERE provider='google' ORDER BY 1")
+        self.assertEqual(rows[0], (1, "failed", "http_503", 1))
+        self.assertEqual(rows[1][:2], (2, "answered"))
+
+    def test_a_refused_key_stops_that_provider_at_once(self):
+        provider = Provider(self.context, [HTTPError("u", 403, "no", {}, None)])
+        runner = self.cycle(provider)
+        self.assertEqual(runner.stopped, dict(google="provider_unavailable"))
+        self.assertEqual([p for p, _ in provider.sent].count("google"), 1)
+
+    def test_the_frozen_files_have_not_changed(self):
+        plan = trial.manifest()
+        self.assertTrue(plan["cases"])
+        frozen = json.loads((trial.HERE / "FROZEN.json").read_text())["files"]
+        self.assertEqual(set(frozen), {p.name for p in trial.HERE.iterdir() if p.is_file()} - sample.UNFROZEN)
+        with patch.object(trial, "sha256", lambda raw: sha256(raw + b" ")), self.assertRaisesRegex(ValueError, "frozen file"):
+            trial.manifest()
+
+    def test_the_public_manifest_names_no_paper(self):
+        text = (trial.HERE / "manifest.json").read_text()
+        self.assertNotRegex(text, r"arxiv|doi|title|stratum|decision|pass|hold")
+        for c in json.loads(text)["cases"]:
+            self.assertEqual(set(c), {"case", "context_id", "repeat", "requests"})
+
+
+class FormTests(TrialCase):
+    def test_both_reviewers_get_the_same_questions_and_text(self):
+        one, two = (form.request(r, self.context, self.coverage) for r in form.MODELS)
+        self.assertEqual(one["messages"], two["messages"])
+        self.assertEqual(one["response_format"], two["response_format"])
+        self.assertNotRegex(json.dumps(one["messages"][1]), r'\\"(?:decision|promotion|stratum)\\":')
+
+    def test_an_answer_needs_known_passages_where_it_accuses(self):
+        good = answer(self.context)
+        self.assertEqual(form.parse(json.dumps(good), self.context)["consistency"]["evidence_ids"],
+                         [b.sequence for b in self.context.blocks[:2]])
+        one = good["scorer"]["evidence_ids"]
+        effect = dict({n: "" for n in form.NUMBERS}, claim="c", says="difference", stated_as="fact", spread_kind="none",
+                      paired="not_stated", own_numbers="oppose", evidence_ids=[])
+        wrong = {"schema": [dict(extra=1), dict(overall=dict(answer="fine", note=""))],
+                 "identity": [dict(context_id="other")],
+                 "unknown_passage": [dict(scorer=dict(answer="objective", note="", evidence_ids=["B9999"]))],
+                 "missing_passage": [
+                     dict(consistency=dict(answer="contradicted", note="", evidence_ids=one)),
+                     dict(consistency=dict(answer="contradicted", note="", evidence_ids=one * 2)),
+                     dict(selection=dict(answer="denied_or_hidden", note="", evidence_ids=one)),
+                     dict(support=dict(answer="fails_in_part", note="", evidence_ids=[])),
+                     dict(scorer=dict(answer="model", note="", evidence_ids=[])),
+                     dict(reasons=[dict(kind="proof_gap", note="", evidence_ids=[])]),
+                     dict(effects=[effect]),
+                     dict(reuse=dict(good["reuse"], signal_reuse="materially_reused"))]}
+        for code, changes in wrong.items():
+            for change in changes:
+                with self.subTest(change), self.assertRaisesRegex(form.FormError, code):
+                    form.parse(json.dumps(good | change), self.context)
+
+
+class HoldTests(TrialCase):
+    def test_the_hold_lasts_seven_days_or_until_every_answer_arrived(self):
+        self.assertEqual((trial_hold.DAYS[1] - trial_hold.DAYS[0]).days, 6)
+        self.assertEqual(trial_hold.usd(self.path, DAY), trial_hold.USD)
+        self.assertEqual(trial_hold.usd(self.path, date(2026, 12, 27)), 0)
+        self.assertEqual(trial_hold.usd(self.path, date(2027, 1, 4)), 0)
+        self.assertEqual(trial_hold.usd(self.path.with_name("missing"), DAY), 0)
+        self.cycle(Provider(self.context))
+        self.assertEqual(trial_hold.usd(self.path, DAY), trial_hold.USD)
+        with patch.object(trial_hold, "ANSWERS", 3):
+            self.assertEqual(trial_hold.usd(self.path, DAY), 0)
+
+
+class WorkflowTests(unittest.TestCase):
+    def setUp(self):
+        self.flow = yaml.safe_load(WORKFLOW.read_text())
+        self.steps = {s.get("name"): s for s in self.flow["jobs"]["read"]["steps"]}
+
+    def test_it_shares_the_one_state_lock_and_can_write_nothing_public(self):
+        other = yaml.safe_load((WORKFLOW.parent / "interest-history.yml").read_text())
+        self.assertEqual(self.flow["concurrency"], other["concurrency"])
+        self.assertEqual(self.flow["permissions"], dict(contents="read"))
+        self.assertNotRegex(WORKFLOW.read_text(), r"git push|upload-artifact|deploy-pages|OPENAI")
+
+    def test_the_hold_is_saved_before_a_key_can_spend(self):
+        names = list(self.steps)
+        order = ["Restore private state", "Hold money that production left", "Save the hold before any request",
+                 "Ask the frozen questions", "Return the unused money and save every receipt"]
+        self.assertEqual(sorted(order, key=names.index), order)
+        self.assertEqual(self.steps[order[3]]["if"], "steps.checkpoint.outcome == 'success'")
+        self.assertEqual(self.steps[order[4]]["if"], "always() && steps.checkpoint.outcome == 'success'")
+        self.assertEqual([n for n, s in self.steps.items() if "GEMINI_API_KEY" in s.get("env", {})], [order[3]])
+        self.assertLess(trial.LIFETIME, timedelta(minutes=self.flow["jobs"]["read"]["timeout-minutes"] - 10))
+        self.assertIn(str(trial.LAST), WORKFLOW.read_text())
+
+    def test_production_never_imports_the_experiment(self):
+        for path in (ROOT / "paper_scout").rglob("*.py"):
+            self.assertNotRegex(path.read_text(encoding="utf-8"), r"experiments[./]gate_trial(?! ?\))|from experiments", str(path))
+
+
+if __name__ == "__main__":
+    unittest.main()

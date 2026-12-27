@@ -169,6 +169,8 @@ class RunBudget:
     openrouter_ceiling_usd: float = DEFAULT_OPENROUTER_RUN_CEILING_USD
     assessed_per_track: dict[str, int] = field(default_factory=dict)
     openrouter_spend_usd: float = 0.0
+    #: Kept from the current paper for an approved experiment. Fresh Tier 1 papers see zero.
+    held_usd: float = 0.0
     prior_daily_spend_usd: float = 0.0
     prior_daily_attempts: int = 0
     reservation_day: date | None = None
@@ -250,7 +252,7 @@ class RunBudget:
 
     @property
     def remaining_usd(self) -> float:
-        return self.openrouter_ceiling_usd - (self.prior_daily_spend_usd + self.openrouter_spend_usd)
+        return self.openrouter_ceiling_usd - self.held_usd - (self.prior_daily_spend_usd + self.openrouter_spend_usd)
 
     def may_assess(self, track: str) -> tuple[bool, str]:
         """Whether one more paper may be assessed on this track.

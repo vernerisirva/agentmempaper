@@ -4,15 +4,14 @@ The owner approved this second rollout stage on 23 December 2026. It adds no mon
 request comes out of the reading list's own share of the day (``interest_budget.share``),
 after that day's list is finished. A score is written once to ``interest_scores_v1`` and
 never replaced. That table is also the progress: the next run asks for whatever has no score
-yet. No assessment, receipt, queue or library row is changed, and no score made here reaches
-a public page.
+yet. No assessment, receipt, queue or library row is changed, and nothing is published here.
 
 A third population comes last. Keyword discovery stored tens of thousands of papers as
 irrelevant by word patterns alone. ``recover`` shows the topic classifier every one that has
 an abstract, locally and for free, and lists those it admits in ``interest_recovered_v1``.
 They are scored after the library's own papers. Their library rows keep the old decision, so
 they reach neither the public library nor the paid review queue. Only the reading list takes
-from this table, and only papers found in the last two days.
+from this table, and only papers found in the last two days. It uses a score that exists already.
 """
 import argparse
 from contextlib import closing

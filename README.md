@@ -675,8 +675,8 @@ from other sources and 25 of 40 relevant papers of the library. Of 15 that stay 
 fitted fully. `progress` counts them apart, as `recovered` (arXiv) and `recovered_other`, and
 every library paper is asked about before the first of them. Their library rows keep the old
 decision, so they enter neither the public library nor the paid review queue. A paper hidden in
-the last two days goes to the reading list intake instead, like any new library paper, and can
-appear on the public list.
+the last two days also goes to the reading list intake, like any new library paper, and can
+appear on the public list. Whichever comes first scores it, and the other uses that score.
 
 It runs [after the day's list is finished](.github/workflows/interest-history.yml) and
 spends what is left of [that day's share](#interest-feed-share). Each answer is saved at once in

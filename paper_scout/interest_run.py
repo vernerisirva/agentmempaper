@@ -146,15 +146,25 @@ def _due(path, today):
 def _library(root, today):
     """New library papers from any source, and later abstracts for papers that wait for one."""
     since = str(today - timedelta(days=2))
+    with connect(root / STATE_PATHS[0]) as db:   # New papers that the word filter hid (interest_history.recover).
+        there = db.execute("PRAGMA table_info(interest_recovered_v1)").fetchone()
+        hidden = {r[0]: json.loads(r[1]) for r in db.execute(
+            "SELECT library,json_group_object(record,paper) FROM interest_recovered_v1 GROUP BY 1")} if there else {}
     for path in STATE_PATHS[:3]:
         if not (root / path).is_file():
             continue
         with closing(sqlite3.connect((root / path).resolve().as_uri() + "?mode=ro", uri=True)) as db:
             if not db.execute("PRAGMA table_info(papers)").fetchone():
                 continue
-            yield from db.execute("""SELECT canonical_key,arxiv_id,title,abstract,url,published_date FROM papers
-                WHERE (first_seen_at>=? AND relevance_decision IN ('relevant','maybe'))
-                   OR canonical_key IN (SELECT value FROM json_each(?))""", (since, json.dumps(_waiting(root))))
+            names = hidden.get(str(path), {})
+            for key, aid, *rest in db.execute("""SELECT canonical_key,arxiv_id,title,abstract,url,published_date FROM papers
+                WHERE (first_seen_at>=? AND (relevance_decision IN ('relevant','maybe')
+                                             OR canonical_key IN (SELECT value FROM json_each(?))))
+                   OR canonical_key IN (SELECT value FROM json_each(?))""",
+                                              (since, json.dumps(list(names)), json.dumps(_waiting(root)))):
+                # The name it has in that list, so the history and the reading list cannot both score it.
+                name = names.get(key, "")
+                yield key, aid or (name.removeprefix("arxiv:") if name.startswith("arxiv:") else None), *rest
 
 
 def _waiting(root):

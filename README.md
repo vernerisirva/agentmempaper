@@ -658,8 +658,25 @@ end, whether or not it succeeded. The fallback cron is a second try. It spends o
 On 23 December 2026 the owner conditionally approved scoring the older library as well.
 [`interest_history`](paper_scout/interest_history.py) scores papers that the topic filter
 called relevant or doubtful, newest month first, with the same prompt and scales as the
-daily list. Papers the filter rejected, the archived computer vision library, reserved
-papers and papers without an abstract are not sent.
+daily list. The archived computer vision library, reserved papers and papers without an
+abstract are not sent.
+
+**Hidden papers come last.** Keyword discovery stored about 40,000 records as irrelevant by
+word patterns alone. Before each run, `python -m paper_scout.interest_history recover` shows
+the topic classifier all of them that have an abstract. That is local, free and takes seconds.
+It lists what the classifier admits, 7,702 papers on 26 December 2026, in the private table
+`interest_recovered_v1` with the topics, the classifier's score, the old reason and the day.
+As in discovery, a likely paper needs public attention to be admitted. A paper that the
+library holds under another record is not listed. One that only the archived computer vision
+library also holds is.
+
+In a blind sample, 27 of 40 hidden arXiv papers fitted the topics, 16 of 25 hidden records
+from other sources and 25 of 40 relevant papers of the library. Of 15 that stay rejected none
+fitted fully. `progress` counts them apart, as `recovered` (arXiv) and `recovered_other`, and
+every library paper is asked about before the first of them. Their library rows keep the old
+decision, so they enter neither the public library nor the paid review queue. A paper hidden in
+the last two days goes to the reading list intake instead, like any new library paper, and can
+appear on the public list.
 
 It runs [after the day's list is finished](.github/workflows/interest-history.yml) and
 spends what is left of [that day's share](#interest-feed-share). Each answer is saved at once in

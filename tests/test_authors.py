@@ -29,7 +29,9 @@ class SentenceTests(unittest.TestCase):
                               (r"$\widetilde{\mathcal{O}}(\sqrt{K V_T T})$", "Õ(√(K V_T T))"), (r"for $K \in \{2, 4\}$", "for K ∈ {2, 4}"),
                               (r"from 9.9$\to$4.2pp to $\leq$1.5%, a 2$\times$2 grid", "from 9.9→4.2pp to ≤1.5%, a 2×2 grid"),
                               (r"$p\geq\frac{a+b}{c}$", "p≥(a+b)/c"), ("10<sup>-3</sup> of x<sub>i+1</sub>", "10^-3 of x_(i+1)"),
-                              (r"$\theta\in\mathbb{R}^d$ and $O(n\log n)$", "θ∈R^d and O(n log n)"), (r"{B}ayesian \textbf{big \emph{win}}", "Bayesian big win")):
+                              (r"$\theta\in\mathbb{R}^d$ and $O(n\log n)$", "θ∈R^d and O(n log n)"), (r"{B}ayesian \textbf{big \emph{win}}", "Bayesian big win"),
+                              (r"$\sqrt{\log(eT)}\,T^{2}m$ and $\sqrt {n+1}$", "√(log(eT)) T^2 m and √(n+1)"), (r"$1/\frac{a}{b}$", "1/(a/b)"),
+                              (r"10\,000 runs at 2.8\,GMAC, a $2\times$3 grid", "10000 runs at 2.8 GMAC, a 2×3 grid")):
             with self.subTest(source):
                 self.assertEqual(A.readable(source), shown)
 
@@ -68,6 +70,7 @@ class SentenceTests(unittest.TestCase):
         text = "First we say this. Then we say that. " + "More words follow in the middle. " * 30
         self.assertEqual(A.opening(text, 40), "First we say this. Then we say that.")
         self.assertTrue(A.opening("word " * 900))
+        self.assertEqual(A.opening(r"We build \method{X}. It is small. It wins. Then \foo{} comes."), "It is small. It wins.")
 
 
 if __name__ == "__main__":

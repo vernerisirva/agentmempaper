@@ -45,7 +45,7 @@ _WITHIN = re.compile(r"\b(?:this (?:way|manner|setting|regime|gap|effect)|these 
 def _whole(group):
     """A group that lost its braces keeps parentheses where the mathematics needs them: 2^{n-1} is not 2^n-1."""
     group = group.strip()
-    simple = re.fullmatch(r"[-+−]?[^\s+\-−*/=<>,;^_·×≤≥→√|]*", group) or re.fullmatch(r"\([^()]*\)", group)
+    simple = re.fullmatch(r"[-+−]?[^\s+\-−*/=<>,;^_·×≤≥→√|()]*", group) or re.fullmatch(r"\([^()]*\)", group)
     return group if simple else f"({group})"
 
 
@@ -56,7 +56,17 @@ def _apart(match):
 
 def _ratio(match):
     text = f"{_whole(match[1])}/{_whole(match[2])}"
-    return _apart(match) + (f"({text})" if re.match(r"[\w\\(√]", match.string[match.end():]) else text)
+    before, after = match.string[:match.start()], match.string[match.end():]
+    return _apart(match) + (f"({text})" if before.endswith(("/", "^")) or re.match(r"[\w\\(√]", after) else text)
+
+
+def _raised(match):
+    return match[1] + _whole(match[2]) + (" " if match.string[match.end():match.end() + 1].isalnum() else "")
+
+
+def _space(match):
+    """A thin space groups the digits of 10\\,000. Elsewhere it parts words."""
+    return "" if match.string[:match.start()][-1:].isdigit() and match.string[match.end():][:1].isdigit() else " "
 
 
 def _sign(match):
@@ -77,22 +87,23 @@ def readable(text):
     text = re.sub(r"<(?:jats:)?(su[pb])>([^<>]*)</(?:jats:)?\1>",
                   lambda m: ("^" if m[1].lower() == "sup" else "_") + _whole(m[2]), text, flags=re.I)
     text = _TAG.sub(" ", text).replace("\\{", _OPEN).replace("\\}", _CLOSE).replace("\\|", "‖")
-    text = re.sub(r"\\(?:href\{[^{}]*\}|(?:text)?color\{[^{}]*\}|(?:left|right|[bB]igg?[lr]?|displaystyle|textstyle|limits)(?![A-Za-z])|[!,;:] ?)", "", text)
+    text = re.sub(r"\\(?:href\{[^{}]*\}|(?:text)?color\{[^{}]*\}|(?:left|right|[bB]igg?[lr]?|displaystyle|textstyle|limits)(?![A-Za-z])|!)", "", text)
+    text = re.sub(r"\\[,;:]", _space, text)
     before = None
     while before != text:   # from the innermost group outwards
         before = text
-        text = re.sub(r"\\(?!sqrt\[)([A-Za-z]+)(?![A-Za-z{])", _sign, text)
+        text = re.sub(r"\\(?!sqrt\s*[\[{])([A-Za-z]+)(?![A-Za-z{])", _sign, text)
         text = re.sub(r"\\(?:" + _LOOKS + r")\s*\{([^{}]*)\}", r"\1", text)
         text = re.sub(r"\\[dt]?frac\s*\{([^{}]*)\}\s*\{([^{}]*)\}", _ratio, text)
         text = re.sub(r"\\sqrt\s*\{([^{}]*)\}", lambda m: "√" + _whole(m[1]), text)
-        text = re.sub(r"([\^_])\s*\{([^{}]*)\}", lambda m: m[1] + _whole(m[2]), text)
+        text = re.sub(r"([\^_])\s*\{([^{}]*)\}", _raised, text)
         text = re.sub(r"\\((?:wide)?(?:tilde|hat)|bar|overline|dot|vec)(?:\s*\{\s*(\w)\s*\}|(?:\s+|(?=[^\W\x00-\x7f]))(\w)(?![A-Za-z]))", _accent, text)
         text = re.sub(r"\\(?:mathcal|mathbb|mathrm|mathbf|mathsf)\s+(?=\w\b)", "", text)
         if before == text:   # a bare group, as in {B}ayesian. One that a command still needs stays.
             text = re.sub(r"(?<![\\A-Za-z\]}])\{([^{}]*)\}|(?<![A-Za-z])(?<=[A-Za-z])\{([^{}]*)\}", lambda m: m[1] or m[2] or "", text)
     # "$x$" is mathematics and loses its marks. "$3 and $5" and "\\$3" are money and keep them.
     text = re.sub(r"(?<!\\)\$\s*([<>=≤≥~≈±×→+−≪≫·-]+)\s*\$", r"\1", text)
-    text = re.sub(r"(?<!\\)\$(?=\S)([^$]*[^$\s\\])\$(?!\d)", r"\1", text).replace("\\$", "$")
+    text = re.sub(r"(?<!\\)\$(?=\S)([^$]*(?:[^$\s\\]\$(?!\d)|[×·±≈]\$(?=\d)))", lambda m: m[1].replace("$", ""), text).replace("\\$", "$")
     text = re.sub(r"\\([%&_#])", r"\1", text)
     return " ".join(text.replace(_OPEN, "{").replace(_CLOSE, "}").split())
 
@@ -119,12 +130,16 @@ def unreadable(sentence):
     return bool(re.search(r"\\|\$(?!\d)", sentence))
 
 
+def leans_back(sentence):
+    return bool(_BACK.match(sentence) or _WITHIN.search(sentence))
+
+
 def run(found, first, last):
     """Sentences ``first`` to ``last`` (from 1) with the neighbours that carry their subject or take something back."""
     if not 1 <= first <= last <= len(found) or last - first >= RUN:
         raise ValueError(f"first and last must name one to {RUN} neighbouring sentences")
     for _ in range(2):
-        if first > 1 and (_BACK.match(found[first - 1]) or _WITHIN.search(found[first - 1])):
+        if first > 1 and leans_back(found[first - 1]):
             first -= 1
     for _ in range(2):
         if last < len(found) and (_AHEAD.match(found[last]) or _LIMITS.search(found[last])):
@@ -149,7 +164,9 @@ def opening(abstract, limit=520):
     """The authors' first sentences, shown when nothing better may be."""
     text, chosen = readable(abstract), ""
     for sentence in sentences(abstract):
-        if chosen and len(chosen) + len(sentence) > limit:
+        if unreadable(sentence) and not chosen:
+            continue
+        if chosen and (unreadable(sentence) or len(chosen) + len(sentence) > limit):
             break
         chosen = (chosen + " " + sentence).strip()
     return chosen or text

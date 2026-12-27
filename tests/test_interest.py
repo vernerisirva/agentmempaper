@@ -187,10 +187,11 @@ class ExplanationTests(unittest.TestCase):
                             (dict(about="Replay improves success by 12% in one test."), set())):
             with self.subTest(text):
                 self.assertEqual(I.repeated(text, words), found)
-        for text in ("It compares replay vs. plain search on long tasks.", "It uses contrastive learning.", "It is by Li et al. Results differ."):
+        for text in ("It compares replay vs. plain search on long tasks.", "It uses contrastive learning.", "It is by Li et al. Results differ.",
+                     'It is called "memory."', "(It uses two seeds.)"):
             with self.subTest(text):   # short sentences and abbreviations too
                 self.assertIn(("about", text), I.spoken(dict(about=f"Studies agents. {text}")))
-                self.assertEqual(I.repeated(dict(about=f"Studies agents. {text}"), [text]), {"about"})
+                self.assertEqual(I.repeated(dict(about=f"Studies agents. {text} We like it."), [text]), {"about"})
 
     def test_a_rejected_quotation_does_not_return_with_less_around_it(self):
         before = [dict(check="c", problems=["quoted: Only simulated."], text=dict(finding="A wins. B loses.", limit="C is slow."))]
@@ -223,6 +224,8 @@ class ExplanationTests(unittest.TestCase):
         # No check read these sentences alone, so the two before them come along.
         last = I.shown(old | dict(what_quote="limited to English text"), ABSTRACT)["finding"]
         self.assertTrue(last.startswith("We prove a lower bound") and last.endswith("English text."))
+        lean = "We build Tether. It is small. It keeps facts. It has rules. It wins twice. It ends here."
+        self.assertEqual(I.shown(old | dict(what_quote="It wins twice"), lean)["finding"], "We build Tether. It is small. It keeps facts. It has rules. It wins twice.")
         self.assertIsNone(I.shown(old | dict(what_quote="It answers 99% of everything"), ABSTRACT))
         self.assertIsNone(I.shown(old | dict(what_quote=""), ABSTRACT))
         self.assertIsNone(I.shown(None, ABSTRACT))

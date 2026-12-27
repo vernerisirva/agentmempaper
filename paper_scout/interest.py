@@ -488,8 +488,10 @@ def refused(answer, text):
 
 def repeated(text, words):
     """The statements that hold a sentence a check rejected, wherever it stood at the time."""
-    bare = [re.escape(w) for w in (plain(said).strip(" .!?") for said in words) if w]
-    said = re.compile(rf"(?:^|[.!?][\"')]* )(?:{'|'.join(bare)})(?=[.!?]|$)") if bare else None
+    marks = "\"')(]["
+    bare = [re.escape(w) for w in (plain(said).strip(" .!?" + marks) for said in words) if w]
+    marks = f"[{re.escape(marks)}]*"
+    said = re.compile(rf"(?:^|[.!?]{marks} ){marks}(?:{'|'.join(bare)})(?={marks}(?:[.!?]|$))") if bare else None
     return {k for k in STATEMENTS if said and text.get(k) and said.search(plain(text[k]))}
 
 
@@ -530,7 +532,12 @@ def shown(text, abstract):
         first, last = authors.run(found, *place)
     except ValueError:
         return None
-    return dict(finding=" ".join(found[max(1, first - 2) - 1:last]), earlier=True) | {
+    start = max(1, first - 2)
+    for _ in range(2):
+        start -= start > 1 and authors.leans_back(found[start - 1])
+    while any(map(authors.unreadable, found[start - 1:last])):
+        start += 1
+    return dict(finding=" ".join(found[start - 1:last]), earlier=True) | {
         k: text[k] for k in STATEMENTS if text.get(k) and not results(k, text[k])}
 
 

@@ -63,11 +63,11 @@ class TrialCase(unittest.TestCase):
         self.path = Path(folder.name) / "state.sqlite3"
         self.context = build_evidence_context('fixture', manuscript()[0])
         self.coverage = dict(words=1000)
-        requests = {f"{r}-{a}": sha256(sample.wire(form.request(r, self.context, self.coverage, retry=a == 2))).hexdigest()
+        requests = {f"{r}-{a}": sample.tag("raw", sample.wire(form.request(r, self.context, self.coverage, retry=a == 2)))
                     for r in form.MODELS for a in (1, 2)}
-        self.plan = dict(cases=[dict(case=c, context_id=self.context.context_id, repeat=c == "G01", requests=requests)
+        self.plan = dict(cases=[dict(case=c, receipt=c, repeat=c == "G01", requests=requests)
                                 for c in ("G01", "G02", "G03")])
-        self.contexts = {c["case"]: (self.context, self.coverage) for c in self.plan["cases"]}
+        self.contexts = {c["case"]: (self.context, self.coverage, "raw") for c in self.plan["cases"]}
         with closing(sqlite3.connect(self.path)) as db, db:
             db.execute("""CREATE TABLE operational_daily_budget(day TEXT PRIMARY KEY, spent REAL NOT NULL DEFAULT 0,
                 owner TEXT, started INTEGER NOT NULL DEFAULT 0, attempts INTEGER NOT NULL DEFAULT 0, candidates TEXT)""")
@@ -103,7 +103,7 @@ class TrialCase(unittest.TestCase):
     def cycle(self, provider, usage=(0, None)):
         owner = self.open(usage)
         self.assertIsNotNone(owner, self.reasons)
-        runner = trial.Runner(self.path, owner, self.plan, provider, pause=0)
+        runner = trial.Runner(self.path, owner, self.plan, provider)
         runner.run(self.contexts)
         trial.close(self.path, owner)
         return runner
@@ -124,12 +124,14 @@ class MoneyTests(TrialCase):
         self.assertEqual(self.google() - before, google)
         self.assertAlmostEqual(self.router() - router, held / USD)
         self.assertLessEqual(self.router(), 3.0 + 1e-9)
-        trial.Runner(self.path, owner, self.plan, Provider(self.context), pause=0).run(self.contexts)
+        trial.Runner(self.path, owner, self.plan, Provider(self.context)).run(self.contexts)
         trial.close(self.path, owner)
         spent = dict(self.rows("SELECT provider,SUM(debit) FROM gate_trial_calls_v1 GROUP BY provider"))
         self.assertEqual(self.google() - before, spent["google"])
         self.assertAlmostEqual(self.router() - router, spent["openrouter"] / USD)
-        self.assertAlmostEqual(self.rows("SELECT scout_router FROM operational_provider_days")[0][0], self.router())
+        # Production's own figure and its allowance checks see nothing unusual.
+        self.assertEqual(self.rows("SELECT scout_router FROM operational_provider_days"), [(router,)])
+        self.assertEqual(self.rows("SELECT COUNT(*) FROM operational_provider_calls WHERE basis='unsent' AND benchmark=1"), [(0,)])
         self.assertEqual(spent["openrouter"], 3 * int(0.02 * USD))
         with closing(sqlite3.connect(self.path)) as db:
             self.assertEqual(trial.committed(db), sum(spent.values()))
@@ -142,6 +144,12 @@ class MoneyTests(TrialCase):
                     db.execute("INSERT INTO operational_provider_calls VALUES(?,'p',?,'google','m',?,1,?,?,?,'estimated')",
                                (str(kind), str(DAY), int(usd * USD), kind, str(DAY), int(usd * USD)))
                 self.assertAlmostEqual(max(0, trial._google_room(db, DAY)) / USD, room)
+
+    def test_openrouter_use_above_its_limit_counts_against_the_combined_limit(self):
+        with closing(sqlite3.connect(self.path)) as db, db:
+            db.execute("UPDATE operational_daily_budget SET spent=4.0")
+            self.assertAlmostEqual(trial._google_room(db, DAY) / USD, -0.1)
+        self.assertIsNone(self.open())
 
     def test_it_never_commits_more_than_the_approved_total(self):
         with closing(sqlite3.connect(self.path)) as db, db:
@@ -160,7 +168,7 @@ class MoneyTests(TrialCase):
         with closing(sqlite3.connect(self.path)) as db, db:
             db.execute("UPDATE gate_trial_runs_v1 SET google_left=1,openrouter_left=1")
         provider = Provider(self.context)
-        trial.Runner(self.path, owner, self.plan, provider, pause=0).run(self.contexts)
+        trial.Runner(self.path, owner, self.plan, provider).run(self.contexts)
         self.assertEqual(provider.sent, [])
 
     def test_an_interrupted_run_counts_its_whole_hold_and_its_requests_as_tried(self):
@@ -244,7 +252,7 @@ class OrderTests(TrialCase):
 
     def test_deepseek_reads_at_most_ten_papers_a_day(self):
         self.plan["cases"] = [dict(self.plan["cases"][1], case=f"G{i:02d}") for i in range(1, 13)]
-        self.contexts = {c["case"]: (self.context, self.coverage) for c in self.plan["cases"]}
+        self.contexts = {c["case"]: (self.context, self.coverage, "raw") for c in self.plan["cases"]}
         provider = Provider(self.context)
         self.cycle(provider)
         self.assertEqual([p for p, _ in provider.sent].count("openrouter"), 10)
@@ -258,26 +266,51 @@ class IdentityTests(TrialCase):
         self.coverage["added"] = 1
         provider = Provider(self.context)
         with self.assertRaisesRegex(ValueError, "differs from the frozen"):
-            trial.Runner(self.path, owner, self.plan, provider, pause=0).run(self.contexts)
+            trial.Runner(self.path, owner, self.plan, provider).run(self.contexts)
         self.assertEqual(provider.sent, [])
 
-    def test_one_retry_and_then_no_more(self):
+    def test_one_retry_in_a_later_run_and_then_no_more(self):
         self.plan["cases"] = self.plan["cases"][1:2]
-        provider = Provider(self.context, ["not json", "not json", "not json", "not json"])
-        self.cycle(provider)
-        self.assertEqual([p for p, _ in provider.sent], ["google", "google", "openrouter", "openrouter"])
-        self.assertIn(form.RETRY.split(".")[0], json.loads(provider.sent[1][1])["messages"][0]["content"])
+        first, second = (Provider(self.context, ["not json", "not json"]) for _ in range(2))
+        self.cycle(first)
+        self.cycle(second)
+        self.assertEqual([p for p, _ in first.sent + second.sent], ["google", "openrouter"] * 2)
+        self.assertIn(form.RETRY.split(".")[0], json.loads(second.sent[0][1])["messages"][0]["content"])
         self.assertIsNone(self.open())
         self.assertEqual(self.reasons, ["nothing_pending"])
 
-    def test_a_transport_failure_resends_the_same_bytes(self):
+    def test_a_transport_failure_resends_the_same_bytes_and_other_failures_do_not(self):
         self.plan["cases"] = self.plan["cases"][1:2]
-        provider = Provider(self.context, [HTTPError("u", 503, "busy", {}, None)])
-        self.cycle(provider)
-        self.assertEqual(provider.sent[0], provider.sent[1])
-        rows = self.rows("SELECT attempt,status,detail,debit=maximum FROM gate_trial_calls_v1 WHERE provider='google' ORDER BY 1")
-        self.assertEqual(rows[0], (1, "failed", "http_503", 1))
-        self.assertEqual(rows[1][:2], (2, "answered"))
+        first, second = Provider(self.context, [HTTPError("u", 503, "busy", {}, None), HTTPError("u", 400, "bad", {}, None)]), Provider(self.context)
+        self.cycle(first)
+        self.cycle(second)
+        self.assertEqual(second.sent, first.sent[:1])
+        rows = self.rows("SELECT provider,attempt,status,detail,debit=maximum FROM gate_trial_calls_v1 ORDER BY provider,attempt")
+        self.assertEqual([r[:4] for r in rows], [("google", 1, "failed", "http_503"), ("google", 2, "answered", None),
+                                                 ("openrouter", 1, "failed", "http_400")])
+        self.assertEqual([r[4] for r in rows], [1, 0, 1])
+
+    def test_a_lost_run_after_a_failure_never_leads_to_a_third_request(self):
+        self.plan["cases"] = self.plan["cases"][1:2]
+        busy = HTTPError("u", 503, "busy", {}, None)
+        self.cycle(Provider(self.context, [busy, busy]))
+        saved = self.path.read_bytes()
+        owner = self.open()
+        opened = self.path.read_bytes()
+        trial.Runner(self.path, owner, self.plan, Provider(self.context)).run(self.contexts)
+        self.path.write_bytes(opened)   # The second run dies before it can save.
+        self.assertNotEqual(saved, opened)
+        tomorrow = DAY + timedelta(days=1)
+        self.production(tomorrow)
+        self.clock(tomorrow)
+        self.assertIsNone(self.open())
+        self.assertEqual(self.reasons, ["nothing_pending"])
+
+    def test_a_lost_run_plans_no_more_than_it_can_pay(self):
+        self.plan["cases"] = [dict(self.plan["cases"][1], case=f"G{i:02d}") for i in range(1, 61)]
+        self.open()
+        planned = json.loads(self.rows("SELECT planned FROM gate_trial_runs_v1")[0][0])
+        self.assertEqual([p[0] for p in planned].count("primary"), trial.GOOGLE_PER_RUN)
 
     def test_a_refused_key_stops_that_provider_at_once(self):
         provider = Provider(self.context, [HTTPError("u", 403, "no", {}, None)])
@@ -297,7 +330,18 @@ class IdentityTests(TrialCase):
         text = (trial.HERE / "manifest.json").read_text()
         self.assertNotRegex(text, r"arxiv|doi|title|stratum|decision|pass|hold")
         for c in json.loads(text)["cases"]:
-            self.assertEqual(set(c), {"case", "context_id", "repeat", "requests"})
+            self.assertEqual(set(c), {"case", "receipt", "repeat", "requests"})
+
+    def test_the_public_manifest_cannot_be_matched_with_public_data(self):
+        """The site publishes context identifiers with titles, and a paper's text could rebuild its requests."""
+        published = (ROOT / "docs/data/papers.json").read_text(encoding="utf-8")
+        for case in json.loads((trial.HERE / "manifest.json").read_text())["cases"]:
+            self.assertNotIn(case["receipt"], published)
+        body = sample.wire(form.request("primary", self.context, self.coverage))
+        tag = sample.tag("raw", body)
+        self.assertEqual(tag, self.plan["cases"][0]["requests"]["primary-1"])
+        self.assertNotIn(tag, (sha256(body).hexdigest(), sample.tag("other", body)))
+        self.assertNotEqual(sample.receipt("raw"), sha256(b"raw").hexdigest())
 
 
 class FormTests(TrialCase):

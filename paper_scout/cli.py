@@ -718,6 +718,8 @@ def _assess_selected(selected, configs, budget, metrics, summaries=None, *, hold
         if not allowed:
             if reason in RUN_LEVEL_STOP_REASONS:
                 print(f"::warning::Stopping the walk: {reason}")
+                if hold and reason == "openrouter_ceiling_reached":
+                    budget.stopped_reason = budget.stopped_reason or reason   # Reached early, so it must be on record.
                 leave_rest(candidate, reason)
                 return
             consumed[candidate.track] = reason

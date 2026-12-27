@@ -10,7 +10,8 @@ walk. It leaves the scientific reserve, the recovery reserve and the unused shar
 of historical scoring alone.
 
 Identity. Only requests whose bytes match manifest.json can be sent, and only once. One retry is
-allowed, after a broken output format or a failure in transport.
+allowed, after a broken output format or a failure in transport. It always waits for a later run, when
+the first receipt is safely stored, so a lost run can never lead to a third request.
 
 Logs are public, so nothing here prints a paper, an answer or a decision.
 """
@@ -40,14 +41,18 @@ HERE = Path(__file__).parent
 STATE = "data/paper_scout.sqlite3"
 CAP = 870 * USD // 100
 FIRST, LAST = date(2026, 12, 27), date(2027, 1, 5)
-#: DeepSeek requests per UTC day. The owner approved about seven days.
+#: DeepSeek papers per UTC day. The owner approved about seven days.
 ROUTER_PER_DAY = 10
+#: Gemini requests per run. A run that is lost counts its planned requests as tried, so it plans no more than it can pay.
+GOOGLE_PER_RUN = 30
 #: The most that one run may hold. Unused money returns when it closes.
 HOLD = {"google": 5 * USD // 4, "openrouter": 4 * USD // 5}
 LIFETIME = timedelta(minutes=55)
 LATEST_HOUR = 22
+#: One answer may take this long in all, so that a slow response cannot hold the shared lock.
+ANSWER_SECONDS = 240
 STOP_AFTER = 3
-RETRY_HTTP = {408, 429, 500, 502, 503, 504}
+RETRY = {"transport", *(f"http_{c}" for c in (408, 429, 500, 502, 503, 504))}
 
 
 def now():
@@ -91,21 +96,21 @@ def committed(db):
 
 
 def pending(db, plan, role, today):
-    """Answers still wanted from one reviewer, each with its next attempt number and the last failure."""
+    """Answers still wanted from one reviewer, each with its next attempt number."""
     calls = {}
-    for case, repeat, attempt, status, day in db.execute(
-            "SELECT case_id,repeat,attempt,status,day FROM gate_trial_calls_v1 WHERE role=? ORDER BY attempt", (role,)):
-        calls.setdefault((case, repeat), []).append((attempt, status, day))
+    for case, repeat, status, detail, day in db.execute(
+            "SELECT case_id,repeat,status,detail,day FROM gate_trial_calls_v1 WHERE role=? ORDER BY attempt", (role,)):
+        calls.setdefault((case, repeat), []).append((status, detail, day))
     result = []
     for case, repeat in queue(plan):
         done = calls.get((case, repeat), [])
-        if any(s == "answered" for _, s, _ in done) or len(done) >= 2:
+        if len(done) >= 2 or done and not (done[0][0] in ("format_failure", "lost") or done[0][1] in RETRY):
             continue
         first = calls.get((case, 0), [])
         # A repeat is a separate reading on a later day, so it measures what a rerun would change.
         if repeat and not (first and max(d for _, _, d in first) < str(today)):
             continue
-        result.append((case, repeat, len(done) + 1, done[-1][1] if done else None))
+        result.append((case, repeat, len(done) + 1))
     return result
 
 
@@ -140,8 +145,12 @@ def _google_room(db, day):
                              WHERE benchmark=0 AND provider='google' AND day=?""", (str(day),)).fetchone()
     lane, = db.execute("""SELECT COALESCE(SUM(COALESCE(debit,maximum)),0) FROM operational_provider_calls
                           WHERE benchmark=? AND ? BETWEEN day AND ended""", (interest_budget.LANE, str(day))).fetchone()
-    return (provider_budget.allowance("google") - used.get("google", 0) - max(0, interest_budget.SCIENCE - science)
-            - max(0, interest_budget.share(day) - lane) - interest_budget.RECOVERY)
+    # OpenRouter's $3 always belongs to the scientific walk, and the shared key can have used more than that.
+    spent, = db.execute("SELECT spent FROM operational_daily_budget WHERE day=?", (str(day),)).fetchone()
+    combined = (sum(map(provider_budget.allowance, LIMIT)) - max(LIMIT["openrouter"], math.ceil(spent * USD))
+                - sum(used.values()))
+    return min(combined, provider_budget.allowance("google") - used.get("google", 0)) - (
+        max(0, interest_budget.SCIENCE - science) + max(0, interest_budget.share(day) - lane) + interest_budget.RECOVERY)
 
 
 def open_run(path, plan, *, router_usage=None, reasons=None):
@@ -176,6 +185,7 @@ def open_run(path, plan, *, router_usage=None, reasons=None):
         sent, = db.execute("""SELECT COUNT(*) FROM gate_trial_calls_v1 WHERE provider='openrouter' AND day=?
                               AND attempt=1""", (str(day),)).fetchone()
         wanted["adjudicator"] = wanted["adjudicator"][:max(0, ROUTER_PER_DAY - sent)]
+        wanted["primary"] = wanted["primary"][:GOOGLE_PER_RUN]
         left = CAP - committed(db)
         google = min(HOLD["google"], _google_room(db, day), left) if wanted["primary"] else 0
         google = max(0, google)
@@ -189,7 +199,7 @@ def open_run(path, plan, *, router_usage=None, reasons=None):
         if not google and not router:
             return refuse("nothing_pending" if not any(wanted.values()) else "no_money_left_today")
         owner = uuid4().hex
-        planned = [(role, *item[:3]) for role, held in (("primary", google), ("adjudicator", router)) if held
+        planned = [(role, *item) for role, held in (("primary", google), ("adjudicator", router)) if held
                    for item in wanted[role]]
         db.execute("INSERT INTO gate_trial_runs_v1 VALUES(?,?,?,NULL,NULL,?,?,?,?,?)",
                    (owner, str(day), (moment + LIFETIME).isoformat(), google, google, router, router, json.dumps(planned)))
@@ -206,13 +216,18 @@ class _NoRedirect(HTTPRedirectHandler):
         return None
 
 
-def send(provider, body, timeout=180):
+def send(provider, body, timeout=120):
     spec = PROVIDERS[provider]
     key = next(os.environ[n] for n in spec["credential_env"] if os.environ.get(n, "").strip())
     request = Request(spec["base_url"] + "/chat/completions", body,
                       {"Authorization": "Bearer " + key, "Content-Type": "application/json"})
+    until, parts = time.monotonic() + ANSWER_SECONDS, []
     with build_opener(_NoRedirect).open(request, timeout=timeout) as response:
-        return response.read(1 << 21)
+        while part := response.read1(1 << 16):
+            parts.append(part)
+            if time.monotonic() > until or sum(map(len, parts)) > 1 << 21:
+                raise TimeoutError("answer took too long")
+    return b"".join(parts)
 
 
 def bound(provider, payload, day):
@@ -233,8 +248,8 @@ def debit(provider, payload, day, usage, maximum):
 
 
 class Runner:
-    def __init__(self, path, owner, plan, transport=send, pause=20):
-        self.path, self.owner, self.transport, self.pause = path, owner, transport, pause
+    def __init__(self, path, owner, plan, transport=send):
+        self.path, self.owner, self.transport = path, owner, transport
         self.cases = {c["case"]: c for c in plan["cases"]}
         with closing(sqlite3.connect(path)) as db:
             row = db.execute("SELECT day,expires,planned FROM gate_trial_runs_v1 WHERE owner=? AND closed IS NULL",
@@ -288,8 +303,8 @@ class Runner:
                 self._move(db, maximum - paid)
             db.commit()
 
-    def ask(self, item, context, coverage):
-        """Send one frozen request. Returns the status."""
+    def ask(self, item, context, coverage, raw):
+        """Send one frozen request and store its receipt."""
         role, case, repeat, attempt = item
         provider = form.PROVIDER[role]
         with closing(sqlite3.connect(self.path)) as db:
@@ -298,7 +313,7 @@ class Runner:
         fixed = bool(earlier) and earlier[0] == "format_failure"   # Only a broken format changes the wording.
         payload = form.request(role, context, coverage, retry=fixed)
         body = sample.wire(payload)
-        if sha256(body).hexdigest() != self.cases[case]["requests"][f"{role}-{2 if fixed else 1}"]:
+        if sample.tag(raw, body) != self.cases[case]["requests"][f"{role}-{2 if fixed else 1}"]:
             raise ValueError("the request differs from the frozen one")
         maximum, reference = bound(provider, payload, self.day), _reference(case, role, repeat, attempt)
         self._reserve(reference, provider, item, body, maximum)
@@ -337,26 +352,18 @@ class Runner:
         self.failures[provider] = 0 if status != "failed" else self.failures.get(provider, 0) + 1
         if disputed or self.failures[provider] >= STOP_AFTER or detail in ("http_401", "http_402", "http_403"):
             self.stopped[provider] = "bill_disputed" if disputed else "provider_unavailable"
-        return status, detail
 
     def run(self, contexts):
         for role, case, repeat, attempt in self.planned:
             provider = form.PROVIDER[role]
-            while provider not in self.stopped and attempt <= 2:
-                try:
-                    status, detail = self.ask((role, case, repeat, attempt), *contexts[case])
-                except CostCeilingExceeded as exc:
-                    # A shorter paper may still fit into what is left of the hold.
-                    if str(exc) != "hold_used_up":
-                        self.stopped[provider] = str(exc)
-                    break
-                again = status == "format_failure" or detail == "transport" or (
-                    detail or "").startswith("http_") and int(detail[5:]) in RETRY_HTTP
-                if status == "answered" or not again:
-                    break
-                attempt += 1
-                if status == "failed":
-                    time.sleep(self.pause)
+            if provider in self.stopped:
+                continue
+            try:
+                self.ask((role, case, repeat, attempt), *contexts[case])
+            except CostCeilingExceeded as exc:
+                # A shorter paper may still fit into what is left of the hold.
+                if str(exc) != "hold_used_up":
+                    self.stopped[provider] = str(exc)
 
 
 def close(path, owner):
@@ -367,30 +374,27 @@ def close(path, owner):
                                  (owner,)).fetchone()
         db.execute("UPDATE gate_trial_calls_v1 SET debit=maximum,status='lost' WHERE owner=? AND debit IS NULL", (owner,))
         db.execute("UPDATE operational_provider_calls SET basis='reserved' WHERE owner=? AND basis='pending'", (owner,))
-        db.execute("UPDATE operational_provider_calls SET debit=0,basis='unsent' WHERE reference=?",
+        db.execute("UPDATE operational_provider_calls SET debit=0,basis='unsent',benchmark=0 WHERE reference=?",
                    (_hold_reference(owner),))
         used, = db.execute("""SELECT COALESCE(SUM(debit),0) FROM gate_trial_calls_v1 WHERE owner=?
                               AND provider='openrouter'""", (owner,)).fetchone()
         db.execute("UPDATE operational_daily_budget SET spent=spent-? WHERE day=?", ((router - used) / USD, day))
-        db.execute("UPDATE operational_provider_days SET scout_router=scout_router+? WHERE day=?", (used / USD, day))
+        # scout_router stays production's own figure. The site compares it with production's reports.
         db.execute("UPDATE gate_trial_runs_v1 SET closed=?,outcome='complete' WHERE owner=?", (now().isoformat(), owner))
 
 
 def load(root, plan):
-    """Each case's manuscript and coverage, taken from the receipt of its present-gate assessment."""
-    wanted = {c["context_id"]: c["case"] for c in plan["cases"]}
-    found = {}
+    """Each case's manuscript, coverage and receipt. Every other receipt is only hashed, never parsed."""
+    wanted, found = {c["receipt"]: c["case"] for c in plan["cases"]}, {}
     for path in sample.STATES:
         with closing(sqlite3.connect((Path(root) / path).resolve().as_uri() + "?mode=ro", uri=True)) as db:
             if not db.execute("SELECT 1 FROM sqlite_master WHERE name='paper_quality_assessments'").fetchone():
                 continue
-            for row, context_id in db.execute("""SELECT id,json_extract(payload_json,'$.coverage.evidence_context_id')
-                                                 FROM paper_quality_assessments""").fetchall():
-                if context_id in wanted:   # No other assessment is read.
-                    payload = json.loads(db.execute("SELECT payload_json FROM paper_quality_assessments WHERE id=?",
-                                                    (row,)).fetchone()[0])
-                    if "context" in (payload.get("execution") or {}):
-                        found[wanted[context_id]] = (context_from_dict(payload["execution"]["context"]), payload["coverage"])
+            for raw, in db.execute("SELECT payload_json FROM paper_quality_assessments"):
+                case = wanted.get(sample.receipt(raw))
+                if case:
+                    payload = json.loads(raw)
+                    found[case] = context_from_dict(payload["execution"]["context"]), payload["coverage"], raw
     if len(found) != len(wanted):
         raise ValueError("a frozen manuscript is missing from the private state")
     return found

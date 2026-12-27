@@ -4,13 +4,18 @@
     python -m experiments.gate_trial.sample test STATE_ROOT PRIVATE_ROSTER PAPER...
 
 "test" writes a manifest with papers that earlier work already used, to check that both providers
-accept the form. Their answers are never part of the results. manifest.json is public and names no paper: context identifiers and request hashes only. The roster
-with papers, strata and present decisions stays private. Stored outcomes of the 131 protected papers
-are never opened, because their aliases are removed before any assessment is read.
+accept the form. Their answers are never part of the results.
+
+manifest.json is public and must not reveal the sample. The site publishes context identifiers next to
+titles and decisions, and a plain request hash could be recomputed from a paper's text. So a case is
+named by a hash of its complete private receipt, and request hashes are keyed with that receipt. The
+roster with papers, strata and present decisions stays private. Stored outcomes of the 131 protected
+papers are never opened, because their aliases are removed before any assessment is read.
 """
 from collections import Counter
 import csv
 from hashlib import sha256
+import hmac
 import json
 from pathlib import Path
 import re
@@ -53,12 +58,22 @@ def wire(payload):
     return json.dumps(payload).encode()
 
 
+def receipt(raw):
+    """The public name of one stored assessment. Only its private bytes give it."""
+    return sha256(b"gate-trial-receipt|" + raw.encode()).hexdigest()
+
+
+def tag(raw, body):
+    """The public fingerprint of one request, keyed with the paper's private receipt."""
+    return hmac.new(sha256(b"gate-trial-key|" + raw.encode()).digest(), body, sha256).hexdigest()
+
+
 def rank(context_id, purpose="draw"):
     return sha256((SEED + purpose + "|" + context_id).encode()).hexdigest()
 
 
 def assessments(root, blocked=lambda key: False):
-    """(state file, row, canonical id, payload) of every completed assessment of the present gate."""
+    """(state file, row, canonical id, payload, stored text) of every completed assessment of the present gate."""
     for path in STATES:
         db = sqlite3.connect((Path(root) / path).resolve().as_uri() + "?mode=ro", uri=True)
         try:
@@ -67,11 +82,11 @@ def assessments(root, blocked=lambda key: False):
             for row, key in db.execute("SELECT id,canonical_id FROM paper_quality_assessments ORDER BY id").fetchall():
                 if blocked(key):
                     continue
-                payload = json.loads(db.execute("SELECT payload_json FROM paper_quality_assessments WHERE id=?",
-                                                (row,)).fetchone()[0])
+                raw, = db.execute("SELECT payload_json FROM paper_quality_assessments WHERE id=?", (row,)).fetchone()
+                payload = json.loads(raw)
                 if (payload.get("quality_gate_version") == GATE_VERSION
                         and (payload.get("execution") or {}).get("outcome") == "success"):
-                    yield path, row, key, payload
+                    yield path, row, key, payload, raw
         finally:
             db.close()
 
@@ -109,7 +124,7 @@ def frame(root, exposed_csv):
         return bool(reason)
 
     papers = {}
-    for path, row, key, payload in assessments(root, blocked):
+    for path, row, key, payload, raw in assessments(root, blocked):
         if not SINCE <= payload["assessed_at"] < UNTIL:
             counts["outside_period"] += 1
             continue
@@ -119,7 +134,7 @@ def frame(root, exposed_csv):
         with sqlite3.connect((Path(root) / path).resolve().as_uri() + "?mode=ro", uri=True) as db:
             title, abstract = db.execute("SELECT title,abstract FROM papers WHERE canonical_key=?", (key,)).fetchone()
         group = next(iter(sorted({index.get(a, a) for a in identities(key)})))
-        papers[group] = dict(state=path, row=row, paper=key, title=title,   # A later assessment replaces an earlier one.
+        papers[group] = dict(state=path, row=row, paper=key, title=title, receipt=receipt(raw),   # A later assessment replaces an earlier one.
                              context_id=payload["execution"]["context"]["context_id"],
                              run_id=payload["execution"]["run_id"],
                              stratum=stratum(payload, f"{title}. {abstract or ''}"),
@@ -142,10 +157,10 @@ def draw(papers):
 def write(root, chosen, roster, **private):
     """The private roster and the public manifest for these papers."""
     wanted = {p["paper"]: p for p in chosen}
-    for _, row, key, payload in assessments(root, lambda key: key not in wanted):
+    for _, _, key, payload, raw in assessments(root, lambda key: key not in wanted):
         paper = wanted[key]
-        if payload["execution"]["context"]["context_id"] == paper["context_id"]:
-            paper["requests"] = {f"{role}-{attempt}": sha256(wire(body)).hexdigest()
+        if receipt(raw) == paper["receipt"]:
+            paper["requests"] = {f"{role}-{attempt}": tag(raw, wire(body))
                                  for (role, attempt), body in requests(payload).items()}
     text = json.dumps(dict(version=form.VERSION, cases=chosen, **private),
                       indent=1, sort_keys=True, ensure_ascii=False) + "\n"
@@ -153,7 +168,7 @@ def write(root, chosen, roster, **private):
     path.touch(mode=0o600)
     path.write_text(text, encoding="utf-8")
     public = dict(version=form.VERSION, private_roster_sha256=sha256(text.encode()).hexdigest(),
-                  cases=[{k: p[k] for k in ("case", "context_id", "repeat", "requests")} for p in chosen])
+                  cases=[{k: p[k] for k in ("case", "receipt", "repeat", "requests")} for p in chosen])
     (HERE / "manifest.json").write_text(json.dumps(public, indent=1) + "\n", encoding="utf-8")
 
 
@@ -173,9 +188,8 @@ def main(command, root, roster, *rest):
         print(json.dumps(dict(frame=Counter(p["stratum"] for p in papers), exclusions=counts,
                               drawn=Counter(p["stratum"] for p in chosen))))
     elif command == "test":
-        latest = {key: payload for _, _, key, payload in assessments(root, lambda key: key not in rest)}
-        write(root, [dict(case=f"T{i}", paper=key, repeat=False,
-                          context_id=latest[key]["execution"]["context"]["context_id"])
+        latest = {key: receipt(raw) for _, _, key, _, raw in assessments(root, lambda key: key not in rest)}
+        write(root, [dict(case=f"T{i}", paper=key, repeat=False, receipt=latest[key])
                      for i, key in enumerate(rest, 1)], roster)
     else:
         raise SystemExit("unknown command")

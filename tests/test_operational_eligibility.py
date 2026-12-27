@@ -669,6 +669,13 @@ class AcquisitionWalk(unittest.TestCase):
                 self.assertTrue(budget.stopped_reason.startswith("openrouter_"))
                 self.assertEqual(run(0)[2], names[:6])
 
+    def test_a_hold_reached_by_a_fresh_paper_is_still_on_record(self):
+        from dataclasses import replace
+        nominees = [replace(self.nominee("agent_memory", i, f"p{i}"), fresh_core=i == 1) for i in (1, 2)]
+        results = {f"p{i}": self.fake_assessment("success", gemini=1, openrouter=1, cost=1.2) for i in (1, 2)}
+        _, budget, seen, _ = self.walk(nominees, results, RunBudget(max_per_track=9, max_per_run=9, openrouter_ceiling_usd=1.5), .5)
+        self.assertEqual((seen, budget.stopped_reason), (["p1"], "openrouter_ceiling_reached"))
+
     def test_a_hold_does_not_reopen_a_walk_that_stopped_for_another_reason(self):
         from dataclasses import replace
         nominees = [replace(self.nominee("agent_memory", i, f"p{i}"), core_debt=i == 3) for i in (1, 2, 3)]

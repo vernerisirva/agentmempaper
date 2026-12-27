@@ -595,7 +595,8 @@ def _operational_assess(args: argparse.Namespace, parser: argparse.ArgumentParse
             budget.tight_route_probe = daily_budget.tight_route_available
         token = active_run_budget.set(budget)
         try:
-            _assess_selected(selected, configs, budget, metrics, summaries)
+            from paper_scout import trial_hold
+            _assess_with_hold(selected, configs, budget, metrics, summaries, trial_hold.usd(path, day))
             if budget.primary_block and not budget.stopped_reason:
                 budget._stop(budget.primary_block)
         finally:
@@ -611,8 +612,34 @@ def _operational_assess(args: argparse.Namespace, parser: argparse.ArgumentParse
     return finish(0)
 
 
-def _assess_selected(selected, configs, budget, metrics, summaries=None) -> None:
+def _assess_with_hold(selected, configs, budget, metrics, summaries, hold) -> None:
+    """The daily walk, leaving ``hold`` dollars of OpenRouter's limit to an approved experiment.
+
+    Only ordinary reviews leave it. Fresh Tier 1 papers may use the whole limit, also those that are
+    still waiting when the ordinary reviews have used the rest. With no hold this is the ordinary walk.
+    """
+    if not hold:
+        return _assess_selected(selected, configs, budget, metrics, summaries)
+    print(f"::notice::Ordinary reviews leave ${hold:.2f} of the OpenRouter limit to the approved gate trial.")
+    fresh: list = []
+    try:
+        _assess_selected(selected, configs, budget, metrics, summaries, hold=hold, fresh=fresh)
+    finally:
+        budget.held_usd = 0.0
+    if fresh:
+        reason = budget.stopped_reason
+        if reason in {"openrouter_ceiling_reached", "openrouter_projection_exceeds_ceiling"}:
+            budget.stopped_reason = budget.tight_route_status = None
+        _assess_selected(fresh, configs, budget, metrics, summaries)
+        budget.stopped_reason = budget.stopped_reason or reason   # The ordinary reviews did stop for this.
+    return None
+
+
+def _assess_selected(selected, configs, budget, metrics, summaries=None, *, hold=0.0, fresh=None) -> None:
     """Walk the backlog and recent queues within paper and spending limits.
+
+    Ordinary reviews leave ``hold`` dollars unused. When the run stops, fresh Tier 1 papers that were
+    not reached are put into ``fresh``, if it is given, instead of being recorded as not walked.
 
     Selection cannot tell whether a manuscript is retrievable without fetching it, so a
     track nominates several candidates and this walk tries them in order. A candidate
@@ -661,6 +688,17 @@ def _assess_selected(selected, configs, budget, metrics, summaries=None) -> None
         metrics.nominees_not_walked += 1
         record_skip(candidate, outcome)
 
+    def first_priority(candidate) -> bool:
+        return candidate.fresh_core or candidate.core_debt
+
+    def leave_rest(candidate, outcome: str) -> None:
+        for remaining in (candidate, *backlog, *recent):
+            if (fresh is not None and first_priority(remaining)
+                    and attempted_identities.isdisjoint(remaining.identities or (remaining.canonical_id,))):
+                fresh.append(remaining)
+            else:
+                note_not_walked(remaining, outcome)
+
     while backlog or recent:
         # Only paid attempts advance the alternating turn. A free acquisition
         # failure leaves that lane its turn, and either lane can fill idle slots.
@@ -675,12 +713,14 @@ def _assess_selected(selected, configs, budget, metrics, summaries=None) -> None
             # Finished, for the reason recorded when it finished.
             note_not_walked(candidate, consumed[candidate.track])
             continue
+        budget.held_usd = 0.0 if first_priority(candidate) else hold
         allowed, reason = budget.may_assess(candidate.track)
         if not allowed:
             if reason in RUN_LEVEL_STOP_REASONS:
                 print(f"::warning::Stopping the walk: {reason}")
-                for remaining in (candidate, *backlog, *recent):
-                    note_not_walked(remaining, reason)
+                if hold and reason == "openrouter_ceiling_reached":
+                    budget.stopped_reason = budget.stopped_reason or reason   # Reached early, so it must be on record.
+                leave_rest(candidate, reason)
                 return
             consumed[candidate.track] = reason
             note_not_walked(candidate, reason)
@@ -706,11 +746,10 @@ def _assess_selected(selected, configs, budget, metrics, summaries=None) -> None
             budget.reserve(candidate.track)
         except CostCeilingExceeded as exc:
             print(f"::warning::Stopping before {candidate.canonical_id}: {exc}")
-            for remaining in (candidate, *backlog, *recent):
-                # A fixed literal, not the exception text: skipped_before_model is grouped
-                # and compared across runs, so its vocabulary has to be stable. The
-                # specific reason is in the warning above and in budget.stopped_reason.
-                note_not_walked(remaining, "cost_ceiling_exceeded")
+            # A fixed literal, not the exception text: skipped_before_model is grouped
+            # and compared across runs, so its vocabulary has to be stable. The
+            # specific reason is in the warning above and in budget.stopped_reason.
+            leave_rest(candidate, "cost_ceiling_exceeded")
             return
         metrics.papers_walked += 1
         lane_results = metrics.queue_results[candidate.queue]

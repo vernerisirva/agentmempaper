@@ -136,7 +136,8 @@ class DiscoveryTests(FeedCase):
             # A date that keeps failing holds one slot, never the sweep or another missed date.
             db.execute("INSERT INTO arxiv_scan_days VALUES('2027-01-01','2027-01-31',9,0,900,250,NULL,NULL,'http')")
             self.assertEqual(plan_days(db, date(2027, 2, 2), 2, listed | {date(2027, 1, 3)}), [date(2026, 9, 9), date(2027, 1, 2)])
-            self.assertEqual(plan_days(db, date(2027, 2, 1), 2, listed), [date(2026, 9, 9), date(2027, 1, 1)])   # they take turns
+            self.assertEqual(plan_days(db, date(2027, 2, 27), 2, listed)[1], date(2027, 1, 28))   # still waiting, so missed ones go on
+            self.assertEqual(plan_days(db, date(2027, 2, 28), 2, listed), [date(2026, 9, 9), date(2027, 1, 1)])   # four weeks later
             self.assertEqual(plan_days(db, date(2027, 2, 1), 2, listed | {date(2027, 1, 2)}), [date(2026, 9, 9), date(2027, 1, 1)])
 
     def test_recovery_stores_a_missed_date_of_2027(self):

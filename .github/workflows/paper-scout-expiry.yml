@@ -28,11 +28,22 @@ jobs:
         env:
           PAPER_SCOUT_STATE_TOKEN: ${{ secrets.PAPER_SCOUT_STATE_TOKEN }}
         run: |
-          # GitHub names the end date in the headers of any answer. A token without one never ends.
-          printf 'Authorization: Bearer %s' "$PAPER_SCOUT_STATE_TOKEN" \
-            | curl -sS --retry 3 --max-time 30 -o /dev/null -D headers.txt -H @- https://api.github.com/rate_limit
-          ends=$(tr -d '\r' < headers.txt | sed -n 's/^github-authentication-token-expiration: *\([0-9-]*\).*/\1/Ip')
+          # GitHub names the end date in the headers of its answer. A token without one never ends.
+          code=$(printf 'Authorization: Bearer %s' "$PAPER_SCOUT_STATE_TOKEN" \
+            | curl -sS --retry 3 --max-time 30 -o /dev/null -D headers.txt -w '%{http_code}' -H @- https://api.github.com/rate_limit) || true
+          if [ -z "$PAPER_SCOUT_STATE_TOKEN" ] || [ "$code" != 200 ]; then
+            echo "::error::GitHub did not accept the token for the private state (HTTP ${code:-000})."
+            exit 1
+          fi
+          ends=$(tr -d '\r' < headers.txt | sed -n 's/^github-authentication-token-expiration: *\([0-9-]*\).*/\1/Ip' | tail -1)
           rm headers.txt
-          echo "PAPER_SCOUT_STATE_TOKEN_ENDS=$ends" >> "$GITHUB_ENV"
+          if [ -z "$ends" ]; then
+            echo "GitHub names no end date for the token."
+          elif [ "$(date -u -d "$ends" +%s)" -gt "$(date -u -d '31 days' +%s)" ]; then
+            echo "The token has an end date more than 30 days away."
+          else
+            echo "PAPER_SCOUT_STATE_TOKEN_ENDS=$ends" >> "$GITHUB_ENV"
+          fi
       - name: Report what runs out soon
+        if: ${{ !cancelled() }}
         run: python -m paper_scout.expiry --alert

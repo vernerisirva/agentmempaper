@@ -37,21 +37,27 @@ def plan_days(db, today, limit, verified=()):
 
     The daily and weekly listings cover the newest dates, in any year. A date that aged out
     without a verified listing is missed. It must not wait for the sweep to reach January 2026,
-    and the sweep must not wait for it. A manual run of a single date takes the sweep first."""
+    and the sweep must not wait for it. A manual run of a single date
+    alternates between the sweep and failed dates, and takes a missed one when neither is left."""
     if not 1 <= limit <= MAX_DAYS:
         raise ValueError(f"history requires 1 to {MAX_DAYS} days")
     last = today - timedelta(days=settings()["discovery"]["recovery_days"])
-    rows = db.execute("SELECT day,complete FROM arxiv_scan_days ORDER BY checked_at,day").fetchall()
-    attempted = {date.fromisoformat(d) for d, _ in rows}
-    retry = [date.fromisoformat(d) for d, done in rows if not done and date.fromisoformat(d) <= last]
+    rows = db.execute("SELECT day,complete,attempts,checked_at FROM arxiv_scan_days ORDER BY checked_at,day").fetchall()
+    attempted = {date.fromisoformat(d) for d, *_ in rows}
+    due, retry = [], []
+    for day, done, attempts, checked in rows:
+        if not done and (day := date.fromisoformat(day)) <= last:
+            waited = today - date.fromisoformat(checked[:10])
+            (due if waited >= min(7*(attempts-1), 28)*DAY else retry).append(day)
     missing = [last - i*DAY for i in range((last-START).days+1)
                if last-i*DAY not in attempted and last-i*DAY not in verified]
     cursor = min(attempted, default=last+DAY)
     sweep, missed = [d for d in missing if d < cursor], [d for d in missing if d >= cursor]
-    # Missed and failed dates take turns by day, so a long row of one kind cannot starve the other.
-    other = retry + missed if today.toordinal() % 2 else missed + retry
-    if limit == 1 and rows and rows[-1][1] and retry:
-        return retry[:1]
+    # A failed date goes first, then waits up to four weeks between tries. So missed dates cannot
+    # starve it, and a date that always fails cannot starve them.
+    other = due + missed + retry
+    if limit == 1 and rows and rows[-1][1] and due + retry:
+        return (due + retry)[:1]
     return (sweep[:1] + other[:1] + sweep[1:] + other[1:])[:limit]
 
 

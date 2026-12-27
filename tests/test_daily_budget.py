@@ -205,9 +205,6 @@ class DailyAssessmentBudgetTests(unittest.TestCase):
         receipt = {"execution": {"outcome": "not_assessed", "budget_stop": "daily_reservation_expired",
                                  "calls": [{"status": "success"}]}}
         self.assertEqual(retry_state("paper", [receipt] * 3).attempts, 0)
-        for reason in ("google_projection_exceeds_ceiling", "google_price_unavailable"):   # an expired price, or a spent day
-            receipt["execution"]["budget_stop"] = reason
-            self.assertEqual(retry_state("paper", [receipt] * 3).attempts, 0)
         receipt["execution"]["budget_stop"] = "request_price_exceeds_daily_ceiling"
         self.assertFalse(retry_state("paper", [receipt] * 3).eligible)
         receipt["execution"]["budget_stop"] = "request_price_exceeds_remaining_budget"

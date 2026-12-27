@@ -155,6 +155,11 @@ class CitationCollectionTests(unittest.TestCase):
         board = self.board(datetime(2027, 1, 1, 9, tzinfo=UTC))
         self.assertEqual(board["current_year"], 2027)
         self.assertEqual(board["views"]["2026"]["kind"], "frozen")
+        with tempfile.TemporaryDirectory() as root:
+            write_citation_pages(Path(root), board, navigation(""))
+            for name in ("most-cited.html", "most-cited-cited-this-year.html"):
+                self.assertIn('no paper qualifies yet. <a href="most-cited-2026.html">See the ranking for 2026.</a>',
+                              (Path(root) / name).read_text())
         newer = [dict(w, cited_by_count=w["cited_by_count"] * 2) for w in self.works]
         report = collect(self.path, newer, datetime(2027, 1, 3, 6, tzinfo=UTC))
         self.assertEqual(report["frozen_years"], [2026])

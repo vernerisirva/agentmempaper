@@ -1,5 +1,7 @@
+from datetime import date
 import json
 import unittest
+from unittest.mock import patch
 
 from paper_scout.fetchers.arxiv import ArxivFetcher, parse_arxiv_feed
 from paper_scout.fetchers.openalex import OpenAlexFetcher, parse_openalex_works
@@ -30,6 +32,12 @@ class RoutingHttp:
 
 
 class PaperScoutFetchersTest(unittest.TestCase):
+    def setUp(self):
+        # The daily run executes these tests. Fixture papers must not age out of a search window.
+        for source in ("arxiv", "openalex", "semantic_scholar"):
+            today = self.enterContext(patch(f"paper_scout.fetchers.{source}.date", wraps=date))
+            today.today.return_value = date(2026, 12, 1)
+
     def test_parses_arxiv_feed(self):
         xml = """<?xml version="1.0" encoding="UTF-8"?>
         <feed xmlns="http://www.w3.org/2005/Atom">

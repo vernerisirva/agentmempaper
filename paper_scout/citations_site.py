@@ -120,6 +120,9 @@ def write_citation_pages(root, board, nav):
         options = "".join(f'<option value="{escape(t, quote=True)}">{escape(t)}</option>' for t in [*settings()["topics"], BROADER])
         sorts = "".join(f'<option value="{s}">{escape(LABELS[s])}</option>' for s in view["sorts"])
         rows = "".join(paper_html(p, year, kind) for p in view["papers"]) or "<li>No papers qualify yet.</li>"
+        if not view["papers"] and str(year - 1) in views and key in (str(year), "cited-this-year"):
+            rows = (f'<li>The {year} ranking has just begun, and no paper qualifies yet. '
+                    f'<a href="{page_name(str(year - 1), year)}">See the ranking for {year - 1}.</a></li>')
         html = template.substitute(nav=nav, tabs=tabs, selector=selector, label=escape(view["label"]), eligible=f'{view["eligible"]:,}',
                                    options=options, sorts=sorts, default_sort=view["sorts"][0], rows=rows, notice=notice,
                                    coverage=coverage_html(board, view), display=view.get("display", 50), as_of=board.get("as_of_utc") or "no reading yet",

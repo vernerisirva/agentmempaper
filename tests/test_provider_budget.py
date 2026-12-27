@@ -9,7 +9,7 @@ from unittest.mock import patch
 from paper_scout import daily_budget as daily, provider_suspension
 from paper_scout.http import HttpClient
 from paper_scout.operational_preflight import CostCeilingExceeded, RunBudget
-from paper_scout.provider_budget import ProviderLedger, MINI, NANO, LIMIT, USD, prices, bound, charge
+from paper_scout.provider_budget import EXPIRES, ProviderLedger, MINI, NANO, LIMIT, USD, prices, bound, charge
 
 
 DAY = date(2026, 12, 21)
@@ -46,7 +46,8 @@ class DirectBudgetTests(unittest.TestCase):
         self.assertEqual(prices("openai", MINI, DAY), (750, 4500))
         self.assertEqual(prices("openai", NANO, DAY), (200, 1250))
         for provider, model, day in (("google", MINI, DAY), ("openai", "latest", DAY),
-                                    ("google", GEMINI, date(2027, 2, 1))):
+                                    ("google", GEMINI, date(2026, 12, 18)), ("google", GEMINI, EXPIRES["google"] + timedelta(days=1)),
+                                    ("openai", MINI, date(2027, 2, 1)), ("openrouter", GEMINI, DAY)):
             with self.assertRaises(CostCeilingExceeded):
                 prices(provider, model, day)
         for option in (dict(tools=[]),dict(max_tokens=True),dict(max_tokens=4097),dict(messages=[])):

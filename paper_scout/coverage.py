@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 from calendar import month_name, monthrange
-from collections import Counter
+from collections import Counter, defaultdict
 from contextlib import closing
 from datetime import date, timedelta
 from html import escape
@@ -13,11 +13,11 @@ import sqlite3
 from statistics import mean, stdev
 from string import Template
 
+from paper_scout.history import START
 from paper_scout.coverage_operations import COMPLETED, latency, operations, render_latency, render_operations
 from paper_scout.workload import experimental
-from paper_scout import deadlines, workflow_history
+from paper_scout import deadlines, expiry, workflow_history
 
-YEAR = 2026
 DAY = timedelta(days=1)
 WINDOW = 14
 
@@ -56,7 +56,7 @@ def observed_days(reports):
                 submitted = date.fromisoformat(key)
             except (TypeError, ValueError):
                 continue
-            if submitted.year != YEAR or key > flow["as_of_utc"][:10]:
+            if submitted < START or key > flow["as_of_utc"][:10]:
                 continue
             n = count(query.get("retrieved_unique"))
             eligible = count(query.get("relevant_unique"))
@@ -93,11 +93,12 @@ def read_private(path, observations):
 
 
 def calendar(observations, today):
+    """Every month from the start of the recovery to the current one."""
     months = []
-    for month in range(1,13):
-        days = []
-        for number in range(1, monthrange(YEAR,month)[1]+1):
-            d = date(YEAR,month,number)
+    for index in range(START.year*12, today.year*12 + today.month):
+        year, month, days = index//12, index%12 + 1, []
+        for number in range(1, monthrange(year,month)[1]+1):
+            d = date(year,month,number)
             obs = observations.get(d.isoformat()) if d <= today else None
             if obs:
                 state = "scanned" if obs["complete"] else "incomplete"
@@ -110,7 +111,7 @@ def calendar(observations, today):
         for source, keys in ((ok, ("retrieved","eligible")), (recovery, ("added","known"))):
             for key in keys:
                 totals[key] = sum(d[key] for d in source) if source else None
-        months.append(dict(month=month, days=days, recovery_days=len(recovery), **totals))
+        months.append(dict(year=year, month=month, days=days, recovery_days=len(recovery), **totals))
     return months
 
 
@@ -180,7 +181,7 @@ def measure(entries, path, today, reports, queue_available, metrics_folder=None,
     queue = statuses["queued"] if available else None
     eta, reason = estimate(history, today, queue)
     completed = (entry for entry in entries if entry["status_key"] in COMPLETED)
-    return dict(as_of_utc=today.isoformat(), year=YEAR, months=calendar(observations,today),
+    return dict(as_of_utc=today.isoformat(), months=calendar(observations,today), notices=expiry.notices(today),
                 operations=operations(history, today, completed, metrics_folder),
                 latency=latency(entries, today, available, snapshot),
                 daily=history, revisions=revision, papers=len(entries), promoted=statuses["screened"],
@@ -196,9 +197,9 @@ def number(n):
 
 def render(data, navigation):
     months = data["months"]
-    grids, rows = [], []
+    grids, rows = defaultdict(list), defaultdict(list)
     for m in months:
-        label = month_name[m["month"]]
+        label, year = month_name[m["month"]], m["year"]
         cells = []
         for d in m["days"]:
             caption = f'{d["day"]} · {d["state"]}'
@@ -209,10 +210,12 @@ def render(data, navigation):
                     if d["added"] is not None:
                         caption += f' · {d["added"]} new · {d["known"]} known'
             cells.append(f'<button class="{d["state"]}" aria-label="{escape(caption)}" title="{escape(caption)}">{int(d["day"][-2:])}</button>')
-        grids.append(f'<div class="month"><b>{label[:3]}</b>{"".join(cells)}</div>')
+        grids[year].append(f'<div class="month"><b>{label[:3]}</b>{"".join(cells)}</div>')
         values = "".join(f"<td>{number(m[k])}</td>" for k in (
             "scanned","incomplete","unscanned","retrieved","eligible","recovery_days","added","known"))
-        rows.append(f'<tr><th scope="row">{label}</th>{values}</tr>')
+        rows[year].append(f'<tr><th scope="row">{label} {year}</th>{values}</tr>')
+    years = sorted(rows, reverse=True)  # The current year comes first.
+    grid = "".join(f'<details open><summary>{y}</summary>{"".join(grids[y])}</details>' for y in years)
     daily_rows = []
     recent = data["daily"][-30:]
     peak = max([1] + [r[k] or 0 for r in recent for k in ("arrivals", "completed")])
@@ -243,10 +246,12 @@ def render(data, navigation):
     eta = "No estimate" if data["clearance_days"] is None else f'About {data["clearance_days"]:,} days'
     template = Template((Path(__file__).parent/"templates/coverage.html").read_text())
     from paper_scout.radar_metrics import render_radar
-    return template.substitute(navigation=navigation, asof=data["as_of_utc"], grids="".join(grids),
+    return template.substitute(navigation=navigation, asof=data["as_of_utc"], grids=grid,
+        notices=expiry.render(data["notices"]),
         workflow_history=workflow_history.render(data.get("workflow_history")),
         radar=deadlines.render(data) + render_radar(data.get("radar")),
-        rows="".join(rows), daily="".join(daily_rows) or '<tr><td colspan="8">No daily reports available</td></tr>',
+        rows="".join(row for y in years for row in rows[y]),
+        daily="".join(daily_rows) or '<tr><td colspan="8">No daily reports available</td></tr>',
         **render_operations(data["operations"]), **render_latency(data["latency"]),
         update=escape(update), eta=eta, reason=escape(data["estimate_note"]), **metrics, **totals)
 

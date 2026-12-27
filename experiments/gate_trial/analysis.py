@@ -24,8 +24,8 @@ DRAWS, SEED = 10_000, 20261227
 PRIOR = 0.25
 #: The smallest gain in J that would be worth a change of the production gate.
 MEANINGFUL = 0.10
-#: Below this many papers with every answer, the trial cannot decide anything.
-ENOUGH = 48
+#: Below this many papers with every answer, or below this share of any group, the trial cannot decide anything.
+ENOUGH, ENOUGH_OF_A_GROUP = 48, 0.5
 QUESTIONS = (*form.ANSWERS, "reuse", "main_effect", "serious", "overall")
 #: The approved go criteria (first three) and the ones that the protocol adds.
 CRITERIA = {
@@ -111,7 +111,10 @@ def uncertainty(strata, frame, draws):
 
 def comparison(cases, frame, draws=DRAWS):
     """Both gates on the same papers. Weights undo the deliberate oversampling of some strata."""
+    drawn = Counter(c["stratum"] for c in cases)
     cases = [c for c in cases if c["complete"]]
+    left = Counter(c["stratum"] for c in cases)
+    enough = len(cases) >= ENOUGH and all(left[s] >= ENOUGH_OF_A_GROUP * n for s, n in drawn.items()) and set(drawn) == set(frame)
     strata = defaultdict(list)
     for c in cases:
         strata[c["stratum"]].append(c)
@@ -126,7 +129,7 @@ def comparison(cases, frame, draws=DRAWS):
             unweighted=rates(cases, gate, plain), weighted=rates(cases, gate, weights),
             false_acceptance_interval=wilson(table[False, "pass"], bad),
             false_rejection_interval=wilson(table[True, "hold"], good))
-    changes = uncertainty(strata, frame, draws)
+    changes = uncertainty(strata, frame, draws if strata else 0)
     for k in ("false_acceptance", "false_rejection", "j"):
         old, new = (result[g]["weighted"][k] for g in ("existing", "proposed"))
         values = sorted(changes[k])
@@ -136,7 +139,7 @@ def comparison(cases, frame, draws=DRAWS):
     right = lambda c, gate: (c[gate] == "pass") == c["worthy"]
     better = sum(right(c, "proposed") and not right(c, "existing") for c in cases)
     worse = sum(right(c, "existing") and not right(c, "proposed") for c in cases)
-    return result | dict(papers=len(cases), only_proposed_right=better, only_existing_right=worse,
+    return result | dict(papers=len(cases), enough=enough, papers_by_group={s: [left[s], n] for s, n in drawn.items()}, only_proposed_right=better, only_existing_right=worse,
                          mcnemar_p=exact_mcnemar(better, worse))
 
 
@@ -190,14 +193,14 @@ def conclusion(met, whole):
     a criterion is not thereby worse, and an interval that includes zero is not evidence against it.
     """
     interval = whole["change_in_j"]["interval"]
-    evidence = ("inconclusive" if whole["papers"] < ENOUGH or not interval else
+    evidence = ("inconclusive" if not whole["enough"] or not interval else
                 "better" if interval[0] > 0 else "worse" if interval[1] < 0 else
                 "no_meaningful_gain" if interval[1] < MEANINGFUL else "inconclusive")
     values = [c["met"] for c in met.values()]
     screen = "not_met" if False in values else "cannot_be_judged" if None in values else "met"
     recommendation = {"worse": "do_not_activate_it_is_worse", "no_meaningful_gain": "do_not_activate_no_meaningful_gain",
-                      "better": "supports_activation" if screen == "met" else "better_overall_but_a_criterion_is_open"
-                      }.get(evidence, "inconclusive_no_change_on_this_evidence")
+                      "better": {"met": "supports_activation", "not_met": "better_overall_but_a_criterion_is_not_met",
+                                 "cannot_be_judged": "better_overall_but_a_criterion_is_open"}[screen]}.get(evidence, "inconclusive_no_change_on_this_evidence")
     return dict(evidence=evidence, screen=screen, recommendation=recommendation)
 
 
@@ -230,9 +233,8 @@ def analyse(roster, answers, readers, third, draws=DRAWS, hosts=None):
     outcomes, single, roles = [], defaultdict(list), defaultdict(list)
     for name in repeated:
         runs = [[answers.get((name, i, role)) for role in form.MODELS] for i in (0, 1)]
-        decided = [rules.decide(*r) for r in runs]
-        if "no_decision" not in decided:
-            outcomes.append(tuple(decided))
+        if None not in runs[0] + runs[1]:   # A hold with a missing answer is not a repeated decision.
+            outcomes.append(tuple(rules.decide(*r) for r in runs))
         for j, role in enumerate(form.MODELS):
             if runs[0][j] and runs[1][j]:
                 one, two = view(runs[0][j]), view(runs[1][j])

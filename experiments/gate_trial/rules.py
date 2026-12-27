@@ -50,10 +50,10 @@ def number(text):
 
 
 def ends(text):
-    """Both ends of a printed interval or range, lower end first, or None."""
-    plain = _plain(text)
+    """Both ends of a printed interval or range, lower end first, or None. Words and signs around it are ignored."""
+    plain = re.sub(r"\(?\d+\s*%\s*(?:ci|confidence interval)\)?|\bci\b|[\u2020\u2021*:=]", " ", _plain(text))
     for t in (plain, _thousands(plain)):
-        found = re.fullmatch(rf"[\s\[(]*({_NUM})\s*%?\s*(?:,|;|to|\.\.+|\u2013|\u2014|-)\s*([\u2013]?{_NUM})\s*%?[\s\])]*", t)
+        found = re.fullmatch(rf"[\s\[(]*({_NUM})\s*[%kmb]?\s*(?:,|;|to|and|\.\.+|\u2013|\u2014|-)\s*([\u2013]?{_NUM})\s*[%kmb]?[\s\])]*", t)
         if found:
             pair = float(found[1]), float(found[2].replace("\u2013", "-"))
             return min(pair), max(pair)
@@ -101,7 +101,8 @@ def _deviation(text, kind, repeats):
     if pair:
         value = (pair[1] - pair[0]) / 2 if kind == "ci95" else None
     else:
-        value = number(plain.rpartition("\u00b1")[2])   # The number behind a plus-minus sign, if there is one.
+        behind = plain.rpartition("\u00b1")[2]   # The part behind a plus-minus sign, if there is one.
+        value = number(behind) if len(re.findall(_NUM, _thousands(behind))) == 1 else None
     if value is None or value < 0:
         return None
     return value * {"sd": 1, "unnamed": 1, "se": math.sqrt(repeats), "ci95": math.sqrt(repeats) / t95(repeats - 1)}[kind]

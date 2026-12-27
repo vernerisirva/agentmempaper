@@ -152,7 +152,9 @@ new rules, and a smaller gain would not be worth that. The value is a judgment, 
 `power.py` simulates whole trials with known error rates and judges them by the frozen rules. The table assumes
 that 30 percent of the present passes and 65 percent of the present holds should be held, that the new gate holds
 6 percent of good papers, that both readers agree on 80 percent, that nine of ten repeats agree and that 2 percent of
-answers are missing (800 trials a row).
+answers are missing (800 trials a row). It also assumes that the two gates err independently on papers of the same
+quality, and it takes the readers' judgment as the truth. "True change" therefore means the change that these
+readers would find in the whole frame. They make errors too, so the real power is probably lower.
 
 | True change in J | Shown to be better | Better and all criteria met | Inconclusive | No meaningful gain | Shown to be worse |
 |---:|---:|---:|---:|---:|---:|
@@ -163,11 +165,12 @@ answers are missing (800 trials a row).
 | +0.4 | 74% | 39% | 26% | 0% | 0% |
 | +0.5 | 91% | 56% | 9% | 0% | 0% |
 
-The standard error of the change is about 0.16. So the trial can reliably show only a large improvement: 80 percent
-power needs a true gain of about 0.45. **An improvement of the smallest meaningful size will most likely end as
-inconclusive.** With fewer or more weak papers among the passes the figures shift, but not this conclusion. The interval
+The standard error of the change is about 0.16 here. It is about 0.14 if 45 percent of the passes are weak, and 0.20 to
+0.23 if only 15 percent are. So the trial can reliably show only a large improvement: 80 percent power needs a true
+gain of about 0.4 to 0.45 with many or some weak passes, and with few of them even 0.5 is shown only three times in four.
+**An improvement of the smallest meaningful size will most likely end as inconclusive.** The interval
 held the true value in 91 to 98 percent of the trials of every scenario. A gate with a true gain of 0.1 or more was
-called worse in under 1 percent.
+called worse in under 1 percent, and one that is exactly as good as the present gate in at most 4 percent.
 
 ## What each outcome means
 
@@ -176,8 +179,8 @@ from the six criteria.
 
 | Evidence | When | What may be said |
 |---|---|---|
-| better | the whole interval is above 0 | The proposed gate discriminates better. If the screen is met, the trial supports activation. If not, the report names the criterion that is open |
-| inconclusive | the interval includes 0 and reaches 0.10 or more, or fewer than 48 papers have every answer | The trial cannot tell. **This is not evidence that the proposed gate is inferior.** Nothing changes, and the report says what a larger confirmation would need |
+| better | the whole interval is above 0 | The proposed gate discriminates better. If the screen is met, the trial supports activation. If not, the report names the criterion that is not met or cannot be judged |
+| inconclusive | the interval includes 0 and reaches 0.10 or more, or too few papers have every answer (fewer than 48, or fewer than half of any group) | The trial cannot tell. **This is not evidence that the proposed gate is inferior.** Nothing changes, and the report says what a larger confirmation would need |
 | no meaningful gain | the interval includes 0 but stays below 0.10 | An improvement worth a change is unlikely |
 | worse | the whole interval is below 0 | The proposed gate discriminates worse. Only this counts as evidence of inferiority |
 
@@ -196,9 +199,10 @@ Whatever the outcome, the owner decides. No code path activates the proposed gat
   counted for the new gate and all counted against it.
 - Every missing answer is listed with its technical reason. More than one in twenty fails criterion 6, which speaks about
   reliability, not about judgment.
-- If the money or the days run out, the unsent papers are a random part of the sample. Below 48 complete papers
-  the evidence is inconclusive, whatever the numbers say.
-- A repeat with a missing answer cannot count as agreement.
+- If the money or the days run out, the unsent papers are a random part of the sample. Below 48 complete papers,
+  or below half of any group, the evidence is inconclusive, whatever the numbers say. Otherwise a group
+  whose papers fail together, such as very long ones, could leave the weighting unnoticed.
+- A repeated paper counts for repeatability only when all four of its answers arrived.
 - The readers' judgments cost nothing, so a missing one is made up. The analysis refuses to run without all of them.
 
 ## Money and days

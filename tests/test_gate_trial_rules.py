@@ -70,7 +70,14 @@ class StatisticsTests(unittest.TestCase):
             (dict(five, value_a="1,234", value_b="1,100", spread_kind="sd", spread_a="20", spread_b="25"), "established"),
             (dict(five, runs_a="five", runs_b="five seeds", spread_kind="sd", spread_a="1", spread_b="1"), "established"),
             (dict(diff_low="\u20130.4", diff_high="2.1"), "unresolved"), (dict(diff_low="-.4", diff_high="2.1"), "unresolved"),
-            (dict(diff_low="[\u22120.4, 2.1]", diff_high="[\u22120.4, 2.1]"), "unresolved")]
+            (dict(diff_low="[\u22120.4, 2.1]", diff_high="[\u22120.4, 2.1]"), "unresolved"),
+            # Text around an interval is ignored, and an interval is never read as one enormous spread.
+            *[(dict(five, spread_kind="ci95", spread_a=a, spread_b=b), "established") for a, b in (
+                ("[60.8, 63.2] (95% CI)", "[53.9, 56.1] (95% CI)"), ("60.8\u201363.2\u2020", "53.9\u201356.1\u2020"),
+                ("CI 60.8-63.2", "CI 53.9-56.1"), ("60.8 and 63.2", "53.9 and 56.1"))],
+            (dict(five, value_a="62.0k", value_b="55.0k", spread_kind="ci95", spread_a="[60.8k, 63.2k]", spread_b="[53.9k, 56.1k]"), "established"),
+            (dict(five, spread_kind="ci95", spread_a="from 60.8 up to 63.2", spread_b="from 53.9 up to 56.1"), "not_resolvable"),
+            (dict(five, spread_kind="sd", spread_a="62.0 (1.0)", spread_b="55.0 (1.2)"), "not_resolvable")]
         for changes, status in cases:
             with self.subTest(changes):
                 self.assertEqual(effect_status(effect(**changes))[0], status)
@@ -256,14 +263,23 @@ class AnalysisTests(unittest.TestCase):
         self.assertLess(result["repeats"]["questions"]["consistency"]["share"], 1)
         self.assertEqual(result["repeats"]["questions"]["selection"]["share"], 1)
         self.assertEqual(result["conclusion"]["screen"], "not_met")
+        # The other reviewer holds in both readings, but with one answer missing that is not a repeated decision.
+        for paper in roster["cases"]:
+            if paper["repeat"]:
+                for i in (0, 1):
+                    answers[paper["case"], i, "adjudicator"] = answer(consistency="contradicted")
+                answers[paper["case"], 1, "primary"] = None
+        result = analysis.analyse(roster, answers, readers, third, draws=100)
+        self.assertEqual(result["repeats"]["decision"]["n"], 0)
+        self.assertIsNone(result["criteria"]["same_decision_in_at_least_eight_of_ten_repeats"]["met"])
 
     def test_inconclusive_is_not_worse(self):
         met = {k: dict(met=True) for k in analysis.CRITERIA}
         missed = dict(met, holds_at_least_half_of_the_passes_both_readers_reject=dict(met=False))
         unclear = dict(met, frees_no_more_rightly_than_wrongly_held_papers=dict(met=None))
 
-        def said(interval, criteria=met, papers=60):
-            return analysis.conclusion(criteria, dict(papers=papers, change_in_j=dict(interval=interval)))
+        def said(interval, criteria=met, enough=True):
+            return analysis.conclusion(criteria, dict(enough=enough, change_in_j=dict(interval=interval)))
         for interval, evidence in (([.05, .5], "better"), ([-.1, .4], "inconclusive"), ([-.2, .1], "inconclusive"),
                                    ([-.2, .09], "no_meaningful_gain"), ([-.4, -.05], "worse"), (None, "inconclusive")):
             for criteria in (met, missed, unclear):
@@ -271,10 +287,33 @@ class AnalysisTests(unittest.TestCase):
                     self.assertEqual(said(interval, criteria)["evidence"], evidence)
         self.assertEqual(said([-.1, .4], missed), dict(evidence="inconclusive", screen="not_met",
                                                        recommendation="inconclusive_no_change_on_this_evidence"))
-        self.assertEqual(said([.05, .5], missed)["recommendation"], "better_overall_but_a_criterion_is_open")
+        self.assertEqual(said([.05, .5], missed)["recommendation"], "better_overall_but_a_criterion_is_not_met")
+        self.assertEqual(said([.05, .5], unclear)["recommendation"], "better_overall_but_a_criterion_is_open")
         self.assertEqual(said([.05, .5], unclear)["screen"], "cannot_be_judged")
-        self.assertEqual(said([-.4, -.05], papers=analysis.ENOUGH - 1)["evidence"], "inconclusive")
+        self.assertEqual(said([-.4, -.05], enough=False)["evidence"], "inconclusive")
         self.assertEqual([k for k in ("worse", "better") if "supports" in said([.1, .2] if k == "better" else [-.2, -.1])["recommendation"]], ["better"])
+
+    def test_a_lost_group_or_too_few_papers_cannot_make_the_gate_look_worse(self):
+        """The proposed gate is wrong on every paper, so only the missing answers keep this from being "worse"."""
+        cases = [dict(stratum=s, worthy=s.startswith("pass"), existing="pass" if s.startswith("pass") else "hold",
+                      proposed="hold" if s.startswith("pass") else "pass", complete=True)
+                 for s, (n, _) in sample.QUOTA.items() for _ in range(n)]
+        met = {k: dict(met=True) for k in analysis.CRITERIA}
+
+        def said(lost):
+            left, rows = dict(lost), []
+            for c in cases:
+                gone = left.get(c["stratum"], 0) > 0
+                left[c["stratum"]] = left.get(c["stratum"], 0) - gone
+                rows.append(dict(c, complete=not gone))
+            whole = analysis.comparison(rows, power.FRAME, 200)
+            return whole["papers"], analysis.conclusion(met, whole)["evidence"]
+        self.assertEqual(said({}), (60, "worse"))
+        self.assertEqual(said({"pass_with_statistics": 6}), (54, "worse"))
+        self.assertEqual(said({"pass_with_statistics": 7}), (53, "inconclusive"))
+        self.assertEqual(said({"pass_with_statistics": 12}), (48, "inconclusive"))
+        self.assertEqual(said({s: 2 for s in sample.QUOTA}), (46, "inconclusive"))
+        self.assertEqual(said({s: 60 for s in sample.QUOTA}), (0, "inconclusive"))
 
     def test_simulated_trials_rarely_call_a_better_gate_worse(self):
         row = power.scenario("some weak passes", 0.1, 60, draws=200)

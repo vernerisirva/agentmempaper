@@ -1,6 +1,7 @@
 """CPU-only topical screening. The inputs intentionally exclude all popularity metadata."""
 from __future__ import annotations
 
+from hashlib import sha256
 import json
 import math
 import os
@@ -77,14 +78,30 @@ class SemanticScreen:
         x = features(self.encoder, [(paper.title, paper.abstract)])[0]
         return 1 / (1 + np.exp(-(self.weights @ x + self.bias)))
 
+    @property
+    def name(self):
+        """Which classifier decided. A new head or new thresholds give another name."""
+        return f"topic-{sha256(HEAD.read_bytes() + repr(self.admit.tolist()).encode()).hexdigest()[:8]}"
+
     def classify(self, paper: PaperCandidate) -> ClassificationResult:
-        p = self.probabilities(paper)
+        return self._decide(paper.title, self.probabilities(paper))
+
+    def classify_all(self, papers, size=2000):
+        """The same decisions for many (title, abstract) pairs, which is about five times faster than one by one."""
+        import numpy as np
+        for start in range(0, len(papers), size):
+            part = papers[start:start + size]
+            values = 1 / (1 + np.exp(-(features(self.encoder, part) @ self.weights.T + self.bias)))
+            for (title, _), p in zip(part, values):
+                yield self._decide(title, p)
+
+    def _decide(self, title, p) -> ClassificationResult:
         labels = [label for label, value, bar in zip(self.labels, p, self.admit) if value >= bar]
         best = float(p.max())
         # An explicit claim of self-directed parameter modification is strong
         # mechanism evidence even for a short record without an abstract.
         if re.search(r"\b(?:rewrite|edit|update|modify|alter|adjust)(?:s|d|ing)? "
-                     r"(?:its|their) own (?:weights|parameters)\b", paper.title, re.I):
+                     r"(?:its|their) own (?:weights|parameters)\b", title, re.I):
             if "Self-improving AI" not in labels:
                 labels.append("Self-improving AI")
             best = max(best, 0.9)

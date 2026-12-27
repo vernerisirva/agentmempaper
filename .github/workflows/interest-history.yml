@@ -48,6 +48,11 @@ jobs:
           PAPER_SCOUT_STATE_REPO: ${{ vars.PAPER_SCOUT_STATE_REPO }}
           PAPER_SCOUT_STATE_TOKEN: ${{ secrets.PAPER_SCOUT_STATE_TOKEN }}
         run: python .github/scripts/paper_scout_state.py restore
+      - name: List hidden papers that the topic classifier admits
+        # Free and local. The list is saved with the hold below, and made again if there is none.
+        timeout-minutes: 5
+        continue-on-error: true
+        run: python -m paper_scout.interest_history recover
       - name: Hold what the reading list left
         id: open
         run: python -m paper_scout.interest_history open >> "$GITHUB_OUTPUT"

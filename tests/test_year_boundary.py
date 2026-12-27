@@ -79,6 +79,16 @@ class PriceTests(FeedCase):
         self.assertTrue(all(total <= LIMIT["google"] for _, total, _ in spent.values()))
         self.assertEqual(spent[LAST + DAY], (0, 0, "google_price_unavailable"))
 
+    def test_a_costly_science_day_leaves_the_list_less_than_its_share(self):
+        """Science runs first. At the 2027 price its busiest days leave part of the $2.50 only."""
+        for n, (science, left) in enumerate(((3, 2.5), (5, 2.5), (7, 2.5), (8.26, 1.24), (8.82, .68), (9.5, 0))):
+            day = date(2027, 1, 1) + n * DAY
+            with closing(sqlite3.connect(self.path)) as db, db:
+                interest_budget._tables(db)
+                db.execute("INSERT INTO operational_provider_calls VALUES(?,'science',?,'google',?,?,4096,0,?,?,'estimated')",
+                           (f"science-{n}", str(day), FLASH, round(science * USD), str(day), round(science * USD)))
+                self.assertAlmostEqual(interest_budget.headroom(db, day) / USD, left)
+
     def test_the_reading_list_is_made_on_every_boundary_day_until_the_price_expires(self):
         for day in (date(2026, 12, 30), date(2026, 12, 31), date(2027, 1, 1), date(2027, 1, 2), date(2027, 1, 31),
                     date(2027, 2, 1), LAST):
@@ -125,7 +135,8 @@ class DiscoveryTests(FeedCase):
                              [date(2026, 9, 9), date(2026, 9, 8)])
             # A date that keeps failing holds one slot, never the sweep or another missed date.
             db.execute("INSERT INTO arxiv_scan_days VALUES('2027-01-01','2027-01-31',9,0,900,250,NULL,NULL,'http')")
-            self.assertEqual(plan_days(db, date(2027, 2, 1), 2, listed), [date(2026, 9, 9), date(2027, 1, 2)])
+            self.assertEqual(plan_days(db, date(2027, 2, 2), 2, listed | {date(2027, 1, 3)}), [date(2026, 9, 9), date(2027, 1, 2)])
+            self.assertEqual(plan_days(db, date(2027, 2, 1), 2, listed), [date(2026, 9, 9), date(2027, 1, 1)])   # they take turns
             self.assertEqual(plan_days(db, date(2027, 2, 1), 2, listed | {date(2027, 1, 2)}), [date(2026, 9, 9), date(2027, 1, 1)])
 
     def test_recovery_stores_a_missed_date_of_2027(self):
@@ -190,3 +201,23 @@ class PublicationTests(FeedCase):
             expiry.main()
         self.assertTrue(out.getvalue().startswith("::error::The Gemini prices"))
         self.assertIn("- The Gemini prices", summary.read_text())
+
+    def alert(self, day, ends=""):
+        with patch.dict(os.environ, {"GITHUB_STEP_SUMMARY": "", "PAPER_SCOUT_STATE_TOKEN_ENDS": ends}), \
+                patch.object(expiry, "datetime") as clock, redirect_stdout(io.StringIO()) as out:
+            clock.now.return_value = datetime(day.year, day.month, day.day, 9, tzinfo=UTC)
+            return expiry.main(["--alert"]), out.getvalue()
+
+    def test_the_separate_check_fails_only_when_a_person_is_needed(self):
+        self.assertEqual(self.alert(date(2026, 12, 30))[0], 0)   # planned changes only
+        monday = LAST - (LAST.weekday() + 14) * DAY
+        self.assertEqual([self.alert(monday + n * DAY)[0] for n in range(7)], [1] + [0] * 6)
+        self.assertEqual({self.alert(LAST - n * DAY)[0] for n in range(-3, 8)}, {1})
+        self.assertIn("1 more day.", self.alert(LAST - DAY)[1])
+        for ends, code in (("2027-01-10 08:00:00 UTC", 1), ("2027-02-20 08:00:00 +0100", 0), ("", 0), ("2026-12-01", 1)):
+            code_seen, text = self.alert(date(2027, 1, 5), ends)
+            self.assertEqual((code_seen, "PAPER_SCOUT_STATE_TOKEN" in text), (code, bool(code)))
+
+    def test_a_new_provider_without_a_name_does_not_break_the_page(self):
+        with patch.dict(EXPIRES, {"newcomer": date(2027, 1, 3)}), patch.dict(VERIFIED, {"newcomer": date(2026, 12, 1)}):
+            self.assertIn("The newcomer prices", self.page(date(2027, 1, 1))[0])

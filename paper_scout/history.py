@@ -37,7 +37,7 @@ def plan_days(db, today, limit, verified=()):
 
     The daily and weekly listings cover the newest dates, in any year. A date that aged out
     without a verified listing is missed. It must not wait for the sweep to reach January 2026,
-    and the sweep must not wait for it."""
+    and the sweep must not wait for it. A manual run of a single date takes the sweep first."""
     if not 1 <= limit <= MAX_DAYS:
         raise ValueError(f"history requires 1 to {MAX_DAYS} days")
     last = today - timedelta(days=settings()["discovery"]["recovery_days"])
@@ -48,10 +48,10 @@ def plan_days(db, today, limit, verified=()):
                if last-i*DAY not in attempted and last-i*DAY not in verified]
     cursor = min(attempted, default=last+DAY)
     sweep, missed = [d for d in missing if d < cursor], [d for d in missing if d >= cursor]
+    # Missed and failed dates take turns by day, so a long row of one kind cannot starve the other.
+    other = retry + missed if today.toordinal() % 2 else missed + retry
     if limit == 1 and rows and rows[-1][1] and retry:
         return retry[:1]
-    # A missed date is tried once and then counts as failed, so it cannot hold up the retries.
-    other = missed + retry
     return (sweep[:1] + other[:1] + sweep[1:] + other[1:])[:limit]
 
 

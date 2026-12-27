@@ -1,11 +1,13 @@
 """Say early that a price or a setting is about to run out.
 
-Information only. The checks that refuse a request are in provider_budget and interest_budget,
-and nothing here can stop a run, a page or a test.
+Information only. The checks that refuse a request are in provider_budget and interest_budget.
+The daily run and the coverage page show the notices. A small workflow of its own runs this with
+--alert and fails when something needs a person, because GitHub sends an email about a failed run.
 """
-from datetime import UTC, datetime, timedelta
+from datetime import UTC, date, datetime, timedelta
 from html import escape
 import os
+import sys
 
 from paper_scout import interest_budget, provider_suspension
 from paper_scout.provider_budget import EXPIRES, RATES, USD, VERIFIED
@@ -20,17 +22,21 @@ def _day(value):
     return f"{value:%-d %B %Y}"
 
 
-def notices(today):
+def notices(today, token_ends=None):
     """What runs out within EARLY days, or already has. ``planned`` needs nobody's action."""
     found = []
+    if token_ends and (left := (token_ends - today).days) <= EARLY:
+        found.append(("urgent" if left <= URGENT else "soon", (
+            f"The access token for the private state {'ends' if left >= 0 else 'ended'} on {_day(token_ends)}. Without it every "
+            "run stops at its first step. Create a new one with the same access and store it as PAPER_SCOUT_STATE_TOKEN.")))
     for provider, last in EXPIRES.items():
         left = (last - today).days
         if provider_suspension.suspended(provider) or left > EARLY:
             continue
-        when = f"are valid through {_day(last)}, {left} more days. After that" if left > 0 else (
+        when = f"are valid through {_day(last)}, {left} more {'day' if left == 1 else 'days'}. After that" if left > 0 else (
             "are valid for the last time today. After that" if not left else f"expired after {_day(last)}. Now")
         found.append(("urgent" if left <= URGENT else "soon", (
-            f"The {NAMES[provider]} prices were checked on {_day(VERIFIED[provider])} and {when} every such request is "
+            f"The {NAMES.get(provider, provider)} prices were checked on {_day(VERIFIED[provider])} and {when} every such request is "
             "refused. Scoring and assessment that need it stop, while discovery and publication continue. To renew, compare "
             "RATES in paper_scout/provider_budget.py with the provider's price page and move VERIFIED.")))
     for (provider, model), steps in RATES.items():
@@ -49,14 +55,18 @@ def render(rows):
     return "".join(f'<p class="notice {r["level"]}">{escape(r["text"])}</p>' for r in rows)
 
 
-def main():
-    rows = notices(datetime.now(UTC).date())
+def main(argv=()):
+    today, ends = datetime.now(UTC).date(), os.environ.get("PAPER_SCOUT_STATE_TOKEN_ENDS", "")
+    rows = notices(today, date.fromisoformat(ends[:10]) if ends else None)
     for row in rows:
         print(f'::{COMMANDS[row["level"]]}::{row["text"]}')
     if rows and os.environ.get("GITHUB_STEP_SUMMARY"):
         with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as summary:
             print("### Expiring prices and settings\n", *(f'- {row["text"]}' for row in rows), "", sep="\n", file=summary)
+    if "--alert" in argv:   # every day in the last week, and on Mondays before that
+        return int(any(r["level"] == "urgent" or r["level"] == "soon" and not today.weekday() for r in rows))
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main(sys.argv[1:]))

@@ -1,0 +1,38 @@
+name: Paper Scout expiry check
+
+# Fails when a price, a setting or the state token needs a person soon. GitHub sends the owner
+# an email about a failed scheduled run. It is separate, so it cannot stop the daily run.
+on:
+  schedule:
+    - cron: "17 9 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  expiry:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            paper_scout
+            config
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: grep -i '^jsonschema' requirements.txt | python -m pip install -r /dev/stdin
+      - name: Read when the state token ends
+        env:
+          PAPER_SCOUT_STATE_TOKEN: ${{ secrets.PAPER_SCOUT_STATE_TOKEN }}
+        run: |
+          # GitHub names the end date in the headers of any answer. A token without one never ends.
+          printf 'Authorization: Bearer %s' "$PAPER_SCOUT_STATE_TOKEN" \
+            | curl -sS --retry 3 --max-time 30 -o /dev/null -D headers.txt -H @- https://api.github.com/rate_limit
+          ends=$(tr -d '\r' < headers.txt | sed -n 's/^github-authentication-token-expiration: *\([0-9-]*\).*/\1/Ip')
+          rm headers.txt
+          echo "PAPER_SCOUT_STATE_TOKEN_ENDS=$ends" >> "$GITHUB_ENV"
+      - name: Report what runs out soon
+        run: python -m paper_scout.expiry --alert

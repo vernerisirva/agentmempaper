@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>Learning to Surpass: Training Tool-Using Agents with Anchored Feedback</h1>
           <p class="hero-copy">John Gkountouras, Fengjun Wang, Angelantonio Castelli, Satendra Kumar</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,287 @@
             <p>Training tool-using agents for planning is challenging when high-quality demonstrations exist only as final outcomes without the intermediate tool traces that produced them. A common response is to impute traces and apply imitation learning, but this approach is indirect and structurally limited to matching the refe...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The study demonstrates high empirical rigor with appropriate statistical testing, thorough ablation of design choices, and strong multi-evaluator corroboration (including human judges and separate model families) that eliminates circularity concerns.</p>
+      <p>The authors transparently discuss dependency on reference outcomes, reliance on programmatic constraint verifiers, low absolute transfer rates on challenging multi-city tasks like TravelPlanner, and single-domain training.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-27T06:17:26.662073+00:00.</p>
+        <p>Coverage: 96646 of 96646 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Training tool-using agents for planning is challenging when high-quality demonstra-
+tions exist only as final outcomes without the intermediate tool traces that produced
+them. A common response is to impute traces and apply imitation learning, but
+this approach is indirect and structurally limited to matching the reference rather
+than improving upon it. We propose anchored comparative feedback: rather than
+imitating a reference plan, we train agents to surpass it under a comparative LLM
+judge while satisfying hard constraints. The anchor provides a stable optimiza-
+tion target, and comparing two identically rendered plans neutralizes surface-level
+judge biases. On TripTailor, a tool-augmented travel planning benchmark, anchored
+GRPO achieves 80.1% final success rate compared to 43.7% for imitation learning
+on imputed traces, with gains on both constraint satisfaction and </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>benefit but to characterize when anchored feedback helps for
+constrained planning. We address four questions through experiments on TripTailor: how anchor-
+based improvement compares to trace-imputation under outcome-only supervision; how human
+versus synthetic anchors shape constraint satisfaction and preference; how verifiable constraints
+should combine with comparative preference rewards to resist judge biases; and how stable the results
+are across judge families, rubrics, and protocols [Zheng et al., 2023, Gu et al., 2024]. Our main
+contributions are:
+• Anchored feedback outperforms trajectory imitation.When only outcome-level demonstrations
+exist, anchored GRPO achieves 80.1% final success versus 43.7% for supervised fine-tuning on
+imputed traces, with gains on both constraint satisfaction (+34 points) and LLM-judged preference
+(+22 points); see Section 4.1 for metric </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The central idea is to train the policy to improve upon a reference plan under a comparative LLM
+judge. For each request x, we provide the reference ˜yand ask a judge J to compare the candidate
+planyagainst˜yunder a fixed rubric:
+s=J(x, y,˜y)∈ {loss,tie,win}.(1)
+The anchored design defines what the model should surpass. This matches how preference-based
+evaluation is operationalized in benchmarks where multiple valid solutions exist. In practice, the
+judge scores both plans on a 1–5 scale; we derive win if the model&#x27;s score exceeds the reference&#x27;s, tie
+if equal, and loss otherwise (see Appendix P for prompts).</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Plans must satisfy verifiable constraints (valid entities, budget feasibility, no repeated venues, appro-
+priate meal prices, reasonable visit durations; see Appendix C for complete definitions) in addition to
+being preferred by the judge. Let C(τ)∈ {0,1} indicate whether all constraints pass for trajectory τ.
+We combine constraint satisfaction with comparative preference via a gated reward:
+R(τ) =C(τ)·
+(︁
+rpref(s)+rrule(τ)
+)︁
+,wherer pref(s) =
+⎧
+⎨
+⎩
+1s=win
+0.5s=tie
+0s=loss
+(2)
+Here rrule(τ)≥0 is a weighted sum of rule-based checks on the plan, such as budget and route
+efficiency (Appendix C.1). The preference term is the only part of the reward that uses the judge. If
+any constraint fails, the trajectory receives R(τ) = 0 regardless of the preference of the judge LLM.
+This treats constraints as non-negotiable feasibility gates: the policy receives optimization pressure
+only within the </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We optimize πθ with Group Relative Policy Optimization (GRPO), a critic-free method that estimates
+baselines from multiple samples per prompt [Shao et al., 2024]. For each request x, we sample K
+trajectories from the current policy and compute their gated rewards. GRPO forms within-group
+advantages by centering and normalizing, then applies a clipped policy-gradient update. Because
+rewards are gated, infeasible samples contribute zero reward and only influence training through their
+effect on the group baseline; the update thus emphasizes improving over alternative feasible rollouts
+for the same prompt. We provide the complete algorithm specification in Appendix A.
+During training, each trajectory includes the full tool interaction sequence and final JSON plan. We
+compute the policy-gradient loss only over model-emitted tokens (tool-call strings and the final JSON
+plan); tool responses </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Using LLM judges as training signals raises concerns about reward hacking: the policy might
+exploit judge-specific biases without improving plan quality. Recent work has cataloged systematic
+vulnerabilities in LLM evaluation [Ye et al., 2025, Thakur et al., 2025], including demonstrations that
+adversarial phrases can inflate scores without improving content [Raina et al., 2024] and that even
+&quot;null models&quot; outputting constant responses can achieve high win rates [Zheng et al., 2025]. We design
+our training and evaluation protocol to address the major known failure modes, making it difficult for
+the policy to learn superficial shortcuts. These choices address known biases; Section 4.6 verifies
+robustness empirically across judge families and rubrics. We cannot rule out yet-uncharacterized
+vulnerabilities, but improvements transfer across all evaluation conditions tested.
+Position bias.The </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>tendency to favor responses appearing in certain positions is well-documented
+[Wang et al., 2024, Shi et al., 2025, Thakur et al., 2025]. During evaluation, we control for this by
+running each pairwise comparison twice with swapped presentation order and averaging outcomes.
+During training, we randomly swap the model output and the anchor positions for each sample,
+preventing the policy from learning position-dependent artifacts.
+Self-enhancement bias.LLM evaluators tend to prefer their own outputs [Ye et al., 2025, Zheng
+et al., 2023]. We address this by using Gemini-2.5-Flash-Lite as the training judge while evaluating
+with GPT-4o and Claude-4.5-Haiku, models from different providers with distinct architectures. This
+cross-family design provides evidence that learned improvements generalize beyond the training
+judge&#x27;s specific preferences.
+Length and style biases.Judges tend to prefer </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>longer or more visually formatted responses regardless
+of content quality [Park et al., 2024, Huang et al., 2025, Chen et al., 2024a]. We substantially reduce
+this attack surface by requiring all policies to output pure JSON with a fixed schema, then rendering
+plans to natural language via a deterministic template before judge presentation. Compared plans
+thus have nearly identical length and formatting, removing surface variation that judges might exploit.
+We also disable chain-of-thought during tool interaction.</blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>1n ∑︁i 1[⋀︁j cij] (fraction where all sub-constraints pass). A plan isValidif all feasibility and
+rationality sub-constraints pass.Personalizationcombines two complementary signals against the
+human reference. (1) TheLLM-Winmetric aggregates four comparisons (two judges, GPT-4o and
+Claude-4.5-Haiku, times two presentation orderings); each judge scores both plans on a 1–5 scale,
+and a sample counts as a win only if the model&#x27;s averaged score strictly exceeds the reference&#x27;s,
+controlling for judge-specific and position effects [Zheng et al., 2023, Wang et al., 2024]. When
+a judge response cannot be parsed, that judgment is left out of the comparison. (2) TheReward
+Model (RM), following Wang et al. [2025b], is a Qwen2.5-1.5B-Instruct model fine-tuned with a
+5
+Table 1: Main results on TripTailor (703 requests). Micro/Macro = average/all sub-constraints
+satisfied. LLM/RM = preference win rate </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>against human references via LLM judge / reward model.
+Valid = all sub-constraints satisfied. Final = Valid ∧ (LLM ∨ RM), following TripTailor; Strict =
+Valid∧LLM∧RM. Best results inbold.†= from Wang et al. [2025b].
+Feasibility Rationality Personalization Final
+Model Micro Macro Micro Macro LLM RM Valid Surpass Strict
+Workflow4o-mini† 98.3 97.3 91.6 63.7 15.8 11.8 – 16.2 –
+Baseline (Qwen3-4B) 97.7 95.4 84.6 47.5 45.4 46.5 46.7 34.1 11.1
+SFT (imputed traces) 98.6 97.9 89.1 60.2 39.5 48.5 60.2 43.7 12.2
+Score GRPO 96.0 92.299.5 97.938.5 66.3 90.3 71.3 24.5
+Syn-Anchored GRPO99.0 98.398.2 92.3 43.268.191.2 74.4 26.5
+Gemini-3.0-Pro 95.2 91.7 93.3 74.7 59.6 44.1 72.0 52.6 20.9
+Anchored GRPO 97.9 96.6 98.5 94.561.667.791.6 80.1 38.4
+contrastive ranking objective on pairwise preference data (Appendix D); it is never used during policy
+optimization and serves purely as a held-out evaluator, </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>TripTailor provides 3,145 training queries with human-curated itineraries in free-form narrative text.
+We convert these to structured JSON using Gemini-3.0-Pro (see Appendix B). These outcome-level
+plans serve as anchors during GRPO training; no intermediate tool traces are available or used.
+We use Qwen3-4B-Instruct-2507 as our base model and fine-tune using GRPO [Shao et al., 2024]
+with hard-gated rewards: plans violating any constraint receive reward 0, while valid trajectories
+receive the reward of Equation 2, whose preference term gives 1 for win, 0.5 for tie, and 0 for loss.
+Full training configurations appear in Appendix E.
+We compare against five alternatives. TheBaselineis Qwen3-4B-Instruct-2507 without post-training.
+SFTapplies supervised fine-tuning on imputed tool traces following the trajectory-construction
+paradigm common in tool-learning [Schick et al., 2023, Qin et al., </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>2023]: we reverse-engineer
+tool call trajectories from the human-authored final plans by imputing the search queries and tool
+responses that would retrieve exactly those entities, an oracle reconstruction that is correct by design
+(see Appendix G).Score GRPOapplies GRPO with pointwise judge scores instead of anchored
+comparison, using the same rubric with comparison-specific language removed; this isolates the
+effect of anchored versus absolute scoring.Syn-Anchored GRPOapplies GRPO with synthetic
+teacher anchors instead of human references, where anchors are generated using Gemini-3.0-Pro with
+theworkflowmethod from Wang et al. [2025b], selected as the best-performing approach in their
+evaluation; applying this method directly to test queries yields our Gemini-3.0-Pro baseline. The
+three GRPO variants share all rule-based reward terms and differ only in the preference term.</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 1 presents our main results. The baseline Qwen3-4B achieves reasonable feasibility (95.4%
+macro) but struggles with rationality constraints (47.5% macro), yielding only 34.1% Final Surpass.
+Trajectory imitation via SFT improves rationality to 60.2% and achieves 43.7% Final Surpass, a
+9.6-point gain. However, SFT&#x27;s LLM win rate actually decreases relative to the baseline (39.5%
+versus 45.4%). This is expected, since imitation learning optimizes to match the reference distribution
+and its outputs tend to be similar to the anchor in quality. Under our strict-win criterion, such outputs
+often register as ties.
+Anchored GRPO achieves 80.1% Final Surpass, more than doubling the baseline and substantially
+outperforming both SFT and the Gemini-3.0-Pro teacher (52.6%). The improvements reflect gains on
+both constraint satisfaction and preference alignment: macro rationality rises from </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>reference.
+Baseline Final-plan Best-of-8 Best-of-8 Anchored Constraint- Anchored
+(Qwen3-4B) only SFT + filter + LLM rerank DPO only GRPO GRPO
+Valid 46.7 0.0 64.6 46.1 64.2 88.691.6
+RM win 46.5 19.1 62.3 53.9 57.5 61.667.7
+Valid∧RM 24.5 0.0 42.8 28.7 39.3 54.562.0
+while LLM wins increase from 45.4% to 61.6%. Anchored GRPO&#x27;s Final Surpass is significantly
+higher than that of every other method, including the closest competitor, Syn-Anchored GRPO
+(Appendix J). The same recipe also carries over to a second model family. On Gemma-4-E4B-
+it, it raises validity from 46.7% to 84.6% and the reward-model win rate from 60.9% to 81.2%
+(Appendix S).
+Score GRPO, which uses pointwise scores without anchoring, achieves the highest rationality (97.9%
+macro) but the lowest LLM win rate among GRPO methods (38.5%). This suggests that without an
+anchor to ground the preference signal, optimization pressure </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We next ask whether choosing among more samples at inference time can match the trained model,
+and how much of the gain the gate provides on its own. Table 2 compares Anchored GRPO with
+the base model and five further baselines for these questions (Appendix R). With a constraint filter,
+best-of-N sampling from the base model reaches 64.6% validity at N= 8 , which is the share of
+requests where at least one of the eight samples is valid. Reranking the same samples with an LLM
+judge lowers validity as N grows, since the judge does not check the constraints. Anchored DPO
+uses the same comparison against the reference and learns offline from pairs of final plans, so the tool
+calls get no direct learning signal. It reaches 64.2% validity. Final-plan-only SFT never produces a
+valid plan, since without tool calls it cannot ground entities in the sandbox. Constraint-only GRPO
+7</blockquote></details></li><li><strong>Contribution clarity — pages 8–9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Section 3.5 described our protocol for mitigating known LLM-as-a-judge biases. Here we empirically
+verify that improvements transfer beyond the training evaluation setup by testing with held-out rubrics
+the policy never encountered during optimization. TheParaphrasedrubric (Appendix P) covers the
+same underlying dimensions as the training rubric but adopts user-centric framing, asking whether
+the plan addresses &quot;what the traveler specifically asked for&quot;. TheBalancedrubric takes a deliberately
+orthogonal approach: it replaces the domain-specific criteria with preference alignment, logical
+flow between activities, plan completeness, and overall recommendation quality. Evaluation with
+all rubrics follows the same debiasing protocol: aggregation across both judge families and both
+presentation orderings.
+8
+Table 3: LLM win rate (%) against the human reference under three judge configurations </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(Ap-
+pendix T).
+Model GPT-4o + Claude-4.5-Haiku Llama-3.3-70B Mistral-Small-3.2
+Baseline (Qwen3-4B) 45.4 33.0 31.7
+SFT (imputed traces) 39.5 28.9 30.3
+Score GRPO 38.5 27.5 22.8
+Syn-Anchored GRPO 43.2 31.5 28.6
+Gemini-3.0-Pro 59.6 38.2 36.7
+Anchored GRPO61.6 43.7 40.3
+Figure 3 shows that Anchored GRPO achieves the highest win rate under all four evaluation conditions,
+tied with Syn-Anchored GRPO under the reward model. Under the three LLM-judge conditions,
+Gemini-3.0-Pro comes second and ahead of Syn-Anchored GRPO, and under the Paraphrased rubric
+it comes close to Anchored GRPO. Improvements also transfer to the Balanced rubric, which uses
+different criteria from training: Anchored GRPO achieves 68.0% versus 62.1% for Gemini-3.0-Pro.
+Among valid plans, Score GRPO again has a high RM win rate (67.2%) and a low LLM win rate
+(38.7%), and its win rate stays low under both held-out rubrics. </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Without an anchor, optimization
+favors constraint satisfaction over holistic preference.
+Syn-Anchored GRPO matches Anchored GRPO under the reward model but trails it under all three
+LLM-judge conditions, and the gap is largest under the orthogonal Balanced rubric. This suggests
+that synthetic anchors may encode teacher-specific biases that transfer less than human-curated
+preferences. Anchored GRPO also has the highest win rate when a win requires a margin of 0.5 or
+1.0 points (Appendix L). Re-scoring all systems with two open-weights judges, Llama-3.3-70B and
+Mistral-Small-3.2, lowers every system&#x27;s win rate and keeps Anchored GRPO first and Gemini-3.0-
+Pro second under both (Table 3). Under both open judges, the gap between Anchored GRPO and
+Gemini-3.0-Pro is larger than under the judges of Table 1.
+In a human evaluation of three systems on the full test set (Appendix Q), seven </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>professional annotators
+compared each plan with the human reference on the TripTailor rubric, with both plans unlabeled and
+in random order. The Anchored GRPO plans for this study come from an inference run made during
+development. With the human judgment in place of the automated preference term, Final Surpass is
+16.9% for Anchored GRPO, more than twice the baseline&#x27;s 7.8%, and on par with Gemini-3.0-Pro
+(16.1%). Human raters are stricter than the automated evaluators and often give the two plans the
+same rating (in 56% of comparisons), which lowers the win rates of all systems.</blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We subsequently test whether the skills learned on TripTailor transfer to planning tasks with different
+structure. We evaluate on three held-out benchmarks spanning different geographic scopes, constraint
+types, and task formats.
+TRAVELPLANNER[Xie et al., 2024] requires US-centric, multi-city itineraries over three to seven
+days with flights, accommodations, driving, and explicit hard constraints. Unlike TripTailor&#x27;s single-
+city focus, this benchmark tests coordination across multiple destinations. Evaluation is purely
+rule-based with no LLM judge. This benchmark is challenging: Zhu et al. [2025] report that Qwen3-
+8B and Qwen3-32B achieve near-zero final pass rates (0% and 0.6% respectively), indicating that
+scale alone does not solve this task.
+NATURALPLAN[Zheng et al., 2024] evaluates constraint satisfaction across three scheduling tasks:
+Trip Planning (sequencing city visits given </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>exclusively on TripTailor; no target-
+domain data is used.
+Baseline Anchored GRPO
+TRAVELPLANNER
+Final Pass Rate 1.15.6
+Hard Constraint Micro 53.662.9
+Hard Constraint Macro 3.98.3
+NATURALPLAN(Exact Match)
+Trip Planning 4.9 5.1
+Meeting Planning 16.8 16.7
+Calendar Scheduling 18.6 18.7
+τ 2-BENCH(Retail)
+Pass@1 39.0±3.143.1±3.5
+Table 4 summarizes transfer performance.
+On TRAVELPLANNER, Anchored GRPO im-
+proves Final Pass from 1.1% to 5.6%, a five-
+fold increase, with hard constraint micro im-
+proving by 9.3 percentage points and hard
+constraint macro rising from 3.9% to 8.3%.
+Given that much larger models (Qwen3-8B
+and Qwen3-32B) achieve near-zero perfor-
+mance on this benchmark, this improvement
+is meaningful despite the low absolute num-
+bers.
+On NATURALPLAN, performance is es-
+sentially unchanged across all three tasks
+(differences within 0.2 percentage points).
+TripTailor training </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Our method applies in a specific regime defined by two axes: trace availability and objective
+specifiability. Standard methods handle three of the four cases: SFT + RLVR (traces, verifiable), SFT
++ RLAIF or DPO (traces, partial), and GRPO with verifier rewards alone (outcome-only, verifiable).
+Constraint-only GRPO illustrates the last by reaching 88.6% validity without a judge (Table 2),
+though its reward-model win rate is lower (61.6% vs. 67.7% for Anchored GRPO), and so is the
+share of valid plans that the reward model prefers (54.5% vs. 62.0%). Our method addresses the
+remaining case, outcome-only with partially specifiable objectives, beating SFT by 36 points of Final
+Surpass and Score GRPO by 9. It degrades when no high-quality references exist (synthetic anchors
+transfer worse under orthogonal rubrics; Section 4.6), when the judge does not reliably correlate with
+quality, or when </blockquote></details></li><li><strong>Contribution clarity — page 19</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>controls for query-level variation in difficulty and reference quality.
+We report bias-corrected percentile 95% confidence intervals for both per-model metrics and pairwise
+differences, plus two-sided bootstrapp-values for the pairwise tests.</blockquote></details></li><li><strong>Contribution clarity — pages 19–20</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 9 reports bootstrap 95% CIs for each method on the six headline metrics: Feasibility Macro (all
+feasibility sub-constraints satisfied), Rationality Macro (all rationality sub-constraints satisfied), LLM
+and RM preference win rates against the human reference, the composite Valid metric (Feasibility ∧
+Rationality), and Final Surpass (Valid∧(LLM∨RM)).
+19
+Table 9: Per-model bootstrap 95% CIs on the TripTailor test set (N= 703 , B= 10000 resamples).
+All values in percent. Point estimates appear in Table 1.
+Model Feas Mac. Rat Mac. LLM RM Valid Final Surp.
+Baseline [93.9, 96.9] [43.8, 51.2] [41.7, 49.1] [42.8, 50.1] [43.0, 50.5] [30.7, 37.7]
+SFT [96.7, 98.9] [56.5, 63.9] [35.8, 43.1] [44.8, 52.2] [56.5, 63.9] [40.0, 47.4]
+Score GRPO [90.2, 94.2] [96.7, 98.9] [34.9, 42.1] [62.7, 69.7] [88.1, 92.5] [67.9, 74.7]
+Syn-Anch. GRPO [97.3, 99.1] [90.3, 94.3] [39.5, 46.9] [64.6, 71.6] [89.0, </blockquote></details></li><li><strong>Contribution clarity — page 21</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Anchored GRPO&#x27;s Final Surpass is significantly higher than that of every other method, at p &lt;0.01
+against Syn-Anchored GRPO and at p &lt;0.001 against all others. On LLM win rate, its difference to
+Gemini-3.0-Pro (2.0 points) is not significant. Score GRPO is significantly higher than Anchored
+GRPO on rationality macro (by 3.4 points) and significantly lower on LLM win rate (by 23.0
+points) and on Final Surpass (by 8.8 points), all at p &lt;0.001. Under Strict Final Surpass (Table 1),
+Anchored GRPO is ahead of every other system at p &lt;0.001, and its margins over Score GRPO and
+Syn-Anchored GRPO grow from 8.8 and 5.7 points to 13.9 and 11.9 points.</blockquote></details></li><li><strong>Contribution clarity — page 28</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>wins only if its rating is strictly higher than the reference&#x27;s, and Final Surpass (human) is Valid
+∧human win.
+The Anchored GRPO plans for this study come from an inference run made during development,
+with one additional sentence in the system prompt. They are valid on 79.9% of requests, against
+91.6% for the plans in Table 1. Validity in Table 28 is computed on the plans shown to raters, so it
+differs slightly from Table 1 for all three systems.
+Table 28: Human evaluation on the TripTailor test set (703 requests per system).
+System Valid Human win Final Surpass (human)
+Baseline (Qwen3-4B) 46.5 18.2 7.8
+Gemini-3.0-Pro 73.1 23.9 16.1
+Anchored GRPO 79.9 21.6 16.9
+Under Final Surpass (human), Anchored GRPO more than doubles the baseline (p &lt;0.001, paired
+bootstrap), and the difference from Gemini-3.0-Pro is not significant (p= 0.68 ). As in Section 4.5,
+28</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +353,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>
@@ -98,7 +369,7 @@
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Provenance</p>
-            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-12-22</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-23 04:19:55</li><li>Last seen by Paper Scout: 2026-12-26 05:41:28</li></ul>
+            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-12-22</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-23 04:19:55</li><li>Last seen by Paper Scout: 2026-12-27 05:40:09</li></ul>
             <ul><li>arXiv: 2612.36912</li><li>arXiv IDs: 2612.36912</li></ul>
           </section>
           <section class="detail-panel">

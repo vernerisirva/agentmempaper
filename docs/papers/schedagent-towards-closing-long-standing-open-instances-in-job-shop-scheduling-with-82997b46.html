@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>SchedAgent: Towards Closing Long-Standing Open Instances in Job Shop Scheduling with LLM Agents</h1>
           <p class="hero-copy">Kuan Xu, Ni Zhang, Zhiguang Cao</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,466 @@
             <p>Job shop and flexible job shop scheduling underlie production planning in discrete manufacturing, yet even extensively studied benchmarks retain long-standing gaps between the best known schedules and proven lower bounds. These gaps limit how precisely industrial scheduling software can be assessed. Large language m...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The work addresses a classical, highly competitive combinatorial optimization domain with exceptional rigor. By decoupling LLM code generation from strict external validation checkers, it delivers incontrovertibly verified mathematical and algorithmic progress on decades-old open problems.</p>
+      <p>The authors clearly delineate limitations, noting offline compute requirements, focus on static deterministic benchmarks, cyclic identical setup structures for SDST, and single-trajectory matched comparisons rather than broad multi-seed averages for certain case studies.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-27T06:05:54.050822+00:00.</p>
+        <p>Coverage: 125324 of 125324 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>1
+SchedAgent: Towards Closing Long-Standing
+Open Instances in Job Shop Scheduling with
+LLM Agents
+Kuan Xu, Ni Zhang, and Zhiguang Cao
+Abstract— Job shop and flexible job shop scheduling
+underlie production planning in discrete manufacturing, yet
+even extensively studied benchmarks retain long-standing
+gaps between the best known schedules and proven lower
+bounds. These gaps limit how precisely industrial schedul-
+ing software can be assessed. Large language model agents
+can write and run programs to narrow them, but many runs
+fail, and the failures differ in what they rule out. This article
+presents SchedAgent, an industrial informatics workflow in
+which agents develop programs for better schedules and
+stronger lower bounds under human-defined objectives and
+computing budgets. Each run is recorded with its outcome
+and the decisions that it held fixed, which together determine
+what the </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>next experiment must reopen and whether a bound
+may change. An independent certification layer checks every
+schedule and proof before it enters the record. Starting
+from a frozen snapshot of 150 open benchmark instances,
+SchedAgent produced 70 strictly better schedules and 25
+strictly stronger lower bounds and closed 10 flexible job
+shop instances, whose schedules now match a valid lower
+bound. On all 10 Taillard instances with one million opera-
+tions, it improved both bounds and reduced the optimality
+gap by 10.3% to 13.0%. The workflow also carried over to
+sequence-dependent setup times, where two agents closed
+all 9 open instances of the SDST-HUdata benchmark.
+Index Terms— Automated algorithm design, flexible job
+shop scheduling, sequence-dependent setup times, large
+language model agents, smart manufacturing.</blockquote></details></li><li><strong>Contribution clarity — pages 1–2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>shops [5], and on exact feasibility
+checks, and they can change the formulation or write specialized
+search code. An independent certification layer decides which
+arXiv:2612.38480v1  [cs.AI]  23 Dec 2026
+2 XUet al.
+results enter the record. The main contributions are as follows.
+1) We design SchedAgent as an industrial informatics work-
+flow that organizes LLM agents by problem class and
+bound direction, shares accepted bounds and evidence
+among them, and separates algorithm discovery from the
+independent certification of schedules and proofs.
+2) We formalize a scope-aware model of experimental
+evidence. It distinguishes verified schedules, exclusions
+of limited scope, full exclusions, and timeouts, and it
+specifies which decisions a failed run forces the next
+experiment to reopen and when exclusions add up to
+a bound. An idle budget at the target horizon links
+constructive search and </blockquote></details></li><li><strong>Contribution clarity — pages 2–3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>job arrives, and the first operation on a
+machine needs no setup.
+SCHEDAGENT: TOWARDS CLOSING LONG-STANDING OPEN INSTANCES IN JOB SHOP SCHEDULING WITH LLM AGENTS 3
+a Search from both sides
+Upper-bound agents
+build a schedule with Cmax ≤ H
+JSP agent F JSP agent
+skills
+lower U
+raise L
+optimality gapL U
+Lower-bound agents
+prove that no schedule meets H
+JSP agent F JSP agent
+skills
+run
+b Type every run by its scope
+⟨ i, H, Φ, status, witness ⟩  Φ: decisions held fixed
+σ
+?
+compose until the scopes cover every schedule
+Schedule found
+under any Φ
+Full exclusion
+Φ = ∅ or full cover
+Scoped exclusion
+SΦ(H) = ∅, Φ ≠ ∅
+Timeout
+undecided
+if certified:
+U ← min(U, Cmax(σ))
+if certified:
+L ← max(L, H + 1)
+reopen at least one
+decision in Φ
+excludes nothing: split
+or retry
+c Certify, then record
+Only checked claims move a bound
+Schedule checker
+coverage, eligibility,
+acyclicity, Cmax
+Proof checker
+full </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>M10
+M1
+M15
+14 machines never idle, M10 idles 4
+Cmax = 506 = L
+Fig. 1. The SchedAgent framework. (a) Agents for the two bound directions. (b) Outcome types of a run; hatching marks excluded schedules. (c)
+Certification and shared records. (d) Worked example on Vdata abz8 (Section VII-A); gold marks idle time, widened on M10 for visibility.
+B. Bounds and Closure
+Let 𝐿≤𝐶 ∗≤𝑈 bound the optimal makespan𝐶∗, and let
+𝐻 denote a target makespan, called the horizon. An instance
+is closed when𝐿=𝑈 , that is, when a verified schedule meets
+a valid lower bound. The two bounds need different evidence.
+An upper bound (UB) requires one feasible schedule. Given
+an assignment and machine orders, the checker first verifies
+operation coverage and machine eligibility. It then adds machine
+arcs to the job precedences, lengthened by setup times where
+they apply, rejects cycles, and recomputes the longest path </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>into
+certified bounds. One LLM agent works on each combination
+of problem class and bound direction, four in the main study
+(Fig. 1(a)). Upper-bound agents try to build a schedule that
+finishes by a target horizon𝐻, and lower-bound agents try
+to prove that none exists, so the two directions narrow the
+optimality gap from opposite sides. The agents start from
+the benchmark instances and a frozen snapshot of the public
+bounds, and they write and execute solver code.
+Every run is recorded together with the decisions that it held
+fixed. Its outcome belongs to one of four types (Fig. 1(b)),
+which Section IV-C defines, and the type determines whether
+a bound may change (Fig. 1(c)). Schedules and full exclusions
+claim a bound, whereas scoped exclusions and timeouts do not.
+All runs are kept in a sharedevidence store.
+Each claimed bound passes to thecertification layer, which
+checks it </blockquote></details></li><li><strong>Contribution clarity — pages 3–4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>independently before the sharedbound ledgerchanges.
+For a solver result, the check asks whether the model covers
+the complete instance and whether the solver terminated with
+an infeasibility status. For a certificate, it covers the numerical
+inequalities and the mapping from the instance to the relaxation.
+If the check itself times out, the bound remains pending.
+The evidence store shapes the next experiment in two
+ways. It rules out options, because the agent can skip a
+case that a stored exclusion already covers. It also supplies
+material: a feasible schedule provides orders for a new search, a
+partial assignment suggests where to start constructing another
+schedule, and a numerical certificate initializes an attempt at a
+4 XUet al.
+a Roundsofthetwoupper-boundagents
+JSPagent
+FJSPagent
+Round1 Round2 Round3
+Round1 Round2 Round3
+⋯
+⋯
+⋯
+⋯
+⋯
+⋯
+⋯
+⋯Round2
+b Oneagent,oneround: </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>therefore attach to every run the setΦ of decisions
+that it held fixed, such as a machine assignment, a schedule
+prefix, or a neighborhood of an incumbent;Φ =∅ denotes
+the complete instance. LetSΦ(𝐻) be the set of schedules that
+respect every decision inΦ and finish by𝐻. The record of a
+run is⟨𝑖,𝐻,Φ,status,witness⟩ , where𝑖 is the instance and the
+witness is the schedule or certificate that supports the outcome,
+if there is one. The outcome belongs to one of four types
+(Fig. 1(b)), and each supports a different conclusion.
+First, aschedule 𝜎 foundunder any Φ gives, once verified,
+the bound𝑈≤𝐶 max(𝜎). A schedule that does not improve
+the incumbent leaves𝑈 unchanged but can still start another
+search (Section VII-C).
+Second, ascoped exclusionis a proof thatSΦ(𝐻)=∅ for
+someΦ≠∅. It excludes only the schedules that respectΦ:
+SΦ(𝐻)=∅=⇒ S ∅(𝐻)⊆
+⋃︂
+𝜙∈Φ
+{𝜎:𝜎violates𝜙}.(1)
+The next attempt at 𝐻 </blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>must therefore reopen at least one
+decision inΦ (Sections VII-A and VII-B). SinceSΦ(𝐻′)⊆
+SΦ(𝐻)for𝐻 ′≤𝐻, it also holds at every smaller horizon.
+Third, afull exclusioncovers every schedule and yields the
+global bound𝐿≥𝐻+1 . It arises directly whenΦ=∅ , or by
+composing scoped exclusions whose scopesΦ1,...,Φ 𝐾 leave
+no schedule out:
+S∅(𝐻)⊆ ⋃︁𝐾𝑘=1SΦ𝑘(𝐻)
+SΦ𝑘(𝐻)=∅, 𝑘=1,...,𝐾
+}︄
+=⇒𝐿≥𝐻+1.(2)
+The coverage condition needs its own argument, for example
+that the scopes enumerate every machine assignment (Sec-
+tion VII-E). Without it, scoped exclusions direct the search but
+prove no bound (Section VII-D).
+SCHEDAGENT: TOWARDS CLOSING LONG-STANDING OPEN INSTANCES IN JOB SHOP SCHEDULING WITH LLM AGENTS 5
+Fourth, atimeoutleaves SΦ(𝐻) undecided and excludes
+nothing, although it can show where the solver spent its budget.
+The agent can retry the run or split it (Section VII-D).
+The same distinctions define </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>A. Benchmarks and Reference Snapshot
+We froze the public benchmark records in JSPLib [36]
+and FJSPLib [37] before our experiments.1 The snapshot
+contains 376 JSP and 336 FJSP instances, of which 91 and
+59, respectively, were open, that is, had a positive gap between
+the best known bounds. Table I lists these 150 instances by
+dataset, with the changes reported in Section VI. The JSP set
+includes the Taillard instances [9], their extension by Da Col
+and Teppan [38] up to one million operations (1000×1000), the
+Demirkol instances [10], and those of Storer, Wu, and Vaccari
+(SWV). We call the first two groups Taillard instances; DCT is a
+known-optimum instance from [38]. The FJSP set includes the
+Brandimarte [4], Hurink [23], Dauzère-Pérès and Paulli (DPP),
+and Behnke and Geiger [39] work-center instances, whose
+structure of entry centers, intermediate stages, and exit centers
+resembles </blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>VIPR
+certificates for mixed-integer infeasibility [45]. Such offline
+budgets suit benchmarking and algorithm development rather
+than real-time dispatching.
+The schedules and lower-bound certificates are available at
+https://github.com/xkuan/scheduling_result.
+C. Verification and Metrics
+Every schedule reported below passed the independent
+checker of Section III, and every lower bound counted in
+6 XUet al.
+Table I was verified for the complete instance by the automated
+global-proof check. For the FJSP-SDST, we accepted a lower
+bound only with a certificate for the complete instance. The
+lower-bound agent wrote a certificate checker separate from
+its search code; we reviewed the source, rebuilt the checker
+outside the agent&#x27;s workspace, and ran it on the raw instance
+files. It rejected four invalid refutations of a feasible assignment
+for each instance and five further corrupted </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>certificates.
+We report the number of strictly better schedules (𝑈↓ ),
+strictly stronger lower bounds (𝐿↑ ), and closures (𝐿=𝑈 ).
+For an instance𝑖 with initial bounds[𝐿 0,𝑈 0] and our verified
+bounds [𝐿𝑖,𝑈𝑖], the fraction of the initial gap removed is
+𝑔𝑖 =1−(𝑈 𝑖−𝐿 𝑖)/(𝑈 0−𝐿 0), where the snapshot value is
+used if we have no new bound. For public upper bounds,
+we also report the reduction as a fraction of the prior gap,
+(𝑈prior−𝑈 ours)/(𝑈 prior−𝐿).
+An instance counts as closed when a SchedAgent program
+produced a feasible schedule and the available evidence
+established a matching global lower bound. The final schedule
+must be produced by our own program, even when the run
+used a public incumbent, whereas the lower bound may come
+from prior work or from a public update after the snapshot.
+Each instance counts once.
+VI. MAINRESULTS
+This section reports what SchedAgent obtained: first </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the
+overall change from the snapshot, then the FJSP closures,
+the JSP instances, and the FJSP-SDST instances. Section VII
+explains how the agents arrived at these results.
+A. Overall Change From the Snapshot
+Relative to the frozen snapshot, SchedAgent produced 70
+strictly better schedules and 25 strictly stronger lower bounds
+and closed ten FJSP instances. Table I counts these changes by
+dataset, and Appendix D lists the bounds of every improved
+instance. The counts include all verified results of SchedAgent,
+some of them from agent runs outside the four 168-hour
+allocations of Section V, with at most one result per instance
+and bound direction. Across both problem classes, 74 distinct
+instances improved, 21 of them on both bounds, with a median
+gap reduction of 28.64% among the improved instances. The
+mean gap reduction is larger for the FJSP than for the JSP
+because the initial FJSP </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>INSTANCESCLOSED BYSCHEDAGENT
+FJSP FJSP-SDST (HUdata)
+Instance[𝐿 0,𝑈 0]𝐶 ∗ Instance[𝐿 0,𝑈 0]𝐶 ∗
+Vdata abz8 [506,507] 506 la06 [864,945] 943
+Behnke13 [223,229] 224 la07 [762,902] 893
+Behnke34 [219,223] 219 la08 [845,940] 937
+Behnke36 [381,388] 382 la09 [878,984] 984
+Behnke37 [387,391] 387 la11 [1104,1232] 1216
+Behnke39 [384,389] 384 la12 [960,1062] 1062
+Behnke53 [211,215] 212 la13 [1065,1172] 1163
+Behnke55 [221,223] 221 la14 [1125,1234] 1217
+Behnke56 [384,390] 384 la15 [1153,1258] 1229
+Behnke58 [392,397] 392
+[𝐿 0,𝑈 0]is the snapshot interval (FJSP) or the best published interval (FJSP-SDST).
+FJSP benchmark family introduced in 1994 [23]. Its lower
+bound of 506 has been public since March 2013 and its upper
+bound of 507 since February 2014, and the extended results
+of Kobroslyet al.[46] still list 507. Our schedule of 506,
+produced in October 2026, reaches the workload bound.
+The ten </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>UPPERBOUNDS BYMETHOD ONSDST-HUDATA
+Instance NS4S [18] CPO [41] OR-Tools [41] SchedAgent Time (s)
+la06 945 952 9639431.21
+la07 902 914 93089324.98
+la08 940 947 9409370.81
+la09984988 9979840.29
+la11 1232 1243 12711216182.48
+la12 10701062116210623.08
+la13 1172 1181 1220116392.11
+la14 1234 1235 125412173.43
+la15 1258 1259 1351122992.19
+Bold marks the optimum𝐶∗. NS4S ran for under 20 seconds, and CP Optimizer (CPO)
+and OR-Tools for 900 seconds on eight threads, on machines different from ours. Time is
+SchedAgent&#x27;s median first hit of𝐶∗ over three seeds on eight cores.
+received stronger lower bounds. On each of the ten1000×1000
+instances, both bounds improved: the schedules became 13,987
+to 19,513 units shorter and the lower bounds rose by 11,596 to
+19,026 units, together removing 10.3% to 13.0% of each gap.
+On the reentrant DCT instance, in which 144 jobs revisit
+a machine, a guarded repair </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>instance of
+SDST-HUdata now has a proven optimum. The lower bounds
+rose by 888 units in total. Relative to the public upper bounds,
+seven schedules were shorter, by 85 units in total, and two
+matched; for la12, we also obtained the first verifiable schedule
+of 1062, a value previously reported without a schedule [41].
+Table III lists the published values by method. The certificates
+cover 65,536 machine assignments with 63.4 million search-
+tree nodes. Replaying them took 1,927 CPU seconds in total
+and at most 376 wall-clock seconds per instance.
+To check repeatability, we ran one cold-start search program
+of the upper-bound agent on all nine instances with seeds 0,
+17, and 91. Each run had 900 seconds on eight physical cores
+and received no schedule or known optimum. The program
+reached the certified optimum in all 27 runs (Table III, last
+column). The median time to first reach the </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>optimum was
+3.99 seconds, 26 runs reached it within 300 seconds, and the
+slowest took 655 seconds on la11. These are the first-hit times
+in the run logs, and the certificates were produced and checked
+separately. The program was developed on these instances, so
+these runs show repeatability on one benchmark family rather
+than performance on unseen instances.</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>operations
+require 7586 units of work under every routing, (3) gave the
+search a shared idle budget of15×506−7586=4 . At 505
+the same expression is−11, which confirms the known lower
+bound of 506. The search always extends the open machine
+with the earliest end. It discards a partial schedule that exceeds
+the idle budget or in which some job can no longer finish
+by 506, and applies further capacity and timing tests when at
+most 35 operations remain. States are ranked by projected job
+completion times, a random term, and a penalty𝜆 ¯𝐷, where ¯𝐷
+measures deviation from the schedule of routing B.
+The search reached 506 on pass 24 after 127.76 seconds, and
+an archived replay returned the identical schedule. It differed
+from the guide in 177 machine assignments. Fourteen machines
+ran continuously, leaving all four idle units on machine 10. To
+isolate the effect of the guide, we set𝜆=0 while </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>VDATA ABZ8 SEARCHESWITH ANDWITHOUT THEGUIDE
+Guided Unguided (𝜆=0)
+Expanded states 51,240,753 51,237,408
+States reaching the final tests 470,109 481,727
+States kept after the final tests 9,594 6,253
+Maximum depth (of 315 decisions) 315 270
+Makespan found 506 none
+Time (s) 127.76 134.45
+One run each with the same random draws, seed, width, and 24-pass budget. The final
+tests are the capacity and timing tests applied when at most 35 operations remain.
+of the guided states survived the final capacity and timing tests
+(2.04% against 1.30%), and only the guided run reached the
+full depth of 315 decisions. In this pair of runs, the failed
+routing was useful as a preference even though it had failed
+as a constraint. Because the seed and pass limit came from a
+successful run, the comparison describes one trajectory and
+does not estimate average performance.
+B. Choosing Which Decisions to </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>of the searches shortened the schedule.
+D. From Timeouts and Partial Covers to Valid Bounds
+In the lower-bound direction, the question is whether the
+evidence covers every schedule. On Hurink Rdata abz7, the
+FJSP lower-bound program proposed raising the bound from
+504 to 505. The first independent check timed out, which
+proved nothing, so the bound stayed pending and the agent
+divided the verification into 64 parts. The completed check
+established that the first and last 252 time units require at least
+133 and 62 units of idle time, respectively, one more in total
+than the 194 available under (3). Only then did the bound rise.
+On DPP05a, the cover remained incomplete. The search
+started from a schedule of length 2197 and excluded, at horizon
+2196, every routing that changes the machines of at most ten
+operations. More distant routings remained unresolved. An
+attempt at the easier </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>that violate (4) and
+let a checker recompute the job costs separately, by dynamic
+programming over bins of possible operation delays. For
+tai_1000_1000_1, the checked sum exceeds capacity at
+𝐻=563,691 , which proves the bound of 563,692 without
+constructing joint machine orders. In an earlier series of cer-
+tificates, refining the price intervals and delay bins contributed
+5,072 to 5,472 units to the bound of each instance, and the
+independent check took 5 to 34 seconds, at most 1.2% of the
+search that found the prices.
+E. Covering Every Assignment With Setups
+For the FJSP-SDST, scoped exclusions were composed into
+a complete cover. Both agents used the same representation of
+the cyclic setups in SDST-HUdata. Along the sequence of a
+machine, each operation receives a label𝑘: the first operation
+receives the family of its job,𝑗mod 5 , and each transition from
+𝑎 to 𝑏 adds 𝑠𝑎𝑏/10. The </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>labels never decrease, and the total
+setup time incurred between two operations of the sequence
+equals ten times the difference of their labels. Machine𝑚 with
+assigned workload𝑊𝑚 can therefore finish by𝐻only if
+𝑘last−𝑘 first≤⌊(𝐻−𝑊 𝑚)/10⌋.(5)
+Like (3), this inequality charges setups and idle time to one
+budget, now on each machine, and it serves both directions.
+The upper-bound agent used (5) to screen machine as-
+signments and searched over labels instead of permutations.
+The lower-bound agent enumerated every machine assignment,
+2,048 to 16,384 per instance, so that each exclusion had one
+assignment as its scope. A single-machine test excluded some
+assignments at once. For the others, the program propagated
+intervals of labels and start times across machines and branched
+on label residues and integer start times. The certificate records
+each split and each contradicted leaf, and the </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>instructions
+and checkers changed, but the workflow did not. Second, the
+outputs of SchedAgent are conventional programs, schedules,
+and certificates. They can be inspected, rerun, and integrated
+into advanced planning and scheduling systems without an
+LLM in the loop, or used offline to benchmark a deployed
+dispatcher, including learned policies [7], [8]. Third, the scope-
+aware evidence model of Section IV-C applies to recurring
+production instances: a proof that a fixed assignment cannot
+meet a due date tells a planner to reroute work, whereas a
+solver timeout does not.
+The agents selected their own targets, so the improvement
+counts do not estimate success rates on randomly drawn
+instances. The matched comparisons on Vdata abz8 and
+DMU75 describe single trajectories rather than averages over
+seeds; only the FJSP-SDST runs were repeated with three seeds,
+on the instances used to </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>develop the program. All benchmark
+instances are static and deterministic, and the SDST-HUdata
+setups are cyclic and identical on all machines; real shops have
+arbitrary setups, dynamic arrivals, and machine breakdowns.
+The certificate checker for the FJSP-SDST was written by
+an agent; we reviewed the source and tested it on invalid
+certificates, but it shares the proof format with the search.
+Finally, we did not compare with human experts given the
+same code, schedules, and CPU budget.
+C. Conclusion
+This article presented SchedAgent, a workflow in which LLM
+agents develop scheduling algorithms and every run is recorded
+with the scope in which its outcome holds. The scope tells
+the agents which decisions the next experiment must reopen,
+and it tells an independent certification layer whether a bound
+may change. Starting from 150 open instances, SchedAgent
+produced 70 strictly better </blockquote></details></li><li><strong>Contribution clarity — page 16</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>eligible machines, splits it into
+shards by index modulo the number of shards, and checks every
+assignment at horizon𝐶∗−1. It requires every proof tree to
+be complete and every file to end exactly where the tree ends.
+Each leaf must show an overload, a derived contradiction, or a
+contradicted ancestor, and each branch must cover both sides
+of an integer time split or a congruent label split. Because
+all lags in the precedence inequalities are integers, rounding
+real start times down preserves feasibility, so integer horizons
+suffice.
+The lower-bound agent wrote this checker, separately from
+its search code, and it shares the proof format with the search.
+We reviewed its source, rebuilt it in a separate directory, and
+ran it under supervision. Before the final run, it rejected four
+invalid refutations of a feasible assignment for each instance
+and five further corrupted certificates. Its </blockquote></details></li><li><strong>Contribution clarity — page 16</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>first version omitted
+overloads that occur before any propagation from its summary
+count and therefore rejected la12. The corrected version counts
+these overloads from the original durations, and the final run
+checked all nine instances with it. The same step recomputed 60
+schedules: the nine OptalCP baselines, 24 schedules submitted
+by the agents, and the 27 cold-start repeats. The lower-bound
+agent also stated each bound as a theorem in Lean 4 that proves
+the label model equivalent to the original setup semantics and
+the propagation and branching rules sound, but for the large
+proof trees these theorems take the results of compiled replays
+as premises, so we treat the formalization as a supplementary
+check and base the bounds on the certificate checker.
+APPENDIXG</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -94,7 +544,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>
@@ -110,7 +560,7 @@
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Provenance</p>
-            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-12-23</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-24 05:47:31</li><li>Last seen by Paper Scout: 2026-12-26 05:40:48</li></ul>
+            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-12-23</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-24 05:47:31</li><li>Last seen by Paper Scout: 2026-12-27 05:39:47</li></ul>
             <ul><li>arXiv: 2612.38480</li><li>arXiv IDs: 2612.38480</li></ul>
           </section>
           <section class="detail-panel">

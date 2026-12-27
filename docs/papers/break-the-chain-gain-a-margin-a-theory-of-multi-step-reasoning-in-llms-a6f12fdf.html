@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>Break the Chain, Gain a Margin: A Theory of Multi-Step Reasoning in LLMs</h1>
           <p class="hero-copy">Elham Ghanbari, Ashkan Panahi</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,380 @@
             <p>Despite advances in retrieval-augmented reasoning through reinforcement learning (RL), it remains unclear when and why language models struggle with multi-step reasoning. We study this issue using a graph-based mathematical framework, in which a language model (LM) identifies valid reasoning steps by using statement...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The manuscript combines rigorous formal analysis with an effective practical framework, extensive empirical benchmarking on standard datasets, and ablation studies that validate the individual components.</p>
+      <p>The theoretical model relies on idealized assumptions (such as truncated SVD over posets), and empirical evaluations are scoped to small-to-medium open backbones (1.5B and 3B models).</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-27T06:12:02.129902+00:00.</p>
+        <p>Coverage: 62993 of 62993 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Despite advances in retrieval-augmented reasoning through reinforcement learning
+(RL), it remains unclear when and why language models struggle with multi-step
+reasoning. We study this issue using a graph-based mathematical framework, in
+which a language model (LM) identifies valid reasoning steps by using statements
+as nodes and correct links as edges. We present a key theoretical result suggest-
+ing that such LMs are capable of internally identifying long reasoning chains.
+However, without multi-step reasoning, their confidence (margin) in distinguish-
+ing true from false links decreases as chains grow longer, making long-range
+dependencies increasingly error-prone. Motivated by this analysis, we develop
+theoretical principles for multi-step reasoning that break long chains into shorter
+segments with larger training margins. We instantiate these principles in PHyRR
+(Plan-Conditioned </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Hypergraph Retrieval-Reasoning), a RL framework for question
+answering (QA). PHyRR first decomposes queries into smaller sub-goals during
+planning, then performs hypergraph retrieval and reasoning adaptively based on
+the resulting plan. Its RL rewards further encourage reasoning steps that are theo-
+retically predicted to be more effective. Experiments confirm the predicted margin
+behavior and show that PHyRR outperforms baselines across four QA benchmarks,
+with the largest improvements on multi-hop reasoning tasks.</blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>retrieval. We mathematically describe the basic ability of a language model (LM) to &quot;reason,&quot;
+as the problem of representing aninference graphwhere statements are nodes, and valid support
+among statements are edges. Within this theoretical analysis, we show some key results. First, the
+inference graph can be represented in a fixed-size space that depends only on its width; long chains
+do not by themselves require a larger representation. Hence, LMs are capable of internally identifying
+long reasoning chains. Second, the confidence in learning any such representation shrinks steadily
+as chains grow longer. We describe this confidence in terms of a parameter called representation
+margin. Long chains are representable, but the specific links they depend on sit increasingly close to
+the decision boundary. In this way, we explain why accuracy degrades with reasoning depth.
+Motivated by this </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Consider a directedinference graph G= (V, E) with nodes V and directed edges (arrows) E. Each
+node v∈V corresponds to a possible statement (i.e., a valid string of tokens) in a language, and
+each edge (u, v)∈E , which we simply call areason, shows that the source statement u semantically
+supports the target v, a relation that we also denote by u→v . We assume that this relation forms a
+partially ordered set (poset), i.e., it is reflexive, antisymmetric and transitive.
+In practice, G is large and only fractionally observed. A language model (LM) provides a convenient
+means to predict whether a given unseen pair (u, v)belongs to G, i.e., the relation u→v holds true,
+or not. Here, we consider an ideal scenario, where this goal is achieved by embedding the nodes in a
+Euclidean space, as defined below:
+Definition 1.For an embedding dimension m, consider the pair of maps k :V→R m and
+q :V→R </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>m, respectively called key and query, such that for every edge e= (u, v)∈E it holds
+that ⟨q(u),k(v)⟩&gt;0 and for every non-edge (u, v)/∈Eit holds that ⟨q(u),k(v)⟩ ≤0. Then, we
+say that(k,q)is an embedding ofG.
+However, this definition is ambiguous in multiple ways. For example, one can arbitrarily scale the
+keys and queries, or introduce proper rotations to them, without affecting their inner product. To
+avoid such ambiguities, we introduce the following:
+Definition 2.For a finite graph with n=|V| vertices and N=|E| edges, we say that an embedding
+(k,q)iscanonicalif
+1
+n
+∑︂
+v∈V
+k(v)kT (v) =I, 1n ∑︂v∈V q(v)qT (v) =D,(1)
+where I is the identity matrix andD is a diagonal matrix with non-negative diagonals andTr(D) =N .
+Moreover, we refer to the smallest valueϵ of ⟨q(u),k(v)⟩ for an edge e= (u, v)∈E as themargin
+and the corresponding edges ascritical edges.
+Canonical embeddings are deeply </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>connected to singular value decomposition (SVD) of weighted
+adjacency matrices. Their margin ϵ also reflects the difficulty of embedding a graph by low-rank
+decomposition. In Appendix A, we clarify this fact by studying a scenario where edges and non-edges
+of G are independently sampled, and an observed adjacency matrix ˆA is formed by setting observed
+edges and non-edges to two distinct scalar values, respectively. The following informal theorem
+summarizes the findings in appendix A.
+Theorem 1(informal).Denote by ρ:= Nn2 the edge density of G. Suppose that for a fixed numberm, truncating the adjacency matrix A to the m largest singular values {σi} provides a canonical
+embedding of G with margin ϵ and we have σi ∼¯σi
+√
+N for distinct constants ¯σi. Moreover, the
+average number b of sampled edges satisfies b∼n and refer to σ:=
+√︁
+n/b as the effective sampling
+noise. Consider the </blockquote></details></li><li><strong>Contribution clarity — pages 3–4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>In this part, we shows that the transitivity property of the inference graphs encourages the existence
+of their low-dimensional embedding. This observation indicates that LMs are capable of internally
+encoding long reasoning chains. However, we also observe that long chains force the margin ϵ of
+the embedding to shrink, which, according to Theorem 1, makes the embedding exceedingly more
+difficult to be correctly learned. This observation constitutes the core of our justification for the chain
+of reasoning as a way to combat the shrinkage of the margin and its resulting growth of training error.
+3
+To express our result, we remind that the height of a poset is the length of its longest chain (i.e., a total
+ordering included in it), and its width is the minimum number of disjoint chains entirely covering
+(partitioning) it. For an inference graph, each covering chain can be interpreted as </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>amode of inference,
+and hence the width reflects the number of such modes. The height is the longest viable reasoning
+chain. Then, we provide the following result (see appendix B for the proof):
+Theorem 2.Given an inference graphGwith widthwand heighth:
+1. there exists a2w−dimensional canonical embedding ofG, and
+2. the margin ϵ of every m−dimensional canonical embedding of G satisfies ϵ≤c √︁ mh , where
+cis a universal constant 1.
+Theorem 2 shows that the minimum required dimension of embedding purely depends on the width,
+and embedding of long chains of arbitrary length h is possible. However, an LM targeting such long
+chains invariably encodes some critical edges with a margin of O(1/
+√
+h), which are easy to miss by
+Theorem 1. (We verify both parts of this theorem numerically shown in Figures 6–7 in Appendix B.)</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We frame the chain of reasoning as a solution to the challenge presented in section 3.1.1, namely the
+difficulty of learning long chains by Euclidean embedding. The idea behind this approach is to restrict
+the embedding to a sub-poset of G with a substantially smaller height and attempt to predict a reason
+u→vby finding a path between them within the sub-poset. This is formalized in the following:
+Definition 3.For an inference graph G= (V, E), we say that a pair (Es, E∗) of subsets of E is an
+s−decomposition if Es is a poset of height less than s and the transitive closure of Es ∪E ∗ is E. In
+other words, each pair(u, v)∈Eis connected by a path inE s ∪E ∗.
+depends purely Based on the above, the role of the LM in a chain of reasoning is to embed only the
+edges in Es. The reasons in E∗ are manually imposed. This may include various operations. For
+example, (u, v)∈E ∗ may mean that v is </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Our theory in Section 3 suggests two sets of basic principles for a suitable chain of reasoning. These
+principles are the basis of the PHyRR framework and are detailed below:
+Ease of Training:The main goal of the decomposition (Es, E∗) is to make sure that training an
+embedding for Es (fine-tuning by RL) is easier than the entire graph. Theorem 1 suggests controlling
+three factors to achieve this:
+1. The effective noiseσshould be reduced.
+2. The edge densityρshould be reduced by selecting fewer edges inE s.
+3. The marginϵis increased.
+Ease of implementation:The strategy of decomposing the graph into (Es, E∗) poses a natural
+difficulty during inference, one needs to identify a connecting chain in Es ∪E ∗ between two given
+nodes. This problem is resolved by making sure that such a chain is unique. In other words, one
+ideally requires that every node in Es ∪E ∗ has at most one direct </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>RETRIEVED KNOWLEDGE
+τ1
+τ2
+⋮
+τG
+Retrieval Block
+Reasoning Block
+Answer Reward
+Format Reward
+Reasoning Reward
+Retrieval Reward
+Reward
+Aggregator
+Group
+Advantage
+p1
+p2
+pM
+⋮
+q q
+T extual
+Corpus
+Step A:
+Initial Hypergraph
+Construction
+LLM
+Initial Knowledge Hypergraph
+Step B: Synonym and Overlapping Detection
+Candidate
+Synonym
+Sets
+Candidate
+Overlap
+Sets
+LLM
+Knowledge
+Hypergraph
+LLM
+Query Generation Plan Alignment
+I: Plan-Guided Entity-Based Hyperedge Retrieval
+···
+II: Plan-Guided Direct Hyperedge Retrieval
+···
+Thinking and integrate newly retrieved information.
+G rollouts
+from πθ
+Policy Model πθ
+Answer
+Query
+rollouts
+GRPO policy update  (during RL training only)
+Figure 1: Overview of PHyRR.
+component, a plan is generated once, at the start of the trajectory, and then held fixed as an anchor
+for the retrieval and reasoning that follow. In this way, it keeps Es small at each step and </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>As previously mentioned, the retrieval mechanism targets the key component of breaking long
+reasoning chains with externally imposed edges (E∗). In this way, it reduces the internal chain of
+reasoning required by LLMs and increases their margin. This is what makes retrieval essential to the
+PHyRR framework. In PHyRR, we retrieve information from a knowledge hypergraph rather than
+text or a graph, because a hypergraph can support higher-order relationships. This allows a single
+retrieval step to replace multiple steps based on distinct queries and reduce the chain even further.
+We build a knowledge hypergraph GH= (V, E) , where V={v 1, v2, . . . , vn} is a set of nodes
+representing entities or concepts, and E={e 1, e2 . . . , em} is the set of hyperedges representing
+higher-order relations. In particular, each hyperedge ej ∈E is described by ej = (sj, ℓj), where
+sj =
+{︁
+vj,1, vj,2, . . . </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Finally, we explain training PHyRR, which is done by tuning the weights θ of the LLM. For this
+reason, we define a trajectory-level reward function R(τ), reflecting the overall quality of a trajectory
+including the correctness of the final answer sT , the coherence and usefulness of intermediate
+reasoning steps, and the relevance and effectiveness of the retrieved information. We describe this
+reward function in Section 4.3.1. Training entails maximizing the expected reward of the trajectory:
+max
+θ
+Eτ∼P θ(τ|q;plan I,GH)
+[︁
+R(τ)
+]︁
+−βD KL[πθ ∥π ref ],(9)
+where the expectation is also taken over q∼ D,planI ∼P (0)(planI |q) with D denoting the query
+distribution. The term −βD KL[πθ ∥π ref ] is a common regularization based on the Kullback–Leibler
+divergence DKL of the distributions generated by the trained LLM and a reference LLM. To solve the
+problem in equation 9, we use Group Relative </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We introduce a multi-component reward functionR(τ) to evaluate retrieval and reasoning throughout
+a trajectoryτin equation 10, where(ω i)i denotes the weights of the sub-rewards.
+R(τ) =ω 1RAnswer(τ) +ω 2RFormat(τ) +ω 3RReasoning(τ) +ω 4RRetrieval(τ)(10)
+Answer Reward:We define the answer reward RAnswer as the F1 score between the predicted answer
+agenerated inτand the gold answera ∗, which is widely used for evaluating the predicted answer.
+Format Reward:We introduce the format rewardR Format to enforce a structural output format as:
+RFormat(τ) = 13
+(︄
+1
+T
+T∑︂
+t=1
+I Tt + 1max(1, TR)
+T∑︂
+t=1
+I Rt +I At
+)︄
+,(11)
+where TR is the number of retrieval steps. Here, I Tt , I Rt , and I At are indicator functions that
+respectively check whether step t has a well-formed &lt;think&gt;...&lt;/think&gt; tags, a valid
+&lt;query&gt;..&lt;/query&gt; and &lt;Information&gt;...&lt;/Information&gt; pairs, and exactly </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>EM F1 EM F1 EM F1 EM F1 EM F1
+Qwen2.5-3B-Instruct
+IO (LLM-only) Prompt - 4.68 10.82 0.78 8.52 2.34 10.47 3.12 13.08 2.73 10.72
+StandardRAG Prompt Text 6.37 15.33 1.82 12.49 4.68 14.69 7.03 24.04 4.98 16.64
+HyperGraphRAG Prompt Graph 7.03 18.19 3.51 15.18 7.81 16.73 9.63 26.82 7.00 19.23
+R1 RL - 17.10 26.27 19.81 24.94 14.32 27.62 39.34 47.50 22.64 31.58
+Search-R1 RL Text 30.10 45.86 28.54 40.46 29.10 36.83 42.50 49.72 32.56 43.22
+Graph-R1 RL Graph 49.06 56.17 48.96 54.63 37.50 45.14 53.91 62.06 47.36 54.50
+PHyRRRL Graph52.34 59.41 57.03 61.86 42.97 47.94 56.59 65.85 52.23 58.77
+Qwen2.5-1.5B-Instruct
+IO (LLM-only) Prompt - 3.12 6.49 0.56 7.42 1.56 7.27 3.12 6.82 2.09 7.00
+StandardRAG Prompt Text 3.90 8.54 1.56 11.32 4.03 12.73 7.81 16.8 4.33 12.35
+HyperGraphRAG Prompt Graph 4.17 10.09 7.81 13.78 3.61 11.67 7.04 15.41 5.66 12.74
+R1 RL - 13.49 20.11 17.15 26.73 18.86 20.67 21.45 35.04 </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>17.74 25.64
+Search-R1 RL Text 31.25 38.49 18.03 29.4 31.09 39.19 33.75 45.27 28.53 38.09
+Graph-R1 RL Graph 35.16 39.14 28.90 34.23 35.93 42.67 46.09 55.65 36.52 42.92
+PHyRRRL Graph45.31 51.69 41.41 47.30 40.62 45.94 53.91 62.88 45.31 51.95
+RRetrieval =γ.
+(︄
+Isgn[a∗ ∩K R ̸=∅] +I
+[︄(︄
+1
+TR
+TR∑︂
+t=1
+|Qt ∩(P∪K t−1)|
+|Qt|)
+)︄
+&gt;0.5
+]︄ )︄
+(13)
+where Isgn[.] is a bipolar indicator that gives +1 if true and -1 otherwise, I[.] is the standard
+indicator returning 1 if true and 0 otherwise, and γ is a scaling hyperparameter. In reasoning reward,
+I[L ∩τthink ̸=∅] shows the reasoning trajectory contains at least one keyword from the predefined
+logical/verification vocabulary set L. The last term is a hallucination penalty that prevents the
+generation of unsupported facts that do not exist in the retrieved knowledge. In the retrieval reward,
+the first term checks whether the gold answer overlaps with </blockquote></details></li><li><strong>Contribution clarity — pages 8–9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We compared the performance of PHyRR with baselines shown in Table 1. Based on these results
+PHyRR achieves the best performance. We can highlight the following findings: First, prompt-
+8
+0 5 10 15 20 25 30 35 40
+Steps
+0.0
+0.1
+0.2
+0.3
+0.4
+0.5
+0.6
+0.7
+F1 Score
+IO(LLM-only)
+StandardRAG
+HyperGraphRAG
+R1
+Search-R1
+Graph-R1
+PHyRR
+(a) HotpotQA Dataset
+0 5 10 15 20 25 30 35 40
+Steps
+0.0
+0.1
+0.2
+0.3
+0.4
+0.5
+0.6
+0.7
+F1 Score
+IO(LLM-only)
+StandardRAG
+HyperGraphRAG
+R1
+Search-R1
+Graph-R1
+PHyRR (b) 2Wiki Dataset
+Figure 3: Step-wise F1 score on multi-hop datasets based on Qwen2.5-3B.
+Table 2: Ablation study of PHyRR. PL = Plan, MR = Multi-reward, HG = Hypergraph. Values in
+parentheses show the average gain over the HG-only row.
+Method Components HotpotQA 2Wiki PopQA TriviaQA Avg</blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>EM F1 EM F1 EM F1 EM F1 EM (∆) F1 (∆)
+Qwen2.5-3B-Instruct
+w/o PL, w/o MR (HG) 49.59 56.31 49.09 56.72 37.50 44.85 53.47 64.22 47.41(–)55.53(–)
+w/o MR (PL+HG) 50.78 57.33 51.56 58.08 41.40 45.85 54.68 64.17 49.61(+2.20)56.36(+0.83)
+w/o PL (MR+HG) 51.62 58.84 53.90 60.72 42.18 47.61 54.69 64.21 50.60(+3.19)57.85(+2.32)
+PHyRR (Full) (PL+MR+HG)52.34 59.41 57.03 61.86 42.97 47.94 56.59 65.85 52.23(+4.82)58.77(+3.24)
+Qwen2.5-1.5B-Instruct
+w/o PL, w/o MR (HG) 41.41 47.99 28.90 36.44 36.72 44.17 50.01 56.67 39.26(–)46.32(–)
+w/o MR (PL+HG) 41.41 48.41 36.72 45.74 37.50 44.75 50.78 59.95 41.60(+2.34)49.71(+3.39)
+w/o PL (MR+HG) 42.18 49.54 38.27 46.83 38.28 44.51 51.47 60.47 42.55(+3.29)50.34(+4.02)
+PHyRR (Full) (PL+MR+HG)45.31 51.69 41.41 47.30 40.62 45.94 53.91 62.88 45.31(+6.05)51.95(+5.63)
+engineered models struggle most with multi-hop reasoning, while RL-based methods improve
+markedly. </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Planning and the multi-component reward are motivated by ease of training (Section 4). Here, we
+test how critical these two components are in the PHyRR design. We start from the full model and
+incrementally disable planning and the components of the reward, as shown in Table 2. Removing
+the plan decreases the performance, particularly on multi-hop tasks, exactly where longer chains
+make the margin problem worse. Replacing the multi-component reward with simple outcome and
+format rewards shows that performance drops as well. This result confirms that planning and the
+multi-reward are necessary, not just theoretically motivated. Although the impact of these components
+is visible across all models, it is especially strong for Qwen2.5-1.5B, suggesting that models with
+less capacity depend more on both components. For example, on 2Wiki, removing both planning and
+the multi-component reward </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To address RQ3, we compare PHyRR framework against its version without the planning component
+during learning. As shown in Figure 4, the version without the plan shows a clear cold-start problem:
+F1 is low for early steps, while PHyRR starts much higher. e.g., on PopQA (Figure 4c), the PHyRR
+reaches 0.30–0.35 F1 at steps 3–4, while its version without planning needs until steps 8–9. Planning
+helps small backbones more; e.g., averaged EM across datasets shows that removing the plan drops
+performance by 3.12% for Qwen2.5-3B and 6.09% for Qwen2.5-1.5B. So while Qwen2.5-3B has
+higher overall performance, Qwen2.5-1.5B performance relies more on planning. We also checked
+whether generated queries during learning in PHyRR actually follow the plan or just ignore it, so
+we measure word overlap between each generated query and its best-matching plan. The results
+show that average alignment is </blockquote></details></li><li><strong>Contribution clarity — pages 17–18</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To connect our theoretical analysis with the behavior of actual LLMs, we compare PHyRR with
+its variant without planning on the 2WikiMultiHopQA dataset. Theorem 2 predicts that the margin
+of critical links shrinks with the height of the inference chain, i.e., the number of steps that must
+2One can refine this bound by repeating the argument for a single chain with blocks of Q matrices for each
+chain and conclude that ϵ≤c
+√︃
+m ∑︁
+k
+h2k/
+(︄
+∑︁
+k
+h
+3
+2
+k
+)︄
+, where hk is the length of each chain. This, for example, shows
+that the margin is even smaller if there are many long chains. We omit this result as it is beyond our goal.
+17
+be performed in sequence. We therefore group questions by height. Table 3 reports the gain from
+planning in EM and F1 for each height. Planning improves both metrics on height-2 questions for
+both model sizes, while it brings no benefit on height-1 questions. This </blockquote></details></li><li><strong>Contribution clarity — page 18</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>pattern is consistent with
+our analysis, which means decomposition helps when there is a sequential chain to break, whereas
+comparison questions consist of parallel lookups with no chain to shorten, so the plan only adds steps.
+Table 3: Gain from planning by chain height on 2Wiki dataset.
+Gain from planning (pp)
+Model Height Share of questions EM F1
+3B
+1 25%−0.8−0.8
+2 75%+3.9 +1.8
+All 100%+3.1 +1.1
+1.5B
+1 25%−3.1−3.4
+2 75%+6.3 +3.9
+All 100%+3.1 +0.5
+To distinguish failures of retrieval from failures of reasoning, we consider all questions whose answer
+is not yes/no and check whether the gold answer appears in the knowledge retrieved during the
+trajectory (Table 4). Among questions where the gold answer was retrieved, planning reduces the
+rate of wrong final answers for both models, while the answer is also retrieved slightly more often.
+Thus, planning improves how the model uses the </blockquote></details></li><li><strong>Contribution clarity — page 20</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>E EXPERIMENTALSETTINGS
+Datasets:We evaluate PHyRR framework on four QA benchmarks, including multi-hop benchmarks
+HotpotQA Yang et al. (2018) and 2WikiMultiHopQA Ho et al. (2020), and single-hop PopQA Mallen
+et al. (2023) and TriviaQA Joshi et al. (2017), based on the FlashRAG toolkit.These datasets cover
+diverse reasoning complexity, evidence distribution, and single-hop and multi-hop reasoning tasks.
+Evaluation Metrics:We used Exact Match (EM) and F1 as measures for evaluation of PHyRR, which
+are widely used in this domain.EM evaluates whether the predicted answers match exactly with the
+gold answers or not, while F1 evaluates the overlap between them.
+Baselines:We compare PHyRR with six baselines, as shown in Table 5, covering both prompt-based
+and RL-based methods with different retrieval strategies, including no/text/graph retrieval. The
+baselines are: 1. IO (LLM-only): LLM </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +446,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>
@@ -98,7 +462,7 @@
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Provenance</p>
-            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-12-22</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-23 04:19:59</li><li>Last seen by Paper Scout: 2026-12-26 05:41:29</li></ul>
+            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-12-22</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-23 04:19:59</li><li>Last seen by Paper Scout: 2026-12-27 05:40:10</li></ul>
             <ul><li>arXiv: 2612.36729</li><li>arXiv IDs: 2612.36729</li></ul>
           </section>
           <section class="detail-panel">

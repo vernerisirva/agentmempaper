@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>Beyond the Smoothness-Recall Paradox: Dual-Regime Composable NTK Memory for Long-Context Transformers</h1>
           <p class="hero-copy">Xiaoyu Li, Chiwun Yang, Penghao Jiang, Zheng Gao, Jiaojiao Jiang</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,459 @@
             <p>Compressing long prefix key-value (KV) caches into compact parametric operators promises $O(1)$-memory inference, as recently formulated by NTK-Attention (Liang et al., 2025). However, scaling static Neural Tangent Kernel (NTK) prefix operators to factual retrieval and multi-hop reasoning exposes a fundamental Smoot...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>This paper presents a complete, rigorous, and technically solid contribution with strong theoretical analysis, robust proofs, fair experimental baselines, and extensive hardware-aware validations.</p>
+      <p>The authors explicitly characterize their operating envelope and limitations, noting information-theoretic rate-distortion capacity ceilings under high needle density, the requirement of a standard prefill pass amortized best across persistent contexts, and Python-level kernel dispatch latency floors.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-27T06:11:43.666165+00:00.</p>
+        <p>Coverage: 146282 of 146282 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Key Gain (8.0×)
+#1LongBench (32.45 /
+34.99)
+2.6–9.0× fewer active slots
+Compressing long prefix key-value (KV) caches into compact parametric operators
+promises𝒪(1)-memory inference, as recently formulated byNTK-Attention(Liang
+et al., 2025). However, scaling static Neural Tangent Kernel (NTK) prefix operators to
+factual retrieval and multi-hop reasoning exposes a fundamentalSmoothness–Recall
+Paradox: arank-𝐷eff staticoperatorachieves 1−𝒪(1/𝑀) outputcosinesimilarityondif-
+fusequeriesasprefixlength 𝑀 grows,yetincursanirreducible Ω((1−𝐷 eff/𝑀)Var(𝑉))
+mean-squared error on sharp verbatim lookup, collapsing passkey recall to0%. Fur-
+ther, under Rotary Position Embeddings (RoPE), token pooling fails to commute
+with𝑆𝑂(2)𝑑/2 rotations ([Avg𝑚,ℛ𝜏]≠0 ), inducing query-position covariate shift and
+high-frequency Dirichlet kernel cancellation across pooled keys.
+We resolve these pathologies by </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>derivingDuo-NTK, a training-free, closed-formdual-
+regime composable memoryarchitecture over the exact partitioned Log-Sum-Exp (LSE)
+monoid that admits six major KV compression paradigms as boundary degenerations.
+Minimizing post-prefix attention reconstruction risk under a fixed memory budget
+bifurcates heads by spectral concentration: diffusestreaming heads(≈65% of KV
+heads) are compiled into zero-KV-slot batched Cholesky NTK operators governed by
+closed-form holdout Wiener shrinkage at post-prefix Target-RoPE positions, freeing
+budget to concentrate un-averaged ridge-leverage span anchors withTop-kchunk
+LSE routing onto sparseretrieval heads(≈35% ). Theoretically, we prove a chunk-
+count-independentdual-regimepartitionederrorboundalongsideclosed-formWiener
+shrinkage optimality. AcrossQwen2.5(1.5B, 7B) andLlama-3.1-8BonLongBench
+andRULER(4K–16K) against twelve compressed baselines </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>identically. Yet only≈30% –35%of KV heads act as sparseretrieval headsperforming verbatim copying,
+whereas≈65% –70% act as diffusestreaming heads(Xiao et al., 2025; Wu et al., 2025). Spending explicit
+KV slots on streaming heads wastes up to3× the retrieval budget, while applying unshrunk linear
+NTK operators to low-signal heads injects out-of-sample estimation noise exceeding explained signal
+(Proposition 3.4).
+To resolve all three pathologies without gradient training or custom CUDA kernels, we deriveDuo-NTK
+(Head-Specialized Dual-Regime Composable NTK Memory) from a unified post-prefix attention risk objective
+over the exact partitioned Log-Sum-Exp monoid (Dao et al., 2022).Duo-NTKdecomposes a long corpus into
+modular chunks and bifurcates heads according to their spectral regime: diffuse streaming headsℋstr are
+compiled via batched Cholesky ridge regression atTarget-RoPEpost-prefix </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>query positions into zero-KV-slot
+operators governed by closed-form out-of-sample Wiener shrinkage, whereas sparse retrieval headsℋret
+receive 2.86× concentrated un-averaged span anchors selected via defensive Nyström ridge-leverage salience
+and gated byTop-k chunk LSE routing at decode time. Furthermore, our operator formulation admits
+exact backward degeneration to six major training-free compression families—includingNTK-Attention,
+StreamingLLM,SnapKV,DuoAttention,CapKV, andGRKV—at boundary hyperparameter limits.
+Contributions.(1)Pathology Lower Bounds for Static &amp; Pooled Prefix Memory:We prove theSmoothness–
+Recall Paradox(Theorem 3.1) andRoPE Non-Commutativity / Dirichlet Attenuation(Proposition 3.2), establishing
+whystaticrank-𝐷eff NTKoperatorsandpost-RoPEkeycentroidsfailonexactretrieval. (2)UnifiedVariational
+Operator, Exact Degeneration, &amp; Non-Accumulating Bound:We </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>formulateDuo-NTKover the partitioned
+LSE monoid, show that six representative KV memory paradigms emerge as boundary degenerations
+(Table 1), and prove both a chunk-count-independentDual-Regime Partitioned Error Bound(Theorem 3.3) and
+Closed-FormWienerStreamingOptimality(Proposition3.4). (3)ControlledSame-BudgetEmpiricalVerification:
+AcrossQwen2.5-1.5B,Qwen2.5-7B-Instruct, andLlama-3.1-8B-InstructonLongBenchandRULER( 4K–16K)
+against twelve training-free baselines (2023–2026, includingDuoAttention,CapKVICML&#x27;26,CriticalKV
+ICML&#x27;26,andGRKVEMNLP&#x27;26),Duo-NTK( 8.0×)ranksfirston5-taskLongBenchmacro-averageacrossboth
+backbones while reducing active decode KV slots by2.6×–9.0× relative to unrouted8.0× caches (20.8×–71.6×
+vs. Full KV) and achieving𝒪(1)active HBM scaling across𝐾=64mounted modules.</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Mode
+Full KV Cache (Oracle)𝜌 ret=1, 𝐶=1, 𝑎=𝑀, 𝑘=1— Exact full(𝐾,𝑉) 𝒪(𝑀𝑑)linear Memory &amp; latency wall
+StaticNTK-Attention(EMNLP&#x27;25)𝜌 ret=0, 𝐶=1,𝛾 ℎ =1, 𝑘=1Global rank-𝐷 eff NTK None (0KV slots)𝒪(𝐷 eff𝑑)constant0%needle recall (Theorem 3.1)
+StreamingLLM(ICLR&#x27;24)𝜌 ret=0, 𝑏(ℎ)𝑐 →−∞ (𝑘=0)Sink + tailℐ live only Sink + tailℐ live only𝒪((𝑠+𝜏 tail)𝑑)Total mid-prefix erasure
+SnapKV(&#x27;24) /CapKV(ICML&#x27;26)𝜌 ret=1, 𝑘=𝐶(unrouted) — (uniform budget) Tail-attn / leverage KV𝒪(𝑀𝑑/𝜅 comp)linear3×head budget waste; no routing
+GRKV(EMNLP&#x27;26)𝜌 ret=1, 𝑘=𝐶, carrier ridge merge — (uniform budget) Ridge-merged carriers𝒪(𝑀𝑑/𝜅 comp)linear Carrier value blur; linear slots
+DuoAttention(ICLR&#x27;25)𝜌 ret∈(0,1), 𝑏(ℎ)𝑐 →−∞, 𝑘=𝐶Sink + tailℐ live only Unrouted explicit KV𝒪(𝜌 ret𝑀𝑑/𝜅 comp)linear𝒪(𝑀)slots; drops globalℋ str gist
+Duo-NTK(Ours) 𝜌ret∈(0,1), 𝐶≥4,𝛾 ℎ =𝛾∗ℎ, 𝑘≪𝐶 Target-RoPE Wiener-NTK Routed leverage anchors </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>exp(ℓ∗𝑐′(𝑞)) for 𝑠∈{live,1,...,𝐶} . PyTorch&#x27;s native FlashAttention/SDPA re-
+turns(𝑂∗live,ℓ∗live) directly, allowing arbitrary chunk estimators{(ˆ︁𝑂𝑐(𝑞), ˆ︁ℓ𝑐(𝑞))}𝐶𝑐=1 to fuse in𝒪(𝐶𝑑) vector
+arithmetic—including automatic off-context suppression wheneverℓ∗live(𝑞)≫max 𝑐ˆ︁ℓ𝑐(𝑞).
+Unified Operator Quotient &amp; Exact Backward Degeneration.Table 1 reveals that seemingly disparate KV com-
+pression families inhabit a single three-coordinate operator space(𝜌ret,𝛾ℎ,𝑘) over the monoid(5). Setting
+𝐶=1,𝜌 ret=0,𝛾 ℎ =1 recovers single-operatorNTK-Attention(Liang et al., 2025); sending middle-chunk
+log-masses𝑏(ℎ)𝑐 →−∞ with 𝜌ret=0 recoversStreamingLLM(Xiao et al., 2024), or with𝜌ret &gt;0 and unrouted
+𝑘=𝐶 recoversDuoAttention(Xiao et al., 2025); setting𝜌ret=1,𝑘=𝐶 under tail-window or output-leverage
+scoring recoversSnapKV(Li et al., 2024) andCapKV(Yang et al., 2026). Consequently, prior methods
+represent </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Why does staticNTK-Attention(Liang et al., 2025) attain high hidden-state cosine similarity yet fail on exact
+factual lookup? We formalize the spectral tension between diffuse aggregation and sharp dictionary retrieval.
+Theorem 3.1•Smoothness–Recall Paradox.Let 𝐾∈R 𝑀×𝑑 be prefix keys with∥𝑘𝑖∥2=√𝑑 and𝑉=1 𝑀¯𝑣⊤+ ˜︁𝑉∈
+R𝑀×𝑑 be prefix values decomposed into global mean¯𝑣∈R 𝑑 (∥¯𝑣∥2 &gt;0 ) and zero-mean isotropic innovations˜︁𝑉
+(E[˜𝑣𝑖]=0 , E[˜𝑣𝑖˜𝑣⊤𝑗]= 𝜎2𝑣𝑑 𝛿𝑖𝑗𝐼𝑑, soVar(𝑉)=𝜎 2𝑣). Consider any static operatorˆ︁𝑂(𝑞)=𝜙(𝑞) ⊤𝑍 with feature map
+𝜙:R 𝑑→R 1+𝐷eff containing the constant bias (1∈span(𝜙)) and effective rank𝐷eff &lt;𝑀−1. Then:
+1. (DiffuseSmoothnessRegime)Foranyquery 𝑞withboundedlogitspread Δ(𝑞)Bmax 𝑖⟨𝑞,𝑘𝑖⟩√𝑑 −min𝑖⟨𝑞,𝑘𝑖⟩√𝑑 ≤
+𝜅, there exists𝑍such that as𝑀→∞,
+E˜︁𝑉
+[︂
 
-        <ul></ul>
+Attn∗(𝑞;𝐾,𝑉)− ¯𝑣
+
+22]︂≤ 𝑒𝜅𝜎2𝑣𝑀 ,1−CosSim (︁ˆ︁𝑂(𝑞),Attn∗(𝑞))︁ =𝒪 (︃ 1𝑀)︃.(6)
+2. (Sharp Needle Recall Lower Bound)Suppose needle </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>queries{𝑞∗𝑖}𝑀𝑖=1 focus attention onto slot𝑖 with mass
+𝛼𝑖(𝑞∗𝑖)≥1−𝜀. Then foreveryparameter matrix𝑍∈R (1+𝐷eff)×𝑑,
+(︄
+1
+𝑀
+𝑀∑︂
+𝑖=1
+E˜︁𝑉
+
+
+
+ˆ︁𝑂(𝑞∗𝑖)−Attn ∗(𝑞∗𝑖)
+
+
+22)︄1/2≥ (︄√︃1− 𝐷eff𝑀−1 −2𝜀 )︄ √︁Varcent(𝑉).(7)
+As𝜀→0, needle MSE exceeds
+(︁
+1− 𝐷eff𝑀−1)︁ Varcent(𝑉)→𝜎 2𝑣 as𝑀/𝐷 eff→∞.
+Mechanistic Interpretation.Theorem 3.1 explains our empirical paradox quantitatively (Figure 1a): diffuse
+queries average out˜︁𝑉 at rate𝒪(1/𝑀), leaving¯𝑣 which a rank-1bias captures almost losslessly. Conversely,
+needle queries probe𝑀 orthogonal rows of˜︁𝑉, whereas{𝜙(𝑞∗𝑖)⊤𝑍}𝑀𝑖=1 spans at most(1+𝐷 eff)dimensions in
+R𝑀, leaving(𝑀−1−𝐷 eff)innovation directions unrecoverable under any parameter matrix𝑍.
+Next, if one attempts to increase capacity via chunked mean-pooling or centroid merging, the𝑆𝑂(2)𝑑/2
+RoPE position group action fails to commute with token averaging ([Avg𝑚,ℛ𝜏]≠0 ), causing destructive
+high-frequency </blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>phase cancellation:
+Proposition 3.2•RoPE Non-Commutativity &amp; Centroid Attenuation.Let a carrier vector˜𝑘∈R 𝑑 persist across
+a contiguous spanℐspan ={𝜏 0,...,𝜏 0+𝑚−1} under RoPE frequencies{𝜔𝑗}𝑑/2−1𝑗=0 . Because 1𝑚 ∑︁𝑚−1𝑟=0ℛ𝜏0+𝑟 ≠
+ℛ𝜏0+(𝑚−1)/2, on each2×2 rotary plane𝑗 with norm
+
+
+˜𝑘(𝑗)
+
+2 &gt;0 , the post-RoPE centroid¯𝑘(𝑗)span= 1𝑚 ∑︁𝑚−1𝑟=0 𝑅((𝜏0+
+𝑟)𝜔𝑗)˜𝑘(𝑗) satisfies
+
+
+¯𝑘(𝑗)span
+
+
+2
+
+˜𝑘(𝑗)
+
+2 =𝐷 𝑚(𝜔𝑗)B  sin(𝑚𝜔𝑗/2)𝑚sin(𝜔 𝑗/2)≤min (︃1, 𝜋𝑚𝜔𝑗 )︃ (8)
+for𝜔𝑗∈(0,𝜋] . By strict convexity oflog∑︁ exp, high-frequency energy decays at rate𝒪(1/𝑚 2) and induces a
+strict downward log-mass bias
+⟨︁
+𝑞,¯𝑘span
+⟩︁
+/
+√
+𝑑+log𝑚≤ℓ ∗ℐspan(𝑞), corrupting uncalibrated chunkLSErouting.
+5
+DUO-NTK: DUAL-REGIME COMPOSABLE NTK MEMORY3 Theory &amp; Duo-NTK Architecture
+Figure 2.Overview of theDuo-NTKdual-regime composable memory architecture. (1) Corpus &amp; Head Profiling:
+ExplicitSink( 32)andTail( </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Implicit Post-Prefix Variational Objective.Rather than assembling heuristic pruning rules, we formulate offline
+prefix compilation under a total floating-point memory budget𝐵=2𝐿𝐻 kv𝑀𝑑/𝜅 comp as minimizing expected
+post-prefix attention reconstruction risk across all layers and KV heads(𝑙,ℎ)∈[𝐿]×[𝐻kv]:
+min
+Mem(Θ)≤𝐵
+𝒥(Θ)B
+𝐿∑︂
+𝑙=1
+𝐻kv∑︂
+ℎ=1
+E𝑞∼𝒟(𝑙,ℎ)post
+[︃
+
+
+ ˆ︃Attn𝑙,ℎ(𝑞;Θ 𝑙,ℎ)−Attn ∗𝑙,ℎ(𝑞)
+
+
+22]︃,(9)
+where𝒟(𝑙,ℎ)post denotes the distribution of downstream user and generation queries at positions𝑡≥𝑀 . Under
+Theorem 3.1, marginal memory return𝜕𝒥𝑙,ℎ/𝜕𝐵𝑙,ℎ bifurcates sharply across heads: diffuse heads with small
+logit spreadΔ(𝑞)≤𝜅 achieve𝒪(1/𝑚𝑐)error using compact parametric operators without explicit KV slots,
+whereas high-concentration heads sufferΩ((1−𝑎/𝑚 𝑐)𝜎2𝑣)error unless allocated un-averaged token dictionary
+slots 𝑎 (𝐷1(𝜔𝑗)≡1 in Proposition 3.2). Preserving exact attention-sink </blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>tokensℐsink =[0,𝑠) (𝑠=32 ) and
+trailing tokensℐtail=[𝑀−𝜏 tail,𝑀) (𝜏tail=64 ) inℐlive,Duo-NTK(Figure 2) solves(9)layer-by-layer in closed
+form via four steps.
+Step 1: One-Time Intrinsic Head Bifurcation.Each KV head(𝑙,ℎ) is profiled once per model (≈1.0s offline on a
+2K-token synthetic multi-needle pass) without task labels. Excluding local window (≤32 ) and attention sinks
+(&lt;16 ), we compute long-range top-4mass concentration averaged over𝐺 GQA query sub-heads and token
+positions𝑡:
+𝒮ret(𝑙,ℎ)=𝛽 𝑙 E𝑡,𝑔
+[︄ 4∑︂
+𝑟=1
+𝛼(𝑙,ℎ,𝑔)(𝑟) (𝑡)  𝜏∈[16,𝑡−32) ]︄,(10)
+6
+DUO-NTK: DUAL-REGIME COMPOSABLE NTK MEMORY3 Theory &amp; Duo-NTK Architecture
+where 𝛼(1)≥···≥𝛼 (𝑀) are sorted causal Softmax weights and𝛽0=0.25,𝛽 𝑙&gt;0 =1 discounts Layer-0 lexical
+broadcasting. Ranking𝒮ret(𝑙,ℎ) partitions all𝐿𝐻kv heads into the top𝜌ret=0.35 Retrieval Headsℋret and
+(1−𝜌 ret)Streaming Headsℋ str.
+Step 2: Target-RoPE Calibration &amp; </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Holdout Split.Fitting operators on historical intra-prefix queriesℛ𝑡˜𝑞𝑡 (𝑡&lt;𝑀 )
+calibrates relative phases𝜏−𝑡 to both negative and local offsets never encountered at decode time (𝑡≥𝑀 ).
+To match𝒟(𝑙,ℎ)post in(9)without synthetic LLM generation, we sample disjoint token subsets𝒫fit⊔𝒫 val⊂[𝑠,𝑀)
+(|𝒫fit|=96,|𝒫val|=48 , preserving all𝐺 GQA query sub-heads in each split so𝑁fit=96𝐺 and𝑁val=48𝐺 ) and
+rotate their pre-RoPE queries directly to post-prefix user positions𝑝𝑟∼Unif{𝑀,...,𝑀+𝑊 𝑞−1} (𝑊𝑞 =32 ):
+𝑄fit=
+{︁
+ℛ𝑝𝑟˜𝑞𝑡𝑟
+}︁
+𝑡𝑟∈𝒫fit, 𝑄 val=
+{︁
+ℛ𝑝𝑟˜𝑞𝑡𝑟
+}︁
+𝑡𝑟∈𝒫val.(11)
+Step 3: Batched Streaming NTK Operators &amp; Closed-Form Wiener Gate onℋstr.The middle prefix[𝑠,𝑀−𝜏 tail)
+is partitioned into𝐶 chunks{ℐ𝑐}𝐶𝑐=1 of length𝑚𝑐. Streaming headsℎ∈ℋ str requirezero explicit KV slots.
+Centering features𝜓ℎ(𝑞)=(𝑞− ¯𝑞ℎ)/
+√
+𝑑∈R 𝑑 (¯𝑞ℎ =E 𝑄fit[𝑞]) intoΦ(ℎ)fit ∈R 𝑁fit×𝑑 with trace-scaled ridge penalty
+𝜆ℎ =max
+(︁
+1, </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>1𝑁fit
+
+
+
+Φ(ℎ)fit
+
+
+2𝐹 )︁, we factor𝐿Φ𝐿⊤Φ =Φ(ℎ)⊤fit Φ(ℎ)fit +𝜆 ℎ𝐼𝑑 once per head, solve against centered chunk
+targets𝑂∗𝑐,fit−1¯𝑣(ℎ)⊤𝑐 , and truncate via rank-𝑟𝑠 (𝑟𝑠 =6) SVD𝑍(ℎ)𝑐 ≈𝐴(ℎ)𝑐 𝐵(ℎ)𝑐 :
+ˆ︁𝑂(ℎ)𝑐 (𝑞)= ¯𝑣(ℎ)𝑐 +𝛾 ℎ𝜓ℎ(𝑞)⊤𝐴(ℎ)𝑐 𝐵(ℎ)𝑐 , ˆ︁ℓ(ℎ)𝑐 (𝑞)=
+⟨︂
+𝑞,¯𝑘(ℎ)𝑐
+⟩︂
+√
+𝑑
++𝑏(ℎ)𝑐 ,(12)
+where𝑏(ℎ)𝑐 =E 𝑞∈𝑄fit[︁ℓ∗𝑐(𝑞)− ⟨︂𝑞,¯𝑘(ℎ)𝑐 ⟩︂/√𝑑]︁ explicitly cancels the RoPE Dirichlet norm attenuation of Proposi-
+tion3.2. TorealizeProposition3.4automaticallywithoutmanual 𝛾ℎ∈{0,1} selectionortasklabels,weevaluate
+thefusedmiddle-prefixmeandisplacement 𝑋0,ℎ(𝑞)= ˆ︁𝑤(ℎ)mid(𝑞)(︁ˆ︁𝑂(ℎ)mean(𝑞)−𝑂(ℎ)live(𝑞))︁andrank-𝑟𝑠 NTKinnovation
+𝑋1,ℎ(𝑞)= ˆ︁𝑤(ℎ)mid(𝑞) ∑︁𝐶𝑐=1 ˆ︁𝑝(ℎ)𝑐 (𝑞)𝜓ℎ(𝑞)⊤𝐴(ℎ)𝑐 𝐵(ℎ)𝑐 on the disjoint holdout set𝑄val, solving the2×2 non-negative
+Wiener normal equations in closed form against exact full-prefix residualsΔ(ℎ)exact(𝑞)=𝑂 (ℎ)exact(𝑞)−𝑂 (ℎ)live(𝑞):
+(𝛼∗0,ℎ,𝛼∗1,ℎ)=arg min𝛼0,𝛼1≥0 </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>E𝑞∈𝑄val
+[︃
+
+
+Δ(ℎ)exact(𝑞)−𝛼 0𝑋0,ℎ(𝑞)−𝛼 1𝑋1,ℎ(𝑞)
+
+
+22]︃.(13)
+Step 4: Concentrated Leverage-Salience Span Anchors &amp; Top-k Routing onℋret.Because streaming operators
+consume only𝐶(2𝑟𝑠𝑑+2𝑑+1)+𝑑+2≪2𝐶𝑚 𝑐𝑑 floats per head, subtracting edge caches and streaming
+parametersconcentratesnearlytheentiremiddlememorybudgetontothe 35%retrievalheadsℋret,increasing
+per-head anchor density by up to1/𝜌ret≈2.86× at strictly equal total memory. Within each chunk𝑐 and head
+ℎ∈ℋ ret, we score every token𝜏∈ℐ 𝑐 without averaging post-RoPE keys (𝐷1(𝜔𝑗)=1 ) by combining three
+normalizeddistributionson ℐ𝑐: (i)intra-chunktailattention 𝑠tail(𝜏)=E 𝑞∈𝑄𝑐,tail[Softmaxℐ𝑐(𝑞⊤𝐾⊤𝑐/√𝑑)𝜏]overthe
+final𝑊obs=24 chunk tokens; (ii) global Target-RoPE attention𝑠glob(𝜏)=E 𝑞∈𝑄fit[Softmaxℐ𝑐(𝑞⊤𝐾⊤𝑐/√𝑑)𝜏]; and
+(iii) normalized centered key ridge leverageˆℓlev(𝜏)∝ ˜𝑘⊤𝑐,𝜏(˜︁𝐾⊤𝑐 ˜︁𝐾𝑐+𝜇𝑐𝐼𝑑)−1˜𝑘𝑐,𝜏 (˜︁𝐾𝑐 =𝐾 𝑐−1¯𝑘⊤𝑐 ,𝜇𝑐 = </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>12𝑑𝑚𝑐
+
+
+
+˜︁𝐾𝑐
+
+
+2𝐹;
+Musco and Musco, 2017) to safeguard rare outlier entities missed by generic calibration queries:
+𝑠sal(𝜏)=Pool 5
+(︁
+0.50𝑠 tail(𝜏)+0.35𝑠 glob(𝜏)+0.15 ˆℓlev(𝜏))︁.(14)
+The top-𝑎 exact pairs(𝐾𝑐,anc,𝑉𝑐,anc) under 5-gram average poolingPool5 are retained in temporal order. At
+decodetime,query 𝑞 scoreschunklog-masses ˜ℓ𝑐(𝑞)=LSE(𝑞 ⊤𝐾⊤𝑐,anc/√𝑑),selectsthe Top-kchunks𝒯𝑘(𝑞)⊂[𝐶] ,
+estimates total middle log-massˆ︁ℓmid(𝑞)=LSE 𝐶𝑐=1(˜ℓ𝑐(𝑞))+𝜌 sub log(𝑚𝑐/𝑎) (𝜌sub=0.35 interpolating between
+peaked single-anchor dominance𝜌sub=0 and uniform sub-sampling𝜌sub=1 ), and fuses(𝑂∗live,ℓ∗live)via (5).
+Hardware Arithmetic Intensity &amp; Active HBM I/O Complexity.Offline prefix compilation executes batched Tensor-
+CoreGEMMsandsmall 𝑑×𝑑 (𝑑=128 )Choleskyfactorizationsin 𝒪
+(︁
+𝐿𝐻kv(𝑁fit𝑀𝑑+𝐶𝑑 3))︁ FLOPs(&lt;0.4s –1.9s
+7</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Theorem 3.3•Dual-Regime Partitioned Error Bound.Let ℐall=ℐ live∪ ⋃︁𝐶𝑐=1ℐ𝑐 with max𝜏∥𝑣𝜏∥2≤𝑉 max, where
+(𝑂∗live,ℓ∗live) is exact. If for query 𝑞∈R 𝑑, each active chunk estimator satisfies
+
+
+
+ˆ︁𝑂𝑐(𝑞)−𝑂 ∗𝑐(𝑞)
+
+
+2 ≤𝜀 𝑂
+and
+ˆ︁ℓ𝑐(𝑞)−ℓ ∗𝑐(𝑞)≤𝜀 ℓ, and Top-k routing retains𝒮𝑘(𝑞)={live}∪𝒯 𝑘(𝑞) with pruned tail mass𝛿𝑘(𝑞)B∑︁
+𝑐∉𝒯𝑘(𝑞)𝑤∗𝑐(𝑞), then
+
+
+
+ ˆ︃Attn(𝑞)−Attn ∗(𝑞)
+
+2
+≤𝜀 𝑂+2
+(︁
+tanh(𝜀ℓ)+𝛿 𝑘(𝑞)
+)︁
+𝑉max≤𝜀 𝑂+2
+(︁
+𝜀ℓ+𝛿 𝑘(𝑞)
+)︁
+𝑉max,(16)
+strictly independent of chunk count𝐶. Moreover,𝛿𝑘(𝑞)≤min |𝒯|=𝑘
+[︁∑︁
+𝑐∉𝒯 𝑤∗𝑐(𝑞)+(𝑒 2𝜀ℓ−1) ]︁.
+Proposition 3.4•Wiener-Optimal Streaming Shrinkage.Let 𝑌=𝑂 ∗𝑐(𝑞)− ¯𝑣𝑐 over𝑞∼𝒟 test have E[𝑌]=0 and
+E∥𝑌∥22 =𝜎 2𝑌. Decompose ˆ︁𝑌ntk(𝑞)=𝜓(𝑞) ⊤𝐴𝑐𝐵𝑐 =𝑌∥(𝑞)+𝜉(𝑞) into𝐿2(𝒟test)-orthogonal signal projection𝑌∥
+with𝑅2 BE
+
+𝑌∥
+
+22/𝜎2𝑌∈[0,1] and uncorrelated estimation noise𝜉 with𝜂2 BE∥𝜉∥22/𝜎2𝑌≥0 . Forˆ︁𝑌𝛾 =𝛾 ˆ︁𝑌ntk,
+normalized riskℛ(𝛾)BE
+
+
+
+ˆ︁𝑌𝛾−𝑌
+
+
+22/𝜎2𝑌 equals
+ℛ(𝛾)=(1−𝛾) </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Models.We evaluateDuo-NTKacross three open-weight instruction-tuned GQA Transformer backbones
+spanning two model families and scales: (1)Qwen2.5-1.5B-Instruct(Yang et al., 2024) (𝐿=28 ,𝐻𝑞 =12 ,
+𝐻kv =2 ,𝐺=6 , 𝑑=128 ) for layer-wise reconstruction, off-context derailment, and multi-module latency
+scaling(𝐾=4...64 ); (2)Qwen2.5-7B-Instruct(𝐿=28 ,𝐻𝑞 =28 ,𝐻kv=4 ,𝐺=7 ,𝑑=128 , 112KVheads); and
+(3)Llama-3.1-8B-Instruct(Dubey et al., 2024) (𝐿=32 ,𝐻𝑞 =32 ,𝐻kv=8 ,𝐺=4 ,𝑑=128 , 256KV heads) for
+standard long-context benchmark evaluations. All KV caches, anchor states, and NTK operator parameters
+arestoredandevaluatedinunquantizedfloating-pointprecision;for7B/8Bsingle-GPUmemoryefficiencyon
+16GBT4hardware,frozenbaseMLP/projectionweightsuseNF4weight-onlystoragewithnativeFP16Tensor
+Core compute, verified via an exact SDPA vs. partitioned-monoid sanity check achieving100.0% Top-1 token
+agreement on both </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>DUO-NTK: DUAL-REGIME COMPOSABLE NTK MEMORY5 Experimental Results
+■ RULERMulti-Length Retrieval(Hsieh et al., 2024): Exact passkey retrieval across4K, 8K, and 16K
+token haystacks under both Single-Key Needle-in-a-Haystack (S-NIAH, needles uniformly placed across
+{10%,30%,50%,70%,90%} depths) and Multi-Key Composable Needle-in-a-Haystack (MK-NIAH, requiring
+simultaneous recall of two distinct target keys amidst distracting records).
+■ Mechanistic Diagnostics: (i)28-layer hidden-state Cosine Similarity, Relativeℓ2 Error, andLSE Mean
+Absolute Error (MAE); (ii) Off-Context Derailment (KL_Drift relative to the unmounted base model
+when 8 irrelevant corpus modules are mounted during general MMLU/math/code queries); and (iii)
+Multi-Cartridge Composition Scaling (𝐾∈{4,16,32,64}modules up to16,384prefix tokens).
+Baselines &amp; Fair Budget Accounting.Every compressed baseline is evaluated </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>understrictly matched total memory
+compression(𝜅comp=8.0× , plus a higher-fidelity5.0× operating point forDuo-NTK) with identical explicit
+sink (𝑠=32 ) and local tail (𝜏tail=64 ) protection, countingevery stored float—including sink/tail KV caches,
+anchor KV slots, low-rank streaming operator matrices(𝐴𝑐,𝐵𝑐), mean keys¯𝑘𝑐, and scalar offsets𝑏𝑐: (1)
+Full KV Cache (1.0×)(uncompressed upper bound); (2)StaticNTK-Attention(Liang et al., 2025) (𝐶=1
+closed-form prefix operator across all heads); (3)StreamingLLM(8.0×)(Xiao et al., 2024) (sink + trailing
+local token window); (4)MeanPool KV( 8.0×)(uniform chunked post-RoPE average pooling); (5)H2O
+(8.0×)(Zhang et al., 2023) (global cumulative heavy-hitter eviction across prefix queries); (6)CaM(8.0×)
+(Zhang et al., 2024) (importance-gated merging of evicted KV states into surviving heavy-hitter anchors); (7)
+OfflineSnapKV( 8.0×)(Li et al., 2024) </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(5-gram smoothed tail-observation heavy-hitter selection); (8)Offline
+PyramidKV( 8.0×)(Cai et al., 2024) (layer-pyramidal funnel allocation summing to exact8.0× global budget);
+(9)Ada-KV( 8.0×)(Feng et al., 2024) (adaptive per-head observation-window budget allocation within each
+layer);(10)DuoAttention( 8.0×)(Xiaoetal.,2025)(concentrating 100%ofmiddleKVbudgetontothetop 35%
+retrieval heads while streaming heads keep sink + tail only); (11)CapKV(8.0×, ICML&#x27;26)(Yang et al., 2026)
+(information-theoretic log-determinant capacity maximization via output-space statistical leverage scores
+𝑤𝑖𝑢⊤𝑖 𝐴−1ℎ 𝑢𝑖);(12)CriticalKV( 8.0×,ICML&#x27;26)(Fengetal.,2026)(output-perturbation-constrainedcross-head
+eviction weighted by downstream output-projection norms
+
+
+
+𝑣𝑖𝑊(ℎ)𝑂
+
+
+2); and (13)GRKV(8.0×, EMNLP&#x27;26)
+(Peng et al., 2026) (closed-form global Woodbury ridge-regression reconstruction of evicted KV states </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>onto
+CriticalKVspan carriers). ForDuo-NTK, we fix𝜌ret=0.35 , chunk size≈384 –512 tokens, streaming rank
+𝑟𝑠 =6 , and defaultTop-krouting𝑘=4 across all tasks without per-dataset tuning, evaluating three streaming
+shrinkage regimes under strictly matched8.0× memory: unshrunk hybrid (𝛾ℎ =1 ), task-agnosticclosed-form
+holdout Wiener shrinkage(𝛾∗ℎ via (13)), and hard sparse-shrunk (𝛾ℎ =0 ), alongside orthogonal mechanism
+ablations and a decode-time routing sweep𝑘∈{2,4,8,16,32} . Complete backbone specifications, baseline
+equations,productionpseudocode,byte-exactmemoryledgers,andpromptprotocolsappearinAppendicesC
+to E.</blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Fewer Active Slots:Under strictly matched8.0× total memory (𝑘=4 , 252–253active KV slots vs.655–662
+unrouted slots, a2.6× active-slot reduction and20.8× vs. Full KV),Duo-NTK(𝛾=0 ) ranks#1on both
+Qwen2.5-7B( 32.45, surpassingCapKV&#x27;26 by+7.36,CriticalKV&#x27;26 by+8.53,GRKV&#x27;26 by+8.91, and
+DuoAttentionby+3.41)andLlama-3.1-8B( 34.99,surpassingCriticalKV&#x27;26by +7.03,GRKV&#x27;26by +7.22,
+CapKV&#x27;26 by+8.15,DuoAttentionby+8.65, andH 2Oby+1.94).</blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>DUO-NTK: DUAL-REGIME COMPOSABLE NTK MEMORY5 Experimental Results
+Backbone Method Comp. Active Slots Qasper MultiFieldQA HotpotQA 2WikiMQA GovReport Avg.
+Qwen2.5
+7B-Inst
+Full KV Cache (Oracle)1.0×5262 42.60 50.62 54.17 51.26 11.80 42.09
+StaticNTK-Attention(Liang et al., 2025)32.7×96 6.25 24.36 25.38 16.24 8.90 16.23
+StreamingLLM(Xiao et al., 2024)8.0×658 17.28 25.18 37.50 20.30 9.95 22.04
+MeanPool KV8.0×658 12.50 21.36 32.76 23.61 8.78 19.80
+H2O(Zhang et al., 2023)8.0×66225.4529.72 40.81 25.00 9.01 26.00
+CaM(Zhang et al., 2024)8.0×662 19.63 27.76 40.81 33.64 8.62 26.09
+OfflineSnapKV(Li et al., 2024)8.0×658 19.96 26.81 25.00 30.94 10.10 22.56
+OfflinePyramidKV(Cai et al., 2024)8.0×658 17.99 25.96 31.25 28.12 10.04 22.67
+Ada-KV(Feng et al., 2024)8.0×662 15.85 32.24 47.23 16.76 8.18 24.05
+DuoAttention(Xiao et al., 2025)8.0×662 21.6336.0140.38 38.16 9.02 29.04
+CapKV(ICML&#x27;26) (Yang et al., </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Duo-NTK(Hybrid𝛾=1, Ours) 8.0× 252 10.64 28.47 41.67 42.88 11.59 27.05
+Duo-NTK(Closed-Form Wiener𝛾∗ℎ, Ours) 8.0× 252 24.20 26.13 38.36 37.50 9.02 27.04
+Duo-NTK(Shrunk𝛾=0, Ours) 8.0× 252 18.79 32.64 54.17 44.62 12.03 32.45
+Duo-NTK(5.0×Hi-Fi, Ours) 5.0× 508 23.08 33.05 56.25 43.92 11.63 33.59
+Llama-3.1
+8B-Inst
+Full KV Cache (Oracle)1.0×5240 53.58 48.77 55.03 57.22 9.52 44.82
+StaticNTK-Attention(Liang et al., 2025)32.6×96 7.07 20.91 1.85 11.19 6.32 9.47
+StreamingLLM(Xiao et al., 2024)8.0×655 27.18 28.89 35.62 20.98 8.28 24.19
+MeanPool KV8.0×655 6.25 23.63 25.17 9.39 6.75 14.24
+H2O(Zhang et al., 2023)8.0×655 24.9438.74 47.7744.77 9.05 33.05
+CaM(Zhang et al., 2024)8.0×655 32.18 31.87 41.67 30.93 9.10 29.15
+OfflineSnapKV(Li et al., 2024)8.0×655 24.63 31.52 47.27 33.73 8.43 29.12
+OfflinePyramidKV(Cai et al., 2024)8.0×655 27.04 30.26 47.22 30.76 8.49 28.75
+Ada-KV(Feng et al., 2024)8.0×655 26.50 </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>25.63 41.05 32.37 8.50 26.81
+DuoAttention(Xiao et al., 2025)8.0×655 35.03 32.62 28.99 25.61 9.47 26.34
+CapKV(ICML&#x27;26) (Yang et al., 2026)8.0×655 27.85 27.01 35.90 34.87 8.58 26.84
+CriticalKV(ICML&#x27;26) (Feng et al., 2026)8.0×655 27.18 28.89 42.88 32.56 8.28 27.96
+GRKV(EMNLP&#x27;26) (Peng et al., 2026)8.0×655 27.47 28.89 42.88 30.92 8.67 27.77
+Duo-NTK(Hybrid𝛾=1, Ours) 8.0× 253 36.85 37.30 31.82 30.78 9.51 29.25
+Duo-NTK(Closed-Form Wiener𝛾∗ℎ, Ours) 8.0× 253 46.92 33.77 31.02 21.52 8.92 28.43
+Duo-NTK(Shrunk𝛾=0, Ours) 8.0× 253 43.46 33.77 36.09 52.39 9.24 34.99
+Duo-NTK(5.0×Hi-Fi, Ours) 5.0× 509 49.92 37.82 45.20 54.98 9.69 39.52
+Table 2.MainLongBenchresults acrossQwen2.5-7B-InstructandLlama-3.1-8B-Instructagainst twelve baselines
+(2023–2026). Bold denotes best within the8.0× equal-memory group (and5.0× Hi-Fi row);Duo-NTKranks #1 in
+macro-average across all8.0× methods on both models while </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>routing2.6× fewer active KV slots (𝑘=4 , 20.8× fewer than
+Full KV).
+2026 output-perturbation weighting (CriticalKVICML&#x27;26:5.0%–20.0%) and global ridge value merging
+(GRKVEMNLP&#x27;26: 5.0%–20.0%, 0%on MK-NIAHforLlama-3.1-8B)—missunpredictablemid-corpusneedles
+despite attending to2,030active slots.
+■ Closed-Form Wiener Dominance &amp;𝒪(1) Routed Efficiency:Among uniform-budget 2026 baselines,
+CapKV(Yang et al., 2026) reaches70%–80% at 16K because statistical leverage𝑢⊤𝑖 𝐴−1ℎ 𝑢𝑖 preserves rare
+covariance-outlier passkey vectors—corroborating our ridge-leverage anchor term in(14). However,
+bothCapKVandDuoAttentionperform no chunk routing, scaling active decode slots linearly𝒪(𝑀) to
+2,030–2,031 slots at16K (Figure 4c) and trailingDuo-NTKby−7.36 to−8.65 macro-F1 onLongBench.
+By contrast, task-agnosticDuo-NTK(Closed-Form Wiener𝛾∗ℎ)strictly dominates both manual𝛾=1
+and 𝛾=0 across all lengths </blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Toisolateeacharchitecturalmechanismanddecouplecompile-timeslotcapacityfromdecode-timechunktrun-
+cation, Figure 5 and Table 4 evaluate three orthogonal ablations and aTop-krouting scan (𝑘∈{2,4,8,16,32} )
+on the exact same8.0×compiled caches across both 7B/8B backbones:
+■ Span Pooling (𝑤=5 vs.𝑤=1 ):Removing 5-gram salience pooling (w/o Span Pooling ) causes the sharpest
+degradationonmulti-tokenpasskeyandscientificentityrecall,dropping 16K RULERfrom 35.0%→10.0%
+(−25.0%) onQwen2.5-7Band from 75.0%→50.0% (−25.0%, S-NIAH100%→60% ) onLlama-3.1-8B, while
+dropping qasper F1 from46.92→37.01 (−9.91) onLlama-3.1-8Band multifieldqa_en from 26.13→21.92
+onQwen2.5-7B. Multi-digit numbers and named scientific terms span3–5 BPE tokens; pointwise selection
+fragments contiguous spans, whereasPool5 preserves lexical continuity without post-RoPE key averaging
+(𝐷1(𝜔𝑗)=1).
+■ Target-RoPE Alignment &amp; Ridge </blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>21.52100.050.0 75.0
+−w/o Target-RoPE (Historical RoPE)252.9/2030.2MB337 42.10MB43.54 33.15 31.85100.050.0 75.0
+−w/o Ridge Leverage (𝜇𝑐 prior off)252.9/2030.2MB337 42.10MB43.29 29.46 32.71100.0 80.0 90.0
+−w/o Span Pooling (𝑤=1pointwise)252.9/2030.2MB337 42.10MB37.0139.16 47.2060.0 40.0 50.0
+Decode Routing Pareto:𝑘=2(71.6×HBM↓)252.9/2030.2MB227 28.34MB — — —100.050.0 75.0
+Decode Routing Pareto:𝑘=8(29.2×HBM↓)252.9/2030.2MB557 69.61MB — — —100.0 80.0 90.0
+Decode Routing Pareto:𝑘=16(16.3×HBM↓)252.9/2030.2MB997 124.63MB — — —100.0 80.0 90.0
+Decode Routing Pareto:𝑘=32(unrouted)252.9/2030.2MB1877 234.67MB — — —100.070.0 85.0
+Table 4.Orthogonal mechanism ablations,16K hardware telemetry, and decode-timeTop-krouting Pareto scan (8.0×
+total memory). Verified single-T4 compilation wall-clock time (including full-prefix holdout𝑄val exact-attention Wiener
+calibration across all layers) is3.98s </blockquote></details></li><li><strong>Contribution clarity — page 15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>compiled chunk𝑐stores exactly
+𝒞chunk=𝐿𝐻 kv
+(︂
+2𝜌ret𝑎𝑑+(1−𝜌 ret)
+(︁
+2𝑟𝑠𝑑+2𝑑+1
+)︁)︂
+𝑏fp bits.(18)
+By Theorem 3.1 and standard rate-distortion counting over𝑚𝑐 independent𝑑-dimensional token innova-
+tionsatdistortion 𝜀,anymemoryarchitecturewithrank- 𝑟𝑠 streamingoperatorsand 𝑎 retrievalanchorsper
+chunk can losslessly index at most𝒪
+(︁
+𝐻kv(𝜌ret𝑎+(1−𝜌 ret)𝑟𝑠)𝑑log(1/𝜀)
+)︁
+bits of arbitrary non-redundant
+key-value pairs per chunk. Consequently, when needle density within a single𝑚𝑐-token chunk exceeds
+𝑎 distinct high-entropy facts, or when multi-key queries scatter&gt;𝑘 target needles across&gt;𝑘 distinct
+15</blockquote></details></li><li><strong>Contribution clarity — page 16</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>corpus to materialize KV states and pre-RoPE calibration queries prior to closed-form Cholesky/leverage
+compilation( 0.15s–1.9sperdocumentonT4). LikeSnapKV,CapKV,andCartridges,itsmemoryandHBM
+bandwidth gains target persistent system prefixes, multi-turn QA, and modular document repositories
+rather than single-turn prompts with1-token outputs.</blockquote></details></li><li><strong>Contribution clarity — page 16</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>and routed chunk estimators in standard PyTorch SDPA without custom CUDA extensions. Because
+Python-level Top-k gather incurs a fixed≈20ms kernel launch floor across28–32 layers, wall-clock
+decoding crosses below explicit unrouted KV concatenation once total prefix length exceeds≈6K tokens
+(𝐾≥24 modules in Figure 3b); fusingTop-kchunk LSE gather directly into a single Triton FlashAttention
+epilogue would push this latency crossover down to&lt;2K tokens.</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +525,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>
@@ -98,7 +541,7 @@
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Provenance</p>
-            <ul><li>Metadata sources: arxiv, openalex</li><li>Latest revision / source update: 2026-12-22</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-24 05:46:59</li><li>Last seen by Paper Scout: 2026-12-26 05:44:42</li></ul>
+            <ul><li>Metadata sources: arxiv, openalex</li><li>Latest revision / source update: 2026-12-22</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-24 05:46:59</li><li>Last seen by Paper Scout: 2026-12-27 05:43:42</li></ul>
             <ul><li>DOI: 10.48550/arxiv.2612.37426</li><li>arXiv: 2612.37426</li><li>OpenAlex: W7254175241</li><li>arXiv IDs: 2612.37426</li><li>OpenAlex IDs: W7254175241</li></ul>
           </section>
           <section class="detail-panel">

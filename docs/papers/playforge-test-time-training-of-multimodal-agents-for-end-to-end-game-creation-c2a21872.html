@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Assessment inconclusive</p>
           <h1>PlayForge: Test-Time Training of Multimodal Agents for End-to-End Game Creation</h1>
           <p class="hero-copy">Zheng Zhang, Qi Chai, Yibo Gu, Yezhang Huang, Lu Yang, Zixun Sun, Hao Wang</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,484 @@
             <p>Large language model (LLM) agents have shown strong potential in automated game creation. However, existing methods mostly rely on prompt-driven multi-agent pipelines with frozen visual perception and fixed review orders, or static policies trained only before deployment. On an unseen game, even frontier coding loop...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Assessment inconclusive</h2>
+      <p>The study presents a clear and novel formulation of test-time training for multi-agent software engineering, supports its claims with solid empirical benchmarks and comprehensive ablations, and validates findings against multi-model judge setups.</p>
+      <p>The authors explicitly discuss key constraints, including the requirement of local gradient access to MoE gating layers (which precludes closed API vision models) and the reliance on automated replays rather than extended human subjective playtesting.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-27T05:59:54.952872+00:00.</p>
+        <p>Coverage: 121490 of 121490 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Large language model (LLM) agents have shown strong potential in automated game creation. However,
+existing methods mostly rely on prompt-driven multi-agent pipelines with frozen visual perception and
+fixed review orders, or static policies trained only before deployment. On an unseen game, even frontier
+coding loops struggle to locate brief visual bugs in long playtest videos without burning massive token
+budgets, and often break working features during blind multi-round repair. To overcome these limitations,
+we present PlayForge, an online test-time training framework for end-to-end game creation across 2D
+and 3D environments. Starting from a play-guided initial build, PlayRoute performs online MoE router
+training on a lightweight 3B-active local selector, updating only 0.06% gating weights from agent inspection
+traces to extract diagnostic frames. ReWire then performs replay-rewarded </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>with a local 3B-active sparse mixture-of-experts
+(MoE) selector [20] and updates its internal routing
+gates online during diagnostic frame selection. Matched
+to each query, PlayRoute scores single frames for inter-
+face details, ordered frame pairs for state transitions, or
+timelinestrataforepisodeoverviewswhilefilteringnear-
+duplicate frames. As inspections proceed on the same
+game, PlayRoute converts the coding agent&#x27;s natural
+follow-up actions, including regional zoom-ins, requests
+for omitted timestamps, and frame citations in repair
+plans, into preference pairs. Using gradient updates un-
+der a calibrated ranking objective and trust-region con-
+straint, it trains only the selector&#x27;s router gates (0.06%
+of parameters) and resets all weights when the task fin-
+ishes.
+For review topology optimization, ReWire formulates
+multimodal verification and repair as a learnable at-
+tributed </blockquote></details></li><li><strong>Contribution clarity — pages 3–4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>directed acyclic graph [69] paired with local
+harness synthesis. Directed edges decide whether each
+reviewer inspects the raw evidence packet or upstream
+reports, while node instructions specify target bugs
+to examine and verified working features to preserve.
+Guided by bias-controlled replay rewards across two
+initial trials, a Reviser optimizes both graph connec-
+tions and node instructions while a Harness Editor syn-
+3
+thesizes tailored prompts and local Python inspection
+tools, advancing recursively only from verified game ver-
+sions.
+We evaluate PlayForge on GameCraft-Bench [22], diag-
+nostic retrieval and chronological replay benchmarks,
+multiple foundation LLM backbones, and additional
+end-to-end 3D game creation tasks. With a 3B-active
+local selector training only 0.06% router gates, a single
+verification pass of PlayRoute surpasses three rounds
+of unguided agentic </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>self-refinement while cutting ac-
+ceptance verification tokens by 27.5% and multimodal
+verification traffic by 20.3%. Coupled with ReWire,
+replay-rewarded topology optimization consistently out-
+performs multi-agent baselines across DeepSeek and
+Qwen backbones under cross-judge evaluation, and of-
+floads heavy video inspection when scaling with frontier
+coding models such as GPT-6.2-Astra to resolve silent
+spatial defects in 3D games across diverse genres (Fig-
+ure 1).
+Our main contributions are summarized as follows:
+•WeintroducePlayForge, anend-to-endgamecreation
+framework that combines play-guided world construc-
+tion, automated 3D asset generation, and task-local
+online test-time training to replace costly brute-force
+refinement loops.
+•We propose PlayRoute for online MoE router train-
+ing, updating 0.06% gating weights on a 3B-active
+local selector from agent inspection traces </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>alongside
+view-matched scoring and duplicate filtering to cut
+acceptance verification tokens by 27.5%.
+•We design ReWire for replay-rewarded topology op-
+timization, adapting attributed review graph connec-
+tions, focus and preservation instructions, and local
+Python helper tools under dual-order gameplay re-
+play rewards with zero feature regression.
+•Experiments across GameCraft-Bench, diagnostic re-
+trieval logs, multiple LLM backbones, and 3D game
+creation tasks show that lightweight router training
+and topology optimization surpass multi-round un-
+guided coding baselines with substantially lower to-
+ken overhead.</blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>As illustrated in Figure 3, PlayForge unifies world con-
+struction, diagnostic visual perception, and multi-agent
+repairorchestrationintoaclosed-looptest-timetraining
+pipeline. Rather than relying on a frozen prompt-only
+harness, PlayForge treats each independent game cre-
+ation task as an isolated online training episode driven
+by build logs, playtest videos, and gameplay replay re-
+5
+wards, resetting all trained router weights and graph
+states before the next task begins.
+Table 1 summarizes how the three stages of PlayForge
+divide responsibilities across the development lifecycle.
+Stage I builds an initial executable game and records
+closed-loop gameplay trajectories alongside source code
+and build logs. Because raw playtest recordings are
+too long and redundant for direct multi-image prompt-
+ing, Stage II uses PlayRoute to extract a compact,
+chronologically ordered set of diagnostic </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>As the coding agent inspects delivered frames and plans
+repairs, its routine tool actions provide implicit supervi-
+sion on which visual candidates were informative (Fig-
+ure 6(d)). PlayRoute collects positive candidates from
+three natural agent behaviors: zooming into a region
+of a delivered frame, citing a delivered frame in a re-
+pair plan, or explicitly requesting timestamps inside
+the queried window that the selector omitted. It pairs
+these positives with hard negative candidates chosen
+from the highest-scoring candidates in the same pool
+that the agent ignored throughout that inspection. For
+instance, if a combat query returns three frames and
+the agent zooms into the post-hit health bar while ig-
+noring a high-scoring title banner, the banner becomes
+a hard negative against the post-hit frame.
+Because feedback from a single game offers a compact
+stream of noisy preference pairs, </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>online training exclusively on
+the linear MoE gating matrices across layers. These
+gating routers account for 0.06% of the selector&#x27;s total
+parameters, learning how existing visual and reasoning
+experts combine for the current game without distort-
+ing pretrained representations.
+Topreventasingleearlyscenefromskewingexpertrout-
+ing, PlayRoute holds the router weights at their pre-
+trained initializationϕ 0 during a brief warmup phase
+until enough valid inspections accumulate in the task
+buffer (Figure 6(e)). Thereafter, it samples a mini-
+batchDof preference triples(q, c +, c−)pairing a pos-
+itive candidate against a hard negative on the same
+query, and minimizes a softplus margin ranking loss:
+Lrank(ϕ) = 1|D| ∑︂
+(q,c+,c−)∈D
+log
+(︂
+1 + exp
+(︂ m−s ϕ(q, c+)
+β
++ sϕ(q, c−)β )︂)︂,
+(4)
+with target marginmand temperatureβ. Because pair-
+wisedifferencesaloneallowunboundedglobalscoredrift
+that </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>would destabilize the early-stopping threshold, we
+pair ranking with a binary cross-entropy score calibra-
+tion term:
+Lbce(ϕ) = 12|D| ∑︂
+(q,c+,c−)∈D
+(︂
+log
+(︁
+1 + exp(−sϕ(q, c+)/β))︁
++ log
+(︁
+1 + exp(sϕ(q, c−)/β))︁)︂.
+(5)
+Combining calibrated ranking with quadratic regular-
+ization toward the base router weights gives the total
+router objective:
+Ltotal(ϕ) = (1−ω)L rank(ϕ) +ωL bce(ϕ)
++ η2 ∥ϕ−ϕ 0∥22, (6)
+balanced by weightsωandη. After an optimizer step
+produces updated router weights ˜ϕt, Euclidean trust-
+region projection bounds relative drift around the base
+initialization:
+ϕt ←ϕ 0 + min
+(︂
+1, ρ∥ϕ0∥2
+∥ ˜ϕt −ϕ 0∥2
+)︂
+×( ˜ϕt −ϕ 0),
+(7)
+with relative trust radiusρuntil task completion re-
+stores the initial router weights.</blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To evaluate each candidate version reliably, ReWire ex-
+ecutes dual-trace replays on an isolated copy of the can-
+didate using both its updated input traces and the orig-
+inal traces from the reference version. Replaying up-
+dated traces tests newly repaired behavior, while replay-
+ing original reference traces checks backward compati-
+bility on previously working mechanics. An LLM judge
+compares the candidate and reference versions across
+the requirement checklistCunder two swapped anony-
+mous presentation orders to control position bias [65],
+assigningd (o)j ∈ {1,0,−1}for improved, tied, or de-
+graded behavior on requirementjin ordero:
+∆ = 12|C|
+2∑︂
+o=1
+∑︂
+j∈C
+d(o)j .(9)
+We map∆to a bounded scalar reward with penalties
+whenever the project fails to build or regresses on an
+existing requirement, accepting a candidate only when
+both presentation orders prefer it overall with∆&gt;0
+and zero </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>broken features.
+For each task, structural optimization begins by run-
+ning two complementary initial review graphs sepa-
+rately on the starting game. The first pairs Visual and
+Controls checks to probe interface clarity and input re-
+sponse, whereas the second pairs Progress and Runtime
+checks to probe game loop logic and execution stabil-
+11</blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>FunctionalVisuals↑ Art andPresentation↑ Overall↑
+RGC† [5] 59.42 41.36 57.52 70.71 56.76
+GCA† [68] 78.25 63.17 61.26 68.82 67.15
+Claude Code 76.33 62.08 59.44 72.85 67.61
+HarnessPro [25] 78.74 61.84 73.04 79.03 72.10
+Claude Code + Video 82.53 64.98 66.73 77.37 72.23
+HoH [42] 87.66 69.66 79.22 85.29 79.27
+PlayRoute (Ours) 93.46 76.65 85.09 86.73 83.98
+Table 3Single-round game construction comparison on GameCraft-Bench.All methods use DeepSeek-V4.1-
+Flash as the frozen coding model across all 45 tasks under a matched single-round budget. Scores range from 0 to 100,
+with failed builds scored as zero. Methods marked with† follow the reference evaluation protocol of RGC [5], whereas all
+remaining methods are evaluated under an identical maximum-reasoning judge.
+ity. Among the resulting candidates that pass the re-
+play check against the starting game, ReWire selects
+the highest-reward version </blockquote></details></li><li><strong>Contribution clarity — pages 12–13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To isolate online router training on long playtest record-
+ings from multi-round coding variance, we first evaluate
+PlayRoute on GameCraft-Bench [22] under a matched
+single-round construction protocol. Following the bal-
+anced task suite used by HoH [42] and RGC [5], the
+12
+System variant CoreMechanics↑ ContentDepth↑ FunctionalVisuals↑ Art andPresentation↑ Overall↑ TotalTokens↓ VerifyTraffic↓
+w/o Initial Planning 90.27 71.65 80.18 84.16 80.10124.9M–
+w/o Local Selector 92.54 76.74 84.24 86.26 83.57 137.2M 83.7M
+w/o Score Calibration 91.2377.4282.97 85.56 83.18 158.6M –
+PlayRoute (Ours) 93.4676.6585.09 86.73 83.98127.6M66.7M
+Table 4End-to-end component ablation for PlayRoute across 45 GameCraft-Bench tasks.&quot;Total Tokens&quot;
+reports end-to-end coding-agent call tokens per task. &quot;Verify Traffic&quot; reports wire-level multimodal verification tokens
+during post-playtest inspection and repair for </blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>variants sharing the same 64.9M-token build and playtest prefix. Dashes
+indicate runs without separate stage-level traffic logs. All variants reach 100% build success.
+benchmark covers diverse 2D game genres (Section A).
+For each generated build, an automated input probe
+verifies active control bindings before recording multi-
+ple episodes of closed-loop playtesting.
+All single-round methods share frozen DeepSeek-V4.1-
+Flash as the coding agent so differences reflect visual
+verification and online router training. We use open-
+source Qwen3.6-35B-A3B as the local sparse MoE selec-
+tor in PlayRoute, training only its internal linear router
+gates online while keeping all vision and expert layers
+frozen. We compare PlayRoute against single-round
+Claude Code, Claude Code + Video receiving the same
+probe-verified recordings for one revision pass, RGC [5],
+GCA [68], HarnessPro [25] optimized </blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>As shown in Table 3, PlayRoute achieves the highest
+overall score and leads on all four evaluation dimensions
+under a single-round budget. Without visual playtest
+evidence, text-onlyClaudeCodestrugglesmostinFunc-
+tional Visuals because interface overlaps and missing
+visual cues trigger no runtime errors. Notably, giving
+Claude Code + Video direct access to the exact same
+closed-loop recordings brings only a modest overall gain.
+Long playtest videos dominated by idle navigation over-
+whelm unguided frame browsing and cause the coding
+agent to miss brief failure moments.
+Structured multi-role verification in single-round
+HoH [42] improves build quality across all dimensions.
+Under the same budget, PlayRoute outperforms HoH
+by a clear margin, with particularly strong gains in
+Core Mechanics, Content Depth, and Functional Visu-
+als. Supplying view-matched visual evidence helps the
+coding </blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>agent tell whether a defect stems from input
+handling, state transitions, or HUD rendering within a
+single verification pass.
+The component ablations in Table 4 confirm both qual-
+ity and token-efficiency benefits. Removing initial spec-
+ification planning causes the sharpest drop in Content
+Depth because the Builder omits secondary game stages
+and progression rules. Starting from identical initial
+builds and recordings, removing the local PlayRoute se-
+lector in favor of direct frame browsing lowers mechan-
+ical and visual quality while consuming substantially
+more coding-agent tokens and multimodal verification
+traffic (Section B).</blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 5 compares frame selection strategies under
+frozen initial router weights. Packing numbered candi-
+date thumbnails into one crowded multi-image prompt
+performs far worse than simple uniform sampling due to
+resolution loss and cross-image position bias. Scoring
+each candidate independently through binary verifica-
+tion log-odds lifts recall across the board, and suppress-
+ing visual duplicates with single-frame marginal utility
+brings further gains. Adding ordered before-and-after
+pairs for transition checks and stratified timeline sam-
+pling for overview checks yields the strongest overall
+recall across all diagnostic views.
+Table 6 examines which parameters to train and when
+to begin online gradient updates during chronological
+query replay. Training a linear output head immedi-
+ately after the first inspection degrades ranking calibra-
+tion on early queries because feedback from </blockquote></details></li><li><strong>Contribution clarity — pages 13–14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>a single
+scene is sparse and noisy. Training only internal MoE
+router gates without warmup preserves overall ranking
+stability, yet early queries still fluctuate before enough
+game-specific visual context accumulates.
+Holding router weights fixed during a short warmup
+13
+Selection strategy Overall Recall↑Detail Recall↑Overview Recall↑Transition Recall↑
+Multi-Image Prompt 0.1551 0.2047 0.1085 0.1145
+Uniform Sampling 0.2510 0.3328 0.1385 0.2333
+Independent Top-Score 0.2961 – – –
+Single-Frame MMR 0.29930.39400.1512 0.3084
+PlayRoute Selector 0.3038 0.3940 0.1676 0.3253
+Table 5Ablation study on diagnostic frame retrieval.We report recall under frozen initial router weights across 154
+diagnostic queries from 35 games at an average budget of 4.93 frames per query. Dashes indicate view-agnostic top-score
+ranking.
+Online training setting AUROC↑ OverallRecall↑ TrainedRecall Gain↑ Early Queries(1 </blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>to 2)↑ Mid Queries(3 to 5)↑
+Frozen Selector 0.5497 0.2875 0.0000 0.0000 0.0000
+Residual Output Head (Warmup 1) 0.5304 0.2904 +0.0029−0.0197+0.0484
+Router Gates Only (Warmup 1)0.55050.2914 +0.0038−0.0446+0.0474
+Router Gates Only (Warmup 2) 0.5462 0.3047 +0.0211+0.0281+0.0315
+Router Gates Only (Warmup 3)0.54390.3093 +0.03430.0000+0.0652
+Table 6Ablation study on online test-time router training.We evaluate chronological query replay under fixed
+per-query budgets across 20 multi-query games (112 post-initial queries with mixed positive and negative labels). &quot;Overall
+Recall&quot; averages across all 112 queries, whereas &quot;Trained Recall Gain&quot; averages recall improvements over post-warmup
+queries (112, 91, and 71 queries for warmup lengths of one, two, and three).
+phase prevents narrow early scenes from skewing ex-
+pert routing. Buffered router training steadily improves
+retrieval recall on </blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Having evaluated single-round online router training,
+we next evaluate multi-round reward-guided topol-
+ogy optimization with ReWire across all 45 tasks in
+GameCraft-Bench [22] over multiple foundation back-
+bones and judge protocols, followed by end-to-end 3D
+game creation. Every run performs online optimiza-
+tion strictly within each test task using the public task
+prompt and generated play trajectories, resetting all
+learned states between tasks.
+We test two foundation LLMs, DeepSeek-V4.1-Flash-
+1017 and Qwen3.8-max, executing coding and harness
+sessions through a unified Claude Code agent interface.
+We compare ReWire against five baselines: Claude
+Code, RGC, GCA, HarnessPro, and OpenGame. For
+Claude Code, we run several rounds of self-refinement
+in a single conversation. RGC [5] reviews gameplay
+acrossiterationsandselectsamonggameversions, while
+GCA [68] follows a fixed verification </blockquote></details></li><li><strong>Contribution clarity — page 15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>68.13
+RGC [5] 52.87 30.41 44.99 65.57 48.27
+GCA [68] 70.57 50.11 47.72 64.23 57.76
+HarnessPro [25] 69.16 57.69 55.67 63.23 61.05
+OpenGame [15] 85.73 67.43 66.52 77.35 73.51
+ReWire (Ours) 88.10 72.93 72.37 81.10 77.98
+Table 7Performance comparison on GameCraft-Bench.DeepSeek-V4.1-Flash-1017 scores each dimension from 0 to
+100. We report the mean across all 45 tasks. Following GameCraft-Bench [22], we compute the overall score using the default
+weights for Core Mechanics (15%), Content Depth (35%), Functional Visuals (15%), and Art and Presentation (35%).
+ized skills for game coding. Baseline configurations and
+judging controls are detailed in Section D.
+We use DeepSeek-V4.1-Flash-1017 to score all methods
+in the main multi-round comparison. The judge scores
+each retained game on the four dimensions of the of-
+ficial GameCraft rubric, namely Core Mechanics, Con-
+tent Depth, Functional </blockquote></details></li><li><strong>Contribution clarity — page 15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>As shown in Table 7, ReWire achieves the highest
+overall score and leads on all four evaluation dimen-
+sions with both backbones. Among the baselines,
+Claude Code performs best with DeepSeek, while
+OpenGame [15] performs best with Qwen. Interest-
+ingly, we observe a similar pattern in both settings. The
+strongest baseline achieves its highest score in Core Me-
+chanics and its lowest score in Functional Visuals. This
+suggests that even when an agent implements the game
+mechanics well, players may still have difficulty inter-
+preting the visual cues they need to act.
+On both backbones, ReWire achieves its largest gain
+over the strongest baseline in Functional Visuals. We
+attribute this improvement to the use of gameplay re-
+plays in the review process. For example, a car may
+respond correctly to steering commands even when the
+player has difficulty seeing where the road turns. By
+15</blockquote></details></li><li><strong>Contribution clarity — page 17</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The construction ablations in Table 8 show that the
+Designer and the independent Reviewer both improve
+the games produced by either backbone. The Designer
+gives the Builder a concrete gameplay goal, while the
+independent Reviewer tests the implementation against
+that goal. Skipping the initial repair causes the largest
+drop on both backbones, especially on Qwen. Acting on
+thefirstplaytestgiveslaterreviewersastrongerstarting
+game and lets them spend their next round on features
+that depend on the basic mechanics.
+We next compare the optimized graph with a randomly
+sampled graph by applying both to the same starting
+games. As shown in Table 9, replay-rewarded graph op-
+timization yields higher final scores on both backbones.
+We obtain further improvements by continuing from the
+version selected after the initial trials. By retaining suc-
+cessful edits, the Builder can focus on the </blockquote></details></li><li><strong>Contribution clarity — page 17</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>remaining
+issues in the next round.
+We further examine the role of the instructions assigned
+to each reviewer while keeping the revised graph connec-
+tions fixed. Specifying which issues to check and which
+features to preserve increases the adoption rate and im-
+proves the final score on both backbones. These in-
+structions help reviewers distinguish a feature that still
+Method DeepSeek Judge↑Qwen Judge↑
+DeepSeek-V4.1-Flash-1017
+Claude Code 79.69 80.20
+Starting game 82.23 82.15
+Random graph 81.28 82.84
+ReWire (Ours) 83.35 84.23
+Qwen3.8-max
+Claude Code 68.13 71.65
+Starting game 75.71 81.01
+Random graph 76.93 81.30
+ReWire (Ours) 77.98 82.73
+Table 11Cross-judge evaluation.We group games
+by the LLM that generated them. DeepSeek and Qwen
+independently score the same gameplay frames using the
+GameCraft-Bench rubric.
+needs repair from one that an earlier edit has already
+restored.
+As shown in </blockquote></details></li><li><strong>Contribution clarity — page 18</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To examine how the choice of judge affects the rank-
+ing of different methods, we ask DeepSeek and Qwen
+to score the same gameplay frames. As shown in Ta-
+ble 11, ReWire consistently outperforms Claude Code
+and the random graph baseline across both judges and
+both backbones.
+For games generated by DeepSeek, the two judges differ
+on whether a randomly sampled review graph improves
+uponthestartinggame. WithReWire, bothjudgesgive
+the refined games a higher average score than the start-
+ing games on each backbone. We extend this evaluation
+to two additional review workflows in Table 18.</blockquote></details></li><li><strong>Contribution clarity — page 19</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The tasks in GameCraft-Bench rely on shared 2D as-
+set packs, whereas building 3D games from scratch
+requires creating custom geometry, animations, and
+shaders alongside gameplay code. To test whether Play-
+Forge generalizes beyond standard 2D benchmarks, we
+design additional 3D game tasks across diverse genres
+using GPT-6.2-Astra as the backbone paired with our
+automated 3D asset pipeline (Section 3.3).
+During construction, GPT-Image generates ortho-
+graphic reference views, and RMBG-2.0 [66] performs
+soft-edge background removal and color spill cleanup.
+Hunyuan3D-2 [64] converts these clean views into de-
+lighted and textured 3D meshes. Animated units are
+then rigged via UniRig [53] and simplified through
+polygon reduction and baking in Blender 4.2 before
+the Builder applies custom GLSL volumetric and PBR
+shaders.
+Figure 11 shows four representative examples, where
+realistic 3D assets </blockquote></details></li><li><strong>Contribution clarity — page 19</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>While PlayForge improves autonomous game creation
+across 2D and 3D tasks, two practical limitations re-
+main. First, online router training in PlayRoute re-
+quires gradient access to internal MoE gating layers
+on a local model, introducing local GPU overhead
+and excluding closed API vision models. Second, al-
+though replay rewards reliably verify functional me-
+chanicsandvisualclarity, assessingwhetheragenerated
+game sustains long-term human enjoyment still requires
+extended human playtesting. Exploring lightweight
+routing distillation and human-in-the-loop co-design re-
+mains promising future work.</blockquote></details></li><li><strong>Contribution clarity — page 26</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>recalls
+of 0.2904, 0.2739, and 0.2754 and AUROC values of
+0.5304, 0.5348, and 0.5074, so Table 6 reports10−3 as
+its strongest setting. Router Gates Only uses learning
+rate1.5×10 −4 withη= 0.25andρ= 0.025atW= 1,
+and|Q| ≤4,η= 0.30, andρ= 0.020for buffered runs
+atW∈ {2,3}.
+Across all 45 end-to-end tasks in Table 4, PlayRoute
+and the selector and calibration ablations share an iden-
+tical initial build and playtest prefix consuming 64.9M
+coding-agent call tokens per task. Coding-agent call to-
+kens sum completed stage-turn contexts, whereas multi-
+modal verification token traffic counts all wire-level API
+request tokens across post-playtest verification and re-
+pair, including tool-call retries and context compaction
+turns. During post-playtest verification and repair,
+PlayRoute consumes 62.8M call tokens and 66.7M veri-
+fication traffic tokens per task with a task median score
+of 85.72 and </blockquote></details></li><li><strong>Contribution clarity — page 28</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We replay and score the same retained games three
+times to examine judge variance. As shown in Ta-
+ble 17, ReWire achieves the highest primary score on
+both backbones, matches the three-run mean of ran-
+dom graph sampling on Qwen, and stays within 0.04
+points on DeepSeek while maintaining a clear margin
+over Claude Code and the fixed review graph across all
+runs.</blockquote></details></li><li><strong>Contribution clarity — page 28</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 18 extends cross-judge evaluation to include the
+fixed review graph and graph revision driven by re-
+port utility alone. Incorporating replay feedback al-
+lows ReWire to outperform report-only revision across
+all four backbone-judge pairs, with particularly strong
+gains on Qwen-generated games and in both cross-
+model judging settings where the judge differs from the
+generator backbone.</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +550,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>
@@ -98,7 +566,7 @@
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Provenance</p>
-            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-12-22</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-26 05:41:29</li><li>Last seen by Paper Scout: 2026-12-26 05:41:29</li></ul>
+            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-12-22</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-26 05:41:29</li><li>Last seen by Paper Scout: 2026-12-27 05:40:09</li></ul>
             <ul><li>arXiv: 2612.40781</li><li>arXiv IDs: 2612.40781</li></ul>
           </section>
           <section class="detail-panel">

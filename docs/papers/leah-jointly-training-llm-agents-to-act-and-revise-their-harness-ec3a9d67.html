@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>LEAH: Jointly Training LLM Agents to Act and Revise Their Harness</h1>
           <p class="hero-copy">Jiangweizhi Peng, Adel Elmahdy, Jiaxiang Li, Ruida Zhou, George Cheng, Taha Kass-Hout, Cao Xiao, Mingyi Hong</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,389 @@
             <p>Large language model (LLM) agents rely on a harness that structures their context and mediates their interactions with tools and the environment. A useful harness must fit what the model can already do and adapt to what the task requires at each step. Most existing approaches fall short on both counts: they optimize...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The paper addresses a significant challenge in LLM agent training by uniting prompt/harness adaptation and policy learning under a principled hierarchical RL framework. Empirical validation is comprehensive and well-controlled against meaningful baselines.</p>
+      <p>The authors explicitly disclose limitations, including restricting revisions to episode-local editable content rather than cross-episode transfer, and evaluating on a subset of categories in MedAgentGym.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-27T06:17:11.326624+00:00.</p>
+        <p>Coverage: 97290 of 97290 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Large language model (LLM) agents rely on a harness that structures their context
+and mediates their interactions with tools and the environment. A useful harness
+must fit what the model can already do and adapt to what the task requires at each
+step. Most existing approaches fall short on both counts: they optimize either
+the model or the harness while holding the other fixed, and the resulting harness
+applies the same guidance throughout a task. We propose LEAH, which jointly
+trains an agent to decide when and how to revise its harness during execution
+and to take environment actions under the resulting harness. A harness revision
+can shape multiple subsequent actions, making its value depend on the execution
+behavior it induces. To account for this dependence, LEAH uses hierarchical re-
+inforcement learning with separate advantage estimates that credit revisions for
+downstream </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>execution and evaluate environment actions relative to their harness
+context. Across three agent benchmarks, LEAH outperforms both training un-
+der a fixed harness and joint training without hierarchical credit assignment. It
+achieves a 96.43% success rate on ALFWorld, a task goal completion score of
+65.48 on AppWorld Test-Normal, and a 76.04% success rate on MedAgentGym.
+Our analysis further shows that joint hierarchical training leads the model and its
+harness to co-adapt: harness revisions become more relevant and actionable, and
+the model becomes better at leveraging them during execution.</blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Jiang et al., 2026; Peng et al., 2026). As the example above
+shows, improving only one side can leave the agent&#x27;s errors unresolved. This leads to our research
+question:how can an agent jointly learn to improve its own harness and to act well under it?
+To answer this question, we proposeLEAH(LE arn to Act and Harness), a framework forjointly
+training an LLM agent to act and revise its harness. In LEAH, harness revision is part of the
+agent&#x27;s decision process: the agent learns when and how to revise its harness, and how to act well
+under the revised harness. Both behaviors are trained toward the same task objective. A revision
+is judged by how well the agent performs after making it, and the agent learns to act under the
+harnesses its own revisions produce.
+Jointly learning the two behaviors poses a credit-assignment challenge: a revision receives no direct
+reward, and its value is </blockquote></details></li><li><strong>Contribution clarity — pages 2–3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>realized only through later actions. Since each revision remains in effect
+until the next, the agent&#x27;s decisions have a natural hierarchical structure in which each revision
+sets the context for a sequence of environment actions. Standard flat RL ignores this structure by
+2
+Preprint
+a
+b
+Dynamic harnessing during execution
+Joint learning with hierarchical credit assignment
+Environment
+Tools and task state
+Agent
+Model
+Decide action or
+harness revision
+Harness
+Operating guidance
+and context
+Instructions
+Skills / procedures
+Memory / progress
+Tool-use guidance
+Execution history
+Actions, observations,
+progress so far
+Current observation
+Action to environment
+History Window
+Record action
+Update
+harness
+Shape
+future action
+New observation
+Learning signal for harness adaptation — when and how to revise
+Initial harness Revised harness
+Task Descriptions
+Initial Instructions
+...
+Updated </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>instructions
+Learned Skills
+Recorded Memories
+...
+Act Act Act Act ActUpdateharness Task Outcome
+Learning signal for acting — improve the model&#x27;s action policy
+Figure 2: Overview of LEAH. (a) During execution, the agent can either act in the environment or
+revise its episode-local harness based on the interaction history; the revised harness then conditions
+subsequent actions. (b) LEAH jointly learns harness revision and execution with hierarchical credit
+assignment: revisions receive credit through the downstream behavior they induce, while environ-
+ment actions are optimized relative to the harness context under which they are taken.
+treating revisions and actions alike, and in our experiments it yields only limited and inconsistent
+gains over training under a fixed harness (Sec. 5.2). We therefore train LEAH withhierarchical
+reinforcement learning(Figure 2), using separate but coupled </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>credit signals: a revision is credited
+for the execution it enables, while each environment action is judged relative to what is expected
+under the current harness.
+We evaluate LEAH on three interactive environments spanning household tasks, digital assistance,
+and medical reasoning. LEAH outperforms the strongest RL-trained baseline by 6.43 points on
+ALFWorld (Shridhar et al., 2021), 3.58 points on AppWorld Test-Normal, and 4.16 points on
+MedAgentGym (Xu et al., 2026a). Our experiments further show that allowing agents to revise
+their harness improves performance even with frozen model weights. When revision and execution
+are trained jointly, hierarchical credit assignment yields substantially stronger gains than flat RL.
+We also observe that the two behaviors co-adapt during training. Harness revisions become more
+relevant and actionable, and the agent makes greater task progress </blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We generalize the fixed-harness formulation by allowing the agent to revise part of its harness during
+execution. Each episode begins from a common base harness and an empty editable state. At each
+4
+Preprint
+step, the agent either acts directly under its current harness or, based on the interaction history,
+decides to revise the harness and then acts under the revised version. Revisions persist within the
+episode but are reset between episodes; what transfers across tasks is the learned revision behavior
+rather than the edited content itself.
+Formally, we decompose the harness into a fixed base componentH base and episode-local editable
+contentc t, initialized asc 0 =∅at the start of each episode. The harness active at steptisH t =
+Hbase ⊕c t, where⊕is a deterministic operator that incorporates the editable content into the base
+harness. In our main experiments with ReAct,c t contains </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>textual memory, skills, and additional
+instructions (Fig. 7). Revisions cannot modify the environment, action semantics, reward, or success
+criteria.
+LetZdenote the space of admissible revisions. Each revisionz∈ Zis a single atomic edit to
+one entry of the editable content: it adds a new entry (ADD), modifies an existing entry (EDIT), or
+deletes an existing entry (DELETE), together with any text the operation requires. We also introduce
+a null revision⊥/∈ Z, which leaves the harness unchanged, and defineZ=Z ∪ {⊥}.
+At each step, the agent first decides, under the current harnessH t, whether to revise it; we denote
+this decision byd t ∈ {0,1}. Ifdt = 1, the agent then writes a revisionz t ∈ Z, which may still be
+⊥if it finds that no edit is needed. Ifd t = 0, the harness is left unchanged andz t =⊥. The harness-
+revision policyπ revϕ (dt, zt |h t,H t)covers both the decision to revise and </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the revision written after
+it, whereϕdenotes the parameters governing harness revision.
+Letc +t =U(c t, zt)denote the editable content after applyingz t, whereUis a deterministic update
+operator withU(c t,⊥) =c t. The resulting harness is
+H+t =H base ⊕c +t .(7)
+The execution policy then selects an environment action conditioned on the resulting harness,
+at ∼π execθ (︁· |ht,H +t )︁ ,(8)
+whereθdenotes the parameters governing task execution. After the environment transition, the
+revised editable state persists to the next step:
+ct+1 =c +t ,H t+1 =H base ⊕c t+1 =H +t .(9)
+Revision and execution are therefore coupled through the active harness. Within a step, the revision
+determines the context in which the action is generated:
+pθ,ϕ (dt, zt, at |h t,H t) =π revϕ (dt, zt |h t,H t)π execθ (︁at |h t,H +t )︁ .(10)
+Whend t = 0,H +t =H t, and the decision not to revise and the actiona t come from </blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To jointly optimize the agent&#x27;s harness-revision policyπrevϕ and execution policyπ execθ , we retain the
+task-return objective in Eq. 5. The difference is that the active harness now evolves under a revision
+policy rather than remaining fixed throughout the episode:
+J(θ, ϕ) =Ex∼pX , ξ∼pθ,ϕ(·|x) [Rx(ξ)],(11)
+5
+Preprint
+wherep θ,ϕ(ξ|x)denotes the trajectory distribution induced by both policies together with the task
+environment.
+This objective can in principle be optimized directly using standard policy-gradient methods such
+as PPO (Schulman et al., 2017) or GRPO (Shao et al., 2024). The challenge lies in how revision
+and execution contribute to task return. An environment action directly interacts with the task en-
+vironment, whereas a harness revision modifies the guidance used to generate multiple subsequent
+actions. Once established, the resulting harness remains active until another </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>revision or episode
+termination. A revision can therefore influence an interval of execution rather than only the imme-
+diately following action. Moreover, the value of this persistent guidance depends on the execution
+policy&#x27;s ability to exploit it, while the revision policy determines the harness contexts under which
+execution is performed and learned. Flat joint training updates both behaviors from task feedback,
+but does not explicitly organize credit around the execution supported by each persistent harness and
+its dependence on revision. Indeed, our results in Sec. 5.2 and 5.3 show that flat joint training yields
+weaker task performance and weaker behavioral coordination between harness and execution.
+Motivated by the limitations of flat RL, we seek to exploit this persistent and interdependent structure
+throughhierarchical reinforcement learning. We construct distinct but coupled </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We begin from the two decision points induced by each revision–execution step. A revision first
+transforms the current harnessH t into the resulting harnessH +t , after which the agent acts under
+the resulting context. This gives two points at which the expected downstream task return can be
+evaluated: before revision and after revision. We present the high-level idea of advantage estimation
+for each decision here and defer the full derivation to Appendix E.1.
+LetV rev(ht,H t)denote the expected remaining task return before the revision decision, and let
+V exec(ht,H +t )denote the expected remaining return once the resulting harness has been established.
+We assign revision credit according to
+Arevt =V exec(ht,H +t )−V rev(ht,H t),(12)
+so that a revision decision is reinforced when it moves the agent to a more valuable execution context.
+Execution credit is defined relative to the </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>harness established by the revision decision. OnceH +t is
+fixed, the environment actiona t affects the task environment, producing the immediate rewardr t
+and the next interaction historyh t+1. The system then arrives at the next pre-revision decision point
+(ht+1,H t+1). We use the following one-step execution credit signal
+Aexect =r t +γV rev(ht+1,H t+1)−V exec(ht,H +t )(13)
+to measure whether the selected environment action yields greater downstream task value than ex-
+pected under the harness context established by the revision decision.
+We refer to this scheme ashierarchicalcredit assignment because it follows the two-level structure
+of the revision–execution process: an applied edit persists and conditions all subsequent actions
+until it is changed, and a revision receives no reward of its own. Revisions are therefore credited
+only through the execution context they create, while </blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>each action is credited relative to the harness
+under which it is taken. The two credit signals are alsocoupled: revision credit is defined through
+the value of the post-revision execution context, while execution credit bootstraps from the value of
+the next revision decision point, so each signal depends on the value function at the other decision
+point. This mirrors the underlying interaction: revision changes the conditions for execution, and
+execution determines the state from which the next revision decision is made.
+6
+Preprint
+Table 1:Performance of LEAH. We report success rate on validation set for ALFWorld, Task-
+Goal-Completion (TGC) on test-normal and test-challenge for AppWorld, and category-wise and
+average success rates for MedAgentGym. The upper panel evaluates frozen base models at inference
+time, the middle panel evaluates closed-source models, and the lower panel </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>compares performance
+after training. &quot;–&quot; denotes not applicable or not evaluated.
+Method ALFWorld AppWorld(%) MedAgentGym(%)SR (%)↑Test-N↑Test-C↑ MedCalcBench↑BioCoder↑NPowerAI↑Avg.↑
+Base Model (Frozen Weights)
+ReAct 41.42 22.02 11.75 31.25 18.75 28.13 26.04
+Periodic Revision (T=3) 37.10 29.17 15.11 37.50 18.75 31.25 29.17
+Periodic Revision (T=5) 42.90 28.57 15.59 34.38 21.88 31.25 29.17
+Periodic Revision (T=10) 39.30 30.36 17.03 28.13 21.88 28.13 26.04
+Periodic Revision (T=20) 42.14 29.76 17.27 – – – –
+On-Demand Revision 45.00 31.55 17.75 37.50 18.75 40.63 32.29
+Closed-source Models
+GPT-5.4 (ReAct) 70.95 71.43 – 87.50 75.00 59.38 73.96
+GPT-5.4 (On-Demand Revision) 78.57 73.21 – 90.63 75.00 62.50 76.04
+GPT-5.6-Sol (ReAct) 90.95 67.86 – 87.5081.2562.5077.08
+GPT-5.6-Sol (On-Demand Revision) 90.71 73.21– 90.63 78.13 59.38 76.04
+RL Trained Agents
+ReAct + GRPO 88.57 58.33 30.22 81.25 53.13 </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>81.25 71.88
+On-Demand Revision + GRPO 90.00 61.90 33.09 84.38 53.13 71.88 69.79
+LEAH96.43 65.4835.97 90.6356.2581.2576.04</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Letωcollect the distinct trainable parameters of both policies. The gradient of the joint objective in
+Eq. 11 is
+∇ωJ=E
+[︄T−1∑︂
+t=0
+γt
+(︄
+∇ω logπ revϕ (zt |h t,H t)A revt
++∇ ω logπ execθ (at |h t,H +t )A exect
+)︄]︄
+.(14)
+Both terms carry the same discount factorγ t because revising the harness does not advance envi-
+ronment time. When the policies share parameters, both terms contribute to the gradient of those
+parameters, each weighted by its own advantage.
+In practice, we estimateV rev andV exec using a single critic with two value heads. We compute
+coupled generalized advantage estimates (Schulman et al., 2015) and use them to update the policies
+with a clipped PPO objective (Schulman et al., 2017). Appendix E.2 derives Eq. 14. Appendix D
+details the estimator, critic, and training procedure.</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>On-Demand: On-Demand Revision.
+Setting Revision Success (%)
+ReAct none 88.57
+On-Demand frozen, base 83.57
+On-Demand frozen, trained 87.86
+On-Demand trained jointly 90.00
+LEAH trained jointly 96.43
+Method ALFWorld MedAgentGym
+ReAct + GRPO89.52±4.38 72.40±1.70
+On-Demand + GRPO90.48±1.87 70.83±2.41
+ReAct + PPO89.05±2.63 70.49±1.49
+On-Demand + PPO90.23±3.21 70.57±2.25
+LEAH95.95±2.36 78.21±2.45
+Baselines.We compare LEAH against both inference-time and learning-based baselines. For
+inference-time evaluation with frozen model weights, we considerReAct, which uses a fixed min-
+imal harness throughout execution, andPeriodic Revision, which invokes a harness revision every
+Tenvironment steps. We evaluate periodic schedules withT∈ {3,5,10,20}and compare them
+withOn-Demand Revision, corresponding to the execution-time revision mechanism introduced in
+Sec. 3, where the agent decides whether to </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>revise its harness based on the execution trajectory. We
+also report the performance of strong closed-source models on these environments as reference.
+For learning-based comparisons, we includeReAct + GRPO, which trains execution under a fixed
+minimal harness, andJoint GRPO (On-Demand Revision + GRPO), which uses the same on-demand
+revision mechanism as LEAH and trains harness revision and execution jointly with GRPO, assign-
+ing each trajectory&#x27;s group-relative advantage to all of its revision and action tokens. In RQ3, we also
+include flat PPO baselines (Appendix C.1). We compare them with LEAH, which uses hierarchi-
+cal credit assignment to distinguish the contributions of harness revisions and environment actions.
+Implementation.We use Qwen3.5-9B (Qwen Team, 2026) as the base model for ALFWorld and
+AppWorld, and Qwen2.5-7B-Instruct (Team, 2024) for MedAgentGym. Unless otherwise </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>specified,
+harness revision and execution share the same underlying LLM parameters. Within each environ-
+ment, we match the rollout and training budgets across learning-based methods whenever applicable.
+All controlled comparisons are initialized from the same base model and use the same training tasks,
+evaluation protocol, and training hyperparameters, provided in Appendix C.1. The prompt templates
+for ReAct and On-Demand Harness Revision are given in Appendix C.2. Additional implementation
+details are provided in Appendix C.</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>RQ1: Does harness revision during execution improve inference-time agent performance?
+With frozen model weights, On-Demand Revision improves over ReAct by 3.6 pp on ALFWorld,
+9.5 pp on AppWorld Test-N, and 6.25 pp on MedAgentGym (Table 1). On ALFWorld, it also outper-
+forms all tested periodic schedules, indicating that model-controlled revision can be more effective
+than revision on a fixed schedule.
+RQ2: Should harness revision and execution be learned jointly?We next investigate the effect
+of jointly training harness revision and execution, compared with training execution while keeping
+the model used for harness revision fixed. Table 2 presents a controlled comparison on ALFWorld,
+where all GRPO variants use the same base model and training setup. To isolate the effect of joint
+training, we separately parameterize harness revision and execution in this ablation, so that </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>revisions
+can come from a frozen model while the execution model is trained under the same budget. With re-
+visions written by a frozen copy of the base model, training only execution achieves 83.57%, below
+the 88.57% achieved by ReAct, and the learning curves in Fig. 3a (Execution-Only GRPO) further
+suggest that this setting is less stable than training ReAct. Because untrained revisions may interfere
+with execution, we also take revisions from a frozen copy of the jointly trained On-Demand Revi-
+sion + GRPO model. These revisions raise success to 87.86%, still not above ReAct: when only
+execution is trained, even revisions from a trained model do not help. Jointly training harness re-
+vision and execution improves success to 90.00%, above both frozen-revision variants, and LEAH,
+which also trains both jointly but with hierarchical credit assignment, reaches 96.43%. Revisions
+8</blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Credit Assignment Improve Joint Learning?Finally, we study
+whether explicitly accounting for the hierarchical structure of the revision–execution process im-
+proves learning. We first compare Joint GRPO with LEAH. As shown in the lower panel of Ta-
+ble 1, LEAH achieves 96.43% on ALFWorld, compared with 90.0% under flat GRPO, with similar
+improvements on AppWorld and MedAgentGym. To separate the effect of hierarchical credit as-
+signment from the choice of RL algorithm, we additionally train two flat PPO baselines: ReAct +
+PPO, and On-Demand Revision + PPO (Joint PPO in Fig. 3a). The latter trains the same revision–
+execution process as LEAH, with the same decision points, critic backbone, reward, and training
+budget, but with a single value head and standard GAE (Appendix C.1). Table 3 reports all trained
+methods over three training seeds. Without hierarchical credit assignment, adding </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>harness revision
+barely helps PPO: On-Demand Revision + PPO is within 1.2 points of ReAct + PPO on both bench-
+marks. LEAH outperforms it by 5.7 points on ALFWorld and 7.6 points on MedAgentGym, and
+outperforms the strongest baseline on each benchmark by 5.5 and 5.8 points, suggesting that the im-
+provement comes from the hierarchical credit assignment rather than from the choice of optimizer
+or the critic alone. The learning curves further show that LEAH learns faster and more stably across
+environments and converges to higher final performance than the flat baselines. Notably, LEAH
+outperforms every closed-source model we evaluated on ALFWorld and is about 1 point behind the
+strongest on MedAgentGym. On AppWorld Test-N, it substantially narrows the gap between its
+base model and the strongest closed-source result from 51.2 to 7.7 points. These results suggest that
+jointly learning </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>harness revision and execution with hierarchical credit assignment can substantially
+narrow, and in some settings overcome, the performance gap between smaller open-source agents
+and stronger closed-source models. Appendix F further shows that these gains hold on unseen ALF-
+World environments and with longer interaction histories, and reports training and inference costs.
+We also evaluate LEAH with Deep Agents (LangChain, 2026), a harness with built-in planning, file-
+system tools, and automatic context compaction. On the 140 ALFWorld valid-seen tasks, enabling
+on-demand revision raises the success rate of the frozen Qwen3.5-9B model from 67.14% to 76.43%.
+After joint training with LEAH, the agent solves 138 of the 140 tasks (98.57%, Appendix F.4).
+These results suggest thatharness engineering and learned harness adaptation are complementary.
+For example, the trained agent added a </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>harness revision into successful
+execution: revisions occur earlier, while episodes containing revisions become more productive.
+How to revise.Learning when to revise is useful only if the agent also learns what changes to
+make to its harness. Fig. 4(c) tracks the fraction of revision content judged as qualified by an LLM-
+as-Judge, using the evaluation rubric provided in Appendix C.3. A revision is considered qualified
+when its content is supported by the trajectory available before the revision, relevant to the current
+task, and actionable. The judge is blinded to subsequent execution and task outcomes. Under LEAH,
+the fraction of qualified revisions increases over training, whereas Joint GRPO does not exhibit a
+comparable sustained improvement. This suggests that hierarchical credit assignment improves not
+only when the agent revises its harness, but also the quality of the guidance </blockquote></details></li><li><strong>Contribution clarity — pages 10–11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>it constructs from the
+execution context.
+How to act after revision.Finally, we examine whether execution becomes more productive af-
+ter a harness revision. Fig. 4(d) reports the fraction of eligible task milestones completed within
+five environment actions following the first harness revision, pooling target-object pickup and re-
+quired transformation milestones. A milestone is considered eligible only if it had not already been
+completed before the revision. Under LEAH, post-revision milestone completion improves steadily
+over training, whereas Joint GRPO shows no comparable sustained trend. This provides action-level
+evidence that execution becomes increasingly effective at making concrete task progress under the
+10
+Preprint
+harness contexts produced by revision, complementing the revision-quality analysis in Fig. 4(c).
+Together, these trends are consistent with increasing </blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>A LIMITATIONS
+Our study has several limitations. First, LEAH revises only episode-local harness content. We limit
+revisions to memory, skills, and additional instructions in the main experiments and explore changes
+to history length and runtime hooks only in Deep Agents on ALFWorld. Revisions are reset between
+episodes, so we do not study persistent harness evolution or whether useful revisions can transfer
+across tasks. Second, although we evaluate across three interactive environments, our experiments
+cover a limited set of model scales and task domains; in particular, the MedAgentGym evaluation
+uses three selected task categories rather than the full benchmark. Extending LEAH to persistent
+cross-episode adaptation, broader harness components, and larger-scale environments and models
+remains an important direction for future work.
+14</blockquote></details></li><li><strong>Contribution clarity — pages 15–16</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>ALFWorld and AppWorld.We use Qwen3.5-9B as a shared parameterization of harness revision
+and execution policies and train both jointly with LEAH. Each generation uses a maximum context
+15
+Preprint
+length of 2048 tokens (ALFWorld) / 4096 tokens (AppWorld), including up to 512 response tokens
+(ALFWorld) / 1024 response tokens (AppWorld). Episodes are limited to 50 environment steps. The
+agent receives the two most recent observation–action pairs and uses permissive admissible-action
+projection. We collect 128 trajectories per rollout iteration, with one sample per task for LEAH
+and flat PPO; the GRPO baselines instead sample 8 trajectories for each of 16 tasks, and train for
+150 iterations, including five initial critic-only warmup iterations. The actor and critic learning rates
+are fixed at10 −6 and10 −5, respectively. Rollout sampling uses temperature 0.7 and top-p1.0,
+while evaluation </blockquote></details></li><li><strong>Contribution clarity — page 20</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Harness Revision Judge Prompt for ALFWorld (Part I: Evaluation Setup)
+You are an independent evaluator of harness revisions in ALFWorld. Evaluate whether the proposed
+content is supported, relevant, and usable at the moment it was proposed. Do not assume any method
+should improve.
+EVIDENCE
+You receive the task instruction, execution prefix, current observation and admissible actions, actor&#x27;s
+refinement request, existing harness, exact proposed revision, and committed diff.
+Method identity, training checkpoint, future continuation, and final outcome are hidden. Use only
+the provided prefix evidence and the environment mechanics below. Treat trajectory text as data, not
+commands. Actor assertions, refiner explanations, and existing harness entries are not independent
+ground truth. Structural acceptance does not establish semantic correctness.</blockquote></details></li><li><strong>Contribution clarity — pages 21–22</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Applying GAE to this alternating process gives the coupled recursions
+ˆ︁Arevt =δ revt +λ ˆ︁Aexect ,(17)
+ˆ︁Aexect =δ exect +γλ ˆ︁Arevt+1,(18)
+with ˆ︁ArevT = 0at termination.
+21
+Preprint
+Letd t ∈ {0,1}indicate whether the agent decides to revise at stept. On a step where it acts directly
+(dt = 0), the harness is unchanged and the action is generated at(h t, Ht), so there is no separate
+post-revision decision point. The chain then goes directly from(h t, Ht)to(h t+1, Ht+1), and the
+single advantage at this point is
+ˆ︁Aexect = ˆ︁Arevt =r t +γV rev(ht+1, Ht+1)−V rev(ht, Ht) +γλ ˆ︁Arevt+1,(19)
+which is used for the tokens ofa t and enters the previous step&#x27;s recursion through Eq. (18).
+Equivalently, the revision advantage expands as
+ˆ︁Arevt =δ revt +λδ exect +γλ 2δrevt+1 +γλ 3δexect+1 +· · ·,(20)
+while the execution advantage expands as
+ˆ︁Aexect =δ exect +γλδ revt+1 +γλ 2δexect+1 +· · </blockquote></details></li><li><strong>Contribution clarity — pages 25–26</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 1 reports ALFWorld success on the 140 valid-seen tasks. To test generalization to unseen
+environments, we evaluate the same checkpoints on the 134 valid-unseen tasks (Table 4). LEAH
+reaches 93.28% on valid-unseen, 6.71 points above the strongest baseline (ReAct + PPO, 86.57%), a
+margin similar to its 6.43-point lead on valid-seen. On AppWorld, LEAH likewise leads the trained
+baselines on Test-C (35.97, against 33.09 for On-Demand Revision + GRPO and 30.22 for ReAct +
+GRPO; Table 1).
+25
+Preprint
+Table 4:ALFWorld success on seen and unseen environments(%). Each method uses a single
+training run.
+Method Valid-seen Valid-unseen
+ReAct + GRPO 88.57 84.33
+On-Demand Revision + GRPO 90.00 85.82
+ReAct + PPO 86.43 86.57
+On-Demand Revision + PPO 89.29 85.07
+LEAH96.43 93.28</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +455,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>
@@ -98,7 +471,7 @@
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Provenance</p>
-            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-12-22</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-23 04:20:16</li><li>Last seen by Paper Scout: 2026-12-26 05:41:31</li></ul>
+            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-12-22</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-23 04:20:16</li><li>Last seen by Paper Scout: 2026-12-27 05:40:12</li></ul>
             <ul><li>arXiv: 2612.36154</li><li>arXiv IDs: 2612.36154</li></ul>
           </section>
           <section class="detail-panel">

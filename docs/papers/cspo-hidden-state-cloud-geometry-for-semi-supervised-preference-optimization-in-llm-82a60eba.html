@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>CSPO: Hidden-State Cloud Geometry for Semi-Supervised Preference Optimization in LLM Reasoning</h1>
           <p class="hero-copy">Yuzhou Liu, Xiyang Hu</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,516 @@
             <p>Preference optimization improves LLM reasoning, yet building reliable preference pairs requires costly external supervision. We investigate whether preference supervision can instead be derived from a model&#x27;s internal representation geometry in a semi-supervised setting. Across distinct math problems, reasoning traj...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The manuscript presents an adequately scoped, well-described, and solidly validated contribution that bridges representation topology and semi-supervised preference learning, with comprehensive baselines, objective evaluation metrics, and clear diagnostic ablations.</p>
+      <p>The authors clearly acknowledge the boundary conditions, notably that preference mining remains bounded by rollout pool quality when correct solutions are exceptionally rare (e.g., Llama-3-8B on MATH-Numeric), and that only zero-dimensional homology features are leveraged.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-27T06:02:03.314267+00:00.</p>
+        <p>Coverage: 60617 of 60617 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Preference optimization improves mathematical reasoning in
+large language models (LLMs), yet building reliable prefer-
+ence pairs typically requires costly external supervision. We
+investigate whether preference supervision can instead be de-
+rived from a model&#x27;s internal representation geometry in a
+semi-supervised setting. Across distinct math problems, rea-
+soning trajectories form global point clouds in which cor-
+rect solutions cluster more densely and merge into connected
+components at smaller distance scales than incorrect ones.
+Leveraging this structure, we propose Cloud-guided Semi-
+supervised Preference Optimization (CSPO). From a small
+labeled set, CSPO embeds verified correct and incorrect roll-
+outs by the normalized mean of their final-layer response-
+token hidden states and samples multiple pairs of correct and
+incorrectreferenceclouds.Tominepreferencepairsonamuch
+larger </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>unlabeled set, CSPO samples multiple rollouts per un-
+labeled problem and scores each one against these labeled
+referenceclouds,contrastingitssoftk-nearest-neighborprox-
+imity to early connected components in the correct versus
+incorrect clouds. For each unlabeled problem, answer-level
+self-consistency, which measures agreement among the final
+answers of sampled trajectories, determines the preference
+direction, while the cloud score selects the highest-scoring
+trajectory from the preferred answer cluster and the lowest-
+scoringtrajectoryfromtherejectedanswercluster.Candidate
+pairs are then ranked primarily by self-consistency statistics,
+with the cloud-score gap as an additional ranking criterion.
+AcrossfourmodelsettingsonGSM8KandMATH-Numeric,
+CSPO outperforms strong semi-supervised baselines by up
+to 4.47 and 4.19 percentage points, respectively, using </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>alternative
+by iteratively training a reward model to pseudo-label unla-
+beled responses (He et al. 2024), yet its supervision quality
+remainstiedtoaseparatelytrainedrewardmodelandcanbe
+brittle under scarce labeled preferences.
+We explore a complementary source of preference super-
+vision:theglobalgeometryofthelanguagemodel&#x27;sownhid-
+den representations. Reasoning trajectories generated across
+many distinct mathematical problems do not scatter inde-
+pendentlyinactivationspace;instead,theyformastructured
+global point cloud whose organization correlates with solu-
+tionquality.Correcttrajectoriesfromdifferentproblemsoc-
+cupy denser, more coherent neighborhoods and merge into
+connected clusters at smaller distance thresholds (filtration
+scales), whereas incorrect trajectories are more dispersed
+andstructurallyheterogeneous.Tocapturethefullreasoning
+trace instead of only the terminal token, </blockquote></details></li><li><strong>Contribution clarity — pages 1–2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>we represent each
+rolloutbytheℓ 2-normalizedmeanofitsresponse-tokenhid-
+den states.
+arXiv:2608.01014v5  [cs.CL]  15 Dec 2026
+Groundedinthisgeometricstructure,weintroduceCloud-
+guided Semi-supervised Preference Optimization (CSPO),
+a topology-guided preference-mining framework for semi-
+supervised reasoning optimization. Using a small labeled
+set, CSPO samples multiple balanced pairs of correct and
+incorrect reference clouds (reference banks), extracts early
+connectedcomponentsfromeachcloud,andscoreseveryun-
+labeledrolloutviaacomponent-levelsoftk-nearest-neighbor
+proximity measure averaged across banks. Integrating this
+globalcloudscorewithper-problemself-consistencyenables
+fine-grained trajectory selection within answer clusters and
+confidence-basedpairfilteringwithoutexternalrewardmod-
+els or gold labels on unlabeled prompts.
+EvaluationsonGSM8KandMATH-Numericacrossmul-
+tiple model </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>backbones demonstrate that CSPO consistently
+surpasses supervised fine-tuning (SFT) and ScPO, and
+achievescompetitiveorstrongerperformancethanareward-
+model baseline using far fewer preference pairs. Diagnos-
+tic analyses further reveal that cloud scoring sharpens the
+contrast between preferred and rejected responses, direct-
+ingtruncated,repetitive,orcorruptedrolloutstotherejected
+sidewithoutincreasingpreferencereversals.Insummary,our
+contributions are: (1) identifying a cross-problem geometric
+signal in trajectory-level hidden states that correlates with
+reasoning quality; (2) designing a multi-bank, component-
+levelcloud-scoringmechanismgroundedinearlyconnectiv-
+ity;and(3)combiningcloudscoringwithself-consistencyto
+mine high-confidence preference pairs for semi-supervised
+reasoning optimization.</blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>AsillustratedinFigure1,bothCSPOandPureCloudfollow
+asemi-supervisedpipelinethatbeginswithabasemodeland
+a small labeled dataset.
+Problem Setup
+Weconsiderasemi-supervisedreasoningsettingwithasmall
+labeled setD L ={(x i, ai)}nLi=1 and a larger unlabeled set
+DU ={x j}nUj=1, wheren L ≪n U. We first use the base
+model to generateKreasoning trajectories for each labeled
+problem inD L. Comparing each extracted answer with the
+gold answer partitions the labeled trajectories into correct
+andincorrectpools.Separately,thebasemodelissupervised
+fine-tuned on the human-written gold solutions of all prob-
+lems inD L, producing a tuned policyπSFT, while both la-
+beledpoolsareretainedtoconstructthemulti-bankreference
+clouds. Finally, the base model generatesKtrajectories for
+eachprobleminD U.Theseunlabeledtrajectoriesarescored
+against the reference clouds and paired into preference data
+without accessing </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>their ground-truth answers.
+To characterize local connectivity within each reference
+cloud, we use zero-dimensional persistent homology (H0)
+under a Vietoris–Rips filtration, which connects pairs of
+pointswithinanincreasingdistancethreshold.Initially,each
+trajectoryformsitsownconnectedcomponent;asthethresh-
+old grows, nearby components merge, andH0 records the
+scales at which these merges occur (Zomorodian and Carls-
+son 2005; Gabrielsson et al. 2020). Persistent-homology vi-
+sualizations,includingexploratoryH 1 (loop-structure)anal-
+yses and the empirical motivation for our component con-
+struction, appear in Appendix A.</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>within each problem𝑥
+/da◎abaseD𝐿 ♂robotbase ✓ /times ✓··· /times
+600 problems
+𝐾rollouts, gold-checked
+/da◎abaseD𝑈 ♂robot ? ? ? ?···
+no gold answers
+♂search-plusEmbed every rollout
+final-layer states
+ℎ1 ℎ2 ···ℎ 𝑇
+mean
+𝑧
+ℓ2
+¯𝑧
+average
+over tokens
+unit length,
+direction kept
+⇒every rollout becomes one point ¯𝑧
+♂layer-group×𝑅banks
+correctC+𝑟 incorrectC−𝑟 unlabeled ¯𝑧
+small, dropped
+¯𝑧1 ¯𝑧2
+𝛿
+/arrow-uphigh𝑠 cloud
+/arrow-downlow𝑠 cloud
+𝜅(𝛿)=𝑒 −𝛿 𝑝/𝜏
+𝛿
+𝜅 near, large
+far, small
+𝑞nearest components
+𝑠𝑟 =𝑆+𝑟−𝜆𝑆−𝑟
+−𝜆
+ =
+𝑆+𝑟 𝑆−𝑟 𝑠𝑟
+closer to correct
+𝑠cloud = 1𝑅 /√︄ummationtext.𝑟 𝑠𝑟
+𝑠cloud
+𝑠1···𝑠 𝑅
+bank average
+Pure Cloud →DPO
+𝑦+
+𝐾rollouts of𝑥, ranked by𝑠 cloud
+𝑦− 𝑐𝑥 /thumbs-uphighest/thumbs-downlowest
+CSPO →𝑤(𝑥)(DPO + NLL)
+𝑦+
+𝑎+: 5 votes 2 𝑎−: 1
+𝑦− 𝑐𝑥 /thumbs-upmax in𝑎 +
+/thumbs-downmin in𝑎 −
+/balance-scale𝑤(𝑥)= 5−1𝐾 vote-margin weight
+/filter Keep top-𝛼pairs
+Pure Cloud:cloud-margin </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>ranking
+CSPO:self-consistency first;
+cloud margin breaks ties
+top-𝛼kept
+ranked pairs
+shared base policy for rollouts
+base
+Labeled gold solutions → SFT
+DPO initialization / reference
+Figure 1: Overview of CSPO.(1) Rollouts and embeddings:the base model generatesKrollouts for each problem inDL and
+DU,andthelabeledrolloutsarecheckedagainstthegoldanswers;separately,thebasemodelissupervisedfine-tunedonthegold
+solutionsofD L,yieldingπ SFT.Everyrolloutisembeddedbythefrozenbasemodelastheℓ 2-normalizedmeanofitsfinal-layer
+response-token hidden states.(2) Topology-guided cloud scoring:labeled embeddings form correct and incorrect pools, from
+whichRbalanced reference banks are sampled; within each cloud, early-H0 merges yield connected components, and small
+components are discarded. An unlabeled rollout¯zis scored by a distance kernel over itsqnearest components, weighted by
+component size (only </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the nearest opposite-cloud component is drawn), contrasted between the correct and incorrect clouds,
+and averaged over banks intoscloud.(3) Pair construction:within each problem, Pure Cloud pairs the highest- and lowest
+scoringrolloutsandtrainswithDPO;CSPOpairsthehighest-scoringrolloutofthemajorityanswera + withthelowest-scoring
+rollout of the least-frequent answera− and trains with vote-weighted DPO+NLL. Pure Cloud ranks candidate pairs by the
+cloud margin, whereas CSPO uses self-consistency statistics as primary ranking criteria and the cloud margin as an additional
+criterion. Both retain the top-αfraction.
+Trajectory Representations and Reference Clouds
+For a response trajectoryyto problemxconsisting ofT
+valid response tokens, letht ∈R d be the final-layer hidden
+state of thet-th token, wheredis the hidden dimension. We
+represent the trajectory by itsℓ2-normalized mean </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>hidden
+state:
+¯z(x, y) = z(x, y)∥z(x, y)∥2 , z(x, y) = 1T
+T∑︂
+t=1
+ht.(1)
+Equation (1) summarizes the full reasoning trace instead of
+relying solely on the terminal token.
+Using the labeled trajectories, we form a correct poolP+
+and an incorrect poolP − according to whether their ex-
+tracted answers match the verified answers. We then con-
+structRbalanced reference banks(C +r ,C −r )by repeatedly
+sampling from these two pools. This cross-problem con-
+structioncontrastswithprompt-specificcloudsformedfrom
+multiple responses to a single problem (Zhang et al. 2026).
+Topology-Guided Cloud Scoring
+Eachreferencecloudmaycontainmultiplelocalclusters.To
+identify them, we process pairwise edges in ascending Eu-
+clidean distance, as in the zero-dimensional Vietoris–Rips
+filtration (Gabrielsson et al. 2020). Starting with one com-
+ponent per point in a reference cloud ofN=|C cr|trajec-
+tories, we </blockquote></details></li><li><strong>Contribution clarity — pages 3–4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>stop after⌈ρ(N−1)⌉successful merges, where
+ρ∈(0,1)is the merge ratio, and we discard components of
+size smaller than two. The remaining early-H0 components
+ofclassc∈ {+,−}inbankraredenotedbyG cr ={G cr,j}j.
+For a candidatez, letδ cr,j(z) = min u∈Gcr,j ∥z−u∥ 2 be
+its Euclidean distance to componentGcr,j. LetN cq,r(z)con-
+tainitsqnearestcomponents,anddefinethecomponent-size
+weight as
+ωcr,j =|G cr,j|,
+where|G cr,j|is the number of reference trajectories in the
+component. We use the distance kernel
+κ(δ) = exp
+(︃
+− δp
+τ
+)︃
+,
+whereδ≥0isadistance,p &gt;0controlsthedistance-decay
+rate (p= 2in all experiments), andτ &gt;0is the kernel
+bandwidth parameter. The component compatibility is
+Scr(z) = log
+∑︁
+j∈N cq,r (z)
+ωcr,jκ(δcr,j(z))
+∑︁
+j∈N cq,r (z)
+ωcr,j .(2)
+Equation (2) thus aggregates compatibility over topology-
+induced components instead of isolated reference </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>points.
+Thefinalcloudscorecontrastscompatibilitywiththecor-
+rectandincorrectreferencecloudsandaveragesacrossallR
+banks:
+scloud(x, y) = 1R
+R∑︂
+r=1
+sr(¯z(x, y)),
+sr(z) =S +r (z)−λ negS−r (z).
+(3)
+In Eq. (3),λneg controls the incorrect-cloud penalty. Cloud
+scores are compared only among trajectories generated for
+the same problem.
+Preference Pair Construction
+Pure Cloud.LetY x be the set ofKsampled trajectories
+for an unlabeled problemx, and letY validx ⊆ Yx denote
+the trajectories that pass response-validity checks. For each
+unlabeledproblem,PureCloudpairsthehighest-andlowest-
+scoring valid trajectories:
+y+x = arg maxy∈Y validx scloud(x, y),
+y−x = arg miny∈Y validx scloud(x, y). (4)
+Pairs are ranked by their cloud margins cloud(x, y+x )−
+scloud(x, y−x ), and only the top-αhighest-confidence frac-
+tionisretained.Equation(4)thusconstructspreferencepairs
+without answer-level </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>self-consistency.
+CSPO Hybrid.We first extract and canonicalize the final
+answerofeachvalidtrajectoryandgrouptrajectoriessharing
+the same answer into answer clusters. Following ScPO, we
+retain only problems with a unique majority-answer cluster.
+Themajorityanswerbecomesthepreferredanswera +x,while
+a least-frequent eligible non-majority answer becomes the
+rejected answera−x. When multiple minority clusters tie for
+theminimumvotecount,weselecttheclusterwhoselowest-
+scoring trajectory has the smallest cloud score.
+Oncethepreferredandrejectedanswerclustersareidenti-
+fied,cloudscoresselecttheconcretetrajectorieswithineach
+cluster:
+y+x = arg max
+y∈T +x
+scloud(x, y), y −x = arg min
+y∈T −x
+scloud(x, y).
+(5)
+whereT +x andT −x denote the preferred and rejected an-
+swer clusters, respectively. We define the cloud-based confi-
+dence margin of the pair as
+cHybridx =s cloud(x, y+x )−s cloud(x, y−x </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>).(6)
+For each candidate pair, we define a ranking tuple
+ηx =
+(︃ Vx(a+x )−V x(a−x )
+Nx
+, Vx(a+x )Nx , cHybridx , Nx)︃ .
+whereN x denotes the number of valid rollouts for problem
+x, andV x(a)denotes the number of valid rollouts produc-
+inganswera.Candidatepairsarerankedlexicographicallyin
+descendingorderofη x,andthetop-αfractionisretained,fol-
+lowedbyfinalpair-validitychecks,whereαisatunablereten-
+tionhyperparameter.Inthisway,self-consistencydetermines
+theanswer-levelpreferencedirection,whilecloudscoringse-
+lectsconcretetrajectoriesandrefinesself-consistency-based
+pair ranking through geometric separation. Because ScPO
+and CSPO differ in trajectory selection and candidate-pair
+ranking,theirfinalpaircountsmaydifferslightlyaftervalid-
+ity filtering (see Appendix B).
+For optimization, we retain the normalized vote-margin
+weight used by ScPO:
+w(x) = Vx(a+x )−V x(a−x )K </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>,(7)
+whereKisthenominalnumberofsampledrolloutsforprob-
+lemx. Because tied-majority problems are excluded, every
+retained pair has a positive vote margin. Complete pseu-
+docodeandimplementationdetailsforPureCloudandCSPO
+preference-pair construction are provided in Appendix B.
+Preference Optimization
+PureCloudoptimization.PureCloudusesstandardDPO
+(Rafailov et al. 2023). Letπθ be the policy being optimized
+andπ ref =π SFT be the frozen reference policy. Define
+ψθ(x, y) = logπθ(y|x)−logπ ref (y|x)
+and
+∆ψθ =ψ θ(x, y+)−ψ θ(x, y−).
+Its objectiveover the constructedpreference datasetDpref is
+LPureCloud =−E (x,y+,y−)∼Dpref [logσ(β∆ψ θ)],(8)
+whereσ(·)is the logistic sigmoid function andβ &gt;0is
+the DPO regularization parameter. Equation (8) increases
+the relative likelihood of the cloud-preferred trajectory with
+respect to the reference policy.
+CSPOoptimization.FollowingScPO,CSPOadditionally
+uses a </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>length-normalized negative log-likelihood objective
+for the chosen response:
+ℓNLL(x, y+) =− 1|y+|
+|y+|∑︂
+t=1
+logπ θ
+(︁
+y+t |x, y+&lt;t)︁ ,(9)
+where|y +|isthetokenlengthofy +,y +t isitst-thtoken,and
+y+&lt;t denotes the preceding response tokens. Let
+ℓDPO(x, y+, y−) =−logσ(β∆ψ θ).(10)
+The final CSPO objective is
+LCSPO =E (x,y+,y−)∼Dpref [w(x) (ℓDPO +λ NLLℓNLL)].
+(11)
+InEq.(11),thenormalizedvotemargindefinedinEq.(7)
+weights both optimization terms, whileλNLL controls the
+contributionofthechosen-responselikelihoodobjective.The
+DPO term learns the pairwise preference, whereas the NLL
+term directly reinforces the cloud-selected trajectory from
+the majority-answer cluster.</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>DatasetsandMetrics.WeevaluateCSPOonGSM8Kand
+MATH-Numeric. We additionally analyze the cloud-score
+gap and the reference-bank configuration on GSM8K, and
+ablate the Pure Cloud trajectory representation on MATH-
+Numeric.
+•GSM8K.GSM8K (Cobbe et al. 2021) contains approx-
+imately 7.5K training problems and 1.3K test problems
+covering grade-school mathematical reasoning. Follow-
+ing ScPO, we reserve 10% of the training set as a de-
+velopment set for hyperparameter tuning and checkpoint
+selection, yielding roughly 6.7K training, 0.8K develop-
+ment, and 1.3K test problems. We report exact-match
+accuracyoftheextractedfinalnumericansweronthetest
+set.
+•MATH-Numeric.MATH (Hendrycks et al. 2021) con-
+sistsofchallenginghigh-schoolmathematicscompetition
+problems. We retain examples whose final answers can
+be evaluated via numeric extraction and normalization.
+Using the same protocol as GSM8K, we </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>reserve 10% of
+the filtered training set as a development set and evaluate
+final exact-match accuracy on the official test split.
+Base Models.On GSM8K, we evaluate Llama-3-8B Base
+(Grattafiori et al. 2024) and Mistral-7B-v0.3 (Jiang et al.
+2023). On MATH-Numeric, we evaluate Llama-3-8B Base
+and Qwen3-8B (Yang et al. 2025). We additionally evalu-
+ate Qwen3-4B-Instruct-2507 (Yang et al. 2025), a stronger
+instruction-tuned reasoning model, in our Pure Cloud abla-
+tiontotestwhethercloud-basedsignalsgrowmoreinforma-
+tive as reasoning capability improves.
+Baselines.Allmethodsarecomparedinasemi-supervised
+setting withn L = 600randomly sampled labeled training
+problems and the remaining training problems treated as
+unlabeled.
+•Base Model (Zero-shot CoT).We evaluate the base
+model with zero-shot chain-of-thought prompting (Ko-
+jima et al. 2023) and greedy decoding, without task-
+specific </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>training.
+•Supervised Fine-Tuning (SFT-600).The base model is
+supervised fine-tuned on the human-written gold solu-
+tions of the 600 labeled problems. This baseline mea-
+suresthegainfromgoldsupervisiononthelabeledsubset
+alone.
+•Self-Consistency Preference Optimization (ScPO).
+Following Prasad et al. (2025), we group sampled re-
+sponsesbyextractedfinalanswer,pairresponsesfromthe
+mostandleast frequentanswerclustersaschosenand re-
+jected,andweighteachpairbythenormalizedfrequency
+gap.
+•Reward-Model-Based Preference Optimization
+(IRPO-RM).We implement a semi-supervised adap-
+tation of the reward-model baseline from Prasad et al.
+(2025). On the 600 labeled problems, gold-answer
+correctness partitions rollouts into preferred and rejected
+pools, and ArmoRM-Llama3-8B (Wang et al. 2024)
+Llama-3-8B Mistral-7B
+Method Acc. (%) # Pairs Acc. (%) # Pairs
+Base Model 39.50 – 10.31 –
+SFT-600 41.62 – 12.28 </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>–
+ScPO 49.74 1,311 28.43 1,113
+IRPO-RM 46.40 3,794 15.23 2,511
+CSPO52.241,32932.901,163
+Table 1: Single-rollout test accuracy and number of prefer-
+encepairsonGSM8K.Thebestaccuracyforeachbackbone
+is shown in bold.
+Llama-3-8B Qwen3-8B
+Method Acc. (%) # Pairs Acc. (%) # Pairs
+Base Model 8.03 – 53.61 –
+SFT-600 21.01 – 55.52 –
+ScPO 22.10 409 58.14 963
+IRPO-RM23.512,569 56.99 4,178
+CSPO 23.01 41062.33963
+Table 2: Single-rollout test accuracy and number of prefer-
+ence pairs on MATH-Numeric. The best accuracy for each
+backboneisshowninbold,andthesecondbestisunderlined.
+selects the highest-scoring correct trajectory as chosen
+and the lowest-scoring incorrect trajectory as rejected.
+On unlabeled problems, ArmoRM-Llama3-8B scores all
+sampled responses and pairs the highest- and lowest-
+scoring trajectories. Each eligible problem contributes at
+most one pair ranked by its reward-score </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>margin
+cIRPO-RMx =s RM(x, y+x )−s RM(x, y−x ),
+wheres RM(x, y)is the ArmoRM-Llama3-8B reward
+score,withuniformtrainingweight1forallretainedpairs.
+Hyperparameters.ForScPOandCSPO,wesampleK=
+8rollouts per problem, retain the topα= 0.30candidate
+pairs, and set the merge ratio toρ= 0.2; Pure Cloud uses
+K= 16, withα= 0.30for the mean-token configuration
+andα= 0.10for the last-token configuration. Rollouts are
+sampled with temperature1.0, top-p= 0.95, and dataset-
+specificmaximumlengths.CloudscoringusesR= 20banks
+with 200 labeled problems per bank,q= 5,τ= 2.0, and
+λneg = 1.0.Unlessnotedotherwise,DPOtrainingusesβ=
+0.50,learningrate5×10 −6,effectivebatchsize16,upto20
+epochs, and early-stopping patience 5; CSPO setsλNLL =
+1.0.Alltestaccuraciesusegreedydecodingandexact-match
+evaluation.
+Computing Infrastructure.All experiments run on four
+NVIDIA A40 GPUs (48GB memory each).
+Main Results and </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Analysis
+Results on GSM8K.CSPO achieves the highest accuracy
+onbothGSM8Kbackbones,outperformingScPOandIRPO-</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>GSM8K MATH-Numeric
+Llama-3-8B Mistral-7B Llama-3-8B Qwen3-8B
+Metric ScPO CSPO ScPO CSPO ScPO CSPO ScPO CSPO
+Pair coverage
+Successfully parsed pairs↑1,3111,3291,1131,163409410963 963
+Correctness composition
+Ideal pairs↑1,1671,20162969431 31 950951
+Rate 89.02%90.37%56.51%59.67% 7.58%7.56% 98.65%98.75%
+Both responses incorrect↓118103450443 378379 76
+Rate 9.00%7.75%40.43%38.09% 92.42%92.44% 0.73%0.62%
+Risky reversed pairs↓262534260 0 6 6
+Rate 1.98%1.88%3.05%2.24%0.00% 0.00% 0.62% 0.62%
+Response diagnostics
+Average chosen length 452 328 545 429 797 782 372 422
+Average rejected length 520 617 563 581 1,184 1,309 420 444
+Incomplete or truncated rejected responses↑27.84%41.46%13.12%19.43%13.45%17.80%1.14%1.25%
+Rejected responses with obvious </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>repetition↑27.99%38.22%27.40%31.90%46.70%50.73%3.12%3.43%
+Table3:Preference-paircomparisonacrossdatasetsandbackbonemodels.Boldvaluesindicatebetterpaircoverage,correctness
+composition, or rejected-side defect capture within each setting. Response lengths are measured in characters.
+RM with far fewer preference pairs than reward-model se-
+lection.
+As reported in Table 1, SFT-600 improves over the base
+modelonbothbackbones,whilepreferenceoptimizationde-
+livers substantially larger gains. ScPO raises accuracy from
+41.62% to 49.74% on Llama-3-8B and from 12.28% to
+28.43% on Mistral-7B. CSPO pushes performance further
+to 52.24% on Llama-3-8B and 32.90% on Mistral-7B, im-
+proving over ScPO by 2.50 and 4.47 percentage points, re-
+spectively.
+Pairqualityoutweighspairvolume.AlthoughIRPO-RM
+trainsonsubstantiallymorepairs(3,794onLlama-3-8Band
+2,511 on Mistral-7B), it reaches only 46.40% and </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>configuration.Table 6 compares bank
+size(Msupportproblemsperbank)andbankcount(R)un-
+der a fixed 400-problem pool on GSM8K. AtM= 100,
+R= 10achieves the highest aggregate discrimination
+(67.02%AUC,63.07%balancedaccuracy,65.42%rawaccu-
+racy).IncreasingtoR= 20slightlylowersaggregatemetrics
+butimprovesbothrankingextremes,liftingTop-10Correctto
+78.00% and Bottom-10 Wrong to 74.98%. Shrinking bank
+size toM= 50(withR= 20) further raises Bottom-10
+Wrongto75.38%atthecostofloweroveralldiscrimination.
+Amongthetestedconfigurations,M= 100andR= 20offer
+abalancebetweenaggregatediscriminationandextreme-tail
+ranking performance. Our main experiments useM= 200
+andR= 20,aconfigurationnotdirectlyevaluatedinTable6.
+Method RetentionRatio # Pairs DPOβ LearningRate Accuracy(%)
+Base Model – – – – 42.70
+SFT-600 – – – – 53.20
+Mean-token 30% 1,280 0.105×10 −6 55.32
+Last-token 10% 426 0.052×10 −6 53.56
+Table 5: Pure </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We presented CSPO, a semi-supervised preference-mining
+framework that pairs cross-problem hidden-state geometry
+with per-problem self-consistency. By building multi-bank
+reference clouds from a small labeled set and scoring un-
+labeled rollouts via early-H0 connected components, CSPO
+selects cleaner trajectories within answer clusters and re-
+fines self-consistency-based pair ranking using geometric
+margins without external reward models. Across GSM8K
+and MATH-Numeric, it consistently outperforms SFT and
+ScPO and delivers stronger or more data-efficient gains than
+reward-model selection.
+Two natural boundaries point to promising future work.
+First,asshownonLlama-3-8BwithMATH-Numeric,prefer-
+ence mining remains bounded by the quality of the sampled
+rollout pool when correct trajectories are rare; combining
+CSPOwithiterativemulti-roundsamplingortargetedexplo-
+ration could broaden coverage </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +582,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

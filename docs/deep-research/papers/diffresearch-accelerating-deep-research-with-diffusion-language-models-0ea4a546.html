@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../../index.html">Research feed</a> <a href="../../most-cited.html">Most cited</a> <a href="../../trending.html">Trending AI &amp; LLM</a> <a href="../../leaderboard.html">Popularity leaderboard</a> <a href="../../coverage.html">Coverage</a> <a href="../../archive.html">Archive</a> <a href="../../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>DiffResearch: Accelerating Deep Research with Diffusion Language Models</h1>
           <p class="hero-copy">Alan-Barsag Gazzaev, Alexey Gavrilov, Mikhail Mozikov, Sergey Muravyov</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,330 @@
             <p>Deep research systems iteratively plan, gather evidence, synthesize, and revise, making end-to-end latency a key bottleneck for interactive use. Almost all production systems are built on autoregressive (AR) language models and inherit left-to-right decoding in planning and long-form writing. We present DiffResearch...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The manuscript presents a rigorous, controlled empirical comparison isolating the impact of diffusion decoding within an agentic pipeline. The experiments are well-designed with controlled variables, transparently reported stage breakdowns, and appropriate scoping of claims.</p>
+      <p>The study notes that evaluations are limited to a single backbone pair on H200 pods with rate-limited Semantic Scholar retrieval, that dFast does not lower end-to-end latency in the full pipeline, and that the public leaderboard comparison does not isolate diffusion decoding effects.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-27T06:11:27.622778+00:00.</p>
+        <p>Coverage: 35995 of 35995 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Deep research systems iteratively plan, gather
+evidence, synthesize, and revise, making end-
+to-end latency a key bottleneck for interactive
+use. Almost all production systems are built
+on autoregressive (AR) language models and
+inherit left-to-right decoding in planning and
+long-form writing. We present DiffResearch,
+an open multi-agent deep research framework
+that places a diffusion language model (dLLM)
+at the core of every stage, and measure how a
+diffusion backbone changes latency and report
+quality. Holding the agentic scaffold, retrieval
+code, prompts, and evaluation fixed, we swap
+the backbone between an open diffusion model
+and a comparable AR model. Across 100
+Deep Research Bench tasks, the diffusion back-
+bone is roughly 6× faster end-to-end, driven
+by order-of-magnitude reductions in planning
+and writing. We further introduce dFast, a de-
+composition mode that reads </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>have
+largely been evaluated in standalone settings such
+as chat and coding; their integration into agentic
+pipelines that interleave planning, retrieval, and it-
+erative refinement remains underexplored, and the
+practical latency consequences of that integration
+have not been measured directly.
+We introduceDiffResearch, 1 an open deep re-
+search framework in which every agent is an in-
+stance of a diffusion LLM. Our aim is to measure
+what changes when the backbone is diffusion rather
+than autoregressive, with the rest of the system held
+fixed. The framework combines a standard agentic
+scaffold (intent classification, query reformulation,
+planning, retrieval, writing, and an optional judge)
+with a diffusion-based writing stage that drafts and
+refines the full review in parallel rather than section
+by section. It supports two operating modes: afull
+mode that runs the base pipeline once, </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>and an itera-
+tive subquery-decomposition (fast) mode in which
+a diffusion decomposition agent produces the full
+subquery set within a single denoising pass, with
+usable subqueries read from intermediate denois-
+ing states before generation completes. Because all
+subqueries become available at once, their retrieval
+calls could in principle be dispatched together; in
+our controlled runs retrieval is rate-limited to one
+request per second, so we report the decomposition-
+stage speedup in isolation and leave parallel re-
+trieval dispatch to future work. The framework
+exposes one agent abstraction with interchangeable
+backbones, so we can keep the whole scaffold fixed
+and change only the generator, and any difference
+can be attributed to the decoding paradigm rather
+than to unrelated system changes.
+Our contributions are as follows:
+• An open diffusion-native deep research
+frameworkwith two </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>operating modes and
+a single agent abstraction whose backbone
+can be set to a diffusion or an autoregressive
+model, enabling controlled comparison.
+• A direct latency comparisonbetween dif-
+fusion and autoregressive backbones in an
+otherwise identical pipeline on Deep Re-
+1Previous presentation: ICML 2026 AI4Science (https:
+//openreview.net/forum?id=EGb0wlKWVz). This version
+adds a controlled AR-backbone comparison, dFast analysis,
+language-specific diagnostics, and a source-grounding audit.
+Code:https://github.com/alanrbtx/DiffResearch.
+search Bench, showing roughly 6× end-to-
+end speedup concentrated in the planning and
+writing stages.
+• A fast decomposition modethat extracts
+the subquery set from intermediate denoising
+states, cutting decomposition latency by about
+half (1.99× at the median over 100 queries)
+while keeping downstream report quality; in
+our runs it also gives the best </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>RACE overall
+score, but no additional end-to-end latency
+reduction over standard diffusion generation.
+• A system-level leaderboard snapshotin
+which an instance of the same framework built
+on a stronger diffusion model ranks above sev-
+eral publicly listed commercial deep research
+systems, without isolating the effect of diffu-
+sion decoding.</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>DiffResearch is a multi-agent framework in which
+every agent is an instance of a diffusion LLM.
+The system is organized as a small, explicit
+pipeline rather than a monolithic chain; we
+deliberately avoid heavy orchestration abstractions
+(Chase, 2022) that obscure data flow and make
+latency budgets and retry behavior hard to reason
+about. Each agent is a Python class that inherits
+from a common backbone and implements a
+single generate method. The backbone is
+interchangeable: a Hugging Face diffusion runtime
+serving google/diffusiongemma-26B-A4B-it
+for diffusion-native deployment, or a Hug-
+ging Face autoregressive runtime serving
+google/gemma-4-26B-A4B-it for the baseline.
+The controlled comparison in Section 5 relies on
+this: changing the backbone leaves every prompt,
+retrieval call, and evaluation step unchanged.
+Nine agents cover query formatting, planning,
+plan-checking, relevance </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Both models are run through Hugging Face run-
+times. The same pipeline code drives all three
+configurations (diffusion full, diffusion fast, autore-
+gressive), and only the backbone and the decom-
+pose mode change. The decompose call accepts a
+mode of full or fast, and its output is accepted
+only when it parses as JSON with exactly the re-
+quested number of non-empty subqueries, which
+gives both modes the same correctness criterion.
+3</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We evaluate on Deep Research Bench (Du et al.,
+2026), a benchmark of 100 PhD-level research
+tasks (50 Chinese, 50 English) spanning 22 fields,
+calibrated against a statistical analysis of over
+96,000 real-world user queries. We follow the
+benchmark&#x27;s official RACE evaluation framework,
+which scores reports along comprehensiveness, in-
+sight, instruction-following, and readability, and
+reports an aggregate overall score; here RACE is
+run with cleaning, using Gemini 2.5 Pro as the
+evaluator. RACE scores in our controlled runs are
+reported on a0–1scale.
+For the controlled comparison we use
+two backbones of comparable size in
+the same pipeline: the diffusion model
+google/diffusiongemma-26B-A4B-it (de-
+noteddFullanddFastfor its full and fast
+decomposition modes) and the autoregressive
+model google/gemma-4-26B-A4B-it (AR). Both
+are run through Hugging Face runtimes on an H200
+pod, with </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>retrieval performed locally. All three
+configurations share the same agent code, retrieval
+(Semantic Scholar only, subquery_count= 4 ,
+results_per_query= 2, one request per second,
+per-request timeout), and RACE evaluation; only
+Mode mean p50 p90 vs AR
+AR 71.45 48.78 111.871.0×
+dFull 11.89 11.87 16.136.0×
+dFast 11.97 12.07 16.336.0×
+Table 1: End-to-end latency (seconds) over the 100
+Deep Research Bench tasks. Both diffusion modes are
+about 6× faster than AR, while dFast provides no addi-
+tional end-to-end reduction over dFull.
+the generator backbone and the decompose mode
+differ. AR uses standard left-to-right decoding
+with no draft-state stream. We additionally report a
+separate isolated study of the decomposition stage
+on 100 synthetic-but-realistic research queries,
+instrumented directly through the diffusion
+streamer with model loading excluded from all
+timings.
+We additionally </blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 1 reports end-to-end latency over all 100
+tasks of Deep Research Bench. Both diffusion con-
+figurations are about 6× faster than the autoregres-
+sive baseline on the mean (AR 71.45 s vs. dFull
+11.89 s and dFast 11.97 s), and the gap is consis-
+tent across the median and tail (p90 111.87 s for
+AR vs. 16.13 s and 16.33 s). dFast does not im-
+prove end-to-end latency over dFull in these runs:
+its observed mean and p90 are slightly higher. Its
+benefit is therefore confined to the decomposition
+stage, which is small relative to planning, retrieval,
+and writing and is isolated in Section 5.3.
+4
+Stage AR dFull dFast
+Planner 39.32 3.68 3.64
+Decomposer 3.69 0.62 0.36
+Retrieval† 3.94 4.83 4.59
+Writer‡ 59.78 5.11 5.29
+Table 2: Mean per-stage latency (seconds). †Retrieval is
+a shared Semantic Scholar call, not a model call.‡Writer
+is measured over tasks that reached the writing stage.
+The </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 2 breaks latency down by stage. The two
+model-bound stages dominate the AR cost, and
+they are where diffusion helps most. Planning
+drops from 39.32 s to about 3.6–3.7 s (10.7×), and
+article writing drops from 59.78 s to about 5.1–
+5.3 s (11.7×). Retrieval is essentially unchanged
+across backbones, as expected, since it is a shared
+deterministic Semantic Scholar call rather than a
+model call; it is slightly slower in the diffusion runs
+only because more tasks reach the retrieval stage.
+Decomposition is small in absolute terms, but it is
+the one stage where the two diffusion modes differ,
+which we examine next.</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Fast mode targets the decomposition stage specifi-
+cally by reading intermediate denoising states. In
+the full pipeline this lowers mean decomposition
+latency from 0.62 s (dFull) to 0.36 s (dFast), about
+1.7×, and against AR&#x27;s3.69 s it is roughly10×. To
+characterize the mechanism in isolation, we ran a
+100-query probe of the decomposition stage alone,
+with the model asked to return exactly six search
+subqueries as JSON, timing each query from the
+start of generation with model loading excluded. A
+valid exact-count object appeared during denoising
+for all 100 queries, with a mean of 8.99 draft steps
+(median9, range6–17).
+Table 3 reports the latency of three extraction
+points. Taking thefirstexact-count draft is 1.99×
+faster at the median than waiting for full generation
+(243.4 ms vs. 484.9 ms); requiring astableobject
+(the same exact-count JSON observed for two con-
+secutive states) is </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>only 1.04× faster at the median
+but reproduces the final answer exactly in 91 of
+100 cases, versus 1 of 100 for the first draft.
+The takeaway is that diffusion draft states can
+be read as usable intermediate outputs for agent
+planning. For decomposition, exact final phrasing
+Extraction point Mean P50 P90 P95
+First exact-6 268.5 243.4 292.4 338.7
+Stable exact-6 475.7 468.4 537.0 581.1
+Full generation 499.7 484.9 579.8 629.9
+Table 3: Isolated decomposition-latency probe over 100
+queries (milliseconds; model loading excluded). Read-
+ing the first exact-count JSON from intermediate de-
+noising states is 1.99× faster at the median than full
+generation; the stable object is 1.04× faster but matches
+the final answer in 91 of 100 cases.
+(a) RACE dimensions
+Mode Overall Comp. Insight Inst. Read.
+dFull 0.3895 0.3577 0.3518 0.4489 0.4328
+dFast0.39690.3624 0.3556 0.4610 0.4412
+AR 0.3904 0.3413 </blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>A faster pipeline is only useful if quality holds.
+Table 4 reports RACE scores under cleaning and
+the requested language-specific diagnostics. The
+diffusion fast mode obtains the best available-case
+overall score (0.3969), ahead of dFull (0.3895) by
+0.0074 and ahead of AR ( 0.3904) by 0.0065. In
+the paired common-success analysis, every overall-
+RACE mean-difference interval includes zero in
+both languages. Replacing autoregressive decoding
+with diffusion, and extracting decomposition from
+draft states, does not lower report quality, and it
+delivers the latency reductions reported above.
+5
+The descriptive length differences are much
+smaller than the latency gap: diffusion reports
+are about 10–17% shorter than AR reports in the
+language-specific means, whereas the writer is
+about 11–12× faster (Table 2). Shorter outputs
+alone therefore cannot explain the writing-stage
+speedup.
+Manual </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>source-grounded audit.Across the 10
+blinded reports, 14 of 50 sampled material claims
+(28%) were fully supported by the retrieved evi-
+dence and 10 (20%) were partially supported; 26
+(52%) were not established by the stored source
+packet. Of 76 inline citation mentions, 41 (53.9%)
+fully entailed the adjacent claim, 21 (27.6%) par-
+tially entailed it, and 14 (18.4%) did not establish
+it. Eleven of 22 cited sources were strong or ade-
+quate for the specific use. Prompt-facet coverage
+was high overall (87.4%; English 92.7%, Chinese
+82.2%). The recurring failures were metadata-only
+or off-topic Semantic Scholar results, unsupported
+extrapolation, and missing quantitative evidence.
+These findings identify retrieval grounding as a
+shared system bottleneck rather than a decoding-
+specific effect; the per-mode audit samples are too
+small for comparative claims.</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The controlled study above uses two open mod-
+els of comparable size to isolate the effect of the
+backbone. Separately, to assess end-to-end system
+competitiveness rather than isolate a mechanism,
+we evaluated an instance of DiffResearch built on a
+stronger diffusion model (Mercury (Inception Labs
+et al., 2025)) on the public Deep Research Bench
+leaderboard, where RACE is reported on a 0–100
+scale. As Table 5 shows, this instance scores 48.03
+overall, ranking above several publicly listed com-
+mercial systems at the time of evaluation, including
+OpenAI Deep Research (46.45), Dr. Tulu (45.49),
+and Claude Research (45.00). Its strongest results
+are on insight (48.20) and readability (47.40), the
+two dimensions most directly tied to long-form
+synthesis. Because leaderboard entries differ in re-
+trieval infrastructure, model scale, and engineering
+investment, this time-specific snapshot </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>supports a
+system-level competitiveness claim only and does
+not attribute the ranking to diffusion decoding.</blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The end-to-end speedups are measured with the
+model served on an H200 pod and retrieval kept
+local. On hardware or model configurations where
+local diffusion inference becomes the bottleneck,
+or where retrieval cost is small relative to genera-
+tion, the absolute latency gap will differ; we have
+not benchmarked under tight consumer-grade la-
+tency budgets. Fast mode is deliberately scoped to
+decomposition and does not reduce observed end-
+to-end latency relative to dFull in the current setup:
+the first exact-count draft rarely matches the final
+string exactly (1 of 100 in our probe), so it is appro-
+priate only where downstream consumers tolerate
+6
+wording noise, as retrieval does, and not for the
+final answer. The controlled comparison uses two
+open models of comparable size; while it holds the
+scaffold, prompts, retrieval, and evaluation fixed,
+it is a single backbone pair, and a </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>broader sweep
+across model families and sizes would strengthen
+the attribution. Finally, the leaderboard comparison
+is against full systems rather than writer-isolated
+variants and reflects a snapshot in time; it should
+be read as a system-level result, not a causal attri-
+bution to diffusion decoding alone. Retrieval in
+these runs used Semantic Scholar only, which for
+some benchmark tasks did not return the sources
+the task needed; the academic channel can also
+use arXiv and the web channel, but both were dis-
+abled here. Parallel retrieval dispatch, which single-
+pass subquery generation enables in principle, is
+not evaluated here because retrieval is rate-limited
+to one request per second; quantifying it under a
+higher-throughput retrieval backend is left to future
+work.</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +396,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

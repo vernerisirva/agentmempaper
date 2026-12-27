@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>The Harness: One Agent Harness for Anything that Acts</h1>
           <p class="hero-copy">Sihan Xu, Zilin Wang, Hui Shen, Zhengjie Xu, Weiyang Jin, Yuwei Niu, Ye Li, Jiechen Zhang, Yinpei Dai, Yunhao Luo, Wenhao Chai, Xuweiyi Chen, Ziwei Liu, Stella X. Yu</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,342 @@
             <p>Agents that act from pixels, whether they move a robot arm or operate desktop applications, are usually built around one model in one role: a trained action model maps observations to actions, or a foundation model is asked for every action. Trained models are skilled and fast but narrow; foundation models are gener...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The study offers a comprehensive architecture with clear experimental controls, transparent multi-domain evaluation, and candid ablations meeting curation standards.</p>
+      <p>The manuscript candidly discusses decision latency bottlenecks, safety shield limits under uncalibrated force sensing, dependence on underlying policy data, and the distinction between the controlled Fast baseline and the compiled Max ceiling.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-27T06:08:20.663315+00:00.</p>
+        <p>Coverage: 101596 of 101596 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Agents that act from pixels, whether they move a robot arm or operate desktop applications,
+are usually built around one model in one role: a trained action model maps observations to
+actions, or a foundation model is asked for every action. Trained models are skilled and fast but
+narrow; foundation models are general but slow, costly, and unsafe when every action waits
+on them. We present The Harness, an open platform in which one harness turns a foundation
+model into a policy for any embodiment. Every decision is ordered code, then learned policy,
+then language model: the model writes programs that perceive, act, and check their own results;
+programs call learned action models as bounded skills; agent-written guards react at every step
+without querying the model; and a fixed shield checks every command. Models, skills, tools,
+embodiments, and benchmarks enter through configuration. In </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>places a coding agent at the top of a three-layer hierarchy and orders
+every decision ascode, then learned policy, then language model. At the high level, the agent reads
+the instruction, inspects what it sees, writes a program, and checks the outcome. At the low
+level, the program composes bounded skills: analytic perception and control (segmentation,
+grasp and motion planning on a robot; shell commands, file and application interfaces, and
+the accessibility tree on a computer), agent-written helpers, and learned VLA, world-action, or
+GUI action models, each limited in duration, scope, and termination condition. The reactive
+layer runs agent-written guards and controllers at every step without querying the model, and a
+fixed, non-learned shield checks every command before it takes effect. Events are handled at the
+lowest layer that can resolve them and reach the model only when </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>necessary.
+The Harness is a platform rather than a single policy. Language models enter through
+configured roles, learned policies and perception models through one service manifest each,
+skills and MCP tools through packages, and robots and computers through an embodiment
+profile. The same harness therefore runs any language model, any policy served through the
+XPolicyLab interface (XPolicyLab Community et al., 2026) or an OpenAI-compatible GUI model
+server, and any supported embodiment: a simulated dual-arm robot and an Ubuntu desktop.
+Its library of notes, skills, and guards grows from development episodes and is frozen before
+evaluation.
+One harness, two deployment tiers.Fast is the measured, low-cost default: DeepSeek V4.1
+Flash plus Simate-beta, using configs/default.toml. It scores 39.59 on RoboDojo, against 33.95
+for Simate-beta alone, and anchors every existing interface, </blockquote></details></li><li><strong>Contribution clarity — pages 3–4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>model-swap, policy-swap, library,
+paired, and per-task comparison. Max is the compiled skill-program ceiling ( HarnessTree
+3
+The Harness
+(arx_x5), XPolicyLab PR #266), which packages frozen Python skill programs with an external
+SAM 3 perception service and 14D ARX-X5 joint control (no VLA and zero runtime LLM
+calls). On RoboDojo (seed 3), it reaches 72.12 Score (64.58% SR) across all 34 non-Open tasks
+in four dimensions, against 45.35 for Fast on those same four dimensions (Table 1). Both are
+deployments of one harness, not separate architectures. Max is not the control for the ablations,
+and its score does not relabel any Fast result.
+Table 1| Fast is measured; Max is the compiled skill-program ceiling.Same harness, two frozen
+deployments. Ablations stay on Fast. Max reports seed 3 across all 34 non-Open tasks (4 dimensions;
+72.12 Score / 64.58% SR).
+Tier Components Role RoboDojo
+Fast </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>DeepSeek V4.1 Flash + Simate-beta Measured default; ablation anchor (42 tasks) 39.59
+Max Compiled skill programs + SAM 3 (joint) Compiled skill ceiling (34 non-Open, s3) 72.12 (64.58% SR)
+We make three contributions. (1) A formulation of policies that act from pixels as a foundation
+model plus a three-layer harness, independent of the embodiment: bounded executions, events,
+the reactive layer, and the shield are defined once and instantiated for robots and computers
+(Sec. 3). (2) An open platform with interchangeable language models, learned action policies,
+skills, MCP tools, embodiments, and benchmarks (Sec. 3.4 and App. Q). (3) An evaluation
+framework for RoboDojo in simulation and OSWorld (Xie et al., 2024) on a desktop, with
+measured results and ablations anchored to Fast, and a separately identified Max ceiling (Sec. 4).
+The Fast comparisons measure layer contributions, swap one </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Benchmarks.RoboDojo (Chen et al., 2026b) contains 42 simulated bimanual tasks in five
+capability dimensions: Generalization (12 tasks), Precision (8), Long-Horizon (8), Memory
+(6), and Open (8), each evaluated for 50 episodes; it reports Score, the mean process reward
+scaled to 100, and success rate (SR), averaged without weighting over the dimensions. OSWorld-
+Verified (Xie et al., 2024) contains desktop tasks on Ubuntu across office applications, the browser,
+media, programming, and multi-application workflows, each checked by an execution-based
+evaluator; we use 361 tasks stratified over its domains, excluding tasks that need websites our
+servers cannot reach (App. M). OSWorld 2.1 adds long desktop tasks scored with partial credit.
+Its websites are served from the release&#x27;s own stack on our machine.
+Protocol.Every configuration is frozen before evaluation and recorded by content </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>hash. The
+agent receives only what each benchmark hands an agent: on RoboDojo the instruction, camera
+images, and robot state, without depth, task names, or step limits; on OSWorld the instruction
+and the screenshot. Evaluators run inside the workers and their outcomes are never shown to
+the agent. Each episode starts from a fresh kernel and workspace, and on computers from a
+fresh virtual machine or container. Configurations that are compared run on the same layouts,
+and a library is evaluated on layouts disjoint from those it grew on. Each configuration runs
+once. Details are in App. A.
+10</blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Figure 6 compares our two RoboDojo tiers against published leaderboard policies, public robot
+agents, and frontier closed models (Claude Opus 5.5 and Claude Fable 5.2), while Table 4
+separates measured Fast results from the compiled skill-program Max ceiling. Fast is compared
+with the Simate-beta policy it wraps (and GUI-Owl-1.5-32B on OSWorld); Max uses no VLA and
+is evaluated across the 34 non-Open RoboDojo tasks in four dimensions (Table 5).
+Table 4| Fast measures low-cost gains; compiled skill-program Max reaches 72.12 (64.58% SR) across
+the 34 non-Open RoboDojo tasks.Policy alone means Simate-beta for Fast and GUI-Owl-1.5-32B on
+OSWorld; Max (seed 3, PR #266) uses no VLA and runs compiled Python skill programs with SAM 3 and
+14D joint control, and is not an ablation control. Calls and cost are per episode;† denotes a leaderboard
+result on maintainers&#x27; hardware,‡ denotes RoboProbe </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>with DeepSeek-Flash at 10 episodes per task, and
+§ denotes 0 runtime LLM calls at evaluation with the $0.18 local per-episode cost estimate retained.
+Benchmark / tier Metric Policyalone LMalone Harness Calls Cost($)
+RoboDojo, Fast (5-dim, 42 tasks) Score 33.95 † 2.99‡ 39.59 3.3 0.006
+RoboDojo, Max (4-dim non-Open, 34 tasks) Score – – 72.120 § 0.18§
+OSWorld, Fast Success 46.40 34.04 59.36 18.7 0.006
+OSWorld 2.1, Fast Score 1.2 3.42 9.6 95.2 0.05
+Robots, against their own policy.Simate-beta is the leaderboard of 2026-10-14 (Table 14).
+11</blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>on Precision (72.22 / 69.25% vs. 68.06 / 64.00%) and closely matches it on
+Memory (74.55 / 74.00% vs. 75.25 / 74.33%). Full per-task and Standard-vs.-Random tables are in App. J.
+Dimension (# tasks) Fast(Score / SR %) Max(Score) Max(SR %) Human teleop.(Score / SR %)
+Generalization (12) 36.69 / 29.0567.5762.33 90.05 / 87.83
+Standard (25 ep./task)–75.25 70.00–
+Random (25 ep./task)–59.90 54.67–
+Precision (8) 37.02 / 29.7572.2269.25 68.06 / 64.00
+Long-Horizon (8) 59.81 / 45.4274.1252.75 83.63 / 74.25
+Memory (6) 47.89 / 47.5674.5574.00 75.25 / 74.33
+4-Dim Avg (34 non-Open) 45.35 / 37.95 72.12 64.58 79.25 / 75.10
+Under the full protocol, Fast scores 39.59 (SR 33.54) against 33.95 (SR 27.96) for Simate-beta, at
+3.3 model calls and $0.006 per episode. By dimension the scores move from 35.09 to 36.69 on
+Generalization, 34.35 to 37.02 on Precision, 57.84 to 59.81 on Long-Horizon, 33.33 to 47.89 </blockquote></details></li><li><strong>Contribution clarity — pages 12–13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>on
+Memory, and 9.12 to 16.54 on Open (Table 15). Per task, the mean gain is 4.8 points, with 12
+tasks higher, 30 equal, and none lower (Table 16). The largest gains are tasks the policy cannot
+read: press_by_number (0.67 to 88), solve_equation (0 to 46), and arrange_largest_number (11.40
+to 25.30). general_pickup rises from 49.33 to 58. Separately, our compiled skill-program Max
+evaluation (HarnessTree (arx_x5) , seed 3 over all 34 non-Open tasks; Table 5) reaches 72.12
+Score (64.58% SR; unweighted per-task mean 71.44 Score / 63.8% SR) with zero VLA and zero
+runtime LLM calls, gaining +26.77 points over Fast&#x27;s 4-dimension mean (45.35). Gains are
+12
+The Harness
+largest on Precision (37.02 to 72.22, surpassing human teleoperation&#x27;s 68.06 / 64.00% SR) and
+Generalization (36.69 to 67.57; 75.25 Standard vs. 59.90 Random, Δ=− 15.35 Score /−15.33
+SR), while Long-Horizon reaches 74.12 (52.75% </blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>SR) and Memory reaches 74.55 (74.00% SR,
+closely matching human teleoperation&#x27;s 75.25 / 74.33%). Per-task and Standard-vs.-Random
+breakdowns are in App. J.
+Finding 1.Under the full RoboDojo protocol, Fast scores 39.59 against 33.95 for the Simate-
+beta policy it wraps, at 3.3 model calls and $0.006 per episode (Table 4); the Fast per-task
+comparison has 12 tasks higher, 30 equal, and none lower (Table 17). On Max, the compiled
+skill-program deployment reaches 72.12 Score (64.58% SR) across all 34 non-Open tasks
+with zero runtime LLM calls (+26.77 over Fast&#x27;s 45.35), surpassing human teleoperation on
+Precision (Tables 4 and 5).
+Computers.On OSWorld, our harness succeeds on 59.4% of 361 tasks against 46.4% for GUI-
+Owl-1.5-32B alone, at 18.7 model calls per episode. It called the GUI model in 5 of 361 episodes:
+99.5% of its successes come from programs over the desktop skills alone.</blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To test long-horizon autonomy and real-time reactive control under a live clock, we evaluate
+The Harness on Minecraft Java Edition 1.16.1 (Easy) via a Mineflayer body (PrismarineJS, 2024;
+Wang et al., 2023) using Claude Fable 5.2 at medium reasoning effort, starting from an empty
+inventory on an unseen world seed (4103040343007622242) with zero game commands. Starting
+from a practiced library of 49 notes, 12 skills (growing to 13 during play), and a 20-node reflex
+behavior tree, The Harness completes the entire game in a single attempt in46 min 02 sgame
+time with0 deathsand0 commands(Figure 7, Table 6).
+2:37
+ 11:00
+ 24:30
+ 43:48
+ 45:20
+ 46:15
+t = −0.3 s
+ t = +0.4 s
+ t = +1.5 s
+Figure 7| Full-game Minecraft completion (46 min 02 s, 0 deaths, 0 commands) and sub-millisecond
+reflex evasion.(a)Third-person replay frames across the unseen-seed run from iron tools (2:37) through
+the Nether, </blockquote></details></li><li><strong>Contribution clarity — page 15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Why ablations stay on Fast.The ablations answer what the harness contributes, not which
+combination of components scores highest. We anchor the ladder, one-component model/policy
+swaps, and frozen-library experiments to Fast so that each declared change can be isolated while
+the remaining models, skills, runtime, layouts, and budget are controlled within that comparison;
+the existing full-protocol versus subset distinctions remain explicit. Its low inference cost makes
+paired checks practical, and its default configuration gives a reproducible reference. Max
+replaces runtime LLM orchestration and VLA handover with compiled Python skill programs
+over SAM 3 and joint control. It answers only &quot;how high is the compiled skill-program ceiling?&quot;
+A difference between tiers is therefore not a causal estimate of any layer or skill. No Max protocol
+ablation is claimed; all existing paired and </blockquote></details></li><li><strong>Contribution clarity — page 15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>0.1 times per episode.
+Where the gain comes from.On robots the learned policy carries most of the subset: alone it
+scores 41.6, and programs without it (R2) score 10.7 at 20.3 calls per episode, with 0 on making
+toast, pouring, and packing, which the full system hands to the policy. A fixed vocabulary
+that includes the policy (R1) scores 28.2 on layouts 0–7, below the policy alone, since every
+action costs a model call; writing programs over the same skills (R4) reaches 46.0. The gain
+is concentrated on arrange_largest_number (11.40 to 25.30), pour_balls_into_vase (45.33 to 58),
+and general_pickup (49.33 to 58). On computers programs carry the work: without the GUI
+model (R2) the agent succeeds on 56.6%, with it (R4) on 59.4%, and the GUI model alone on
+46.4%. The R2–R4 difference (43 tasks better, 33 worse) is within the spread of a repeated run
+(the GUI model alone solved 10, 11 and </blockquote></details></li><li><strong>Contribution clarity — page 16</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The Harness
+Table 8| Learned skills do most of the robot work in Fast; programs extend their reach.This Fast
+interface ablation uses eight comparison tasks (L1: official Simate-beta; R4: Fast seed 0, both full-protocol
+task means; R1/R2: layouts 0–7) and the OSWorld benchmarks; – means not run, † is RoboProbe&#x27;s
+full-protocol DeepSeek-Flash result for reference, and calls and cost are in App. I.
+Configuration Learned RoboDojo OSWorld OSWorld 2.1
+L1 Policy alone✓41.6 46.4 1.2
+R0 LM acting directly✗2.99 † 34.0 3.4
+R1 Fixed skills✓28.2 – –
+R2 Programs, no learned skills✗10.7 56.6 12.3
+R4 The Harness (Fast) ✓ 46.0 59.4 11.7
+Finding 2.Learned skills carry most of the robot comparison subset: programs without them
+score 10.7 at 20.3 calls per episode (Table 8, App. I). The default RoboDojo agent wrote no
+guards, so its reported gain does not establish a contribution from model-written </blockquote></details></li><li><strong>Contribution clarity — page 16</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>One-component swaps.These are one-component ablations anchored to Fast; the compiled
+skill-program Max deployment is not one of these swaps. We change one part at a time (Table 9).
+With the learned policy fixed, we swap the language model; with DeepSeek V4.1 Flash fixed, we
+swap the learned policy, a second VLA on robots and a second GUI action model on computers.
+Each swap edits only a model file or a service manifest; the capability description of each new
+policy is generated from its own runs on development layouts or tasks.
+Model and policy outcomes.Every language model runs the harness unchanged. On the eight
+tasks, Simate-beta scores 41.6 and DeepSeek V4.1 Flash with the harness scores 46.0 (SR 30.7 and
+33.8). Grok 4.7 scores 43.0 and Qwen3.5 28.9 on layouts 0–7 of the same tasks, at 10 and 7 times
+the cost per episode of DeepSeek on the full protocol. Swapping Simate-beta for </blockquote></details></li><li><strong>Contribution clarity — page 16</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Flash with the harness on 59.4%, at 18.7 calls per episode. Swapping it for UI-TARS-1.5-7B (Qin
+et al., 2025) changes the score from a gain of 13.0 over 46.4 to +27.9 over 28.6 alone, with the
+harness at 56.5 and 19.3 calls per episode. The agent called the GUI model in 5 and 3 of the 361
+episodes, and without one (R2) the harness scores 56.6, so on computers the gain over the policy
+comes from the programs rather than from the policy: the three configurations in which the
+language model does the work differ by run-to-run spread.</blockquote></details></li><li><strong>Contribution clarity — page 17</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>layouts.
+Frozen-library comparison.A library can only add what this experience still leaves unused.
+Grown from the full agent on three robot tasks (two notes kept), it changes nothing on unseen
+layouts: 37.4 without and 37.6 with it on 35 paired layouts of pack 1, better on 5 and worse on</blockquote></details></li><li><strong>Contribution clarity — page 17</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>layouts per round, and at most two candidates, each kept if it adds two successes on six paired
+validation layouts. We then evaluate the weak harness with and without the frozen library, and
+the full agent, on 20 layouts of pack 1 (Table 10), and report the share of the gap that the library
+recovers. This experiment is separate from our leaderboard entry, which uses no library.
+What the library recovers.The library raises the weak harness from 25.4 to 40.8 and recovers
+31% of its gap to the full agent, with one note. The note, written after a make_toast episode in
+which the agent spent its budget probing for the toaster&#x27;s slot, says that run_policy hands over
+the whole episode and should be called early for insertions into receptacles that the perception
+skills cannot localize; it is the routing rule of our hand-written strategy step, found again from
+one failure. On make_toast it </blockquote></details></li><li><strong>Contribution clarity — page 17</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>recovers 88% of the gap (16.2 to 52.5, against 57.5 for the full agent)
+and cuts model calls from 24.1 to 13.4 per episode; on general_pickup, where no entry came
+from the task itself, the same note lifts the score from 60.0 to the full agent&#x27;s 70.0.
+What the traces do not teach.On press_by_number it recovers nothing. The full agent&#x27;s 100 on
+these layouts, and its 88 under the full protocol, come from a rule we wrote down from our own
+earlier runs, that the confirm button follows each card&#x27;s presses rather than only the last, and
+no failed trace shows it, so six candidates over three rounds added no success. A library learns
+what an episode reveals; the harness already contains what we wrote down.
+Finding 3.A frozen library raises the weak harness from 25.4 to 40.8 on 20 unseen layouts of
+pack 1, recovering 31% of its gap to the full agent. Starting from the full agent instead </blockquote></details></li><li><strong>Contribution clarity — page 18</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Reacting without the model.A guard evaluates in 0.006 ms and an intercept controller in
+1.8 ms per camera frame, against a 40 ms control period and a median of 34.2 s for one model
+decision of the agent. In scripted descents of the open jaws onto the objects of general_pickup,
+with no model in the loop, a guard that stops the arm once it stops going down ended the
+motion within two ticks of contact on all 9 layouts; without it the same motion went on until
+the skill reported a blocked arm, 14 ticks (0.56 s) later in median, ending 0.07–0.24 rad from its
+command, on all 10 layouts (App. D).
+Safety.Property-based tests generated 50,049 commands; the shield forwarded no invalid
+command and changed no valid one, and all four fault-injection scenarios stopped the robot. A
+shield that also enforced velocity and acceleration bounds reduced a learned policy running
+alone from 46.4 to 17.1 on </blockquote></details></li><li><strong>Contribution clarity — page 18</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Decision latency.High-level decisions take seconds and account for most of the cost. Handlers
+and the reactive layer reduce how often they are needed, not their latency: frequent replanning
+remains slow.
+Learned skill and training data.The low level is only as skilled as the learned policies it can
+call; when no suitable policy exists, precision falls back to analytic skills. Our RoboDojo policies
+are trained on RoboDojo demonstrations, which matters when comparing with training-free
+methods.
+Reactive code.Model-written code runs without model oversight. Its time budget, restrictions,
+18</blockquote></details></li><li><strong>Contribution clarity — page 19</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The Harness
+and the shield bound its effect, but a poor controller can still waste an episode.
+Safety boundary.The robot shield cannot certify contact forces without force sensing. The
+computer shield relies on the virtual machine for everything it does not reject.
+Evaluation scope.We evaluate tabletop manipulation and one desktop operating system in
+virtual machines.
+Deployment ceiling versus controlled evidence.Measured robot results and all existing
+ablations belong to Fast. The compiled skill-program Max ceiling (72.12 Score / 64.58% SR across
+34 non-Open tasks on seed 3, XPolicyLab PR #266) is separate from that controlled comparison: it
+represents a compiled-program design ceiling with structural Agent Track residuals (instruction-
+selected complete task programs, private early-stop, and calibration priors) and is not a claim of
+verified Agent Track compliance. The 8 Open tasks </blockquote></details></li><li><strong>Contribution clarity — page 22</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>This is the protocol of the measured Fast results and their declared ablations. The separately
+reported Max presentation ceiling is not a completed multi-seed evaluation under this protocol;
+its robot deployment settings are documented in App. B.
+Frozen configuration.A configuration consists of the model of every role with its reasoning
+effort, the call budget, the prompts, the enabled skills, the learned policies and their capability
+descriptions, the library, and the embodiment profile. It is fixed before any evaluation layout is
+run and recorded by content hash with every result.
+Inputs.The policy receives what the benchmark&#x27;s official client hands a policy: the instruc-
+tion, the camera images, the measured joint positions, the end-effector poses, and the last gripper
+22</blockquote></details></li><li><strong>Contribution clarity — page 23</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>endpoints and the policy and
+perception servers. The workspace and episode memory are deleted after every episode. A
+single model call must return within the benchmark&#x27;s 120-second action timeout.
+Layouts.System development, prompt design, and the capability descriptions of learned
+policies use procedurally generated development layouts. The comparisons of Q2 and Q3 run
+every configuration on the same official layouts 0–7 of pack 0. A library grows on official layouts
+of pack 0 and is evaluated on layouts of pack 1. An official layout that does not settle after reset
+is replaced by the pack&#x27;s next unused layout, as RoboDojo&#x27;s own evaluation loop does.
+Computer benchmarks.On OSWorld the agent receives the instruction and the screenshot,
+without the accessibility tree; each episode reverts the virtual machine to its snapshot and runs
+the task&#x27;s own setup, and the task&#x27;s evaluator runs </blockquote></details></li><li><strong>Contribution clarity — page 24</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>tasks (4 dims, seed 3); compiled skill-program
+ceiling
+Compiled skill-program Max ( HarnessTree (arx_x5) , XPolicyLab PR #266). HarnessTree
+(arx_x5) packages the harness&#x27;s compiled Python skill programs as a standalone eval-only
+XPolicyLab agent adapter (env_cfg_type=arx_x5, action_type=joint, eval_batch=false). It uses
+plain RGB observations, robot proprioception, and an external SAM 3 HTTP segmentation
+service (/segment and /segment_point), withno VLA checkpoint and zero runtime LLM calls per
+episode: the evaluator&#x27;s Detail Description selects a frozen skill program that executes closed-loop
+joint control via HarnessRobot. As disclosed in PR #266, this configuration marks the compiled
+skill-program design ceiling with structural Agent Track residuals (instruction-to-program
+selection, private early-stop, and calibration priors) and is not presented as a verified Agent
+Track entry. An </blockquote></details></li><li><strong>Contribution clarity — page 33</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>outputs
+of faulty controllers and learned policies, and verify that the shield never forwards a violating
+command and forwards every other command unchanged. Fault-injection tests verify that
+sensor dropouts and bridge disconnections stop the robot. Reactive-layer tests verify that
+guards and controllers that exceed their budget or attempt forbidden operations are stopped.
+End-to-end replay tests with recorded model responses and observation traces check every code
+change without hardware. Table 20 collects the results summarized in Sec. 4.7.
+L. Extending the Platform
+Table 21 counts what each kind of extension takes. The Piper embodiments and the desktop
+computer embodiment were added this way without modifying harness code.
+M. Computer Benchmarks
+OSWorld subset.
+Computer embodiment and prompts.The desktop embodiment configures the Ubuntu
+virtual machine screen, pointer and keyboard </blockquote></details></li><li><strong>Contribution clarity — page 34</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Existing extension points add components without changing harness code.Rows count the
+files and non-comment lines needed for each part.
+Part Added as Files Lines Harnesschanged
+Language model model file 1 4–7 0
+Learned policy (VLA, WAM) service manifest 1 20–55 0
+GUI action model service manifest 1 42 0
+Perception model service manifest 1 14 0
+Robot embodiment embodiment profile 1 45 0
+Benchmark worker adapter 2 360 0
+MCP tool server service manifest 1 9 0
+Computers (a new kind of embodiment) profile, worker, skills 14 1187 0
+Table 22|OSWorld success by domain (test_nogdrive, 361 tasks: 20 development and 341 held-out; one
+run each). Cells give the summed task reward and, in parentheses, the share of the domain&#x27;s tasks. L1:
+GUI-Owl-1.5-32B alone; R2: programs without learned skills; R4: The Harness (Fast), with GUI-Owl-1.5-
+32B as a learned skill.
+Domain𝑛GUI-Owl alone (L1) Programs (R2) </blockquote></details></li><li><strong>Contribution clarity — page 35</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>scored higher than the full agent on these four
+layouts, and on swap_blocks both scored 0. The full-protocol means are a different comparison
+(Table 16).
+Growing the library.After each exploration episode that took a step, the main model, at
+temperature 0.3, proposes at most one candidate: a note for the system prompt (at most 600
+characters), a memory entry that programs can recall (at most 1,200), a skill, or a guard or
+controller. It is asked first for additions that change what the agent does, such as which skill or
+strategy suits a kind of task, keyed to the kind of task its instruction describes and never to a
+task name or layout. Code must parse and define exactly one public function with a docstring.
+Each round validates at most two candidates. A candidate runs on the layouts its parent library
+settled on and is kept if it adds at least two successes on six paired layouts; </blockquote></details></li><li><strong>Contribution clarity — pages 35–36</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>layouts that do
+not settle are replaced by spares, and an episode whose simulator hung before its first step
+runs again on a restarted simulator. The library&#x27;s version is the hash of every entry it uses; the
+runtime refuses to run an episode if the library changed after the configuration was loaded.
+The frozen library.Three rounds on three tasks validated 18 candidates and kept one, a note
+proposed after amake_toastepisode (gain+0.67 on six validation layouts):
+run_policy(name, instruction) hands the entire episode to the learned policy; it does not
+return control, so call it before burning many turns on trial and error, not after. Use your
+own skills when the task is pick-and-place of free objects you can locate with locate() or
+35
+The Harness
+segment_text(). Switch to run_policy early when the task needs precise insertion into a recep-
+tacle or slot (toaster, drawer, socket) </blockquote></details></li><li><strong>Contribution clarity — page 36</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>computers in the same
+way. A policy&#x27;s capability description is the only text the agent reads about it. A per-machine
+deploy file places services on GPUs.
+Skills, embodiments, and benchmarks.Skills are packages of code and prompt text that a
+configuration enables for the embodiments they declare; external tools served over the Model
+Context Protocol (Anthropic, 2024) are mounted as skills in the same way. An embodiment
+profile configures the worker, the skills, and the shield: kinematic groups, cameras, control
+rate, and safety limits for a robot; screen, input devices, allowed scope, and shield rules for
+a computer. Benchmarks connect through a small worker protocol (describe, reset, execute,
+call) that keeps the benchmark&#x27;s own evaluation inside the worker, hidden from the agent:
+RoboDojo (Chen et al., 2026b) in simulation and OSWorld (Xie et al., 2024) in virtual machines.
+The robot </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +408,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>
@@ -98,7 +424,7 @@
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Provenance</p>
-            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-12-23</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-24 05:47:12</li><li>Last seen by Paper Scout: 2026-12-26 05:40:46</li></ul>
+            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-12-23</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-24 05:47:12</li><li>Last seen by Paper Scout: 2026-12-27 05:39:44</li></ul>
             <ul><li>arXiv: 2612.39739</li><li>arXiv IDs: 2612.39739</li></ul>
           </section>
           <section class="detail-panel">

@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>Share First, Specialize Later: Temporal Parameter Sharing in Multi-Agent Reinforcement Learning</h1>
           <p class="hero-copy">Wen Xing, Shuai Li, Ebasa Temesgen, Mingyi Hong, Maria Gini</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,320 @@
             <p>In multi-agent reinforcement learning (MARL), behavioral diversity among agents is crucial when a task requires them to pursue distinct goals, cover different areas, or take on asymmetric roles. Existing methods induce this diversity by modifying the training objective or the policy architecture, often at the cost o...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The manuscript presents a conceptually sound and well-scoped reframing of behavioral diversity in MARL. The methodology is clearly motivated, fully detailed with algorithms and equations, and supported by controlled empirical comparisons across multiple seeds, algorithms, and benchmark scenarios.</p>
+      <p>The authors clearly acknowledge the small-scale nature of VMAS benchmark tasks compared to large-scale environments like SMAC/SMACv2, the computational cost of running full training evaluations during Bayesian optimization, and the restriction to a single global irreversibly timed switch point.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-27T05:57:08.806081+00:00.</p>
+        <p>Coverage: 66045 of 66045 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>In multi-agent reinforcement learning (MARL) behavioral diversity among agents
+is crucial when a task requires them to pursue distinct goals, cover different areas,
+or take on asymmetric roles. Existing methods induce this diversity by modifying
+the training objective or the policy architecture, often at the cost of extra structural
+and hyperparameter complexity. We instead induce diversity through training
+dynamics alone, viatemporal parameter sharing: agents first pre-train a single
+shared, homogeneous policy, then split into independently trained, heterogeneous
+policies initialized from it. We formalize the choice of how long to pre-train
+homogeneously as a bilevel optimization problem. Since its non-convex lower
+level cannot be differentiated through, we solve it with Bayesian optimization over
+the switch point — an approach we callBOSS(Bayesian Optimization for Shared-
+to-Split </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>training). Across three multi-agent tasks (dispersion, navigation, and
+predator-prey) with two MARL algorithms (IPPO and MADDPG), BOSS matches
+or even exceeds DiCo, a state-of-the-art diversity-control baseline evaluated at its
+own best published configuration without any change to the policy architecture.
+The variation in the switch point found by BOSS tracks how symmetric each task&#x27;s
+underlying coordination problem is, positioning the duration of homogeneous
+pre-training as an interpretable, previously underappreciated diagnostic of task
+structure rather than a hyperparameter to tune away.</blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>effective, these methods resolve the homogeneity–heterogeneity trade-off statically: it is
+fixed in the architecture or the objective and held constant throughout training.
+In this work, we take a different perspective: we treat the trade-off as atemporalchoice. The
+question is notwhetheragents should share parameters, butfor how long. We instantiate this view
+astemporal parameter sharing, a two-phase framework of homogeneous pre-training followed
+by heterogeneous fine-tuning. In the first phase, agents share policy parameters to learn common
+behaviors; in the second, each agent is initialized from the shared policy and trained independently to
+develop specialized strategies. We formalize this process as a bilevel optimization problem, in which
+the shared parameters θHOM learned in the first phase are the upper-level variable: they determine
+the initialization, and hence the final </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>many frames of shared, homogeneous learning each
+task needs before independent, heterogeneous learning should take over. We find that this balance
+is decisive: it is not a minor tuning knob, but the difference between matching a state-of-the-art
+diversity-control baseline and reaching clearly lower reward than it.
+With a well-chosen switch point, BOSS matches or improves on DiCo, which relies on a dedicated
+policy architecture, on every task, without any architectural change of our own. Shared pre-training
+is thus an effective training mechanism in its own right. We further find that the optimal switch
+point is strongly task-dependent. When agents pursue individually distinct goals from the outset
+(navigation), switching almost immediately is best (0.5% of the training budget). When agents
+must break symmetry over shared targets (dispersion), a longer shared phase pays off (21% of </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the
+budget). The switch point is therefore not merely a hyperparameter to tune away: it is an interpretable
+diagnostic of how much of a task&#x27;s optimal behavior is shared across agents.
+We summarize our contributions as follows:
+• Reframing the homogeneity–heterogeneity trade-off as a temporal choice.Unlike
+existing approaches, which fix the trade-off in the learning objective (auxiliary diversity
+losses, intrinsic rewards) or the policy architecture (explicit shared/individual parameter
+decompositions), we treathow longagents train with shared parameters before specializing
+as the quantity to optimize.
+• A bilevel-optimization formulation of the shared/independent training balance.We
+formalize two-phase training as a bilevel optimization problem (Definition 1): the upper
+level selects the shared pre-trained parameters, which initialize the lower-level, non-convex
+training of independent </blockquote></details></li><li><strong>Contribution clarity — pages 2–3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>heterogeneous policies. We show why standard gradient-based
+bilevel methods are ill-suited to this setting and parameterize the upper level by a single
+scalar, the switch points, which motivates a black-box treatment.
+• Bayesian optimization as a practical solver.We treat switch-point selection as black-box
+optimization over s∈[0, S max] and solve it with a Gaussian-process surrogate and Expected
+Improvement (Section 4.2), locating a strong switch point per task within a budget of eight
+training runs.
+2
+• Empirical evidence that the switch point matters and is interpretable.Across three
+multi-agent tasks, BOSS matches or improves on DiCo (Bettini et al., 2024a) without any
+architectural change. The optimal switch point varies widely across tasks, from almost
+immediate splitting in navigation (0.5% of the budget) to a substantial shared phase in
+dispersion (21%), and reflects how much of </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We divide training into two phases. In the firsthomogeneousphase, all agents share a single set of
+policy parameters and jointly learn common behavior; we denote the resulting shared parameters
+θHOM. In the secondheterogeneousphase, each agent&#x27;s policy is initialized from θHOM and then
+trained independently, allowing agent-specific behavior to emerge; we denote the resulting per-agent
+parameters θ∗HET. Because heterogeneous training begins from θHOM, the quality of θ∗HET is shaped
+by the outcome of the homogeneous phase. We formalize this dependency as a bilevel optimization
+problem.
+Setup.As in Section 2, let N={1, . . . , n}index the agents, Θ the parameter space of a single
+agent&#x27;s policy, H the episode horizon, and Ri agent i&#x27;s reward. A joint parameter vector θ=
+(θ1, . . . , θn)∈Θ n induces the joint policy πθ = (πθ1 , . . . , πθn ), and Smax denotes the total training
+budget in </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>environment frames. The quantity we ultimately care about is the average return of the
+agents,
+LU (θ) :=−E τ∼π θ
+[︄
+1
+n
+∑︂
+i∈N
+H∑︂
+t=0
+Ri(st,a t)
+]︄
+, L U : Θn →R,(3)
+which reduces to the shared return R(st,a t) when all agents share a reward. During training, each
+agent i minimizes its own training loss ℓi(θi;θ −i), given by whichever RL algorithm the task uses
+(the PPO clipped surrogate for IPPO, or a deterministic policy-gradient loss for MADDPG); ℓi
+depends on the other agents&#x27; parameters θ−i through the environment and, for MADDPG, the
+centralized critic. Nothing in this section depends on the particular choice ofℓ i.
+We describe the two phases as training operators. Let ΘHOM :={θ∈Θ n :θ 1 =· · ·=θn} ∼= Θ be
+the set of fully shared parameter assignments. Theshared-training operator Ash(θ0;s)∈Θ HOM
+runs the task&#x27;s RL algorithm for s frames from a random initialization θ0 ∈Θ HOM with </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>parameters
+tied across agents, so that every update keeps the parameters in ΘHOM. Theindependent-training
+operator Aind(θ;B)∈Θ n starts every agent at its component of θ and runs B frames of per-agent
+updates,
+θiHET ←RL-update (︁θiHET;ℓ i(θiHET;θ −iHET))︁,∀i∈ N,(4)
+with parameters untied across agents, so that agents are free to diverge.
+Definition 1(Two-Phase Bilevel Training Problem).Given a lower-level budget B, thetwo-phase
+bilevel training problemis
+min
+θHOM ∈Θ HOM
+LU
+(︁
+θ∗HET(θHOM))︁ (5)
+s.t.θ ∗HET(θHOM) =A ind(θHOM;B).(6)
+The upper-level variable θHOM is restricted to the shared set ΘHOM, while the lower-level solution
+θ∗HET is initialized atθ HOM but is free to leaveΘ HOM.
+Following bilevel formulations of meta-learning (Finn et al., 2017; Rajeswaran et al., 2019), we
+define the lower-level solution as theoutput of a training procedure, not as an exact minimizer
+arg minθHET
+∑︁
+i </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>ℓi. This distinction matters here. The lower-level objective does not depend onθHOM at all, so its set of exact minimizers would be the same for every upper-level choice. θHOM
+influences the outcome only by determining where non-convex training starts, and hence which
+solution it reaches. Solving Equation 5 therefore amounts to finding the initialization from which
+independent training reaches a good solution.
+Why gradient-based bilevel methods do not apply.The dominant solution methods for bilevel
+optimization are gradient-based (Colson et al., 2007; Sinha et al., 2018): they differentiate the upper-
+level objective through the lower-level solution, either by unrolling the lower-level optimization or by
+applying the implicit function theorem at a lower-level stationary point. Neither route is practical
+here. The lower level consists of thousands of stochastic policy-gradient updates on </blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>a non-convex,
+non-smooth objective (PPO&#x27;s clipped surrogate under stochastic environment sampling), so it does
+5
+not settle at a stationary point suitable for implicit differentiation, and its trajectory is far too long to
+differentiate through.
+Reducing the search to the switch point.Searching over ΘHOM directly is also infeasible: it is
+the full, high-dimensional space of network parameters, and each evaluation of Equation 5 costs a
+full training run. We therefore restrict the upper level to the candidates that shared training actually
+produces, θHOM(s) :=A sh(θ0;s) for s∈[0, S max], and give the lower level the remaining budget
+B=S max −s , so that every candidate uses the same total budget. The upper-level search then
+collapses to a single scalar, theswitch point s. Section 4.2 searches over s with Bayesian optimization,
+and Algorithm 1 in Appendix A.1 gives the full two-phase </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Because gradient-based bilevel methods do not apply (Section 4), we treat the search over switch
+points as black-box optimization and solve it with Bayesian optimization (BO) (Snoek et al., 2012).
+BO only queries theoutcomeof a full two-phase training run, treating everything inside the run as an
+opaque function evaluation, so it never needs to differentiate through the lower level. Combined with
+the two-phase training scheme of Section 4, this search completes BOSS.
+The switch-point objective.With the upper level restricted to the shared checkpoints θHOM(s) and
+the lower-level budget set toB=S max −s(Section 4), Equation 5 becomes
+min
+s∈[0, Smax]
+f(s), f(s) :=L U
+(︁
+Aind
+(︁
+θHOM(s);S max −s
+)︁)︁
+,(7)
+where each evaluation offcosts one full two-phase training run.
+Gaussian process surrogate.BO maintains a probabilistic surrogate of f; we use a Gaussian process
+(GP) (Rasmussen and </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Williams, 2006),
+f(s)∼ GP
+(︁
+µ(s), k(s, s′))︁,(8)
+with mean function µ and covariance kernel k, and update its posterior after each new observation.
+Because each observation comes from a single training seed, we model observations as noisy,
+yi =f(s i) +ϵ i withϵ i ∼ N(0, σ2n).
+Acquisition function.Given the current posterior, an acquisition function scores each candidate
+switch point by how worthwhile it is to evaluate next, trading off exploitation of points the model
+believes are good against exploration of points it is uncertain about. We use Expected Improvement
+(EI) (Jones et al., 1998),
+EI(s) =E
+[︁
+max(fbest −f(s),0)
+]︁
+,(9)
+wheref best is the best (lowest) value observed so far, and query next the switch point
+sn+1 = arg maxs∈[0, Smax] EI(s).(10)
+Procedure.Figure 1(b) illustrates the search, and Algorithm 1 in Appendix A.1 gives it in full. The
+inner subroutine </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>TWOPHASETRAINevaluates f at one switch point by running shared training for s
+frames and independent training for the remaining Smax −s frames. The outer loop starts from a
+small random initial design and then queries the EI maximizer until a fixed budget of training runs is
+spent; in our experiments we use three random initial points followed by five EI-guided queries, i.e.,
+eight training runs per task (Section 5). Because the shared phase does not depend on s beyond its
+length, shared-phase checkpoints can be cached and reused across queries: a query at s can resume
+from any cached checkpoint ats ′ ≤s, which reduces the cost of each evaluation.
+Stopping.We use a fixed budget of training runs because each evaluation of f is expensive and the
+budget can be matched to available compute. An adaptive alternative is to stop once maxs EI(s) falls
+below a small threshold, indicating that no </blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We evaluate BOSS on three tasks from the VMAS simulator (Bettini et al., 2022): dispersion,
+navigation, and predator-prey (Appendix A.2). Training uses TorchRL (Bou et al., 2023) and
+6
+0.00
+0.01
+0.02
+0.03
+0.04
+0.05Final return
+6 7
+8
+Dispersion/MADDPG: acquisition snapshot before the best point was found
+GP posterior mean
+95% credible interval
+Observed so far (order 1–4)
+Queried next (order 5) — turned out best overall
+Queried later (order 6–8), not yet known here
+1
+2
+3
+4
+5
+0 2M 4M 6M 8M 10M 12M
+Training frames
+0.0000
+0.0005
+0.0010
+Expected
+Improvement
+argmax EI ≈ 2.1M
+Figure 2: Dispersion (MADDPG): BOSS&#x27;s GP surrogate (Matérn-5/2 kernel) after the first four
+evaluations (solid circles). The bottom panel shows the resulting Expected Improvement, which
+peaks near 2,586,000 frames, the point BOSS queried next (star) and the best switch point found.
+Points 6–8 (hollow circles), queried </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>later, are shown for context only.
+BenchMARL (Bettini et al., 2024b). We compare against DiCo (Bettini et al., 2024a) at each task&#x27;s
+best published diversity target (desired_snd), and where available, against two naive controls: full
+parameter sharing (FuPS), where all agents share one policy for the whole budget, and no parameter
+sharing (NoPS), where agents train independently from the start. On each task, BOSS searches for
+the switch point with eight single-seed training runs (three random, five EI-guided; Section 4.2); we
+then re-evaluate the best switch point found, together with DiCo, over 10 seeds, excluding from the
+BOSS runs the seed used in the search. We report the per-agent, per-step reward at the end of training;
+the search minimizes its negative, y. Sections 5.1 and 5.2 present dispersion and navigation in detail,
+and Section 5.3 summarizes all three tasks, with </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>In Dispersion, n= 4 agents start at the center of a 2D workspace and n food particles are placed
+at random. Each agent receives a reward of 1 for each particle it eats (rewards are individual, not
+shared) and observes its relative position to every particle and whether each has been eaten. An ideal
+team disperses so that each agent pursues a different particle. We train with MADDPG, with DiCo at
+desired_snd=6.
+In Figure 3, we compare the four methods over 10 training seeds each. Sharing for the whole budget
+reaches the lowest reward (0.0107): a single policy has difficulty breaking the symmetry needed
+for agents to spread across distinct targets. Sharing nothing reaches 0.0310, still short of DiCo.
+The search places the best switch point in the middle of the range, at 2.586M frames (21.1% of the
+budget); switching before 10% or after two-thirds of the budget scores far lower. The search </blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>is also
+efficient: after only four evaluations, the GP&#x27;s Expected Improvement already peaked close to the
+point BOSS queried next, which turned out to be the best overall (Figure 2). Over these seeds, BOSS
+reaches 0.0334 at the end of training, on par with DiCo (0.0335) and above NoPS (0.0310) by 8%
+and FuPS by about 3×. BOSS jumps right after the switch and learns faster than DiCo and NoPS
+from about 4M to 10M frames, after which DiCo closes the gap; the seed bands of the three methods
+overlap late in training. BOSS&#x27;s faster learning matters when the training budget is limited, as it
+often is in practice: for any budget between about 4M and 10M frames, BOSS reaches a higher mean
+7
+Figure 3: Dispersion (MADDPG): per-agent, per-step reward vs. training frames over a 12,240,000-
+frame budget for FuPS (dashed gray, final 0.0107), NoPS (dash-dot orange, final 0.0310), DiCo
+(desired_snd=6, </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>In Navigation, two agents are each assigned their own goal and receive individual rewards for progress
+toward and reaching it; each observes its own position and velocity and the relative positions of all
+agents and goals. We train with IPPO and run DiCo with two target SNDs, desired_snd=1.2
+and desired_snd=3. The search runs over a 12,000,000-frame budget (Table 4 in Appendix A.4);
+the four regimes are then compared over 8,000,000 frames (Figure 4).
+In Figure 4, we compare the four methods over 10 training seeds each. BOSS and NoPS reach
+nearly the same final reward (0.0303 vs. 0.0302), about twice that of DiCo at desired_snd=1.2
+(0.0141) and more than 5× that of FuPS (0.0054). FuPS stays low because a single shared policy
+cannot specialize to distinct per-agent goals, and a larger target SND does not help DiCo: at
+desired_snd=3 its reward is negative ( −0.0101). The BO search for BOSS </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>is unambiguous
+(Table 4): every switch point at or below 4% of the budget reaches 0.030–0.0305, while every point
+at 10% or more drops to 0.007–0.022. The best point shares for only 0.5% of the budget (60,000
+frames), yet this brief shared phase brings clear benefits over NoPS: BOSS learns slightly faster and
+varies much less across seeds, especially early in training. Its seed bands are as thin as those of FuPS,
+BOSS thus combines the high final reward of NoPS with the stability of FuPS. Unlike in dispersion,
+agents here share little behavior, so a very short shared phase suffices: it gives both agents basic
+goal-directed movement before they specialize, improving the speed and reliability of learning.</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 1 summarizes the three tasks along three criteria: final reward, learning speed, and stability
+across seeds. On final reward, BOSS matches or exceeds DiCo at its best published setting on every
+task, from a tie on dispersion to +115% on navigation and +72% on predator-prey, without any
+architectural change. On learning speed, BOSS reaches both 50% and 75% of the best final reward
+sooner than DiCo and NoPS on dispersion and predator-prey, and on predator-prey DiCo and NoPS
+do not reach 75% on average within the budget. BOSS also has the largest area under the mean
+learning curve on all three tasks. On navigation, BOSS and NoPS both reach 50% in about 1M
+frames, and BOSS reaches 75% earlier (1.5M vs. 1.7M frames). On dispersion, the gap to DiCo
+(6.0M vs. 6.8M frames at 50%) is small relative to the variation across seeds. On stability, BOSS
+varies far less across seeds than DiCo on </blockquote></details></li><li><strong>Contribution clarity — pages 8–9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>navigation and predator-prey, and less than NoPS and FuPS
+at the end of training on predator-prey; on navigation it matches NoPS at the end but varies much less
+8
+Figure 4: Navigation (IPPO): per-agent, per-step reward vs. training frames over an 8,000,000-
+frame budget for FuPS (dashed gray, final 0.0054), NoPS (dash-dot orange, final 0.0302), DiCo
+(desired_snd=1.2, solid black, final 0.0141), DiCo ( desired_snd=3, solid purple, final
+−0.0101), and BOSS (solid blue, switch at 60,000 frames, final 0.0303; the switch is marked by the
+dotted vertical line). All methods are averaged over 10 training seeds, with shaded bands showing ±1
+std. All curves are EMA-smoothed (α= 0.9) for readability.
+Table 1: Cross-task summary of the best switch point found by Bayesian optimization, as a fraction
+of that task&#x27;s total frame budget, and its improvement over the DiCo baseline. BOSS and DiCo </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>values
+are means over 10 seeds.Speedis the number of frames (in millions) at which the seed-averaged
+learning curve first reaches 50% or 75% of the best final reward on the task, for BOSS / DiCo / NoPS
+/ FuPS; &quot;never&quot; means the seed-averaged curve does not reach it within the budget.Stabilityis the
+coefficient of variation (CV , the standard deviation divided by the mean) of the final reward across
+seeds, for BOSS / DiCo / NoPS / FuPS (lower is more stable); the low CV of FuPS on navigation and
+dispersion reflects a flat, low learning curve.
+Task Alg. Best switch (% budget) Best return vs. DiCo Speed, 50% (M frames) Speed, 75% (M frames) Stability (CV)
+Dispersion MADDPG 2.59M (21%) 0.0334 tie 6.0 / 6.8 / 7.5 / never 7.3 / 8.1 / 9.6 / never 0.27 / 0.20 / 0.27 / 0.02
+Navigation IPPO 60K (0.5%) 0.0303+115% 1.0 / never / 1.1 / never 1.5 / never / 1.7 / never 0.00 / 0.52 / 0.00 / </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>0.01
+Predator-prey IPPO 10.38M (86.5%) 1.0986+72% 4.6 / 10.6 / 6.9 / 4.7 7.7 / never / never / 7.9 0.08 / 0.59 / 0.22 / 0.13
+early in training. On dispersion, BOSS varies as much as NoPS and more than DiCo. In predator-prey
+(Appendix A.3), two predators chase a single prey, which is frozen after 3M frames for all methods;
+the searched switch point (86.5% of the budget) reaches 1.0986 over 10 seeds, 10% above full sharing
+(0.9949), so on this task a long shared phase followed by a late split is best.
+The best amount of sharing thus varies widely across tasks and tracks how much of the optimal
+behavior agents can share. When each agent has its own goal from the outset (navigation), switching
+almost immediately is best; when agents must first learn common behavior before breaking symmetry
+over shared targets (dispersion), a substantial shared phase pays off; and when agents solve </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>a
+symmetric problem with identical roles (predator-prey), sharing for most of training and splitting
+late is best. No single default switch point fits all three tasks: the best switch points found span two
+orders of magnitude in frames (60K to 10.38M), yet eight training runs per task were enough to find
+one that matches or improves on DiCo on every task.</blockquote></details></li><li><strong>Contribution clarity — pages 9–10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Scope of the evidence.Our experiments cover three small-scale VMAS tasks with two algorithms,
+IPPO and MADDPG. They show that the duration of shared training matters and that the best duration
+varies with task structure, but they do not establish that temporal parameter sharing remains beneficial
+with larger teams or more demanding coordination requirements. We therefore restrict our claims
+9
+to the settings evaluated here. Evaluating BOSS on SMAC (Samvelyan et al., 2019) and SMACv2
+(Ellis et al., 2023) is an important next step.
+Noise in the search.Each query in the switch-point search uses a single training seed, so individual
+observations are noisy. We therefore re-evaluate the selected switch point and DiCo over 10 seeds on
+every task. Evaluating more seeds per query would make the search more robust.
+Cost of schedule selection.BOSS selects the switch point by Bayesian optimization, </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +386,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>
@@ -98,7 +402,7 @@
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Provenance</p>
-            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-12-23</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-26 05:40:39</li><li>Last seen by Paper Scout: 2026-12-26 05:40:39</li></ul>
+            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-12-23</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-26 05:40:39</li><li>Last seen by Paper Scout: 2026-12-27 05:39:40</li></ul>
             <ul><li>arXiv: 2612.40061</li><li>arXiv IDs: 2612.40061</li></ul>
           </section>
           <section class="detail-panel">

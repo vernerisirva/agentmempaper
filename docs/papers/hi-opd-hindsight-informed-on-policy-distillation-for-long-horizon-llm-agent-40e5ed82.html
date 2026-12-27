@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>HI-OPD: Hindsight-Informed On-Policy Distillation for Long-Horizon LLM Agent</h1>
           <p class="hero-copy">Yufei Chen, Yukun Zhao, Lingyong Yan, Shuaiqiang Wang, Dawei Yin, Pengjie Ren, Zhumin Chen, Maarten de Rijke, Zhaochun Ren</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,408 @@
             <p>On long-horizon tasks, large language model (LLM) agents solve complex workflows across many turns, but high inference latency and cost motivate transferring this capability from large models to smaller models. On-policy distillation (OPD) performs well in this setting by feeding a student&#x27;s context to a teacher for...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The manuscript presents a scoped and well-motivated algorithmic approach, clear mathematical formulation, rigorous empirical benchmarking against relevant modern baselines across multiple model scales, and comprehensive ablation/trajectory analyses without integrity concerns.</p>
+      <p>The authors identify limitations regarding reliance on available terminal episode outcome feedback and the teacher model&#x27;s capability to reliably evaluate multi-turn trajectories in hindsight.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-27T06:15:18.475899+00:00.</p>
+        <p>Coverage: 57783 of 57783 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>On long-horizon tasks, large language model
+(LLM) agents solve complex workflows across
+many turns, but high inference latency and cost
+motivate transferring this capability from large
+models to smaller models. On-policy distillation
+(OPD) performs well in this setting by feeding a
+student&#x27;s context to a teacher for dense token-level
+supervision. OPD faces two limitations: (i) un-
+conditional alignment with the teacher restricts ex-
+ploration and copies redundant habits; and (ii) for-
+ward teacher distributions from the student&#x27;s par-
+tial context can be inaccurate and propagate errors
+during on-policy training. To address both issues,
+we propose hindsight-informed on-policy distilla-
+tion (HI-OPD), which pairs standard OPD super-
+vision as an imitation term with calibrated turn-
+level hindsight credit from the teacher based on
+the complete trajectory and outcome as a progress
+term and </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>balances them through a dynamic imi-
+tation weight. In the early stage of training, the
+imitation term dominates so the student improves
+by imitating the teacher; as the student grows
+stronger and samples effective actions more fre-
+quently, the imitation weight reduces imitation
+and the progress term takes the lead. Building
+on the more reliable supervision provided by the
+teacher from complete trajectory information, the
+dynamic imitation weight of HI-OPD improves
+the student&#x27;s basic capability while preserving
+its own exploration space. Across Qwen3-0.6B,
+1.7B, and 4B on ALFWorld, WebShop, and Sci-
+enceWorld, HI-OPD outperforms reinforcement
+learning (RL) and OPD baselines overall and sur-
+passes the 30B teacher across all three bench-
+marks at 4B. Ablations and analyses further verify
+its effectiveness.
+†Corresponding author. 1Shandong University. 2Shandong
+Academy of Artificial </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>action advances the task often depends
+on subsequent turns and the final outcome (Arjona-Med-
+ina et al., 2019; Feng et al., 2025). Yet OPD requires the
+teacher to produce a distribution given only the student&#x27;s
+prefix context, so this distribution does not always assign
+high probability to actions that complete the task, as shown
+in Figure 1b (Yang et al., 2026; Li et al., 2026). Once the
+student learns such an inaccurate distribution, the errors
+can propagate into subsequent training due to the on-policy
+nature of OPD (Wang et al., 2026; He et al., 2026a). These
+two issues limit the effectiveness of OPD on long-horizon
+tasks.
+To address these two issues, we proposehindsight-informed
+on-policy distillation( HI-OPD), a simple and effective
+method. HI-OPD retains standard OPD supervision as an
+imitation term and introduces turn-level supervision from
+the teacher over the complete </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>trajectory as a progress term.
+It combines the two terms through dynamic weighting.
+HI-OPD removes the student&#x27;s reasoning from the trajectory
+and provides the remaining actions, observations, and final
+outcome to the teacher. Based on this input, the teacher
+estimates the probability of completing the task after each
+action in the trajectory, and HI-OPD calibrates these esti-
+mates to obtain the hindsight credit for each turn. Every
+token in a turn receives supervision from both the progress
+term formed by the hindsight credit and the imitation term
+from OPD. The imitation term is regulated by an imita-
+tion weight and trades off against the progress term: in
+the early stage of training, the student lacks capability and
+the imitation term dominates, so the student improves its
+ability to complete tasks by imitating the teacher&#x27;s behav-
+ior; as its capability grows, the student samples </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>HI-OPD: Hindsight-Informed On-Policy Distillation
+ends. Because the teacher judges each turn using what
+happened after it, we refer to this signal as the hindsight
+credit. Thehindsight creditalso determines how strongly
+the student imitates the teacher at each turn. Each token yk,i
+receives the advantage
+Ak,i =λ ˜∆k +w k AOPDk,i ,(4)
+where AOPDk,i is the OPD advantage in Eq. (3) andλ balances
+the two terms. The first term is the normalized hindsight
+credit of turn k (Section 3.1). The second term reweights the
+OPD advantage by an imitation weight wk ∈(0,2) , which
+decreases as ˜∆k increases (Section 3.2).
+In the early stage of training, the student rarely completes
+a task and the hindsight credits are small. The advantage
+is then close to AOPDk,i , and the student learns mainly by
+imitating the teacher. As the student improves, the hindsight
+credit accounts for a growing share of the </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>After an episode ends, we define the hindsight credit as the
+teacher&#x27;s judgment of how each action in the trajectory con-
+tributes to completing the task. We formalize this judgment
+as the teacher&#x27;s estimates of the probability of completing
+the task after each action:
+(C0, C1, . . . , CK) =E
+(︁
+g, o1, a1, . . . , aK, oK+1, R, bg
+)︁
+,(5)
+where E denotes the teacher πT prompted as a hindsight
+evaluator (Zheng et al., 2023), bg is the student&#x27;s recent
+success rate on tasks of the same category asg (Section A.2),
+and Ck is the estimate after the first k actions, with C0 for
+the state before the first action. To make the estimates reflect
+only how the student&#x27;s actions change the environment, the
+input ofEexcludes the reasoning in the student&#x27;s outputs.
+Return decomposition redistributes the return of an episode
+over its steps and requires the redistributed rewards to
+sum to the original </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>return, so that the optimal policy is
+unchanged (Arjona-Medina et al., 2019). Subtracting the
+baseline bg reduces variance without biasing the policy gra-
+dient (Williams, 1992). Following both principles, we re-
+quire the credits of an episode to sum to R−b g. Since
+the estimates Ck do not satisfy this constraint in general,
+we linearly calibrate them to start from bg and end at R
+(Section A.1):
+ˆΦk =b g+(Ck−C0)+ kK ρ, ρ= (R−b g)−(CK−C0),(6)
+and define the hindsight credit of turn k as the increment of
+the calibrated estimate:
+∆k = ˆΦk − ˆΦk−1 = (Ck −C k−1) + ρK .(7)
+Algorithm 1HI-OPD
+Require: student πθ; frozen teacher πT serving as the hind-
+sight evaluatorE; coefficientsλ, κ, ϵ
+1:Initialize the baselines{b g}and the credit scales
+2:foreach training stepdo
+3:foreach taskgin a sampled batchdo
+4: Sample one trajectory τ with πold and record
+logπ T(yk,i |c k,i)for every generated </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To preserve the student&#x27;s own effective actions, the imitation
+weight relaxes imitation on turns with positive hindsight
+credit and strengthens it on turns with negative credit:
+wk = 2σ
+(︁
+− ˜∆k/κ)︁,(8)
+where σ is the sigmoid function and κ &gt;0 is a temperature.
+Both ˜∆k and wk are treated as constants in backpropagation.
+The student is trained with the clipped surrogate objective
+of proximal policy optimization ( PPO) (Schulman et al.,
+2017), which limits how far each update moves the policy
+away from πold. With the advantage in Eq. (4) and a fixed
+λ(Section A.2), the loss is
+L(θ) =−E
+[︃ 1
+|yk|
+|yk|∑︂
+i=1
+min
+(︂
+rk,i(θ)A k,i,
+clip
+(︁
+rk,i(θ),1−ϵ,1 +ϵ
+)︁
+Ak,i
+)︂]︃
+,
+(9)
+where rk,i(θ) =π θ(yk,i |c k,i)/πold(yk,i |c k,i) is the im-
+portance ratio, ϵ is the clipping range, and the expectation
+is over the turns of trajectories sampled from πold. Algo-
+rithm 1 summarizes the training </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>HI-OPD: Hindsight-Informed On-Policy Distillation
+Table 1.Main results on ALFWorld, WebShop, and ScienceWorld averaged over four decoding seeds. Success rate (SR) and Score
+are on a 0 to 100 scale ( ↑: higher is better); Turns is the mean interaction turns per episode ( ↓: lower is better). The frozen teacher
+(Qwen3-30B-A3B-Instruct) is shown for reference. Best results among trained models within each student scale are inbold.
+Method ALFWorld WebShop ScienceWorld
+Seen↑Unseen↑Hard↑Turns↓Score↑SR↑Turns↓Score↑SR↑Turns↓
+Teacher
+Qwen3-30B-A3B-Instruct 45.89 41.42 25.21 22.40 51.13 18.45 6.86 43.92 24.24 19.69
+Student: Qwen3-0.6B
+Base Student 0.36 0.19 0.00 29.93 6.34 1.75 13.73 3.26 0.69 24.08
+GRPO 3.57 3.54 0.21 29.31 22.29 7.05 10.63 8.97 2.01 25.06
+GiGPO 2.50 3.92 0.62 29.33 23.46 9.15 10.59 9.54 2.06 25.12
+OPD 25.36 25.75 9.09 25.16 46.13 13.75 5.80 17.85 4.07 26.55
+TCOD-F2B 25.36 24.25 </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>9.09 25.69 45.61 14.35 6.10 19.14 5.08 26.28
+Guided-OPD 28.21 28.73 9.09 24.99 56.53 27.15 5.05 23.40 6.27 25.27
+ExOPD 22.32 23.32 10.95 25.94 42.81 13.15 6.51 23.776.5625.35
+EOPD 28.75 30.78 10.95 25.01 43.24 13.15 6.6326.006.3624.28
+HI-OPD 31.79 32.84 12.40 24.59 61.82 32.70 4.66 24.81 6.33 25.05
+Student: Qwen3-1.7B
+Base Student 8.21 7.84 0.83 28.34 39.37 12.50 7.37 3.48 0.23 28.69
+GRPO 27.68 31.53 8.88 25.08 49.74 18.40 8.23 28.46 7.68 25.14
+GiGPO 30.89 36.38 12.40 24.54 53.06 22.00 6.36 31.01 8.16 24.86
+OPD 33.21 37.50 14.67 24.28 46.24 15.90 6.96 26.00 7.24 25.42
+TCOD-F2B 31.96 37.13 9.71 24.33 48.19 15.80 7.25 28.88 8.85 24.01
+Guided-OPD 36.43 38.81 15.70 24.29 60.99 31.405.0030.12 8.28 24.40
+ExOPD 38.57 41.79 15.70 23.83 46.95 17.20 7.69 45.25 12.8822.98
+EOPD 36.43 47.76 19.01 23.65 51.48 18.20 7.09 35.31 9.88 23.37
+HI-OPD 43.21 54.66 19.63 22.11 63.25 33.55 5.18 46.27 15.69 </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>23.55
+Student: Qwen3-4B
+Base Student 35.71 38.25 15.50 24.06 34.66 15.50 10.11 33.15 17.93 17.54
+GRPO 41.25 37.87 16.32 23.49 39.96 16.10 9.01 38.40 18.86 21.01
+GiGPO 40.00 37.50 20.04 23.70 47.58 20.05 8.38 41.26 19.67 21.12
+OPD 38.21 39.37 14.67 23.60 50.38 19.45 6.71 36.25 13.80 23.25
+TCOD-F2B 41.43 40.49 19.42 23.52 52.43 19.60 6.23 37.18 15.54 22.80
+Guided-OPD 43.21 42.91 19.83 22.95 63.37 30.804.2241.21 18.27 22.15
+ExOPD 38.04 40.11 15.70 23.95 50.34 19.15 6.52 45.27 20.81 22.30
+EOPD 47.14 46.0825.2122.37 50.31 20.45 7.10 42.17 19.86 21.85
+HI-OPD 50.18 58.58 23.14 21.90 68.54 40.70 4.28 46.44 24.50 20.41
+and ScienceWorld (Wang et al., 2022). ALFWorld evaluates
+household tasks across an official seen split, an unseen split,
+and a separate hard split that overlaps with the training set.
+WebShop requires searching product listings, matching user
+constraints, and completing purchases </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>in a simulated store.
+ScienceWorld evaluates interactive scientific experiments
+across diverse science tasks. On every benchmark, we eval-
+uate each trained checkpoint across four decoding seeds per
+task. We report success rate and average interaction turns on
+all benchmarks, and also report the environment task score
+on WebShop and ScienceWorld. Full dataset statistics and
+evaluation protocols are provided in Section B.
+Models and training.In our experiments, we evaluate
+three student model scales (Qwen3-0.6B, Qwen3-1.7B,
+and Qwen3-4B) distilled from a frozen Qwen3-30B-A3B-
+Instruct teacher (Yang et al., 2025). All methods are imple-
+mented in the same training framework (Pan et al., 2025)
+and share the same environment prompts and evaluation
+scripts. Every distillation method samples a single rollout
+per task and trains for 250 updates of 64 turns, whereas RL
+baselines use group </blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>sampling with 8 rollouts per task for
+172 updates. Full hyperparameters and calibration settings
+are listed in Section A and Section B.
+Baselines.We compare HI-OPD against eight reference
+methods covering four categories. (i) We include the base
+student and the frozen teacher as lower and reference bounds.
+(ii) We evaluate two RL methods that optimize environ-
+ment rewards directly: GRPO (Shao et al., 2024) and
+GiGPO (Feng et al., 2025). (iii) We compare against stan-
+dard OPD (Agarwal et al., 2024; Gu et al., 2024; Lu &amp;
+5
+HI-OPD: Hindsight-Informed On-Policy Distillation
+Table 2.Ablation of credit attribution and the imitation weight with Qwen3-1.7B on ALFWorld, WebShop, and ScienceWorld averaged
+over four decoding seeds (Fixed: imitation weight fixed to one; Dyn.: dynamic imitation weight). Uniform credit spreads the episode
+outcome relative to the task baseline evenly across turns. </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Best results are inbold.
+Credit / Weight
+ALFWorld WebShop ScienceWorld
+Seen↑Unseen↑Hard↑Turns↓Score↑SR↑Turns↓Score↑SR↑Turns↓
+None (OPD) 33.21 37.50 14.67 24.28 46.24 15.90 6.96 26.00 7.24 25.42
+Uniform / Fixed 33.93 39.74 13.64 24.26 51.29 18.20 6.19 29.79 8.81 24.98
+Uniform / Dyn. 33.57 38.81 14.05 24.32 51.52 18.40 6.17 29.57 8.83 25.01
+Hindsight / Fixed 35.00 46.08 14.88 23.79 55.04 21.35 5.87 35.24 11.01 24.53
+HI-OPD (H. / Dyn.) 43.21 54.66 19.63 22.11 63.25 33.55 5.18 46.27 15.69 23.55
+Thinking Machines Lab, 2025) and two general OPD exten-
+sions: ExOPD with reward extrapolation (Yang et al., 2026)
+and EOPD with entropy adaptation (Jin et al., 2026). (iv) We
+include two multi-turn agent OPD baselines: TCOD-F2B
+with a temporal curriculum (Wang et al., 2026) and Guid-
+ed-OPD with scheduled teacher guidance (Li et al., 2026).</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 1 summarizes the performance of all methods across
+three student model scales on ALFWorld, WebShop, and
+ScienceWorld. HI-OPD achieves the strongest overall per-
+formance at every scale, outperforming both RL and OPD
+baselines across most metrics. At the 1.7B scale, HI-OPD
+leads all baselines in task score and success rate on every
+benchmark. At the 4B scale, it leads on WebShop, Sci-
+enceWorld, and the ALFWorld seen and unseen splits while
+ranking second to EOPD on the ALFWorld hard split. At
+the 0.6B scale, HI-OPD leads all baselines across every split
+of ALFWorld and every metric on WebShop, and remains
+competitive on ScienceWorld, where it trails EOPD in task
+score and matches ExOPD and EOPD closely in success
+rate.
+HI-OPD also surpasses the frozen teacher across multiple
+benchmarks and scales. Even at the 0.6B scale, HI-OPD
+surpasses the teacher on WebShop in task score, </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>success
+rate, and average interaction turns. At 1.7B, it exceeds the
+teacher on the ALFWorld unseen split and average turns, on
+all WebShop metrics, and in ScienceWorld task score. At
+4B, HI-OPD surpasses the teacher on all three benchmarks,
+exceeding the teacher on ALFWorld seen, unseen, and aver-
+age turns, more than doubling the teacher&#x27;s success rate on
+WebShop, and surpassing the teacher in both task score and
+success rate on ScienceWorld.
+The comparison across student scales with pureRL and stan-
+dard OPD clarifies why combining imitation and hindsight
+credit is effective. When the base student is weak (0.6B),
+pure RL methods (GRPO and GiGPO) stall under sparse re-
+wards on ALFWorld and ScienceWorld, whereas distillation
+methods make steady progress through dense teacher super-
+vision. When the base student is stronger (4B), standard
+OPD improves little on ALFWorld and drops below </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To isolate the contribution of turn-level hindsight credit
+and the dynamic imitation weight, we conduct a controlled
+ablation with Qwen3-1.7B across ALFWorld, WebShop,
+and ScienceWorld (Table 2). As an alternative to teacher
+hindsight attribution, we evaluate uniform outcome credit,
+which subtracts the task baseline from the final outcome and
+divides the remainder equally across all turns. We test both
+credit types with the imitation weight fixed to one and with
+the dynamic imitation weight enabled.
+Two findings emerge consistently across all three bench-
+marks. (i) Hindsight credit outperforms uniform outcome
+credit even when the imitation weight is fixed to one, im-
+proving task performance and reducing average turns on
+ALFWorld, WebShop, and ScienceWorld. Hindsight attribu-
+tion assigns feedback according to each action&#x27;s contribution
+and provides a clearer progress signal than </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>uniform credit.
+(ii) The dynamic imitation weight is effective only when
+paired with hindsight credit. Under uniform credit, enabling
+the imitation weight produces little change on WebShop
+and slightly lowers task performance on ALFWorld and
+ScienceWorld, because uniform credit relaxes imitation on
+every turn of a successful trajectory regardless of whether
+individual turns are effective. When paired with hindsight
+credit, the imitation weight yields a clear gain across every
+benchmark, improving every split on ALFWorld and both
+task score and success rate on WebShop and ScienceWorld
+while further reducing interaction turns. These results show
+that accurate turn-level attribution and the dynamic imitation
+weight work together to drive the improvements ofHI-OPD.
+6</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Adaptive training dynamics and exploration quality.
+Figure 3 examines how HI-OPD balances the imitation and
+progress terms during training on ALFWorld and how this
+balance relates to exploration quality. In the early stage of
+training, the signal composition adapts automatically to the
+base student&#x27;s capability (Figure 3a). The weakest student
+(0.6B) begins almost entirely under imitation, while 1.7B
+starts with a mixed balance and 4B already derives most
+of its update magnitude from the progress term. Across
+all three scales, the progress share rises over training, with
+the largest shift occurring at 0.6B as imitation bootstraps
+basic competence and hindsight credit gradually takes over.
+PDDL replay for Qwen3-1.7B (Figure 3b) further shows
+that valid action rate, new state visitation, and task milestone
+discovery all increase over training. The shift away from
+imitation therefore </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>reflects more effective exploration rather
+than random drift.
+Learning beyond the teacher.To examine whether
+HI-OPD breaks past the teacher&#x27;s ceiling, we pair episodes
+Table 3.Paired episode outcomes against the teacher on ALF-
+World (matched by task and decoding seed). Unique Wins counts
+episodes solved only by HI-OPD versus only by the teacher; the
+last two columns report success rate on episodes where the teacher
+fails.
+Unique Wins Teacher On Teacher Failures
+SplitHI-OPD / Teacher Failed OPD HI-OPD
+Qwen3-0.6B
+Seen 41 / 120 303 8.9113.53
+Unseen 65 / 111 314 9.8720.70
+Hard 25 / 87 362 5.256.91
+Qwen3-1.7B
+Seen 63 / 78 303 10.5620.79
+Unseen134/ 63 314 17.8342.68
+Hard 43 / 70 362 6.6311.88
+Qwen3-4B
+Seen84/ 60 303 10.8927.72
+Unseen152/ 60 314 17.5248.41
+Hard 56 / 66 362 6.0815.47
+from the teacher, standard OPD, and HI-OPD by task and
+decoding seed on ALFWorld (Table 3). On episodes </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>where
+the teacher fails, standard OPD saturates between 1.7B and
+4B across every split, whereas HI-OPD improves mono-
+tonically with student scale and reaches more than double
+the success rate of OPD across all three splits at 4B. At
+1.7B on the unseen split and at 4B on both the seen and
+unseen splits, HI-OPD also wins more unique episodes than
+the teacher. PDDL state replay on Heat and Cool tasks ex-
+plains this gap at the subgoal level (Figure 4). Although
+the teacher frequently locates and picks up the target object,
+it rarely completes the heating or cooling operation. Stan-
+dard OPD inherits this failure mode across all three scales
+and degrades further on Heat at 4B as the larger student
+aligns more closely with the teacher. By contrast, HI-OPD
+uses hindsight credit from the teacher to reinforce success-
+ful subgoal executions, raising subgoal completion steadily
+with student </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>baselines and surpasses the
+teacher on all three benchmarks at the 4B scale. Ablation
+studies and analyses show that hindsight credit and the dy-
+namic imitation weight adapt automatically across student
+scales, improve exploration quality, and overcome teacher
+failure modes on critical subgoals. These results suggest
+that OPD for long-horizon tasks need not remain bounded
+by the teacher&#x27;s forward policy. When forward supervision
+is paired with hindsight feedback over complete trajectories,
+distillation can curb errors from partial contexts while leav-
+ing smaller models room to explore beyond teacher habits.
+Limitations. HI-OPD relies on available episode out-
+comes and the teacher&#x27;s ability to evaluate trajectories in
+hindsight. Future work can address these limitations by
+extending hindsight credit assignment to broader interactive
+settings with weaker feedback and exploring more </blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>HI-OPD: Hindsight-Informed On-Policy Distillation
+decoding seeds (42, 43, 44, and 45) at temperature 0.4. On WebShop and ScienceWorld, the continuous outcome R∈[0,1]
+is scaled to 0 to 100 when reporting Score, and success rate counts episodes that reach the maximum score.
+Table 4.Benchmark statistics and evaluation protocols. Each task is evaluated across four decoding seeds. On ScienceWorld, SK denotes
+the final environment score.
+Benchmark Evaluation Splits Episodes Max Turns OutcomeR
+ALFWorld Seen (140), Unseen (134), Hard (121) 560 / 536 / 484 30{0,1}
+WebShop Test goals (500) 2,000 15 Matching score in[0,1]
+ScienceWorld Test instances (1,308) 5,232 30max(0, S K)/100</blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 5 reports the shared optimization hyperparameters and the settings of HI-OPD. HI-OPD calibrates (λ, s0) once per
+benchmark following Section A.2 and reuses the same values across all three student scales. Across all evaluated training
+trajectories, hindsight evaluation adds 5.85% teacher tokens overall and yields a 0% final parsing fallback rate after at most
+one retry.
+Table 5.Shared training hyperparameters and HI-OPD settings.
+Hyperparameter Value
+Shared Training Settings
+Base students / Frozen teacher Qwen3-0.6B, 1.7B, 4B / Qwen3-30B-A3B-Instruct
+Optimizer AdamW (β 1 = 0.9,β 2 = 0.999, weight decay 0.01)
+Learning rate schedule Constant10 −6, zero warmup
+Gradient clipping Max norm 1.0
+Training sampling Temperature 1.0, max 512 tokens per response
+Evaluation sampling Temperature 0.4, seeds 42, 43, 44, 45
+OPD rollout and update batch 8 tasks×1 rollout; 64 turns per update, 250 </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +474,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>
@@ -98,7 +490,7 @@
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Provenance</p>
-            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-12-22</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-23 04:19:51</li><li>Last seen by Paper Scout: 2026-12-26 05:41:28</li></ul>
+            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-12-22</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-23 04:19:51</li><li>Last seen by Paper Scout: 2026-12-27 05:40:09</li></ul>
             <ul><li>arXiv: 2612.37194</li><li>arXiv IDs: 2612.37194</li></ul>
           </section>
           <section class="detail-panel">

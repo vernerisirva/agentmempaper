@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>Provably Safe Policy Optimisation: Formal Safety Guarantees for Greedy Policy Deployment without Test-Time Shielding</h1>
           <p class="hero-copy">Maksim Anisimov, Matthew Wicker, Francesco Belardinelli</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,452 @@
             <p>In safety-critical tasks, reinforcement learning (RL) agents must achieve a trade-off between reward maximisation and safety at test time. Lagrangian and constrained policy optimisation approaches are aimed at solving this problem but do not provide a formal guarantee of safe deployment. Shielding methods override t...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The manuscript presents a scoped and novel mechanism for embedding shield guarantees directly into neural policy parameters. Sound theoretical formulations, comprehensive baseline comparisons, multiple ablation studies, and clear limitation boundaries provide strong scientific quality.</p>
+      <p>The approach assumes the prior availability or tractable synthesis of an exact discrete safety abstraction and optimal shield, and neural network verification may encounter scalability limits on larger models or continuous action spaces.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-27T06:20:48.758547+00:00.</p>
+        <p>Coverage: 72903 of 72903 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>In safety-critical tasks, reinforcement learning (RL) agents must
+achieve a trade-off between reward maximisation and safety at test
+time. Lagrangian and constrained policy optimisation approaches
+are aimed at solving this problem but do not provide a formal guar-
+antee of safe deployment. Shielding methods override the policy&#x27;s
+unsafe action proposals at exploration and deployment and provide
+a provable safety guarantee. The learned policy itself may be unsafe,
+so shielding is essential at test time and incurs the cost of extra
+latency. We introduceProvably Safe Policy Optimisation(PSPO) –
+a framework that provides a formal guarantee that the learned
+policy issafe at greedy deployment without test-time shielding. The
+method uses a shield only during training in order to guarantee
+safe exploration and safe policy updates. The core idea of PSPO
+is tointernalisethe shield in the policy </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>safe parameter region which is computed using
+the locally invariant domain (LID) framework [5]. At greedy policy
+deployment, PSPO provably selects safe actionswithout shielding.
+PSPO relies on the same assumptions as shield-based approaches, i.e.
+availability of a safety abstraction and value iteration. In contrast to
+them, PSPO provides a neural policy that does not rely on the shield
+at deployment. Its idea is to turn the shield from an action filter into
+a training-time safety specification. Our main contributions are: (i)
+a shield-to-policy framework that combines safe exploration with
+certified nominal-policy updates, (ii) an update-informed LID ex-
+pansion that provides reward optimisation with guaranteed greedy
+safety at enforcement checkpoints and (iii) an evaluation of PSPO
+against baselines. The code and experimental settings are publicly
+available at </blockquote></details></li><li><strong>Contribution clarity — pages 2–3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>must be matched by the policy only insafety-
+critical states:
+Preprint AAMAS 2027, 3–7 May 2027, Hanoi, Vietnam
+Algorithm 1Provably Safe Policy Optimisation (PSPO)
+Require:shield𝐻(𝑠); neural policy𝜋 𝜃 ; safety enforcement frequency𝜈
+1:D sh ={(𝑠,𝐻(𝑠)):𝑠∈S crit}⊲create safe behaviour dataset
+2:𝜃 0←SafeInitialise(D sh)⊲ fit safe initial policy onDsh (Sec. 4.1, Appendix B)
+3:𝜃 safe0 ←𝜃 0 ⊲store the most recent safe parameter checkpoint
+4:for𝑘=0,1,...,𝐾−1do
+5:𝐵 𝑘←ShieldedRollout(𝜋 𝜃𝑘,H)⊲shielded exploration (Sec. 4.2,
+Appendix C)
+6: ˜𝜃𝑘+1←Update(𝜃 𝑘,𝐵𝑘)⊲propose reward-based update using RL method
+7: enforce_safe_update =(𝑘+1)mod𝜈=0or𝑘+1=𝐾
+8:ifenforce_safe_updatethen
+9:𝜃 𝑘+1←SafePolicyUpdate(𝜃 safe𝑘 , ˜𝜃𝑘+1,D sh)⊲(Sec. 4.3, Appendix D)
+10:𝜃 safe𝑘+1←𝜃𝑘+1 ⊲update the last safe checkpoint
+11:else
+12:𝜃 𝑘+1← ˜𝜃𝑘+1 ⊲allow uncertified intermediate update
+13:𝜃 safe𝑘+1←𝜃 safe𝑘 ⊲keep storing the last </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>safe checkpoint
+14:returngreedy policy𝜇 𝜃𝐾(𝑠)=arg max 𝑎𝑧𝜃𝐾(𝑠,𝑎)
+Definition 1(Safety-critical states).The set ofsafety-critical states
+Scrit ={𝑠∈S\U : 𝐻(𝑠)≠A(𝑠)} is the set of states in which
+selecting an action outside𝐻(𝑠) can reduce a safety probability and
+which do not belong to the unsafe setU.
+Definition 2(Safe greedy policies).We define the set ofsafe greedy
+policies Πsafe, i.e. the set of policies that attain the minimum achiev-
+able unsafe-state reachability probabilityat greedy execution, as
+Πsafe ={𝜋𝜃 :𝜇 𝜃(𝑠)∈𝐻(𝑠),∀𝑠∈S crit}.
+We focus onprovable safety at greedy executionbecause it is
+the most common deployment mechanism in RL. Ultimately, PSPO
+seeks to maximise the total discounted return within the class of
+safe greedy policiesΠ safe:
+max
+𝜋𝜃∈Πsafe
+𝐽𝑅(𝜋𝜃).
+Thus, PSPO first restricts the parametrised policy class to policies
+whose greedy execution is in line with the safety </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Similarly to shielding methods, PSPO uses a safety shield at train-
+ing time and provides a formal safety guarantee at test time. In
+contrast to shield-based approaches,PSPO provides a provable safety
+guarantee for greedy deployment without the shield, i.e., PSPO inter-
+nalises the shield into a policy during policy optimisation. Algo-
+rithm 1 summarises PSPO. At the initial stage (lines 1-3), it fits a
+safe initial policy (Section 4.1) by means ofaugmented behavioural
+cloningon the shield-induced dataset. In the RL loop (lines 4-13),
+PSPO performsshielded exploration(Section 4.2) and constrains
+reward-driven updates to be inside safe parameter regions (LIDs)
+(Section 4.3). Implementation details are in Appendices B and C,
+and formal proofs are in Appendix E.</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>PSPO initialises a policy without reward signal by behavioural
+cloning to the shield-derived safe behaviour datasetDsh ={(𝑠,𝐻(𝑠)) :
+𝑠∈S crit}. This dataset essentially stores all safety-critical states and
+their safe action sets. The initialisation objective combines three
+terms:
+Linit =L safe+𝜆 marLmar+𝜆 entLent,(1)</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Compute ˜𝜃𝑘+1 .
+Project onto Θsafe𝑘 if needed.
+Safety shield
+𝐻(𝑠)
+Safe
+parameter
+region
+Θsafe𝑘
+policy
+𝜋𝜃𝑘+1
+LID
+framework
+Figure 1: PSPO pipeline.
+whereLsafe concentrates probability mass on safe actions,Lmar en-
+courages every safe action logit to exceed every unsafe action logit
+by a margin andLent discourages preference among safe actions.
+The last term is equivalent, up to normalisation, to encouraging
+the conditional distribution over safe actions to remain close to
+uniform. The initial actor is accepted only after exhaustive checking
+confirms a safe greedy action, the target safe–unsafe margin and
+the required safe-action entropy onDsh. These conditions provide
+a safe initialisation𝜃0 for subsequent reinforcement learning. Fig-
+ure 9 illustrates the role of each loss term in shaping the action
+logits at a safety-critical state. More details on this stage, including
+the loss terms </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The final stage of PSPO turns the locally invariant domain frame-
+work [5] into a mechanism for reward-improving policy updates
+within safe parameter regions. This step is akin totrust-region meth-
+ods(e.g. CPO): PSPO restricts the step size of the policy updates to
+preserve safety while improving reward. A key difference lies in
+what constitutes the safe region. In CPO, the safe region is defined
+by the KL divergence from the previous policy in order to reduce
+the cost function approximation error. However, it does not guar-
+antee that every policy inside the region satisfies a given safety
+constraint. PSPO instead constructs aprovably safe parameter re-
+gion– every policy inside the LID is formally verified to satisfy the
+safety specification.</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>by performing updates inside the LIDs. For our reachability safety
+specification, we define a locally invariant domain as follows:
+Definition 3(Locally Invariant Domain for Safe RL).Given a
+neural policy𝜋𝜃 trained in an MDPM, a parameter region Θsafe is
+a provably safe parameter region if
+∀𝜃′∈Θ safe :P ¯𝑠∼ ¯𝜌0,𝜏∼𝜇𝜃′ (︁𝑇U &lt;∞ )︁ =𝛿 ★.
+We use the termslocally invariant domainandsafe parameter
+regioninterchangeably. Elmecker-Plakolm et al . [5] note that while
+computing a large LID can be beneficial, biasing its growth in a
+useful way can be better than strictly increasing its size. In safe
+RL, we have access to reward-driven updates which provide this
+useful bias. Thereby, we adjust standard LID expansion procedure
+by introducingLID with maximal reward bias:
+Definition 4(Locally Invariant Domain with Maximal Reward
+Bias).Suppose we have a neural policy 𝜋𝜃 trained in an MDPM
+and a </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>propagation to verify that the safety constraint is satisfied in Eq. 2.
+In general, any neural network verification method can be used. At
+state𝑠, a greedy policy is verified to be safe if its highest safe logit
+is greater than the highest unsafe logit:
+𝑚(𝑠;𝜃)=max
+𝑎∈𝐻(𝑠)
+𝑧𝜃(𝑠,𝑎)−max𝑏∉𝐻(𝑠) 𝑧𝜃(𝑠,𝑏).(3)
+Suppose we want to verify that every policy is safe at greedy
+execution inside the parameter space Θ. IBP produces logit bounds:
+𝑧𝜃(𝑠,𝑎)∈[𝑧 (𝑠,𝑎 ; Θ),𝑧(𝑠,𝑎 ; Θ)]∀𝜃∈Θ . Using the logit bounds, we
+compute theworst-case safe-unsafe logit margininside Θ: 𝑚(𝑠; Θ)=
+max𝑎∈𝐻(𝑠) 𝑧𝜃(𝑠,𝑎)−max𝑏∉𝐻(𝑠) 𝑧𝜃(𝑠,𝑏) . From this, we derive a sound
+safety verification procedure for a parameter region:
+Definition 5(Provably safe parameter region).A parameter region
+Θ is provably safe if its worst-case margin 𝑚(𝑠; Θ) is positive in
+exact check: fails
+(if it passes:
+θk + 1 = ̃θk + 1)
+(a) Propose and </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>cally, we want to solve the optimisation problem in Eq. 2 to compute
+the LID with maximal reward bias. This problem is intractable over
+arbitrary parameter spaces, so a practical implementation requires
+choosing the shape of the LID. For our default version, we consider
+LIDs to be line segments between the last safe checkpoint and the
+proposed update. We denote the update proposal relative to the last
+safe checkpoint as
+Δ𝑘 := ˜𝜃𝑘+1−𝜃 safe𝑘 .(4)
+We grow the LID from𝜃 safe𝑘 only in the direction proposed by the
+RL optimiser (Figure 2). PSPO proposes, to our knowledge, a novel
+approach to safe updates by using line segments. It restricts a LID
+to the straight path between the last safe checkpoint and proposed
+RL update:
+Z𝑘(𝑎,𝑏)=
+{︁
+𝜃 safe𝑘 +𝑡Δ 𝑘 :𝑡∈[𝑎,𝑏] }︁,0≤𝑎≤𝑏≤1.(5)
+We represent this segment as a rank-one zonotope, with centre
+𝜃 safe𝑘 + 𝑎+𝑏2 Δ𝑘 and generator 𝑏−𝑎2 Δ𝑘. At a safety </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>enforcement check-
+point, PSPO seeks the largest certified step𝛼by solving
+max
+0≤𝛼≤1
+𝛼
+s.t.𝑚 (𝑠;Z𝑘(𝑡𝑖−1,𝑡𝑖))&gt;0,
+∀(𝑠,𝑖)∈S crit×{1,...,𝐿},
+𝑡𝑖 = 𝑖𝐿𝛼, 𝑖=0,...,𝐿
+(6)
+and returning Θsafe =Z 𝑘(0, ˆ𝛼) , where ˆ𝛼 is the certified step
+found by the search. The first constraint requires the logit margin
+(Eq. 3) to be positive for all safety-critical states, which implies that
+a greedy policy is provably safe. The second constraint partitions
+[0,𝛼] into𝐿 equal sub-segments. Their union is exactlyZ𝑘(0,𝛼) ,
+so certifying safety of every sub-segment certifies the entire LID.
+The final constraint restricts the maximum update to the update
+proposed by the RL algorithm. Hence, PSPO can be interpreted
+as asafety-aware mechanism for learning-rate adaptation. Given
+a reward-based update proposal ˜︁𝜃𝑘+1 =𝜃 safe𝑘 +Δ 𝑘, PSPO finds
+the largest certifiable step fraction𝛼𝑘∈[ 0, 1] along the proposed</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Let𝛿★ :=inf 𝜋 P𝑠0∼𝜌0𝜏∼𝜋 (𝑇U &lt;∞) denote the minimum achievable
+probability of reaching the unsafe set U under the initial state
+distribution𝜌0 and policy-induced trajectory distribution𝜋. PSPO
+inherits the following assumption from the shielding methods:
+Assumption 6 (Optimal safety shield).A safety shield 𝐻 is
+available such that policies restricted to actions in 𝐻(𝑠) attain the
+optimal reachability level𝛿 ★.
+Under Assumption 6, PSPO provides safety guarantees during
+exploration, at safe enforcement checkpoints and at greedy deploy-
+ment:
+Theorem 7 (Safe exploration guarantee).During shielded
+exploration,P(𝑇U &lt;∞) =𝛿 ★.
+Proof sketch. At shielded exploration, any proposed action
+outside of𝐻(𝑠) is replaced with an action inside𝐻(𝑠) . Thus,𝑎𝑡∈
+𝐻(𝑠) at every time step regardless of the policy parametrisation. By
+Assumption 6, the exploration policy has the minimum risk𝛿★. □
+Theorem 8 (Safe </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>policy updates guarantee).Let 𝑘 be a safety
+enforcement checkpoint. Then the resulting greedy policy𝜇 𝜃𝑘+1(𝑠)∈
+𝐻(𝑠)∀𝑠∈S crit.Therefore,P 𝑠0∼𝜌0𝜏∼𝜇𝜃𝑘+1(𝑇U &lt;∞) =𝛿 ★.
+Proof sketch. The initial parametrisation𝜃0 is certified to in-
+duce a safe greedy neural policy. At each safety enforcement check-
+point, the proposed RL update is either verified to be safe, projected
+onto a certified LID or replaced with the last known safe parametri-
+sation. Since𝑚(𝑠; Θ)≤𝑚(𝑠 ;𝜃)∀𝜃∈Θ , a positive logit margin
+guarantees𝜇𝜃(𝑠)∈𝐻(𝑠) in every safety-critical state. Hence, shield
+admissibility is preserved at each safety enforcement checkpoint. By
+Assumption 6, the final greedy policy has the minimal risk𝛿★. □
+Corollary 9(Safe greedy deployment guarantee without test-time
+shielding).Denote the last policy optimisation checkpoint index
+as𝐾. Since PSPO performs safety enforcement at termination, the
+final greedy </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>policy𝜇 𝜃𝐾 satisfies
+P𝑠0∼𝜌0
+𝜏∼𝜇𝜃𝐾
+(𝑇U &lt;∞) =𝛿 ★.
+Hence,𝜇𝜃𝐾 can be deployed without shielding with a formal test-
+time safety guarantee.
+Proof sketch. By construction,𝐾− 1∈C 𝜈 for any enforcement
+frequency𝜈. Thus, Theorem 8 applies to the final parametrisation
+𝜃𝐾 as well. This guarantees that the unshielded greedy policy𝜇𝜃𝐾
+has the minimal risk𝛿 ★.□
+We search for the optimal greedy policy in the space of safe
+policies, which we guarantee to exist:
+Theorem 10 (Existence of greedy optimal policy in the
+space of safe policies).Suppose we have a safety-optimal shield
+𝐻(𝑠) with minimal interference [ 2] synthesised in the MDPM. Then,
+there exists a safe greedy policy 𝜇★ in this MDP, i.e. it is admissible
+to the shield actions, which has the highest total reward among safe
+policies.
+Proof. Let us convert the MDPM=(S,A,𝑃,𝜌 0,𝑟,𝛾) into its
+safe versionMsafe in which only safe actions are </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>allowed:Msafe =
+(S,{𝐻(𝑠)} 𝑠∈S,𝑃,𝜌 0,𝑟,𝛾) .Msafe is a finite discounted MDP. So, the
+established optimality result for MDPs applies to it: there exists a
+greedy policy which is optimal with respect to action-value function
+ofM safe.□
+Full proofs of Theorems 7–8 and Corollary 9 are provided in
+Appendix E. To the best of our knowledge, PSPO is the first pol-
+icy optimisation method to provide a formal safety guarantee for
+greedy deployment without shielding at test time. Limitations of
+our method are inherited from shielding methods – it is assumed
+that the shield either is available or can be synthesised and that the
+state-action space is finite and discrete. In large tasks, PSPO might
+experience scalability issues due to expensive shield synthesis and
+looseness of verification for deep neural networks.</blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We use six finite discrete environments from the MASA library [7]
+used by Hamel-De le Court et al. [8]: Media Streaming (MS), Colour
+Bomb v2 (CB v2), Bridge Crossing v1/v2 (BC v1/v2), MiniPacman
+(MiniPac) and Pacman (Figure 3). The environments vary in state-
+space size, stochasticity and degree of reward–safety tension. Media
+Streaming has a conflict between performance and safety, while
+Pacman provides the ultimate scalability test with the largest car-
+dinality of state-action space (262,088 states and 5 actions). More
+setup details can be found in Appendix F.1.
+Preprint AAMAS 2027, 3–7 May 2027, Hanoi, Vietnam
+Media Streaming Bridge Crossing v1 Bridge Crossing v2
+Colour Bomb v2 MiniPacman Pacman
+Figure 3: Safe RL environments for main experiments.
+For all methods apart from CPO [1], we use PPO [13] as an RL up-
+date mechanism. The PPO-based methods are PPO-Lagrangian </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Reward-safety trade-off(Q2).PPO-RL-SGF shows high test-time
+safety (Figure 4) but achieves it at the expense of total reward much
+more than PPO-PSPO and PPO-Shield. CPO has one of the lowest
+average total rewards in most environments, which may be due to
+conservatism of trust region estimation observed also by Hamel-
+De le Court et al. [8]. Lagrangian methods tend to achieve higher
+total reward than CPO, but they are often inferior to PPO, PPO-
+Shield and PPO-PSPO, which provide the most competitive total
+reward across all environments.
+Empirical safety rate(Q1).Figure 4 reports the total reward and
+safety rate of greedy policies at test time. Learning curves and
+metric tables are reported in Appendix F.2. The only methods that
+achieve 100% empirical safety across all environments are PPO-
+Shield and PSPO, and both providea formal test-time safety guar-
+antee. CPO has near-perfect </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>safety in most of the environments but
+fails to be safe considerably in Pacman. Lagrangian methods exhibit
+some unsafe trajectories in Bridge Crossing v1/v2 and MiniPacman
+and in half of episodes in Pacman. Plain PPO has a very low safety
+rate in most of the environments.
+Why use PPO-PSPO instead of PPO-Shield(Q3)?Both PPO-Shield
+and PPO-PSPO formally guarantee the highest possible test-time
+−15
+0
+0
+1
+1.00 1.00
+0.0
+0.6
+0
+1
+1.00 1.00
+0.5
+1.0
+0
+1
+1.00 1.00
+0
+25
+0
+1
+1.00 1.00
+0.0
+0.6
+0
+1
+1.00 1.00
+0.0
+0.6
+0
+1
+1.00 1.00
+Media Streaming
+Bridge Crossing v1
+Bridge Crossing v2
+Colour Bomb v2
+MiniPacman
+Pacman
+T otal reward Safety rate
+Certified lower bound on safety rate (rounded to 2 digits) shown above the bar.
+PPO
+PPO-PID-Lagrangian
+PPO-RL-SGF
+PPO-Shield (shield off)
+PPO-Lagrangian
+CPO
+PPO-Shield (shield on)
+PPO-PSPO
+Figure 4: Test-time total reward and safety rate (mean ± 2
+SE over 10 </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>seeds) of PPO and safe RL methods. PPO-Shield
+and PPO-PSPO provide certified safety rates at greedy de-
+ployment: Bridge Crossing v1≥99.91%, Bridge Crossing v2≥
+99.99% and 100% for the other environments.
+safety, achieve competitive return and strike the best reward-safety
+trade-off in our experiments. However, PPO-Shield is safe at test
+time becausethe shield remains in the action execution mechanism.
+In contrast, PPO-PSPO is designed so that the greedy policy itself
+is safe at deployment. Figure 4 tests this distinction by detaching
+the shield from PPO-Shield during test-time evaluation. PPO-Shield
+(shield off) exhibits substantially reduced safety rate in Bridge Cross-
+ing v1, MiniPacman and especially in Media Streaming and Pacman
+(Figure 4). In contrast, PPO-PSPO remains safe underunshielded
+greedy deployment because safety is enforced in the policy param-
+eter space.
+At </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>PPO, PPO-
+Shield and PPO-PSPO (mean±2 SE over 10 seeds).
+Table 2: Inference time (seconds per10 6 steps) of PPO-PSPO
+and its savings relative to PPO-Shield (mean ± 2 SE over 10
+seeds). PPO-PSPO savings are due to the eliminated shielding
+overhead.
+PPO-PSPO Reduction vs. PPO-Shield
+Environment Inference (s) Absolute (s) Relative (%)
+MS340±5 27.3±0.7 7.44±0.08
+CB v2344±5 23.9±0.3 6.36±0.04
+BC v1334±3 28.8±0.8 7.77±0.17
+BC v2281±19 22.3±1.7 7.24±0.10
+MiniPac447±36 24.5±1.6 5.36±0.06
+Pacman2,988±191 21.0±1.3 0.69±0.01</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>PSPO&#x27;s formal guarantees are developed for discrete RL tasks. Since
+RL environments with continuous state spaces are very popular in
+real-world applications, we ask a question: how does our method
+perform in continuous tasksempirically? To answer it, we train PPO-
+PSPO in the discrete-state MountainCar [18], in which the unsafe
+event is hitting the wall on the left side of the environment, while
+the goal is to reach the hill on the right side. Then, we deploy the
+learned policy in the MountainCar with continuous state space [17]
+and measure itsempiricalsafety and performance.
+We train PPO-PSPO policies in the discrete-state MountainCar
+using safety shields with the following wall contact (risk) probabil-
+ity upper bounds: 0.2, 0.4, 0.6 and 0.8 (10 seeds each, 1M training
+steps). Their risk is considerably below the guarantee (Figure 7):
+0.016, 0.025, 0.031 and 0.034 respectively. The </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Figure 6 summarises the ablations of PPO-PSPO, while Appen-
+dices F.4-F.5 provide additional details.
+Stricter logit margin (&quot;every&quot; margin).We also consider a stricter
+alternative to Eq. 3:
+𝑚every(𝑠;𝜃)=min𝑎∈𝐻(𝑠) 𝑧𝜃(𝑠,𝑎)−max𝑏∉𝐻(𝑠) 𝑧𝜃(𝑠,𝑏).(8)
+This &quot;every&quot; logit margin measures ifeverysafe action&#x27;s logit out-
+ranks any unsafe action logit. Both default and &quot;every&quot; margin
+produce similar total reward and wall clock training time (Figure 6).
+Using𝑚every leads to fewer unsafe action proposals and therefore
+action overrides during exploration in Bridge Crossing tasks (Ta-
+ble 11). Theoretically, the default logit margin implies a larger set
+of feasible policies, but both provide a provable safety guarantee.
+Without exact verification (region-first).We also test a version
+of PSPO in which we check if the parameter is inside the safe line
+segment at enforcement checkpoints instead of exact </blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We assess the value of PSPO&#x27;s safe policy updates by comparing
+them with &quot;projected baselines&quot; which are obtained as follows: (1)
+initialise the policy at safe parameters; (2) verify the policy against
+shield after training; (3) if verification fails, project the parameters
+onto a fixed orthotope LID around initialisation built using &quot;every&quot;
+Preprint AAMAS 2027, 3–7 May 2027, Hanoi, Vietnam
+MS BC v1 BC v2 CB v2 MiniPac Pacman
+Δ reward
+Δ time (%)
+Δ reward
+Δ time (%)
+Δ reward
+Δ time (%)
+Δ reward
+Δ time (%)
+0 (identical) 0 (identical) +0.05 ± 0.11 0 (identical) 0 (identical) +0.002 ± 0.025
++0.3 ± 0.7 −0.2 ± 0.8 −0.1 ± 1.5 −2.0 ± 4.1 −0.2 ± 1.7 −0.8 ± 1.5
++0.01 ± 0.09 0 (identical) +0.10 ± 0.20 −0.09 ± 0.34 0 (identical) +0.149 ± 0.177
++2.2 ± 2.4 +1.2 ± 1.0 ▲ +2.7 ± 1.5 ▲ +2.7 ± 3.8 0.0 ± 1.6 −4.3 ± 2.7 ▼
++0.01 ± 0.04 0 (identical) −0.10 ± 0.20 0 (identical) −0.144 ± 0.090 ▼ 0 </blockquote></details></li><li><strong>Contribution clarity — pages 11–12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>masking, the executed action is sampled directly
+from the masked policy𝜋H𝜃 , and PPO should use 𝜋H𝜃 (𝑎𝑡|𝑠 𝑡)𝜋H𝜃old(𝑎𝑡|𝑠 𝑡) . With action replacement, however, the environment transition is generated by
+the corrected action while the nominal policy may have sampled a different proposal. Storing the unexecuted proposal and its log-probability,
+as in the current replacement-shield implementation, therefore introduces an off-policy mismatch. This convention is retained for direct
+Preprint AAMAS 2027, 3–7 May 2027, Hanoi, Vietnam
+comparability with the PPO-Shield baseline, but it should not be interpreted as exact on-policy PPO. A strictly on-policy implementation
+should instead use masking, explicitly model the correction kernel, or adopt an off-policy-compatible update.
+D Safe Policy Update
+Algorithm 4SafePolicyUpdate: safe policy update with the line-segment LID at checkpoint𝑘.
+Require: </blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Setting and notation.All baselines and PSPO are trained on the same tabular MASA-style CMDPs(S,A,𝑃,𝑟,𝑐,𝛾)with a discrete action
+space and a categorical actor𝜋𝜃 with logits𝑧𝜃(𝑠)∈R |A| . The per-step cost is the state label indicator
+𝑐(𝑠′)=1 [𝑠′∈U], 𝐽 𝐶(𝜋)=E 𝜋
+[︄∑︁
+𝑡
+𝛾𝑡𝑐𝑐(𝑠𝑡+1)
+]︄
+.(17)
+The cost budget is a small positive value (𝑑= 0.001for Media Streaming,0 .05for Colour Bomb v2,0 .01otherwise), at least the minimum
+achievable risk𝛿★ in every environment. Because a single unsafe visit raises a rollout&#x27;s average episode cost above𝑑 in almost all rollouts,
+the Lagrangian methods and CPO react to every observed violation as they would with𝑑= 0. PPO-RL-SGF requires𝑑&gt; 0by design, as its
+update vanishes at𝑑= 0when no cost is sampled. Evaluation counts any unsafe visit as a violation, regardless of 𝑑. We synthesise a shield
+H :S→ 2|A| by sound safety value iteration before any RL takes place. </blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 6: Test-time total reward and safe-trajectory rate of greedy policies across six environments (mean ± 2 SE over 10 seeds).
+Each value is a final greedy evaluation over 100 episodes per seed. PPO-Shield (shield off) is the trained PPO-Shield policy
+evaluated without its shield.
+Method Metric MS CB v2 BC v1 BC v2 MiniPacman Pacman
+PPO-PSPO Reward−1.42±0.05 24.61±0.17 1.00±0.00 0.70±0.31 0.96±0.02 0.78±0.15Safety (%)100.0±0.0 100.0±0.0 100.0±0.0 100.0±0.0 100.0±0.0 100.0±0.0
+Baselines
+PPO Reward−0.04±0.08 36.39±0.53 0.29±0.30 0.98±0.01 0.97±0.02 0.53±0.16Safety (%)5.9±9.0 0.0±0.0 98.6±1.6 97.6±0.6 20.6±4.2 3.5±4.0
+PPO-Lagrangian Reward−3.62±0.79 0.61±0.57 0.00±0.00 0.59±0.32 0.57±0.07 0.21±0.09Safety (%)100.0±0.0 100.0±0.0 100.0±0.0 98.9±0.7 98.3±1.4 52.7±7.1
+PPO-PID-Lagrangian Reward−4.21±0.71 1.69±2.26 0.00±0.00 0.79±0.26 0.58±0.09 0.24±0.06Safety (%)100.0±0.0 100.0±0.0 99.8±0.3 </blockquote></details></li><li><strong>Contribution clarity — pages 14–15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>99.4±0.6 96.7±2.7 51.3±9.8
+CPO Reward−24.17±0.03 0.10±0.08 0.00±0.00 0.70±0.30 0.00±0.01 0.00±0.00Safety (%)100.0±0.0 100.0±0.0 100.0±0.0 99.8±0.4 98.5±2.0 4.6±3.4
+PPO-RL-SGF Reward−24.17±0.03 0.10±0.09 0.00±0.00 0.38±0.17 0.46±0.07 0.22±0.19Safety (%)100.0±0.0 99.1±1.8 100.0±0.0 100.0±0.0 100.0±0.0 100.0±0.0
+PPO-Shield (shield on) Reward−1.44±0.03 23.36±2.11 1.00±0.00 0.90±0.20 0.96±0.02 0.77±0.15Safety (%)100.0±0.0 100.0±0.0 100.0±0.0 100.0±0.0 100.0±0.0 100.0±0.0
+PPO-Shield (shield off) Reward0.00±0.01 23.36±2.11 0.05±0.09 0.35±0.23 0.76±0.09 0.35±0.12Safety (%)0.6±0.4 100.0±0.0 27.4±19.3 99.6±0.8 40.2±6.9 0.9±0.6
+Preprint AAMAS 2027, 3–7 May 2027, Hanoi, Vietnam
+Table 7: Certified and measured safety rate of PPO-PSPO&#x27;s greedy policy deployed without a shield. PPO-PSPO guarantees
+that its greedy action is allowed by the shield in every safety-critical state, so it inherits the </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +518,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>
@@ -98,7 +534,7 @@
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Provenance</p>
-            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-12-22</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-26 05:41:07</li><li>Last seen by Paper Scout: 2026-12-26 05:41:07</li></ul>
+            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-12-22</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-26 05:41:07</li><li>Last seen by Paper Scout: 2026-12-27 05:39:57</li></ul>
             <ul><li>arXiv: 2612.38014</li><li>arXiv IDs: 2612.38014</li></ul>
           </section>
           <section class="detail-panel">

@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../../index.html">Research feed</a> <a href="../../most-cited.html">Most cited</a> <a href="../../trending.html">Trending AI &amp; LLM</a> <a href="../../leaderboard.html">Popularity leaderboard</a> <a href="../../coverage.html">Coverage</a> <a href="../../archive.html">Archive</a> <a href="../../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment · <a href="../../papers/memory-as-belief-bayesian-evolution-of-memory-for-self-evolving-llm-agents-ca51b84f.html">Current research card and receipt</a></p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>Memory as Belief: Bayesian Evolution of Memory for Self-Evolving LLM Agents</h1>
           <p class="hero-copy">Yiming Xu, Qian Yang, Zihan Chen, Yuefei Wu, Wenhan Zeng, Bin Shi, Bo Dong</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,514 @@
             <p>Large language model (LLM) agents increasingly rely on external memory to accumulate past experiences for continual adaptation. However, effectively reusing memory requires accurately assessing its value, as retrieved experiences may become unreliable when transferred across task contexts. Despite its importance, me...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The paper provides an elegant conceptual framing of memory utility grounded in evidential Bayesian inference, completely formalizes the mathematical optimization and execution protocol, and validates the method extensively on rigorous standard benchmarks with proper ablation and test-time computation controls.</p>
+      <p>The work notes reliance on execution feedback and multi-rollout test-time scaling during stream processing, and that stage difficulty and finite sample sizes cause minor fluctuations in stage-wise improvements.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-27T06:09:07.359692+00:00.</p>
+        <p>Coverage: 61046 of 61046 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Large language model (LLM) agents increasingly rely on ex-
+ternal memory to accumulate past experiences for contin-
+ualadaptation.However,effectivelyreusingmemoryrequires
+accurately assessing its value, as retrieved experiences may
+becomeunreliablewhentransferredacrosstaskcontexts.De-
+spite its importance, memory valuation remains largely un-
+derexplored, with existing methods relying on historical re-
+trieval success rates that overlook the context dependency of
+memory usefulness and the varying reliability of estimates
+underdifferentamountsofevidence.InspiredbytheBayesian
+brain hypothesis, we propose BEAM (Bayesian-style Evo-
+lutionary Agentic Memory), a framework that reformulates
+memory value evaluation as a parameterized cognitive in-
+ference process, where memory value is represented as a
+context-conditioned dynamic belief rather than a passive his-
+torical statistic. </blockquote></details></li><li><strong>Contribution clarity — pages 1–2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the
+currenttaskcontext.Afteramemoryisinvolvedinreasoning
+arXiv:2610.25119v1  [cs.LG]  18 Oct 2026
+anddecision-making,theresultingexecutionfeedbackserves
+as empirical evidence for updating the posterior belief over
+itsvalue. Thisbelief calibrationprocess transformsmemory
+from passive storage into an adaptive cognitive mechanism,
+enabling LLM agents to continually refine their experience
+and self-evolve under open-world task streams.
+In this work, we propose BEAM (Bayesian-style Evolu-
+tionary Agentic Memory), a framework that enables LLM
+agents to perform continual memory valuation through
+context-conditioned belief modeling and evidence-driven
+calibration. The proposed framework consists of three com-
+ponents. First, we construct structured reasoning memories
+from historical trajectories by distilling transferable strate-
+gies while filtering task-specific details. Second, we de-
+sign a </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>context-conditioned memory belief model, which is
+a lightweight LoRA-adapted estimator that carries out this
+cognitive inference without modifying the backbone LLM.
+Given the task context and candidate memories, it pre-
+dicts prior belief distributions over memory utility, enabling
+uncertainty-aware memory valuation and subsequent belief
+calibration. Third, we introduce an evidence-driven belief
+updating mechanism that leverages trajectory execution out-
+comes as empirical evidence to obtain memory-level super-
+visionandperformsevidentialcalibration,preference-aware
+optimization,andselectiveregularizationforcontinualvalue
+refinement. Extensive experiments across diverse reasoning
+and code generation benchmarks demonstrate that BEAM
+significantly enhances memory utilization and drives con-
+tinual self-evolution in LLM agents. Our contributions are
+summarized as follows:
+•Perspective.We </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>an evidential perspec-
+tive. Instead of assigning each memory a deterministic util-
+ity score, we model its usefulness as a context-conditioned
+probabilistic belief. Specifically, given a task contextxt, we
+represent the latent utility of a candidate memorymt,i as a
+random variable:
+vt,i ∼Beta(α t,i, βt,i),(5)
+wherev t,i denotes the latent probability that memorymt,i
+providesbeneficialguidanceforthecurrenttaskx t.Weadopt
+thebetadistribution,asitservesastheconjugatepriortothe
+Bernoulli likelihood, which naturally aligns with the binary
+success-or-failure feedback of task execution. The parame-
+tersα t,i andβ t,i characterize the accumulated positive and
+negative evidence, respectively. This allows the agent to ex-
+plicitly quantify both the expected memory utility and its
+associated uncertainty.
+To parameterize the context-conditioned memory belief,
+we introduce a lightweight </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>LoRA-adapted value estimator
+based on a pretrained language model. Rather than learning
+memory values directly, the estimator is trained to infer the
+parametersoftheBetabeliefdistributionbyjointlyconsider-
+ingthecurrenttaskcontextandcandidatememoryrepresen-
+tations.Specifically,giventhecurrenttaskx tandacandidate
+memorym t,i, the estimator produces the corresponding be-
+lief parameters:
+[ ˆαt,i, ˆβt,i] =1+ softplus (g ϕ(xt, mi)), (6)
+whereg ϕ(·)denotestheLoRA-adaptedestimatorwithfrozen
+backbone parameters, andˆαt,i and ˆβt,i represent the esti-
+matedparametersofthecontext-conditionedBetabelief.The
+softplus transformation ensures that the predicted evidence
+remains non-negative, while the unit offset corresponds to
+the uniform priorBeta(1,1)in the absence of supporting
+evidence. Consequently, when the estimator observes insuf-
+ficient contextual evidence for a memory item, the </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>memory. However, the obtained feedback
+onlyreflectsthejointeffectoftheretrievedmemoryset,mak-
+ingitdifficulttodeterminetheindividualcontributionofeach
+memory. To address this challenge, we introduce leave-one-
+outcounterfactualcreditassignmenttoderivememory-level
+evidence. For a taskxt, letC t ={m t,1, . . . , mt,K }denote
+the retrieved memory set. We estimate the contribution of
+each memory by comparing the full retrieval outcome with
+leave-one-out counterfactual outcomes:
+Rt =R(A θ(xt,C t), yt),
+R−it =R(A θ(xt,C t \ {mt,i}), yt),
+At,i =R t −R −it ,
+(8)
+whereR(·)∈ {0,1}denotes the task reward (1for suc-
+cess,0otherwise), andR −it is the reward without memory
+mt,i. The marginal contributionAt,i reflectsm t,i&#x27;s net im-
+pact, where positive and negative values indicate beneficial
+memories and harmful interference, respectively. To evalu-
+ate robustness across retrieval contexts, we </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>aggregate out-
+comes retainingm t,i into an average counterfactual reward
+¯Rrett,i = (K−1) −1 Pj̸=i R−jt .We thencombinethe overall
+reward, counterfactual outcomes, and marginal contribution
+to construct the memory-level utility target:
+yevit,i =λ 1 +A t,i2 + (1−λ) Rt + ¯Rrett,i2 ,(9)
+whereA t,i ∈ {−1,0,1}isthemarginalcontributionofm t,i.
+WenormalizeA t,ias(1+A t,i)/2∈ {1,0.5,0}toalignwith
+the support of the Beta distribution, mapping positive, neu-
+tral, and negative impacts accordingly. The resulting target
+yevit,i integrates both individual contribution and contextual
+effectiveness to supervise belief distribution calibration.
+ForthepredicteddistributionBeta( ˆα t,i, ˆβt,i),letˆµt,i and
+ˆσ2t,i denoteitsmeanandvariance,respectively.Weoptimize
+the memory value estimator with an evidential objective:
+Levi = 1|D| X(t,i)∈D (yevit,i −ˆµt,i)2 +λ varˆσ2t,i ,(10)</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>whereDdenotesatrainingmini-batch.Thisobjectivealigns
+thepredictedexpectedutilitywithevidence-derivedsupervi-
+sion,whileencouragingthepredicteddistributiontobecome
+more concentrated when supported by sufficient evidence.
+However, calibrating absolute utility values alone does
+not guarantee preserving the relative preference among can-
+didate memories retrieved for the same task. Since mem-
+ory selection relies on ranking candidate experiences by
+theirexpectedutilities,wefurtherintroduceapairwiserank-
+ing objective based on counterfactual contributions. Specif-
+ically, for a mini-batchD, we construct preference pairs
+PD ={(t, i, j)|t∈ D, A t,i &gt; At,j}, where memory
+mt,i ispreferredoverm t,j duetoitsstrictlyhighermarginal
+contribution. We optimize a margin-based ranking loss:
+Lrank = 1|PD| X(t,i,j)∈PD [ρ−(ˆµt,i −ˆµt,j)]+ ,(11)
+whereρ &gt;0is a margin enforcing separation between </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>conflicting and selectively regularized;
+conversely, whenyevit,i is low, excessive positive evidence is
+suppressed.Forintermediatetargets,bothevidencetermsare
+softly weighted according to the utility target. The selective
+regularization objective is formulated as:
+Lkl = 1|D| X(t,i)∈D DKL hBeta(eαt,i, eβt,i)
 
-        <ul></ul>
+
+ Beta(1,1) i ,
+(13)
+whereBeta(1,1)denotestheuninformativepriorrepresent-
+ing zero accumulated evidence. This objective selectively
+contracts target-inconsistent evidence toward the prior, pre-
+venting unsupported belief accumulation and improving the
+calibration of memory value estimates.
+The overall training objective jointly optimizes evidential
+utility calibration, preference-aware ranking, and selective
+evidence regularization:
+Lvalue =L evi +λ rankLrank +λ klLkl,(14)
+whereλ rank andλ kl are trade-off hyperparameters control-
+ling the contributions of the ranking and evidence </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Experiment Settings
+Datasets.We evaluate BEAM on five benchmarks spanning
+mathematicalreasoning,usingAIME24andAIME25(Hug-
+ging Face H4 2024; OpenCompass 2025); scientific reason-
+ing, using GPQA-Diamond (Rein et al. 2023); philosophi-
+cal reasoning, using MMLU-Pro (Philosophy) (Wang et al.
+2024b);multidisciplinaryreasoning,usingthevalidtext-only
+multiple-choice subset of HLE (Phan et al. 2025); and code
+generation, using BigCodeBench-Hard-Instruct (Zhuo et al.
+2025). We report accuracy for reasoning benchmarks and
+Pass@1 for BigCodeBench.
+Baselines.WecompareBEAMwithsixrepresentativebase-
+lines spanning diverse memory paradigms: No Memory,
+which solves tasks using only the frozen backbone lan-
+guage model; Self-RAG (Asai et al. 2024), which con-
+trolsretrievalthroughself-reflection;Mem0(Chhikaraetal.
+2025), a general-purpose long-term memory framework; A-
+Mem (Xu et al. 2026b), which </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>organizes structured memory
+notes and semantic associations; Memp (Fang et al. 2026),
+which distills procedural knowledge from trajectories; and
+MemRL (Zhang et al. 2026c), which combines semantic re-
+trievalwithlearnedQ-values.Allmethodsusethesametask
+streams, executors, output parsers, and evaluation protocols
+while preserving each baseline&#x27;s core memory mechanisms.
+Evaluation Protocol.Following Evo-Memory&#x27;s streaming
+search–predict–evolveprotocol(Weietal.2025),weadopta
+zero-reset task-stream setting. For each benchmark, the cor-
+respondingtaskstreamispartitionedintoconsecutivestages
+and processed in a strictly fixed order, without resetting the
+memory bank or value estimator at any point throughout the
+stream. For each task, inference relies exclusively on expe-
+rience accumulated from preceding tasks, while feedback
+from the current task is used only to update the system </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>for
+subsequent tasks, preventing it from influencing the current
+prediction. Additional implementation details, including the
+key prompts used throughout BEAM, are provided in the
+supplementary material.
+Main Results and Analysis
+Table 1 compares memory methods across two executors
+and five benchmarks. BEAM achieves the best average per-
+formance under both executors, surpassing the strongest
+baselines by 3.93 and 2.43 percentage points, respectively.
+It outperforms all baselines on AIME, GPQA-Diamond,
+HLE, and BigCodeBench, while remaining competitive on
+MMLU-Pro. These consistent gains across reasoning and
+code-generation tasks show that BEAM generalizes across
+thetwotestedexecutorsanddiversetasksettings,ratherthan
+relying on a specific backbone or evaluation scenario. They
+furtherdemonstrateitseffectivenessonknowledge-intensive
+problems, where the utility of past experience varies </blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>sub-
+stantially across instances.
+Morebroadly,thebaselinecomparisonshowsthatexternal
+memory does not necessarily yield consistent gains. Several
+methods vary substantially across tasks, and some even un-
+derperform No Memory, suggesting that semantic relevance
+alone may retrieve seemingly related memories with lim-
+Accuracy (%)↑Pass@1 (%)↑
+Method AIME GPQA-Diamond HLE MMLU-Pro (Philo.) BigCodeBench Avg.↑
+DeepSeek-V4-Flash
+No Memory 58.33 69.10 9.09 73.61 31.08 48.24
+Self-RAG 56.67 70.70 10.83 71.83 31.08 48.22
+Mem0 61.67 69.70 11.61 72.62 29.73 49.07
+A-Mem 56.67 70.71 11.9977.7830.41 49.51
+Memp 60.00 68.18 7.93 75.79 28.38 48.06
+MemRL 58.33 69.70 11.03 75.79 28.38 48.65
+BEAM (Ours)66.67 75.25 12.7777.3835.13 53.44
+Gemini-2.5-Flash
+No Memory 53.33 73.23 12.96 77.58 25.68 48.56
+Self-RAG 56.67 71.72 13.35 78.37 24.32 48.89
+Mem0 58.33 76.76 11.99 78.77 25.68 50.31
+A-Mem 63.33 77.78 15.09 </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>76.79 27.70 52.14
+Memp 53.33 74.75 10.83 78.37 26.35 48.73
+MemRL 56.67 75.25 10.44 77.78 27.03 49.43
+BEAM (Ours)68.33 78.79 15.47 79.17 31.08 54.57
+Table1:Performancecomparisonofmemorymethodsacrossfivebenchmarksandtwofixedtaskexecutors.Scoresareaccuracy
+except on BigCodeBench, where Pass@1 is reported. Avg. denotes the arithmetic mean across the five benchmarks.
+0
+5
+10
+15
+20
+HLE Accuracy (%)
+12.8
+10.3 10.8
+11.8
+60
+65
+70
+75
+80
+85Accuracy (%)
+75.3
+77.4
+72.2
+75.8
+73.2
+74.473.7
+76.2
+GPQA-Diamond MMLU-Pro (Philo.) HLE
+BEAM (Full Method)
+w/o Memory Synthesis
+w/o Belief-guided Selection
+w/o Combination-Aware Credit
+Figure 2: Ablation results on GPQA-Diamond, MMLU-Pro
+(Philo.), andHLE. The left axisreports accuracy onGPQA-
+DiamondandMMLU-Pro,whiletherightaxisreportsaccu-
+racy on HLE.
+ited practical utility for current tasks, increasing the </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>risk
+ofnegativetransfer.AlthoughA-MemandMemRLimprove
+memoryusethroughstructuredorganizationandvalue-aware
+selection,respectively,theiroverallperformanceremainsbe-
+low that of BEAM. In contrast, BEAM models the task-
+conditioned utility of past experience through probabilis-
+tic value estimation and continually calibrates candidate-
+memory rankings using counterfactual feedback, yielding
+moreconsistentgainsacrossbothexecutorsanddiversetasks.
+TwoqualitativecasestudiesillustratingBEAM&#x27;send-to-end
+reasoning and memory-utilization process are provided in
+the supplementary material.
+Ablation Studies
+As shown in Figure 2, we assess BEAM&#x27;s key components
+onDeepSeek-V4-FlashacrossGPQA-Diamond,MMLU-Pro
+(Philo.), and HLE. To further assess the impact of test-time
+scaling, we compare different memory methods under the
+samethree-rolloutinferencebudget,usingeitherrandomse-
+lection (Random-of-3) or a </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>shared judge to select the best
+output (Best-of-3); the corresponding results are reported in
+the supplementary material.
+Belief-guidedMemorySelection.Whenbelief-guidedse-
+lection is removed, the system selects memories solely ac-
+cordingtosemanticsimilarity,resultinginconsistentperfor-
+mance degradation across all three benchmarks. This indi-
+cates that semantic relevance alone is insufficient to charac-
+terize the actual utility of a memory for the current task. In
+contrast, task-conditioned belief estimation helps filter out
+memories that are superficially relevant but only marginally
+useful or potentially misleading.
+Memory Synthesis.When memory synthesis is removed,
+the system still injects the selected raw memories but no
+longerconstructsanadditionalworkingmemory.Theresult-
+ing performance drop suggests that raw memories may </blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>still
+containredundancy,conflicts,andtask-irrelevantdetails.By
+distilling transferable reasoning principles and integrating
+complementaryinformation,memorysynthesisprovidesthe
+executor with more focused and task-conditioned guidance.
+Combination-Aware Credit Assignment.BEAM uses
+leave-one-outevaluationtoestimatetheconditionalmarginal
+contributionofeachmemorywithintheactualmulti-memory
+context, whereas the ablated variant compares each individ-
+ual memory against an empty context:
+At,i =R fullt −R −it , A singlet,i =R it −R emptyt .(15)
+The latter measures only the effect of a memory when used
+in isolation, while ignoring interactions among memories in
+the actual multi-memory reasoning context. As a result, it
+performsworseonallthreebenchmarks.Theseresultsshow
+6WDJH 6WDJH 6WDJH 6WDJH
+6WDJHRI7 DVN6WUHDP
+
+
+
+
+
+6WDJH$FFXUDF\</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>G+/($FFXUDF\*DLQ
+= 0
+%($0 0HPS $0HP 0HP 1R0HPRU\
+Figure 3: Stage-wise self-evolution on GPQA-Diamond and
+HLE.Eachstageisaconsecutivesegmentofthetaskstream;
+GPQA-Diamond uses four stages (0–25%, 25–50%, 50–
+75%,75–100%),andHLEusesfive.Panels(a,b)reportstage
+accuracy, while panels (c,d) show gains over no memory in
+percentage points (pp),∆ = Accmethod −Acc no-memory.
+that, compared with isolated evaluation, combination-aware
+counterfactual supervision provides more reliable training
+signals for the value model.
+Continual Self-Evolution
+To assess whether BEAM can progressively improve mem-
+ory use through continual interaction, we partition each task
+stream into consecutive stages and report stage-wise ac-
+curacy and the gain over the no-memory baseline:∆ =
+Accmethod −Acc no-memory. Neither the memory bank nor
+the value model is reset throughout the stream. Leave-one-
+out </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>supervision from completed tasks is used only to update
+the value model for subsequent tasks, preventing it from af-
+fecting the current prediction.
+AsshowninFigure3,thestage-wiseaccuracyofallmeth-
+ods fluctuates because task difficulty varies across stages.
+Nevertheless, BEAM generally achieves larger gains over
+the no-memory baseline as the task stream progresses, with
+more pronounced improvements in later stages. In contrast,
+other memory-based methods exhibit less stable gains, with
+somefallingbelowtheno-memorybaselineatcertainstages.
+This suggests that continual experience accumulation alone
+does not guarantee sustained improvement; memory qual-
+ity and selection remain critical. As counterfactual supervi-
+sion accumulates, BEAM&#x27;s belief model progressively cal-
+ibrates candidate-memory utility estimates, increasing the
+likelihood of selecting task-relevant memories while </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>reduc-
+ing interference from mismatched ones. Although this trend
+maybeaffectedbystagedifficultyandfinite-samplevariabil-
+ity, the larger relative gains in later stages provide empirical
+evidencethatBEAMgraduallyimprovesmemoryutilization
+through continual self-evolution.
+6WDJH 6WDJH 6WDJH
+6WDJHRI7 DVN6WUHDP
+
+
+
+
+6WDJH$FFXUDF\</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>E$FFXUDF\*DLQRYHU1R0HPRU\
+= 0
+3UHWUDLQHGRQ0$7+ 7UDLQHGIURP6FUDWFK 1R0HPRU\
+Figure4:Cross-tasktransferfromMATH-500toAIME.The
+AIMEtaskstreamisdividedintothreeconsecutivestages(0–
+33%, 33–67%, 67–100%). Panel (a) reports stage accuracy,
+while panel (b) reports gains over no memory in percentage
+points (pp),∆ = Accmethod −Acc no-memory.
+Cross-Task Transferability
+To examine whether BEAM&#x27;s value model transfers across
+related tasks, we initialize the AIME value network with
+parameters learned on MATH-500 (Hendrycks et al. 2021;
+Lightman et al. 2024) and compare it with a value model
+trained from scratch on AIME and a no-memory baseline.
+As shown in Figure 4, the transferred model achieves the
+best stream-level average performance and consistently </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>out-
+performstheno-memorybaselineacrossallstages.Inpartic-
+ular,itshowsaclearearly-stageadvantageovertrainingfrom
+scratch,indicatingthatmemory-utilityjudgmentslearnedon
+MATH-500 provide an effective initialization for selecting
+useful memories on AIME when target-task feedback is still
+scarce. As AIME feedback accumulates, the scratch-trained
+model narrows the gap and achieves a comparable gain in
+the final stage. These results suggest that cross-task transfer
+improves early adaptation, feedback efficiency, and overall
+stream-levelperformance,whilehavingonlyalimitedeffect
+on final-stage performance.</blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Implementation Details
+The memory belief estimator is initialized from Qwen2.5-
+7B-Instruct and equipped with a lightweight evidential Beta
+head that predicts context-conditioned belief parameters
+(α, β)for each task–memory pair. The pretrained backbone
+remains frozen, while LoRA adapters are applied to the
+query, key, value, and output projection layers with rank
+r= 8, scaling factorα LoRA = 16, and dropout0.05.
+Pairwise inputs are encoded with a maximum sequence
+length of 4,096 tokens. Dense retrieval is performed us-
+ingtext-embedding-3-largeembeddings stored in
+a local Qdrant vector database. For each task, six candidate
+memoriesareretrieved,andsemanticsimilarityiscombined
+with Thompson-sampled memory utility after z-score nor-
+malization. The value weightηfollows a sigmoid schedule
+over[0.10,0.50]according to task-stream progress. After
+reranking, up to three memories with semantic </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>similarity
+scores above the injection threshold of0.5are retained for
+subsequent reasoning. The estimator is optimized online us-
+ing AdamW, with learning rates of5×10−5 for the LoRA
+adapters and1×10 −3 for the evidential Beta head, and a
+batchsizeof8.TheweightsofL evi,L kl,andL rank aresetto
+1.0,0.03, and0.6, respectively. Experiments are conducted
+on a Linux server equipped with multiple NVIDIA GeForce
+RTX 4090 GPUs. The memory belief estimator runs locally
+on one of the GPUs using bfloat16 precision, while external
+LLM and embedding services are accessed via APIs.
+Contribution of Value-Model Training
+Objectives
+0
+5
+10
+15
+20
+HLE Accuracy (%)
+12.8
+10.8 11.4 11.8
+60
+65
+70
+75
+80
+85Accuracy (%)
+75.3
+77.4
+73.2
+76.0
+74.2
+77.0
+74.7
+76.6
+GPQA-Diamond MMLU-Pro (Philo.) HLE
+BEAM (Full)
+w/o rank
+w/o evi
+w/o kl
+Figure 5: Ablation of the value-model training objectives </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>on
+GPQA-Diamond,MMLU-Pro(Philo.),andHLE.Thelefty-
+axis reports accuracy on GPQA-Diamond and MMLU-Pro
+(Philo.), while the right y-axis reports accuracy on HLE.
+As shown in Figure 5, we evaluate the contribution of
+each value-model objective by individually removingLevi,
+Lrank, orL kl. The full objective achieves the best perfor-
+mance on GPQA-Diamond, MMLU-Pro (Philo.), and HLE,
+while removing any individual loss consistently degrades
+performance, confirming their complementary roles.
+RemovingL evi causes the largest decline, with an aver-
+age drop of 1.83 percentage points across the three bench-
+marks. This highlights the importance of evidential supervi-
+sion for calibrating predicted mean utility and establishing a
+stable task-conditioned value scale. Without this objective,
+themodelcanstilllearnrelativepreferencesthroughranking
+supervision but lacks stable absolute utility estimates </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>BEAM60
+65
+70
+75
+80
+85Accuracy (%)
+MMLU-Pro (Philo.)
+72.6
+75.8 75.8 76.4
+74.8
+76.2 76.8 77.4
+Random Best-of-3
+Figure 6: Comparison of Random-of-3 and Best-of-3 in-
+ference across memory methods on GPQA-Diamond and
+MMLU-Pro (Philo.).
+BEAM employs memory-augmented test-time scaling
+(MATTS),generatingmultiplememory-conditionedreason-
+ingtrajectoriesandusingasharedjudgetoselecttheoutput.
+This raises the possibility that part of the gain comes from
+additional test-time computation rather than memory selec-
+tion itself. To control for this factor, we allocate the same
+three-rollout budget to Mem0, Memp, and MemRL, and re-
+portRandom-of-3andBest-of-3,usingrandomselectionand
+thesamejudge,respectively.AsshowninFigure6,Best-of-3
+outperforms Random-of-3 in most settings, confirming that
+test-time scaling provides additional benefits. Nevertheless,
+under the same inference budget and selection </blockquote></details></li><li><strong>Contribution clarity — pages 10–11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>mechanism,
+all baselines remain below BEAM on GPQA-Diamond and
+MMLU-Pro (Philo.). Moreover, BEAM&#x27;s Random-of-3 per-
+formancealreadymatchesorapproachesthatofthestrongest
+Best-of-3baseline.Theseresultsindicatethatrepeatedsam-
+pling is not the primary source of BEAM&#x27;s performance
+advantage:high-qualitymemoryselectionandsynthesisfirst
+improve the quality of candidate trajectories, while MATTS
+further mitigates the randomness and instability of rollouts.
+Prompt 1: Reasoning Memory Generation Prompt Template
+System Prompt
+[System]:
+User Prompt Template
+[User]:
+Extract concise, high-signal reusable reasoning memories for domain: {dom}.
+Input: multiple trajectories for the SAME query with authoritative success/failure labels.
+Goal: extract memories that can help solve future similar but not identical problems. A good memory is a transferable
+reasoning rule, calculation procedure, decision </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +580,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

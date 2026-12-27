@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../../index.html">Research feed</a> <a href="../../most-cited.html">Most cited</a> <a href="../../trending.html">Trending AI &amp; LLM</a> <a href="../../leaderboard.html">Popularity leaderboard</a> <a href="../../coverage.html">Coverage</a> <a href="../../archive.html">Archive</a> <a href="../../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment · <a href="../../papers/mixture-of-memories-low-overhead-language-modeling-with-modular-knowledge-injection-351aa9a2.html">Current research card and receipt</a></p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>Mixture-of-Memories: Low-Overhead Language Modeling with Modular Knowledge Injection</h1>
           <p class="hero-copy">Yifan Lu, Rubin Wei, Ziyun Zou, Junhong Liang, Haolin Yang, Xinlin Zhuang, Abhijit Das, Adinath Madhavrao Dukre, Shadab Khan, Zhouhan Lin, Imran Razzak</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,242 @@
             <p>Large language models store substantial factual knowledge in their parameters, yet this knowledge is difficult to control, update, and reliably elicit at inference time. Existing memory-augmented approaches typically rely on a single auxiliary mechanism, such as retrieval, parameter updates, or neural memory, and th...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The manuscript presents a scoped and well-engineered system architecture with transparent components, comprehensive ablation studies, and balanced baseline comparisons across multiple open-source LLMs.</p>
+      <p>The authors clearly acknowledge key limitations, specifically that explicit memory retrieval scales down in precision as memory size increases due to top-1 competition, and that current empirical validation is focused on factual QA rather than broader NLP tasks.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-27T05:58:41.486092+00:00.</p>
+        <p>Coverage: 50679 of 50679 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Mixture-of-Memories
+(MoM), a memory-augmented language modeling framework that separates routed neural memory from
+writable factual memory. MoM combines a frozen base LM with two neural memory experts: a latent memory
+that provides low-latency hidden-state corrections and a lexical memory that provides a token-space knowledge
+pathway. A lightweight Budget Router sets per-token mixture weights from uncertainty and disagreement
+features, replacing the fixed interpolation of prior memory modules. For post-hoc updates, an external explicit
+memory stays outside the router, because a router trained before facts are written learns to down-weight it;
+new facts are appended without retraining any component and used only when an answer-level gate accepts
+the retrieved fact. Experiments across language modeling, factual QA, update analysis, and efficiency show
+that MoM improves both predictive </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Mixture-of-Memories: Low-Overhead Language Modeling with Modular Knowledge Injection
+• We propose Mixture-of-Memories, which composes a frozen base language model with a latent and a
+lexical memory through a lightweight token-wise Budget Router.
+• We keep mutable knowledge in an explicit memory outside the router, so new facts can be written
+without retraining the backbone, the neural memories, or the router, and take effect immediately.
+• Extensive experiments show that MoM reduces WikiText-103 perplexity on GPT2-large from 10.45 to
+9.37, improves the average factual QA score over frozen backbones by 15.6% on Mistral-7B and 10.9%
+on Llama-3.1-8B, and lowers time to first token by 2.9–3.0× relative to retrieval-augmented baselines
+on a 7B backbone.</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>MoM is built on a separation principle: stable neural memories are routed, while mutable explicit knowledge
+is injected externally. The two kinds of memory serve different purposes. Neural memories are trained once
+and reused across inputs, which makes them suitable for token-level routing. Explicit memory is sparse, user-
+or time-dependent, and may be empty during router training but populated at test time. Placing such a
+store in the same router softmax lets the router learn that explicit memory is useless whenever the store
+3</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>MoM first builds a core distribution by routing among the stable sources:
+pcore(yt ∣x ≤t)=∑
+m∈𝒞
+πm(t)p m(yt ∣x ≤t),(2)
+where pm is the distribution produced by sourcem and πm(t) is a token-dependent routing weight. The
+conditioning ofpm is module-specific: Base and LexM consume the token sequence, while LatM consumes a
+hidden representation extracted from the frozen base model.
+The final prediction overlays the explicit memory:
+pMoM(yt ∣x ≤t)=(1−α t)p core(yt ∣x ≤t)+α t pExpM(yt ∣x ≤t,∆),(3)
+4</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>MoM is trained in stages so that each component is optimized for its role.
+Teacher construction.We first construct a retrieval-augmented teacher distribution
+p∗(yt ∣x ≤t)=(1−λ ret)p Base(yt ∣x ≤t)+λ ret pret(yt ∣x ≤t),(15)
+where pret is an offlinekNN retrieval distribution. Interpolating with the base model reduces the brittleness
+of pure retrieval supervision while exposing the neural memories to retrieval-like corrections.
+Neural memory distillation.LatM and LexM are trained to match the teacher while preserving next-token
+accuracy. For eachm∈{LatM, LexM}, we minimize
+ℒmdistill=µKL (p∗∥p m)+(1−µ)CE (pm,y t).(16)
+After distillation, Base, LatM, and LexM are frozen.
+Router training.With all core distributions fixed, only the router parametersψare trained:
+ℒrouter=E t[−logp core(yt ∣x ≤t)]+β LexM Et[πLexM(t)]
++γE t[∥π(t)−π(t−1)∥ 1]−λ ent Et[H(π(t))].
+(17)
+The likelihood term teaches the </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>router which source improves prediction. The LexM budget term discourages
+unnecessary use of the heavier token-space decoder, the smoothness term stabilizes decisions across adjacent
+tokens, and the entropy term prevents collapse to a single source.
+Explicit memory.The ExpM encoders are trained once and then frozen. During this stage,λt in Eq. 3 is
+produced by a token-level gate, and the encoders and gate minimize
+ℒExpM=ℒ nce+ℒ nll+ℒ loc.(18)
+ℒnce is an InfoNCE loss: the query at the answer start is compared with the unmasked candidate keys through
+q⊤kj/τ with temperature τ, and the cross-entropy target is the key of the question&#x27;s own fact.ℒnll is the
+mean negative log-likelihood of the gold answer tokens under the mixed distribution of Eq. 3, computed on
+examples whose fact is in the store.ℒloc averages−log(1−λ t) over the answer positions of examples whose
+7</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 1 reports the factual QA results. MoM attains the highest average on both backbones, improving the
+frozen backbone by 15.6% on Mistral-7B-v0.3 and 10.9% on Llama-3.1-8B, and leads MLP Memory, the
+strongest parametric baseline, by 1.08 points on Mistral. On Mistral, RAG is stronger on TruthfulQA and
+HotpotQA and the RAG-RL reproduction on NQ and WebQ, but MoM never falls below its frozen backbone
+on any benchmark, whereas every other method except MLP Memory lowers at least one benchmark. The
+pattern tracks where each method intervenes. CPT and LoRA rewrite the weights behind every prediction,
+and their WebQ gains on both backbones come with NQ losses of up to 8.47 points. RAG conditions every
+8</blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Mixture-of-Memories: Low-Overhead Language Modeling with Modular Knowledge Injection
+Table 1:Factual QA results. Small colored numbers give the absolute change relative to the corresponding frozen
+backbone; the Average column reports the mean over the five benchmarks and its relative change.†Paper-guided
+reproduction (Appendix A.2). MLP Memory and RAG-RL are reported for Mistral only. Metric definitions are in
+Appendix A.3.
+Methods Open-domain QA Truthfulness Multi-hop QA Average
+NQ WebQ TriviaQA TruthfulQA HotpotQA
+Mistral-7B-v0.3 20.63 29.28 57.65 32.09 20.96 32.12
+Non-parametric methods
++ RAG 22.56+1.9324.90−4.3854.21−3.4435.47+3.3829.77+8.8133.38(+3.9%)
++ RAG-RL† 31.08+10.4538.12+8.8455.47−2.1827.46−4.6320.72−0.2434.57(+7.6%)
+Parametric methods
++ CPT 12.16−8.4734.06+4.7861.21+3.5629.18−2.9116.04−4.9230.53(−5.0%)
++ LoRA 18.17−2.4634.50+5.2261.60+3.9530.91−1.1816.23−4.7332.28(+0.5%)
++ </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>MLP Memory 25.20+4.5737.45+8.1760.99+3.3432.54+0.4524.14+3.1836.06(+12.3%)
++ MoM 26.15+5.52 37.96+8.68 63.46+5.81 35.10+3.01 23.01+2.05 37.14(+15.6%)
+Llama-3.1-8B 26.99 32.59 65.27 25.56 15.37 33.16
+Non-parametric methods
++ RAG 20.23−6.7625.90−6.6964.91−0.3623.93−1.6316.26+0.8930.25(−8.8%)
+Parametric methods
++ CPT 20.11−6.8836.33+3.7465.49+0.2226.13+0.5715.42+0.0532.70(−1.4%)
++ LoRA 19.40−7.5934.90+2.3159.50−5.7724.30−1.2611.30−4.0729.88(−9.9%)
++ MoM 35.43+8.44 37.83+5.24 65.34+0.07 27.98+2.42 17.22+1.85 36.76(+10.9%)
+answer on retrieved passages and lowers the Llama average by 8.8%. MoM instead leaves the backbone and
+its input unchanged and acts only on the output distribution. MoM additionally weights each memory per
+token from uncertainty and disagreement features and lets ExpM answer only when the gate accepts the
+retrieved fact, so unhelpful memory is down-weighted or skipped.</blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Language modeling channel attribution.Figure 3 isolates the neural memories on WikiText-103 with
+GPT2-large and ExpM disabled. LatM with a fixed mixing weight lowers perplexity from 10.45 to 9.58. A
+token-wise router over Base LM and LatM reaches 9.61, recovering most of this gain without a globally
+tuned coefficient. Adding LexM lowers perplexity further to 9.37, so the token-space memory contributes
+information that LatM does not provide. The result shows that the routed core assigns more probability to the
+observed next token, and with the backbone frozen, this gain reflects knowledge that the neural memories
+add without changing the backbone weights. Appendix B.2 reports how the router distributes weight across
+token types on each backbone.
+Routed versus external explicit memory.Figure 4 tests the central design choice of MoM by exposing the
+same populated store in two ways. As an </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>external overlay, ExpM raises QA score by 7.87–8.86 points on the
+three benchmarks. As a fourth routed source, the same store adds only 0.75–1.23 points, because the router,
+trained while the store was empty or sparse, assigns ExpM little mass. The store contents are identical, so
+9</blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>quality.
+Router training with routed ExpM.Figure 5 shows that the router&#x27;s own training objective limits a routed
+ExpM. Every variant improves over Pure LM, removing either regularizer helps further, and removing the
+ExpM usage penalty helps most. Both terms oppose the allocation ExpM needs. A stored answer changes
+a greedy prediction only when its weight lets the stored token win, as the overlay ensures withλt =0.8 .
+The entropy regularizer, which keeps the router from collapsing onto one source, penalizes such peaked
+allocations, and the usage penalty lowers ExpM mass directly. Learned while the store is empty or sparse,
+the resulting low ExpM weight persists once the store is populated. Using a stored fact is an all-or-nothing
+decision per question, which suits an answer-level gate better than a token-level softmax trained before the
+fact is written.</blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Mixture-of-Memories: Low-Overhead Language Modeling with Modular Knowledge Injection
+Llama Mistral
+0
+25
+50
+75
+100Score
+0.50
+100.00
+14.15
+100.00
+0.50
+99.50
+14.85
+99.83
+New facts (Dnew)
+Llama
+(199/200)
+Mistral
+(200/200)
+99.00
+98.50
+98.61
+98.11
+100.00
+100.00
+99.50
+99.50
+Retained facts (Dold)
+Before writes After writes EM F1
+Figure 6:EM and F1 before and after writing the 200
+Dnew facts into an initially empty ExpM store.Dnew is
+queried with the questions used for writing. Parentheses
+give the number ofDold questions whose decoded answer
+is unchanged.
+0
+20
+40
+60
+80
+100
+120
+140
+32ms
+135ms 130ms
+45ms
+4.2× 4.1×
+Time to first token (↓)
+TTFT (ms)
+0
+10
+20
+30
+40
+50
+60
+53
+25
+9
+352.1×
+5.9×
+Tokens per second (↑)
+TPS (tokens/s)
+Base LM (7B) +RAG +kNN-LM +MoM
+Figure 7:Inference efficiency with a 7B backbone, mea-
+sured by time to first token (TTFT, lower is better) and
+tokens per second (TPS, higher is </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>better).
+split, excluding the dev folds and all questions used to train or calibrate ExpM:Dnew, which both the base
+LM and the routed core answer incorrectly, andDold, which both answer correctly. We write theDnew facts,
+one answer each, into an empty store and evaluate both sets with the QA configuration of Table 1. Since
+Dnew is queried with the questions used for writing, its score measures how reliably a written fact is read
+back, not generalization to rephrased questions.
+Figure 6 shows that the writes take effect immediately and leaveDold almost untouched. EM onDnew rises
+from 0.50 on both backbones to 100.00 on Llama and 99.50 on Mistral. Since noDold fact is written, aDold
+answer can change only if the gate accepts an entry retrieved for an unrelated question. This happens once
+in 400 queries: on Llama, the release year ofCall Me by Your Namechanges from the correct 2017 to </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Figure 7 compares time to first token (TTFT) and decoding throughput (TPS). RAG andkNN-LM raise TTFT
+from 32ms to 135 and 130ms and lower throughput from 53 to 25 and 9 tokens/s. Both put a search over
+an external index on the critical path, RAG also prefills the retrieved passages, andkNN-LM searches its
+datastore at every decoding step. MoM with the full router reaches 45ms and 35 tokens/s, a 2.9–3.0× lower
+TTFT than the two retrieval methods. Compared with the frozen base model, this is a 1.4× higher TTFT and
+66% of its decoding throughput. Appendix A.6 reports memory, storage, and training costs.</blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The proposed method has two main limitations. First, the explicit memory selects a single fact for each
+question from the whole store: as the store grows, more entries compete for each query, which raises the
+chance that a wrong fact is retrieved and accepted, making the current design more suitable for targeted
+factual updates than very large memory stores. Second, although our results are strong on QA benchmarks,
+the present evaluation is still concentrated on knowledge-intensive question answering. Further validation
+on a broader set of NLP tasks is needed to assess the generality of the approach.
+12</blockquote></details></li><li><strong>Contribution clarity — page 16</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>WikiText-103 is used for GPT2-large language modeling. Wikipedia-2021 is used for memory training, CPT,
+the kNN-LM datastore, and the RAG corpus. The QA evaluation uses the full evaluation splits of Natural
+Questions (3,610 questions), HotpotQA (7,405), WebQuestions (2,032), TriviaQA (17,944), and TruthfulQA.
+For the update experiments,Dnew and Dold each contain 200 questions from the NQ-open training split,
+selected separately for each backbone (Section 4.4). The facts ofDnew are written into an initially empty
+store, andD old is never written. We report score after all 200 writes.</blockquote></details></li><li><strong>Contribution clarity — page 16</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>For open-domain QA, EM is computed after answer normalization and measures whether the generated
+answer exactly matches any accepted answer alias. F1 is the token-level overlap after the same normalization.
+We report F1 for NQ. For TruthfulQA, we use the official multiple-choice suite: MC1 measures whether the
+single best answer is preferred, MC2 measures the total probability assigned to true answers relative to false
+answers, and MC3 measures the fraction of true answers ranked above false answers. We report their average
+when a single TruthfulQA score is needed.</blockquote></details></li><li><strong>Contribution clarity — page 16</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The Budget Router outputs weights over Base, LatM, and LexM only, and the routed core is trained separately
+from ExpM. The ExpM encoders read the frozen backbone feature of Eq. 11 with a 32-token averaging
+window. For the QA benchmarks, ExpM retrieves the top-scoring entry over the whole store with the score of
+Eq. 12, computes the agreement feature from the top-k entries, and injects the retrieved answer withλ=0.8
+when the gate accepts it. On the dev folds,β is chosen from{0, 0.25, 0.5, 0.75, 1}and k from {4, 8, 16}, so the
+β used at test time can differ across benchmarks and backbones. TriviaQA answers have many valid surface
+16</blockquote></details></li><li><strong>Contribution clarity — page 17</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>In the QA experiments, the gate threshold isη=0.35 for NQ, WebQ, and HotpotQA on both backbones, and
+0.5 (Mistral) and0.8 (Llama) for TriviaQA. Ablations useλ=0.4 unless they sweep the value. We report full
+test-set results for the main tables.</blockquote></details></li><li><strong>Contribution clarity — page 17</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>LexM consumes token IDs, so it can be moved to another backbone. We transplant a Mistral-trained LexM
+into Llama-3.1-8B through a token-string mapping between the two vocabularies, which changes 8.27% of
+the target embedding rows and requires no retraining. Table 2 shows that the transplanted LexM keeps EM
+within 0.20 points of the Llama backbone on all three benchmarks, so it can be attached without disrupting
+the base model but adds no knowledge in this setting. In contrast, a LexM trained on Llama itself raises NQ
+EM from 17.15 to 19.47 with a fixed weight of 0.25, while changing TriviaQA EM by at most 0.35 points.
+17</blockquote></details></li><li><strong>Contribution clarity — page 18</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To test whether the router learns non-trivial token-wise allocation, we group generated tokens into semantic,
+numeric, and syntactic categories, represented by ENTITY, NUMBER, and PUNCT tokens, and compute
+the average gate weight of each memory channel. The allocation depends on both the token type and the
+backbone. On Mistral, punctuation tokens are routed mostly to the base LM (gate weight 0.908 on PUNCT),
+while NUMBER tokens receive a larger LatM weight of 0.286, so LatM is used selectively on factual or numeric
+positions. On Llama, LexM dominates, with gate weights of 0.614, 0.698, and 0.749 on ENTITY, NUMBER,
+and PUNCT, while LatM receives only 0.7–1.2% of the mass. The router therefore adapts its memory usage
+to token semantics and to the quality of each channel on a given backbone rather than following a static
+interpolation rule.</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +308,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

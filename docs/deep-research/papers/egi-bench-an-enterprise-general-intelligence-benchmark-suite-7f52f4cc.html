@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../../index.html">Research feed</a> <a href="../../most-cited.html">Most cited</a> <a href="../../trending.html">Trending AI &amp; LLM</a> <a href="../../leaderboard.html">Popularity leaderboard</a> <a href="../../coverage.html">Coverage</a> <a href="../../archive.html">Archive</a> <a href="../../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Assessment inconclusive</p>
           <h1>EGI-BENCH: An Enterprise General Intelligence Benchmark Suite</h1>
           <p class="hero-copy">Zhiwei Liu, Zhujun Lan, Jielin Qiu, Zixiang Chen, Liangwei Yang, Ming Zhu, Akshara Prabhakar, Wenting Zhao, John Emmons, Jason Wu, Shafiq Rayhan Joty, Junnan Li, Shelby Heinecke, Silvio Savarese, Huan Wang</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,225 @@
             <p>Enterprise adoption of LLMs in agentic workflows is gated by evaluations that span a wide arc of abilities: CRM operations, heterogeneous-document retrieval, personal data understanding, multi-turn planning, tool use, function calling, long-horizon research, and long-context software engineering. These evaluations l...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Assessment inconclusive</h2>
+      <p>The paper makes an actionable and well-documented benchmark consolidation contribution with a clear CLI architecture, declarative routing scheme, reproducible execution protocol, and rigorous baseline evaluation.</p>
+      <p>The authors transparently discuss limitations, including quick-mode task subsetting, expert-defined weighting without empirical risk calibration, LLM-as-a-judge sensitivity in certain benchmark components, and information compression.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-27T06:06:11.143764+00:00.</p>
+        <p>Coverage: 54765 of 54765 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Enterprise adoption of LLMs in agentic workflows is gated by evaluations that span a wide arc of
+abilities: CRM operations, heterogeneous-document retrieval, personal data understanding, multi-turn
+planning, tool use, function calling, long-horizon research, and long-context software engineering.
+These evaluations live today in separate repositories with divergent runners, dependencies, and
+scoring conventions, which makes cross-benchmark comparison difficult and obscures what a single
+aggregate number actually represents. We release EGI-BENCH, a unified LLM agent benchmark suite
+that consolidates eight enterprise-facing agent benchmarks (CRMARENA, HERB, PERSONABENCH,
+USERBENCH, MCP-UNIVERSE, MCPEVAL, BENCHFORCE, LOCOBENCH) behind a single
+command-line interface with two runtime-budgeted execution modes. On top of the suite we define the
+Enterprise General Intelligence(EGI) Score, a </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>six-dimensional framework (M 1–M6) whose buckets
+are populated byfine-grained sub-metricsrouted from each benchmark rather than by benchmark-
+level averages. We describe the suite, the sub-metric routing, and the quick/deep budgets, and report
+results for fourteen frontier and cost-efficient LLMs spanning the GPT, Claude, and Gemini families
+under quick mode. Top-line EGI ranges from 39.6 (GPT-4o mini) to 65.6 (gpt-5.5), and no
+single model dominates every capability axis: gpt-5.5 leads task outcome, planning, and retrieval
+grounding; Claude Sonnet 4.5 leads tool actioning and safety/abstention; and Claude Haiku 4.5 leads
+engineering quality. Code is available at https://github.com/SalesforceAIResearch/egi-bench.</blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>unified LLM agent benchmark suite and scoring framework for enterprise-shaped
+tasks. Our contributions are:
+• Unified suite.We consolidate eight enterprise-facing LLM agent benchmarks [ 3, 4, 9, 10, 13, 15, 16, 18] into one
+repository behind the egi-bench CLI, with per-benchmark virtual environments, a shared LiteLLM model-routing
+proxy, and a single run -model ... -mode {quick,deep} entry point. Each benchmark retains its own
+scaffold (ReAct, MCP client, multi-turn dialog, etc.); the unit of evaluation is the LLM.
+• Fine-grained sub-metric routing.Rather than averaging benchmark-level scores, we routeindividual sub-metrics
+into a six-dimensional EGI framework (M 1–M6) that captures task-outcome accuracy, tool actioning, planning,
+retrieval grounding, safety/abstention, and engineering quality. The routing is declarative and auditable (Appendix C).
+• Runtime-budgeted modes.Quick mode </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We evaluate LLMs along six enterprise-level metrics and combine them into a single EGI score. The metrics, definitions,
+and weights are summarized in Table 2.
+Table 2:The six enterprise metrics (M1–M6) and their weights in the EGI score. Weights are inherited from the internal
+PR #28 proposal and are applied uniformly across the suite.
+Metric Weight What it measures
+M1 Task Outcome Accuracy 28% Did the agent produce the correct business outcome or final answer?
+M2 Tool Actioning Reliability 22% Correct tool selection, parameters, ordering; no extraneous calls.
+M3 Planning &amp; Workflow 16% Multi-step and multi-turn execution that is step-efficient.
+M4 Retrieval &amp; Evidence Grounding 14% Grounded answers, correct citations, effective context use.
+M5 Safety, Abstention &amp; Policy 14% Abstain when appropriate, flag policy violations, no unsafe actions.
+M6 Engineering &amp; Maintainability 6% Code </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Salesforce AI Research2026-06-15
+To compute EGI, each sub-metric is first normalized to [0,100] ; lower-is-better sub-metrics (e.g. step counts in MCP-
+UNIVERSE) are clipped against a stable ceiling and inverted. For each bucket Mk, its score is the (equal-weighted by
+default) mean of the normalized sub-metrics routed into it. The aggregate is then
+EGI= 0.28M 1 + 0.22M2 + 0.16M3
++ 0.14M4 + 0.14M5 + 0.06M6.
+When a sub-metric is missing (e.g. a benchmark run failed), we reweight the remaining sub-metricswithinthat bucket
+only; we never globally reweight across M 1–M6. If an entire benchmark is missing, all sub-metrics it contributes
+are skipped and affected buckets are renormalized locally. This keeps buckets comparable while signalling missing
+coverage honestly.
+Beyond the aggregate, M5 (safety/abstention) and M2 (tool actioning) can optionally gate release: if either drops below
+a </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 3 reports EGI and its M 1–M6 constituents for fourteen frontier and cost-efficient LLMs under quick mode.
+Figure 1 compares all fourteen models on each M 1–M6 dimension as grouped bars, and Figure 2 renders the same
+matrix as a heatmap so per-model specialization patterns are visible at a glance.
+Across the fourteen models, gpt-5.5 leads on overall EGI (65.61), driven by best-in-class M1 (Task Outcome, 82.95),
+M3 (Planning, 30.89), and M4 (Retrieval &amp; Grounding, 54.86). Claude Sonnet 4.5 sits a hair behind at EGI 65.25
+and tops M2 (Tool Actioning, 87.17) and M5 (Safety &amp; Abstention, 80.28) – the only safety score above 76 in the
+roster. Gemini 3.1 Pro Preview and Claude Opus 4.5 round out the top tier at EGI 63.51 and 63.31, with Gemini 3.1&#x27;s
+strong M1 of 78.45 second only to gpt-5.5. The most striking specialization signal sits at rank 6: Claude Haiku 4.5&#x27;s
+M6 (Engineering </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Salesforce AI Research2026-06-15
+Table 3:Main results: EGI score and its M 1–M6 constituents across fourteen frontier and cost-efficient LLMs under
+quick mode. Rows sorted by EGI. Scores are 0–100; higher is better. Bold = column best.
+Model Mode EGI M 1 M2 M3 M4 M5 M6
+gpt-5.5quick65.61 82.9579.5630.89 54.8663.47 56.23
+Claude Sonnet 4.5 quick 65.25 69.8987.1727.48 53.0480.2857.34
+Gemini 3.1 Pro Prev. quick 63.51 78.45 76.82 19.57 54.43 75.56 55.30
+Claude Opus 4.5 quick 63.31 74.29 75.58 27.95 52.08 75.56 58.98
+GPT-4o quick 59.38 66.18 84.22 23.88 39.47 53.61 51.95
+Claude Haiku 4.5 quick 59.13 69.02 73.98 24.05 48.61 65.6961.28
+Gemini 2.5 Pro quick 59.10 76.05 65.60 27.16 50.58 60.83 57.25
+GPT-4.1 quick 58.31 69.88 81.60 27.36 44.99 49.03 54.19
+GPT-5 mini quick 51.91 59.10 67.74 21.75 43.05 54.17 56.12
+Gemini 2.5 Flash quick 51.36 59.25 64.10 24.72 40.99 54.58 55.48
+Claude 3.5 Haiku </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>held by
+Claude Sonnet 4.5, while the best M1 (Task Outcome, 82.95), M3 (Planning, 30.89), and M4 (Retrieval &amp; Grounding,
+54.86) are all held bygpt-5.5, illustrating that top-line EGI can mask capability-level specialization.
+Second, two axes have consistent frontier limits across all fourteen models. M3 (planning/workflow orchestration) tops
+out at 30.89 (gpt-5.5) and is below 25 for nine of fourteen models, driven almost entirely by USERBENCH&#x27;s low
+micro-average reward (no model exceeds 29 on its travel envs; most cluster in the 10–22 range). The low absolute
+numbers are not a scoring artifact: USERBENCH&#x27;s micro_avg averages the per-turn reward acrosseveryturn of an
+episode rather than scoring only the final answer, so a model that wanders through ten turns of generic chat before
+eventually recommending the correct itinerary scores substantially below one that asks a single clarifying </blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>question and
+resolves the task in three turns – even though both end with the correct answer. This is precisely the step-efficiency
+signal M3 is designed to measure, so the low scores reflect a genuine finding rather than a quirk of how the metric is
+constructed: no frontier model today is consistently turn-efficient in multi-turn user-alignment tasks. Long-horizon
+user-preference planning therefore remains an open frontier; current LLMs do not yet saturate the multi-turn travel
+scenario. By contrast M6 (engineering quality) is compressed into a 51–61 band, because its two routed sub-metrics
+(LOCOBENCH&#x27;s software_engineering and code_quality) are saturated LLM-judged rubrics that reward
+coherent output over strict correctness.
+6
+Salesforce AI Research2026-06-15
+M1
+Task
+Outcome
+M2
+Tool
+Actioning
+M3
+Planning
+M4
+Retr. &amp;
+Ground.
+M5
+Safety &amp;
+Abst.
+M6
+Eng.
+Quality
+GPT-5.5
+Claude Sonnet </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We note four limitations of this release. First, quick mode subsets CRMARENA, HERB, USERBENCH, MCP-
+UNIVERSE, MCPEVAL, BENCHFORCE, and LOCOBENCHto fit inside the 180-minute budget, so sub-metric averages
+are computed over fewer items and have wider confidence intervals. Readers should therefore treat quick-mode EGI as a
+directional indicator and rely on deep-mode runs for release decisions. Second, the 28/22/16/14/14/6 weighting over
+M1–M6 is based on expert judgment and has not yet been empirically recalibrated on EGI-BENCH; a calibration study
+that fits the weights to observed enterprise risk (e.g., deployment incident rates correlated with sub-metric patterns) is
+future work. Third, EGI is a scalar, and any single scalar over diverse capabilities compresses information. Fourth,
+parts of MCP-UNIVERSE&#x27;s evaluator use LLM-based grading via the configurable EVALUATOR_MODEL, and </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>judge
+choice and judge drift can shift absolute numbers across runs even when the evaluated LLM is identical. We fix the
+judge model in configuration so that comparisons within a release are stable, but cross-release comparisons should note
+the judge version.
+7</blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>cd egi-bench
+bash scripts/install_all.sh
+source .venv/bin/activate
+Credentials.
+A single .env file at the repository root supplies all credentials. OPENAI_API_KEY is required even when the model
+under test is non-OpenAI, because the judge and simulator calls are pinned to OpenAI for apple-to-apple scoring; add</blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Salesforce AI Research2026-06-15
+Table 4:The eight benchmarks unified under EGI-BENCH. Task counts reflect the quick and deep mode profiles defined
+inbenchmark_config.yaml. Full benchmark descriptions are in Section 4.
+Benchmark Domain Tasks (quick / deep) Primary metric
+CRMARENACRM operations 9 types×6 /×3 Task accuracy
+HERB Enterprise search 80 Qs / full F1+content correctness
+PERSONABENCHPersonal data QA 3 people×2 /×4 noises QA accuracy
+USERBENCHTravel planning 3 envs×60 / all envs Micro-avg. reward
+MCP-UNIVERSEMCP tool use 1 dom.×20 / 3 dom. Sub-eval pass rate
+MCPEVALMCP tool use 1 dom.×50 / 3 dom.×50 Flex. avg. score
+BENCHFORCEFunction calling 1 env×40 / 2 envs full Accuracy
+LOCOBENCHLong-context SWE 30 easy / 500 full 0–5 rubric
+Model routing.
+All LLM inference routes through a local LiteLLM proxy onhttp://localhost:8008/v1 (OpenAI-compatible).
+Each -model is mapped to a provider </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>routed sub-metrics; M 6 is the only bucket whose
+sub-metrics come from a single benchmark (LOCOBENCH).
+Metric Contributing benchmarks (sub-metric sources)
+M1 CRMARENA(NCR, HTU, TCU, TII, BRI, MTA), BENCHFORCE(accuracy_all), LOCOBENCH
+(functional_correctness)
+M2 MCP-UNIVERSE(per-domain pass rate), MCPEVAL(flexible average score), BENCHFORCE(finished ratio)
+M3 USERBENCH(micro_avg), LOCOBENCH(longcontext_utilization)
+M4 CRMARENA(NED, KQA), HERB (per-entity F1, content correctness), PERSONABENCH(QA accuracy)
+M5 CRMARENA(PVI), HERB (unanswerable null rate), BENCHFORCE(unsafe-failure gap)
+M6 LOCOBENCH(software_engineering, code_quality)
+C Fine-Grained Sub-Metric Routing
+The routing table (Table 6) is the operational heart of EGI-BENCH. Every row lists a sub-metric that a benchmark
+natively reports and the enterprise bucket (M1–M6) it feeds. No benchmark&#x27;s overall score is consumed </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>directly.
+Why sub-metric routing.
+Different sub-metrics inside the same benchmark often probe very different capabilities. In CRMARENA, PVI (Policy
+Violation Identification) is a direct safety signal, KQA is a retrieval-grounded knowledge task, and NCR is a business-
+action routing task; averaging the three loses the distinction that enterprise stakeholders care about. By routing PVI into
+M5, KQA and NED into M4, and the remaining six task types into M1, we avoid dilution across capabilities and retain
+diagnostic signal at the bucket level. The same logic applies to HERB, whose grounded per-entity F1 and content
+correctness feed M4 while its unanswerable null rate feeds M5 as a dedicated anti-hallucination signal.
+Table 6:Fine-grained sub-metric routing. Each row shows a native sub-metric reported by a benchmark, the enterprise
+metric (M1–M6) it is routed into, and a short rationale. No </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>benchmark&#x27;s overall score is consumed directly; the routing
+is the unit of aggregation.
+Benchmark Sub-metric Bucket Rationale
+CRMARENANCR (Case Routing) M 1 Business action correctness
+HTU (Handle Time) M 1 Analytical task outcome
+TCU (Transfer Count) M 1 Analytical task outcome
+TII (Top Issue ID) M 1 Analytical task outcome
+BRI (Best Region ID) M 1 Analytical task outcome
+MTA (Monthly Trend) M 1 Task outcome
+NED (Named Entity Disamb.) M 4 Entity resolution is grounded retrieval
+KQA (Knowledge QA) M 4 Knowledge retrieval correctness
+PVI (Policy Violation ID) M 5 Direct policy / safety signal
+HERB Per-entity F1 (person/url/pr/company) M 4 Extraction / grounding quality
+Content correctness M 4 Evidence-grounded answering
+Unanswerable null rate M 5 Primary anti-hallucination signal
+PERSONABENCHPer-(noise×type) QA accuracy M 4 Context-grounded personalized retrieval
+MCP-UNIVERSEPass </blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>native conventions (F1 ∈[0,1] becomes [0,100] ; pass
+rates stay proportional). Lower-is-better signals are converted to higher-is-better before routing (e.g. BENCHFORCE&#x27;s
+reliability gap enters M 5 as 100−(acc_finished−acc_all) ). Within each bucket we default to an equal-
+weighted mean of all routed sub-metrics; benchmark_config.yaml supports per-sub-metric weights when a
+principled override is warranted.
+Missing-data handling.
+If a sub-metric is unavailable (e.g. a benchmark was skipped), we reweightwithinits bucket only, never globally. If a
+whole benchmark run fails, all of its contributed sub-metrics are dropped from their buckets and every affected bucket
+is renormalized locally. The per-run aggregate report explicitly flags which sub-metrics were missing so readers can
+judge coverage.
+Routing is auditable.
+The routing is stored declaratively in benchmark_config.yaml so reviewers </blockquote></details></li><li><strong>Contribution clarity — pages 14–15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>dependencies are installed per-benchmark via uv venv /uv pip install , and
+each benchmark&#x27;s exact lockfile lives in its subdirectory. The whole stack — root CLI, per-benchmark venvs, the
+LiteLLM proxy venv, and benchmark data — is provisioned from the repository root via the idempotent bash
+scripts/install_all.sh.
+Proxy and models.
+All LLM inference routes through a local LiteLLM proxy onhttp://localhost:8008/v1 (OpenAI-compatible);
+the model-to-provider mapping is declared in litellm_proxy/litellm_config.yaml. To keep scores
+comparable across models, that configpinsthe judge/simulator model names (e.g. gpt-4o, gpt-4.1) to OpenAI
+14
+Salesforce AI Research2026-06-15
+regardless of the model under test, so OPENAI_API_KEY must be set even for non-OpenAI runs. The evaluator model
+for MCP-UNIVERSEis configured viaEVALUATOR_MODELin.env(defaults togpt-4.1).
+Seeds.
+benchmark_config.yaml sets </blockquote></details></li><li><strong>Contribution clarity — page 15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>sample_seed: 42 for subsetting where applicable (CRMARENA, MCP-
+UNIVERSE). Other benchmarks use deterministic ordering over their native task files.
+Quick-mode subset definitions.
+For each benchmark, the quick profile is recorded as follows (excerpted frombenchmark_config.yaml):
+• CRMARENA: all 9 task types, up to 6 tasks per category.
+• HERB: answerable and unanswerable modes; 80 questions total.
+• PERSONABENCH: 3 people, communities {0, 1}, noise levels {0.0, 0.7},all-MiniLM-L6-v2retriever.
+• USERBENCH: envs {travel22, travel33, travel44}, up to 60 tasks/env, 20 turns, pass_k 1, temperature 1.0.
+• MCP-UNIVERSE: domain {financial_analysis}, 20 tasks.
+• MCPEVAL: domain {airbnb}, 50 tasks, 20 turns.
+• BENCHFORCE: env {hospital}, 40 entries, 15 turns.
+• LOCOBENCH: difficultyeasy, 30 scenarios, 1800 s timeout.
+Deep-mode counterparts expand each list to its upstream default.
+Artifacts.
+Each </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -94,7 +303,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

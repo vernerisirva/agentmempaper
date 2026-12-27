@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>One QK Channel, Many Sources: Tracing Low-Precision Attention Collapse</h1>
           <p class="hero-copy">Shuxiao Xie, Shuyang Xie, Yuan Cao, Dezhi Ran, Wei Yang, Tao Xie</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,284 @@
             <p>A bfloat16 (bf16) transformer can train normally for thousands of steps and then collapse. Prior work traced one such collapse to biased rounding in FlashAttention, prevented it by correcting that rounding, and posited that query-key (QK) normalization keeps such errors from compounding. To test this, we ask where t...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>This manuscript presents a thorough, carefully controlled, and well-substantiated investigation into low-precision attention collapse. The scientific controls, ablation designs, and extensive replications across seeds and configurations provide strong positive evidence supporting all stated claims.</p>
+      <p>The authors clearly state that the analysis focuses primarily on GPT-2-class decoder models trained without weight decay at near-peak learning rates and clarify the operational boundaries of the error-injection surrogates and thresholds.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-27T06:08:03.022457+00:00.</p>
+        <p>Coverage: 90153 of 90153 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>A bfloat16 (bf16) transformer can train normally for thousands of steps and then collapse. Prior work
+traced one such collapse to biased rounding in FlashAttention, prevented it by correcting that rounding,
+and posited that query–key (QK) normalization keeps such errors from compounding. To test this, we ask
+where these errors compound and what makes an error compound. We trace two sources in GPT-2-class
+models:thekernelbehindthatcollapse,andPyTorch&#x27;sfusedbf16attentionunderanear-constantlearning
+rate without weight decay. Under both, the errors collapse training by compounding in the QK weights
+across training steps. Although the faulty kernel corrupts every gradient, restoring only the QK gradient
+to its fp32 value prevents collapse in four architectures. These collapses can therefore be stopped at the
+QK weights without repairing their source, which explains why QK normalization </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>switched on mid-run
+rescues every tested run whose counterpart without the switch collapses. Across training steps, the errors
+compound along the QK weights&#x27; leading singular directions. Under fused attention, removing these
+directions from each update keeps the query weights&#x27; largest singular value bounded, while removing as
+much of each update elsewhere does not. An error should then compound when its sign persists from
+step to step, so that its pushes along these directions add up instead of cancelling. When we inject the
+faulty kernel&#x27;s exact output error into an otherwise fp32 kernel, giving the whole error a random sign at
+each step delays collapse about tenfold, while regrouping the same signs into long runs restores the early
+collapse. The size of a kernel&#x27;s per-step error alone therefore cannot tell a harmless error from one that
+will compound.</blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>when the
+learning rate stays near its peak without weight decay. Under both, the query projection&#x27;s largest singular value,
+𝜎(𝑊𝑄), runs away before training collapses, and an fp32 attention core prevents each collapse.
+To find where the errors compound, we restore one gradient at a time to its fp32 value while the error source stays
+active. With the faulty kernel, every gradient carries the error, yet restoring only the QK gradient prevents collapse
+in four architectures, while restoring the MLP gradient does not restore healthy training. The errors therefore
+compound in the QK weights, and a collapse can be stopped there without repairing its source. Switching on QK
+normalization after the runaway has begun tests this in flight: under either source, it rescues every tested run
+whose same-seed counterpart without the switch collapses (§5).
+To find what makes an error compound, we first </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>remove the three leading singular directions of the QK weights
+from each update. Under fused attention, this stops the runaway, while removing as much of each update
+elsewhere does not. The errors therefore compound along these directions. How fast an error compounds then
+depends on whether its sign persists from step to step, since a persisting sign lets its pushes along these directions
+add up instead of cancelling. We test this by injecting the faulty kernel&#x27;s exact output error into an otherwise
+fp32 kernel and changing only its sign over time. Drawing a random sign at every step delays collapse from
+900–1900 steps to 16300–16400, and regrouping the same signs into long runs restores the early collapse. The
+derivation of Qiu and Yao[28] couples the error&#x27;s mean with its structure over time; separating the two, we find
+that the error&#x27;s global mean is neither necessary nor sufficient </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>without collapse (an observation
+bound). SDPA is PyTorch&#x27;s fused scaled-dot-product attention. In panel (b), &quot;tile math&quot; is each tile&#x27;s scores,
+exponentials and value products, and𝑂 and stats are the two carries; every collapsing condition that recorded
+𝜎(𝑊𝑄), the query projection&#x27;s largest singular value, shows the same runaway (the bf16 / fp32 / fp32 row did
+not record it).
+(a) Localizing the fault
+Condition Coll. Step
+The object, and the fp32-core intervention on it
+bf16 streaming core 6/6×700–1400
+streaming core→fp32 0/2 ▶4900
+Scope: is another factor sufficient?
+SDPA, bf16 operands 0/2▶4900
+FlashAttention-2 forced 0/2 ▶4900
+Full matrix, no tiling 0/2▶4900
+Scale: GPT-2 medium
+re-implementation 2/2×900, 1400</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To edit one numerical factor at a time, we reproduced the GPT-2-class collapse reported by Qiu and Yao[28]
+in a PyTorch re-implementation of FlashAttention-2&#x27;s tiled online-softmax recurrence [5] derived from that
+report&#x27;s public code. Its streaming core computes each tile&#x27;s scores, exponentials and value products, and carries
+two quantities across tiles: the running output𝑂 and the softmax statistics (stats), the running maximum and
+exponential sum [24]. Vendor kernels keep these carries in fp32; this implementation computes the whole core,
+carries included, in bf16 and exposes each part for controlled edits. The kernel collapses all six seeds between
+700 and 1400 steps (Table 2).
+Computing the whole streaming core in fp32, with tiling unchanged, prevents the collapse in three protocols:
+that arm at two seeds, the all-fp32 condition of panel (b) at two seeds, and, in one seed, a </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>matched-recipe run
+stopped while still healthy at 103400 steps, whereas its untreated control collapsed at 700; an fp32 streaming
+core is effectively immune. Because the fp32-core intervention keeps tiling on while changing the outcome, tiling
+is not the factor; the full-matrix arm corroborates. Neither bf16 operands nor the FlashAttention kernel family
+suffices either: PyTorch&#x27;s fused path with bf16 operands and the forced FlashAttention-2 kernel stay healthy
+well past the collapse window, and at GPT-2 medium the re-implementation collapses again while the fused
+path does not. Panel (b) looks inside the core. Bf16 statistics alone, with everything else in fp32, collapse both
+seeds, and keeping𝑂 and both statistics in fp32 while the tile arithmetic stays in bf16 does not prevent the
+collapse. These contrasts locate the collapse in the kernel&#x27;s bf16 streaming core, rather than in bf16 </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The kernel of §2.1 is a research re-implementation; the second source is the standard path. PyTorch&#x27;s fused
+scaled-dot-product attention under bf16 autocast (bf16 operands, fp32 accumulation inside the kernel) stays
+healthy through the kernel&#x27;s collapse window (Table 2), but on longer runs it collapses without any injected
+error. At peak learning rates of6×10−4 and8×10−4, below the10−3 of §2.1, three seeds each, all 6 runs collapse,
+between 7800 and 12900 steps (Figure 1b). Again𝜎(𝑊𝑄) runs away first, from 6.3–9.5 at the last evaluation
+before the crossing described next to peaks of 403–575, and so does the attention-logit statistic that §5 monitors
+(each query&#x27;s largest causal logit, averaged over a fixed validation probe and maximized over layers; Appendix A),
+which crosses 30 between 5500 and 7000 steps, before every collapse. At3×10−4 the statistic also crosses 30 in
+3 of three </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>runs, later, between 11300 and 13900 steps (Appendix A.6).
+Replacing the fused path with an explicit attention computed in fp32, everything else unchanged, removes the
+runaway: none of the 6 runs crosses 30 (the statistic peaks at 20.25), none collapses, and all end at validation
+losses of 3.18–3.25; two further runs with the whole model in fp32 stay healthy as well. This control changes
+the attention implementation together with its precision, so it places the failure in the fused bf16 attention path
+without separating the two.
+The two sources differ in where the error arises and in how fast training fails, yet both produce the same sequence,
+a runaway of𝜎(𝑊𝑄) followed by collapse, and an fp32 attention core removes each. Whether the QK projections
+carry the failure or only display it is the question of §3.</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Each step runs the same weights and batch backward twice, through the faulty kernel of §2.1 and through its
+fp32-core reference, and replaces the gradient of one named group of weights with the reference value while
+every other gradient keeps the error. Each row of Table 3 therefore tests whether restoring that group&#x27;s gradient
+alone prevents collapse. Restoring only the QK gradient prevents collapse in every tested architecture—plain
+GPT-2, a RoPE variant [35], a 350M model, and a LLaMA-style architecture [36]—with final train losses from
+3.23 to 3.88; restoring the MLP gradient rescues none of them, and on LLaMA restoring the whole attention
+block reaches the same train loss as restoring QK alone (3.23 in both). The result does not depend on which carry
+is in bf16: with only the softmax statistics in bf16, whose error also reaches𝑑𝑉, two untreated seeds collapse at
+2600 and 2400; </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Restoring the QK gradient shows where acting prevents collapse, not how the error builds the runaway there. If
+the runaway is the QK weights growing along their own dominant directions, removing those directions from
+each update should stop it, while removing the same amount of update elsewhere should not. At each optimizer
+step we compute the three leading singular directions of the current𝑊𝑄 and𝑊𝐾, project that step&#x27;s update off
+them, and rescale the remainder to the update&#x27;s original norm, so the update loses its component along those
+directions at unchanged total size. We run this test under fused attention, on GPT-2 small at learning rate10−3
+in two settings with two seeds each (Appendix A). All four treated runs have peak𝜎(𝑊𝑄) between 11.1 and
+15.4, and none collapses through 15900 steps, ending at validation losses of 3.25–3.26 (Figure 2a).
+The control removes the same energy </blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>from outside those directions, leaving them in place, at matched per-step
+update norm. It does not stop the runaway:𝜎(𝑊𝑄) reaches 237 to 491, the two runs of one setting collapse at
+8100 and 15600 steps, and the two of the other run away without collapsing within the schedule; four fresh
+seeds of that cell on a 32k-step schedule collapse 4 of four. Shrinking the update uniformly, without targeting a
+5
+One QK Channel, Many SourcesAccepted at ICLR 2027
+Figure 2: Removing the QK weights&#x27; leading directions stops the runaway under fused attention. Each step&#x27;s
+update is projected off the three leading singular directions of the current𝑊𝑄 and𝑊𝐾 and rescaled to its norm
+(cobalt); the control removes equal energy from outside those directions at matched norm (vermillion).(a)GPT-2
+small, two settings (Appendix A) with two seeds each;(b)350M, two seeds. Seed 0 darker, seed 1 lighter;×
+a collapse </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>step;▶ a last logged step without collapse (in (a), two control runs run away without loss collapse
+through 15900 steps).
+direction, also fails: all four such runs collapse, between 9000 and 11600 steps, so reducing the update&#x27;s energy
+is not what helps. At 350M, removing the leading directions carries two seeds to 19900 steps with peak𝜎(𝑊𝑄)
+of 19.0 and 22.0, while the equal-energy control collapses at 13000 and 16700 steps (Figure 2b). The runaway
+is therefore built update by update along the QK weights&#x27; own leading directions: removing what each update
+adds along them stops it while the source stays active.</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>is recomputed from
+the current weights and data, the injected error evolves with training as the kernel&#x27;s own error does; injected as
+is, it collapses training like the faulty kernel. We change it in two ways: the sign of the whole error at each step,
+and the sign of each element within a step.
+The sign over time.The first experiment multiplies the whole injected error by one sign per optimizer step,
+shared by every layer, tile and rank, and uses the same forward computation in every arm (preregistered;
+Appendix C; Figure 3a). With the sign fixed at+1, the two seeds collapse at 900 and 1900 steps. Drawing the
+sign at random every step keeps both seeds stable through 8000 steps; they collapse only at 16400 and 16300.
+Regrouping the same random signs within each 2,000-step block into two runs of equal sign, which preserves
+each block&#x27;s counts of positive and negative signs, restores the </blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>early collapse, at 1300 and 1100 steps. A sign
+fixed at−1also collapses, at 2200 and 1600 steps, so reversing the error&#x27;s direction alone does not explain why
+the random signs delay collapse; with each block&#x27;s counts of signs held fixed, their order changes when training
+collapses.
+The sign within a step.The second experiment keeps each injection&#x27;s magnitude and changes how its sign is
+laid out (Figure 3b), which tests whether the size of the error alone could decide the outcome. Left unaltered,
+the error collapses training in 5 of five seeds, between 1000 and 2900 steps. Scrambling its sign element by
+6
+One QK Channel, Many SourcesAccepted at ICLR 2027
+Figure 3: How soon the injected kernel error collapses training depends on whether its sign persists. Each mark
+is one seed:× the step at which training collapses,▶ the last logged step of a run that did not collapse. (a) The
+whole error </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>destroying the sign does. Halving the
+magnitude does not rescue the unaltered error: it still collapses three seeds, at 1600, 1800 and 2000 steps.
+The mean of the error.A prior derivation of this collapse leaves two quantities coupled [28]: a mean component
+of the backward error and the error&#x27;s structure over time. Injecting only the error&#x27;s scalar mean, reduced over
+each tile, is benign, holding two seeds to 9900 and 8600 steps at 3.31 and 3.40, while the error with that mean
+removed still collapses both seeds, at 5100 and 9200 steps, through the same𝜎(𝑊𝑄) runaway, reaching 76.8.
+That global scalar mean is therefore neither necessary nor sufficient for collapse in these arms; the mean of each
+head&#x27;s error, a finer quantity, is analysed in Appendix C.
+Followed along the training path, the pushes behave as the account predicts: in runs forked from one shared
+state, each head&#x27;s </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>QK-Guard reads the attention-logit statistic of §2.2 every 50 to 200 steps (per run family) on the post-update
+weights, and at its first reading above a fixed threshold of 30 it switches on parameter-free per-head QK
+normalization for the rest of training (Appendix A). The threshold marks the moment at which the runaway
+has begun. It was fixed once, on the plain GPT-2 kernel fault, before the reported guarded transfer runs were
+launched, and never re-tuned; in a two-seed sweep from 10 to 100 every setting fires and no guarded run
+collapses (Appendix A), and runs without an injected error can also cross it (Appendix C); Appendix A.5 also
+explains why the coherence of the QK updates and𝜎(𝑊𝑄)do not fix such a moment.
+On plain GPT-2 under the kernel fault, both unguarded seeds end at 10.61 and 9.86 train loss, whereas all
+six tested trigger–action arms, QK-Guard among them, fire before </blockquote></details></li><li><strong>Contribution clarity — pages 8–9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>collapse and finish healthy (Figure 4), and
+every final train and validation loss of these arms is within 0.03 nats of the same configuration trained with QK
+normalization from step zero. Under fused attention, all 6 guarded runs fire at their crossing, between 5600 and
+7800 steps, and end healthy, at validation losses of 3.20–3.26 against 3.23–3.24 with QK normalization from
+step zero, while their unguarded twins all collapse (§2.2). Under either source, closing the channel after the
+runaway has begun is enough, and training ends close to where closing it from the start ends.
+8
+One QK Channel, Many SourcesAccepted at ICLR 2027</blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The same switch, unchanged, rescues the guarded member of every tested matched pair whose unguarded
+member collapses (Table 7). On RoPE, where the threshold was not tuned, switching on the monitor at a
+pre-collapse checkpoint on the doomed baseline&#x27;s own trajectory makes the guard fire while loss is still normal,
+and the run continues past the step where its monitor-off twin collapses, ending at 3.45 versus the twin&#x27;s 11.21;
+replaying that baseline locates the crossing at step 6150, at least 1500 steps before collapse, with loss still healthy
+at 3.47. An independently launched from-scratch control fires at 8700 and stays healthy while the monitor-off
+configuration, on its own trajectory, collapses at 6800, and six further matched 16000-step pairs fire in 6 of six
+cases, between 6100 and 13400: 6 of six unguarded twins collapse after their pair&#x27;s fire step, whereas 0 of six
+guarded arms </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Closing the channel late also holds over long runs. On fused-attention runs at learning rate10−3 (Appendix A),
+three seeds per method follow a 60k-step schedule: none of the six arms with QK normalization from step zero
+or with QK-Guard (which fires at 4400, 5800 and 5100) collapses through 59900 logged steps, whereas the
+three unguarded controls collapse at 7200, 8600 and 7400. The survivors&#x27; peak𝜎(𝑊𝑄), 46.5, exceeds values at
+which unguarded runs collapse, so the outcome is read from the loss, since once queries and keys are normalized
+the size of𝑊𝑄 no longer sets the size of the attention logits.
+Mid-run QK interventions in practice.Such switches are already used. Kimi K2&#x27;s query–key clip measures
+per-head maximum logits, rescales query and key weights above a threshold, and reports an ablation of that
+threshold [19]; a recent characterization likewise intervenes mid-run [34]; and </blockquote></details></li><li><strong>Contribution clarity — pages 9–10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Low-precision arithmetic in training.Mixed-precision training runs most arithmetic in fp16 or bf16 while
+keeping fp32 master weights and scaling the loss [23]. Low-precision accumulation can destabilize training [33],
+although classical error analysis expects the shorter reductions of tiled computation to be the safer ones [16].
+In bf16, FlashAttention shows more numerical deviation than standard attention [13], and its maintainer has
+publicly flagged accumulator precision as one untested implementation difference [6]; Qiu and Yao[28] trace a
+GPT-2 collapse to biased rounding in its kernel and repair that rounding at the source; four-bit attention training
+keeps a high-precision output for the per-row term𝐷 [41]; and pretraining on native four-bit hardware reports
+9
+One QK Channel, Many SourcesAccepted at ICLR 2027
+such instabilities as well [4, 10]. These works measure or repair an </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Low-precision attention errors collapse training by compounding in the QK weights across training steps, update
+by update along the weights&#x27; own leading singular directions, as we traced for two sources in GPT-2-class models,
+a bf16 streaming-softmax kernel and PyTorch&#x27;s fused bf16 attention under a near-constant learning rate without
+weight decay. Because the compounding happens in the QK projections, acting there stops the failure while the
+source stays active, even after the runaway has begun. Since it builds over many updates, an error compounds
+into collapse far sooner when its push keeps one sign from step to step, so errors of the same size can have
+opposite outcomes. This explains why QK normalization contains these faults without any repair at their source,
+and it means that a low-precision kernel should be judged by whether its errors keep their sign across steps, not
+by their </blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>quantization-aware training, 2026. URLhttp://arxiv.org/abs/2603.
 
-        <ul></ul>
+00040.
+A Experimental Setup, Protocols, and Measurement Semantics
+A.1 Models, data, and optimization
+All main-grid experiments train GPT-2-class decoder-only transformers [30] on OpenWebText [12] with
+AdamW [22] (𝛽1 = 0.9, 𝛽2 = 0.95, weight decay0), learning rate10−3 with 2,000 warmup steps and cosine
+decay toward10−5 on a decay horizon fixed far beyond the length of every run reported here — so these runs
+end while the rate is still near its peak, not at the floor; the public v3 artifact gives the constant — gradient
+clipping at1.0, block size 1,024, and micro-batch size 20 with gradient accumulation set per arm. The base
+model is GPT-2 small (12 layers, 12 heads, width 768); the variants of the main text modify one component
+at a time (RoPE [35], RMSNorm [40], a GPT-2M and a 350M scaling, and a LLaMA-style architecture </blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Every &quot;collapse&quot; verdict in the paper, main text and appendix alike, is decided by one rule applied to the logged
+training loss. Let𝑚𝑡 be the running minimum of the loss up to step𝑡. A run&#x27;s crash step is the first step whose loss
+exceeds𝑚𝑡+ 1.5and after which the loss never again falls below𝑚𝑡+ 0.75. A run with no such step is a survivor
+and is reported with the last step it logged; an excursion that recovers is not a crash. The rule is deliberately
+insensitive to how long a diverged run kept logging, which also makes post-collapse maxima of any quantity
+non-comparable across arms — the reason doomed traces in the main-text figures stop at their crash step.</blockquote></details></li><li><strong>Contribution clarity — pages 14–15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>𝜎(𝑊𝑄) denotes the spectral norm of a layer&#x27;s query projection; reported values take the maximum over layers,
+and &quot;max over the run&quot; additionally takes the maximum over logged steps — at the same per-family cadence as
+the monitor, listed in Appendix A.4.
+14
+One QK Channel, Many SourcesAccepted at ICLR 2027
+The attention-logit statistic the monitor reads is an aggregate, not a global maximum, and the distinction matters
+for anyone reimplementing the trigger. On a fixed four-example validation probe batch — never a training batch,
+so the measurement cannot perturb the trajectory — each layer forms the full causal logit matrix𝐴=𝑄𝐾 ⊤/√𝑑ℎ
+on the same𝑄,𝐾 the layer just used, after RoPE where RoPE is active. For that layer we take the row maximum
+max𝑗 𝐴𝑖𝑗, the largest logit each query attends to, and average it over examples, heads, and query positions; the
+reported value is then the maximum of </blockquote></details></li><li><strong>Contribution clarity — page 16</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 5 lists, for each arm family behind the paper&#x27;s headline results, the seeds run, the outcome count, and each
+survivor&#x27;s last logged step (the table runs over two pages; Table 5, continued). Counts are events over the runs
+launched; the one LLaMA-architecture launch of the long-horizon sweep whose trajectory matched neither the
+collapse signature nor a healthy run is counted in neither class.
+A survivor&#x27;s entry is its last logged step, and a degraded-but-not-collapsed endpoint is recorded as a survivor
+with its loss. Horizons, evaluation cadence, architecture, rank count and fault protocol differ across families, so
+each count is read within its own family.
+Route correction.The route-correction grid runs in a single process. Each step backpropagates the same
+weights and micro-batches through the faulty re-implementation and through the fp32-core reference, writes
+the reference </blockquote></details></li><li><strong>Contribution clarity — page 18</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>natural context,𝜆=1)
+true error 5/5×1000–2900
+sign-scramble 0/4 ▶7900 (2), 19900 (2)
+batch permutation 3/3×1000–1300
+matched Gaussian 0/2 ▶11900
+true error at𝜆=0.53/3×1600–2000
+Mean-component arms (§4 and Table 9)
+scalar mean only 0/2▶9900, 8600
+mean-removed 2/2 ×5100, 9200
+per-head DC, natural 6/6×2500–11800
+per-head DC, backward-only near threshold 2/4 ×5300, 6000;▶9800, 9900
+per-head DC removed, clean forward 0/2▶9900
+per-head DC removed, natural 2/2 ×1100, 1900
+Sign-randomization arms (§4)
+whole-tensor sign randomized; grouping not
+recorded
+0/2▶8900
+per-head signs per step 0/2 ▶8900
+Sign tapes (§4; two seeds per tape)
++1at every step 2/2×900, 1900
+random sign at every step 2/2 ▶8000 (2), then×16400, 16300
+same signs in two runs per block 2/2×1300, 1100
+−1at every step 2/2 ×2200, 1600
+follow-up: two runs per block, two phases 4/4×1000–1600
+each run cut into eight alternating segments </blockquote></details></li><li><strong>Contribution clarity — page 20</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>optimizer applied. On-target removal
+subtracts 𝑞= ∑︁𝑘⟨Δ𝑊,𝑢 𝑘𝑣⊤𝑘⟩𝐹𝑢𝑘𝑣⊤𝑘 over the three leading pairs and rescales the remainder to∥Δ𝑊∥ 𝐹. The
+off-target control instead subtracts a component𝑠 built from the remainderΔ𝑊−𝑞 and a random unit direction
+orthogonal to every𝑢𝑘𝑣⊤𝑘 and to that remainder, drawn with the same per-step seed on every rank, such that
+∥𝑠∥𝐹 =∥𝑞∥ 𝐹 and∥Δ𝑊−𝑠∥ 𝐹 =∥Δ𝑊−𝑞∥ 𝐹, and rescales the same way;𝑠 has no component along any𝑢𝑘𝑣⊤𝑘 , so
+the target component stays in place. On-target removal fixes only the first-order change of the three current
+leading singular values: the rescaling returns the removed energy to the other directions, and𝜎(𝑊𝑄), the largest
+singular value over all directions, would register a runaway carried by any of them.
+Plain top-three removal without renormalization behaves like the renormalized form: no arm collapses, three
+running to 15900 steps and </blockquote></details></li><li><strong>Contribution clarity — page 23</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>per step,
+with the per-block counts held fixed when the order changes.
+D Further Analyses
+Why no per-step summary reads the gate.The per-step error summaries we registered in advance cannot
+tell sign structure apart. Take the realized weight-gradient error of a collapsing run and scramble its element
+signs: the result agrees with the original to three decimals on both, 0.734 against 0.734 in relativeℓ2 and 0.814
+against 0.814 inℓ∞, while its per-head DC magnitude is the larger of the two. The constructed foil shows that
+two errors of opposite sign structure can agree exactly on the summaries, and that the one summary that does
+move between them moves the wrong way. Since these are per-step readings of the error itself, and the property
+the outcomes turn on is a relation between steps, this is less a gap in the particular summaries than a hint about
+where to look. That prior work reads </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +350,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

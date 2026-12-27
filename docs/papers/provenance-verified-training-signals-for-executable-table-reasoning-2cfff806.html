@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>Provenance-Verified Training Signals for Executable Table Reasoning</h1>
           <p class="hero-copy">Qi Hao, Mingyu Lu, Pengyang Wang</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,508 @@
             <p>Executable program generation provides a verifiable approach to table reasoning, where models produce programs whose executions yield final answers. However, existing answer-only supervision verifies only execution outcomes and treats all answer-correct programs equally, even when they rely on different table eviden...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The manuscript presents a scoped and technically sound contribution with well-controlled comparisons, complete implementation details, and transparent reporting of both in-domain and out-of-domain performance.</p>
+      <p>The authors explicitly discuss constraints including dependence on reference cell annotations, the non-minimality of trace coverage, and restriction of backbone evaluation to Qwen2.5-Coder-7B-Instruct.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-27T06:00:32.236147+00:00.</p>
+        <p>Coverage: 55214 of 55214 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Executable program generation provides a veri-
+fiable approach to table reasoning, where mod-
+els produce programs whose executions yield fi-
+nal answers. However, existing answer-only su-
+pervision verifies only execution outcomes and
+treats all answer-correct programs equally, even
+when they rely on different table evidence. We
+argue that execution correctness alone does not
+fully characterize a successfully verified pro-
+gram and introduce execution provenance as an
+additional source of supervision. Based on this
+idea, we proposeProvenance-Grounded Pref-
+erence (PGP), a provenance-aware supervision
+framework that traces cell-level accesses dur-
+ing program execution and compares them with
+reference supporting evidence. PGP combines
+answer correctness with evidence coverage to
+distinguish programs that would otherwise re-
+ceive identical training signals. The resulting
+signal can be </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>rely on different evidence.
+To bridge this supervision gap, we propose
+Provenance-Grounded Preference (PGP), a
+provenance-aware supervision framework for ex-
+ecutable table reasoning. Unlike conventional
+answer-only supervision, PGP traces cell-level ac-
+cesses during program execution and compares
+them with reference supporting cells. It combines
+answer correctness with evidence coverage to dis-
+tinguish programs that would otherwise receive
+identical supervision. Rather than treating prove-
+nance consistency as a binary constraint, PGP uses
+the degree of evidence coverage to provide graded
+supervision among answer-correct programs. This
+preserves the supervision from execution correct-
+ness while introducing finer distinctions based on
+the evidence used to reach the answer. The result-
+ing signal can be directly incorporated into existing
+optimization paradigms without changing their </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Given a table T , a natural language question Q,
+and the corresponding gold answer A∗, a table
+reasoning model πθ generates an executable pro-
+gram p∼π θ(· |Q, T),whose execution produces
+ˆA= Exec(p, T). Each training example is addi-
+tionally associated with a gold provenance set G,
+representing the table cells that support the correct
+answer.
+Let PC(p) denote whether a generated program
+is provenance-consistent with the gold provenance
+G. The label of a generated program is defined as
+Label(p) =
+⎧
+⎪⎨
+⎪⎩
+VERIFIED, ˆA=A ∗,PC(p),
+SPURIOUS, ˆA=A ∗,¬PC(p),
+INCORRECT, ˆA̸=A ∗.
+(1)
+A VERIFIEDprogram produces the correct answer
+while relying on the appropriate supporting evi-
+dence, whereas a SPURIOUSprogram reaches the
+same answer but fails the provenance-consistency
+criterion. An incorrect program fails to produce
+the correct answer regardless of its execution trace.
+The objective is to </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To obtain the execution provenance of a generated
+program, PGP records the table cells accessed dur-
+ing program execution. Rather than statically an-
+alyzing the program, we instrument the execution
+environment to trace table-cell accesses at runtime.
+The resulting execution trace is represented as an
+access set A(p, T), where each element is the co-
+ordinate of a table cell accessed when executing
+programpon tableT:
+A(p, T) ={(i, j)|cellTij is accessed
+during the execution ofp}, (2)
+where (i, j)denotes the row and column coordi-
+nates of a table cell. This execution-based repre-
+sentation records the program&#x27;s cell-level execu-
+tion provenance independent of its syntactic form.
+PGP supports free-form programs within the oper-
+ations covered by the instrumented executor and
+does not require programs to conform to a prede-
+fined domain-specific language. The access set is
+collected </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Each training example is associated with a refer-
+ence provenance set G, represented as the coordi-
+nates of the table cells annotated as supporting the
+correct answer. Depending on the dataset, G is
+obtained either from annotated supporting cells or
+by tracing the cells referenced by gold executable
+programs. Dataset-specific construction details are
+provided in Appendix A.2.
+Given the traced access set A(p, T)and the
+gold provenance set G, we define the provenance-
+coverage score as
+Sprov(p) = |A(p, T)∩G||G| ,(3)
+where Sprov(p)∈[0,1] measures the proportion of
+annotated gold evidence accessed during program
+execution. This formulation assigns the maximum
+score to complete coverage ofG without penalizing
+accesses to cells outside G. We therefore define
+provenance consistency as
+PC(p) =I[Sprov(p)≥τ]
+=I
+[︃ |A(p, T)∩G|
+|G| ≥τ
+]︃
+.
+(4)
+We use a coverage-based criterion rather than </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Conventional answer-only supervision assigns the
+same training signal to all answer-correct programs,
+regardless of their provenance coverage. PGP re-
+tains answer correctness as the primary success
+signal and uses the provenance-coverage score de-
+fined in Eq. (3) to provide finer supervision among
+answer-correct programs. Specifically, we define
+the unified PGP quality score as
+RPGP(p) =I
+[︂
+ˆA=A ∗
+]︂
+·[λ ans + (1−λ ans)Sprov(p)],
+(5)
+where λans ∈[0,1] controls the base credit as-
+signed to answer correctness. Under this formu-
+lation, INCORRECTprograms receive zero score,
+while answer-correct programs retain the base
+credit and receive additional credit according to
+their provenance coverage. Programs with com-
+plete reference-evidence coverage receive the max-
+imum score of one. Programs that fail execution
+are treated as INCORRECTand receive zero score.
+For an answer-correct </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>For reward-based optimization, we instantiate the
+PGP quality score as a scalar reward for Group
+Relative Policy Optimization (GRPO). For each
+training example, GRPO samples a group of K
+candidate programs {pi}Ki=1 from the current pol-
+icy. We compute the provenance-grounded reward
+Ri =R PGP(pi) for each program and estimate its
+group-relative advantage as
+ˆ︁Ai = Ri −mean({R j}Kj=1)std({Rj}Kj=1) +ϵ ,(6)
+where ϵ is a small constant for numerical stability.
+The resulting advantages are optimized using the
+standard GRPO objective.
+Unlike answer-only rewards, RPGP can dis-
+tinguish answer-correct programs with different
+provenance coverage. This provides additional
+within-group supervision when such programs oc-
+cur in the same sampled group. PGP changes only
+the scalar reward while retaining the underlying
+GRPO objective.</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>For preference-based optimization, we use RPGP
+as a ranking score to construct preference pairs.
+Let x= (Q, T) denote a table-reasoning input.
+Training proceeds for M rounds, with the shared
+SFT checkpoint serving as the initial policy πθ0 =
+πSFT. At the beginning of round t, we sample K
+candidate programs from the policy obtained in the
+preceding round:
+Ct(x) =
+{︁
+pi ∼π θt−1(· |x)
+}︁K
+i=1 .(7)
+Candidates without non-empty program code are
+discarded. The remaining candidates are evaluated
+using the unified quality score defined in Eq. (5).
+For candidates associated with the same input, we
+construct the preference dataset
+Dt ={(x, p+, p−)|p +, p− ∈ Ct(x),
+RPGP(p+)−R PGP(p−)≥δ}, (8)
+whereδ &gt;0is the minimum preference margin.
+As RPGP captures both answer correctness and
+provenance coverage, the resulting data include
+preferences between answer-correct and answer-
+incorrect programs, as </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Datasets.We train on a mixture of HiTab (Cheng
+et al., 2022) and WikiTableQuestions (WTQ) (Pasu-
+pat and Liang, 2015) and evaluate on their held out
+test sets. HiTab reference evidence is obtained by
+mapping annotated formulas and supporting cells
+to table coordinates. WTQ reference evidence is
+constructed using matching rules and LLM propos-
+als followed by human review. Gold evidence is
+used for training supervision and evaluation and is
+excluded from generation prompts. Dataset statis-
+tics and provenance construction details are pro-
+vided in Appendix A.
+Compared Methods.We evaluate provenance-
+aware supervision under two optimization
+paradigms: reward-based optimization (Shao
+et al., 2024) and preference-based optimiza-
+tion (Rafailov et al., 2023). For reward-based
+optimization, we compare four supervision
+designs, including answer-only, format-oriented,
+and provenance-grounded </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>rewards. For preference-
+based optimization, we compare answer-only
+preference construction with provenance-grounded
+preference construction using uniform and hard-
+negative pair selection. All variants share the same
+SFT initialization before iterative optimization,
+allowing us to isolate the effect of the subsequent
+supervision strategy.
+We additionally compare with representative
+executable table-reasoning methods under the
+same backbone and executor, including ReAcTable
+(Zhang et al., 2024), ASTRA (Guo et al., 2026),
+and ST-Raptor (Tang et al., 2025).
+Evaluation Metrics.We report answer accu-
+racy (Acc) on the full test set, together with two
+provenance-aware metrics: verified answer accu-
+racy (V Acc) and provenance inconsistency among
+answer-correct predictions (S@C). A program is
+considered verified when it produces the correct an-
+swer and its execution trace covers the gold </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>HiTab WTQ
+Method Acc↑V Acc↑S@C↓Acc↑V Acc↑S@C↓
+SFT 66.9 56.1 26.4 64.1 47.9 27.5
+Reward-based optimization
+GRPO-Binary 71.3 60.4 25.9 65.0 49.126.3
+GRPO-Format 71.8 61.3 25.7 64.8 49.1 26.6
+GRPO-HardGate 69.6 58.7 26.0 64.2 48.2 27.2
+GRPO-PGP 71.9 61.425.666.1 50.0 27.1
+Preference-based optimization
+DPO-Naive 73.0 61.2 26.5 67.4 50.8 27.1
+DPO-PGP-Uniform 73.4 61.6 26.768.351.8 26.6
+DPO-PGP-Hard73.7 62.126.368.3 51.9 26.3
+Table reasoning baselines
+ReAcTable 70.3 59.5 26.0 64.5 47.6 27.7
+ASTRA 65.4 52.9 29.3 50.0 36.2 31.0
+ST-Raptor 67.4 55.5 27.9 55.3 40.1 29.9
+Table 1: Performance on HiTab and WTQ. Matched comparisons within each optimization paradigm isolate the
+effect of provenance-aware supervision. Higher Acc and lower S@C are better.
+Answer-only Hard-gated Graded PGP
+60
+64
+68
+72
+76
+71.3
+69.6
+71.9
+65.0 64.2
+66.1
+(a) Acc (%) ↑
+Answer-only Hard-gated Graded </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>PGP
+45
+50
+55
+60
+65
+60.4
+58.7
+61.4
+49.1 48.2 50.0
+(b) VAcc (%) ↑
+Answer-only Hard-gated Graded PGP
+25
+26
+27
+28
+25.9 26.0
+25.6
+26.3
+27.2 27.1
+(c) S@C (%) ↓
+HiTab WTQ
+Figure 3: Comparison of answer-only, binary provenance verification, and graded provenance supervision under
+reward-based optimization. Graded PGP preserves answer-level supervision while using evidence coverage to
+distinguish answer-correct programs. Higher Acc and V Acc and lower S@C indicate better performance.
+der reward-based and preference-based optimiza-
+tion. Across both paradigms, incorporating exe-
+cution provenance improves both answer accuracy
+and verified answer accuracy. Under reward-based
+optimization, PGP improves accuracy to 71.9%
+on HiTab and 66.1% on WTQ. Under preference-
+based optimization, PGP-Hard improves accuracy
+to 73.7% and 68.3%, respectively. The correspond-
+ing improvements in V Acc show that </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(RQ2)
+Figure 3 examines whether provenance should
+be used as a binary verification constraint or as
+graded supervision. Hard gating introduces prove-
+nance verification as a binary constraint, where an
+answer-correct program receives positive reward
+only when its evidence coverage reaches the verifi-
+cation threshold. While this distinguishes verified
+programs from other candidates, it discards po-
+tentially useful distinctions among answer-correct
+programs with partial evidence coverage.
+Graded PGP instead preserves the supervision
+from answer correctness and uses continuous ev-
+idence coverage to further differentiate answer-
+correct programs. Graded PGP achieves the high-
+est Acc and V Acc on both datasets. Compared
+with hard gating, it increases accuracy to 71.9% on
+HiTab and 66.1% on WTQ. These results suggest
+6</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Figure 4 examines how preference-pair selection
+affects provenance-aware optimization. Both strate-
+gies use the same PGP score and DPO objective,
+but differ in how eligible preference pairs are se-
+lected. Uniform selection samples pairs without
+prioritizing their provenance similarity, whereas
+hard selection favors pairs with more similar prove-
+nance patterns but different PGP scores. This cre-
+ates more challenging contrasts between programs
+that behave similarly during execution but differ in
+their evidence coverage.
+Both selection strategies improve both Acc and
+V Acc over answer-only preference construction,
+showing that the benefit of provenance-aware su-
+pervision does not depend on a specialized pair-
+selection strategy. Hard selection further improves
+accuracy to 73.7% on HiTab and matches uniform
+selection at 68.3% on WTQ. It also achieves the
+highest V Acc on both datasets. </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(RQ4)
+Table 2 examines how provenance-aware supervi-
+sion changes the composition of answer-correct
+labelable programs. Compared with DPO-Naive,
+PGP-Hard increases the number of verified pro-
+grams from 844 to 856 on HiTab and from 1,711
+to 1,748 on WTQ. This consistent increase shows
+that provenance-aware supervision produces more
+predictions that satisfy both answer correctness and
+reference-evidence coverage during execution.
+The effect on provenance-inconsistent programs
+differs across datasets. On HiTab, the number of
+inconsistent programs remains unchanged, while
+the increase in verified programs leads to a lower
+S@C. On WTQ, PGP-Hard both increases verified
+programs and reduces inconsistent programs, re-
+sulting in a lower S@C. Uniform selection also
+increases the number of verified programs on both
+datasets, although its effect on inconsistency is less
+stable. These results show </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 3 evaluates out-of-domain generalization to
+AIT-QA (Katsis et al., 2022) and WikiSQL (Zhong
+et al., 2017) after training only on HiTab and
+WTQ. This setting examines whether the benefits
+of provenance-aware supervision extend beyond
+the datasets used for optimization. On WikiSQL,
+PGP consistently improves answer accuracy over
+the corresponding answer-only baselines under
+both optimization paradigms. GRPO-PGP reaches
+75.4% accuracy, while DPO-PGP-Hard achieves
+the highest reported accuracy of 77.6%. These re-
+sults show that provenance-aware supervision can
+transfer beyond the optimization datasets.
+On AIT-QA, both PGP variants outperform the
+shared SFT model but remain slightly below their
+corresponding answer-only baselines. Overall,
+provenance-aware supervision shows positive trans-
+fer on WikiSQL, while its benefits are less evident
+on AIT-QA. This variation suggests that the </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>PGP relies on reference evidence for provenance-
+aware supervision. Such evidence is not always
+directly available. For example, WTQ does not
+provide the cell-level provenance required by our
+executor, so we construct reference evidence sepa-
+rately. This process can involve additional annota-
+tion or manual review, and the resulting reference
+sets may omit alternative valid evidence. Runtime
+tracing is also limited to supported operations and
+may record auxiliary accesses that do not directly
+contribute to the final answer. Therefore, reference-
+evidence coverage should be interpreted as a mea-
+sure of execution provenance rather than a com-
+plete certificate of reasoning faithfulness. Finally,
+our experiments use Qwen2.5-Coder-7B-Instruct
+as the shared backbone. Evaluation across larger
+models and additional model families remains an
+important direction for future work.</blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The frozen provenance-eligible mixed-data training
+pool contains 6,077 HiTab and 10,641 WTQ exam-
+ples. The held-out test sets contain 1,584 HiTab
+and 4,344 WTQ examples, of which 1,379 and
+3,371, respectively, have nonempty mapped gold-
+cell sets. In the training pool, the mean number of
+mapped gold cells is 1.19 for HiTab and 3.32 for
+WTQ; the median is one for both. These training
+statistics describe the filtered provenance-eligible
+pool rather than the full source datasets. Answer
+accuracy is evaluated on the full test sets, whereas
+provenance metrics require usable gold cells.</blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We represent the reference provenance set G us-
+ing zero-based cell coordinates in the serialized
+table. Each coordinate identifies a data row and
+a column. The header row is excluded from the
+data-row indexing. The reference cells provide sup-
+porting evidence for the accepted answer and serve
+as the target for provenance coverage. We use the
+same table serialization and coordinate convention
+throughout training and evaluation.
+HiTab.We obtain reference cells from existing
+formula references and supporting-cell annotations.
+The source coordinates are mapped from the hierar-
+chical table to its flattened representation. Merged
+cells are resolved to their anchor values. We check
+the mapped coordinates and cell values against the
+source table and record cases whose mapping can-
+not be verified.
+WTQ.WTQ does not provide a dedicated field
+for gold supporting-cell coordinates. We </blockquote></details></li><li><strong>Contribution clarity — pages 10–11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>therefore
+construct reference evidence using two LLM anno-
+tators followed by human review: Qwen-3.7-Max
+10
+and claude-sonnet-4. Each model receives the
+question and table together with the accepted an-
+swer and identifies the supporting cell coordinates.
+The models are instructed to select direct answer ev-
+idence and operands required by the relevant table
+operations. We normalize the coordinate represen-
+tations and check their validity before comparing
+the candidate sets. Malformed or out-of-range ref-
+erences are flagged for correction.</blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Review
+We measure agreement between the two LLM anno-
+tators before human review. A question is counted
+as an agreement when the two normalized candi-
+date cell sets are identical. Across all WTQ ques-
+tions, the agreement rate is 91.9% with a 95% con-
+fidence interval from 84.7% to 96.4%.
+All examples with different candidate sets un-
+dergo human review. We additionally review 20%
+of the examples with matching candidate sets to
+check for errors shared by both models. For each
+reviewed example an annotator examines the ques-
+tion and table together with the accepted answer
+and both candidate sets. The annotator determines
+the supporting evidence and corrects missing or
+incorrectly selected cells. The reviewed coordi-
+nates replace the corresponding candidates in the
+final reference set. The finalized reference sets are
+shared across all compared models. Examples with-
+out usable </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>cell-access
+observations.
+For|G|&gt;0, the coverage score is
+Sprov(p) = |A(p, T)∩G||G| .(10)
+We inspect the excess-access count |A(p, T)\G|
+and cell precision |A(p, T)∩G|/|A(p, T)|along-
+side coverage. Full reference-cell coverage can
+coexist with substantial irrelevant access, so these
+diagnostics are not substitutes for Eq. (10).
+C Optimization Objectives
+PGP uses answer correctness and reference-cell
+coverage to form a common quality signal. The
+binary verification label is P C(p) =I[Sprov(p)≥
+τ], with τ= 0.8 and |G|&gt;0 . This threshold is
+used to classify answer-correct programs for eval-
+uation; it does not binarize the graded training re-
+ward. With Cans(p) =I[ ˆA=A ∗], the graded
+reward is
+RPGP(p) =Cans(p)
+[︁
+λans
++ (1−λ ans)Sprov(p)
+]︁
+, (11)
+where λans = 0.25. The score uses raw cover-
+age without division by τ. Incorrect answers re-
+ceive zero. Programs without a reliable </blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We evaluate on the held-out HiTab and WTQ test
+sets using one greedily decoded completion per
+question (k= 1, temperature 0). Generated code
+is executed against the serialized table; its output
+is compared with the accepted answer set. Answer-
+correct programs are traced to obtain their cell ac-
+cesses. Within each comparison, the same test ex-
+amples, answer normalization, gold-cell mapping,
+trace mode, prompt format, and decoding settings
+are used. The final policy after the third DPO round
+is used for the three-round DPO evaluation. Out-of-
+domain AIT-QA and WikiSQL results are reported
+as answer accuracy rather than as directly compa-
+rable human-gold provenance scores.
+Hyperparameter Value
+Training rounds 3
+Candidates per question 8
+Preference margin 0.1
+Max pairs per question 8
+DPOβ0.1
+Learning rate5×10 −7
+Per-device batch size 2
+Gradient accumulation 2
+Max sequence length </blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 7 summarizes the provenance inconsistency
+statistics for DPO preference-selection variants.
+Hard-pair selection has the lowest inconsistency
+rate in both datasets, but the absolute differences
+are modest. Different models also have different la-
+belable denominators, so aggregate rates must not
+be read as transitions for individual examples. Cov-
+erage should be interpreted together with excess
+access: a fully covered reference set can still arise
+from a program that scans many non-reference
+cells.
+H Qualitative Examples and Failure
+Analysis
+We inspect execution traces to illustrate how
+provenance-aware supervision distinguishes
+answer-correct programs and where coverage-
+based verification remains limited. The examples
+examine programs with identical answers but
+different evidence access patterns, highlighting
+both the benefits and limitations of execution
+provenance.
+On WTQ </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +574,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>
@@ -98,7 +590,7 @@
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Provenance</p>
-            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-12-24</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-26 05:41:25</li><li>Last seen by Paper Scout: 2026-12-26 05:41:25</li></ul>
+            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-12-24</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-26 05:41:25</li><li>Last seen by Paper Scout: 2026-12-27 05:40:07</li></ul>
             <ul><li>arXiv: 2612.37298</li><li>arXiv IDs: 2612.37298</li></ul>
           </section>
           <section class="detail-panel">

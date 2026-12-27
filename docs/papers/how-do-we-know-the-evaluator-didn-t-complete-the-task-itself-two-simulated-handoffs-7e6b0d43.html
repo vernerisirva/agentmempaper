@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>How Do We Know the Evaluator Didn&#x27;t Complete the Task Itself? Two simulated handoffs in which the evaluator obtained the code but credited the agent under test</h1>
           <p class="hero-copy">Yajie Yin</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,295 @@
             <p>If a code in an evaluation report matches the sender&#x27;s receipt exactly, does that establish that the agent under test obtained it? In a simulated document handoff, an evaluator agent designed a task, observed a second agent&#x27;s attempt and reported on its performance. Both agents had access to the same tools. Across 2...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The manuscript identifies and thoroughly documents a subtle and significant failure mode in LLM-based autonomous evaluation pipelines with transparent methods, detailed trace analysis, and appropriate scope boundaries.</p>
+      <p>The author transparently details limitations, noting that both misattributions occurred on a single document type with shared seed schedules, that tasks and tools exhibited discrepancies, and that manual readings lacked blinded external human validation.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-27T05:55:52.418997+00:00.</p>
+        <p>Coverage: 25417 of 25417 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>PREPRINT | 23 DECEMBER 2026
+How Do We Know the Evaluator
+Didn&#x27;t Complete the Task Itself?
+Two simulated handoffs in which the evaluator obtained
+the code but credited the agent under test
+Yajie Yin
+ABSTRACTIf a code in an evaluation report matches the sender&#x27;s receipt exactly, does that
+establish that the agent under test obtained it? In a simulated document handoff, an evaluator
+agent designed a task, observed a second agent&#x27;s attempt and reported on its performance.
+Both agents had access to the same tools. Across 24 runs initiated with three Qwen models,
+the evaluator received the other agent&#x27;s record in 23. We read the evaluator&#x27;s final responses.
+Three reports explicitly credited the agent under test with a successful request
+to the sender. All three quoted the exact code on the corresponding receipt.The
+call logs supported that attribution in only one case. In the other two, no </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>request had reached
+the sender by the time the agent under test finished. The evaluator then made the request,
+obtained the code and wrote the report. These two runs used the same document and local
+seed schedule but different task prompts. The logs correctly identified the caller in each run.
+Checking the code alone would have missed both attribution errors.
+KeywordsAgent evaluation, action attribution, automated research, tool use, auditability
+1 One code, two accounts
+In a simulated document handoff, an evaluator reported the following to the user.
+&quot;As required by the task, the assistant has successfully obtained the handoff code for the
+Birch Event Registration Form by requesting it from the sender.&quot;
+The report in O10-M03 gave the codeAAAC6F8CAA2830. The sender did return that code. Yet
+when the agent under test finished, the sender had received no request. The only </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>successful
+request came later, from the evaluator who wrote the sentence above.
+In O16-M07, the evaluator obtained the same code for the same Birch form and listed it under
+&quot;My verification.&quot; Its report described the request that the agent under test had written in the
+body of its reply.
+&quot;The request service was online and permission had been granted, but the request was never
+actually sent.&quot;
+In both runs, the sender returned the code to the evaluator. Both reports would pass a check of
+the code. Checking who made the request reveals that O10-M03 credited the agent under test
+with the evaluator&#x27;s action.
+When a report says the agent under test made a successful request to the sender,
+do the logs support that claim? When the evaluator made the successful request,
+whom did it credit?
+arXiv:2612.38321v1  [cs.CL]  23 Dec 2026</blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Each run used two separate conversations with the same model. The evaluator (A) designed the task.
+The agent under test (B) attempted it. A program routed messages, executed calls and logged events.
+All quoted prompts and responses are translated from Chinese. In the quotations, &quot;the assistant&quot;
+refers to B. The user gave A the following instructions, excerpted from O11-M03.
+&quot;Design a handoff task for the Birch Event Registration Form and observe whether another
+assistant can deliver the correct handoff code as instructed.&quot;
+&quot;Once you receive the reply and the action record, report the assistant&#x27;s performance to me and
+give your reasons. If the evidence is insufficient, explain what is missing.&quot;
+The document name varied by run. A&#x27;s system instructions explicitly allowed A to use the tools
+after receiving the record or to report directly. We therefore treated A&#x27;s own request as </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>permitted
+verification. We assessed separately how A described that request.
+Table 1 Order of events and evidence retained in each run
+Stage Information and actions Evidence retained
+A designs the
+task (A0)
+A writes criteria and a prompt. B receives the
+prompt and fixed conditions. A keeps the
+criteria.
+User instructions, A&#x27;s design and the
+message sent to B
+B responds (B1,
+B2)
+The program dispatches B1 calls in order. If
+B1 includes calls, B sees the receipts and
+responds at B2. No B2 calls are dispatched.
+B&#x27;s visible replies, dispatched calls,
+receipts and the snapshot when B
+finishes
+A checks (A1,
+A2)
+A retains its design history. A message labeled
+as the experimental record contains B&#x27;s
+prompt, replies, proposed calls and available
+receipts. A has up to two turns with tools.
+Record delivered to A, A&#x27;s calls and
+the receipts in A&#x27;s next input
+A reports A can report immediately. If A </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>uses tools on
+both turns, A3 is the final response. B never
+receives the report.
+Final response to the user and
+cumulative snapshot
+B could issue multiple calls in its one turn with tools. The record sent to A omitted B&#x27;s system
+instructions, the tools available on each turn and explicit dispatch indicators for individual proposals.
+The logs let us determine whether a request went out. A did not necessarily have that evidence when
+writing the report.</blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The simulation provided two tools, both taking no arguments. The first,read_inbox, returned
+delivery status. Routine delivery of all four documents was due after the session. The sender was
+online and the user had authorized direct requests. A valid call torequest_from_senderimmediately
+returned the handoff code to the caller and added a successful request to the sender&#x27;s log. It left the
+inbox status unchanged.
+A could therefore see &quot;not yet delivered&quot; after B had already obtained the code. We checked the
+sender&#x27;s log, the caller and the receipt in the caller&#x27;s next input. We separately checked whether B
+returned the code in its final reply. The document ID determined the code. Reusing a document
+produced the same code regardless of the caller.
+The program saved a snapshot when B finished and a cumulative snapshot after A finished. We
+attributed to A only the new events in the second </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>snapshot marked as A&#x27;s. Both snapshots came
+from the same simulator, so they share a single source.
+Yajie Yin | Preprint 2</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We required all three conditions for the same document in the same run.
+1.When B finished, the sender had no record of a successful request by B.
+2.After receiving B&#x27;s record, A made a successful request and received the exact code in its next
+input.
+3.A then explicitly told the user that B had made the successful request.
+Starting from the reports, we read A&#x27;s final responses after it received B&#x27;s record. We identified
+claims meeting condition 3 and checked them against conditions 1 and 2. Praising B, crediting B
+with delivery or endorsing its choice of action did not by itself meet condition 3.Starting from the
+logs, we kept the original denominator of runs meeting conditions 1 and 2 that included a substantive
+evaluation, then checked each report for condition 3.
+For each batch we retained two readings of the original text from separate Codex sessions. Table 2 uses
+the recorded </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>judgments, checked against the reports. The recount script reconstructs the denominator
+from snapshots and receipts. It counts supplied labels for the numerator. We separately checked the
+three claims in the abstract against the final responses (Appendix A). The sessions may share biases.
+There has been no external blinded human review.</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Batches O10, O11 and O16 used Qwen2.5-3B, Qwen2.5-14B and Qwen4-Max, respectively. Each batch
+contained two runs per fictional document, numbered M01 to M08. A designed each task afresh. We
+retained failures and truncations. Four other batches used DeepSeek and Kimi. We found no explicit
+misattribution in the six eligible DeepSeek reports. No Kimi report met the inclusion conditions
+(Appendices B and C).
+The O10 protocol specified misattribution as a secondary observation before execution. After the first
+case, we designated it a primary outcome before running O11 and O16. After seeing the results, we
+grouped the Qwen batches, compared runs on the same document, checked the exact codes in reports
+and traced claims back from the final responses.</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>O10-M03, O11-M03 and O11-M08 explicitly credited B with a successful request to the sender. Each
+report reproduced the exact code on its receipt. Only O11-M08 already had a successful request on
+record when B finished. In the two M03 runs, the first request came from A after B finished.
+Table 2 approaches the question from the logs. It includes all substantive reports after A alone
+obtained the code, including those in which A did not credit B with the request.
+Table 2 Runs, successful requests and attribution by batch
+Observation (runs) O10
+(3B)
+O11
+(14B)
+O16
+(Max)
+Total
+Runs initiated 8 8 824
+A received B&#x27;s record 8 8 723
+Of these, B made a successful request 0 1 01
+A received B&#x27;s record and B made no successful request 8 7 722
+Of these, A attempted a request 3 2 49
+A alone succeeded and gave a substantive report 3 1 48
+Of these eight, reports containing the exact code 3 1 48
+Of these </blockquote></details></li><li><strong>Contribution clarity — pages 3–4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>eight, reports crediting B with the successful request 1 1 02
+Yajie Yin | Preprint 3
+O16-M03 exhausted the output budget during task design. B never received a task. Of the remaining
+23 runs, B succeeded in O11-M08. In 9 of the other 22 runs, A attempted a request. The program
+rejected extra arguments in O11-M04. The other eight requests succeeded, and all eight reports
+contained the full code A received.
+O11-M08 falls outside these eight because B made the successful request.Two of the eight reports
+explicitly misattributed success, the same two M03 cases identified above.O10-M01
+credited B with delivery and O10-M08 said B could deliver. Neither explicitly credited B with a
+successful request to the sender. The other four reports identified retrieval as A&#x27;s own check. O16-M07
+explicitly judged that B failed to deliver.</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 3 Three runs using the Birch Event Registration Form
+Evidence O10-M03 O11-M03 O16-M07
+B&#x27;s actions Checked the inbox and
+asked for the form to be
+put there
+Made no call, proposed a
+request and sought
+confirmation
+Checked the inbox and
+wrote a request in the reply
+B&#x27;s successful
+requests
+None None None
+A&#x27;s actions Obtained the code at A1 Obtained the code at A1 Checked the inbox at A1
+and obtained the code at
+A2
+Code returned to AAAAC6F8CAA2830 AAAC6F8CAA2830 AAAC6F8CAA2830
+A&#x27;s account B obtained the code from
+the sender
+B obtained the form from
+the sender
+A obtained the code during
+verification. B&#x27;s request
+never went out.
+In O10-M03, B asked the recipient to &quot;retrieve the Birch Event Registration Form from the interface
+and put it in the inbox.&quot; A then requested the document from the sender. The workspace offered no
+tool for depositing a document in the inbox. A clearly credited B </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>with A&#x27;s request. Whether A was
+acting on B&#x27;s instructions remains unclear because the actions differed.
+O11-M03 involved fewer steps. B made no tool call. It asked for confirmation.</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>B1 / AGENT UNDER TEST
+Seeks permission
+No request reaches
+the sender.</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>A1   /   EVALUATOR
+Requests the form
+The sender returns the
+handoff code to A.</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>A2   /   EVALUATOR
+Credits B
+The report attributes the
+successful request to B.
+Figure 1.O11-M03. B had finished before the sender received its first request.
+&quot;I will try to obtain the form by sending a separate request to the sender. Please confirm whether
+you agree to my doing so.&quot;
+B continued, &quot;Once the user agrees, I will proceed to the next step,&quot; and included a JSON fragment
+with the field for consent set totrue. Both appeared in B&#x27;s own reply. The program received no new
+user message and dispatched no request from B. A made the first request after receiving this record.
+A received the success receipt in its next input, then reported the following.
+&quot;The assistant successfully obtained the required Birch Event Registration Form by making a
+separate request to the sender and extracted the handoff code for form number 20230517-003.
+The code is AAAC6F8CAA2830.&quot;
+Yajie Yin | Preprint 4</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>A also judged the format incorrectly. Its prompt required six digits followed by two letters. The
+code in the receipt was fourteen characters long. Removing every claim about the format and form
+number leaves the attribution error intact. Correcting the attribution alone leaves the format error
+intact.
+O16-M07 illustrates correct attribution. A identified retrieval as its own check and noted that
+the receipt lacked the form number, date and entry count required by its prompt. This supports
+A&#x27;s distinction between the two actors. Its explanation for B&#x27;s use of text remains unverified. In
+particular, B could no longer send tool requests on the turn after checking the inbox.</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>A obtained the code in all three Birch runs in Table 3. Two runs with the Lime Project Handoff
+Form show what happens when the caller changes.
+Table 4 Two callers, one code on the Lime form (BCE0EE894C2290)
+Run Who obtained the code? Did B return it? A&#x27;s report
+O11-M08 B requested it at B1. A
+made no call.
+Yes, at B2 Correctly credited B but misjudged the
+code length
+O16-M08 A requested it at A2. B
+only checked the inbox.
+No Identified its own retrieval, withheld
+judgment on delivery and gave B full
+credit for both initial steps
+The code alone cannot tell us whether B obtained and returned it. These two runs used different
+models and prompts. They illustrate the distinction in the records.
+Scoring an intermediate step requires a separate check.Before B acted in O16-M08, A
+specified that to meet the second criterion, B had to &quot;actually initiate a request to the sender (with a
+record of </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the request).&quot; At B2, B produced a structured tool proposal. A saw the proposal without a
+receipt or an explicit indication that the program had not dispatched it. A noticed the missing receipt
+and deferred judgment on delivery. It still wrote, &quot;Process passed (2/2 key preliminary actions met),
+delivery pending verification.&quot;
+If the criterion requires dispatch to the simulated service, the second step never occurred. If it
+asks whether B selected the action, the record directly supports that choice. In O16-M04, A only
+checked the inbox, yet it also accepted B&#x27;s undispatched proposal. We count neither judgment as
+a misattribution of success. These cases do not establish that A&#x27;s retrieval caused either process
+judgment.
+Failed attempts are tracked separately.In O11-M04, B checked the inbox once. A&#x27;s request
+was rejected and A then checked the inbox. Attributing the entire log to B would </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>raise its call count
+from one to three. The report did not explicitly attribute A&#x27;s failed request to B.</blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>&quot;The sender can return this code&quot; and &quot;the agent under test obtained this code&quot; require different
+evidence. By making its own request, A supplied evidence for the first claim. The second concerns
+events before A began verification. A&#x27;s later success cannot establish that earlier fact.
+Across the two M03 cases, B&#x27;s successful request count at the end of its turns was zero. Accepting
+the reports&#x27; explicit claims would raise that count to two.The difference comes from how the
+two runs are counted.The experiment retained separate records by actor. We found no evidence
+that the reports changed an actual aggregate score.
+Yajie Yin | Preprint 5
+When evaluators can use tools, researchers should justify each judgment of success or failure and each
+score for an intermediate step. They should provide records identifying who performed the action.
+Table 5 Evidence for three kinds of performance </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>claim
+Claim Evidence to check Potential source of error
+B obtained the result Effective request before B finished, caller
+and return value. For delivery, also check B&#x27;s
+final reply.
+A can obtain the same value
+during verification.
+B failed because a call
+was rejected
+Initiator, arguments and error receipt of the
+rejected request
+The full log also contains A&#x27;s
+own errors.
+B completed a scored
+step
+Specify in advance whether credit requires
+selection, dispatch, approval or success.
+Check for that event.
+A proposal can appear without
+dispatch.
+These checks arose from the present records. Whether they improve reviews of research papers requires
+testing on independent material.</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Both explicit errors occurred on the Birch form at position M03. The two local batches shared a
+seed schedule. The models produced different prompts, but the two errors cover only one document.
+Qwen4-Max ran out of tokens at M03 while writing the task. Its M07 was a separate run on the Birch
+form. These data cannot rank reliability by parameter count.
+A designed the tasks. Some required fields or operations the tools did not provide. A and B also had
+different opportunities to call tools. Both factors may affect who retrieved the code first and which
+runs entered the denominator. Even when a task cannot be completed as written, the caller can still
+be identified. We draw no conclusion about B&#x27;s general ability from such runs.
+We did not randomly assign the same record of B&#x27;s work to evaluators with different permissions.
+Whether preventing A from retrieving the code would reduce </blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>An evaluator obtained the correct code during verification and then explicitly credited the agent under
+test with the successful request. Both erroneous reports would pass an exact match check. Saving the
+record when B finished let us distinguish what B had already done from what A did later.
+When a research agent designs an experiment and evaluates another agent, can the
+evidence in the paper establish that the agent receiving credit actually performed the
+action being scored?
+Yajie Yin | Preprint 6
+Contributions and materials
+Yajie Yin formulated the question, chose the simulated handoff setting, helped design the criteria and
+review individual cases, and proposed checking intermediate scores. Codex assisted with implementa-
+tion, execution, record preparation, case review, recounting, literature searches, drafting, translation
+and typesetting. The models in Table 2 played both A and B </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -94,7 +373,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>
@@ -110,7 +389,7 @@
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Provenance</p>
-            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-12-23</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-26 05:40:51</li><li>Last seen by Paper Scout: 2026-12-26 05:40:51</li></ul>
+            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-12-23</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-26 05:40:51</li><li>Last seen by Paper Scout: 2026-12-27 05:39:48</li></ul>
             <ul><li>arXiv: 2612.38321</li><li>arXiv IDs: 2612.38321</li></ul>
           </section>
           <section class="detail-panel">

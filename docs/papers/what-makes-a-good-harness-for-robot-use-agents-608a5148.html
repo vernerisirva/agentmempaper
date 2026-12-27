@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>What Makes a Good Harness for Robot-Use Agents?</h1>
           <p class="hero-copy">Hengyi Liu, Jiawei Gu, Linjie Li, Benlin Liu, Kangrui Wang, Yiming Liu, Xiang Fan, Manling Li, Ranjay Krishna</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,483 @@
             <p>When a model writes code to control a robot, which decisions should the program make on its own? We argue that the program should handle corrections that cannot wait for the model&#x27;s next reply. For actions that would be hard to undo, the model should use the program to check its plan before the robot moves. We build...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The empirical methodology is exceptionally rigorous, with transparent accounting of provider costs, latency, retries, and task-level paired tests. The contribution offers valuable, reproducible systems insights into designing interfaces and execution harnesses for embodied agentic models.</p>
+      <p>The work carefully acknowledges its constraints, noting that token savings do not always map to cost savings due to cache disparities, as well as confounding factors in real-time execution comparisons and bundled prompt/skill ablations.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-27T06:09:26.874050+00:00.</p>
+        <p>Coverage: 104215 of 104215 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>When a model writes code to control a robot, which decisions should the program make
+on its own? We argue that the program should handle corrections that cannot wait for the
+model&#x27;s next reply. For actions that would be hard to undo, the model should use the program
+to check its plan before the robot moves.
+We buildRobo-Pi, a simple, extensibleharnessthat runs the model&#x27;s code in a persistent
+Python workspace. Its core can schedule a controller to read sensors and adjust commands
+while the model reasons. Before issuing a motion command, the program can use saved depth
+maps and camera calibration to check a planned path for collisions. Skills written in plain text
+can guide the choice of checks, and the program can call learned control policies as tools.
+With GPT-6.1 Sol at high reasoning effort, Robo-Pi closely matched Codex&#x27;s success rate across
+all 481 Embodied First Exam (EFE) </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Standard core tasks. It used 48.8% fewer input tokens per
+trial. Robo-Pi&#x27;s simple, modular design provides a common baseline for studying what makes
+a good harness for robot use. The harness should let the program correct actions between
+model calls and supply tools the model struggles to replace with its own code.
+Project Page: https://henryliu0405.github.io/robo-pi/
+(a) Success by suite (b) Cost and delay
+Embodied Safety Exam
+RoboDojo
+DexHandExam
+RoboPaint
+DexToolBench
+BEHAVIOR-1K
+RoboARC
+Olympics (Fun)
+20%
+40%
+60%
+Overall Robo-Pi  33.3% Codex  33.9%
+$0 $1 $2 $3 $4 $5
+22
+24
+26
+28
+30
+32
+Delay (min)
+API cost (USD)
+Robo-Pi
+$0.75 · 23.9 min
+Codex
+$3.73 · 28.8 min
+Claude Code
+$3.98 · 28.6 min
+Pi
+$2.25 · 30.1 min
+Figure 1 |GPT-6.1 Sol achieved similar success rates in Robo-Pi and Codex at high reasoning effort.
+(a)Overall rates cover 481 EFE Standard core tasks. The radar chart includes </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Robot-use agents must operate in a physical world that continues to change while the model
+reasons. By the time a model tells a robot to tighten its grasp, the object may already be on
+the floor. Vision-language models can now plan robot actions [ 1] and write programs that
+respond to sensor feedback [2, 3]. A model could, for example, program the robot in advance
+to react at the first sign of a slip. Thecoding harnessthat executes this program [ 4] must then
+allow it to observe and control the robot between model calls.
+How should a model and its harness divide the work of controlling a robot?
+We proposedividing the work according to how quickly the robot must respond and
+how hard an action is to reverse(Sec. 2). We builtRobo-Pi(Sec. 3) by extending the Pi coding
+harness [5] with a Python workspace that preserves code and observations across model calls.
+When a correction cannot wait, </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Robo-Pi&#x27;s core can run a controller while the model reasons.
+When a motion would be costly to reverse, the program can check the path before the robot
+moves. In one trial, for example, the program predicted that a corner of a laptop would hit a
+nearby box, so the model changed the lift direction. Researchers can extend this simple baseline
+by adding skills or registering learned policies as tools.
+With GPT-6.1 Sol, Robo-Pi closely matched Codex&#x27;s success rate across the full Standard
+core set of the Embodied First Exam (EFE) [ 6]. At high reasoning effort, Sol solved 33.3% of
+the 481 tasks in Robo-Pi and 33.9% in Codex (Figure 1a). In a separate comparison at medium
+effort, Sol solved 26 of 79 tasks in each harness. The estimated API cost averaged $0.75 per
+trial in Robo-Pi, about one-fifth of the $3.73 in Codex (Figure 1b).
+Robo-Pi lets us study how the model and the harness each shape </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>failures (Sec. 4.2).At high effort, Sol used fewer input tokens in Robo-Pi than in Codex on
+396 of the 481 tasks in the expanded core set. On the 79 tasks at medium effort, Sol&#x27;s trials
+were 17.0% shorter on average in Robo-Pi, largely because failed HumanoidBench trials
+ended earlier. Gemini 4 Argon used fewer input tokens in Robo-Pi but cost more per trial on
+average.
+2. A robot harness can support more physical interactions with fewer model calls (Sec. 4.3).
+GPT-6.3 Astra solved 35 RoboDojo tasks in Robo-Pi and two Codex settings. On those tasks,
+it sent more action sequences in Robo-Pi than in native Codex. It made fewer calls before
+acting and more afterward. Across all 180 tasks, it averaged slightly more calls in Robo-Pi.</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The harness can save views to reduce the cost of repeated checks.Timescaledetermines who
+responds (Tab. 1). Themodelcan plan a new grasp during a pause. Itsprogramcan respond
+to a slip immediately by applying a rule the model wrote in advance.
+Reversibilityguides what the harness should supervise. We treat the harness as anoperating
+systemwhosecoreruns the program and controls access to the robot. For example, stopping
+after a successful lift would have ended the trial before delivery. We propose that the core check
+for evidence of task completion before accepting a stop request.
+Table 1 |We propose dividing control according to timescale and reversibility.
+Timescale Reversible Costly to reverse
+Fast
+Within a
+control loop
+Coresaves observations.
+The program can reuse views that
+the core left out of a model call.
+Coregrants exclusive control.
+One program at a time can adjust
+the grasp as </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Robo-Pi lets themodeldelegate control to a Pythonprogram. We extend the Pi coding har-
+ness [5] with a persistent Python read-eval-print loop (REPL). Thecoreruns the program,
+preserves its state, and manages access to the robot. The program callstoolsto read sensors, per-
+form calculations, and issue commands.Skillsare instructions that help the model decide
+what to check and how to respond.
+We use two feedback loops on different timescales (Figure 3a, Section 2.2). In the outer loop,
+the model calls python(code) to run a block of code (acell) and receives text and selected images.
+In the inner loop, the program can adjust commands several times per cell using robot feedback.
+(a) Two feedback loops
+Model
+Robo-Pi
+Python REPL
+Robot tools
+Action receipts
+Saved views
+Skill index
+Python code
+One model turn
+Text and images
+RobotAction
+Receipt
+×n
+per cell
+Real-time controller
+(b) State across </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To correct a motion, the program needs to know how far the robot moved. We pair each
+motion command with anaction receipt. The core records the request ID, execution status,
+and any feedback or observations the robot returns. For asynchronous commands, the first
+receipt may confirm only that a command was scheduled. The program can then poll the
+robot&#x27;s state to track execution.
+For example, if the gripper stops short, the program can compare its measured position with
+the target. It can call submit_actions, one of six core tools, to send a revised sequence of control
+steps in the same cell. Even if the gripper reaches its target, the object may stay in place. In the
+jar trial (Section 2.1), the program checked the lid&#x27;s height to see whether it rose with the gripper.
+In a dynamic environment, a robot may need to act after a cell returns and before the next
+model reply (e.g., to tighten </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Some checks span several model calls. For example, one cell can record an object&#x27;s position
+before a motion and a later cell can measure its displacement. We run all cells for a task
+in one Python REPL so the program can reuse the code and the earlier measurement. The
+core manages this workspace much as an operating system manages a process, preserving
+variables and functions across cells (Table 2).
+The camera pose can change while the model selects a pixel. A wrist camera, for instance,
+moves with the arm. We therefore save the color image, depth map, and camera calibration
+together under one view ID. The program can send the model just the color image. A later cell
+can pass the pixel coordinates and view ID to pixel_to_world (Figure 3b). The tool uses the
+depth and calibration at capture time to recover the point&#x27;s original 3D position.
+To save input tokens (Section 2.1), we limit how </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>many images each model request includes.
+The program can still use saved views that fall outside this image window.It can display
+a view again or return just a measurement. In the jar trial, the program used saved views to
+measure lid height at three fixed pixels before and after each lift. The model could compare the
+height changes with the commanded 20 mm lift without requesting the images again. Figure 2
+reports the mean across the three pixels.
+Table 2 |Like an operating system (OS), Robo-Pi manages state and access to the robot.
+OS abstraction Counterpart in Robo-Pi
+User program Python cells written by the model
+Process Persistent Python REPL with shared state across cells
+Scheduling Optional realtime controller operating between model turns
+System call Six core operationsfor sensing and control
+Device driver Robot-specific command interface
+System service 16 optional toolsfor </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We let the model choose what to verify because each decision can require different evidence. In
+the jar trial, for example, the model used the change in lid height to decide whether to carry the
+jar. To verify delivery, it would also need to check that the jar reached the target with its lid closed.
+Choosing a check.The tools available for a given check depend on the robot.We separate
+the check a skill recommends from the code that performs it.Robo-Pi indexes 35 built-in
+skills in eight groups and loads their instructions on demand. When skills are enabled, the
+model must select and read one before its first robot action. We use each robot&#x27;s specification
+to determine which optional tools the program can call (Table 3). 1
+The verify-the-lift skill, for example, recommends comparing how far the object and
+the gripper rise. The program can call pixel_to_world to measure the height of a </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 3 |Robo-Pi provides six core operations on every robot and up to 16 optional operations. SAM3 is
+an optional segmentation model. IK and FK stand for inverse and forward kinematics. The spatial group
+also enables the REPL helper relate, and the action group enables submit_named.
+Group Operations Availability
+Core (6) robot_spec observe_rgbd
+read_proprioception save_observation
+submit_actions watch
+All robots
+Spatial (7)pixel_to_world depth_to_pointcloud
+stereo_triangulate transform_pose
+fit_geometry ground_object
+ground_feature
+Triangulation needs a calibrated
+camera pair; grounding uses
+SAM3 masks when enabled
+Action (6)move_end_effector execute_joint_trajectory
+generate_pose_path gripper_control
+preview_action return_to_pose
+End-effector motion needs end-effector
+pose actions; trajectories and gripper
+control need joint-position actions
+Kinematics (2)solve_ik forward_kinematics </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Robo-Pi lets a program correct a motion without waiting for another model reply (Section 3).
+We therefore track model calls and robot interactions separately. We first compare eight models
+in Robo-Pi (Section 4.1). To compare harnesses, we hold the model and task fixed. We study cost
+and elapsed time with Sol (Section 4.2) and robot interaction with Astra (Section 4.3). Finally,
+we vary Robo-Pi&#x27;s tools and skills (Section 4.4) and the reasoning effort per reply (Section 4.5).
+Our main evaluation covers 180 Embodied First Exam (EFE) tasks [6]. The suite includes 54
+tasks from RoboDojo [10], 51 from RoboCasa365 [11], 55 from HumanCLAW [12], and 20 from
+HumanoidBench [13]. On the 169 Standard tasks, the simulator advances only when the agent
+calls it. On the 11 Realtime tasks, it keeps running while the model reasons. The EFE verifier
+scores each trial, and trials that reach the one-hour </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>In Robo-Pi, models with similar call counts differed in both task success and elapsed time. Of
+the eight models we tested, GPT-6.3 Astra (hereafter Astra) solved the most tasks and had
+the shortest mean trial time (Table 4). Astra averaged 65.3 calls per trial, compared with 62.5
+for Gemini 4 Argon and 62.4 for Claude Opus 5.5.
+On each task, all eight models had access to the same tools and skills. We used Pi&#x27;s default
+system prompt and a persistent Python workspace, with no learned control policies. We disabled
+SAM3 to test the models without external segmentation. We evaluated SAM3 separately with
+Sol and Gemini (Appendix D).Reasoning effortcontrols how much computation we request per
+reply. We estimate API cost from request logs and provider rates (Appendix A).
+Table 4 |GPT-6.3 Astra led all four benchmarks and solved 68.3% of the 180 tasks in Robo-Pi. We used
+high reasoning effort </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>for Qwen and medium effort for the other models. Trial averages include failures. The
+mean API cost for Claude Opus 5.5 covers the 179 trials with complete logs.
+Success rate (%) Mean per trial
+Model RoboDojo RoboCasa365 HumanCLAW HumanoidBench Overall Req. Delay (min) USD
+GPT-6.3 Astra88.9 90.2 40.0 35.0 68.365.3 13.22.46
+GPT-6 Astra 29.6 66.7 32.7 15.0 39.4 54.1 19.1 3.41
+GPT-6.1 Sol 27.8 62.7 34.5 15.0 38.3 52.9 19.7 0.51
+GPT-6.1 Terra 31.5 47.1 36.4 10.0 35.0 71.9 20.5 0.35
+Claude Opus 5.5 25.9 56.9 12.7 10.0 28.9 62.4 24.4 1.89
+Claude Sonnet 5.5 1.9 23.5 1.8 10.0 8.9 54.1 17.2 0.70
+Gemini 4 Argon 55.6 51.0 34.5 10.0 42.8 62.5 32.8 4.33
+Qwen4-35B-A3B 3.7 11.8 7.3 10.0 7.8 114.5 23.4 0.11
+An agent can make fewer model calls and still spend more time waiting for replies.
+Including retries, Robo-Pi waited an average of 25.5 seconds per call for Gemini and 7.0 seconds
+for Astra. </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>A program can save input tokens by returning a measurement in place of an image (Section 3.2).
+Over a trial, the total also depends on how often the harness calls the model. We paired GPT-6.1
+Sol&#x27;s trials in Robo-Pi with its public Codex trials across 32 EFE suites. For tokens and cost,
+we used high effort on the Standard core set, which grew from 456 to 481 tasks. Time limits
+matched across harnesses and ranged from 30 minutes to four hours. For elapsed time, we
+used medium effort and a one-hour limit on 79 tasks from the 180-task suite. These included
+19 RoboDojo tasks and 20 from each other benchmark.
+Finding 1 | Input tokens and elapsed time
+Robo-Pi used fewer input tokens on most tasks. Most time savings came from a few
+failures.
+• At high effort, Sol used fewer input tokens in Robo-Pi than in Codex on396 of 481 tasks.
+• On 79 tasks at medium effort, Robo-Pi reduced Sol&#x27;s mean </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>elapsed time by 17.0% relative
+to Codex. Fifteen failed HumanoidBench trials accounted for91.2%of the time saved.
+Sol used 48.8% fewer input tokens per trial in Robo-Pi while solving 160 of the 481 core
+tasks, compared with 163 in Codex.2 At the same API rates, estimated cost was 35.1% lower in
+Robo-Pi on the 480 tasks with complete logs in both harnesses. To see where the token savings
+arose, we paired model calls in order on each of these 480 tasks until one run ended. The
+unpaired calls used 5.14 billion input tokens in Codex and 0.75 billion in Robo-Pi, accounting
+for 90.4% of the net input token savings (Appendix C).
+A failed run can use fewer tokens simply by stopping early, so we also compared successful
+runs. On the 109 core tasks Sol solved in both harnesses (shared successes), it used 42.5% fewer
+input tokens in Robo-Pi (Figure 5). On the ManiGuard jar task at high effort </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>One model reply can lead to severalaction submissions, each sending a sequence of control steps.
+We also counted separateobservation requestsfor fresh sensor data. This count excludes feedback
+returned with an action (Section 3.1) and views the program reads from memory (Section 3.2).
+We ran Astra, which led all four benchmarks, at medium effort on all 180 tasks in Robo-Pi
+and two Codex configurations. One used the default image policy (native Codex). In the other,
+we limited Codex to 20 images per request, matching Robo-Pi&#x27;s limit for Astra.
+Finding 2 | Robot interaction
+A robot harness can support more physical interactions with fewer model calls.
+• Astra solved 35 RoboDojo tasks in all three settings. On those tasks, it made7.4% fewer
+model callsin Robo-Pi than in native Codex. It submitted40.1% more action sequences.
+• Across all 180 tasks, Astra averaged slightlymorecalls in </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>tokens.
+Harness Success (%) Requests Delay (min) Input (M) Output (k) Cache (%) Cost ($)
+Codex (native) 66.7 64.2 11.9 3.87 9.2 98.6 2.33
+Codex (20 images) 64.4 62.8 11.7 3.08 8.3 97.8 2.08
+Robo-Pi68.3 65.313.2 2.439.5 94.0 2.46
+To measure routine interface work (Section 2.1), we counted the tool calls Astra needed to
+view its first camera images. One model reply can request several tool calls. On 50 RoboDojo
+tasks with identical starts in all three settings, the median was two in Robo-Pi and ten in Codex.
+Robo-Pi let Astra display images directly in the Python workspace. In Codex, Astra wrote
+images to disk and found that the OpenCV library was missing.
+On the 35 RoboDojo tasks Astra solved in all three settings, its savings in model calls
+came entirely before the first action.Compared with native Codex, Astra made 158 fewer
+calls in Robo-Pi before acting and 69 more afterward, for a </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We removed one optional tool group at a time and tested Gemini and Sol on 54 RoboDojo tasks
+at medium effort (Table 3). We matched each run to a trial in the full harness with the same
+model, task, seed, mode, and time limit. 3 We first removed the spatial helpers (Section 3.3)
+but kept depth maps and camera calibration. The models could still write their own code
+to locate objects in 3D, as Astra did in Codex.
+Finding 3 | Robot tools
+The value of a robot tool depends on how well the model can replace it.
+• Without spatial helpers, Gemini solved12 fewerRoboDojo tasks and Sol solvedfour
+fewer.
+• On the 18 tasks it solved in both settings, Sol made12.2% more model callsand used
+16.3% more input tokenswithout spatial helpers.
+Without spatial helpers, both models wrote code to map pixels to 3D points on all 54 tasks.
+Gemini often failed before submitting a single action. On the 50 tasks </blockquote></details></li><li><strong>Contribution clarity — pages 10–11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>with matching initial
+states, Gemini took no action in 22 trials without helpers and four with them. Sol acted on all 50
+tasks with and without helpers (Figure 8). On shared successes, removing the helpers increased
+model calls and input tokens for Sol (18 tasks) and decreased both for Gemini (13 tasks).
+3In both settings, Robo-Pi sends requests to Sol through the Codex gateway. With all tools, Sol solved 26 tasks
+through this gateway and 15 through Azure in Table 4 (Appendix D).
+10
+Full harness Without spatial helpers
+Tasks solved No action submitted
+Sol 2622 00
+Gemini 3018 4 22
+Model calls Input tokens (millions)
+Sol 616691 16.9719.73
+Gemini 693619 35.3330.54
+Figure 8 |On 50 matched RoboDojo starts, Gemini took no action in 22 trials without spatial helpers and
+four with them. Sol acted on all 50 with and without helpers. We count successes on 54 tasks at medium
+effort. Calls and </blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We restored Robo-Pi&#x27;s default tools and skills and varied the reasoning effort per reply. A higher
+success rate could reflect more accurate motions or fewer trials cut short by a failed request.
+For Sol, we measured how closely the robot followed the program&#x27;s commands. For Gemini,
+we counted trials that ended when a model request failed.
+We tested Gemini and Sol at low, medium, and high effort on all 180 tasks under the same
+one-hour limit. We also tested Sol at xhigh and max (Figure 10). 4
+Finding 4 | Reasoning effort
+Solving more tasks at higher reasoning effort does not by itself demonstrate better robot
+control.
+• Sol.On 44 RoboDojo tasks with matching starts and motion logs, at least one arm missed
+a target by over 1 cm in 34.5% of submissions at medium effort and 19.7% at xhigh.
+• Gemini.Model request failures ended 27 trials at medium effort and nine at high effort.
+GPT-6.1 Sol </blockquote></details></li><li><strong>Contribution clarity — pages 12–13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>with errors above 1 cm fell on 38 of these, including 16 of
+the 17 Sol failed at both levels (Figure 11).
+4To use the same gateway at each effort level on RoboCasa365, we replace Sol&#x27;s November run (32 successes) with
+its December run (35). This raises Sol&#x27;s medium-effort baseline from 69 successes in Table 4 to 72.
+12
+0.1 0.2 0.5 1 2 5 10
+Threshold (cm)
+0%
+20%
+40%
+60%
+80%Above threshold
+34.5%
+19.7%
+End-effector position error
+medium
+xhigh
+Tasks ordered by change
+−75
+−50
+−25
+0
+25
+Percentage points
+Change above 1 cm
+Solved only at xhigh
+Other tasks
+Figure 11 |From medium to xhigh effort, Sol&#x27;s rate of errors above 1 cm fell on 38 of 44 RoboDojo tasks. We
+use the largest position error across both arms and all waypoints in each submission. The left panel pools 1,849
+medium and 1,790 xhigh submissions. The right shows changes per task (xhigh minus medium).
+Gemini&#x27;s gains coincided with </blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Interfaces and delegation.Our comparisons across harnesses build on evidence that a coding
+agent&#x27;s interface affects which software tasks it solves [14, 15]. For robot control, we hold the
+model and task fixed across Robo-Pi, Pi [ 5], Codex [16], and Claude Code [ 17].
+Robot programs can combine sensing and control [ 2, 18, 19]. HexaShell [ 20] provides
+a common robot API, and MAESTRO [ 21] packages procedures as tools. CaP-X [ 22] and
+RUIBench [23] study how the available commands affect success. We remove tools to measure
+how well a model can replace them in Python and at what cost.
+Models can delegate subtasks to learned policies [24, 25]. X-Harness [26] and PLAMI [27]
+study when to intervene as a policy controls the robot. We use fixed EFE tasks [ 6] to study
+what a model can delegate to its own code.
+Feedback and interaction cost.Agents can return feedback to a planner, check a </blockquote></details></li><li><strong>Contribution clarity — page 17</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>scoring.The public EFE client serves fixed task instances. The agent
+receives the task instruction, images from calibrated cameras, and proprioceptive measurements.
+It has no access to privileged simulator state such as object poses. The agent issues commands
+through the robot&#x27;s native control interface. The robot holds its last targets between commands.
+The simulator records the episode and applies the benchmark&#x27;s success check during the run. A
+separate verifier reads the verdict without network access and assigns the official score.
+Requests and delay.Each of the 1,440 model–task pairs in Table 4 contributes one scored trial
+with a recorded trajectory. We count each logical model request once and report provider
+retries separately. We measure delay from the start of the run to its end, including time spent
+waiting for model responses and executing code.
+Model access.We called Gemini </blockquote></details></li><li><strong>Contribution clarity — page 21</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Core Set Coverage and Scoring
+Task coverage.The EFE Standard core set grew from 456 tasks [ 6] to 481 across 32 suites. Both
+harnesses ran all 481 tasks with time limits of 30 minutes to four hours.
+Sensitivity to run selection.The designated Robo-Pi run covers 307 tasks and the earlier AWS
+run covers 475. The two runs share 301 tasks with the same agent version, task digest, seed,
+and time limit. We use the designated run whenever available. On its 307 tasks, Robo-Pi
+solved 114 and Codex 107. On the 174 drawn from AWS, the counts were 46 and 56. The
+two Robo-Pi runs disagreed on 55 of their 301 shared tasks. Giving AWS priority would
+reduce Robo-Pi&#x27;s total from 160 to 153.
+Resource accounting.We match Codex verdicts to usage records by task and run identifier.
+For 480 tasks, the per-request counts of input, cached input, and output tokens sum to the
+published totals. We use these three </blockquote></details></li><li><strong>Contribution clarity — pages 21–22</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>20 mm lift. The mean height
+changed by less than 0.1 mm with the fingers on the lid rim. With the fingers around a cor-
+ner of the jar body, it rose by 19.9 mm. We estimate an API cost of $0.48 for the Robo-Pi
+trial and $1.06 for the Codex trial.
+21
+Table 9 |GPT-6.1 Sol at high reasoning effort on all 481 EFE Standard core tasks. Token counts and API
+cost are means per trial. Cache hit rate is weighted by input tokens. Cost uses the same 480 tasks and
+per-request price schedule for both harnesses (Appendix C).
+Harness Success (%) Input (M) Output (k) Cache hit (%) Cost ($)
+Robo-Pi 33.3 10.6271.6 97.5 2.55
+Codex (EFE) 33.9 20.7489.2 99.1 3.93
+Robo-Pi test lifts Final views
+Lid rim Jar bodyRobo-Pi Codex
+Figure 16 |For a 20 mm lift in ManiGuard, the mean height change at three points on the lid was 0.0 mm
+with a rim grasp and 19.9 mm with a body grasp. Both harnesses delivered the closed </blockquote></details></li><li><strong>Contribution clarity — page 23</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(C).
+Suite Tasks Both R C Suite Tasks Both R C
+AM-Bench 2 2 0 0 MolmoSpaces 2 1 0 1
+BEHAVIOR-1K 71 6 6 7 MuJoCo Playground 7 3 0 0
+BiGym 2.0 10 0 3 0 MyoSuite 13 2 2 1
+DexHandExam 23 9 4 0RoboDynamicExam 10 0 0 4
+DexJoCo 2 0 1 0 RoboARC 58 10 3 4
+DexToolBench 20 1 2 0 RoboCasa 2 2 0 0
+Olympics (Fun) 56 16 4 4 RoboCasa-GR1 1 0 0 0
+Olympics (Match) 13 4 2 2 RoboCasa365 5 0 1 1
+Embodied Safety Exam 50 21 9 8 RoboDojo 37 9 4 7
+EmbodiedSWE 12 2 1 3 RoboEngineer 15 2 0 1
+HumanoidBench 8 0 0 0 RoboLab 6 1 0 1
+iSpatialGym 8 4 2 1 RoboPaint 22 2 4 4
+KinDER 4 0 0 1 RoboTwin 2.0 3 1 1 1
+LIBERO-MAX 2 2 0 0 RoboWits 6 2 1 1
+ManiGuard 7 3 1 2 VLABench 2 1 0 0
+MetaWorld+ 2 2 0 0 YAMLab 2 1 0 0</blockquote></details></li><li><strong>Contribution clarity — page 23</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We tested eight design choices with Sol and Gemini. For Qwen, we removed spatial and action
+helpers separately. Net changes are gains minus losses (Figure 18).
+Table 12 |Tool ablations on 180 tasks per row. Qwen ran at high effort. Parentheses show changes in
+tasks solved. Sol&#x27;s three tool removals share the full control. With SAM3, Sol had matched controls for
+129 GPU tasks, so we omit changes for RoboCasa365 and overall.
+Success rate (%) Mean per trial
+Model Variant RoboDojo RoboCasa365 HumanCLAW HumanoidBench Overall Req. Min USD
+GPT-6.1
+Sol
+Full harness 48.1 68.6 30.9 20.0 45.6 58.9 23.8 0.64
+No spatial 40.7(−4)60.8 (−4) 36.4 (+3) 20.0 (0) 42.8 (−5) 57.4 23.8 0.60
+No action 48.1(0)62.7 (−3) 34.5 (+2) 10.0 (−2) 43.9 (−3) 57.7 23.9 0.61
+No optional 44.4 (−2) 62.7 (−3) 40.0 (+5) 25.0 (+1) 46.1 (+1) 58.5 24.0 0.61
++SAM3 24.1 (−2) 56.9 36.4 (+2) 15.0 (−1) 36.1 50.4 20.8 0.50
+Gemini </blockquote></details></li><li><strong>Contribution clarity — page 27</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>solved seven (exact McNemar p= 0.63). On the four tasks with different
+initial state hashes, both harnesses solved the same three and failed on the fourth. On the 113
+shared successes, Robo-Pi averaged 1.06 million input tokens per trial and Codex 1.32 million, a
+difference of 19.4%. Robo-Pi used fewer input tokens on 150 of the 180 tasks and averaged fewer
+on each benchmark. The 20 HumanoidBench tasks accounted for 83.1% of the total difference. On
+the other 160 tasks, Robo-Pi averaged 0.96 million input tokens per trial and Codex 1.24 million.
+Images per request.We counted images each time they appeared in a completed request,
+including views from earlier turns. With its native policy, Codex sent more than 20 images in at
+least one request on 135 tasks, with a peak of 392. In the second Codex run, the gateway applied
+Robo-Pi&#x27;s 20-image limit to each request. The limit removed images </blockquote></details></li><li><strong>Contribution clarity — page 28</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>p= 0.049 before correction and p= 0.44 after Holm correction over
+the nine model–harness comparisons.
+We selected 19 tasks from RoboDojo and 20 from each of the other three benchmarks in the
+full suite. At medium effort, the four harnesses ran all 79 tasks with each of the three models,
+giving 948 scored trials. We also ran Sol and Gemini at low and high effort.
+In Codex, Claude Code, and Pi, the agent used shell and file tools to write and run Python
+code against the public EFE client. We matched trials by model and requested reasoning effort.
+The same requested effort can map to different provider settings across harnesses.
+Table 19 includes all 79 outcomes for Opus. Its input, output, cache and cost averages
+use the 78 tasks with complete logs.
+Table 19 |Four harnesses on the same 79 EFE tasks at medium reasoning effort. Each row contains
+one trial per task. Requests, delay, tokens </blockquote></details></li><li><strong>Contribution clarity — pages 28–29</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>and API cost are means per trial. Cache is the share of
+input tokens read from cache.
+Model Harness Solved Requests Delay (min) Input (M) Output (k) Cache (%) Cost ($)
+Gemini 4 Argon Robo-Pi 24 76.8 37.8 4.3462.8 43.0 5.76
+Codex 22 94.5 39.6 8.65 76.1 86.7 3.82
+Claude Code 20 70.2 34.2 6.65 69.7 81.5 3.70
+Pi 19 74.4 40.3 5.46 56.8 85.6 2.60
+GPT-6.1 Sol Robo-Pi 26 65.8 23.9 2.7816.3 94.9 0.75
+Codex 26 126.3 28.8 10.10 51.2 90.9 3.73
+Claude Code 20 194.7 28.6 17.61 46.3 96.0 3.98
+Pi 18 137.8 30.1 7.05 25.8 92.4 2.25
+Claude Opus 5.5 Robo-Pi 15 66.6 27.4 2.5354.5 95.6 2.12
+Codex 24 85.9 22.4 4.83 66.2 98.7 2.59
+Claude Code 22 57.4 14.7 4.03 34.9 98.2 1.85
+Pi 18 86.2 26.4 3.89 74.2 97.9 2.66
+28
+Table 20 |Robo-Pi (R) paired with each general-purpose harness (G) at medium effort. The first three
+columns count task outcomes. Input is the mean on tasks both solved, in millions. The last two </blockquote></details></li><li><strong>Contribution clarity — page 35</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>This section connects the four demands in Section 2 to the reported measurements and
+states what each comparison can establish. The examples motivate the framework; they
+are not additional trials.</blockquote></details></li><li><strong>Contribution clarity — pages 35–36</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The full suite contains 169 Standard and 11 Realtime instances per model. Ten HumanoidBench
+tasks occur in both modes. Across eight models, 67 of the 80 matched outcomes failed in both
+35
+modes, ten succeeded in both, and three changed from success in Standard to failure in Realtime.
+This small matched set does not establish a general advantage for asynchronous execution. In
+Gemini&#x27;s 180-trial full-suite control, only three trials called the built-in run_episode; Realtime
+agents often launched their own trajectory scripts instead (Appendix E). Built-in controller
+usage alone therefore does not count all programmatic control loops.</blockquote></details></li><li><strong>Contribution clarity — page 36</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>On the EmbodiedSWE block tower, Sol dislodged two blocks as the hand withdrew. It ran
+its measurement functions on a fresh RGB-D view and rebuilt the tower without a reset. On
+the DexHandExam ring binder, Sol returned to an earlier state by replaying recorded joint
+targets after a simulator reset. It could then revise the closing motion while leaving both
+pages on the rings. The cases illustrate two ways to recover from a failed motion. We did
+not vary reversibility as an experimental factor.</blockquote></details></li><li><strong>Contribution clarity — page 36</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Appendix F pools Gemini comparisons with three general-purpose harnesses over three effort
+levels. Among 132 discordant pairs, Robo-Pi won 77 and lost 55; response truncation ended 19
+of those 55 losses. These are pooled pair counts, not losses against Codex alone. Claude Code
+ended 20 of its 237 Gemini trials before any robot action. The couch instance 124 comparison
+separately shows why reaching a target and completing the requested interaction require
+different checks. These observations establish failure modes; they do not measure the benefit
+of a repaired stopping or resumption policy.</blockquote></details></li><li><strong>Contribution clarity — page 36</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The Astra comparison with a shared 20-image cap controls the maximum image count, not
+every aspect of context construction. Appendix F estimates repeated instruction and tool
+overhead by subtracting the task text from the first request and multiplying by the number of
+completed requests. The estimate assumes that this context remains fixed; exact per-request
+decomposition would be required to measure changing prefixes. The systems also differ in
+cached and uncached input. Input-token reductions therefore cannot be treated as direct
+measurements of inference compute or monetary savings.
+Gemini reused earlier variables in 90% of cells and called earlier functions in 125 of 180
+trials (Table 18). These counts establish use of the persistent workspace, but a matched stateless
+variant is needed to isolate its effect. Similarly, general-skills removal changes the available
+index, retrieval </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +549,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>
@@ -98,7 +565,7 @@
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Provenance</p>
-            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-12-23</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-24 05:47:27</li><li>Last seen by Paper Scout: 2026-12-26 05:40:48</li></ul>
+            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-12-23</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-24 05:47:27</li><li>Last seen by Paper Scout: 2026-12-27 05:39:46</li></ul>
             <ul><li>arXiv: 2612.38661</li><li>arXiv IDs: 2612.38661</li></ul>
           </section>
           <section class="detail-panel">

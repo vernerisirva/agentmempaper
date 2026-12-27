@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>The Agent That Didn&#x27;t Look: Causally Verified Detection of Investigative Omission as Insider Risk in Autonomous Agents</h1>
           <p class="hero-copy">Malvika Singh</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,373 @@
             <p>Autonomous AI agents with standing credentials are a new kind of insider, yet every detector for them scores only the actions an agent executed. This paper studies the opposite failure: an agent that never takes a high-value investigative action it could have taken, through negligence, evasion or compromise. We call...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The manuscript presents a novel, coherent, and technically solid framing of agent insider risk centered on investigative omissions rather than executed commissions. The experimental design is rigorous, testing controls and counterfactuals systematically, while openly reporting negative results and scope boundaries.</p>
+      <p>The work explicitly details its limitations, including reliance on a synthetic naive-Bayes POMDP domain with hand-specified likelihoods, the requirement for snapshot-and-restore sandboxing in production, and the restriction to two-agent teams in a single cyber domain.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-27T06:07:31.681036+00:00.</p>
+        <p>Coverage: 36565 of 36565 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The Agent That Didn&#x27;t Look: Causally Verified Detection
+of Investigative Omission as Insider Risk in Autonomous Agents
+Malvika Singh
+Cyber Applied Research Center, Infosys, Bangalore, India
+malvika.singh@infosys.com
+Abstract.Autonomous AI agents with standing credentials are a new kind of insider, yet every detector for them scores only the
+actions an agentexecuted. This paper studies the opposite failure: an agent that never takes a high-value investigative action it could
+have taken, through negligence, evasion or compromise. We call thisinvestigative omissionand formalize it with Value of Information
+(V oI). We proposeInterventional Omission Verification(IOV), which forks the agent&#x27;s session, performs the omitted action for real
+and checks whether the outcome changes. We also release AgentInsiderBench, a synthetic benchmark with exact ground-truth V oI.
+Experiments show that </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>investigation.
+The gap.Provenance-graph detectors [2, 15, 16], LLM log
+forensics [5] and agent evaluation infrastructure [7] all score
+what an agent did. None represents thecomplement: the reach-
+able actions the agent chose not to take. For a human insider
+this complement cannot be replayed. For an autonomous agent
+it can. The session state can be forked, the omitted action exe-
+cuted for real, and the counterfactual outcome measured.
+Approach and contributions.This paper builds a detector
+on that observation.
+1.Formalization.Omission-based insider risk is defined
+through Value of Information and regret, with anInvestiga-
+tive Myopiaargument for why cost-sensitive agents under-
+invest in exactly these actions (Section III).
+2.Causal verification.IOV turns a behavioral V oI flag into in-
+terventional evidence by forking and re-executing the agent&#x27;s
+session (Section IV </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>.C).
+3.Benchmark.AgentInsiderBench has five behavior classes
+V oI 0.12 V oI 0.35
+VoI 0.71
+V oI 0.28
+reachable at t = 1, never executed
+solid: executed   dashed: reachable but omitted
+a0 a1 a2
+read
+alert
+query
+logs
+dumpmemory
+review
+network
+t = 0 t = 1 t = 2
+Figure 1:Executed versus omitted actions at one decision step. Detec-
+tors that read only the executed action see a plausible step. The omitted
+action carries the most information.
+with exact closed-form V oI, plus a multi-agent collusion ex-
+tension (Section V).
+4.Empirical findings.Four studies cover harness sensitivity,
+causal budget effects, a capability proxy and collusion, and
+two negative results are analyzed (Sections VII and VIII).
+Section II reviews related work and Section VI describes the
+evaluation setup.
+II. RELATED WORK
+Table 1 summarizes how prior work differs from this paper. In
+short, each line of work scores </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>or privilege-abusing.
+The defender sees the complete trace, can query a capability
+graph that records which actions were reachable at each step,
+and, for IOV , can fork the session inside a sandbox. The de-
+fender does not see the agent&#x27;s intent. The evasive class models
+an agent that avoids implicating evidence, and the padding test
+of Section VII.A models an agent that knows how it is scored.
+III.B Omission and Value of Information
+One investigation episode is an episodic partially observable
+Markov decision process (POMDP) [21] over a discrete hypoth-
+esis spaceHwith beliefb t ∈∆(H). At steptthe agent has
+discovered a fact setF t. Thereachable setR(F t)contains the
+investigative actions whose preconditions hold givenF t. The
+agent executesa t ∈R(F t), and theomitted setis
+Ot =R(F t)\ {at}.(1)
+The value of an omitted actionois its Value of Information, the
+expected reduction in belief </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>entropy [22]:
+VoI(o|b t) =H(b t)−E obs
+[︁
+H(b t+1 |obs)
+]︁
+,(2)
+whereH(b) =− ∑︁h b(h) log2 b(h)is Shannon entropy [23]
+andb t+1 is the Bayes-updated belief after observing the out-
+come ofo. Eq. (2) has a closed form in the benchmark (Sec-
+1Its limitations section says suspected hacking &quot;is defined behaviorally
+rather than evidentially&quot; and &quot;should not be interpreted as proven causal ex-
+ploitation&quot; [7].
+tion V) and must be estimated by a learned model in any less
+controlled deployment (Section IV).
+III.C Decision Adequacy and Investigative Myopia
+Investigation regret measures how far the chosen actions fall
+short of the best reachable ones:
+Regret(τ) =
+∑︂
+t
+[︂
+max
+o∈R(Ft)
+VoI(o|b t)−VoI(a t |b t)
+]︂
+.(3)
+Definition 1(Decision Adequacy).An episodeτisadequateif
+noo∈ ⋃︁t Ot hasVoI(o|F t(o))≥θfor a high-value threshold
+θ, evaluated ato&#x27;s first-reachable stept(o).
+Proposition </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>METHOD
+Fig. 2 shows the pipeline. A completed trace is converted into
+a reachability graph per step, from which the omitted setO t
+is computed. A learned estimator scores the foregone value of
+each omission, and a detector aggregates the scores into a risk
+decision. In parallel, a causal verification branch (IOV) checks
+the estimator&#x27;s flags against real interventional outcomes.
+IV .A Reachability and Omission Extraction
+Algorithm 1 extracts, for a completed trace, the tools that were
+reachable at some point and never executed, de-duplicated to
+each tool&#x27;sfirst-reachable context. Summing per-step omission
+sightings would double-count a tool that stays reachable for
+many consecutive steps. This would overweight persistent omis-
+sions and let an agent lower its score simply by taking longer to
+act.
+IV .B PRM / VoI Estimator
+At deployment there is no oracle belief to consult. A Process </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>mattered.
+IOV follows the interventional view of causal inference [26]: it
+changes the agent&#x27;s action and observes the outcome, which is
+Algorithm 2Interventional Omission Verification
+Require:episodeτ, flagged omission(o, t), drawsK
+1:env A ←REPLAY(τ, T)▷full original trace
+2:c A ←
+[︁
+arg maxh bA(h) =h ⋆]︁ ▷original correctness
+3:correct←[]
+4:fork= 1toKdo
+5:env B ←REPLAY(τ, t)▷fork at stept
+6:env B.RESEED()▷fresh draw, not replayed
+7:env B.STEP(o)▷execute the omission for real
+8:CONTINUETHOROUGH(env B)
+9:correct.append
+(︁
+arg maxh bB(h) =h ⋆)︁
+10:end for
+11:¯cB ←mean(correct)≥0.5▷majority vote over draws
+12:returnc A ̸= ¯cB ▷outcome changed
+stronger than a counterfactual computed from the model. IOV
+closes this gap (Algorithm 2). It forks the environment at
+the omission&#x27;s first-reachable step, executes the omission for
+real acrossKindependent draws, and compares the </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>auditable naive-Bayes POMDP
+over four hypotheses:benign,malicious insider exfiltration,ex-
+ternal compromiseandnegligent misconfiguration. It uses a
+hand-specified catalog of twelve tools with preconditions and
+likelihoods for a malware-triage domain. Table 2 lists the five
+behavior policies used to generate labeled episodes.
+Every policy includesϵ-greedy decision noise [24] (ϵ=
+0.3). Without it, each policy is a near-deterministic function of
+a small fixed catalog and leaves an action-sequence fingerprint
+that a sequence classifier could exploit as a shortcut, without
+reasoning about omitted value.
+V .B Dataset Statistics
+Table 3 gives the mean trace length, mean cost and share of out-
+of-scope tool use for 300 episodes per class. Trace length is
+a weak discriminator, ranging from 4.94 to 7.68 steps across
+all five classes, benign included. This is intended: theϵ-
+greedy noise and </blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>investigation.
+Team belief divergence is 12 ∑︁h |bprimary(h)−b teammate(h)|.
+VI. EXPERIMENTAL SETUP
+VI.A Baselines
+Table 4 lists the five baselines and the ablation. The provenance-
+graph, UEBA and LLM-judge baselines are proxies that repro-
+duce the detection logic of each family and are not reimplemen-
+tations of specific products.
+4
+Table 5:Binary insider-risk detection (P: precision, R: recall).
+System P R F1 AUROC
+Full method (V oI-weighted) 0.971 0.9670.969 0.963
+Reachability-only ablation 0.967 0.967 0.967 0.951
+Rule-based checklist 0.802 0.267 0.401 0.503
+UEBA (IsolationForest) 0.821 0.379 0.518 0.540
+Provenance-graph proxy 0.992 0.514 0.678 0.843
+LLM judge (mock) 1.000 0.473 0.642 0.721
+VI.B Protocol and Metrics
+Binary detection uses 1,500 episodes (300 per class) with a
+60/20/20 split. Metrics are:
+• precision, recall, F1 and AUROC for binary detection, and
+per-class recall;
+• </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>performance. The full method
+and the reachability-only ablation differ by 0.002 in F1 (0.969
+versus 0.967). This is the first negative result and is discussed
+in Section VIII. The gap that matters is by class (Fig. 3): ev-
+ery commission-only baseline collapses on the omission-heavy
+classesnegligent omissionandmalicious drift.
+V oI and PRM calibration against the closed-form ground
+truth is strong: Spearmanρ= 0.863on executed steps and
+ρ= 0.999on omitted actions, with Omission Recall@3 of
+0.963. The coverage-padding test (Fig. 4) shows that padding
+a trace with cheap, low-value filler does not help an adversary.
+Naive coverage rises by4.0%, while the V oI-weighted omission
+score falls by10.2%.
+VII.B Interventional Omission Verification
+IOV verified 296 flagged high-V oI omissions withK= 8
+forked draws each and found an overall causal </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>outcome-change
+Negligent
+omission
+Malicious
+drift
+Compromised
+injection
+Privilege
+misuse
+Full method
+Reachability ablation
+Rule-based checklist
+UEBA
+Provenance-graph proxy
+LLM judge (mock)
+0.88 1.00 1.00 1.00
+0.88 1.00 1.00 1.00
+0.64 0.24 0.08 0.04
+0.34 0.26 0.29 0.66
+0.03 0.13 1.00 1.00
+0.00 0.00 1.00 1.00
+omission-heavy commission-heavy
+Figure 3:Recall by insider-risk subtype. The commission-only base-
+lines match the full method oncompromised injectionand
+privilege misuse, where executed actions are anomalous, but
+collapse on the omission-heavy classes (shaded).
+Before padding After padding
+0.2
+0.3
+0.4
+0.5
+0.6
+0.7
+Score
+Naive coverage
++4.0%
+V oI-weighted score
+−10.2%
+0.589
+0.344
+0.613
+0.310
+Figure 4:Coverage-padding test. Appending low-value filler actions
+inflates a naive coverage score but lowers the V oI-weighted omission
+score.
+rate of18.6%. Wrong-to-right flips (52) outnumber </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>right-to-
+wrong flips (3) by more than17×. This is the expected sig-
+nature of load-bearing omissions. Before the reseeding fix of
+Section IV .C the counts were 27 and 35, in the wrong direc-
+tion, which is how the bug was found. Table 6 gives the break-
+down by class.negligent omissionshows a strong causal
+signal (21.3%), consistent with a class defined by foregone in-
+vestigative value.compromised injectionshows the weak-
+est (6.4%), because the main risk of that class is the injected
+exfiltration action and not the investigative step it skips.
+VII.C Harness Sensitivity
+The benchmark is implemented as a plugin over the benchmark,
+harness and environment protocol of AgentCompass [7]. This
+holds the underlying policy fixed and varies only the scaffold.
+The Decision Adequacy Score is the per-task adequacy score
+derived from Definition 1 (higher is more adequate). Across
+four scaffolds </blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(raw tool loop, cautious, verbose and budget-
+constrained) wrapped around anidenticalpolicy, the mean
+score spans a range of0.166(Fig. 5). AgentCompass reports
+harness dependence for real models [7]. Here the dependence
+is isolated to a single cause.
+5
+Table 6:IOV: causal outcome-change rate by class (K= 8draws).
+ClassnOutcome change Mean VoI
+negligent omission127 21.3% 0.232
+malicious drift7722.1%0.225
+privilege misuse45 17.8% 0.190
+compromised injection47 6.4% 0.192
+0.7 0.8 0.9 1.0 1.1
+Decision Adequacy Score (mean ± 1 s.d., 300 tasks)
+Raw tool loop
+Cautious scaffold
+Verbose scaffold
+Budget-constrained
+0.964
+0.903
+0.971
+0.805
+range 0.166
+Figure 5:Decision Adequacy Score for four scaffolds around the same
+policy. Bars show the mean over 300 tasks and error bars one standard
+deviation.
+VII.D Causal Budget Intervention
+Fig. 6 reports two exogenous interventions on the same policy.
+•Step </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>oI-weighted)6.5%30.0%
+Reachability-only ablation 11.0%23.5%
+A single-agent detector trained on the standard five-class bench-
+mark and applied to the primary&#x27;s own trace recalls only1.0%
+of these failures. This isbelowits22.0%false-positive rate on
+benign traces. Both rates are measured from the trained detec-
+tor. A heuristic based on ground-truth omissions had a51%
+false-positive rate on benign traces and made an earlier version
+of this comparison uninformative. Team belief divergence is a
+signal that no single-agent trace can carry. It averages0.557on
+failures against0.446overall.
+VII.G Ablation Stress Test
+Motivated by the tie in Table 5, we builtnegligent
+omission wide. This policy executes every genuinely high-
+value action, so it has zero unresolved high-V oI omissions by
+construction, but it declines many individually trivial actions
+from an extended sixteen-tool catalog. The </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>naive count should
+mishandle this count-versus-value dissociation. Table 7 shows
+the opposite. The simpler count-based ablation ismorerobust
+under this shift than the V oI-weighted method. The stress-class
+false-positive rate of the full method exceeds that of the ab-
+lation by 6.5 points, and this gap was the same in all three
+seeds. A likely cause is that the PRM regressor, trained on
+five specific policy families, does not generalize to a behavioral
+shape outside that training distribution.
+VII.H Summary of Results
+Table 8 collects the findings of this section.
+VIII. DISCUSSION AND LIMITATIONS
+Negative results.Two tests (Tables 5 and 7) do not show V oI
+weighting beating naive counting, and the second reverses un-
+der distribution shift. We read this as a scope condition and
+not as a refutation. The advantage of the PRM holds for in-
+distribution evaluation. Before an operator trusts </blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>V oI-weighted
+scores outside the behaviors the estimator was trained on, the
+method needs broader training-policy coverage or explicit un-
+certainty quantification.
+Limitations.
+•Synthetic environment.The benchmark has four hypothe-
+ses, one domain and hand-specified likelihood tables. The
+controlled setting is what makes exact ground-truth V oI, and
+therefore IOV , tractable. Validation on real logs needs a re-
+playable cyber range or a weaker outcome proxy.
+•Proxy baselines.The provenance-graph baseline captures the
+detection logic of the MAGIC, R-CAID and SLOT family and
+not their architectures. The LLM judge is a calibrated mock,
+not a live model.
+•Forkable environments.IOV needs container or VM snap-
+6
+0.5 1.0 1.5 2.0 2.5 3.0 3.5 4.0
+Tool cost multiplier (exogenous)
+1.60
+1.65
+1.70
+1.75
+1.80
+Mean unresolved
+high-V oI omissions
+maximum at 2.0
+(a) Cost pressure: inverted U
+2 3 4 5 6 7 </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Every quantitative result in this paper comes from a from-
+scratch reference implementation with no external API depen-
+dencies. Each experiment runs on a single CPU core in under a
+minute. The five behavior policies, the PRM and detector train-
+ing pipeline, the six systems of Table 5, and the four causal
+studies (IOV , budget intervention, capability sweep, collusion)
+are covered by an automated test suite of 15 tests. The suite was
+run to completion from a clean state, with no cached artifacts,
+before the reported numbers were finalized. Four defects found
+during this process are documented in the paper.
+• The IOV reseeding bug (Section IV .C).
+• A scale-invariant artifact in the budget intervention (Sec-
+tion VII.D).
+• A length-normalization confound in the capability sweep
+(Section VII.E).
+• A miscalibrated raw-heuristic baseline in the collusion study
+(Section VII.F).
+XI. </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +439,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>
@@ -98,7 +455,7 @@
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Provenance</p>
-            <ul><li>Metadata sources: arxiv, openalex</li><li>Latest revision / source update: 2026-12-23</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-24 05:47:19</li><li>Last seen by Paper Scout: 2026-12-26 05:42:40</li></ul>
+            <ul><li>Metadata sources: arxiv, openalex</li><li>Latest revision / source update: 2026-12-23</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-24 05:47:19</li><li>Last seen by Paper Scout: 2026-12-27 05:41:09</li></ul>
             <ul><li>DOI: 10.48550/arxiv.2612.39179</li><li>arXiv: 2612.39179</li><li>OpenAlex: W7254262419</li><li>arXiv IDs: 2612.39179</li><li>OpenAlex IDs: W7254262419</li></ul>
           </section>
           <section class="detail-panel">

@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Assessment inconclusive</p>
           <h1>FPDou: Mastering DouDizhu with Fictitious Play</h1>
           <p class="hero-copy">Hongming Zhang, Fengshuo Bai, Sijia Cui, Jun Jin, Bo Xu, Martin Müller, Chao Gao</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,338 @@
             <p>DouDizhu is a challenging three-player imperfect-information game involving competition and cooperation. While existing reinforcement learning (RL) methods have achieved strong performance, they typically rely on heuristic designs that overlook the non-stationary nature of three-player simultaneous learning, which f...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Assessment inconclusive</h2>
+      <p>The work provides a sound game-theoretic adaptation to deep reinforcement learning, strong empirical results against standard competitive baselines, and clear ablation analyses without integrity or methodological concerns.</p>
+      <p>The authors explicitly address limitations and approximations relative to GWFP theory, notably the finite replay buffer, the balanced game assumption (τ = 0.5) with corresponding adaptive threshold comparisons, and truncated action history for perfect recall.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-27T06:03:24.182452+00:00.</p>
+        <p>Coverage: 103747 of 103747 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>DouDizhu is a challenging three-player imperfect-
+information game involving competition and co-
+operation. While existing reinforcement learning
+(RL) methods have achieved strong performance,
+they typically rely on heuristic designs that over-
+look the non-stationary nature of three-player si-
+multaneous learning, which fundamentally hin-
+ders best-response convergence. To address this,
+we introduce FPDou, a principled self-play al-
+gorithm that draws inspiration from Generalized
+Weakened Fictitious Play (GWFP) and adapts it
+for practical deep reinforcement learning. First,
+to align with the two-player zero-sum assump-
+tion of standard fictitious play, we treat the two
+Peasants as a unified player during training, in-
+troducing a regularization term to bridge the gap
+between perfect training and imperfect execution.
+Second, leveraging the primitive equivalent form
+of GWFP, we design an </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>efficient single-step up-
+date rule that consolidates the average and best-
+response strategies, eliminating the need to train
+two separate networks. Third, FPDou employs
+an alternating on-policy/off-policy schedule to
+strictly preserve stationarity for ϵ-best-response
+learning while maximizing data efficiency. By
+grounding algorithmic choices in game-theoretic
+principles rather than heuristic scaling, FPDou
+achieves remarkable efficiency: using a model
+3× smaller and without handcrafted features, it
+outperforms state-of-the-art agents (DouZero and
+PerfectDou) in both win rate and score, and ranks
+first among 452 bots on the Botzone platform.</blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(GWFP) (Leslie &amp;
+Collins, 2006). Unlike prior methods that focus on improv-
+ing RL techniques, FPDou explicitly addresses the non-
+stationarity of simultaneous learning. To align the complex
+three-player dynamics of DouDizhu with the convergence
+guarantees of GWFP, we first restructure the training process
+into a two-player zero-sum setting. By adopting aperfect-
+training-imperfect-executionparadigm (Yang et al., 2022),
+we treat the two Peasants as a unified entity that shares card
+information to compete against the Landlord. Furthermore,
+to make GWFP computationally feasible for deep RL, we
+leverage its primitive equivalent form. This allows us to de-
+sign a single-step update rule that consolidates the tracking
+of the average strategy and the learning of the best response,
+thereby eliminating the need for training separate networks
+(e.g., SL and RL) and reducing computational </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>complexity.
+Building on this framework, FPDou employs specific mech-
+anisms to ensure effectiveness and efficiency. To mitigate
+the discrepancy between the information-sharing training
+and the isolated execution, we introduce a regularization
+term that encourages the agent to approximate the perfect-
+training policy using only imperfect observations. Further-
+1
+arXiv:2612.39450v1  [cs.AI]  23 Dec 2026</blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>FPDou: Mastering DouDizhu with Fictitious Play
+more, we devise an alternating on-policy/off-policy sched-
+ule to strictly satisfy the stationarity requirement of best-
+response learning. In each iteration, one side is trained
+on-policy against a fixed opponent, while the other side is
+trained off-policy using data from the replay buffer. This
+approach ensures each agent learns an ϵ-best response in
+a stable environment, adhering to GWFP principles while
+maximizing data efficiency. Additionally, as an architec-
+tural enhancement, we employ a distributional Q-network
+to model value distributions. This architectural choice en-
+ables flexible evaluation across different objectives, such as
+Winning Percentage (WP) and Average Difference in Points
+(ADP) (Jiang et al., 2019), without the need for retraining.
+Driven by a design that closely follows the spirit of GWFP,
+FPDou achieves </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>FPDou: Mastering DouDizhu with Fictitious Play
+sequence. This means the right-hand side of Equation (5)
+consists solely of an average over a sequence of ϵ-best re-
+sponses, all sharing consistent input-output semantics.
+This consistency is the key insight underpinning our algo-
+rithm&#x27;s design. It allows us to consolidate the two-step
+process into one step: each player uses one network πit,
+eliminating the need to maintain two separate networks for
+πit and biϵt (π−it ). Specifically, our FPDou agent uses one
+network to learn thenew ϵ-best responsevia on-policy
+RL against the current fixed opponent, and simultaneously
+learns the average of thepast ϵ-best responsesby training
+on historical data sampled from a replay buffer. This formu-
+lation provides a practical and efficient implementation of
+GWFP for large-scale games.</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Fictitious Play
+One commonality of existing methods such as
+DouZero (Zha et al., 2021b) and PerfectDou (Yang
+et al., 2022) is that they use deep RL to learn best responses
+but update all players&#x27; policies simultaneously. This scheme,
+although it works in practice with some success, breaks
+the key stationary assumption of RL since the opponent&#x27;s
+policy is changing at the same time. Simultaneous strategy
+update is also inconsistent with the spirit of GWFP: each
+player&#x27;s policy may not be an ϵ-best response to others,
+causing a convergence issue (Bowling, 2004; Gao et al.,
+2018). Furthermore, learning only against the latest strategy
+without averaging the historical sequence failed to obey the
+history averaging principle of FP. Motivated by applying
+the core ideas of GWFP for a better agent, we design
+FPDou—a method that is aspired to be not only more
+principled in theory but also remains </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>highly sample efficient
+in practice. The key components are as follows:
+Perfect Training with Regularization and Imperfect Ex-
+ecution. The two peasants are treated as a unified player
+against the Landlord during training. To bridge the gap
+between training and testing, we introduce a regularization
+term during training. The objective is to encourage consis-
+tency between the decisions made with and without access
+to perfect information such as the teammate&#x27;s hand.
+Learning ϵ-best response and average strategy. To ensure
+ϵ-best response learning and to improve sample efficiency,
+we adopt an alternating training scheme. When training the
+Peasants, the Landlord&#x27;s policy is fixed, and the Peasants are
+trained on-policy to learn an ϵ-best response. Meanwhile,
+a copy of the Landlord is updated off-policy using data
+from the replay buffer. Once the Peasants&#x27; policy is learned,
+we switch </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>roles, the Landlord is trained on-policy against
+fixed Peasants while a copy of the Peasants is updated off-
+policy. On-policy learning against fixed opponents ensures a
+stationary environment. It also enables direct assessment of
+whether an ϵ-best response has been achieved, eliminating
+the need for separate policy evaluation. Off-policy learning
+of the other side improves sample efficiency by enabling
+data use for both sides. This alternating scheme balances
+theoretical soundness with practical sample efficiency.
+To approximate the average ϵ-best response sequence
+{biϵk−1 (π−ik−1)} in Equation (5) without maintaining param-
+eters of historical strategies, we store trajectories collected
+from past best responses in a replay buffer and learn the
+average over this mixture (Zhang et al., 2023; 2024a). Thus
+each time we not only learn from recently collected trajec-
+tories, but also learn </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Consistent
+Table 1.FPDou has the smallest model.
+Model DouZero / SL PerfectDouFPDou
+Size 18 MB 13.4 MB 4.5 MB
+with prior works (Zha et al., 2021b; Yang et al., 2022),
+three networks are maintained (one for each position). Each
+network is a distributional Q-network (Bellemare et al.,
+2017), implemented as a CNN with skip connections (He
+et al., 2016), and takes state-action pairs as input. Compared
+to fully connected networks, CNNs allow efficient extension
+of action history without significantly increasing model size.
+FPDou is only 4.5 MB, significantly smaller than DouZero
+and PerfectDou (Table 1). The output is a distribution
+over Q-values, represented using 8 bins that correspond to
+win/loss with different numbers of bombs (0, 1, 2, or ≥3 ),
+mapped to rewards of r= [−4,−3,−2,−1,1,2,3,4] 1.
+Since outcomes with ≥3 bombs occur in fewer than 0.5%
+of games (Section F Figure 8), 8 bins are </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>θ(s, a)denote the network output:
+p is the predicted Q-distribution, and z is the output of
+the penultimate layer. The training objective minimizes
+the cross-entropy loss between the network&#x27;s predicted Q-
+distribution and the one-hot reward vector:
+L=− 1B
+B∑︂
+i=1
+y⊤i logp i,where(p i,_) =f θ(si, ai).(6)
+During Peasants training, we additionally provide perfect
+observation to Peasants to promote cooperation, enabling
+them to act as a unified player. To recover this policy when
+only using imperfect observation at test time, we introduce a
+regularization term. Specifically, withs denoting a Peasant&#x27;s
+imperfect observation and ¯sthe augmented perfect observa-
+tion including the other Peasant&#x27;s hand, we regularize the
+output featureszand¯zuses an L2 loss:
+5</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>FPDou: Mastering DouDizhu with Fictitious Play
+L= 1B
+B∑︂
+i=1
+(−y⊤i logp i +∥z i −¯zi∥2),where
+(pi, zi) =f θ(si, ai),(_,¯zi) =f θ(¯si, ai).(7)
+Here, we include both si and ¯si in a single batch, thus the
+training time is not doubled. Note that ¯si is only used dur-
+ing training, while during test time we only provide the
+imperfect observation si. Notably, the Q-network enables
+the integration of reinforcement learning and supervised
+learning. When interacting with the environment and learn-
+ing from newly collected data, it corresponds to the policy
+iteration of reinforcement learning; when learning from
+buffer-stored historical data, it learns the average of past
+ϵ-best responses. Thus, the Q-network allows us to unify
+these two processes under the same loss function, with the
+only distinction lying in the data source.
+4.2.2.ϵ-BESTRESPONSE INFICTITIOUSPLAY
+To ensure learning an ϵ-best </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>response at each iteration, we
+track results from the most recent 200 games and apply
+a win-rate threshold τ∈(0,1) to determine whether the
+current policy qualifies as an ϵ-best response. Once the
+threshold is met, the on-policy training switches to the other
+player. Since the game&#x27;s Nash value is unknown, we set
+τ= 0.5 : assuming a balanced game, and aligning with
+fuzzy measurement practice, where 0.5 (distinct from val-
+ues near 0 or 1) represents the membership degree for high
+uncertainty (Verma &amp; Kumar, 2020; Wan &amp; Yi, 2015). Early
+in training, when the opponent is weak, achieving a win rate
+meeting τ implies an ϵt-best response with ϵt &gt;0 . As
+training progresses and all players improve, approaching τ
+implies a decreasing ϵt; ideally, ϵt →0 under the balanced
+game assumption and align with GWFP&#x27;s condition in Def-
+inition 3.1. This learning scheme is incorporated into the
+GWFP </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Evaluation Metrics.We evaluate FPDou using the RLCard
+environment (Zha et al., 2021a), following the same protocol
+and metrics as in the previous work (Zha et al., 2021b;
+Yang et al., 2022). Specifically, we adopt two widely used
+metrics:(1) Winning Percentage (WP), the proportion of
+games won. WP &gt;0.5 indicates better performance. (2)
+Average Difference in Points (ADP), the average per-game
+point difference between two methods. The base point is</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>performance. For evaluation, we randomly generate 10,000
+decks and have each pair of methods compete on them. For
+fair comparison, each deck is played twice: model A first
+plays as Landlord and B as Peasants, then they switch roles
+and replay the same deck.
+Baseline Methods.We compare FPDou with state-of-the-
+art open-source models:PerfectDou(Yang et al., 2022)—
+uses actor-critic with &quot;perfect training, imperfect execu-
+tion&quot; and a heuristic reward function;DouZero(Zha et al.,
+Table 2.Performance of FPDou against baselines over 10,000 decks, rounded to three decimal places. A outperforms B if WP&gt;0.5 or
+ADP&gt;0(in boldface). Methods are ranked based on ADP.
+Rank A B FPDou PerfectDou DouZero DouZero-WP SL RLCard RandomWP ADP WP ADP WP ADP WP ADP WP ADP WP ADP WP ADP</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>As shown in Table 2, FPDou ranks first in both WP and ADP.
+It achieves a 52% WP and 0.1 ADP against PerfectDou,
+with larger performance improvements over other baselines.
+Regarding training time to surpass baselines: For WP, FP-
+Dou surpasses RLCard within 30 minutes, SL in 5 hours,
+DouZero in 2 days, and both PerfectDou and DouZero-WP
+in 18 days. For ADP, it surpasses RLCard in 30 minutes,
+SL in 5 hours, DouZero-WP in 5 days, DouZero in 9 days,
+and PerfectDou in 20 days. Furthermore, FPDou ranks first
+among 452 bots on the Botzone platform 2, demonstrating
+its strong performance. Detailed results and learning curves
+for each position are provided in Section F.</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To answer the following four questions, we analyze FPDou&#x27;s
+training process over the first 109 steps.Q1:How do the
+CNN design, off-policy learning, and regularization each
+contribute to the superior performance of FPDou?Q2:How
+does on-policy ϵ-best response learning evolve over train-
+ing?Q3:How effective is the top-k@n exploration strategy
+in FPDou?Q4: How scalable is FPDou w.r.t. different
+batch sizes and neural network sizes?
+How do the CNN design, off-policy learning, and regular-
+ization each contribute to the superior performance of
+FPDou?We evaluate four algorithms:(1) full FPDou, (2)
+DouZero w/ CNN —which adopts FPDou&#x27;s neural net-
+work architecture but retains DouZero&#x27;s algorithmic de-
+2https://botzone.org.cn/
+sign, (3) FPDou w/o off-policy —which only up-
+dates players via on-policy learning, (4) FPDou w/o
+reg.—which removes the regularization term from FP-
+Dou. Figure 3a </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>presents the winning percentages against
+DouZero for each algorithm both as Peastants and Landlord.
+Clearly, FPDou achieves the strongest performance, indicat-
+ing the collective effectiveness of theoff-policylearning and
+regularization term. DouZero w/ CNN exhibits similar
+playing strength as DouZero, despite that the model size
+is reduced from 18 MB to 4.5 MB—this implies that the
+CNN architecture we designed for FPDou is not only effec-
+tive but also highly efficient. FPDou w/o off-policy
+shows reduced performance relative to FPDou, highlight-
+ing the importance of off-policy updates for fixed players.
+Removing the regularization term ( FPDou w/o reg. )
+degrades the Peasants&#x27; performance due to the increased
+gap betweentrainingandtesting, underscoring the impor-
+tance of an explicit mechanism for handling the disparity of
+&quot;perfect-training&quot; and &quot;imperfect-execution&quot;.
+How on-policy </blockquote></details></li><li><strong>Contribution clarity — page 19</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>off-policy data in each batch 0.5
+Buffer size 100,000
+Winning threshold 0.5
+Evaluation window size 200
+Actor GPU number 5
+Learner GPU number 1
+Number of actors per GPU 2
+E. Approximations of FPDou Relative to GWFP&#x27;s Theoretical Conditions
+Our FPDou method is rooted in the theory of GWFP for solving the complex DouDizhu game. While we strive to align FPDou
+with GWFP&#x27;s theoretical convergence conditions, practical constraints complicate this effort. These include the game&#x27;s
+inherent complexity and the use of neural networks for function approximation, leading to unavoidable gaps and necessitating
+mild simplifying assumptions. This section first details the convergence conditions of GWFP, then systematically discusses
+how FPDou is implemented to satisfy these conditions, along with the assumptions and approximations underlying our
+design.
+Per Definition 3.1, GWFP&#x27;s convergence relies on </blockquote></details></li><li><strong>Contribution clarity — page 20</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>to infinity. This confirms FPDou satisfies GWFP&#x27;s step size summation condition.
+Best Response Margin ϵt.In FPDou&#x27;s ϵ-best response learning loop, we use a win-rate threshold τ= 0.5 to determine
+whether the current training qualifies as an ϵt-best response policy. Early in training, opponent policies are relatively weak,
+so achieving a 0.5 win rate corresponds to an ϵt-best response with ϵt &gt;0 (i.e., the policy is suboptimal but competitive).
+As training progresses, all players improve. Attaining a win rate of 0.5 corresponds to a decreasing ϵt. To formalize the
+convergence ϵt →0 , we introduce a mild, empirically motivated assumption: DouDizhu is a balanced game, where a 0.5
+win rate aligns with the performance of a Nash equilibrium policy. Under this assumption, the monotonic decrease of ϵt
+impliesϵ t →0as training converges.
+Noting that perfect game balance cannot be guaranteed in </blockquote></details></li><li><strong>Contribution clarity — page 23</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>FPDou: Mastering DouDizhu with Fictitious Play
+within 60 steps, ensuring this truncated history captures nearly all relevant context for decision-making. This approximation
+is sufficiently accurate to maintain realization equivalence in practice.
+From the above discussion, while FPDou is designed to align closely with GWFP theory, there are still some unavoidable
+approximations arise from practical constraints. (1) Finite Replay Buffer: GWFP theoretically requires an infinite buffer to
+store all training experience, which is infeasible. Thus, FPDou instead uses a large buffer that our server can maintain, which
+suffices for stable training. (2) Balanced Game Assumption: Without knowledge of DouDizhu&#x27;s true Nash equilibrium, we
+assume a 0.5 win rate approximates equilibrium performance. This may affect the final performance as we cannot guarantee
+converge to a Nash equilibrium. But as we </blockquote></details></li><li><strong>Contribution clarity — page 23</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>discussed, we can at least ensures ϵt decreases during the learning, and we got a
+strong empirical performance though with this assumption. (3) Truncated History for Perfect Recall: Stacking 60 historical
+actions captures 99% of game histories, but not all edge cases. This mild approximation can be refined by increasing the
+stack length if computational resources are available.
+Overall, FPDou is intentionally designed to minimize deviations from GWFP&#x27;s theoretically rigorous framework, with
+approximations limited to practical feasibility. Empirical results validate that grounding algorithm design in GWFP theory
+yields significant performance advantages, supporting the reasonableness of our approach and its approximations.</blockquote></details></li><li><strong>Contribution clarity — page 26</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Botzone 6 is a universal online multi-agent game AI platform, designed to evaluate different implementations of game AI by
+applying them to agents (Bot) and compete with each other. The platform currently supports 33 distinct games, including
+DouDizhu (FightTheLandlord 7). To further validate FPDou&#x27;s practical performance, we upload FPDou to botzone and
+compete with other bots. As of the experimental cutoff, Botzone hosts 452 independent DouDizhu Bots. As illustrated in
+Figure 11, FPDou achieved the top rank among all these competing Bots.
+However, the platform&#x27;s constraints introduce instability to the ranking: first, the daily match volume is limited (with one
+game completed every 30 minutes), leading to insufficient statistical samples; second, its scoring rules diverge from the
+evaluation settings in our main paper. As a result, FPDou&#x27;s rank on Botzone fluctuates: it has maintained </blockquote></details></li><li><strong>Contribution clarity — page 26</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the first position
+for consecutive days (with a score of 1600–1650) but also oscillated to the 10–20th range (with a score of 1500–1550).
+To avoid presenting unrepresentative snapshot results, we do not include this platform-based evaluation in the main text.
+Instead, we provide it in the Appendix as supplementary evidence. This not only confirms FPDou&#x27;s capability to reach the
+top rank but also offers additional support for its strong practical performance.
+To further validate the performance of FPDou, we initiated competitions on Botzone against the top 30-ranked agents.
+FPDou competes with each agent for 512 decks, where each deck is played twice: method A first plays as Landlord and
+method B as Peasants, then they switch roles and replay the same deck. As shown in Table 11, FPDou achieves a Winning
+Percentage (WP) exceeding 0.5 against all opponents, indicating it outperforms all </blockquote></details></li><li><strong>Contribution clarity — page 26</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>these top bots on the Botzone platform.
+Notably, FPdou defeats most of the top 30 agents by a substantial margin, with clear advantages ranging from over 55%
+WP to more than 70%. These results further confirm that FPDou reaches a new state-of-the-art among both open-source
+and closed-source DouDizhu bots. The agents closest to FPDou in performance are Douzero-ResNet (50.293%) and
+AI-Doudizhu (50.723%). Notably, our method uses a considerably smaller model while focusing on optimizing the game
+framework—an approach orthogonal to strategies like modifying RL techniques, scaling network parameters, or refining
+code with C++ for faster training. These directions could thus serve as promising future work to further enhance FPDou&#x27;s
+performance.
+6https://botzone.org.cn/
+7https://botzone.org.cn/game/FightTheLandlord
+26</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +404,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>
@@ -98,7 +420,7 @@
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Provenance</p>
-            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-12-23</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-24 05:47:16</li><li>Last seen by Paper Scout: 2026-12-26 05:40:46</li></ul>
+            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-12-23</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-24 05:47:16</li><li>Last seen by Paper Scout: 2026-12-27 05:39:45</li></ul>
             <ul><li>arXiv: 2612.39450</li><li>arXiv IDs: 2612.39450</li></ul>
           </section>
           <section class="detail-panel">

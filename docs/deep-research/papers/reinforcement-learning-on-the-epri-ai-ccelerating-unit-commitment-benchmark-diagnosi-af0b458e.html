@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../../index.html">Research feed</a> <a href="../../most-cited.html">Most cited</a> <a href="../../trending.html">Trending AI &amp; LLM</a> <a href="../../leaderboard.html">Popularity leaderboard</a> <a href="../../coverage.html">Coverage</a> <a href="../../archive.html">Archive</a> <a href="../../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>Reinforcement learning on the EPRI AI-ccelerating Unit Commitment benchmark: diagnosing over-commitment and guiding MILP with learned policies</h1>
           <p class="hero-copy">Maharani Devira Pramita, Aidan O&#x27;Sullivan</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,372 @@
             <p>Reinforcement learning (RL) is increasingly proposed as a fast solver for unit commitment (UC), but standalone agents remain far more expensive than mixed-integer linear programming (MILP). In the first study of RL on the 51-generator, 72-hour benchmark of the Electric Power Research Institute (EPRI) AI-ccelerating...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The study offers rare diagnostic depth and scientific clarity on why model-free RL struggles with unit commitment, testing mechanism-specific hypotheses with clean experimental controls. The evaluations are thorough, multi-seeded, grounded in an established benchmark, and evaluated against exact mathematical programming ground truths.</p>
+      <p>The manuscript explicitly addresses its operational limitations: restriction to a deterministic single-bus thermal system with perfect renewable foresight, omission of network power flow and storage assets, unmodelled shutdown limits on a subset of generators, and single-thread HiGHS solver configurations [E86ab227913c0d5d2-B0025, E86ab227913c0d5d2-B0097, E86ab227913c0d5d2-B0098, E86ab227913c0d5d2-B0099].</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-27T05:55:30.835953+00:00.</p>
+        <p>Coverage: 87159 of 87159 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Reinforcement learning (RL) is increasingly proposed as a fast solver for unit commitment
+(UC), but standalone agents remain far more expensive than mixed-integer linear
+programming (MILP). In the first study of RL on the 51-generator, 72-hour benchmark of the
+Electric Power Research Institute (EPRI) AI-ccelerating Unit Commitment competition, we
+trace this gap to the agents&#x27; own exploration, close most of it, and show that the resulting
+policy can accelerate an exact solver. In every configuration tested, Proximal Policy
+Optimisation (PPO) and an action-branching Deep Q-Network (DQN) trained from scratch
+committed about twice the units of a thermal-only MILP optimum, at 39–64% higher cost,
+whereas a merit-order rule came within 1.6–7% (10–24% when unserved energy is priced).
+When each unit&#x27;s decision is sampled independently, spare units insure against random de-
+commitments. </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>This paper presents, to the authors&#x27; knowledge, the first study of RL on the Electric Power
+Research Institute (EPRI) AI-ccelerating Unit Commitment benchmark [9,10,26]. It explains
+why standalone RL over-commits on this benchmark, a single-bus representation of the Irish
+test system with 51 thermal units and a 72-hour horizon, and shows how most of the gap to
+the optimum can be closed. The main contributions of this paper are that it:
+1. establishes the first RL baselines on the benchmark, comparing Proximal Policy
+Optimisation (PPO) and an action-branching Deep Q-Network (DQN) with three
+references (a scope-matched MILP optimum, a merit-order rule and a static-fleet
+control) on cost and on the agents&#x27; own training reward, and finding that agents
+trained from scratch commit about twice the optimal fleet in every reward, masking
+and hyperparameter setting tested;
+2. </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>identifies a mechanism for the over-commitment and tests it directly: with factorised
+per-unit actions, spare capacity is reward-optimal insurance against the agent&#x27;s own
+exploration. Injecting noise into a lean policy during fine-tuning enlarges its fleet, a
+reward without shaping terms leaves the over-commitment in place, the agents
+outperform the rule under comparable noise, and fine-tuned DQN&#x27;s fleet increases
+with its exploration rate;
+3. demonstrates that a lean PPO policy initialised by imitation drifts back towards over-
+commitment under standard but not conservative fine-tuning, and that DQN shows an
+additional, noise-independent drift;
+4. finds that imitation of the MILP solutions followed by conservative fine-tuning, with
+a reward equal to the MILP objective and a look-ahead dispatcher, gives the lowest
+penalised cost of any policy evaluated;
+5. shows that the </blockquote></details></li><li><strong>Contribution clarity — pages 3–4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>fine-tuned policy can accelerate an exact solver: fixing its confident
+decisions gives a several-fold speed-up at a small cost, with a smaller worst case than
+an imitation-only policy fixing as many variables and a much smaller error than a
+merit-order heuristic;
+6. quantifies how dispatch, unserved energy and benchmark scope change the reported
+optimality ratio, and sets out a reporting protocol for learned UC schedulers.
+4</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>RL-for-UC studies usually report aggregate cost and feasibility against a MILP benchmark.
+Three diagnostics are not standard in this literature: comparison with a simple rule and with
+an optimum solved for exactly the problem the agent faces, a test of whether the agent has
+optimised its own training objective, and an explanation of the characteristic behaviour of
+policies that fall short of the benchmark. Published work on the EPRI benchmark has so far
+combined supervised prediction with a MILP solver [9,10]. This paper provides the first RL
+study on it, applies all three diagnostics, identifies the role of exploration in the gap, tests
+imitation-based remedies against the same optimum, and tests whether the resulting policy
+can guide an exact solver.</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We use the EPRI AI-ccelerating Unit Commitment competition dataset [26], a single-bus
+representation of the Irish test system also used by Za&#x27;ter et al. [9] and Fritz et al. [10], with
+instances generated in UnitCommitment.jl [51]. It contains 2,621 operating instances labelled
+2021–2029 across all four quarters, the count also reported by Fritz et al. [10]. Each instance
+defines a 72-hour horizon at hourly resolution, with demand, wind and solar profiles, the
+initial status of each unit, and the technical and cost characteristics of 51 thermal generators
+with a combined capacity of 8,515 MW. The unit data are identical across instances; only the
+profiles and initial conditions vary. Twenty-four medium units (100–500 MW) provide
+82.9% of capacity. Production cost curves are convex and piecewise linear with one to four
+segments, start-up costs reach about $46,000, and several </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>units with high start-up costs have
+low marginal costs, which creates the usual trade-off between cycling and running.
+We restrict the problem to the thermal fleet, the dominant flexible resource and the source of
+every binary commitment decision. This is the simplest version of the problem that retains its
+combinatorial core, which makes the behaviour of the learned policies easier to diagnose: the
+hydro, battery and pumped-storage assets of the full competition system would add
+continuous decisions that carry state between hours and could absorb or mask the effects
+studied here. Extending the analysis to the full system is left to future work (Section 7).
+Perfect foresight of demand, wind and solar is assumed, consistent with the competition
+formulation, so results characterise deterministic scheduling. The training set comprises 300
+instances drawn at random from all </blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The thermal-only problem minimises production, start-up and penalty cost over the horizon,
+min#,%,&amp;,&#x27;%&amp;%&#x27;𝐶(&#x27;𝑝(,)*+𝐶(*+ 𝑠(,)*(∈𝒢 +𝜆+-*𝐸)+-*+𝜆*.𝐸)*.0
+/
+)01
+  (1)
+where 𝐶(&#x27;𝑝(,)* is zero when the unit is offline and otherwise the no-load cost at minimum
+output plus the convex piecewise-linear cost of output above it, modelled with segment
+variables bounded by 𝑢(,). The objective is subject to demand balance, output limits, and
+start-up and shut-down logic,
+%𝑝(,)
+(
++𝐸)+-*−𝐸)*.=max(0,𝐷)-23)
+𝑃(𝑢(,)≤𝑝(,)≤𝑃(𝑢(,)
+𝑢(,)−𝑢(,)41=𝑠(,)−𝑤(,)
+and to ramp limits between consecutive hours, with a start-up ceiling of max&#x27;𝑅(+.,𝑃(*, and to
+minimum up- and down-time constraints including the initial conditions. The unserved-
+energy penalty is the instance&#x27;s power balance penalty, 𝜆+-*=12,533 $/MWh, and the spill
+7
+penalty is 𝜆*.=500 $/MWh. We solve Eq. (1) with HiGHS [52], warm-started from the </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>
+merit-order rule of Section 4.2. Its constraint set mirrors the RL environment exactly,
+including the shut-down rules of Section 3.3, so that its solution is the optimum of the
+problem the agents face. The benchmark solution supplied with each instance solves a
+different problem, the full competition system with hydro and storage, and is used only as the
+denominator of the optimality ratio.</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>executed can differ from the action the agent chose and is updated on. All other agents
+mask invalid actions before sampling [37], so that every sampled action is executed as
+chosen.
+Reward. The reward at step 𝑡 is the negative normalised operating cost,
+𝑟)=−𝐹)+𝑆)+𝜆+-*𝐸)+-*+𝜆*.𝐸)*.−𝐵)105 ,  (2)
+where 𝑆) is start-up cost and 𝐵) is an optional baseline. Two formulations of Eq. (2) are used
+in the main experiments (Table 1). In the shaped reward R2, unserved energy and spill are
+computed from committed capacity, 𝐸)+-*=max&#x27;0,𝐷)-23−∑𝑢(,)( 𝑃(* and 𝐸)*.=max&#x27;0,∑(
+𝑢(,)𝑃(−𝐷)-23*, the spill penalty is a design parameter (1,000 or 3,000 $/MWh), and two
+shaping terms penalise units committed beyond 115% of net demand ($100 per unit-hour)
+and over-commitment ahead of falling demand (500 $/MWh); its fuel term is the cost of the
+dispatched energy, computed under proportional loading or, in </blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>some fine-tuning runs,
+economic dispatch (Section 3.5, Table 7). Two further shaped rewards, R0 and R1, which
+omit the fuel term or charge it at each committed unit&#x27;s minimum output, gave similar results
+and are reported in Appendix C. The clean reward equals the MILP objective of Eq. (1), with
+unserved energy and spill of the actual dispatch, so that ramp and start-up limits are priced,
+and no shaping terms. In the relative variant, 𝐵) is the clean cost of the MILP schedule at the
+same instance and hour; it depends only on the instance and hour, so it does not change the
+optimal policy.
+Table 1. Reward formulations used in the main experiments; R0 and R1 are defined in
+Appendix C.
+Reward Fuel term 𝐹# Unserved and spill 𝜆)% ($/MWh) Shaping terms Dispatch
+8
+Reward Fuel term 𝐹# Unserved and spill 𝜆)% ($/MWh) Shaping terms Dispatch
+R2 I𝐶!
+!
+J𝑝!,#K from committed capacity 1,000 / </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Economic dispatch is resolved after commitment, following the standard two-stage
+decomposition in which the agent addresses the combinatorial commitment problem and a
+deterministic method allocates output [1,19,22]. Three methods are used, each respecting
+ramp limits relative to the previous hour&#x27;s dispatch. Proportional loading, used with R2
+unless stated, sets each unit at minimum output and distributes the residual in proportion to
+committed headroom, approximating practice in which reserve is spread across the fleet [53],
+and snaps outputs to discrete levels of 5% of 𝑃(. Economic dispatch fills the residual from the
+cheapest cost-curve segments of the committed units, which is exact within each hour for
+convex piecewise-linear costs and reproduces the MILP dispatch cost for a given
+commitment to within 0.01%. Both are myopic: the agent observes the full forecast but </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>
+controls only commitment, and an hourly dispatcher cannot raise output ahead of a steep rise
+in net demand. Look-ahead dispatch solves a linear programme over the next four hours with
+the current commitment held fixed, the known net demand and the penalties of Eq. (1), and
+applies the first hour. On the MILP&#x27;s own schedules for the 100 test instances, the hourly
+economic dispatcher leaves 5.8 MWh of unserved energy per instance and is feasible on 80%
+of instances; the look-ahead dispatcher leaves less than 0.01 MWh and is feasible on all of
+them. These comparisons use the MILP&#x27;s schedules on the test instances, not those of any
+learned policy, so they do not favour any of the policies compared. A four-hour window
+performed better than six hours, because a longer window extends the assumption that the
+current commitment persists; the dispatcher is therefore an approximation to </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Four reference policies are evaluated with the same dispatch and cost pipeline as the agents.
+Thermal-only MILP optimum. Eq. (1) is solved for all 100 test instances with a 100 s limit
+and a 0.1% relative gap on one CPU core; 77 were solved to proven optimality, the largest
+remaining gap was 0.46% and the median solve time was 52 s. We refer to this solution as the
+optimum; where optimality was not proven, it lies within 0.46% of the bound. The same
+model was solved for all 300 training and 25 validation instances with a 40 s limit (median
+gap 0.11%, 95th percentile 0.78%), to provide demonstrations and relative-reward baselines.
+Its commitment is replayed through the environment and the evaluation dispatcher, so that its
+results include any effect of the dispatcher.
+Merit-order rule. At each hour, the units the environment forces online are kept, and further
+units are added </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>in order of full-load average cost, 𝐶(&#x27;𝑃(*/𝑃(, skipping units locked offline,
+until committed capacity reaches 𝑚 times net demand. The margin 𝑚∈{1.0,1.05,1.1,1.2} is
+the rule&#x27;s only parameter.
+Static-fleet control. To bound what any adaptation contributes, the 𝑘 cheapest units are
+committed for all 72 hours of every instance, for 𝑘 from 8 to 51 and under both full-load and
+first-segment cost orderings. The lower envelope of optimality ratio against fulfilment over
+all fleets defines the frontier attainable without any scheduling behaviour; policies are
+compared with it at equal fulfilment by linear interpolation.
+Benchmark commitment. The thermal commitment of the benchmark solution is replayed
+through the thermal-only environment. Because the benchmark also uses hydro and storage,
+its thermal commitment does not meet the thermal-only demand in full.</blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Each PPO configuration is trained for 106 environment steps (about 13,900 episodes) with
+three seeds (42, 43 and 44), except six of the seven tuning variants of Section 4.7 (all but the
+zero-entropy variant), which use one seed. DQN is trained for 5×105 steps from scratch
+with one seed per exploration rate, and for 3×105 steps from a pre-trained network with
+three seeds. Checkpoints are evaluated every 25,000–100,000 steps on the 25 validation
+instances, and the checkpoint with the lowest median penalised optimality ratio (Section 4.5)
+on validation is reported on the 100 test instances. The exceptions, reported at their final
+checkpoint, are DQN trained from scratch and the standard fine-tuning runs B1 and B3 of
+Section 5.4, whose drift is the quantity of interest. Training runs on a single CPU core per run
+and takes about 15–20 min for 106 PPO steps, excluding validation </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Optimality ratio. Following the competition, the optimality ratio is
+O.R.=
+∑∑&#x27;𝐶(&#x27;𝑝(,)*+𝐶(*+𝑠(,)*.789:;()
+∑∑&#x27;𝐶(&#x27;𝑝(,)*+𝐶(*+𝑠(,)*&lt;2-:=&gt;?@A() ,  (3)
+computed per instance with the thermal production and commitment of the benchmark
+solution in the denominator, and summarised by the median over instances. Unserved-energy
+and spill penalties are excluded from the numerator for comparability with the benchmark.
+Because the benchmark also uses hydro and storage, an O.R. of 1 is not attainable by a
+thermal-only schedule; we therefore also report each policy&#x27;s mean per-instance gap to the
+thermal-only MILP optimum over the same 100 instances.
+Penalised optimality ratio. The numerator of Eq. (3) is replaced by the full objective of Eq.
+(1), including unserved energy and spill priced at 𝜆+-* and 𝜆*.. Spill includes renewable
+surplus in hours of negative net demand, which no thermal </blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>A policy&#x27;s commitment schedule is passed to the MILP of Eq. (1) in two ways. As a warm
+start, the schedule, completed by the dispatch for that commitment, is given to HiGHS as an
+initial solution. With variable fixing, the commitment of unit-hours with a policy
+commitment probability below 𝜏∈{0.001,0.02,0.05} is also fixed at zero, following Fritz et
+al. [10]; decisions to commit are not fixed, because in a pilot on the first 20 of the 100 test
+instances fixing them cost 1.6% on average; the choice applies equally to every policy, so it
+does not favour any of them. The warm starts compared are no warm start, the merit-order
+rule (𝑚=1.1), the imitation-only policy of the MILP, the final fine-tuned PPO configuration
+and the default masked PPO agent trained from scratch; fixing is applied with three seeds of
+the imitation-only policy (two further seeds were trained for this </blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>purpose) and of the fine-
+tuned PPO. Two further controls test whether the gains need a learned policy at all. A
+heuristic fixes every unit-hour left off by the merit-order rule with a generous margin 𝑚∈
+{1.3,1.5,2.0}, warm-started from that rule&#x27;s schedule. To separate how many variables a
+policy fixes from which ones it chooses, the imitation-only policy is also made to fix, on each
+instance, exactly as many unit-hours as the fine-tuned policy of the same seed index at 𝜏=
+0.001 and 0.02, choosing those it is most confident should be offline. Each solve uses one
+thread, a 100 s limit and a 0.1% relative gap, on all 100 test instances. Quality is the cost
+above the best solution found for the instance by any unrestricted solve, and speed-up is the
+ratio to the solve time without warm start on the same instance and machine (solves were
+split over two machines by instance); it is a </blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>A one-parameter merit-order rule comes close to the optimum on cost but not on reliability,
+and any policy that adapts commitment to demand has a large advantage over a fixed fleet
+(Table 5). The thermal-only MILP optimum attains a median O.R. of 1.090 with full
+fulfilment and 12.9 committed units on average. It does not reach 1.000 because the
+benchmark serves about 7% of energy with hydro and storage: its own thermal commitment,
+replayed here, gives 1.020 but serves only 93.4% of demand. A standalone thermal scheduler
+should therefore be judged against 1.090, not 1.0.
+Table 5. Reference policies on the 100 unseen test instances under look-ahead dispatch. O.R.
+is the median over instances. Gaps to the MILP optimum are means of per-instance ratios
+over the same 100 instances; the penalised gap prices unserved energy and spill. Feasible is
+the share of instances with less than </blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>1 MWh unserved. Bold marks the lowest gaps among the
+rules and static fleets.
+Policy
+Gap to
+MILP
+Penalised
+gap O.R. Fulfilment Feasible
+Mean
+fleet 𝜌‾
+Thermal-only MILP
+optimum
+0 0 1.090 100.00% 100% 12.9 0.972
+Merit-order rule, 𝑚=1.0 +1.6% +24.3% 1.108 99.84% 19% 12.7 0.981
+Merit-order rule, 𝑚=1.05 +2.8% +14.1% 1.120 99.91% 52% 13.3 0.982
+Merit-order rule, 𝑚=1.1 +4.1% +11.1% 1.137 99.95% 58% 13.8 0.982
+Merit-order rule, 𝑚=1.2 +7.1% +10.1% 1.166 99.98% 66% 15.1 0.981
+Static fleet, 𝑘=26 +63.2% +198% 1.558 99.95% 92% 26.0 –
+Static fleet, 𝑘=28 +67.0% +202% 1.589 99.98% 93% 28.0 –
+Benchmark commitment −7.4% +1,192% 1.020 93.44% 0% 11.9 0.972
+The rule comes within 1.6–7.1% of the optimum on the O.R., with fleets of 12.7–15.1 units.
+The margin trades cost against reliability: the tightest rule is cheapest on fuel and start-up but
+leaves 215 MWh unserved per instance, so on </blockquote></details></li><li><strong>Contribution clarity — pages 14–15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Agents trained from scratch converged to about twice the optimal fleet, whatever their
+reward, observation or settings (Table 6, Fig. 2). Under R2, both standard PPO configurations
+held 27–29 units and were 47–51% above the optimum. Neither the observation design nor
+the fuel term changed this: the balance-aware observation and the alternative rewards R0 and
+R1 each moved the mean fleet by at most four units (Appendix C).
+15
+Table 6. Agents trained from scratch for 106 steps (DQN: 5×105), look-ahead dispatch, 100 unseen instances; mean ± SD over three seeds
+unless stated. Configurations are given as reward, observation and spill penalty; results under R0 and R1 are in Table C1. The default masked
+agent was selected on validation under proportional loading, as it was trained; the agents trained on the clean reward, and the default agent in the
+row below it, were selected under </blockquote></details></li><li><strong>Contribution clarity — page 17</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Why would an agent settle on a policy its reward rates poorly? During training, each unit&#x27;s
+decision is sampled independently, so committed units are switched off at random. Switching
+off a needed unit risks unserved energy priced at 12,533 $/MWh, whereas keeping a spare
+unit online costs its no-load and minimum-output fuel, typically $1,000–3,000 per hour.
+Under noise, spare capacity is insurance, and a policy that is optimal for the noisy behaviour
+policy over-commits when executed greedily.
+We tested this by injecting the same kind of noise into the merit-order rule: at every hour,
+each free unit&#x27;s decision was flipped with probability 𝜀, and the rule was scored on a training
+reward over 50 training instances for a range of margins. Under R2, the reward-optimal fleet
+rises from 12.5 units without noise to 19.5 at 𝜀=0.1 and 26.2 at 𝜀=0.3. Under the clean
+reward, used for the </blockquote></details></li><li><strong>Contribution clarity — page 18</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>
+training reward over 30 training instances, the stochastic policies of all twelve masked agents
+cost 16–63% less than the best merit-order rule with the same average per-unit noise.
+Matching the noise separately for committed and uncommitted units gave the same result.
+The agents therefore perform well on the problem they face during training, which includes
+their own exploration, and poorly only when that policy is executed greedily. The comparison
+is approximate: the agents&#x27; noise is concentrated on units with commitment probabilities near
+one half, whereas the injected noise is spread uniformly and is costlier, so it favours the
+agents, and the simulated curve models their noise only approximately.
+The account also makes a direct prediction: adding exploration noise to a lean policy should
+enlarge its fleet. We tested it by fine-tuning the final configuration of Section 5.5 </blockquote></details></li><li><strong>Contribution clarity — page 18</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>from its
+imitation-only starting policy, with each free unit&#x27;s executed decision flipped with probability
+ε during training only, as environment noise (Fig. 4, Table D1). The greedy fleet rose from
+15.0 units without injected noise to 17.0–19.1 units at ε = 0.02–0.2, and the penalised gap
+from 4.5% to 13–62%. Up to ε = 0.05 the fleets lay within about one unit of the reward-
+optimal fleet of the noisy rule. At higher noise they fell well short of it (17.8 against 22.4
+units at ε = 0.1, and 19.1 against 27.8 at ε = 0.2); at ε = 0.2 the fleet was still rising steeply
+when training ended, which suggests that the conservative step size limits how far the policy
+moves, but at ε = 0.1 it had nearly levelled off. Exploration noise therefore causes the fleet to
+grow, by about the predicted amount at low noise, though not to the predicted optimum at
+high noise within this budget.
+ </blockquote></details></li><li><strong>Contribution clarity — pages 19–21</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Imitation followed by conservative fine-tuning closed most of the gap to the optimum (Table
+7). Imitation alone was cheap but unreliable. The imitation-only policies reproduced 98.9–
+99.6% of their teachers&#x27; unit decisions, but small errors in which units were committed
+produced shortfalls once the policy left the teacher&#x27;s trajectory: the imitation-only policy of
+the MILP had the lowest O.R. of any policy serving more than 98% of demand because it
+served only 98.6%, leaving 2,453 MWh unserved per instance. Conservative fine-tuning
+20
+repaired this within 105 steps by adding one to two units, after which every conservatively
+fine-tuned policy served 99.94–99.98% of demand.
+21
+Table 7. Policies initialised by imitation, look-ahead dispatch, 100 unseen instances; mean ± SD over three seeds for fine-tuned policies; B1 and
+B3 are reported at their final checkpoint. Teacher and reward </blockquote></details></li><li><strong>Contribution clarity — page 21</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>are given for each, with R2 (economic) denoting R2 under economic dispatch;
+conservative fine-tuning uses the settings in Table 3. Feasible is the share of instances with less than 1 MWh unserved, as in Table 5. Bold marks
+the lowest gaps among the fine-tuned policies.
+Policy Teacher Reward Gap to MILP Penalised gap O.R. Fulfilment Feasible Mean fleet
+Imitation-only rule, 𝑚=
+1.1
+– +3.8% +18.8% 1.130 99.89% 45% 13.8
+Imitation-only rule, 𝑚=
+1.0
+– +1.0% +103% 1.103 99.41% 0% 12.6
+Imitation-only MILP – −0.9% +253% 1.083 98.60% 0% 12.9
+B1: standard fine-tuning, final rule, 𝑚=
+1.1
+R2 +30.9 ± 4.3% +74 ± 24% 1.402 ± 0.043 99.73 ± 0.16% 32 ± 11% 23.3 ± 1.3
+B3: standard, no entropy bonus, final rule, 𝑚=
+1.1
+R2 +8.8 ± 4.2% +20.4 ± 1.3% 1.186 ± 0.053 99.92 ± 0.03% 56 ± 13% 16.8 ± 1.7
+B2: conservative rule, 𝑚=
+1.1
+R2 +3.6 ± 0.3% +6.9 ± 0.3% 1.125 ± 0.002 99.97 ± 0.00% 68 ± 4% 13.8 ± </blockquote></details></li><li><strong>Contribution clarity — page 22</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>fleet creeping upwards, the clean
+reward cut the penalised gap from 8.9% to 5.1%, and training with the look-ahead dispatcher
+brought all three seeds to a gap of 2.6%. The two clean-reward configurations have the
+lowest penalised cost of any policy evaluated (+5.1–5.2%, against +10.1% for the best merit-
+order rule) and are feasible on 71–78% of instances, against 19–66% for the rules. On the
+O.R. alone, only the tightest rule is cheaper (+1.6%), and only because it leaves 215 MWh
+unserved per instance.
+The remaining gap has two sources. Compared with the MILP schedule on the same 100
+instances, the final policies hold more spare capacity: their median committed capacity is
+1.16–1.17 times net demand, against 1.03 for the MILP. The no-load cost of the extra
+commitment ($0.80–0.83 million per instance) outweighs its lower energy cost ($0.56–0.58
+million), while start-up costs </blockquote></details></li><li><strong>Contribution clarity — pages 22–23</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Used to fix variables, the fine-tuned policy made the MILP several times faster at a small
+cost; used only as a warm start, it made the result more reliable but not faster (Table 8, Fig.
+6). As a warm start alone, no policy shortened the solve materially (speed-up 1.1–1.2),
+because solve time is dominated by closing the bound. Without one, HiGHS reached the time
+limit on 42% of instances and averaged 2.4% above the best solution; with the fine-tuned
+PPO schedule or the merit-order rule, it averaged 0.07% and 0.10%. The imitation-only
+policy was a poor warm start (1.5% on average, up to 45%), because its shortfalls make its
+schedule heavily penalised.
+23
+Table 8. Learned policies as warm starts for the thermal-only MILP, 100 unseen instances, one thread, 100 s limit. Fixing sets the commitment
+of unit-hours with a policy commitment probability below 𝜏 to zero. Speed-up is the </blockquote></details></li><li><strong>Contribution clarity — page 23</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>geometric mean over instances of the ratio to the solve time
+without warm start (a lower bound); gaps are costs above the best solution found for the instance. Fixing rows are means over three seeds (± SD
+for the mean gap), with Worst the maximum over all seeds&#x27; instances; warm-start rows, the from-scratch fixing row and the heuristic rows use
+one policy. Matched-count rows fix, on each instance, as many unit-hours as the fine-tuned PPO policy at the stated threshold.
+Warm start Fixing Variables fixed Speed-up Mean gap 95th percentile Worst
+Within
+0.1%
+Warm start only
+None – – 1.0 2.37% 14.1% 53.8% 72%
+Merit-order rule, 𝑚=1.1 – – 1.1 0.10% 0.22% 2.6% 81%
+Imitation-only policy – – 1.1 1.50% 11.2% 44.6% 80%
+Masked PPO from scratch – – 1.2 0.12% 0.24% 6.3% 84%
+Fine-tuned PPO (final) – – 1.1 0.07% 0.20% 2.9% 86%
+Variable fixing
+Imitation-only policy 𝜏=0.001 61% 5.7 0.23 ± </blockquote></details></li><li><strong>Contribution clarity — page 24</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>steeply at
+higher thresholds (Table 8). At comparable speed-ups (5.7 and 6.6 times), the worst case was
+27.9% for the imitation-only policy against 4.5% for the fine-tuned policy. The imitation-
+only policy was trained only to reproduce the MILP&#x27;s decisions and can be confident in states
+its teacher never visited; fine-tuning on the cost of its own decisions is consistent with
+making the policy&#x27;s confidence a better guide to which units can stay offline.
+Two controls support the view that the learned policy matters. The merit-order heuristic was
+4–13 times faster but 2.9–4.7% more expensive on average, with worst cases of 26–37%, so a
+good schedule alone is not enough to choose which variables to fix.
+With matched counts (Section 4.6), the imitation-only policy remained faster. At the lower
+level it was indistinguishable in two of three seeds, with one seed reaching 8.9% on </blockquote></details></li><li><strong>Contribution clarity — page 26</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The results support a specific mechanism. With a factorised action space, the policy
+optimised during training is a noisy one in which each unit&#x27;s decision is sampled
+independently, and for that noisy policy spare commitment is a good answer: it insures
+against random de-commitments, which the unserved-energy penalty prices heavily.
+Evaluated greedily, the same policy over-commits. Four results support this account: injected
+exploration noise enlarged a lean policy&#x27;s fleet, as exploration did for DQN; a reward without
+shaping terms left the over-commitment in place; under their own noise the agents
+outperformed the rule; and most PPO fleets lay close to the reward-optimal fleet at their
+measured noise. The fleet at high injected noise and the zero-entropy variant fit less well
+(Section 5.3). Joint or autoregressive action heads, which would remove the factorisation
+itself, </blockquote></details></li><li><strong>Contribution clarity — page 27</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Several limitations bound these conclusions.
+1. Deterministic setting. All results assume perfect foresight of demand, wind and solar,
+so every policy is compared with a MILP that solves exactly the problem being
+scored. The study therefore does not measure how RL policies, or the over-
+commitment diagnosed here, perform under forecast uncertainty, where that optimum
+is not attainable and some spare commitment has value as reserve (Section 6.2).</blockquote></details></li><li><strong>Contribution clarity — page 27</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>would bind for 12 of the 51 units; enforcing them changes the optimum by less than
+0.3% on average, but individual schedules would need adjusting to honour them.</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -94,7 +450,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

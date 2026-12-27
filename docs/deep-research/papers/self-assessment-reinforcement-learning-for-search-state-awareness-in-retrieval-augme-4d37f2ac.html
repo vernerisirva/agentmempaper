@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../../index.html">Research feed</a> <a href="../../most-cited.html">Most cited</a> <a href="../../trending.html">Trending AI &amp; LLM</a> <a href="../../leaderboard.html">Popularity leaderboard</a> <a href="../../coverage.html">Coverage</a> <a href="../../archive.html">Archive</a> <a href="../../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment · <a href="../../papers/self-assessment-reinforcement-learning-for-search-state-awareness-in-retrieval-augme-0b892fa6.html">Current research card and receipt</a></p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>Self-Assessment Reinforcement Learning for Search-State Awareness in Retrieval-Augmented Large Language Models</h1>
           <p class="hero-copy">Taewhoo Lee, Minju Song, Jungwoo Park, Chanwoong Yoon, Junha Jung, Hyeon Hwang, Sanghoon Lee, Minbyul Jeong, Jaewoo Kang</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,320 @@
             <p>Recent advances in search agents have enabled large language models to tackle complex tasks by retrieving and synthesizing external information. However, existing search agents often lack search-state awareness, i.e., the ability to recognize what information has been obtained and what remains missing, leading to ha...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The contribution is clearly scoped with rigorous methodology and extensive experimental corroboration across multiple task tiers. Objective metrics (EM/F1) corroborate the primary LLM-as-a-judge results, and thorough ablations validate the essential role of each proposed reward component.</p>
+      <p>The authors acknowledge that SARL relies on the foundational self-assessment capability of the base model, is focused solely on search-augmented QA rather than broader agentic domains, and does not evaluate combinations with multi-agent orchestration or SFT pipelines.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-27T06:16:57.159493+00:00.</p>
+        <p>Coverage: 92810 of 92810 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Recent advances in search agents have enabled
+large language models to tackle complex tasks
+by retrieving and synthesizing external informa-
+tion. However, existing search agents often lack
+search-state awareness, i.e., the ability to recog-
+nize what information has been obtained and what
+remains missing, leading to hallucinated reason-
+ing and prematurely terminated search. To ad-
+dress this limitation, we propose Self-Assessment
+Reinforcement Learning (SARL), a reinforcement
+learning framework in which models learn to rec-
+ognize their own search state during training and
+improve their search behavior accordingly, with-
+out requiring additional assessment at test time.
+SARL achieves this through a dual reward design
+that captures the corrective effect of each assess-
+ment while penalizing excessive reliance on it,
+jointly encouraging effective and efficient search
+trajectories. Under </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>gap.
+performance degradation under extended search horizons, a
+failure mode unreported in prior work.
+To overcome these limitations, we proposeSelf-Assessment
+Reinforcement Learning (SARL), an RL framework that
+cultivates search agents with stronger search-state aware-
+ness. SARL is grounded in the premise that models can iden-
+tify and correct their own erroneous trajectories when given
+a fresh context to review them (validated in Appendix A.3).
+Building on this premise, SARL extends the standard think-
+search-answer loop with aself-assessment phase: after an
+initial answer, the model re-examines its own trajectory in
+an isolated context and produces a structured assessment
+that identifies the essential constraints of the question, ana-
+lyzes which have been resolved by the retrieved evidence,
+and concludes with a judgment on whether the trajectory
+is complete. When the assessment </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>indicates incomplete-
+ness, the full assessment is injected back as user feedback
+to prompt revision; otherwise the trajectory terminates.
+To shape this behavior into an internalized capability, SARL
+introduces a dual reward mechanism. Anassessment reward
+captures the corrective effect of each assessment, computed
+from the transition in answer correctness before and after the
+assessment step. Anexponential assessment penaltybounds
+assessment frequency, encouraging thorough searching up-
+front rather than repeated reliance on assessment retries.
+Together, these signals push the model to correct mistakes
+when necessary while progressively internalizing search-
+state awareness, leading to accurate search behavior without
+explicit assessment steps at inference time.
+We evaluate SARL across ten benchmarks spanning three
+complexity levels: three single-hop question answering
+(QA), four </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Search-augmented question answering.We study the
+task of search-augmented question answering, where a lan-
+guage model is equipped with access to an external search
+engine E. Given a dataset D={(q, a)} of question-answer
+pairs, the model answers each question q by generating
+an interaction trajectory T={(u 1, x1), . . . ,(uK, xK)} of
+length K, where each step consists of an operation type
+uk ∈ {⟨think⟩,⟨search⟩,⟨answer⟩}and its associated gen-
+erated content xk. When the model emits a ⟨search⟩ oper-
+ation, the enclosed query is executed by E, which returns
+top-k relevant documents that are appended to the context
+for subsequent steps. The trajectory terminates with an
+⟨answer⟩ operation or when a predefined maximum number
+of turns Kmax is reached, after which the generated answer
+is evaluated against the ground-truth answera.
+Self-assessment phase.SARL augments the standard gen-
+eration </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>procedure with aself-assessment phasethat operates
+on completed trajectories. Given a trajectory T ending in
+⟨answer⟩, the same policy πθ is invoked in an isolated con-
+text with an evaluation prompt peval (Appendix A.12) to pro-
+duce a structured assessment ˆs=πθ(T, peval), from which
+a binary judgment s∈ {COMPLETE,INCOMPLETE}is ex-
+tracted. By decoupling self-assessment from the search loop,
+the original trajectory T remains a self-contained record of
+the model&#x27;s search behavior, with the assessment treated as
+a separate evaluative pass.
+Trajectory revision.If s=COMPLETE , the trajectory
+is finalized and the answer is evaluated against a. If s=
+INCOMPLETE, ˆsis injected as a user message back into the
+original context (Appendix A.12), prompting πθ to extend
+T with further ⟨think⟩ and ⟨search⟩ steps before producing
+a revised ⟨answer⟩, yielding T ′. The procedure repeats
+until either </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>When training search agents with self-assessment, we aim to
+satisfy two complementary objectives: (1)efficiency, ensur-
+ing that the learned agent does not rely on self-assessments
+at inference time, and (2)effectiveness, enabling the model
+to leverage self-assessments during training to learn com-
+plete trajectories with search-state awareness. To jointly
+capture these objectives, we combine an assessment penalty
+with a fine-grained assessment reward.
+For a trajectory containing n self-assessment steps, the total
+reward is defined as
+Rtotal =r final ·α n−1 +λ rassess,(2)
+where rfinal denotes the final outcome reward, α∈(0,1)
+controls theassessment penalty, and rassess denotes the
+assessment reward, weighted by coefficientλ. The exponen-
+tial decay term αn−1 penalizes frequent self-assessments,
+encouraging the model to use assessments sparingly and
+to produce complete responses without </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>relying on repeated
+retries, thereby discouraging dependence on self-assessment
+at inference time while preserving its utility during training.
+To promote effective use of self-assessments, the assessment
+reward rassess provides fine-grained feedback based on how
+the model&#x27;s answer quality changes after an assessment.
+Specifically, it is determined by the transition in answer
+correctness before and after a self-assessment step:
+rassess =
+
+
+
+1.0,incorrect→correct,
+1.0,correct→correct,
+−0.1,incorrect→incorrect,
+−2.0,correct→incorrect.
+(3)
+This asymmetric design strongly rewards corrective behav-
+ior, mildly penalizes unproductive self-assessments, and
+heavily discourages regressions in correctness. We assign
+identical rewards toincorrect→correct and correct→correct
+cases to avoid incentivizing the model to produce incorrect
+initial answers in pursuit of larger correction rewards. </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>DatasetsWe evaluate on a broad set of in-domain and out-
+of-domain benchmarks spanning varying complexity. For
+single-hop question answering, we use Natural Questions
+(NQ) (Kwiatkowski et al., 2019), TriviaQA (Joshi et al.,
+2017), and PopQA (Mallen et al., 2023). For multi-hop
+reasoning, we use HotpotQA (Yang et al., 2018), 2Wiki-
+MultihopQA (2Wiki) (Ho et al., 2020), Musique (Trivedi
+et al., 2022), and Bamboogle (Press et al., 2023), sampling
+1,000 examples per benchmark. For deep-research tasks
+requiring long-horizon search and synthesis, we evaluate
+on GAIA (Mialon et al., 2023), FRAMES (Krishna et al.,
+2025), and BrowseComp-Plus (BC-Plus) (Chen et al., 2025).
+To account for multiple valid surface forms of an answer, we
+adopt an LLM-as-a-judge evaluation protocol (Zheng et al.,
+2023) using GPT-4.1 (OpenAI, 2025a) as the judge. All
+reported numbers are avg@4, averaged across four </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Self-Assessment Reinforcement Learning for Search-State Awareness in Retrieval-Augmented Large Language Models
+Table 1.Performance comparison across benchmarks of varying complexity. NQ, 2Wiki, and BC-Plus denote Natural Questions,
+2WikiMultihopQA, and BrowseComp-Plus, respectively.Boldindicates the best result per benchmark; underline indicates the second-
+best.
+Methods Single-Hop QA Multi-Hop QA Deep Research Avg.
+NQ TriviaQA PopQA HotpotQA 2Wiki Musique Bamboogle GAIA FRAMES BC-Plus
+w/o Retrieval
+Direct Generation 0.251 0.523 0.158 0.265 0.245 0.080 0.208 0.039 0.090 0.037 0.190
+SFT 0.181 0.452 0.161 0.217 0.212 0.048 0.1260.0530.062 0.003 0.152
+R1 0.233 0.543 0.200 0.271 0.305 0.084 0.232 0.046 0.121 0.006 0.148
+w/ Retrieval
+Naive RAG 0.433 0.114 0.434 0.136 0.175 0.022 0.058 0.027 0.048 0.028 0.147
+IRCoT 0.381 0.127 0.417 0.148 0.201 0.019 0.068 0.051 0.052 0.013 0.148
+Search </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Agents
+Search-R1 0.459 0.711 0.495 0.484 0.440 0.172 0.388 0.036 0.166 0.068 0.342
+ASearcher0.5150.719 0.492 0.520 0.390 0.161 0.344 0.039 0.176 0.097 0.345
+AutoRefine 0.493 0.661 0.450 0.356 0.187 0.086 0.298 0.012 0.062 0.000 0.260
+ReSeek 0.501 0.684 0.409 0.436 0.288 0.157 0.398 0.0530.137 0.019 0.308
+SARL 0.508 0.762 0.527 0.614 0.645 0.272 0.548 0.053 0.261 0.103 0.429
+style training (R1) (Jin et al., 2025).(2) With retrieval:
+The model retrieves supporting documents during infer-
+ence. We evaluate Naive RAG (Lewis et al., 2020) and
+IRCoT (Trivedi et al., 2023).(3) Search agents:The model
+is equipped with retrieval tools and generates multi-step in-
+teraction trajectories. This category includes Search-R1 (Jin
+et al., 2025) and ASearcher (Gao et al., 2025a), trained to fol-
+low a standard &quot;think-search-answer&quot; paradigm, as well as
+AutoRefine (Shi et al., 2025) and ReSeek (Li et </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 1 presents the overall performance across our bench-
+mark suite. SARL achieves an average score of 0.429, a
+24.3% relative improvement over the strongest baseline
+(ASearcher: 0.345). Despite only NQ and HotpotQA over-
+lapping with our training data, SARL demonstrates consis-
+tent gains across all benchmarks, with peak improvements
+of 58.1% on Musique and 48.3% on FRAMES against the
+best per-benchmark baselines, suggesting that SARL learns
+generalizable search strategies that transfer to unseen task
+distributions.
+We further compare performance gains across three task
+categories, measured against the strongest per-benchmark
+baseline within each category. While SARL achieves mod-
+est gains of 3.9% on single-hop QA, the gains become sub-
+stantially more pronounced on complex reasoning scenarios,
+with average gains of 35.9% on multi-hop QA and 27.9% on
+deep research tasks. This </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>performance pattern indicates that
+SARL&#x27;s self-assessment mechanism is particularly effective
+for tasks requiring multiple rounds of information retrieval.
+As tasks grow more complex and demand iterative refine-
+ment of search queries based on accumulated knowledge,
+the ability to assess what information has been obtained and
+what remains missing becomes increasingly critical for both
+efficiency and accuracy.
+We further observe a previously unreported failure mode
+in existing methods under extended search horizons. With
+the maximum search turn limit increased to 32 and longer-
+trajectory synthetic datasets included in training, both Au-
+toRefine and ReSeek exhibit severe training instability and
+performance degradation, with AutoRefine collapsing to
+fewer than one search turn on average and ReSeek&#x27;s valida-
+5</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We conduct an ablation study to isolate the contributions
+of the key components of SARL. We compare three vari-
+ants: (1) Self-Assessment only, (2) Self-Assessment with
+assessment penalty, and (3) full SARL with both assess-
+ment penalty and reward. Figure 4 reports validation per-
+formance, unique search cost, and document recall across
+training progress.
+As shown in Figure 4, incorporating both the assessment
+penalty and the assessment reward yields the strongest
+and most stable improvements across all metrics. In con-
+trast, training with self-assessment alone leads to instability,
+with performance peaking mid-training and then sharply
+degrading toward the end. This behavior suggests that self-
+assessment signals by themselves are insufficient to guide
+effective long-horizon search, and may even encourage pre-
+mature termination or degenerate search behavior when not
+properly </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To assess whether SARL&#x27;s gains transfer beyond the
+Qwen2.5-7B backbone, we evaluate two additional con-
+figurations: Llama-3.1-8B-Instruct (different model fam-
+ily, similar scale) and Qwen2.5-14B (same family, larger
+scale). For both, we report validation scores at training steps
+100, 200, and 300, evaluated on 500 held-out examples
+per dataset from NQ, HotpotQA, and ASearcher. Per-step
+results are provided in Appendix A.11.
+Cross-family generalization.SARL transfers effectively
+to a different model family. While GRPO-trained Llama-3.1-
+8B-Instruct collapses over training (52.3 → 51.3 → 44.4),
+SARL exhibits the opposite trajectory, with its average score
+increasing steadily from 51.2 to 54.3. By step 300, SARL
+outperforms GRPO on every benchmark, with a +9.9 gap in
+average score. This contrast illustrates that the assessment-
+driven training signal stabilizes long-horizon RL </blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>While SARL demonstrates effective performance across a broad range of search-intensive tasks, several limitations remain.
+Reliance on base model capability.SARL depends on the base model&#x27;s ability to recognize when retrieved evidence is
+sufficient to support a candidate answer, an assumption that does not hold universally. Our central premise experiments
+(Appendix A.3) demonstrate that this judgment is reliable enough to provide an effective training signal at the 7B scale,
+allowing SARL to retain both efficiency and effectiveness without incurring the overhead of an external evaluator model as
+in RLVR-style methods. Investigating whether incorporating a more powerful external model can yield further gains is a
+promising direction for future work.
+Focus on search-intensive tasks.Our evaluation focuses exclusively on search-augmented question answering. While this
+scope is among the </blockquote></details></li><li><strong>Contribution clarity — page 15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The motivation for SARL rests on the premise that models can meaningfully identify and correct their own erroneous
+trajectories when observed from a separate context. We empirically validate this premise through two controlled experiments.
+Experiment 1: Foundational capability in base models.We first verify that the base model possesses the foundational
+capability for self-assessment before any SARL training. We collect incorrect (and therefore incomplete) trajectories
+generated by Search-R1 on our validation set, and prompt Qwen2.5-7B with the self-assessment prompt (Appendix A.12).
+The base model correctly identifies73.2%of flawed trajectories as INCOMPLETE, demonstrating that the capability exists
+prior to training and providing a meaningful starting point for SARL to build upon.
+Experiment 2: Meaningfulness of the self-assessment signal.To determine whether SARL&#x27;s improvement stems </blockquote></details></li><li><strong>Contribution clarity — page 15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>from
+genuine error identification rather than spurious factors (e.g., simply allowing extra search turns), we replace the model&#x27;s
+self-assessment with randomized feedback (&quot;The search process is INCOMPLETE/COMPLETE&quot;) under otherwise identical
+training conditions.
+Step Variant NQ HotpotQA ASearcher Avg
+100 Random 40.8 52.4 39.8 44.3SARL 44.0 52.2 41.0 45.7
+200 Random 44.8 52.8 42.2 46.6SARL 49.2 56.0 48.6 51.3
+339 Random 36.4 48.6 38.6 41.2SARL 52.4 61.8 52.2 55.5
+Table 2.SARL vs. randomized assessment across training stages. SARL consistently outperforms the random baseline, with the gap
+widening over training.
+SARL outperforms random assessment across all training stages, with the gap widening as training progresses. By the end
+of one epoch (step 339), SARL reaches55.5average accuracy while random assessmentdegradesto 41.2. Notably, the
+random variant exhibits training instability, </blockquote></details></li><li><strong>Contribution clarity — page 16</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Self-Assessment Reinforcement Learning for Search-State Awareness in Retrieval-Augmented Large Language Models
+Table 3.Performance comparison on single-hop QA, multi-hop QA, and deep research benchmarks. The results are presented in the
+format ofExact Match (EM) / F1.
+Methods Single-Hop QA Multi-Hop QA Deep Research
+NQ TriviaQA PopQA HotpotQA 2Wiki Musique Bamboogle GAIA FRAMES BC-Plus
+w/o Retrieval
+Direct Generation 0.051 / 0.166 0.319 / 0.415 0.160 / 0.160 0.160 / 0.255 0.193 / 0.248 0.016 / 0.096 0.066 / 0.152 0.015 / 0.074 0.029 / 0.128 0.002 / 0.025
+SFT 0.168 / 0.239 0.355 / 0.415 0.150 / 0.181 0.163 / 0.233 0.185 / 0.228 0.026 / 0.092 0.114 / 0.157 0.044 / 0.095 0.036 / 0.076 0.002 / 0.032
+R1 0.217 / 0.295 0.429 / 0.498 0.188 / 0.230 0.209 / 0.286 0.277 / 0.308 0.050 / 0.119 0.200 / 0.270 0.046 / 0.090 0.121 / 0.122 0.006 / 0.032
+w/ Retrieval
+Naive RAG 0.256 / 0.375 0.404 / 0.495 </blockquote></details></li><li><strong>Contribution clarity — page 16</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>0.677 0.505 / 0.545 0.448 / 0.588 0.537 / 0.619 0.198 / 0.315 0.402 / 0.521 0.049 / 0.094 0.161 / 0.240 0.086 / 0.128
+Search-R1 (Jin et al., 2025) and ASearcher (Gao et al., 2025a) models show a general upward trend in performance, but
+with noticeably more fluctuations in their training scores compared to SARL. While they reach competitive performance
+levels, they do not match the peak validation scores achieved by the SARL framework.
+AutoRefine (Shi et al., 2025) and ReSeek (Li et al., 2025b) models exhibit significant training instability. AutoRefine&#x27;s
+performance peaks mid-training before sharply declining. ReSeek experiences a severe training collapse toward the end of
+its cycle, where scores drop toward zero, likely due to the difficulty of handling long-horizon trajectories.</blockquote></details></li><li><strong>Contribution clarity — page 16</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 4.Training cost comparison between SARL and Search-R1.
+Search-R1 SARL Ratio
+Total training time 22.1 hrs 51.3 hrs 2.3×
+Avg. time / step 235 s 544 s 2.3×
+Avg. trajectory length (tokens) 1,742 4,393 2.5×
+Avg. performance 0.342 0.429+25.4%
+We provide a detailed comparison of training cost between SARL and Search-R1, both implemented within the SkyRL
+framework under identical training settings. We focus on this pairing because shared infrastructure isolates the cost difference
+attributable to the SARL training procedure itself, rather than confounding factors from differing RL libraries. While
+SARL incurs additional compute during training, invoking self-assessment until the model produces a &quot;COMPLETE&quot;
+judgment, the exponential penalty (α= 0.8) bounds these iterations in practice, discouraging repeated assessments and
+encouraging thorough searching upfront. At test time, </blockquote></details></li><li><strong>Contribution clarity — page 18</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>In Section 1, we identified search-state awareness as a core capability missing in current RL-based search agents, motivating
+two failure modes we observe in practice: hallucinated reasoning and prematurely terminated search. Here we directly
+evaluate whether SARL improves search-state awareness relative to existing baselines, providing the empirical comparison
+referenced in the introduction.
+We sample 100 reasoning trajectories from HotpotQA, 2WikiMultiHopQA, Musique, and Bamboogle, and use GPT-
+5.2 (OpenAI, 2025b) to evaluate each trajectory along two criteria: (1) Information Recognition, whether the agent
+accurately recognizes what information has already been obtained; and (2) Gap Identification, whether the agent correctly
+identifies what specific information remains missing. The full evaluation prompt is provided in Appendix A.12. Based on
+these criteria, we categorize each </blockquote></details></li><li><strong>Contribution clarity — page 18</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>trajectory into one of three levels:
+•Correct SSA: The agent satisfies both criteria and provides the correct final answer.
+•Hallucinated SSA: The agent satisfies both criteria but provides an incorrect answer.
+• Incorrect SSA: The agent fails to satisfy at least one criterion, indicating a lack of awareness regarding its search state.
+The results in Figure 6 show that SARL outperforms all baselines on search-state awareness. SARL achieves a Correct SSA
+rate of 42%, compared to 24% for Search-R1 and 17% for both AutoRefine and ReSeek. The gap is similarly reflected
+in Incorrect SSA, where SARL fails on 51% of trajectories versus 65–76% for baselines, indicating that SARL reduces
+cases where the agent searches without recognizing what it has obtained or what remains missing. Notably, AutoRefine and
+ReSeek (both of which incorporate explicit refinement or judgment tokens during training) </blockquote></details></li><li><strong>Contribution clarity — page 20</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>must first conduct
+reasoning inside &lt;think&gt; and &lt;/think&gt;, discussing the validity of the given feedback.
+After reasoning, if you find you lack some knowledge, you can call a search engine by
+&lt;search&gt; query &lt;/search&gt; and it will return the top searched results between
+&lt;information&gt; and &lt;/information&gt;. You can search as many times as your want. If you
+find no further external knowledge needed, you can directly provide the answer inside
+&lt;answer&gt; and &lt;/answer&gt;, without detailed illustrations. For example, &lt;answer&gt; Beijing
+&lt;/answer&gt;. Reasoning:
+LLM-as-a-Judge Prompt.For evaluation, we use GPT-4.1 ( gpt-4.1-2025-04-14) as the judge model. We adopt
+the judge prompt from BrowseComp-Plus, shown below.
+20</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +386,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

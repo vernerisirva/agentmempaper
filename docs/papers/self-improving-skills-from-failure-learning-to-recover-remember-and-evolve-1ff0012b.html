@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>Self-Improving Skills from Failure: Learning to Recover, Remember, and Evolve</h1>
           <p class="hero-copy">Wenhao Dong, Huashuo Lei, Yudi Zhang, Xiao-Ping Zhang</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,338 @@
             <p>Agent frameworks increasingly package procedural knowledge as reusable skills that agents select from a library and execute on demand. Yet even a correctly selected skill can be misapplied. A successful retry can reveal when to switch skills or how to apply the same skill more effectively. The final reward alone obs...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The paper presents a complete, rigorous, and clearly specified system for skill-augmented reinforcement learning with multi-stage credit assignment. The empirical evaluations are extensive, properly controlled against meaningful baselines and ablations, and rely on objective ground-truth verifiers rather than circular subjective evaluators.</p>
+      <p>The manuscript explicitly discusses key limitations, notably the dependence on ground-truth skill annotations or an external LLM judge during catalog creation, as well as the requirement for deterministic inference-time correctness feedback.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-27T06:01:32.260048+00:00.</p>
+        <p>Coverage: 61788 of 61788 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Agent frameworks increasingly package procedural knowledge as reusableskills
+that agents select from a library and execute on demand. Yet even a correctly
+selected skill can be misapplied. A successful retry can reveal when to switch
+skills or how to apply the same skill more effectively. The final reward alone ob-
+scures this distinction. We introduceSPIRE(Skill andPolicyImprovement from
+RecoveryExperience), a framework that uses the same recovery experience to re-
+vise skills and train the agent&#x27;s policy. SPIRE records reusable cases, refines skill
+descriptions after selection errors, and revises instructions to address execution
+errors. It uses skill labels and verifier feedback to assign credit separately to se-
+lection, reflection, and each execution attempt. With Qwen3-4B, SPIRE achieves
+95.1%Skill Hit,92.2%Task Success, and88.0%Joint Success across four in-
+distribution task </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>andPolicyImprovement fromRecoveryExperience
+(SPIRE), a framework that uses the same rollouts to guide skill revision and assign credit to indi-
+vidual policy decisions. After a failed execution, the agent reflects on the error and decides whether
+to keep the selected skills or replace them before retrying. SPIRE summarizes each group of roll-
+outs for the same task in a case card that the agent can retrieve on later tasks. It uses evidence of
+selection errors to revise skill descriptions and recurring execution errors to refine skill instructions.
+To train the policy, SPIRE uses skill labels and verifier outcomes to assign credit to the tokens gen-
+erated during skill selection, reflection, and each execution attempt. We evaluate SPIRE on four
+in-distribution (ID) task families and three out-of-distribution (OOD) benchmarks. On ID tasks,
+SPIRE achieves95.1%Skill Hit,92.2%Task Success, </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>and88.0%Joint Success with Qwen3-4B.
+SPIRE also achieves the highest mean Task Success across BigCodeBench and SkillEval with both
+Qwen3-4B (35.4%) and Llama-3.1-8B (19.4%). We make three contributions.
+• We introduceSPIRE, a framework that uses the same recovery experience to revise skills
+and train the policy. It records reusable cases and uses selection and execution outcomes to
+decide which part of a skill to revise.
+• SPIRE&#x27;sstage-aware credit assignmentscoresKEEPby retry success andREPLACEby
+the change in selection quality. It computes separate advantages for the first execution and
+the retry.
+• We evaluate SPIRE on two backbones across seven task settings. Controlled ablations
+examine how memory and skill revision interact. In a separate transfer study, the frozen
+libraries improve initial skill selection for all seven models tested.</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We first describe how the agent selects and executes skills. We then introduce Group Relative Policy
+Optimization (GRPO), which SPIRE uses to train the policy.
+Skill-Augmented LLM Agents.We consider a taskx∼ Dand a reusable skill libraryS=
+{s1, . . . , sM }. Following prior work (Li et al., 2026; Shi et al., 2026; Xia et al., 2026), each skill
+is represented ass= (id(s),desc(s),body(s)). A retriever produces a task-specific candidate
+setC x = Retrieve(x,S)with|C x|=K. The policyπ θ selects ˆSx ⊆ Cx from skill identifiers
+and descriptions, after which the corresponding skill bodies are revealed for execution. LetG x ⊆
+Sdenote the ground-truth skill set andV(x, y)∈ {0,1}the verifier for outputy. In our main
+experiments, we setK= 16and include all annotated skills in the catalog, i.e.,G x ⊆ Cx. In
+Section 5.5, we relax this assumption and train without ground-truth skill annotations. We </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>evaluate
+skill selection and task execution separately using the annotated skills and the verifier, respectively.
+Group Relative Policy Optimization.We build on Group Relative Policy Optimization
+(GRPO) (Shao et al., 2024). For each taskx, GRPO samplesGtrajectories{τ i}Gi=1 with rewards
+Ri and computesA i = (R i −µ R)/(σR +ϵ), whereµ R andσ R are the group reward mean and
+standard deviation. Letρ i,t =π θ(yi,t |y i,&lt;t)/πold(yi,t |y i,&lt;t). GRPO optimizes
+LGRPO =−E i,t [min (ρi,tAi,clip(ρ i,t,1−ϵ lo,1 +ϵ hi)Ai)] +βL KL.(1)
+SPIRE retains this clipped objective and computes separate advantages for selection, the first ex-
+ecution, reflection, and the retry. Section 4.3 describes how we assign these advantages to the
+corresponding tokens.</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The same policy performs all three stages in Figure 1(a). DuringSelect, it uses skill descriptions and
+routing cases to chooseS 1 fromC x = Retrieve(x,S t). DuringExecute, it uses the selected skill
+bodies and execution cases to producey 1. If the verifier acceptsy 1 (v1 = 1), the agent returns it and
+the episode ends.
+On failure, the policy entersReflectand generates a diagnosis and repair strategyξ. The agent
+chooses eitherKEEPto apply the same skills differently (S 2 =S 1) orREPLACEto switch skills
+(S2 ̸=S 1). During training, both actions lead to exactly one retry conditioned ony 1 andξ.
+We writeR x for the cases retrieved fromM t at each stage,afor the recovery action, andπ θ for the
+current policy.
+S1 ∼π θ(· |x,Cx,R x), y 1 ∼π θ(· |x,body(S1),R x), v 1 =V(x, y1),
+(ξ, a, S2)∼π θ(· |x,Cx, S1, y1,R x)ifv 1 = 0,
+y2 ∼π θ(· |x,body(S2),R x, y1, ξ), v 2 =V(x, y2)ifv 1 = 0.
+(2)
+The task </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The switch inτ i guides a revision to one skill. SPIRE also summarizes all eight rollouts in a case
+card (Figure 1(b)).
+Skill Library.The agent reads a skill&#x27;s description before selection and its body after selection.
+Routing errors therefore inform the description. If the agent repeatedly overlooks an appropriate
+skillsor recovers by switching to it, we use this evidenceE route(s)to clarify when to selects.
+Execution errors inform the skill body. When the agent selects an appropriate skill but misapplies it,
+we collect execution evidenceEexe(s), including failed retries afterKEEP. The revised body explains
+how to avoid the recurring error.
+Let∆d s and∆b s denote the proposed description and body revisions. The operator⊕applies the
+proposed changes to skills t.
+∆ds = ReviseDesc(s,E route(s)),∆b s = ReviseBody(s,E exe(s)),
+st+1 =s t ⊕(∆d s,∆b s). (3)
+We store revisions as overlays to </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>preserve the original skill and apply at most one proposal per skill
+per cycle (Appendix A.4). Inτ i, the agent succeeds after switching to the previously overlooked
+skill00230. SPIRE adds a routing hint to its description and leaves the body unchanged.
+Case Library.For each rollout group on taskx, we form a cardm x = Case({τx,i}Gi=1)with the
+annotated skill IDs, routing statistics, execution outcomes, and available strategies and diagnoses.
+We publish buffered cards periodically so that a rollout group cannot retrieve its own card.
+Both successful and failed cases can guide routing. For execution, SPIRE retrieves only cases with
+a successful rollout that initially selected an annotated skill (Appendix A.3). Despite seven direct
+successes and one recovery, the card in Figure 1(b) qualifies only for routing because all eight initial
+selections missed00230.
+Both libraries remain frozen at </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The rollouts that update the libraries also train the policy. In Figure 1, all eight final answers are cor-
+rect. With only a final reward, GRPO would assign zero advantage even to the tokens that produced
+8037. SPIRE scores each span in Figure 1(c) separately.
+Decision rewards.LetG x be the annotated skill set from Section 3 andΦ(S,G x)the set-levelF 1
+score. During training, the rewards forSelectandREPLACEuseG x. The rewards for both executions
+andKEEPdepend only on verifier outcomes.
+Φ(S,G x) = 2|S∩ Gx||S|+|G x| , r sel = Φ(S1,G x),
+r(j)exe =V(x, yj), j∈ {1,2}, r ref =
+{︃v2, a=KEEP,
+Φ(S2,G x)−Φ(S 1,G x), a=REPLACE.
+(4)
+We setΦ = 0when both sets are empty. WithKEEP, the selected set does not change. The change
+inF 1 would therefore be zero even for a successful repair, so we rewardKEEPwithv 2. With
+REPLACE, we reward the change inF 1. A better selection thus earns a positive reward </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>even if the
+second execution fails. Inτ i, the switch to00230raisesF 1 from zero to one, and the verifier
+accepts the second answer. The four spans in generation order therefore receive the raw rewards
+(rsel, r(1)exe, rref , r(2)exe) = (0,0,+1,1).
+From rewards to token advantages.The three stages give rise to four advantage channels be-
+cause SPIRE normalizes the initial and recovery executions separately.
+c∈ {sel,exe1,ref,exe 2}.
+For channelc, we compute the meanµ c and standard deviationσ c of rewardsr (c)i over rollouts of
+the same task that reachc. Only rollouts withv 1 = 0enter the reflection and retry channels. Let
+T (c)i index the tokens generated by rolloutiin channelc. Across the training batch,n c counts these
+tokens andNcounts all generated tokens. For each active channel, we compute
+A(c)i = r(c)i −µ cσc +ϵ , n c = ∑︂i |T (c)i |, N= ∑︂c nc,
+wc = Nnc , ˜︁Ai,t =w cA(c)i , t∈ T </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(c)i .
+(5)
+Hereϵensures numerical stability. The weightN/n c gives each active channel the same total token
+weightN, so a long execution cannot dominate by length alone.
+A channel contributes zero advantage when its rewards have no variance. In Figure 1(c), all eight
+selections score zero, and onlyτ i reaches reflection and the retry. The selection, reflection, and retry
+advantages are therefore zero for this group. The initial execution channel still distinguishes the
+failed attempt from the seven successful ones. In particular, the tokens that produced8037receive
+a negative advantage even though the final answer is correct. Thus, inτ i, the switch guides the
+revision of skill00230, while the failed first execution supplies the learning signal for the policy.
+Overall Learning Objective.SPIRE makes one GRPO update across all four channels. With¯ρ i,t
+denoting the clipped ratio in </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Benchmarks.We evaluate on seven task settings, including four in-distribution (ID) tasks
+from SRA-Bench (Su et al., 2026): THEOREMQA (Chen et al., 2023), LOGICBENCH(Parmar
+et al., 2024), MEDCALC-BENCH(Khandekar et al., 2024), and CHAMP (Mao et al., 2024), as
+well as three out-of-distribution (OOD) benchmarks: BIGCODEBENCH(Zhuo et al., 2024), R3-
+SKILL(Wang et al., 2026b), and SKILLEVAL(Tan et al., 2026). The ID tasks cover theorem ap-
+plication, logical reasoning, medical calculation, and mathematical reasoning. We use an8:1:1
+train/validation/test split for the ID data and select the best checkpoint on validation. We report ID
+results on the held-out test set and evaluate the same checkpoint on three OOD benchmarks without
+further adaptation.
+Skill selection setting.In the main experiments, each catalog containsK= 16skills, including
+all annotated skills for the task. The policy is </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>provided with the required number of skills but not
+their ground-truth identities, except in the oracle baseline. Historical skill annotations are available
+through the case memory constructed during training. Both libraries remain frozen during evalua-
+tion.
+Baselines.We compare the following methods on two LLM backbones: QWEN3-4B-INSTRUCT-
+2507 (Yang et al., 2025) and LLAMA-3.1-8B-INSTRUCT(Grattafiori et al., 2024). We first include
+controlled baselines:Base Modelwithout RL training,Skill-Free RLwithout skill conditioning,
+Oracle-Skill RLwith ground-truth skills provided to the executor, andFull-Skill RLwith all16
+candidate skills exposed during execution. We further compare againstGRPO(Shao et al., 2024),
+which applies one trajectory advantage to both selection and execution;Skill-R1(Vishe et al., 2026);
+SkillRL (adapted)(Xia et al., 2026), with persistent skill revision disabled </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>under our interaction
+protocol; andSkillGate(Li et al., 2026), reproduced under the same candidate setting.SkillGate +
+Retryis trained under an extended interaction protocol that allows one retry after failure, providing
+a baseline with an additional recovery opportunity comparable to SPIRE. The ablationSPIRE w/o
+M&amp;Rdisables case memory and persistent skill revision while retaining reflective recovery and
+stage-aware credit assignment.
+Evaluation metrics.We use three evaluation metrics.Skill Hitmeasures the fraction of instances
+whose initial skill selection contains at least one ground-truth skill;Task Successmeasures final task
+accuracy; andJoint Successrequires both a successful initial skill hit and a correct final answer.
+For ID evaluation, aggregate metrics are computed by pooling instances across the four task families
+in the corresponding evaluation split. For OOD evaluation, </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Skill Hit is macro-averaged over Big-
+CodeBench, R3-Skill, and SkillEval, while Task Success is macro-averaged over BigCodeBench and
+SkillEval, since R3-Skill evaluates skill selection only. Metrics are reported only where applicable.
+All task outcomes are evaluated with deterministic verifiers rather than LLM judges.</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 1 compares SPIRE, its ablation, and the baselines.In-distribution performance.With
+Qwen3-4B, SPIRE leads the non-oracle methods on all three aggregate metrics, with95.1%Skill
+Hit,92.2%Task Success, and88.0%Joint Success. Adding case memory and skill revision raises
+Joint Success from79.5%to88.0%. With Llama-3.1-8B, the same additions raise Skill Hit from
+87.81%to93.11%, while Task Success falls from75.62%to69.96%. The extra guidance helps
+both models find relevant skills, but the gains in task execution depend on the backbone.Out-of-
+distribution performance.SPIRE achieves the highest mean Task Success on BigCodeBench and
+SkillEval with both Qwen3-4B (35.4%) and Llama-3.1-8B (19.4%). Across the three OOD bench-
+marks, SPIRE leads in Skill Hit with Llama-3.1-8B. With Qwen3-4B, its Skill Hit (83.4%) falls
+below that of the ablation (85.5%).
+6</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Preprint
+Table 1: Main ID and OOD results (%).Boldand underlined denote the best and second-best
+non-oracle aggregate results for each backbone.
+In-Distribution (ID) Out-of-Distribution (OOD)
+MethodPer-Dataset Task Success Overall Performance Per-Dataset Results Overall Performance
+TQA Logic Med CHAMP SkillHit TaskSuccess JointSuccess BCBTask R3Hit SETask SkillHit TaskSuccess
+Qwen3-4B-Instruct
+Base Model 78.4 75.0 75.5 73.9 69.6 76.0 55.1 51.7 65.9 4.0 84.0 27.9
+Skill-Free RL 68.9 75.0 25.5 82.6 – 54.8 – 23.0 66.2 6.0 – 14.5
+Oracle-Skill† 62.2 96.1 87.3 87.0 100.0 83.0 83.0 51.2 67.5 15.0 89.2 33.1
+Full-Skill RL 71.6 81.6 54.5 78.3 – 68.2 – 40.4 66.7 7.0 – 23.7
+GRPO 67.6 89.5 82.7 73.9 68.2 79.9 56.2 42.9 74.3 11.0 73.0 27.0
+Skill-R1 77.0 88.2 83.6 82.6 68.9 83.0 59.7 46.3 56.5 13.0 69.9 29.7
+SkillRL∗ 86.5 92.1 90.9 73.9 74.9 88.7 67.8 53.3 67.4 6.0 75.7 29.6
+SkillGate 68.9 92.1 85.5 </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>78.3 86.6 82.3 74.6 45.1 77.6 3.0 73.3 24.1
+SkillGate + Retry 81.1 98.7 84.5 69.6 70.7 86.2 61.5 51.8 72.1 12.0 83.1 31.9
+SPIRE w/o M&amp;R 83.8 100.0 90.9 82.6 86.9 90.8 79.5 54.9 70.9 9.085.532.0
+SPIRE85.1 100.0 93.6 82.695.1 92.2 88.055.8 76.8 15.0 83.435.4
+Llama-3.1-8B-Instruct
+Base Model 36.91 46.05 57.73 0.00 68.20 44.52 36.40 16.2 43.4 0.0 42.4 8.1
+Skill-Free RL 36.00 92.11 45.45 31.82 – 54.42 – 13.6 35.9 1.0 – 7.3
+Full-Skill RL 24.83 89.47 18.64 40.00 – 40.99 – 3.1 22.7 2.0 – 2.5
+GRPO 48.00 86.84 73.64 27.27 75.97 66.78 52.65 25.4 75.9 1.0 77.8 13.2
+Skill-R1 43.62 82.89 70.91 37.78 66.96 64.31 47.70 12.3 37.6 3.0 36.8 7.6
+SkillRL∗ 55.70 93.42 65.00 46.67 74.56 68.73 50.00 23.7 72.1 3.0 82.1 13.3
+SkillGate 54.36 84.87 70.91 46.67 87.63 68.37 62.37 24.1 78.6 1.0 78.1 12.6
+SkillGate + Retry 51.68 99.34 66.82 51.11 79.86 70.32 54.06 18.4 68.9 1.0 75.3 9.7
+SPIRE w/o M&amp;R 57.05 98.03 78.64 </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>46.67 87.81 75.62 67.6729.4 73.7 4.0 82.2 16.7
+SPIRE55.03 94.74 68.64 42.2293.1169.96 66.43 32.9 72.2 6.086.0 19.4
+ID.Overall scores pool instances from TheoremQA (TQA), LogicBench (Logic), MedCalc-Bench (Med), and CHAMP.
+OOD.We report Task Success for BigCodeBench (BCB) and SkillEval (SE), and Skill Hit for R3-Skill (R3). We macro-
+average Skill Hit across all three benchmarks and Task Success across BCB and SE.
+Dashes indicate undefined metrics for methods without explicit skill selection.
+∗ SkillRL is adapted to our interaction protocol with persistent skill revision disabled.
+† Oracle-Skill uses annotated ground-truth skills and is excluded from the non-oracle rankings.</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We examine how SPIRE learns from recovery and how the resulting library updates affect sub-
+sequent tasks. Panels (a)–(c) of Table 2 disable case memory and skill revision to isolate credit
+assignment and reflective recovery. Panel (d) varies memory and revision while holding the policy
+objective fixed.
+Does SPIRE need distinct credit for each interaction stage?Panel (a) studies credit assignment
+across selection, execution, and reflection. Individual channels exhibit clear specialization: selection
+credit primarily improves Skill Hit, whereas execution credit favors Task Success. Combining these
+signals yields more balanced performance. Moreover, separating the initial and recovery executions
+into independent advantages improves Task Success from87.3%to90.8%and Joint Success from
+74.2%to79.5%compared with sharing a single execution advantage, supporting finer-grained stage-
+aware </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>TaskSuccess JointSuccess
+(a) Credit assignment
+Variant Sel. Exec 1 Ref. Exec 2
+Select onlyA 1 60.8 90.8 84.5 52.2 81.3 77.4 65.7
+Task onlyA 1 A1 70.3 90.8 89.1 78.3 64.3 83.7 56.5
+Reflect onlyA 1 64.9 86.8 86.4 52.2 66.4 78.1 53.0
+Select + TaskA 1 A2 A2 67.6 92.1 89.1 65.290.882.3 76.3
+Select + ReflectA 1 A2 63.5 93.4 89.1 56.5 88.3 80.9 72.8
+All (3-ch.)A 1 A2 A3 A2 83.8 96.1 84.5 82.6 85.2 87.3 74.2
+All (4-ch.)A 1 A2 A3 A4 83.8 100.0 90.9 82.6 86.990.8 79.5
+(b) Reflection formulation
+No failure / reflection ctx. 71.6 94.7 89.1 60.9 87.3 83.7 73.5
+No failure ctx. 77.0 96.1 83.6 87.0 89.4 85.5 77.7
+No reflection ctx. 86.5 89.5 86.4 82.6 86.9 86.9 77.0
+Free-form reflection 67.6 93.4 90.0 78.391.584.1 77.4
+Retry only 81.1 98.7 84.5 69.6 70.7 86.2 61.5
+Structured reflection83.8 100.0 90.9 82.6 86.990.8 79.5
+(c) Recovery reward
+KEEPonly 87.8 96.1 89.1 87.0 84.1 90.5 77.4
+SPIRE recovery </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>reward83.8 100.0 90.9 82.686.9 90.8 79.5
+Mixed REPLACE87.3 96.1 88.2 87.0 84.1 90.3 77.0
+(d) Case memory and skill revision
+Variant Case Memory Skill Revision
+w/o Mem., w/o Rev. 83.8 96.1 84.5 82.6 85.2 87.3 74.2
+w/o Mem., w Rev.✓79.7 100.0 86.4 60.9 84.1 86.2 73.9
+w Mem., w/o Rev.✓83.8 97.4 84.5 82.6 91.0 87.6 81.0
+w Mem., w Rev.✓ ✓86.5 100.0 84.5 82.695.1 89.0 85.9
+or reflection context degrades performance, while Retry Only achieves only61.5%Joint Success,
+showing that an additional attempt alone is insufficient. Free-form reflection attains higher Skill
+Hit but substantially lower Task Success than structured reflection (84.1%vs.90.8%), highlighting
+the importance of structured failure diagnosis. Panel (c) further shows that action-aligned recov-
+ery credit is beneficial: rewarding KEEPby recovery success and REPLACEby the improvement
+in routing quality (∆Φ) achieves the strongest </blockquote></details></li><li><strong>Contribution clarity — pages 8–9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We examine whether other models can use the resulting libraries, how the policy and libraries change
+during training, and whether the policy can recover beyond the single retry seen in training.
+8
+Preprint
+Table 3: Cross-model transfer of frozen SPIRE libraries (%).Basedenotes the frozen model.
++ SPIRE Libs.adds the frozen case and revised skill libraries without additional training.∆denotes
+absolute improvement in percentage points.
+Base + SPIRE Libs.∆(pp)
+Model
+Skill
+Hit
+Task
+Success
+Joint
+Success
+Skill
+Hit
+Task
+Success
+Joint
+Success
+Skill
+Hit
+Task
+Success
+Joint
+Success
+Qwen2.5-0.5B-Instruct 0.35 0.00 0.00 0.71 1.06 0.00 +0.35 +1.06 +0.00
+Qwen2.5-1.5B-Instruct 22.26 10.95 5.30 61.48 17.31 14.13 +39.22 +6.36 +8.83
+Qwen2.5-3B-Instruct 14.49 1.06 1.06 26.15 2.83 2.12 +11.66 +1.77 +1.06
+Qwen3-0.6B 31.45 33.22 14.13 71.02 38.52 31.80 +39.58 +5.30 +17.67
+Qwen3-1.7B 59.72 58.66 45.23 83.75 </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>whether a model can benefit from them without updating its
+parameters. We freeze the case and revised skill libraries built with Qwen3-4B and attach them
+to seven frozen models from the Qwen2.5 (Yang et al., 2024), Qwen3, and Llama 3 families. For
+each model, we compare performance with and without the libraries on the same 283 held-out tasks.
+We report these paired evaluations separately from the main experiments in Table 1. As shown in
+Table 3, the libraries improve Skill Hit for all seven models and Joint Success for six. Skill Hit rises
+by39.58percentage points on Qwen3-0.6B and20.14points on Llama-3.1-8B. The corresponding
+Task Success gains are5.30and7.07points. These results suggest that the libraries are particularly
+useful for recognizing relevant skills on new tasks.
+Training Dynamics.Figure 2 tracks how SPIRE learns to recover as the libraries evolve. From
+step 40 onward, the </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Our main experiments use ground-truth skill annotations to build candidate catalogs and supervise
+selection. Since these annotations can be costly to obtain, we ask whether SPIRE can improve skill
+selection and task execution without them during training.
+Experimental Setup.For each task, we keep the top 16 of26,262skills ranked by BM25, even if
+none is a ground-truth skill. A frozen QWEN2.5-14B-INSTRUCT(Yang et al., 2024) serves as an
+offline judge using only the task description and candidate metadata. To reduce order effects, we
+query the judge on three independently shuffled versions of each catalog and retain the predicted
+skill set with the highest mean set-levelF 1 against the other two.
+SPIRE-Judgeuses this predicted set in place ofG x for theSelectand REPLACErewards in Equa-
+tion (4). The same pseudo-labels guide case-memory construction and persistent skill revision. </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>rounding.
+Method Per-Dataset Task Success Overall Performance
+TQA Logic Med CHAMP Skill Hit Task Success Joint Success
+GRPO82.4376.32 79.09 73.91 57.60 78.80 47.70
+SPIRE-Judge (R= 0) 78.38 86.84 80.9178.26 65.0281.63 53.36
+SPIRE-Judge (R= 1)82.43 90.79 84.55 78.26 65.02 85.16 56.18
+∆over GRPO (pp) +0.00 +14.47 +5.45 +4.35+7.42 +6.36 +8.48
+Main Results.With one recovery round, SPIRE-Judge improves Skill Hit, Task Success, and Joint
+Success over GRPO by7.42,6.36, and8.48percentage points, respectively (Table 5). Of the 36
+tasks with differing outcomes, SPIRE-Judge solves 27 and GRPO solves nine. The Task Success
+gain is significant (p= 0.0039, two-sided exact McNemar test).
+Skill Selection.BM25 retrieves at least one ground-truth skill for 204 of 283 test instances, capping
+Skill Hit at72.08%for both methods. SPIRE-Judge selects one on 184 of these 204 instances
+(90.20%). Across the test </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We introduced SPIRE to study how the experience of recovering from a failed attempt can improve
+both a skill library and the policy that uses it. A switch to a previously overlooked skill can guide
+a revision to its description. Repeated errors in applying a skill can guide revisions to its instruc-
+tions. The same rollouts provide cases for later tasks and allow the policy to learn separately from
+the initial attempt and the retry. On Qwen3-4B, separating credit for the two executions raises Joint
+Success from74.2%to79.5%with both library updates disabled. With separate execution advan-
+tages, adding case memory and skill revision raises Joint Success from79.5%to88.0%. In the
+three-channel ablation, skill revision improves Joint Success only when case memory is enabled.
+The frozen libraries improve initial skill selection across all seven models in our transfer study,
+although better </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>selection does not always lead to a correct answer.
+Limitations and Future Work.Section 5.5 shows that LLM-generated pseudo-labels can support
+skill selection and recovery without ground-truth skill annotations. This setting still relies on an
+external judge to identify relevant skills. Learning from task outcomes alone remains an open ques-
+tion. Recovery also requires reliable correctness feedback at inference time. On a yes/no question,
+a verifier that rejects &quot;yes&quot; reveals that &quot;no&quot; is correct. Recovery gains on such tasks may therefore
+reflect the information in the feedback as well as the quality of the reflection.</blockquote></details></li><li><strong>Contribution clarity — page 15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>All task outcomes are evaluated using deterministic dataset-specific verifiers rather than LLM
+judges. The verifier first extracts the content inside&lt;answer&gt;...&lt;/answer&gt;; if the span is
+absent, the full response is passed to the dataset evaluator as a fallback. TheoremQA uses type-
+specific integer, floating-point, Boolean, or list evaluation; LogicBench normalizes yes/no answers;
+MedCalc-Bench uses its numeric tolerance rules; and CHAMP uses its numeric or closed-form eval-
+uator. Verifier exceptions are treated as incorrect predictions.</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +404,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>
@@ -98,7 +420,7 @@
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Provenance</p>
-            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-12-22</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-26 05:41:24</li><li>Last seen by Paper Scout: 2026-12-26 05:41:24</li></ul>
+            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-12-22</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-26 05:41:24</li><li>Last seen by Paper Scout: 2026-12-27 05:40:07</li></ul>
             <ul><li>arXiv: 2612.37318</li><li>arXiv IDs: 2612.37318</li></ul>
           </section>
           <section class="detail-panel">

@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>Provably Unforgettable RL: Formal Guarantees for Mitigating Catastrophic Forgetting in Continual Reinforcement Learning</h1>
           <p class="hero-copy">Maksim Anisimov, Matthew Wicker, Francesco Belardinelli</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,439 @@
             <p>In continual reinforcement learning (CRL), it is often important to reduce the risk of losing the agent&#x27;s previously acquired skills, commonly known as catastrophic forgetting. Most existing methods attempt to solve this problem with heuristics based on regularisation, replay or policy architecture. Instead, we prop...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The work presents a clear, theoretically sound, and empirically verified framework addressing catastrophic forgetting with formal guarantees in continual RL. The methodology is thoroughly detailed, assumptions are clear, baseline comparisons are appropriate, and code/hyperparameters are well documented.</p>
+      <p>The framework is restricted to discrete-action, finite-state (or discretised) episodic MDP setups and requires significant interaction rollouts to compute tight confidence sets for unknown environments, as explicitly discussed by the authors.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-27T06:04:50.134800+00:00.</p>
+        <p>Coverage: 54525 of 54525 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>In continual reinforcement learning (CRL), it is often impor-
+tanttoreducetheriskoflosingtheagent&#x27;spreviouslyacquired
+skills–commonlyknownascatastrophicforgetting.Mostex-
+isting methods attempt to solve this problem with heuristics
+basedonregularisation,replayorpolicyarchitecture.Instead,
+we propose a method which providesformal guarantees for
+catastrophic forgetting mitigationwhen training one shared
+policy without access to old-task data. We introduceProv-
+ably Unforgettable RL(PURL) – the first, to our knowl-
+edge,CRLapproachthatcertifiestheretainedperformanceof
+RL policies while adapting to new tasks. Our method bridges
+together policy certification, model uncertainty and locally
+invariantdomainframework.Whencomparedtostate-of-the-
+art methods,PURLachieves a highly competitive final per-
+formance while exhibiting the lowest average forgetting, in
+addition to having a formal upper </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>learned task,PURLconstructs a
+performancecertificatethatverifiesalowerboundonthepol-
+icy&#x27;s expected return. To deal with unknown MDPs,PURL
+usesinteractiondatatoconstructconfidencesetsforthetrue
+MDP and provides a high-confidence formal guarantee. The
+methodthencombinesneuralnetworkverificationandalin-
+ear program to identify acertified parameter region, inside
+which every policy is guaranteed to satisfy the lower bound
+on expected returns in old tasks. During adaptation, policy
+updates are restricted to the intersection of those parame-
+ter regions. Previous-task data is discarded after certifica-
+tion while performance certificates and parameter regions
+are used for future updates. Our main contributions are:
+•Formal guarantee for performance retention in </blockquote></details></li><li><strong>Contribution clarity — pages 1–2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>CRLfor-
+mulatedasthepreservationoflowerboundsonprevious-
+taskexpectedreturnsunderadaptationofasharedneural
+policy.
+•PURLalgorithmwhich combines finite-horizon perfor-
+mance certificates, statistically valid MDP confidence
+sets,neuralnetworkverificationandprojectedpolicyop-
+arXiv:2612.39528v1  [cs.LG]  23 Dec 2026
+Table 1: Comparison of continual learning approaches ap-
+plicabletoRL.Acertifiedreturnboundisanumericallower
+boundonexpectedreturnsinoldtasks,notmerelypreserva-
+tion of a frozen (task-specific) policy.</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>OverviewWe propose Provably Unforgettable Reinforce-
+mentLearning(PURL),aframeworkforsequentiallyadapt-
+ing a shared policy while certifying minimum expected re-
+turnsonpreviouslylearnedtasks.Foraparticulartask,letπ θ
+denote thepolicy being certified, with parametersθ∈R p.
+The framework applies to any discrete-action policy for
+which bounds on its action probabilities can be obtained
+over a parameter region. The behaviour policy used to col-
+lect training data need not coincide withπθ.
+The overall workflow is provided in Algorithm 1. After
+learning taskk, PURL collects additional interaction data
+and uses it to construct an MDP confidence set. Then, it
+certifies the trained policy&#x27;s return, and identifies a parame-
+ter regionΘk containing the trained parameters. Every pol-
+icy with parameters inΘk is guaranteed to meet a speci-
+fied return threshold on taskkwith high confidence. </blockquote></details></li><li><strong>Contribution clarity — pages 3–4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Later
+policy updates are projected onto the retained intersection
+Θ∩k = Θ ∩k−1 ∩Θ k, whereΘ ∩0 =R p. The collected task
+dataisdiscardedonceitscertifiedparameterregionhasbeen
+computed.
+Algorithm 1: Provably Unforgettable RL (PURL)
+Require:Tasks1:K,θ 0,ζ k,δ k, temperatureτ
+1:Θ ∩0 ←R p
+2:fork= 1, . . . , Kdo
+3:Trainpolicyfromθ k−1 ontaskkwithprojectiononto
+Θ∩k−1; collect dataDk
+4:M k ←ConfidenceSet(D k, δk)
+5: ˆJk ←CertifyParamRegion({θ k},M k)
+6:J mink ←J lowk +ζ k( ˆJk −J lowk )
+7:Θ k ←GrowParamRegion(θ k,Θ ∩k−1,M k, Jmink )
+8:Θ ∩k ←Θ ∩k−1 ∩Θ k; discardDk
+9:end for
+10:returnθ K,Θ ∩K,(J mink )k≤K
+MDP confidence set.LetD k denote the transitions col-
+lected on taskk, whose true finite-horizon MDP isM ⋆k.
+We assume finite, fully observed state and action spaces and
+bounded rewards. FromDk, we construct a confidence set
+Mk that satisfies
+PDk (M⋆k ∈M k)≥1−δ k.(1)
+We use(s, a)-rectangular </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>transition uncertainty sets
+Pk(s, a)⊆∆(S), lower boundsr k(s, a, s′)on the condi-
+tionalmeanrewards,andanadmissibleinitial-statedistribu-
+tion setϱ k. Then, thecoverage eventEk ={M ⋆k ∈M k},
+the following holds jointly:
+P ⋆k (· |s, a)∈ Pk(s, a),
+r⋆k(s, a, s′)≥r k(s, a, s′),
+ρ⋆k ∈ϱ k,
+(2)
+for every(s, a, s′). Our implementation uses binomial-KL
+transitionintervalsandHoeffdingrewardbounds.IfanMDP
+was known, all uncertainty sets would be singletons andEk
+wouldbetruedeterministically.Thecoverageeventisdefined
+independently of which parameter region is subsequently
+selected.
+From parameter regions to policy regions.Consider a
+parameter regionΘ⊆R p (e.g. an orthotope in our im-
+plementation). A neural network verification method (e.g.
+IBP) produces an outer approximation for each states
+QΘ(s)⊆∆(A)such that
+πθ(· |s)∈ QΘ(s)∀θ∈Θ, s∈ S.(3)
+The corresponding rectangular policy relaxation is
+ΠΘ </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>action value as
+QΘk,t(s, a) = minp∈Pk(s,a) ∑︂s′ p(s′) [︁rk(s, a, s′) +γB Θk,t+1(s′)]︁ .
+(5)
+The certificate is
+BΘk,t(s) =
+⎧
+⎨
+⎩
+0, s∈ S term,
+min
+q∈QΘ(s)
+∑︂
+a
+q(a)QΘk,t(s, a),otherwise. (6)
+HereS term consists of zero-reward absorbing states. The
+resulting certified expected return is
+Lk(Θ) = minρ∈ϱk
+∑︂
+s
+ρ(s)BΘk,0(s).(7)
+Theinnerminimisationin(5)accountsforMDPuncertainty,
+whiletheouterminimisationin(6)accountsforeveryaction
+distribution permitted byΘ. Both are linear programmes
+whentheuncertaintyandpolicysetsareinterval-constrained
+simplices.
+Theorem 1(Uniform parameter-region certification).As-
+sume the confidence-set coverage property(1)and sound
+policy enclosures(3). OnE k, simultaneously for every pa-
+rameter regionΘand everyθ∈Θ,
+Jk(πθ)≥L k(Θ).(8)
+Consequently, the guarantee holds with probability at least
+1−δ k overthedata.Inparticular,Θanditsreturnthreshold
+may be selected using </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the same data as the confidence set.
+Theresultfollowsbecausetherecursionproducesarobust
+Bellman lower bound for every distribution inQΘ(s)and
+every MDP inMk.
+Certified continual adaptation.Letθ k be the policy pa-
+rameters after learning taskk. PURL first computes the
+singleton certificate ˆJk =L k({θk}). A desired retention
+threshold may be specified directly. In our experiments, it is
+selected as
+J mink =J lowk +ζ k( ˆJk −J lowk ), ζ k ∈(0,1],(9)
+whereJ lowk ≤ ˆJk is a valid lower return reference. The
+algorithm then searches for a large parameter box satisfying
+θk ∈Θ k ⊆Θ ∩k−1, L k(Θk)≥J mink .(10)
+The certified region search is based on heuristics, so its for-
+mal soundness depends on the final verification byCerti-
+fyParamRegion. If no enlarged region passes verification,
+the singleton{θ k}remains feasible under (9). After certifi-
+cation, all later policy updates are projected </blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>ontoΘ∩k, and
+Dk is discarded.
+Corollary1(Formalmulti-taskperformanceretentionguar-
+antee).Suppose each taskkproduces a region satisfying
+(10). Then, with probability at least1−∑︁Kk=1 δk, simulta-neously for every taskk≤K,
+∀i≤k,∀θ∈Θ ∩k :J i(πθ)≥J mini .(11)
+Thus,everysubsequentprojectedpolicyupdatepreservesthe
+guarantees of all previously certified tasks. For known task
+MDPs, the result is deterministic.
+AunionboundoverE 1, . . . , EK establishesthecorollary.
+Duringtrainingontaskk,theguaranteeappliestopreviously
+completedtasks,butnotnecessarilytotaskkuntilitscertified
+parameter region is computed. Algorithms 1-2 summarise
+PURL and its parameter region verification.
+Certified bounds for continual learning metrics.Let
+J highk be the highest possible expected return in taskk,Jlowk
+the minimum expected return. Denote the scaled (expected)
+return as ˜︁Jk = (J k −J lowk )/(J highk −J lowk </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Task sequences.We evaluatePURLon four task-
+incremental learning (TIL) sequences (Fig. 1), using a one-
+hot task identifier appended to the policy input. Frozen-
+Lake (Towers et al. 2025) is a slippery5×5grid with
+five tasks, four actions, reward1at the goal,T= 50and
+γ= 0.98. All control tasks sequences have three tasks.
+Algorithm 2:CertifyParamRegion(Θ,M k)
+1:for alls /∈ Sterm do
+2:Q Θ(s)←SoundPolicyRelaxation(Θ, s)
+3:end for
+4:B Θk,T (s)←0for alls∈ S
+5:fort=T−1, . . . ,0do
+6:for alls /∈ Sterm do
+7:for alla∈ Ado
+8:ComputeQ Θk,t(s, a)by (5)
+9:end for
+10:ComputeB Θk,t(s)by (6)
+11:end for
+12:B Θk,t(s)←0fors∈ S term
+13:end for
+14:returnL k(Θ)by (7)
+Discrete-stateMountainCar(Voloshinetal.2022)isa32×32
+bin-resamplingMDP(1,024states,threeactions),withright-
+flag, left-hill and valley-parking objectives. CartPole has
+6,561discretisedstates,twoactionsandleft,rightandcentre
+objectives. Acrobot </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>tip up on the right
+ Acrobot 3: come to rest (small ̇θ)
+goal region failure region (Acrobot)
+Figure 1: Task-incremental learning sequences: slippery
+FrozenLake(top)andcontrolsequencesMountainCar,Cart-
+Pole and Acrobot (bottom).
+Task-Incremental Learning
+Performance and forgetting.Table 3 reports the final
+task-incremental learning results.PURLachieves AF0.000
+inFrozenLake,MountainCarandAcrobotand0.001inCart-
+Pole,comparabletothearchitecture-basedmethods.Among
+replay-free methods with a shared policy,PURLand LwF
+tendtohavethebestperformance.PURLachievesAP0.878
+onMountainCarand0.954onCartPole,closetoLwF(0.865
+and0.952, respectively). However,PURLtrails LwF on
+FrozenLake (0.729versus0.900) and Acrobot (0.610ver-
+sus0.705). This illustrates the stability–plasticity trade-off:
+restrictingpolicyupdatestocertifiedparameterregionspro-
+tects previous-task performance but may limit </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>stages.
+Certificationprotocols.InFrozenLake,PURLconstructs
+KL-basedtransitionconfidencesetsandrewardlowerbounds
+from roughly 1 million transitions collected during train-
+ing on each task. We useδi = 0.01andρ i = 1, yielding
+joint confidence0.95. These areend-to-end unknown-MDP
+guarantees: the same uncertainty sets are used to construct
+and certify the retained parameter regions. In the control se-
+quences, we collect additional transitions after task training
+by environment interactions using the learned policy with
+adjusted temperature. In those, the joint confidence level is
+0.97.Notethatthecollectedtransitionsarenotusedtoadapt
+the policy.
+Certified boundsand their tightness.Figure 4compares
+achieved performance with certified bounds under an un-
+known MDP. Bounds under the known MDP are included
+as well to show how model uncertainty affects the tight-
+ness of bounds. On Acrobot, the </blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>confidence sets give tight
+Table 3: Final average performance (AP), average incremental performance (AIP) and average forgetting (AF) on finite task
+MDPs,mean±s.e.overtenseeds.Allreturnsarenormalisedbytask-specificJ lowk , Jhighk .Exactexpectedvaluesarecomputedon the true finite MDPs.Bold: replay-free shared-policy methods whose 95%-confidence intervals (mean±1.96s.e.) overlap
+the best method&#x27;s value. The separate joint-training reference has no sequential AIP/AF.
+FrozenLake5×5MountainCar CartPole Acrobot
+Method AP↑AIP↑AF↓AP↑AIP↑AF↓AP↑AIP↑AF↓AP↑AIP↑AF↓
+PURL (ours)0.636±0.051 0.790±0.0310.000±0.0000.858±0.0310.879±0.0170.000±0.0000.955±0.0020.954±0.0030.000±0.0000.618±0.0290.727±0.0250.000±0.000
+I. Replay-free and shared policy
+LwF0.900±0.0280.950±0.010 0.088±0.0330.865±0.0090.872±0.013 0.009±0.0040.952±0.0020.952±0.0030.001±0.0000.705±0.0270.773±0.0290.003±0.003
+EWC 0.298±0.049 </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>T1 T2 T3
+T1
+T2
+T3
+0.79 0.79 0.79
+– 0.55 0.55
+– – 0.37
+Acrobot
 
-        <ul></ul>
+T1 T2 T3
+T1
+T2
+T3
+0.18 0.61 0.65
+– 0.67 0.83
+– – 0.55
+MountainCar
+
+T1 T2 T3
+T1
+T2
+T3
+0.56 0.61 0.62
+– 0.65 0.65
+– – 0.69
+CartPole
+0
+0.5
+1
+Certified bound
+After adapting to
+Region of task
+Figure 3: Certified performance bounds for the parameter
+regions.
+bounds:AP≥0.575,AIP≥0.677andAF≤0.058,against
+achieved0.618,0.727and0.000.OnFrozenLaketheycertify
+AP≥0.618and AIP≥0.712(achieved0.729and0.817).
+Its AF bound (≤0.362) is loose because every task&#x27;s peak
+returnisboundedonlybytheoptimum.OnMountainCarthe
+AP bound is similarly tight (0.752versus0.858), while AIP
+andAFarelooser(≥0.454and≤0.173).CartPole&#x27;sbounds
+are the loosest (AP≥0.690versus0.955, AF≤0.436) but
+stillinformative.WiththeknownMDP,thecertificatesofthe
+greedy policies coincide with their achieved returns. These
+results demonstrate both the ability ofPURLto certify </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>per-
+formanceretentionandprovideusefulperformanceretention
+bounds.
+Domain-Incremental Learning
+To investigate performance retention without task identity,
+we consider four disjoint5×5rooms within an11×11
+FrozenLake (top row in Figure 5). The rooms are separated
+by walls of holes, and each task has its own start and goal
+inside one room laid out as the corresponding5×5task.
+Slip probability, horizon and discount are as in the task-
+incremental sequence, and each task is trained for 1 million
+PPO steps. As opposed to the task-incremental setting, the
+policynowdoesnotreceiveataskidentifierandstatesvisited
+in the current room do not overlap with those of previous
+tasks.
+Figure 5 shows thatPURLachieves AP/AIP/AF of
+0.43/0.61/0.00, compared with0.11/0.32/0.15for LwF.
+Fine-tuningreaches0.19/0.44/0.66:itlearnseachroombut
+forgetsalmostallearlierones.CLEARreacheshigherperfor-
+mance </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(0.55/0.71/0.01), but requires storing and replaying
+previous-task experiences.PURLkeeps every room at the
+return it reached when trained there, and its certified lower
+bounds hold in all ten seeds, giving AP≥0.32with joint
+confidence0.96. Its lower AP than CLEAR reflects limited
+plasticity: after the first room (0.86of the optimum), later
+roomsreachonly0.19–0.44oftheiroptimawithinthecerti-
+fied regions.
+LwF, which was strong in the task-incremental setup,
+shows a failure mode here. With its best setting (λ= 1),
+it learns only the first room: its return on rooms 2–4 stays
+near zero even while they are trained, and it loses more than</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>core. MountainCar and CartPole: three inde-
+pendent 4B collections run in parallel, one core each.
+half of its return on room 1. The reason is that LwF&#x27;s distil-
+lation regulariser is evaluated on current-task states, which
+lie in the new room and do not cover previously encoun-
+tered rooms. It therefore holds the policy to its previous
+outputs where it should adapt, and leaves earlier rooms un-
+protected.Consistently,whenatleastaquarterofeachtask&#x27;s
+training episodes start in the other rooms, LwF retains them
+(AF≤0.07) and reaches AP up to0.91. In contrast,PURL
+restricts policy parameters to certified regions, preserving
+previous-taskperformanceindependentlyofwhichstatesare
+visited during subsequent training: its AF stays at most0.01
+at every coverage level.</blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>b];thisistighter
+than bounding logits separately and subtracting. Each gap
+boundispaddedoutwardby10 −10(1+|D|)againstfloating-
+point error. The formal results require the final bounds to be
+sound enclosures; fixed padding alone is not a general sub-
+stitute for a machine-checked floating-point error analysis.
+Greedyactioncover.Acandidateactionaisremovedonly
+ifanotheractionbisprovedstrictlybetterthroughoutthebox,
+i.e.,D Θba(s)&gt;0. Therefore all actions that could be greedy
+areincludedinA Θ(s),withtiessafelyretained.Therelaxed
+policysetpermitsdifferentallowedactionsacrossstatesand
+time, even when no single network inΘcould make those
+selections.Thisdeliberateover-approximationmakesL k(Θ)
+conservative but uniformly sound.
+Interval-simplex LP.For scoresv(s ′) =r i(s, a, s′) +
+γBt+1(s′), solveminp≤p≤p,∑︁ p=1 ∑︁ p(s′)v(s′)by starting
+atp=p and allocating residual mass1−∑︁ p in </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>ascending
+orderofv,upto p−p persuccessor.Anexchangeargument
+proves optimality: moving mass from a larger-score succes-
+sor to an available smaller-score successor never increases
+the objective. The dense sort takesO(|S|log|S|)per state-
+action pair and stage.
+For the larger finite control MDPs, the implementation
+retains observed successors and a window of globally low-
+valued states when evaluating worst-case mass. Any mass
+assignedtoremainingunenumeratedsuccessorsisconserva-
+tively valued at the next-lowest remaining score. This yields
+a lower bound on the full LP&#x27;s minimum when the cutoff is
+chosen over the current score ordering, hence cannot over-
+state the certificate. The window sizes wereW= 256for
+CartPole,W= 64for Acrobot and the full state space for
+MountainCar.Unvisitedstatesarenotassignedanoptimistic
+value of zero with negative step rewards: the trivial finite-
+horizon lower </blockquote></details></li><li><strong>Contribution clarity — pages 11–12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>bound isrmin
+∑︁T−t−1
+h=0 γh, and is zero onlywhen the reward lower bound permits it.
+GrowBox search.The search is a heuristic and its sound-
+ness rests on the final certificate. It first computes the sin-
+gleton policy&#x27;sQvalues on the certification model and de-
+finesT k(s)as the actions within toleranceκof the refer-
+ence greedy action&#x27;s value. Bisection selects the largestκ
+for which arbitrary choices within these sets keep a certified
+Algorithm 3:GrowBox(θk,Θ ∩k−1,M k, Jmink )
+1:Construct near-greedy action setsT k(s); bisectκuntil
+their certified value reachesJmink
+2:Θ←[θ k −w 0, θk +w 0]∩Θ ∩k−1;Θ ⋆ ← {θk}
+3:forh= 1, . . . , Hopt do
+4:Ascend log-volume with augmented-Lagrangian
+action-exclusion constraints; clip toΘ∩k−1
+5:ifhmodc= 0then
+6:Θ 32 ←outwardfloat32enclosureofΘ,intersected
+withΘ ∩k−1
+7:ifCertifyParamRegion(Θ 32,M k)≥J mink then
+8:Θ ⋆ ←Θ 32 if it improves the box-size </blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Protocol.Seeds 0–9 are used for all reported averages. At
+task boundaries the expected return of the finalgreedypol-
+icyiscomputedbyexactevaluationoneachfinitetaskMDP.
+Thetaskspecificationfixesallstartingdistributionsforeval-
+uation, and the exact optimal finite-MDP return provides
+J highi .J lowi is0on FrozenLake,−200on MountainCar and
+Acrobot, and−400on CartPole. The four-rooms sequence
+usesfourdisjointroomswithoutaone-hottaskID,unlikethe
+task-incremental sequences. All compared methods receive
+the same per-task interaction budget, one million environ-
+ment steps rounded up to whole rollouts, except Mountain-
+Car PackNet, which was trained for 307,200, 204,800 and
+655,360 steps on its three tasks.
+PURL hyperparameters and information access.In
+FrozenLake,ζ i = 1,J lowi = 0,δ i = 0.01per task, and
+one critic carried across tasks. The policy has two 128-unit
+ReLU hidden layers (17,540 </blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>parameters). PPO trains on a
+dense potential-shaped reward, whereas evaluation and cer-
+tificatesusethetaskreward.Table3andFig.2useconfidence
+setsbuiltfromeachtask&#x27;s≈1MPPOtrainingtransitions.The
+bounds in Figs. 3 and 4 come from a separate run that adds
+64M transitions per task, collected through the environment
+interface by the trained policy atτ= 1(Table 4); in that
+run each task&#x27;s data are deleted once its region is certified,
+the true MDP is used only for evaluation, and an earlier task
+keeps the bound certified at its own stage.
+In control tasks,ζi = 0.9withJ lowi =−200(Mountain-
+Car,Acrobot)and−400(CartPole).TherunsinTable3cer-
+tify on the exact finite MDP during adaptation. The bounds
+in Figs. 3 and 4 come from separate runs certified on con-
+fidence sets throughout training (1B transitions per task at
+τ= 64;δ i = 0.01split0.008/0.001/0.001between </blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>transi-
+tions,rewardsandthestartdistribution;thegoalsetislearned
+from observed terminations), which reach AP0.858,0.955
+and0.618on MountainCar, CartPole and Acrobot. Their
+reportedboundsre-certifytheregionsonrolloutsofthepol-
+icy saved after each task: 12B transitions atτ= 0.1(three
+independent 4B collections) for MountainCar and CartPole
+and the run&#x27;s own 1B transitions for Acrobot, with a time-
+uniform count bound; joint confidence≥0.97. These runs
+certifynoregionafterthelasttask,sotheT 3regionsinFig.3
+were certified post hoc in the same way (task 3&#x27;s own data,
+ζ= 0.9, insideΘ ∩2). Control rollouts are sampled from the
+finite MDP&#x27;s kernel; the learner sees only the samples.
+Tuning and comparability.FrozenLake baselines were
+tuned on held-out seeds 100–102 at the full budget by
+mean AP: EWCλ∈ {500,5000,50000}(5×10 4), SIc∈
+{300,3000,30000}(3000,ξ= 0.1),MASλ∈ {1,10,100}
+(10), LwFλ∈ </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +505,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>
@@ -98,7 +521,7 @@
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Provenance</p>
-            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-12-23</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-24 05:47:15</li><li>Last seen by Paper Scout: 2026-12-26 05:40:46</li></ul>
+            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-12-23</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-24 05:47:15</li><li>Last seen by Paper Scout: 2026-12-27 05:39:45</li></ul>
             <ul><li>arXiv: 2612.39528</li><li>arXiv IDs: 2612.39528</li></ul>
           </section>
           <section class="detail-panel">

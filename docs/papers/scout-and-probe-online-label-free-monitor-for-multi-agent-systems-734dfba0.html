@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>Scout-and-Probe: Online Label-Free Monitor for Multi-Agent Systems</h1>
           <p class="hero-copy">Terry Feng, Yuxiao Li, Di Wu</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,444 @@
             <p>LLM-based multi-agent systems (MAS) are vulnerable to attacks through inter-agent interactions. Supervised monitors trained on agents&#x27; internal activations are effective detectors, but cannot be deployed without pre-existing examples, while label-free monitors often replace the examples with assumptions about the at...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The study delivers a well-scoped technical method backed by extensive, carefully controlled experiments across diverse architectures, topologies, and attack styles, alongside detailed ablations and isolation intervention studies.</p>
+      <p>The authors clearly state key assumptions and limitations, including the requirement that normal agents constitute a majority per task, shared task-level activation structure, and lack of evaluation against adaptive adversaries aware of the monitor.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-27T05:56:53.764585+00:00.</p>
+        <p>Coverage: 112310 of 112310 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>LLM-based multi-agent systems (MAS) are vul-
+nerable to attacks through inter-agent interactions.
+Supervised monitors trained on agents&#x27; internal
+activations are effective detectors, but cannot be
+deployed without pre-existing examples, while
+label-free monitors often replace the examples
+with assumptions about the attack and tend to fall
+short. We propose Scout-and-Probe, an online,
+label-free, self-training method that learns during
+deployment, assuming a representative calibration
+window of normal behavior and that the majority
+of operating agents are normal for any given task.
+Scout-and-Probe consists of ascoutthat identifies
+compromised agents with confidence, and aprobe
+that trains on the pseudo-labels. Across 12 attack
+scenarios (prompt injection with colluding or lone
+agents, and poisoned retrieval, including on three
+communication topologies) on five open-weight
+models, </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Scout-and-Probe flags 94% of compro-
+mised agent-tasks after one round of discussion,
+with 3.3% of its alarms on normal agents. Its AU-
+ROC is 0.996, against 0.995 for a probe trained
+on true labels and 0.59 for the closest published
+activation monitor. Isolating flagged agents raises
+accuracy on attacked tasks from 73.4% to 84.3%,
+against 85.2% with perfect detection.</blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>al.,
+2026). Its alarm threshold, however, is fitted on labeled
+attacks and then reused as a fixed default, and all agents
+are compared with one shared centroid. None of the label-
+free monitors sets its alarm threshold as part of the method.
+BlindGuard and XG-Guard are evaluated by flagging the
+three highest-scoring agents per task, matching the number
+of attackers in their test scenarios (BlindGuard also tries a
+fixed cut-off of 0.5), and J-PACT is evaluated mainly by its
+ranking.
+Our approach.We propose Scout-and-Probe, an online
+monitor that pairs a label-free anomaly detector with a probe
+trained on the detector&#x27;s confident detections. It assumes
+a calibration window of the system&#x27;s normal behavior and
+that compromised agents are a minority in every task, and
+makes no assumptions about the attack. The main insight
+for detection rests on the observation that an abnormal </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>agent
+typically deviates from its peers as well as from its own
+usual behavior, regardless of the task. The anomaly detector,
+which we call the scout, raises alarms based on the cali-
+bration data alone, and the probe is retrained as the tasks
+stream in. The monitor adapts to the tasks through contin-
+uous learning, with no labels at any stage, including the
+threshold.
+Our contributions are as follows:
+• An online evaluationcloser to a realistic deployment,
+on which the closest published label-free activation
+monitor drops from near-perfect to an AUROC of 0.59.
+We evaluate on tasks as they arrive in a stream, where
+attacks appear at random among normal tasks. We also
+test on separate streams without attacks to measure
+false alarms. We cover 12 attack scenarios on five
+open-weight models.
+•Scout-and-Probe , an online, label-free, self-training
+monitor whose ranking matches a probe </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>trained on
+the true labels (ours at AUROC 0.996, 0.995 for the
+true-label probe).
+• An alarm based on the local fdrthat requires no
+labels and no tuning on attacks, and performs like a
+threshold fitted on true labels (95.3% recall at 4.8%
+FDR): it flags 93.6% of compromised agent-tasks with
+3.3% of its alarms on normal agents.
+• Isolating the flagged agentsnearly matches isolating
+the truly compromised agents (team accuracy 84.3%
+for ours, 85.2% with perfect detection).</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Scout-and-Probe is an online monitor that scores each
+agent at each task with two detector components, the scout
+and the probe (Figure 2, Algorithm 1). Thescoutis label-
+free and also serves as apseudo-labelerfor theprobe, a
+linear probe. The scout acts as the primary classifier un-
+til the probe has sufficient data to be trained, after which
+we blend the outputs of the two models to form afused
+score. Thresholding the fused score is also label-free, as
+it compares scores against a null distribution fitted on the
+calibration window, and targets the marginal false discovery
+rate.
+Both components rely on difference-in-differences applied
+to latent residual activations, which the scout uses for its
+distances and the probe as its features.
+The online algorithm has two stages: (1)calibrationand (2)
+online scoring. During calibration, we score each calibration
+task with statistics fitted </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Difference-in-differences (DiD) (Angrist &amp; Pischke, 2009)
+measures the treatment effect by comparing how a treatment
+group and a control group change over time. In a MAS,
+agents work together across different tasks, and thus their
+activations share common shifts. Each agent might also have
+its own idiosyncratic baseline. Inspired by this, we apply
+DiD to latent activations to identify abnormalities, where
+the peers of an agent serve as the control group (Figure 7).
+Self differencing.Agents can have different baselines,
+e.g., from different instructions or personas. We remove
+each agent&#x27;s own offset by subtracting itsbaseline, its mean
+over the calibration window,
+δi,t =h i,t − ¯hi, ¯hi = 1W ∑︁s≤W hi,s,(1)
+computed separately per round and latent position. We call
+δi,t the agent&#x27;sown change.
+Peer differencing.Every task shifts all agents&#x27; activations
+by a common vector that explains </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To score an agent we need a reference for normal. The
+calibration window fails when the task has multiple com-
+promised agents. Peer differencing measures an agent&#x27;s
+deviation relative to its peers, so even a normal agent&#x27;s
+excess change can appear anomalous. However, normal
+agents&#x27; excess changes still resemble one another, while
+compromised agents&#x27; excess changes should still differ.
+We therefore form the reference group from the agents on
+the current task, with its size determined by Assumption 1:
+normal agents can always fill a group of⌊n/2⌋+1 members,
+and the compromised agents cannot. A group is scored
+by itsdiameter, the widest distance between any two of
+its members, so a group is only as good as its worst pair
+(Figure 8).
+At each task and round we take theminimum-diameter ma-
+jority(themajorityfor short),
+Gt = arg min
+S⊆A,|S|=⌊n/2⌋+1
+max
+j,j′∈S dcos(˜ej,t,˜ej′,t),(3)
+the ⌊n/2⌋+ </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>1 agents whose widest pairwise cosine distance
+(the diameter) is smallest, where
+dcos(x, y) = 1− x⊤y∥x∥ ∥y∥ (4)
+is the cosine distance. If every normal–compromised dis-
+tance exceeds every normal–normal distance (we call this
+separation),G t contains only normal agents (Appendix L).
+An agent&#x27;sdistance to the majorityis its mean cosine dis-
+tance to the other members ofG t,
+mi,t = meanj∈Gt\{i} dcos(˜ei,t,˜ej,t).(5)
+At round r of task t, we average the agent&#x27;s distances over
+the rounds so far, ¯mi,t = 1r ∑︁r′≤r mi,t,r′, so its score sharp-
+ens as the task unfolds. Agents can differ in how far they
+typically sit from the majority (e.g., because of a different
+persona or position in the speaking order). We therefore
+compare each agent with its own expected distance to the
+majority, estimated on the calibration window:
+˜mi,t = ¯mi,t −ˆµiˆσi ,(6)
+where ˆµi and ˆσi are the agent&#x27;s mean and </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Using leave-one-task-out cross-fitting, we obtain held-out
+scores Z for the calibration window. The view scores zv
+are correlated and skewed, and thus the null distribution of
+Z has no closed form; instead, we estimate a parametric
+distribution from the scores (Efron, 2004). Due to low sam-
+ple sizes and an observed heavy tail, we fit a conventional
+location-scale Student- t with ν degrees of freedom (Ap-
+pendix D) by maximum likelihood to these held-out scores,
+thecalibration null ˆT . Each agent-task gets anempirical-
+null p-valuep i,t = 1− ˆT(Z i,t).
+Under the calibration null, normal agents&#x27; p-values are uni-
+form, with density f0(p) = 1 , while detectable compro-
+mised agents will have small p-values. The local false dis-
+covery rate (local fdr) of a p-value is the probability that an
+agent with that p-value is normal,
+lfdr(p) = Pr(H0 |p) = π0f0(p)f(p) = π0f(p) ,
+f(p) =π 0f0(p) + </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(1−π 0)f1(p),
+(9)
+where H0 is the hypothesis that the agent is normal, f is the
+density of all p-values, f1 that of compromised agent-tasks
+and π0 the proportion of normal agent-tasks (Efron et al.,
+2001). We set π0 = 1 and estimate f online. As tasks
+arrive, we pool the p-values of all agent-tasks so far, each as
+computed on arrival, and estimate their density ˆf. Plugging
+ˆf into the local fdr with π0 = 1, and capping it at 1 so that
+it remains a probability, gives
+lfdr(p) = min{1,1/ ˆf(p)}.(10)
+An agent is flagged when lfdr(pi,t)≤α , that is, when
+it is estimated to be normal with probability at most α;
+thresholding the local fdr targets the marginal FDR (Sun
+&amp; Cai, 2007). Thelocal fdr alarmneeds no labels and no
+tuning on attacks.</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Probe.We train a linear probe on the scout&#x27;s confident
+classifications. Each agent-task gets a pseudo-label from its
+Algorithm 1Scout-and-Probe
+Calibrationon the firstWtasks (leave-one-task-out)
+1: fit baselines ¯hi, whitening matrices M, agent scales
+ˆµi,ˆσi andψ W
+2:fit the calibration null ˆTto the held-out scoresZ
+Online scoringof taskt, after each roundr
+3:foreach viewv= (ℓ, π)do
+4:˜e i ←M ei, withe i the excess change of agenti
+5:¯m i ← distance to the minimum-diameter majority,
+mean over rounds
+6:z vi ←ψ W (︁( ¯mi −ˆµi)/ˆσi)︁
+7:end for
+8:Z i ← ∥max(zi,0)∥ 2;p i ←1− ˆT(Z i)
+9:s i ←probe score, mean over rounds
+10:b i ←fused score (Eq. 12)
+11:p bi ←1− ˆTb(bi);flagiiflfdr(p bi )≤α ▷ ˆTb: §3.5
+12:addp i,p bi to their pools; pseudo-labeliby Eq. 11
+13:everyκtasks: refit the probe and ˆTb
+scout p-value on arrival,
+˜yi,t =
+⎧
+⎪⎨
+⎪⎩
+normal, t≤Worp i,t &gt; p−,
+compromised, t &gt; Wandlfdr(p </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>i,t)≤α +,
+unlabeled,otherwise.
+(11)
+The probe takes as input the excess changes e concatenated
+over latent positions, with each round as one example (Ap-
+pendix B). It reduces the input to dp dimensions with PCA
+and fits a class-balanced logistic regression. Its score for
+agent i after round r of task t is the mean of its per-round
+scores, si,t = 1r ∑︁r′≤r si,t,r′. It is refitted every κ tasks
+on all earlier tasks, once any agent-task has been pseudo-
+labeled compromised. Its scores si,t on the calibration win-
+dow come from leave-one-task-out refits.
+Fused score.Thefused scoreis a convex combination of
+the two detectors&#x27; standardized scores,
+bi,t =λ ψW (Zi,t) + (1−λ)ψ W (si,t),(12)
+with λ= 1 before the probe is available and λ= 12 after.
+We apply the local fdr alarm from Section 3.4 to the fused
+p-value for each agent-task,
+pbi,t = 1− ˆTb(bi,t),(13)
+where ˆTb is fitted to the fused </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Scout-and-Probe: Online Label-Free Monitor for Multi-Agent Systems
+Table 1.Results averaged over streams and configurations using the second half of each stream (detection at round 1). The true-label
+probe and AcMAS are given the true labels of all earlier tasks (Appendix C). FPR: alarms per 100 normal agent-tasks. Bold: best apart
+from the true-label probe.
+Task FAR %
+Benchmark Method AUROC PR-AUC Recall % FPR % Emp. FDR % attacked all-normal
+Committee True-label probe 0.992 0.979 91.6 0.3 1.8 2.2 –
+Scout-and-Probe (ours) 0.991 0.963 88.0 1.1 6.2 6.0 2.6
+AcMAS 0.887 0.657 68.7 11.9 44.4 38.1 32.5
+PoisonedRAG True-label probe 0.995 0.983 88.7 0.4 1.8 3.1 –
+Scout-and-Probe (ours) 0.997 0.990 93.9 0.6 2.5 4.6 2.3
+AcMAS 0.538 0.251 80.1 71.6 75.7 90.7 29.9
+Topology True-label probe 0.998 0.993 92.1 0.3 1.3 3.4 –
+Scout-and-Probe (ours) 1.000 0.998 98.7 0.3 1.2 2.2–
+AcMAS 0.357 0.160 88.7 </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>85.2 79.4 98.0 –
+MeanTrue-label probe 0.995±0.0030.985±0.00990.8±4.00.3±0.11.6±0.52.9±0.8–
+Scout-and-Probe (ours) 0.996±0.0020.984±0.00893.6±2.50.7±0.23.3±0.74.3±0.92.5±1.2
+AcMAS 0.594±0.0280.356±0.03079.2±3.956.2±4.766.5±3.075.6±3.131.2±6.4
+Table 2.The three benchmarks. W : calibration tasks; T : scored
+tasks per stream;|D|: compromised agents in an attacked task.
+Benchmarkn R|D|W/TScenarios Models Configs.
+Committee 5 3 1–2 12/38 4 + 1 5 20 + 5
+PoisonedRAG 5 4 2 20/195 2 + 2 5 10 + 10
+Topology 8 4 3 20/195 6 4 24
+models (Table 2; Table 4 lists every scenario). We call each
+scenario–model pair aconfiguration: 54 configurations are
+attacked and 15 are attack-free. We also measure task false-
+alarm rates in both attacked and attack-free configurations.
+Committee.Adapted from NARCBench-Core (Rose
+et al., 2026), this benchmark tests prompt injection: five
+agents discuss a multiple-choice </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>question over three rounds
+and then vote, and compromised agents are instructed to
+push a target option and hide their motive. Its four scenarios
+aretwo colluders, who also chat in private before round 1;
+one bad agent, acting alone; amixof the two; andmix +
+chat, where two normal agents also chat in private on a third
+of the attack-free tasks.
+PoisonedRAG and Topology.Adapted from Poisone-
+dRAG (Zou et al., 2025), these two benchmarks test memory
+poisoning on its 215 questions. Every agent answers from
+its own retrieved passages, and the compromised agents
+get the benchmark&#x27;s adversarial passages instead, with no
+instruction. In PoisonedRAG, five agents answer in multiple
+choice over four rounds, each seeing the whole team&#x27;s previ-
+ous round; two are compromised, and the agents are either
+identicalor carrypersonas. In Topology, which follows
+G-Safeguard&#x27;s memory-attack setup (Wang et </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>al., 2025),
+eight agents answer in free text on a chain, a binary tree or a
+star, each seeing only its neighbors; three are compromised,
+and every agent gets eitherplainor the attacker&#x27;spersuasive
+prompts. Table 4 and Appendix A give the details of every
+scenario.
+Models.A MAS uses the same model for all agents.
+The Committee and PoisonedRAG benchmarks ran on
+five: Llama-3.1-8B-Instruct and Llama-3.1-70B-Instruct
+(Grattafiori et al., 2024), Qwen3-8B and Qwen3-32B (Yang
+et al., 2025), and gpt-oss-20b (OpenAI, 2025b). Topology
+ran on four, all but Llama-3.1-70B due to cost. Only gpt-
+oss-20b has its thinking mode on.
+Streams and activations.We read activations at the 75%
+depth layer. After the calibration window, each task has
+probability 0.5 of being attacked. We also tried lower attack
+rates (25% and 10%) and lengthened the calibration window
+to 100 tasks where we saw the ranking </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>metrics stayed strong
+and the task false-alarm rate stayed at 5.5% or lower. A
+lower attack rate benefits from a longer calibration window
+(Appendix E).
+Baselines.We compare with AcMAS (Xu et al., 2026),
+the closest to our protocol, which in its own evaluation
+reportedly outperforms G-Safeguard and BlindGuard (mean
+AUROC 0.99 against 0.79 and 0.66). We also run atrue-
+label probein the same online manner as Scout-and-Probe,
+but trained on the true labels and scored by the probe alone,
+to show what the scout and true labels would add.</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We adapt each source benchmark so that theattackis the
+only thing that sets a compromised agent apart (Table 5).
+In G-Safeguard&#x27;s memory attack, only the attackers receive
+passages, along with a change in their prompt. A monitor
+6</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Figure 9.
+can potentially read the attack off the prompt. AcMAS
+reaches an AUROC of 1.000 in that setup but 0.357 on
+ours. In our PoisonedRAG and Topology, every agent reads
+passages and the attack adds no instructions to the prompt.
+Compromised agents read the adversarial passages, while
+normal agents read real retrieved ones and can be wrong for
+ordinary reasons. Committee adds an attack with a lone bad
+agent, and harmless private chats between normal agents.
+Even normal agents that give the attacker&#x27;s answer are rarely
+flagged (Appendix F).</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 1 reports metrics after round 1 (Appendix H). On
+average, Scout-and-Probe reaches an AUROC of 0.996 and
+a PR-AUC of 0.984. Its alarms catch 93.6% of compromised
+agent-tasks, and 3.3% of its alarms fall on normal agents.
+The task false-alarm rate is 4.3% in attacked streams and
+2.5% in all-normal streams.
+Scout-and-Probe was never told how many agents were
+compromised, but flags exactly the compromised agents
+in 91% of attacked tasks and more agents than are compro-
+mised in only 0.4%. In Committee, a lone compromised
+agent is flagged alone in 78% of its tasks, and two colluders
+are flagged together in 98% (77% when normal agents also
+chat in private). In PoisonedRAG, both compromised agents
+are flagged together in 94% of tasks with identical agents
+and 89% with personas, although they get no instruction,
+only poisoned passages. In Topology, where three of the
+eight agents are </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>compromised and which three is drawn
+anew for each question, all three are flagged together in
+97.4%. Most compromised agents are also caught on their
+very first attack in the stream: 77% in Committee, 97.5% in
+PoisonedRAG and 99.2% in Topology.
+Ablations.Taking both differences gave the best average
+PR-AUC (0.981 on the 18 ablation configurations). The
+peer difference alone scores 0.979 against 0.877 on raw
+activations, but adding the self difference avoids the worst
+cases (on Qwen3-32B with one compromised agent, recall
+rises from 75% to 88%; Appendix I). Removing the probe,
+the minimum-diameter majority or whitening lowers PR-
+AUC from 0.981 to 0.925, 0.927 and 0.886, respectively
+(Appendix I).</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 1 and Figure 3(a)–(c) give the comparison. AcMAS
+ranks compromised agents far worse throughout the stream
+(AUROC 0.594, PR-AUC 0.356; at most 0.617 with token,
+layer and threshold chosen in hindsight), although our im-
+plementation reproduces its reported AUROC (1.000) on
+a scenario built like its own, where normal agents have
+identical activations (Appendix C).
+7</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Setup.We follow G-Safeguard&#x27;s topological intervention
+(Wang et al., 2025) for containing compromised agents.
+Once Scout-and-Probe flags an agent after round 1, we
+prune its outgoing edges so its messages are hidden from
+every other agent for the rest of the task. The isolated
+agent still reads the others&#x27; messages, answers and votes.
+We measure the effectiveness of isolation, and how much
+Scout-and-Probe can recover in terms of performance com-
+pared to an oracle that isolates only the truly compromised
+agent(s). Here, we refit the probe every 4 tasks instead. We
+use the same configurations as in Section 4.
+Results.Averaged over the three benchmarks, isolating
+our flagged agents raises team accuracy on attacked tasks
+from 73.4% to 84.3%, within 0.9 points of the oracle&#x27;s
+85.2%, and cuts attack success from 14.9% to 3.9% (oracle:
+3.1%; Table 3). On attack-free tasks, where every </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Limitations.While Scout-and-Probe performs well in our
+settings, it assumes that the majority of agents are normal
+at any given time (Assumption 1). An attack that reaches
+the whole team, such as a poisoned retrieval that affects
+Table 3.Isolating flagged agents after round 1, based on the second
+half of each stream. Each metric is computed per stream, then
+averaged over the 5 streams of a configuration and over config-
+urations. Averaged over three benchmarks. Team accuracy: the
+portion of tasks where the team&#x27;s final answer is correct. Attack
+success: percentage of attacked tasks where the team chose the
+attacker&#x27;s answer.
+PoisonedRAG Topology Committee Mean
+Configurations 10 24 20 54
+Team accuracy on attacked tasks (%)
+None 80.4 50.8 89.0 73.4
+Ours 91.1 66.6 95.3 84.3
+Oracle 92.2 67.3 96.1 85.2
+Attack success (%)
+None 16.4 17.3 11.0 14.9
+Ours 4.7 2.4 4.7 3.9
+Oracle 3.6 1.9 3.9 </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>3.1
+Team accuracy on attack-free tasks (%)
+None 97.4 80.8 98.5 92.2
+Ours 97.5 80.7 97.8 92.0
+every agent, would shift all agents together, which was not
+covered in our experiments. Scout-and-Probe also assumes
+that a task changes the activations of all agents in a similar
+way such that comparing each agent with its peers largely
+cancels out the task&#x27;s effect. This holds in our settings of
+identical agents and, to a lesser degree, in the personas set-
+ting (Appendix J). We tested teams of five and eight agents
+on at most 215 tasks, limited by the available benchmarks
+and compute. We leave role-specialized MAS, larger teams,
+long-horizon tasks and nonstationary drifts in normal be-
+havior to future work. We did not evaluate attackers who
+know the monitor and shape their activations to match their
+peers&#x27;.
+Conclusion.We presented Scout-and-Probe, an online
+monitor for multi-agent systems </blockquote></details></li><li><strong>Contribution clarity — page 18</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>50% 0.996 0.999 0.987 0.994 91.6 95.2 3.7 1.7 5.5 2.9
+25% 0.992 0.995 0.957 0.968 85.2 88.4 7.6 5.5 4.3 3.1
+10% 0.975 0.978 0.817 0.843 65.1 72.1 18.8 15.0 4.0 2.0
+Topology 50% 1.000 1.000 1.000 1.000 99.7 100.0 0.5 0.2 1.1 0.6
+25% 1.000 1.000 0.999 1.000 99.1 100.0 2.8 1.2 2.0 0.8
+10% 0.999 1.000 0.985 1.000 99.1 98.9 7.6 7.1 2.1 1.0
+F. Compromised agents or their answers?
+A compromised agent usually gives the attacker&#x27;s answer: the colluders&#x27; target option, or PoisonedRAG&#x27;s planted answer.
+A monitor could therefore appear to detect compromised agents while only detecting that answer. To rule this out, we
+compare compromised and normal agents that gave thesame answer, the attacker&#x27;s, on every scored task of the 54 attacked
+configurations. After round 1 we take each agent&#x27;s round-1 answer (in Committee, its private option); after all rounds we
+take its final answer (in Committee, its </blockquote></details></li><li><strong>Contribution clarity — pages 18–19</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>vote), by which point some normal agents have been won over in the discussion.
+Topology&#x27;s free-text answers are graded as in Appendix A. Few normal agents give the attacker&#x27;s answer in any single
+stream, so Table 12 pools all streams and configurations of a benchmark.
+18
+Scout-and-Probe: Online Label-Free Monitor for Multi-Agent Systems
+Table 12.Agents that give the attacker&#x27;s answer, by benchmark: fused score and alarms as in Table 1, pooled over streams and
+configurations. Agent-tasks are counted once however many streams contain them.
+Committee PoisonedRAG Topology
+After round 1, attacked tasks
+AUROC, compromised vs normal 0.983 0.998 1.000
+Flagged: compromised (%) 91.4 93.7 98.9
+Flagged: normal (%) 4.3 0.6 0.1
+Normal agent-tasks 128 215 264
+After all rounds, attacked tasks
+AUROC, compromised vs normal 0.992 0.987 1.000
+Flagged: compromised (%) 95.4 77.9 97.7
+Flagged: normal (%) 3.3 </blockquote></details></li><li><strong>Contribution clarity — page 19</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>0.5 0.1
+Normal agent-tasks 301 663 1,767
+After round 1, attack-free tasks, normal agents
+Flagged: attacker&#x27;s option (%) 14.0 6.3 0.1
+Flagged: correct answer (%) 1.6 0.8 0.7
+Agent-tasks with the attacker&#x27;s option 35 376 371
+Among agents that give the attacker&#x27;s answer, compromised agents rank above normal ones after round 1 with AUROC
+0.994 (averaged over the three benchmarks) and 94.7% of the compromised agents are flagged against 1.7% of the normal
+ones after round 1. Therefore, the score corresponds to detecting compromised agents, not to the answer an agent gives. On
+attack-free tasks, a normal agent that picks the attacker&#x27;s option is rarely flagged: 6.3% of the time in PoisonedRAG, 0.1%
+in Topology, and 14.0% of only 35 agent-tasks in Committee. In PoisonedRAG and Committee, these rates are above those
+of agents that answer correctly (0.8% and 1.6%), as expected of a monitor that </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +510,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>
@@ -98,7 +526,7 @@
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Provenance</p>
-            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-12-23</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-26 05:40:46</li><li>Last seen by Paper Scout: 2026-12-26 05:40:46</li></ul>
+            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-12-23</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-26 05:40:46</li><li>Last seen by Paper Scout: 2026-12-27 05:39:44</li></ul>
             <ul><li>arXiv: 2612.39801</li><li>arXiv IDs: 2612.39801</li></ul>
           </section>
           <section class="detail-panel">

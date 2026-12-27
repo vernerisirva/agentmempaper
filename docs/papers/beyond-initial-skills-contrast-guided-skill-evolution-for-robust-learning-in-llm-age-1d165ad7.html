@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>Beyond Initial Skills: Contrast-Guided Skill Evolution for Robust Learning in LLM Agents</h1>
           <p class="hero-copy">Yizhong Zhang, Haotian Zhang, Ao Yu, Zhenya Huang, Qi Liu, Shijin Wang</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,410 @@
             <p>Large language model (LLM) agents can learn continually by accumulating and updating external procedural skills while keeping their model parameters frozen. Existing approaches typically evolve these skills by revising prior skills based on interaction experiences collected from new tasks. However, we find that thei...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The paper tackles an important and clearly demonstrated failure mode in LLM agent continual learning (initialization sensitivity) with a well-motivated algorithmic approach. The experimental protocol is rigorous, using held-out test splits and objective environment success metrics, and is accompanied by comprehensive ablation studies.</p>
+      <p>The authors document the increased computational overhead (token and call volume) compared to simpler baselines, reliance on base model reasoning capacity, and the surrogate nature of historical action probability scoring.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-27T06:10:56.798467+00:00.</p>
+        <p>Coverage: 103790 of 103790 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>complementary
+strengths for effective updates. Specifically, given the same interaction experience, Skill-CoE constructs two evo-
+lution candidates by revising the current skill and reconstructing a new skill, respectively. It then compares their
+executions on the same tasks using a pairwise preference objective, with the current skill serving as a fixed ref-
+erence to identify complementary strengths. Guided by these comparisons, Skill-CoE recombines the candidates
+to incorporate useful new procedures while preserving effective existing experience. Experiments on ALFWorld,
+AppWorld, ScienceWorld, and SpreadsheetBench show that Skill-CoE consistently achieves stable learning gains
+across all evaluated initial skills and outperforms existing methods in final test performance. Code is available at
+https://anonymous.4open.science/r/Skill-CoE-2737.</blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>D1 D2 D3
+Initial skill
+0
+5
+10ΔSR (pp)
+0 2 4 6
+Training epoch
+60
+70
+80
+90Validation SR (%)
+(a) Performance across initializations (b) Learning dynamics
+SkillOpt Skill-Pro ACE SkillOpt Skill-Pro ACE
+Figure 1:Learning from different initial skills on ALFWorld.(a)Final test SR (top) and gains over each method&#x27;s initial perfor-
+mance (bottom, percentage points). D1–D3 correspond to Easy, Medium, and Hard source tasks (Section 4.1).(b)Validation SR
+during learning from D3.
+collected interaction experience. Each revised skill then guides subsequent interactions and serves as the basis for the
+next update, allowing the influence of initial skills to propagate through successive interaction and update cycles (Ding
+et al., 2026). Achieving robust skill evolution across different initial skills therefore presents two key challenges.C1:
+How can we explore effective update directions beyond the </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>structure imposed by the current skill?C2:As different
+update directions may improve some behaviors while degrading others, how can we identify their complementary
+strengths and leverage them for more effective skill updates?
+To address these challenges, we proposeSkill-CoE, aContrast-guided skillEvolution framework for robust skill
+evolution in LLM agents. To be specific, given the same interaction experience, Skill-CoE first explores two alterna-
+tive update directions by revising the current skill and reconstructing a new skill directly from experience(C1). It then
+contrasts their executions on the same tasks to identify complementary behavioral strengths(C2). We adapt a pair-
+wise preference objective from DPO (Rafailov et al., 2023), using the current skill as a fixed reference to quantify the
+behavioral changes induced by each update direction. The resulting contrasts guide skill </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Direct Preference Optimization (DPO) (Rafailov et al., 2023) learns a policy from a preference datasetP, where each
+tuple(x, y+, y−)indicates that responsey + is preferred toy − for the same inputx. Given a trainable policyπ φ and a
+fixed reference policyπ ref, DPO minimizes:
+LDPO(φ) =−E (x,y+,y−)∼P
+[︃
+logσ
+(︃
+βlog πφ(y+ |x)πref (y+ |x) −βlog πφ(y− |x)πref (y− |x) )︃]︃ ,(2)
+whereσ(t) = (1 + exp(−t)) −1 is the logistic sigmoid andβ &gt;0scales the relative log-probability difference. The
+objective updatesφto increase the log-probability gap between preferred and dispreferred responses relative to the
+reference policy. We borrow this objective&#x27;s pairwise, fixed-reference form to optimize skill text rather than model
+parameters (Section 3.3.1).</blockquote></details></li><li><strong>Contribution clarity — pages 3–4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Existing records capture only behaviors underω k and provide no outcomes for alternative procedures. We therefore
+execute both candidates on comparison tasksX k under the same initial states and interaction budgets, settingXk =T k
+in all reported experiments. Letτ x(ω)denote the trajectory produced by skillω, withτ x(ωk) =τ k,x. We construct
+within-task preferences based on returns:
+Ex =
+{︁
+(x, τx(ω), τx(ω′)) :ω, ω′ ∈ {ωk, ωrev, ωrec}, R(τx(ω))&gt; R(τx(ω′))}︁.(4)
+Each paire= (x, τ +e , τ−e )consists of a preferred and a dispreferred trajectory. We defineX ∆k ={x∈ X k :
+|Ex|&gt;0}and aggregate the fixed preference evidence asE k = ⋃︁x∈X ∆k Ex. Comparisons against the current skill
+3
+Skill
+0.69 0.69 0.69
+0.20 0.40 0.30
+0.30 0.20 0.25
+0.18 0.16 0.17
+v
+LLM agent
+Environment
+Current skill
+Experience
+Revision
+Reconstruction
+same task 𝒙
+skill reorganization
+/ recombination
+ℰ : (τ⁺, τ⁻)
+R(τ⁺) &gt; </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Recorded-action scores.To evaluate candidate skills without additional environment execution, we replace only the
+skill text and use the frozen model to score recorded actions under fixed histories. For trajectoryτ= (z n)Tτn=1 on task
+x, letI τ contain action or code token positions. We define
+s(ω;τ) = 1|Iτ | ∑︂n∈Iτ logP θ(zn |x, ω, z&lt;n).(5)
+All candidates use identical scoring positions and recorded prefixes, including preceding actions, observations, and
+explanatory text. Only action or code tokens contribute to the score, focusing the comparison on execution choices.
+Preference objective.A single trajectory score does not express preference for higher-return behavior. We compare
+preferred and dispreferred scores and subtract the corresponding gap under the fixed skillω k, so all candidates are
+evaluated relative to the same pre-update state. Borrowing the logistic form of DPO with </blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>scale fixed to 1, we define
+ℓe(ω) =−logσ
+(︁
+[s(ω;τ +e )−s(ω;τ −e )]−[s(ω k;τ +e )−s(ω k;τ −e )])︁ .(6)
+4
+A positive argument toσindicates an increased score advantage for the preferred trajectory. The loss gives dimin-
+ishing benefit to large improvements while continuing to penalize regressions. We then average within each task and
+across tasks so that tasks with more preference pairs do not receive greater total weight:
+L(ω) = 1|X ∆k | ∑︂x∈X ∆k 1|Ex| ∑︂e∈Ex ℓe(ω).(7)
+The aggregate loss guides base selection and candidate acceptance, while pairwise losses guide donor and case se-
+lection. These losses measure relative action support under fixed histories and serve as search surrogates for skill
+text.</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Evidence-guided generation.Following feedback-driven text optimization (Pryzant et al., 2023), behavioral analy-
+sis first extracts effective procedures and applicability conditions from the selected pairs and replay:
+Bj =U analysis(E improvej ,E keepj ,S replayj ).(9)
+Rule alignment then givesM j =U align(Bj, ωbase, ωdonorj ), mapping these findings to missing or conflicting rules and
+content to preserve. The donor input is omitted when unavailable.
+Edit planning combines these findings and mappings with feedback from the preceding attempt:P j =
+Uplan(Bj, Mj, fj−1), withf 0 =∅. The resulting plan guides local edits to the fixed base:
+ωcandj = Apply(︁ωbase, Uedit(ωbase,P j))︁ .(10)
+Unaddressed content is preserved. Appendix A.3 details the stages and failure handling.
+Search and update.Candidates are scored on all fixed evidenceE k. We stop at the first scored attemptj ⋆ </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>≤J
+satisfyingL(ω candj⋆ )&lt;L(ω base); setj ⋆ =∞if none succeeds. The next learning skill is
+ωk+1 =ω out =
+{︄
+ωcandj⋆ , j ⋆ ≤J,
+ωbase, j ⋆ =∞. (11)
+Before stopping, scored nonimproving candidates enterC j+1, and their edits and loss changes formf j for the next
+attempt. The agent continues fromω k+1; validation separately selects the best version for final testing (Section 4.1).
+5</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Benchmarks and metrics.We evaluate on four benchmarks:ALFWorld(Shridhar et al., 2021) for household
+object manipulation through text actions;AppWorld(Trivedi et al., 2024) for cross-application tasks using code and
+APIs;ScienceWorld(Wang et al., 2022) for 30 types of interactive scientific tasks; andSpreadsheetBench(Ma et al.,
+2024) for real-world spreadsheet manipulation following natural-language instructions. We report success rate (SR)
+on ALFWorld, ScienceWorld, and SpreadsheetBench, and average environment score (AS) on ScienceWorld. For
+AppWorld, we report task goal completion (TGC) and scenario goal completion (SGC), where SGC requires success
+on all task variants within a scenario.
+Backbone models.Our main experiments use the frozen Qwen3.8-27B for task execution and external knowledge
+updates. Agents alternate planning, actions, and environment feedback. We additionally </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>reference.
+Initialization.ALFWorld and AppWorld use either empty initialization or skills constructed from source tasks;
+ScienceWorld and SpreadsheetBench use empty initialization. We construct D1–D3 from Easy, Medium, and Hard
+source-task groups using the same extraction procedure and knowledge budget. Additional robustness settings use
+random equal-sized partitions (R1–R3) and task-scenario or task-type groups (T1–T3). Source tasks are disjoint from
+training, validation, and test tasks. Appendix B provides construction and split details.
+Learning protocol.Training tasks are divided into five batches per epoch, with learning budgets specified in Ap-
+pendix B.8. Within each benchmark, initialization conditions share the same training tasks and batch partitions. For all
+learning methods, we evaluate on a fixed validation set after each batch to select the final checkpoint, without </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>rejecting
+updates. The best-validation version is frozen for testing. Tables 1–4 and Figure 5 report means over three inde-
+pendent full learning runs from the same initialization, each with fresh experience collection and knowledge updates
+(randomness protocol in Appendix B.6).</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Skill-CoE outperforms existing learning methods.Starting without pre-existing task-specific skills, Skill-CoE
+achieves the best task performance across all four benchmarks (Table 1). After averaging three independent learn-
+ing runs, it retains an advantage over the strongest baseline of 6.96 percentage points in ALFWorld SR, 3.17 points
+in AppWorld TGC, 2.78 points in ScienceWorld AS, and 6.67 points in SpreadsheetBench SR, while also leading
+in AppWorld SGC and ScienceWorld SR. It also uses the fewest interaction steps on AppWorld, ScienceWorld, and
+SpreadsheetBench. We further examine how alternative update directions, within-task preferences, and guided recom-
+bination contribute to these gains.</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>10.74
+Trajectory-based memory methods
+Memory74.38 ±2.40 24.35 73.02 ±2.81 54.76±4.12 20.50 58.02 ±1.94 40.10±2.34 18.26 59.52 ±2.68 8.83
+RAG76.62 ±2.15 22.92 74.80 ±2.25 57.74±3.72 20.81 59.53 ±1.73 42.56±2.10 16.05 62.86 ±2.14 7.95
+External knowledge update methods
+ExpeL82.09 ±1.29 22.27 77.58 ±2.41 60.12±4.49 20.15 66.04 ±2.46 45.02±1.48 14.34 67.74 ±1.09 8.88
+ACE85.07 ±3.25 12.7382.54 ±3.49 69.64±4.72 13.66 74.60 ±2.29 56.95±2.72 14.66 68.10 ±3.30 7.18
+Skill optimization methods
+SkillOpt86.07 ±2.62 13.81 81.75 ±1.91 68.45±2.73 18.13 68.74 ±1.20 50.92±2.58 13.45 74.40 ±3.85 7.82
+Skill-Pro85.82 ±3.42 18.95 77.78 ±3.38 62.50±4.72 19.74 63.18 ±2.82 45.51±3.70 18.05 73.21 ±2.23 8.12
+Skill-CoE93.03 ±1.88 14.0585.71 ±2.06 73.81±2.73 12.19 77.38±2.95 59.41±3.63 13.29 81.07±1.86 6.78
+Table 2:Final performance (%) and learning gains (∆, percentage points) across initial skills. Values are </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>means over three
+independent learning runs. Mean∆averages gains over D1–D3. Bold marks the best means, including ties. Standard deviations
+are reported in Appendix B.6.
+ALFWorld AppWorld
+Method D1 D2 D3 Mean∆D1 D2 D3 Mean∆
+SR∆SR∆SR∆TGC∆TGC∆TGC∆
+ExpeL 87.31+2.2478.36−1.4981.34+2.99 +1.2480.56+6.7578.17+1.9878.77+0.20 +2.98
+ACE 86.57+0.7579.85+5.9784.83+4.23 +3.6579.76+1.7975.99−0.7982.14+3.57 +1.52
+SkillOpt 88.56+3.4883.83+4.7382.09+3.73 +3.9881.15+4.3775.20−4.5683.53+3.77 +1.19
+Skill-Pro 85.82+2.2480.60+2.9973.88−1.49 +1.2480.16+1.5979.56+0.9978.37+2.78 +1.79
+Skill-CoE91.29+5.47 88.31+6.22 90.05+7.96+6.55 81.55+2.9880.36+2.38 86.31+5.36+3.57
+six conditions, with the largest mean gains of 6.55 points on ALFWorld and 3.57 on AppWorld. These results demon-
+strate that Skill-CoE learns robustly from subsequent experience across different initial skills. We further evaluate
+recovery from </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Core components.Our ablation study reveals complementary contributions of Skill-CoE&#x27;s core components (Ta-
+ble 3). NR (no recombination) directly uses the lowest-loss skill among the existing, revised, and reconstructed
+skills. It causes the largest performance drop on both benchmarks, highlighting the benefit of recombination be-
+yond loss-based selection. DR (double revision), which replaces independent synthesis with revision after the same
+trajectory-analysis stage, and UP (unpaired outcomes), which replaces paired scoring and behavioral feedback with a
+Table 3:Ablation study. Blue subscripts show drops from Skill-
+CoE in points; SDs are in Appendix B.6.
+Table 4:Recombination ablations. Blue subscripts show drops
+from Skill-CoE in Table 3; SDs are in Appendix B.6.
+ALFWorld AppWorld
+Method SR TGC SGC
+Skill-CoE93.03 85.71 73.81
+DR84.58 −8.46 80.75−4.96 66.07−7.74
+UP87.81 −5.22 </blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>79.17−6.55 63.10−10.71
+NR83.58 −9.45 77.58−8.13 61.90−11.90
+ALFWorld AppWorld
+Method SR TGC SGC
+SR85.57 −7.46 78.37−7.34 67.86−5.95
+RR86.07 −6.97 80.16−5.56 65.48−8.33
+WR90.30 −2.74 81.55−4.17 70.24−3.57
+SG87.81 −5.22 82.74−2.98 64.29−9.52
+7
+70
+80
+90
+100
+Maximum success
+coverage (%)
+91.7%
+83.3%
+93.3%
+83.3%
+95.0%
+100.0%
+86.7%
+80.0%
+88.9%
+75.6%
+91.1%
+97.8%
+ALFWorld AppWorld
+ExpeL
+Skill-Pro
+ACE
+Double revision
+SkillOpt
+Skill-CoE
+Figure 3:Maximum success coverage during learning. A task
+is covered if any skill version succeeds at least once.
+Table 5:Preference improvement (%) and mean execution gains
+(pp).
+ALFWorld AppWorld
+Method Avg.↑Consist.↑Avg.↑Consist.↑
+Skill-CoE66.25 34.6 59.72 29.2
+RR 43.75 12.5 25.00 0.0
+Sampling∆SR (pp)↑∆TGC (pp)↑
+Preference-guided+5.19 +3.59
+Uniform +3.00 +1.72
+single-trajectory objective and individual outcome feedback, both reduce performance. These results </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Contrastive sampling broadens access to successful experience.To examine how contrastive sampling expands
+learning opportunities, we compare success coverage across methods (Figure 3). Skill-CoE achieves the highest
+coverage on both benchmarks, reaching 100.0% on ALFWorld and 97.8% on AppWorld, versus 95.0% and 91.1% for
+double revision. The two methods use the same candidate count and generation stages (Appendix B.5), supporting the
+contribution of distinct update directions. Independent reconstruction explores procedures beyond the existing skill,
+broadening the successful experience available for subsequent learning.
+2 4 6 8 10 12 14
+Regression rate (%) ↓
+0
+20
+40
+60
+80Repair rate (%) ↑
+ALFWorld
+2 4 6 8 10 12 14
+Regression rate (%) ↓
+30
+40
+50
+60
+70
+80
+AppWorld
+Skill-CoE DR UP WR
+ExpeL ACE SkillOpt Skill-Pro
+Figure 4:Repair versus regression on fixed validation tasks during </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>skill
+updates; higher repair and lower regression are preferable.
+Within-task preferences promote correc-
+tive updates.To understand the role of paired
+feedback, we examine how skill updates re-
+pair failures and introduce regressions (Figure 4;
+metric definitions in Appendix B.3). Skill-
+CoE achieves the highest repair rates, reach-
+ing 77.3% on ALFWorld and 74.2% on App-
+World. Replacing paired scoring and behavioral
+feedback with their single-trajectory counter-
+parts (UP) substantially reduces repair on both
+benchmarks. Regression also increases on ALF-
+World, while its decrease on AppWorld accom-
+panies much weaker repair. Removing success-
+ful replay (WR) increases regression on both
+benchmarks. These results support complemen-
+tary roles for within-task preferences in correcting failed behavior and successful replay in preserving effective behav-
+ior.
+Contrast-guided </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>R T D
+70
+75
+80
+85
+90
+95Test SR (%)
+(a) Backbone generalization (b) Initial-skill robustness
+SkillOpt Skill-Pro Skill-CoE
+Figure 5:Robustness on ALFWorld across (a) backbone models and (b) initial-skill construction schemes, using three-run means.
+In (b), small dots denote configuration means, large dots their average, and bars their minimum–maximum ranges. R, T, and D
+denote random, task-type, and difficulty-based grouping, respectively, with three configurations per scheme.
+gains (Table 5). Avg. measures the weighted fraction of pairs whose loss decreases between consecutive candidates;
+Consist. requires this decrease at both transitions. Among batches producing three scorable candidates across three full
+learning runs, Skill-CoE exceeds RR on both measures. To connect preference guidance with execution, we compare
+loss-weighted and uniform case sampling while fixing the base, donor, </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>case counts, replay, and generation configura-
+tion. We evaluate every generated edit on the fixed validation sets. Preference guidance increases mean gains over the
+base by 2.19 points in ALFWorld SR and 1.87 in AppWorld TGC relative to uniform sampling (Appendix B.4). These
+results suggest that preference differences help select informative evidence for skill editing. Emphasizing the donor&#x27;s
+local advantages and the base&#x27;s strengths gives recombination clearer guidance on which procedures to incorporate
+and which behaviors to preserve.</blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Robustness across backbone models.Skill-CoE outperforms both baselines in mean performance across all three
+backbones, with a particularly large advantage on Qwen3.5-9B (Figure 5a). Absolute performance remains low on
+Ministral-3-8B-Instruct, indicating that effective skill evolution still depends on sufficient task execution and skill
+updating capabilities.
+Robustness to initial-skill construction.To test whether Skill-CoE depends on an initialization scheme, we con-
+struct initial skills through random, task-type, and difficulty-based grouping (Figure 5b). Skill-CoE achieves higher
+mean performance, narrow performance ranges, and strong results even under the worst configuration within each
+scheme. These results extend the initialization study in Section 4.3 and support robust learning across construction
+schemes.</blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Skill-CoE achieves a favorable cost–performance trade-off.We compare learning tokens under matched training
+rollout budgets (Table 6). Counts cover training interactions and knowledge updates, including probability scoring
+and retries, and exclude validation and test evaluation. Skill-CoE incurs additional token cost: its consumption is
+1.09–1.19×that of Skill-Pro on ALFWorld, ScienceWorld, and SpreadsheetBench, and slightly lower on AppWorld.
+Appendix B.8 also reports LLM call counts. To examine whether this additional cost brings corresponding benefits,
+we relate token consumption to the fraction of ExpeL&#x27;s remaining score gap closed (Figure 6; normalization details
+in Appendix B.8). Skill-CoE achieves the largest gap reduction across all four benchmarks, with consistently higher
+gains per additional token than Skill-Pro. Its cost–gain slopes are also close to those of SkillOpt on </blockquote></details></li><li><strong>Contribution clarity — pages 9–10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>ALFWorld and
+AppWorld, while reaching higher final performance. These results suggest that the additional computation devoted to
+alternative skill exploration and guided recombination yields stronger learning outcomes at a competitive cost.
+9
+Table 6:Learning tokens (M). Main values show input tokens;
+blue subscripts show output tokens. Rollouts count executed
+training trajectories.
+Benchmark
+ALF
+World
+App
+World
+Science
+World
+Spreadsheet
+Bench
+Rollouts 180 135 180 240
+Method In Out InOut InOut InOut
+ExpeL 12.64 0.149 10.920.305 12.280.295 19.840.977
+ACE 15.95 0.372 17.700.397 16.030.356 20.411.504
+SkillOpt 15.89 0.229 19.630.498 16.090.263 19.260.968
+Skill-Pro 18.44 0.197 29.980.318 16.600.263 23.970.937
+Skill-CoE21.87 0.283 28.850.409 18.640.325 25.941.234
+1.0 1.5 2.0 2.5
+Learning tokens / ExpeL
+0
+20
+40
+60Score gap closed </blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>different sources produce identical text, the identity of each
+execution record is retained. Matching execution conditions cannot eliminate randomness from model generation or
+environment changes.
+Probability computation.Equation (5) requires|I τ |&gt;0and scores only action or code tokens. Scoring replaces
+only the skill text while keeping the task description and preceding record fixed. If the input exceeds the model&#x27;s
+context limit, the same history-retention and truncation procedure is used for all skills. The conditioning context
+contains neither the current token nor future information. Reference scores for the existing skill can be cached.
+Surrogate objective.For a given preference pair, the argument toσin Equation (6) subtracts the same reference
+value for every candidate. This does not change the ordering of candidate score differences on that pair, but it affects
+their </blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>aggregation across pairs through the nonlinear loss in Equation (6). Mean action log-probability is not the
+probability of a complete trajectory, and a fixed recorded history may differ from the history a candidate would actually
+visit. The objective is therefore not equivalent to standard DPO optimization and does not guarantee a higher actual
+return.
+Reference baseline and loss properties.For fixed, nonempty preference evidenceE k, define the change in the</blockquote></details></li><li><strong>Contribution clarity — page 17</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The default update setsω k+1 =ω out. The agent uses this skill to execute the next batchT k+1, collectD k+1, and
+continue learning. If no preference pair is available, the current skill is retained; if no recombination attempt improves
+the loss, the search returnsω base, which may differ fromω k.
+After each batch, we evaluate the updated skill on a fixed validation task setV. LetR x(ω)be the measured return
+of skillωon validation taskx. Its mean validation return is
+ˆ︁RV (ω) = 1|V| ∑︂x∈V Rx(ω).(A6)
+We separately save the skill version with the highest validation return for final test evaluation. A decrease in validation
+return does not changeω k+1 or cause a return to the saved version. Validation trajectories and outcomes are not
+supplied to skill generation or preference scoring. Once learning is complete, the saved version is evaluated on the
+independent test set with its knowledge </blockquote></details></li><li><strong>Contribution clarity — page 19</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>evaluator.
+Evaluation requires successful script execution and output-file generation. LibreOffice recalculates formulas in
+the output workbook, after which the evaluator compares cell values in the specified worksheets and answer regions
+against the reference answers. Numerical values are rounded to two decimal places for comparison. A task is counted
+as successful only if all its evaluation cases pass.
+Protocol for Figure 1.Figure 1 presents a single-run motivation experiment on ALFWorld. Panel (a) reports one
+run per method–initialization configuration, while panel (b) shows validation performance over six training epochs
+from D3 initialization. Individual trajectories preserve within-run fluctuations that may be obscured by averaging
+across runs. Table 2 provides complementary results averaged over three independent full learning runs under the
+main experimental protocol.</blockquote></details></li><li><strong>Contribution clarity — page 21</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>generation repetition, anda∈ {guided,uniform}the sampling setting. Writeω (a)b,r,k,t
+for the generated skill andω baseb,r,k for the shared base. For validation setV b, lety b,x(ω)∈ {0,1}indicate task success
+under skillω, using the ALFWorld SR or AppWorld TGC criterion. The percentage score and the execution gain in
+percentage points are
+Pb(ω) = 100|Vb| ∑︂x∈Vb yb,x(ω),
+g(a)b,r,k,t =P b
+(︂
+ω(a)b,r,k,t
+)︂
+−P b
+(︁
+ωbaseb,r,k)︁ . (B3)
+Thus, the reference for each gain is the same state&#x27;s recombination base, not the preceding generated candidate or the
+initial skill library. We first average the three repetitions within each state, then the five states within each run, and
+finally the three runs:
+g(a)b,r = 15
+5∑︂
+k=1
+(︄
+1
+3
+3∑︂
+t=1
+g(a)b,r,k,t
+)︄
+,
+g(a)b = 13
+3∑︂
+r=1
+g(a)b,r .
+(B4)
+The reported entries are these means, g(a)b . Preference-guided sampling yields gains of 5.19 and 3.59 points </blockquote></details></li><li><strong>Contribution clarity — page 21</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>on ALF-
+World and AppWorld, respectively, versus 3.00 and 1.72 for uniform sampling. The corresponding mean advantages
+are 2.19 and 1.87 points. With the other recombination inputs held fixed, these mean differences support using loss
+differences to prioritize evidence within each category.</blockquote></details></li><li><strong>Contribution clarity — page 25</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To test recovery from incorrect prior knowledge, we replace five of the 17 strategy rules in the Easy initial library for
+ALFWorld and four of the 12 for AppWorld with explicitly incorrect guidance, retaining the remaining knowledge
+and skill structure. ALFWorld modifications encourage holding two objects simultaneously, retrying actions on closed
+containers, or swapping heating and cooling procedures. AppWorld modifications treat the first page as complete,
+replace missing fields with zero or false, or process all returned records without checking contact relations and time
+ranges. We compare ExpeL, ACE, SkillOpt, Skill-Pro, and Skill-CoE after learning from these modified libraries. For
+each method,∆measures the mean gain over its own performance before learning with the misleading initialization.
+Skill-CoE achieves the highest final performance and learning gains on both benchmarks </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +476,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>
@@ -98,7 +492,7 @@
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Provenance</p>
-            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-12-22</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-23 04:19:56</li><li>Last seen by Paper Scout: 2026-12-26 05:41:28</li></ul>
+            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-12-22</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-23 04:19:56</li><li>Last seen by Paper Scout: 2026-12-27 05:40:09</li></ul>
             <ul><li>arXiv: 2612.36903</li><li>arXiv IDs: 2612.36903</li></ul>
           </section>
           <section class="detail-panel">

@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>PlanSpan: Learning Adaptive Execution Horizons for Vision-Language-Action Models</h1>
           <p class="hero-copy">Aleksandar Krnjaic, Guodong Long, Dinh Dang Khoa Le, Dikai Liu</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,484 @@
             <p>Vision-language-action (VLA) models have demonstrated strong performance in robotic manipulation, yet the conditions under which a given execution horizon maximises task success are an open research question. The execution horizon sets how many actions the robot takes before incorporating a new observation, resultin...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The manuscript presents a conceptually sound, analytically justified, and comprehensively evaluated approach to adaptive execution horizons for VLAs. The experiments are conducted with appropriate controls, baselines, and sensitivity analyses.</p>
+      <p>The authors explicitly acknowledge that their evaluation is restricted to simulation (MetaWorld) across two VLA backbones, that task-specific policies require dedicated online rollouts rather than being shared across tasks, and that off-policy sample efficiency remains future work.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-27T06:18:22.878143+00:00.</p>
+        <p>Coverage: 33948 of 33948 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>PlanSpan: Learning Adaptive Execution Horizons
+for Vision-Language-Action Models
+Aleksandar Krnjaic, Guodong Long, Dinh Dang Khoa Le and Dikai Liu
+Faculty of Engineering and Information Technology
+University of Technology Sydney, Sydney, Australia
+Corresponding author: aleks.krnjaic@student.uts.edu.au
+Abstract—Vision–language–action (VLA) models have demon-
+strated strong performance in robotic manipulation, yet the
+conditions under which a given execution horizon maximises task
+success are an open research question. The execution horizon sets
+how many actions the robot takes before incorporating a new
+observation, resulting in a trade-off between timely corrections
+at short horizons and coordinated motion with less frequent
+inference at long horizons. State-of-the-art methods for adapting
+VLA execution horizons often use visual or motion cue heuristics
+derived from demonstrations to </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>predict a horizon or trigger
+replanning during execution. We introduce PlanSpan, a horizon
+policy trained with reinforcement learning to select how many
+actions to execute from each sequence proposed by a frozen
+VLA. We formulate horizon selection as a Semi-Markov decision
+process in which each decision spans the execution of a selected
+action prefix. We train a lightweight horizon policy conditioned
+on the proposed action sequence, visual features and propriocep-
+tive information to select an optimal execution horizon, using a
+single undiscounted terminal reward. We introduce the Horizon
+Wager, an analytically solvable task, and prove that a policy
+optimised for success alone outperforms the best fixed baseline
+while making fewer queries. Across two VLA backbones on 50
+MetaWorld tasks, PlanSpan achieves a 7.9–10.5% higher success
+rate with 71.4–74.1% fewer VLA calls per episode than </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the most
+successful baseline for each backbone.
+Project page: https://alek5k.github.io/plan span/</blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>A trained vision–language–action (VLA) model can succeed
+more often on the same manipulation tasks simply by changing
+how many actions the robot executes from each prediction.
+Learning when to request the next action chunk can deliver
+this gain whilst simultaneously reducing the number of model
+calls per episode. The prediction horizon specifies how many
+actions the model generates per query, while the execution
+horizon specifies how many the robot executes before querying
+again [20, 2]. Longer execution horizons can preserve coordi-
+nated motion and reduce delays from synchronous inference,
+but their effect on success is less predictable [14, 8, 19].
+The best fixed horizon varies by task, and more frequent
+replanning can lower success [8]. Adaptive methods often use
+cues from predicted motion or visual feedback to decide when
+to replan [8, 9]. Other approaches learn this decision </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>from
+rollouts, using low-dimensional state observations [21] or an
+explicit reward for query efficiency [17]. We ask whether task
+success alone can teach a horizon policy when to requery a
+frozen VLA, using the visual features and proposed actions it
+already produces.
+We hypothesise that (i) a learned horizon policy can match
+or exceed the success rate of the strongest baselines among
+fixed horizons and cue-based replanning methods while using
+significantly fewer VLA calls per episode, and (ii) task success
+alone provides a sufficient training signal to learn such a
+policy.
+Our intuition is that when a fresh prediction is more likely
+to disrupt a successful action sequence than to correct a failing
+one, maximising task success can favour longer execution
+horizons even when VLA calls carry no penalty. We first
+examine this idea in theHorizon Wager, a Bayesian decision
+problem in which a </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>player chooses whether to follow an
+imperfect guide&#x27;s initial advice or seek fresh advice halfway
+through a round. We show analytically that when a change in
+the environment is less likely than an error in fresh advice,
+retaining the initial plan both increases the probability of
+success and saves a query (Section IV-A).
+In the Horizon Wager, the player knows the probability
+that the environment will change. In robotic manipulation,
+PlanSpan must infer from the current observation and the
+frozen VLA&#x27;s proposed motion how long to continue before
+querying again (Fig. 1). We train it online using terminal
+success or failure as its only reward.
+We make three contributions:
+1) We formulate execution horizon selection for a frozen
+VLA as a Semi-MDP and introduce PlanSpan, a horizon
+policy that selects an execution horizon for each VLA
+call using the VLA&#x27;s visual features and action </blockquote></details></li><li><strong>Contribution clarity — pages 1–2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>propos-
+als.
+2) We introduce the Horizon Wager, an analytically solv-
+able Bayesian decision problem analogous to VLA hori-
+zon selection, and prove that the policy that maximises
+success outperforms the best fixed baseline while mak-
+ing 25% fewer queries on average.
+3) On all 50 MetaWorld tasks, PlanSpan achieves the high-
+est overall success rate among the methods evaluated
+with each of two frozen backbones,π 0.5 and SmolVLA.
+II. RELATEDWORK
+A. Selecting horizons from motion cues and demonstrations
+PACE calibrates a threshold on predicted speed valleys
+using demonstrations [8]. VLA-Corrector monitors visual fea-
+tures during execution. When they persistently diverge from
+arXiv:2612.36206v1  [cs.RO]  22 Dec 2026
+Observation
+T ask instruction
+Proprioception
+Camera image
+ Frozen VLA 𝜋𝜃
+Vision encoder
+T oken projection
+LLM Actionexpert
+Full chunk
+(H actions)
+Proposed action </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>chunk
+Execute
+1 to hk
+Discard hk + 1 to H
+Mean of projected tokens
+dv-dimensional visual latent
+Normalised time
+remaining
+ PlanSpan 𝜋𝜙
+Chooses hk ∈ {hmin, …, hmax}
+Chosen horizon hk
+Fig. 1. At queryk, the frozen VLA policyπ θ proposes a chunk ofHactions. The PlanSpan horizon policyπ ϕ is trained to select an execution horizon
+hk ∈ {hmin, . . . , hmax}using the mean of the VLA&#x27;s projected image tokens, the full proposed action chunk, proprioception and the fraction of the episode
+remaining. The robot executes the firsth k actions unless the episode ends earlier and queries the VLA again if the episode continues.
+their predicted evolution, it interrupts the chunk and uses the
+discrepancy to guide the next action prediction [9]. PlanSpan,
+like PACE, selects the execution horizon when the VLA
+proposes a chunk, before the robot executes any of its actions.
+Other methods select prefixes from </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>action-sample en-
+tropy [5], local flow uncertainty [1], or divergence in world-
+model predictions [4]. AutoHorizon uses self-attention among
+action tokens [14], while Xu et al. use action-to-observation
+attention [16].
+Wen et al. [15] use a shared visual encoder with separate
+heads for the action sequence and its execution length. DASH-
+ACT [3] derives horizon labels from demonstrated motion
+and learns to execute 5, 10 or 20 actions. Its best fixed
+horizon selected in hindsight for each task slightly exceeded
+its adaptive selector on three LIBERO tasks in aggregate,
+illustrating the value of evaluating several fixed horizons.
+B. Learning when to query a frozen policy
+Dynamic Execution Horizon Prediction (DEHP) trains a
+PPO actor to choose a prefix of a frozen diffusion policy&#x27;s pro-
+posal. Its actor observes the state and proposed chunk, while
+its critic observes the state alone. On </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>FurnitureBench, DEHP&#x27;s
+frozen backbone received privileged object states [21]. DEHP
+discounts the next chunk-boundary value byγ h afterhsteps.
+PlanSpan uses visual features without privileged simulator in-
+formation and learns from an undiscounted terminal outcome.
+EQRL also learns from rollouts and jointly chooses the input
+latent, denoising budget and execution length [13].
+The Bernoulli-Continuation Policy (BCP) uses visual and
+action features to decide whether to continue executing a
+proposal. BCP trains with GRPO and adds a query-efficiency
+term only to successful episodes, based on the number of
+VLA calls relative to a fixed-horizon reference [17]. PlanSpan
+asks whether training on task success alone can also yield an
+efficient query schedule. At the time of evaluation, we could
+not locate a public BCP implementation or checkpoint for
+comparison.
+III. METHODOLOGY
+A. </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Vision–language–action policies and action chunking
+A vision–language–action (VLA) policy learns from a
+datasetD={τ i}Ni=1 ofNdemonstration trajectories, where
+trajectoryipairs an observation with a robot action at each of
+itsT i environment steps,
+τi =
+(︁
+(oit, ait))︁Ti−1t=0 , o it = (ℓi, yit, pit).(1)
+At each step,o it combines the trajectory&#x27;s language instruction
+ℓi, the current camera imagey it and the robot&#x27;s proprioceptive
+observationp it, whilea it records the action taken in response.
+Action chunking groups consecutive actions into a single
+prediction [20]. LetHdenote the prediction horizon andW
+the observation horizon. The VLA policyπ θ(At |O t)predicts
+HactionsA t = (a t, . . . , at+H−1 )given the most recentW
+observationsO t = (ot−W+1 , . . . , ot).
+B. Execution horizons as a Semi-Markov decision process
+We model the choice of execution horizon as a Semi-
+Markov decision </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>process (Semi-MDP) [12], in which one
+horizon decision can span several robot steps. We usetto
+index individual robot steps andk= 0,1, . . .to index horizon
+decisions, one per VLA call. The decision timet k is the
+number of robot steps elapsed by decisionk, sot 0 = 0and
+executingd k commands advances the clock tot k+1 =t k +d k.
+For example, if the robot executes 12 commands after its first
+query and the episode continues, the second query occurs at
+t1 = 12. With a per-step discountγand discounted rewardr k
+accumulated over those commands, the return satisfiesG k =
+rk +γ dk Gk+1, with zero continuation return at termination.
+At query timet k, the pretrained VLA, with parametersθ
+frozen, proposes a chunk ˆ︁Ak ∼π θ(· |Otk )containingHcom-
+mands. Given the chunk, visual features, proprioception and
+remaining time, the PlanSpan horizon policyπ ϕ, parameterised
+byϕ, chooses the prefix </blockquote></details></li><li><strong>Contribution clarity — pages 2–3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>lengthh k, which serves as the Semi-
+MDP action. The robot executes the prefix in order and, if the
+episode continues, queries the VLA again from the resulting
+observation. In our experiments, both pre-trained VLAs,π 0.5
+and SmolVLA, predictH= 50actions per query. The actor
+outputs one logit for each integer horizon fromh min = 5
+toh max = 50, defining a categorical distribution over 46
+choices (Fig. 1). During training, we sampleh k ∼π ϕ(· |xk)
+given the policy inputx k. At evaluation, the horizon policy
+deterministically selectsh k = arg maxh∈{5,...,50} πϕ(h|x k).
+The realised duration isd k =h k unless the episode ends
+during the prefix, in which cased k &lt; hk. Each decision
+contributes one transition and we useγ= 1.
+C. Inputs to the horizon policy
+At decisionk, the frozen VLA proposes an action chunk
+from the observation historyO tk, and PlanSpan receives
+xk =
+(︁
+vk, ˆ︁Ak, ptk , </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>ck)︁.(2)
+The same VLA call supplies both the visual featurev k ∈
+Rdv, obtained by pooling the backbone&#x27;s image tokens, and
+the proposal ˆ︁Ak ∈R H×d a (Fig. 1). Hered v is the visual
+feature dimension, and each of theHrows of the proposal
+contains one action of dimensiond a.
+The horizon policy also receives the robot&#x27;s current pro-
+prioceptionp tk and episode contextc k, which includes the
+fraction of the step budget remaining,(T max −t k)/Tmax, for
+an episode limit ofT max. Learned projections of the visual
+feature, proposed actions and proprioception are concatenated
+withc k and supplied to both the actor and critic. The language
+instruction enters through the frozen VLA, which uses it to
+generate the proposed motion.
+D. Learning from episode outcomes
+LetE k denote termination during horizon decisionkand
+Sk ∈ {0,1}indicate task success. We check for termination
+after every robot action </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>and assign reward
+rk =1{E k}(2S k −1).(3)
+The indicator assigns zero reward to every intermediate de-
+cision, whileS k determines whether the terminal decision
+receives+1for success or−1for failure or timeout. With
+undiscounted return,E[ ∑︁k rk] = 2 Pr(success)−1, so the
+objective depends on the probability of success and carries no
+per-call penalty. PPO [10] uses a learned value function to
+assign credit for the terminal outcome to the actor&#x27;s sampled
+horizon choices. On MetaWorld, we update the actor and critic
+jointly once per minibatch of 64 horizon decisions, for up to
+four epochs per rollout. In the Horizon Wager (Section IV),
+we derive the gain in success probability of the adaptive policy
+over the best fixed horizon in the game.
+IV. THEHORIZONWAGER
+Why can a policy trained solely for task success learn to
+query less often? We introduce theHorizon Wager, a Bayesian
+decision </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>problem in which a player chooses how long to follow
+an imperfect guide&#x27;s advice (Fig. 2). A key advantage of this
+task is that the success probability of each horizon can be
+calculated analytically.
+Each round is a 10-second flight with 1 action per second.
+The wind initially blows from either side with equal probabil-
+ity. The guide proposes a 10-step action chunk by repeating
+Fly through both gates
+Flight adviser
+Lean right
+90% accurate
+per reading
+Gate 2 · 10 sec.
+Gate 1 · 5 sec.
+Chance the wind
+reverses after Gate 1
+ ✓ 5% 20%
+Choose before take-off
+Your plan
+Commit through both gates
+Commit one gate at a time
+T o gate 1
+Lean right
+Lean right
+T o gate 2
+Lean right
+Follow fresh advice
+Fig. 2. The Horizon Wager as a drone flight. The adviser recommends which
+way to lean against the wind. Before take-off, the player commits to holding
+the first correction through both gates or querying </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the adviser again after
+Gate 1. Success requires the correct direction in both halves.
+one action, for examplelean rightat every step. To pass both
+gates, the drone must lean into the wind on both legs. The
+wind can reverse only at Gate 1, after step 5. At take-off,
+the player knows the reversal probability (5%or20%) and
+commits to one of two schedules. The drone either follows
+the initial advice for all 10 steps or follows it for the first 5,
+queries again at Gate 1, and repeats the new recommendation
+for the final 5. Each recommendation is90%accurate, so fresh
+advice can correct for a reversal or introduce an error in steady
+wind.</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>More generally, letnbe the episode length in steps andm
+the only step after which the wind can reverse, with integers
+1≤m &lt; n. At episode start, the horizon policy selects an
+initial horizonh∈ {m, n}. Forh=n, it follows the initial
+advice for allnsteps. Forh=m, it follows that advice for
+msteps, queries once more, and follows the new advice for
+the remainingn−msteps. LetQbe the round&#x27;s reversal
+probability after stepmandρ∈(0,1)the guide&#x27;s accuracy
+at each query. Conditional onQ=q, the guide&#x27;s errors are
+independent across queries and independent of the reversal.
+Proposition.The full horizonnstrictly improves success
+overmif and only ifq &lt;1−ρ. We represent the probability
+that a randomly drawn round satisfies this condition asw=
+Pr(Q &lt;1−ρ). A success-maximising policy that choosesm
+on ties saveswqueries per episode in expectation relative to
+always choosingm.
+Proof.LetSdenote episode </blockquote></details></li><li><strong>Contribution clarity — pages 3–4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>success andPr h the probability
+under horizonh. Both choices require a correct first prediction.
+Withh=m, the second prediction must also be correct,
+whether or not the wind reversed. Withh=n, the original
+prediction must remain correct through the second block.
+Conditional independence therefore gives
+Pr
+m
+(S|Q=q) =ρ 2,(4)
+Pr
+n
+(S|Q=q) =ρ(1−q).(5)
+The gain from choosingnisρ(1−ρ−q). Sinceρ &gt;0, the full
+horizon is strictly better forq &lt;1−ρ, and the two horizons
+tie at equality. Expected terminal return is2 Pr(S)−1. By
+the law of total probability, choosing a horizon that max-
+imises conditional success for each reversal probability also
+maximises this return.
+LetCcount guide calls per round, including the initial call,
+and letc n andc m be the call counts for the long and short
+horizons. With ties resolved in favour of the short horizon, the
+optimal policy chooses the long horizon with </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>probabilityw,
+giving
+E[C] =wc n + (1−w)c m, c n ≤E[C]≤c m.(6)
+Herec n = 1andc m = 2, soE[C] = 2−wand the policy saves
+wcalls per round on average relative to the short horizon.
+The guide&#x27;s error probability is1−ρ= 0.10. The optimal
+policy holds the initial correction for ten seconds whenQ=
+0.05and queries again after five seconds whenQ= 0.20.
+SincePr(Q= 0.05) = Pr(Q= 0.20) = 1/2, its overall
+success probability is
+Pr(S) = 12 Pr10 (S|Q= 0.05) + 12 Pr5 (S|Q= 0.20)
+= 12 (0.855) + 12 (0.810) = 0.8325.
+Fixed-5 achievesPr 5(S) = 0.81, while Fixed-10 achieves
+Pr10(S) = (0.855 + 0.720)/2 = 0.7875. The optimal policy
+averagesE[C] = 1.5calls per round,25%fewer than Fixed-5,
+even though its objective rewards only success.
+We propose the following intuition: When an event that
+shifts the dynamics of the environment (e.g. wind reversal) is
+less likely than an error in fresh advice, keeping the </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>original
+plan improves success and saves a query.The Horizon Wager
+illustrates when it is beneficial to continue a promising action
+chunk, and we propose that the same mechanism applies to
+VLA horizon selection. Given the current observation and
+proposed actions, a horizon policy can implicitly learn the
+likelihood of such a shift and select a longer horizon when it
+expects the plan to remain effective. On MetaWorld, PlanSpan
+achieves higher success with fewer calls than the strongest
+fixed-horizon baseline by success rate (Section VI).
+B. Learning the optimal horizon from terminal outcomes
+We test the prediction of Section IV-A withm= 5,n= 10,
+predictor accuracyρ= 0.90, and two equally likely midpoint
+reversal probabilities,5%and20%. The initial wind direction
+is sampled uniformly. The horizon policy observes only this
+probability and receives+1for terminal success or−1for
+failure. A </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>tabular actor learns one logit per cue, initialised to
+give both horizons equal probability. For each training seed
+(42, 43 and 44), we train on 300 batches of 128 episodes
+with four PPO clipped-surrogate updates per batch and a value
+baseline for each cue.
+Both baselines query the adviser at take-off. Fixed-5 queries
+again after five steps, while Fixed-10 follows the initial rec-
+ommendation for the entire flight. At evaluation, we choose
+the learned policy&#x27;s more probable horizon and compare it
+with both baselines on 200,000 episodes. Each comparison
+uses the same initial prediction, wind reversal outcome and
+potential midpoint prediction.</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>TABLE I
+HORIZONWAGER SUCCESS RATES(SR, %)AND MEAN CALLS PER
+EPISODE. FOR THE ADAPTIVE POLICY,ANALYTICAL VALUES DESCRIBE</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>THE OPTIMAL RULE AND EMPIRICAL VALUES DESCRIBE THE RULE
+LEARNED BYPPO,EVALUATED ACROSS3SEEDS AND200,000EPISODES.
+Analytical Empirical
+Policy SR 5% SR20% SR Calls SR Calls
+Fixed-5 (2×5steps) 81.00 81.00 81.00 2.000 81.09 2.000
+Fixed-10 (1×10steps) 85.50 72.00 78.75 1.000 78.90 1.000
+Optimal / Learned 85.50 81.00 83.25 1.500 83.30 1.499
+The Horizon Wager illustrates hypothesis (i). The optimal
+adaptive policy achieves83.25%expected success, outper-
+forming the best fixed baseline, Fixed-5 (81.00%), while using
+25%fewer calls. In support of hypothesis (ii), PPO recovered
+this optimal rule from terminal success or failure alone in all
+three training seeds, selecting ten steps at5%reversal risk and
+five steps at20%risk. In evaluation, PPO achieved83.30%
+success with 1.499 calls per episode, compared with81.09%
+success for Fixed-5 and78.90%for Fixed-10 (Table I).</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>A. MetaWorld
+We evaluate nine methods on all 50 MetaWorld tasks [18]
+withπ 0.5 [2] and SmolVLA [11], using one frozen MetaWorld
+checkpoint per backbone. Four fixed horizons (5, 10, 25 and
+50) span frequent feedback through execution of the full
+chunk. Like PlanSpan, PACE [8] looks ahead along each
+proposed chunk to select a task-specific horizon. We also
+test an alternative, PACE (∆-action), which detects dips in
+the magnitude of the difference between consecutive XYZ
+displacement commands rather than in predicted speed. VLA-
+Corrector [9] interrupts execution when observed visual fea-
+tures diverge from its predictions. We test execution caps of
+10 and 50 with its prediction window fixed at ten steps.
+We train a separate horizon policy for each combination of
+MetaWorld task and VLA backbone using proximal policy
+optimisation (PPO) [10]. Each rollout collects 512 horizon
+decisions per </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>environment across eight environments. We set
+the discount factorγ= 1and the generalised advantage
+estimation parameterλ= 1so that intermediate decisions do
+not attenuate the terminal success or failure signal. We target
+15,000 training episodes per horizon policy. Table IV lists
+the hyperparameters. For each MetaWorld task, we evaluate
+the final checkpoint and all eight baselines on the same 200
+episode seeds. Pan et al. [9] report 20 evaluation episodes per
+MetaWorld task unless otherwise specified.</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>TABLE II
+METAWORLD SUCCESS RATE(SR, %)AND MEANVLACALLS PER
+EPISODE(N VLA)ACROSS50TASKS. METHODS SHARE A FROZEN
+CHECKPOINT WITHIN EACH BACKBONE. ALL METHODS USE THE SAME
+200STARTS PER TASK.
+π0.5 SmolVLA
+Method SR (%)↑N VLA ↓SR (%)↑N VLA ↓
+Fixed (h= 5) 67.64 30.12 66.42 30.58
+Fixed (h= 10) 64.48 15.94 65.22 15.66
+Fixed (h= 25) 61.22 6.80 59.14 6.96
+Fixed (h= 50) 56.56 3.70 50.96 3.95
+VLA-Corrector (cap 10) 64.42 18.41 66.10 17.80
+VLA-Corrector (cap 50) 58.51 6.88 53.72 7.36
+PACE 60.40 6.85 55.80 7.01
+PACE (∆-action) 67.75 26.91 66.30 28.82
+PlanSpan (ours)73.117.7173.407.91
+VI. RESULTS
+Across the two backbones, PlanSpan improved success rate
+by 7.9–10.5% and reduced mean VLA calls per episode
+by 71.4–74.1% relative to the strongest baseline by success
+rate (Table II). Appendix A compares VLA calls on shared
+successful starts for both backbones. Training on terminal out-
+comes alone yielded </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>frozen VLA checkpoint
+per backbone across all 50 MetaWorld tasks. If task-specific
+fine-tuning makes dips in predicted speed coincide more
+reliably with grasps and releases, PACE may identify better
+times to replan. Our experiments do not isolate this effect.
+VII. LIMITATIONS
+Our evaluation covers two VLA backbones on one simulated
+manipulation benchmark. PlanSpan requires online rollouts for
+each task. Off-policy methods such as SERL [6] or BRO [7]
+could improve sample efficiency by reusing transitions. A
+shared horizon policy could also reuse experience across
+tasks, although learning task-specific horizon preferences may
+require a larger model and increase per-query inference cost.
+We leave the evaluation of off-policy training and shared
+horizon policies to future work.
+VIII. CONCLUSION
+We introduced PlanSpan, a horizon policy that learns from
+task outcomes alone how much of each </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>BACKBONE AND MEANVLACALLS(N VLA)ON SHARED SUCCESSES
+(4,336FORπ 0.5 AND3,777FORSMOLVLA).
+π0.5 SmolVLA
+Method SR (%)↑N VLA ↓SR (%)↑N VLA ↓
+Fixed (h= 5) 67.64 13.56 66.42 13.22
+Fixed (h= 10) 64.48 7.03 65.22 6.73
+Fixed (h= 25) 61.22 3.07 59.14 3.03
+Fixed (h= 50) 56.56 1.77 50.96 1.79
+VLA-Corrector (cap 10) 64.42 7.63 66.10 7.03
+VLA-Corrector (cap 50) 58.51 2.55 53.72 2.28
+PACE 60.40 3.18 55.80 2.87
+PACE (∆-action) 67.75 11.85 66.30 12.44
+PlanSpan (ours)73.113.7373.404.09
+APPENDIXB
+HYPERPARAMETERS</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>TABLE V
+METAWORLD SUCCESS RATE(SR, %)AND MEANVLACALLS PER EPISODE(N VLA). PARENTHESES GIVE THE NUMBER OF TASKS IN EACH DIFFICULTY
+GROUP. BOLD MARKS THE HIGHEST SUCCESS RATE IN EACH COLUMN FOR EACH BACKBONE.
+Easy (28) Medium (11) Hard (6) Very Hard (5) Task-Average Difficulty-Average
+Method SR↑N VLA ↓SR↑N VLA ↓SR↑N VLA ↓SR↑N VLA ↓SR↑N VLA ↓SR↑N VLA ↓
+Backboneπ 0.5
+Fixed-5 82.30 22.21 46.95 40.61 60.08 35.88 40.10 44.38 67.64 30.12 57.36 35.77
+Fixed-10 78.75 12.15 46.91 20.40 54.83 19.21 34.80 23.37 64.48 15.94 53.82 18.78
+Fixed-25 75.43 5.37 46.32 8.28 46.25 8.44 32.40 9.61 61.22 6.80 50.10 7.93
+Fixed-50 70.54 3.02 44.32 4.33 31.92 4.83 34.80 4.76 56.56 3.70 45.39 4.24
+VLA-Corrector (cap 10) 78.75 13.80 46.82 24.04 54.25 22.56 35.10 26.83 64.42 18.41 53.73 21.81
+VLA-Corrector (cap 50) 73.20 5.19 44.86 9.15 33.17 9.07 36.70 8.77 58.51 6.88 46.98 8.04
+PACE 74.98 5.17 46.73 8.92 38.25 7.77 </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +550,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>
@@ -98,7 +566,7 @@
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Provenance</p>
-            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-12-22</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-23 04:20:14</li><li>Last seen by Paper Scout: 2026-12-26 05:41:31</li></ul>
+            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-12-22</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-23 04:20:14</li><li>Last seen by Paper Scout: 2026-12-27 05:40:12</li></ul>
             <ul><li>arXiv: 2612.36206</li><li>arXiv IDs: 2612.36206</li></ul>
           </section>
           <section class="detail-panel">

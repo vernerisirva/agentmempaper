@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>Interrogate, Then Read: Selective Observation Access for LLM Agents</h1>
           <p class="hero-copy">BHVSP Subrahmanyam, Saiankit Shankar, Neeraj Choudhary</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,439 @@
             <p>LLM agents often read an entire tool output to make a single next- action decision, even when most of it is irrelevant. In Interrogate, Then Read (ITR), the agent first sees a handle for the observation and asks a small set of typed questions about it. An open-weight System 1 decision model reads the observation and...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The study demonstrates exemplary experimental discipline, explicit pre-registration-style freezing of configurations before test evaluation, thorough ablation studies over read policies and readers, and sound negative/boundary results regarding state tracking.</p>
+      <p>The authors document key limitations, including the need for task-specific extractors, the lack of evaluations on live web environments or proprietary agents, and security risks associated with prompt injection targeting System 1 readers.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-27T06:04:12.432941+00:00.</p>
+        <p>Coverage: 47576 of 47576 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>LLM agents often read an entire tool output to make a single next-
+action decision, even when most of it is irrelevant. InInterrogate,
+Then Read(ITR), the agent first sees a handle for the observation
+and asks a small set of typed questions about it. An open-weight
+System 1 decision model reads the observation and returns answer
+probabilities. A lightweight controller uses these probabilities, ob-
+servation length and, in one variant, action uncertainty to estimate
+whether reading the full text is worth its cost. We train the con-
+troller on paired decisions made with and without full observations.
+On web shopping, clinical records and a science simulator, we com-
+pare task completion, input tokens, and end-to-end latency against
+full reading, fixed confidence thresholds, and short summaries. The
+study examines when typed interrogation saves context and when
+errors in the System 1 model </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>forward pass [2, 31]. A lightweight
+gate, trained on paired decisions made with and without the full
+text, uses these answers to choose which observations the agent
+reads in full. The agent can still read any observation later with
+one call, and the reader also repairs commands that fail.
+On web shopping,ITRraises the success of every agent we test,
+and for the main agent it does so with about half the input tokens;
+on clinical records and a science simulator, it saves context without
+a significant loss of success. Our contributions are:
+• We frame observation access as a value-of-information de-
+cision, learn it from paired decisions, and derive when in-
+terrogating an observation pays off.
+• We proposeITR, which combines affordance cards, a learned
+read gate and command repair; it works with any agent
+and any reader that returns typed probabilities, without
+training the agent.
+• We </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We consider an LLM agent that pursues a goal 𝑔 over at most𝑇
+steps. At each step𝑡, the environment returns a text observation
+𝑜𝑡 of𝐿𝑡 tokens and, often, a set A𝑡 of admissible commands; a
+ReAct-style agent then issues a command 𝑎𝑡 ∼𝜋(·|𝑔,ℎ 𝑡−1,𝑜𝑡)
+from the goal, its history and the observation [ 43]. We keep the
+policy𝜋fixed and change only what it sees.
+Before the agent sees an observation in full, an access policy𝜇
+decides, from the informationI𝑡 available at that point, whether the
+agent reads it in full (read) or sees only a short card𝑐𝑡 ofℓ𝑡 &lt;𝐿 𝑡
+tokens (skip). Whatever the agent sees stays in its history, and a
+skipped observation can still be read later. We write𝑎𝑅𝑡 and𝑎𝑆𝑡 for
+the commands the agent would issue from the same history in the
+two cases. A good access policy keeps the agent nearly as successful
+as full reading while making its steps cheaper: with task success
+𝑅∈{ 0, </blockquote></details></li><li><strong>Contribution clarity — pages 2–3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>1} and a step cost𝐶𝑡 that counts every agent and reader call,
+we seek min𝜇 E𝜇[∑︁𝑡𝐶𝑡] subject to E𝜇[𝑅]≥E full[𝑅]−𝜀 . In practice,
+we measure cost in agent input tokens and apply the tolerance𝜀
+on development episodes (Section 4), which guides the choice of
+an operating point but does not guarantee test success.
+When does reading help? Intuitively, only when it would change
+what the agent does. Let 𝑈𝑅𝑡 and𝑈𝑆𝑡 be the agent&#x27;s continuation
+rewards if it reads or skips from the same history, and let VOR𝑡 =
+E[𝑈𝑅𝑡−𝑈𝑆𝑡 |I𝑡] be the value of reading. If the choice affects the rest
+2
+of the episode only through the current command, and Δ bounds
+how much the continuation can differ between two commands in
+the same state, then
+VOR𝑡 ≤Δ·Pr
+[︁
+𝑎𝑅𝑡 ≠𝑎 𝑆𝑡 |I𝑡]︁ (1)
+(Appendix A, Proposition A.1). If the two commands agree, read-
+ing changes nothing; if they differ, it gains at most Δ. A changed
+command is </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>necessary for reading to pay but not sufficient, since
+it need not be a better one, and text kept in the history can still
+matter later. Eq. (1) therefore motivates our approach rather than
+guaranteeing it: the gate estimates the probability of a changed
+command,𝑝𝑡 =Pr[𝑎 𝑅𝑡 ≠𝑎 𝑆𝑡 |𝜙 𝑡], from features𝜙𝑡 available before
+reading, and learns it from paired decisions (Section 4).
+Interrogation itself is not free: the reader processes every carded
+observation, so it saves compute only if the agent reads rarely
+enough. Under a simple cost model, in which compute per token is
+proportional to parameter count, the read decision comes before
+the agent acts, andITRand full reading decode the same commands,
+ITRsaves combined agent and reader compute on observations of
+𝐿 tokens with cards ofℓ tokens iff the fraction𝑟 of them that the
+agent reads, forced reads included, satisfies
+𝑟&lt;𝑟 ★ =1− </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>A card gives the agent what it usually needs to act, without the
+raw text. It combines what can be copied from the observation
+with what a small model can judge about it. A short, benchmark-
+specific extractor copies theaffordances, the items the agent can
+act on, exactly as they appear, and adds ahandlethat names the
+observation (its index, length and type). A System 1 reader𝑆 then
+reads the observation together with the goal and the last command
+(on MedAgentBench, the task&#x27;s context line) and, in one forward
+pass, answers a fewtyped questions, with a probability for every
+possible answer [2]. These answers cover what cannot simply be
+copied, such as whether a product meets the goal or a page shows an
+error. On a WebShop product page, a card reads (values illustrative):
+[obs 5 | L=2914 | item page] size: 6 pack, 12 pack, 24 pack |
+satisfies all attributes: yes .87 | error: no .99 | </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>For each card, a logistic regression𝑔𝜓 estimates ˆ𝑝𝑡≈Pr[𝑎 𝑅𝑡 ≠𝑎 𝑆𝑡],
+the probability from Section 3 that the full text would change the
+agent&#x27;s command. It uses features𝜙𝑡 available before reading: the
+reader&#x27;s answer probabilities and entropies, log𝐿𝑡 and the page
+or tool type, the steps since the last read, and whether the last
+command failed or was repaired. If ˆ𝑝𝑡≥𝜃 , the agent sees𝑜𝑡 in full;
+otherwise it sees𝑐 𝑡 .
+The gate makes this decision before the agent acts (read-first),
+so every step costs one agent call. Adecide-then-verifyvariant also
+uses the confidence of a command proposed from the card; after a
+read, only the full-text command runs, but both calls count.
+Some reads are clearly needed, and for them the gate is bypassed:
+on the first observation of an episode, after a failed command that
+was not repaired, and whenever the reader fails or gives an error a
+probability </blockquote></details></li><li><strong>Contribution clarity — pages 3–4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>above 0.5.
+The gate learns from the agent&#x27;s own choices. At carded states
+of training or development episodes, never test, we query the agent
+twice from the same history, once with the card and once with
+3
+the full text, and label the state 𝑦𝑡 = 1if the two canonicalized
+commands differ; the episode then continues with the full-text
+command. Decoding is greedy, so a change reflects the observa-
+tion rather than sampling. We collected 209, 216 and 44 pairs on
+WebShop-HTML, ScienceWorld and MedAgentBench (57%, 43% and
+25% of them changed; Appendix F) and fit the gate with episode-
+grouped cross-validation. Offline, the gate ranks changed decisions
+only weakly: its out-of-fold AUROC is 0.54 on WebShop-HTML
+and below 0.5 on the other two, which an audit traces to episodes
+with nearly uniform labels, not to a label error (Appendix F).
+Because the offline ranking is weak, we choose the </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>threshold in
+closed loop. We run read rates of 0%, about 30% and about 60% of
+carded observations on development episodes and keep the cheap-
+est one whose success stays within tolerance of the better ofFull
+andFull+R: at most one fewer success per 30 episodes and a mean
+score at most 3 points lower.Threshgets the same three candi-
+dates on its own score, andRandreads atITR&#x27;s realised rate. On
+MedAgentBench, where we froze the decide-then-verify variant,
+the rule chose a read rate of 0, so it acts like read-first mode.</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Whatever the agent sees, its command can still fail: small agents
+often issue commands that the environment does not accept, such
+as a misspelled option or an action whose prerequisite is missing.
+When a command is not admissible after canonicalization,ITR
+climbs a ladder:
+R1, normalize: fix case, whitespace, articles, punctuation,
+number formats and verb aliases; the command runs if
+exactly one admissible command matches.
+R2, reader repair: shortlist up to eight admissible com-
+mands by word overlap with the failed command and the
+agent&#x27;s thought, always including commands whose argu-
+ments are a subset of the failed command&#x27;s, which catches
+missing prerequisites. The reader picks the one that car-
+ries out what the agent intends, with &quot;none of these&quot; as an
+option. The top option runs without an LLM call if its proba-
+bility is at least 0.7 and it is neither terminal nor </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>irreversible
+(e.g.click[Buy Now]).
+R3, short list: otherwise, the environment&#x27;s error message
+is followed by the eight commands ranked by the reader,
+and the agent chooses.
+R4, full list: if the next command also fails, the agent sees
+the full admissible list (on ScienceWorld, its top 40).
+The ladder is kept cheap and conservative. The R3 and R4 lists
+appear only in the next prompt and are then replaced by a short
+marker, so later calls do not pay for them again; at most one repair
+runs per step; and the reader never acts on its own initiative: it only
+repairs or shortens what the agent asked for. Finally, the ladder is
+switched on for a benchmark only ifFull+Rstays within tolerance
+ofFullon its development episodes.
+Algorithm 1OneITRstep in read-first mode.
+Require:goal𝑔; historyℎ; agent𝜋; reader𝑆; gate𝑔 𝜓 with threshold𝜃
+1:𝑜←tool output;𝑐←Card(𝑜)⊲one reader pass
+2:if|𝑜|&lt;2|𝑐|ora forced </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The experiments answer four questions. Q1 asks whetherITRkeeps
+the task success of full reading while cutting agent input tokens and
+latency, and whether the savings grow with observation length. Q2
+asks which observations the agent should read, comparing on the
+same cards the learned gate with a fixed threshold, random reads
+at the same rate, and the agent deciding for itself. Q3 asks what the
+repair ladder adds, and Q4 asks who should read: a separate small
+reader, a larger one, or the agent itself. We fixed the metrics, the
+tests and the selection rules before any test run of a tuned method
+(Appendix I).
+SinceITRacts on long observations, we chose three benchmarks
+whose observations are long and machine-formatted. When every
+observation is short, the length rule shows everything in full and
+ITRreduces toFullwith the repair ladder.
+• WebShop-HTML runs WebShop [ 42] in its official </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>raw-
+HTML observation mode, with 500 test goals and a limit
+of 15 steps. A goal succeeds when its reward is 1, and we
+also report the mean score. The median page has about 440
+tokens and the 90th percentile about 6,000.
+• MedAgentBench [19] has 300 clinician-written tasks in 10
+categories over a FHIR server with 100 patient profiles. The
+agent issues GET and POST requests, sees the raw FHIR
+JSON after each GET, and answers with FINISH. We split
+the tasks into 100 development and 200 test tasks, 10 and 20
+per category. The benchmark&#x27;s own grader decides success,
+and the step limit is 8. The median response has about 200
+tokens and the 90th percentile about 9,900.
+• ScienceWorld [38] contributes 149 test episodes over its
+30 tasks, in the easy simplification preset with a limit of
+60 steps. An episode succeeds when its score reaches 100,
+and we also report the mean score. Observations are </blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>short,
+except afterlook around.
+Development and test episodes never overlap (Appendix B).
+On all three benchmarks, the agent is Qwen3.5-9B [34], prompted
+in the ReAct style [ 43] with thinking mode off and served by
+vLLM [22] with prefix caching on a single 40 GB A100 GPU, which
+it shares with the reader, a separate prefill-only process. It writes
+at most 128 new tokens per call, or 512 on MedAgentBench, whose
+4
+Table 1: What each row of the evaluation isolates.
+Row What it isolates Closest prior work
+Fullthe reference: every observation is read in full, with no repair ReAct [43]
+Summcards versus a short summary of each long observation by a small model LLM summaries [27]
+Maskselective reading versus keeping only the latest observations in full Complexity Trap [27]
+Nevercards alone, so the agent never reads
+LLM-Readthe learned gate versus the agent deciding for itself when to read </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>configuration frozen for the
+9B agent: Qwen3.5-4B, Llama 3.1 8B [ 10], Gemma 3 12B [ 8] and
+Phi-4-mini with 3.8B parameters [30].
+We compareITRwith the rows of Table 1, each of which isolates
+one ingredient. All rows share the agent, the prompts, the step
+limits and the observation caps.Maskkeeps only the most recent
+observations in full, the last three on ScienceWorld and the last one
+elsewhere.Summreplaces each observation with a summary of at
+most 60 tokens, less than a card&#x27;s budget, written by Qwen3.5-2B,
+and its tokens count toward the cost (Appendix D). Both settings
+were fixed before testing. Since the card-based rows andSummuse
+the repair ladder whereverITRdoes, each differs fromITRonly in
+what the agent sees or when it reads.
+Nothing is tuned on test episodes. The gate is trained on paired
+decisions from training or development episodes, and every other
+tuned choice, namely </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the read rates ofITRandThreshand the
+switch for the repair ladder, is made on development episodes
+alone, by the rules of Section 4. We froze the configuration together
+with the code hash before the first test run of a tuned method.
+Untuned rows could run on the test set earlier, but their results
+stayed unopened until the freeze.
+Our main metric is task success as each benchmark defines it,
+along with the mean score on WebShop-HTML and ScienceWorld.
+For cost, we count agent input tokens, in total and uncached, decode
+tokens, LLM calls and reader tokens, all including the card-view
+calls that a read discards, and a weighted total that charges reader
+and summariser tokens at their parameter ratio to the agent. We
+also report the read rate, the repairs at each rung of the ladder, and
+the time per episode in a separate batch-1 protocol that runs one
+episode at a time (Appendix E).
+Every </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>difference fromFullcomes with a paired bootstrap 95%
+confidence interval over episodes, based on 10,000 resamples, and
+with an exact McNemar test on paired success, Holm-corrected
+across the rows of each benchmark.FullandITRrun three seeds
+on every benchmark, as do most baselines, and the remaining rows
+run one. For three-seed rows we average each episode over its seeds
+before bootstrapping, and for the McNemar test an episode counts
+as solved when at least two of its seeds succeed. Appendix G lists
+the seeds of every row.</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 2 compares all rows with the main agent and reader. Suc-
+cess carries the half-width of its 95% confidence interval, a raised
+plus or minus marks a significant difference fromFull, and token
+columns give the change againstFull, whose row gives tokens per
+episode. In Tables 2–4, an upward arrow means higher is better and
+a downward arrow lower is better, and bold marks the best value in
+a column, where token and time columns count only rows without
+a significant loss of success. Figure 2 shows the same rows on the
+cost–success plane; up and to the left is better.
+On WebShop-HTML,ITRsucceeds on 40.8% of goals vs. 34.0%
+forFull(+6.8 points, 95% CI [+4.0, +9.7]; Holm-adjusted McNe-
+mar𝑝&lt; 0.001) with 47% fewer agent input tokens and 14% fewer
+LLM calls. On MedAgentBench and ScienceWorld it stays within
+the confidence interval ofFull(58.5% vs. 60.5%, −2.0 [−5.0, +0.8];
+31.1% vs. </blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>31.3%,−0.2 [−5.8, +5.4]) with 33% and 13% fewer agent
+input tokens. These intervals do not exclude losses larger than 2
+points (one-sided 95% lower bounds−4.5 and−4.9), so we claim no
+significant loss, not equivalence.
+Fixed reductions trade success for tokens. Keeping only the last
+observation (Mask) saves 71% of tokens on WebShop-HTML but
+loses 2.5 points, and on MedAgentBench it loses 16.7 points, be-
+cause records retrieved earlier drop out of view. Summaries fail
+outright:Summsolves 14.9% of WebShop-HTML goals and 19.3%
+of MedAgentBench tasks, because a short summary drops the op-
+tion values and record fields that the next action needs. Even with
+the card&#x27;s 200-token budget and a prompt that copies ids, options
+5
+Table 2: Main results on the test sets.
+Method Seeds WebShop-HTML MedAgentBench ScienceWorld
+Succ↑Score↑ΔTok↓Succ↑ΔTok↓Succ↑Score↑ΔTok↓
+Reference
+Full3/3/3 34.0±3.756.5 </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(102.1k) 60.5±6.5(17.8k) 31.3±6.446.6 (197.9k)
+Shorten every observation
+Summ3/3/3 14.9 −±2.536.8−72.1 19.3 −±5.0−70.2 26.0±5.937.6−11.2
+Mask3/3/1 31.5±3.751.9−71.2 43.8 −±6.7−24.5 27.5±7.046.8−17.8
+Same cards, another read decision (repair as inITR)
+Never3/3/1 34.3±3.755.4−85.158.0±6.8−32.2 10.1 −±5.021.0 +38.0
+LLM-Read1/3/1 33.6±4.254.2−84.6 58.0±6.8−32.4 25.5±7.039.0 +7.4
+Thresh3/3/3 39.2 +±3.963.3−55.6 61.2±6.6−16.1 30.2±6.443.9−7.4
+Rand3/–/3 39.5 +±3.864.2−34.8 n/a n/a32.0±5.946.4−8.5
+Repair ladder on or off
+Full+R1/3/1 36.8±4.361.1−5.361.8±6.5−6.2 29.5±7.445.3−6.0
+ITR−R1/–/1 37.8±4.359.1−45.1 n/a n/a 25.5±7.039.3 +17.1
+Ours
+ITR3/3/340.8 +±4.064.9−46.9 58.5±6.8−32.831.1±5.947.0−13.2
+15 30 60 100
+20
+30
+40
+agent input tokens / episode (×10 3)
+success (%)
+WebShop-HTML
+5 10
+20
+40
+60
+agent input tokens / episode (×10 3)
+MedAgentBench
+160 200 250
+10
+20
+30
+40
+agent input tokens / episode </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Every read policy in Table 2 sees the same cards, so differences
+betweenNever,LLM-Read,Thresh,RandandITRcome only
+from which observations the agent reads. Cards alone (Never)
+show no significant loss againstFullon WebShop-HTML (34.3%
+vs. 34.0%, with 85% fewer tokens) and on MedAgentBench (58.0%
+vs. 60.5%, with 32% fewer), but on ScienceWorld they solve only
+10.1% of episodes: without reading, the agent loses track of the
+simulator&#x27;s state and its episodes grow longer, so it even spends
+38%moretokens. Left to decide for itself (LLM-Read), the agent
+almost never asks to read and behaves likeNever.
+On WebShop-HTML, simple read policies on the same cards
+already beatFull:Threshreaches 39.2% andRand39.5%, soITR&#x27;s
+gain does not hinge on a finely tuned gate. The learned gate is the
+most accurate of them (40.8%), but not significantly so: over all three
+seeds, it is 1.3 points above random </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>reads at a similar rate ([−0.9,
++3.6]), with fewer tokens (47% vs. 35% belowFull), because it reads
+almost every short page and skips more long ones (Section 7); and
+1.6 points above a fixed threshold ([−0.6, +3.8]), which reads less
+and saves more (56%). Which observations are read matters more
+than how the decision is learned: a length-only gate that reads the
+long observations, at a similar rate toITR, loses 6.2 points ([−10.0,
+−2.6]) while spending 61% more.
+On ScienceWorld, where cards alone fail,Thresh,RandandITR
+all stay within the confidence interval ofFull(30.2–32.0%). On
+MedAgentBench, the development rule chose to read only when a
+read is forced, soITRends close toNeverwith a third fewer tokens
+thanFull;Threshreads more and reaches 61.2% ( +0.7 against
+Full) with 16% fewer, so there it beatsITRby 4.0 points in one run
+6</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>21.7 50.3 434.915.0 7.4 16.9 83 5.7 183.2 5.9 186.5 41 43.1
+ITR54.3 21.7 59.3 68 7.612.07.6 13.9 54 4.4 171.8 5.1 174.9 3235.4
+([+1.0, +7.5]) at 27% more tokens: a different point on the success–
+token trade-off. The cards carry most of the success, and the read
+decision sets how much of the observations&#x27; length the agent pays
+for (Figure 3b).</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 3 counts every cost: agent input tokens (Tok), including card-
+view calls that reads discard, reader tokens (Rdr), a weighted total
+(W.Tot) that adds decode tokens and charges reader tokens at the
+reader&#x27;s parameter ratio to the agent, the read rate, and the median
+seconds per episode at batch 1 (p50). The weighted total falls by
+42% on WebShop-HTML, 24% on MedAgentBench and 13% on Sci-
+enceWorld. Like the input-token counts, it includes cached prompt
+tokens and so measures context volume, not compute. Uncached
+agent tokens fall by 35% and 40% on the first two benchmarks; on
+ScienceWorld they rise in the main runs, where they depend on
+how many episodes share the server, while at batch 1ITRandFull
+hit the prefix cache about equally often (90% and 91%).
+Median batch-1 episode time falls by 17% on MedAgentBench
+and ScienceWorld, and rises 1.37-fold on WebShop-HTML, where a
+page that </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>is both interrogated and read costs a reader prefill and
+an agent prefill andITRreads 68% of carded pages;Thresh, which
+reads 43%, has the lowest median there (12% belowFull). With 10–
+20 paired episodes per benchmark, none of these latency differences
+is significant (Appendix E), so we claim savings in context, not in
+time. Fewer tokens do not always mean faster runs [36], so we also
+report calls, steps and re-reads (Appendices E and G).
+Which variant to deploy depends on the binding resource.ITR
+reaches the highest success on WebShop-HTML, with about half of
+Full&#x27;s tokens. When latency binds on pages like WebShop-HTML&#x27;s,
+Threshon the same cards keeps most of the gain (39.2%) and reads
+less. Where the agent need not track state, cards alone (Never) cut
+tokens by 32–85% with no significant loss of success.</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The savings come from long observations. On WebShop-HTML,
+pages of 1–2k tokens are read 39% of the time andITRsaves 55% of
+their tokens; pages of 4–8k tokens are read 49% of the time and it
+saves half of them. Pages under 1k tokens are almost always read
+(the first page of every episode by rule, the others by the gate), so
+they save almost nothing (Figure 3a). This is what Eq. (2) predicts:
+with a capped card, the card&#x27;s shareℓ/𝐿 and the question overhead
+𝜌𝑞/𝐿fall as𝐿grows, so the break-even read rate rises.
+The cards and the repair ladder add up. On WebShop-HTML,
+the ladder alone raisesFull&#x27;s success by 2.8 points (Full+R), the
+cards with selective reading alone by 3.8 points (ITR−R), and both
+together by 6.8 points (Table 2). Within the card, the reader&#x27;s typed
+answers mainly save tokens: without them, at the same random
+read rate, success changes by−2.2 points ([−5.4, +1.2]) and </blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>agent
+input rises by 13% (all 500 goals, one run, added after the main
+results; Appendix G). On ScienceWorld the cards need the ladder:
+7
+Table 4: Readers and agents on the test sets.
+(a) Readers on MedAgentBench (agent Qwen3.5-9B)
+Reader B Rate Succ↑ΔS↑[95% CI]ΔTok↓
+Decider-2B (main) 1.88 0 58.5−2.0 [−5.0, +0.8]−32.8
+Decider-4B 4.21 0 58.8−1.7 [−5.0, +1.7]−31.2
+Laya 0.42 060.7 +0.2[−1.8, +2.3]−7.0
+Intern-Decision-4B 4.54 0 57.8−2.7 [−6.0, +0.5]−31.1
+Kev-0.8B 0.88 0 58.7−1.8 [−5.2, +1.3]−32.2
+Self-Reader(agent) 9.65 0 57.8−2.7 [−5.8, +0.3] +9.9
+(b) Agents with Decider-2B (one run)
+Agent WebShop-HTML MedAgentBench
+Full ITRΔS↑ΔTok↓Full ITRΔS↑ΔTok↓
+Qwen3.5-9B 33.440.4+7.0−45.961.558.5−3.0−33.6
+Qwen3.5-4B 30.233.2+3.0−37.5 52.056.0+4.0−25.3
+Llama 3.1 8B 9.623.6+14.0−53.8 28.030.0+2.0−14.0
+Gemma 3 12B 24.429.6+5.2−53.349.543.0−6.5−16.0
+Phi-4-mini (3.8B) 2.613.0+10.4−11.1 </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the card questions itself (Self-
+Reader), success is 57.8% but agent tokensriseby 10% and calls by
+44%, because every card question costs a 9B prefill: a separate small
+reader is the cheaper choice.
+The gains also carry over to other agents. Across five agents,
+ITRshows no significant loss againstFullin 9 of the 10 agent–
+benchmark pairs, always with fewer agent input tokens, and sig-
+nificant gains in four, all on WebShop-HTML (Table 4b, where
+bold marks the better ofFullandITRfor each agent). On
+WebShop-HTML it raises success for every agent: from 30.2% to
+33.2% (Qwen3.5-4B), 24.4% to 29.6% (Gemma 3 12B), 9.6% to 23.6%
+(Llama 3.1 8B) and 2.6% to 13.0% (Phi-4-mini), with 11–54% fewer to-
+kens. The two weakest agents gain most: withFull, 47% (Llama) and
+79% (Phi-4-mini) of their actions are invalid or unparsable, against
+16% and 39% withITR. On MedAgentBench, success changes by
+−3.0 to </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We test three text benchmarks and agents of 3.8–12B parameters;
+larger or proprietary agents, coding agents, live websites and multi-
+agent settings remain untested. Cards need a small extractor and a
+few typed questions per benchmark (Appendix C), andITRshortens
+only what enters the history. The gate&#x27;s labels look only at the next
+command and come from full-text histories, whereas the deployed
+gate sees histories with cards. Because we split MedAgentBench
+into development and test tasks, its success rates are not comparable
+with published ones. Finally, the reader sees raw pages and records,
+so injected text could steer cards, reads and repairs, and System 1
+models can be misled [13] or confidently wrong [1]. Repairs never
+run terminal or irreversible commands and reads are forced on
+errors, but deployments should log both. Cheaper agents widen
+access to local deployment, but they also </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +505,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>
@@ -98,7 +521,7 @@
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Provenance</p>
-            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-12-23</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-24 05:47:25</li><li>Last seen by Paper Scout: 2026-12-26 05:40:48</li></ul>
+            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-12-23</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-24 05:47:25</li><li>Last seen by Paper Scout: 2026-12-27 05:39:46</li></ul>
             <ul><li>arXiv: 2612.38798</li><li>arXiv IDs: 2612.38798</li></ul>
           </section>
           <section class="detail-panel">

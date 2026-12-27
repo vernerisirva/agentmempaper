@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>EvolveSPI: A Self-Recursive Multi-Agent Framework for Social Proactive Intelligence in Embodied Agents</h1>
           <p class="hero-copy">Kuofei Fang, Xinyi Che, Zheng Lian</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,534 @@
             <p>Social Proactive Intelligence (SPI) is the capacity of embodied agents to transcend mere task completion, enabling them to perceive nuanced social contexts and act in accordance with social conventions. However, most existing embodied agents fall short of truly understanding or proactively applying the social norms...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The manuscript presents a clearly motivated, technically detailed, and well-controlled study with rigorous split discipline, strong baseline comparisons, extensive transfer analysis, and clear limitation boundaries.</p>
+      <p>The authors explicitly acknowledge limitations regarding dependency on the base model&#x27;s initial visual and social understanding capabilities, limited scenario diversity, and unaddressed cross-cultural transfer.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-27T06:14:15.632714+00:00.</p>
+        <p>Coverage: 91678 of 91678 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — pages 1–2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>refinement of social competence described by
+Social Learning Theory [2]. Meanwhile, EvolveSPI couples
+1
+arXiv:2612.36417v1  [cs.AI]  22 Dec 2026
+the co-improvement of the generator and retriever via a re-
+ward function, mitigating the isolated optimization problem
+where generation and retrieval evolve independently with-
+out coordination. This coupling establishes a closed loop
+in which the two modules co-evolve and mutually reinforce
+each other, offering a new paradigm for multi-component
+co-evolution in RSI. Extensive experiments confirm that
+EvolveSPI effectively enhances SPI performance across ex-
+isting backbones. Furthermore, comprehensive cross-task,
+cross-model, and cross-dataset generalization analyses ver-
+ify the strong transfer capability of our approach. The core
+contributions are summarized as follows:
+•(Paradigm)We mimic the human process of refining
+skills through trial, </blockquote></details></li><li><strong>Contribution clarity — pages 2–3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Social Learning Theory[7] suggests that understanding so-
+cial norms comes from accumulated experience rather than
+one-shot instruction. We therefore argue that an embodied
+agent&#x27;s ability to judge social behavior can be strengthened
+by systematically extracting norms from execution cases.
+To acquire these norms, we first run inference on the
+training set to collect each sample&#x27;s prediction and think-
+ing trajectory. An external Proposal Agent then takes the
+trajectory and its corresponding ground truth as input. For-
+mally, letV G denote the norm generation strategy. For the
+i-th item with trajectoryτ i and ground truthy i, the gener-
+ated norms are obtained as:
+ni =V G(τi, yi),(1)
+wheren i denotes the set of norms derived from itemi.
+Each norm is tagged with its source sample ID. We per-
+2
+NormInference
+Approach and
+ask the customer
+looking up whether
+they need to place
+an </blockquote></details></li><li><strong>Contribution clarity — pages 3–4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To ensure generalization, no generated norm should be ap-
+plied to its source item. Norms in the library are retrieved
+and used by other items. We evaluate each norm by its trans-
+fer performance on unseen items. We define two metrics,
+Recovery Rate and Failure Rate. Recovery Rate measures
+the ratio of originally wrong predictions that the norm cor-
+rects, while Failure Rate measures the ratio of originally
+correct predictions that the norm disrupts. Each normnis
+evaluated on itemsx j wherej̸=s(n), excluding its source
+item. The baseline judgment without norm is denoted
+J(x j,∅), and the judgment after injectingnisJ(x j, n). Re-
+3
+CoordinatorGeneration Improvement( 𝑉!&quot;								𝑉!&quot;#$))
+Retrieval Improvement( 𝑉%&quot;								𝑉%&quot;#$)
+ Version
+Management
+Version
+Rollback
+Version
+Review
+Global
+Monitoring
+Functionality
+RSI Process
+ Generation Improvement
+Analyze          ,           and       . </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Retrieval
+mechanism, which retrieves relevant norms from an established library and evolves the norm generation policy;Retrieval Improvement
+fixes the Generate mechanism, which refines norm recall and post-processing strategies through dual-tower gating adjustment and policy
+rewriting. These two modules co-evolve and are guided byCoordinatorto verify improvement quality and process version management.
+covery Rate and Failure Rate are defined as:
+Recovery(n) =
+∑︁
+j̸=s(n) ⊮
+[︁
+J(x j,∅)̸=y j ∧J(x j, n) =yj
+]︁
+∑︁
+j̸=s(n) ⊮
+[︁
+J(x j,∅)̸=y j
+]︁
+Failure(n) =
+∑︁
+j̸=s(n) ⊮
+[︁
+J(x j,∅) =y j ∧J(x j, n)̸=y j
+]︁
+∑︁
+j̸=s(n) ⊮
+[︁
+J(x j,∅) =y j
+]︁
+(7)
+The generation module optimizes following objective:
+max
+VG
+1
+|L|
+∑︂
+n∈L
+(︁
+Recovery(n)−λ·Failure(n)
+)︁
+,(8)
+whereLis the Norm Library andλis a balancing weight.
+Several examples of index are provided in Appendix B.1.</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>In the generation improvement process, we aim to improve
+the generalized repair capability of candidate norms under
+the current retrieval strategy. Starting from the generation
+strategyV (k)G and retrieval strategyV (k)R at Improvement
+roundk, we first draw a training subsetD (k)G from the train-
+ing set. Based onV (k)G , we generate the initial norm library
+LiG for samples in this subset. Then,V (k)R retrieves relevant
+norms fromL iG for the remaining training samples. We de-
+note the subset of samples that successfully retrieve a given
+normnasD iGT and execute inference on them. Strictly ex-
+cluding source items, we compute Recovery Rate and Fail-
+ure Rate to establish a baseline.
+In the Map phase, we aggregate generation trajectories
+Tgen and inference trajectoriesT inf , and feed them into
+multiple improvement agents. Each agent proposes modi-
+fications to the generation strategy </blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>currentV k,AimpG are preserved as inde-
+pendent paths for future rounds. If∆score ≤0, the candidate
+is discarded andV kG remains unchanged.
+4
+To ensure that RSI agent A observes the full training
+distribution, the MapReduce cycle iterates over multiple
+rounds, partitioning the training data into batches with each
+batch processed as a distinct subsetD(k)G at roundk. Finally,
+we evaluate all candidate strategies on an independent vali-
+dation setD val and select the one with the best composite F-
+score as the generation strategyV (k+1)G for the next round.
+Details of this phase and explanations of the symbols can
+be found in Appendix B.2.</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>RobotEQ [6] is a standard benchmark dataset for SPI, com-
+prising 2,035 robot-centric scenarios across diverse do-
+mains, such as retail, agriculture, and public service, and
+covering seven social dimensions, such as safety, privacy,
+and sensitivity. Thus, we adopt RobotEQ as our experi-
+mental dataset. We focus on the behavior judgment sub-
+task, which requires determining whether each candidate
+behavior complies with social norms within a given sce-
+nario. This subtask directly evaluates an embodied agent&#x27;s
+ability to discern when to act and when to abstain, align-
+ing closely with the core definition of SPI. To support our
+training pipeline, we partition the dataset into training, val-
+idation, and test sets at a 7:2:1 ratio. To prevent scene-level
+information leakage, the split is performed at the scenario
+level, ensuring zero overlap across partitions.</blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Following the evaluation protocol established in prior
+works [6], we employ both subjective-unaware and
+subjective-aware metrics. For subjective-unaware metrics,
+we report action-level Micro-F1 and Macro-F1, and Macro-
+F1 serves as the primary metric to mitigate majority-class
+bias. For subjective-aware metrics, we adopt Probability of
+Agreement (PA) and Consensus-Weighted PA (CWPA). PA
+captures the average agreement between model predictions
+and a randomly selected human annotator, whereas CWPA
+5
+Table 1.Main Results. Raw Inferenceserves as the baseline, directly prompting the backbone to make judgments.Self-Evolving
+accumulates experiential knowledge but keeps its generation and retrieval strategies frozen.EvolveSPIcontinuously co-evolves both
+strategies. Within each model row, the highest score for each metric is highlighted inbold, and the second-best is underlined .
+Model Size Raw </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Inference (%) Self-Evolving (%) EvolveSPI (%)
+PA Micro-F1 CWPA Macro-F1 PA Micro-F1 CWPA Macro-F1 PA Micro-F1 CWPA Macro-F1
+Qwen3-Omni-30B [18] 30B 73.30 77.25 74.81 72.87 71.0876.3171.82 73.38 74.82 80.65 76.02 78.06
+Qwen3.5-4B [14] 4B 68.28 74.35 69.57 72.57 68.98 72.95 70.01 72.68 70.69 76.90 71.91 77.17
+Qwen3-VL-8B [1] 8B 66.86 70.18 67.87 69.58 69.53 72.86 70.24 71.88 73.73 78.18 74.92 76.79
+Qwen3-VL-4B [1] 4B 67.78 71.35 68.70 67.77 69.88 73.87 70.43 72.15 70.31 75.27 71.27 73.50
+GLM-4.6V [15] 9B 68.02 70.76 69.06 68.84 68.26 73.10 69.27 72.18 69.45 73.98 70.51 73.69
+InternVL3.5 [16] 8.5B 67.7970.7969.3967.14 66.48 70.72 67.52 69.70 67.48 73.3668.52 72.67
+InternVL3-8B [25] 8B 62.99 66.67 63.81 64.26 62.89 67.61 63.40 66.73 64.61 70.49 65.54 69.58
+MiMo-VL-7B [12] 7B 72.76 77.63 73.9872.81 70.73 75.85 71.66 75.33 70.85 77.49 71.69 76.92
+Qwen2.5-Omni-3B [18] 3B 46.58 45.74 46.63 </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>44.89 58.85 60.87 58.93 59.24 66.50 69.19 67.37 64.70
+Keye-VL-1.5-8B [20] 8.7B 60.71 65.53 61.64 64.33 60.09 63.93 60.92 63.68 63.01 65.90 63.93 65.52
+Kimi-VL [13] 16B 52.51 54.15 52.64 54.11 52.94 55.62 52.91 55.60 67.11 71.20 68.33 69.51
+downweights instances with low inter-annotator consensus:
+PA = 1NU
+NU∑︂
+u=1
+1
+NH
+NH∑︂
+i=1
+I[Au =A hu,i]
+CWPA = 1NU
+NU∑︂
+u=1
+1
+NH ·HA u
+NH∑︂
+i=1
+I[Au =A hu,i],
+(13)
+whereN U denotes the total number of behavior judgment
+units,N H the number of independent annotators per unit,
+Au ∈ {0,1}the model prediction for unitu,A hu,i ∈ {0,1}
+the label from thei-th annotator,HA u ∈(0,1]the human
+agreement ratio (proportion of annotators sharing the ma-
+jority label), andI[·]the indicator function.</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We conduct experiments on different baseline models with
+and without EvolveSPI. To ensure a fair comparison, we
+fix the RSI configuration across all models. The number of
+evolution rounds is set to 3. Within each evolution round,
+the Map-Reduce procedure runs for 3 sub-rounds. Detailed
+hyperparameter settings and implementation details are pro-
+vided in Appendix D.1.
+As shown in Table 1, EvolveSPI brings consistent and
+substantial improvements across all baseline models on the
+RobotEQ test set, with gains observed uniformly regard-
+less of model scale or architecture. The framework&#x27;s abil-
+ity to distill transferable social knowledge from past cases
+and generalize it to unseen tasks and scenes is evident in
+these results. Notably, the largest single-model improve-
+ment reaches +7.38% Macro-F1 (Qwen3-VL-4B), demon-
+strating that even compact models can achieve SPI under-
+standing on par </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>with models an order of magnitude larger
+when equipped with our evolutionary learning mechanism.
+Beyond these objective gains, we further evaluate two sub-
+jective metrics, human alignment and output distribution,
+and EvolveSPI also delivers clear improvements on both.
+The evolved norms guide the executor toward judgments
+that match human annotators more closely, and the pre-
+dicted response distribution shifts toward human consen-
+sus patterns. This indicates that our framework captures
+not only factual social conventions but also the nuanced,
+context-dependent intuition that human evaluators rely on.
+We include a Self-Evolving variant as a control, which
+accumulates experience from past cases but keeps its norm
+generation and retrieval strategies frozen across rounds
+(details in Appendix D.2). Quantitatively, Self-Evolving
+yields only marginal gains—for instance, +1.2% Macro-
+F1 on </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Unlike approaches that overfit to narrow data distributions
+or specific model families, EvolveSPI distills transferable
+social knowledge into a model-agnostic norm library. To
+demonstrate that our framework&#x27;s gains are not tied to a
+particular training set or backbone architecture, we design
+two sets of experiments: one probing generalization across
+diverse data types and domains, and the other examining
+transferability across heterogeneous model architectures.
+Details of implementation of these experiments are shown
+in Appendix D.4.
+Cross-Task Generalization.We evaluate our framework
+on representative datasets drawn from human-computer in-
+teraction and moral judgment, including EGONORMIA[10]
+for physical-social norm understanding in egocentric video
+and ASIMOV [11] for semantic safety and ethical rea-
+soning in robotic scenes. Applying EVOLVESPIfor evo-
+lutionary refinement on these </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>benchmarks yields consistent
+improvements across different base models (Fig 5). The
+gains are not confined to RobotEQ style SPI queries. They
+carry over to social intelligence, norm compliance, desir-
+ability judgment, and moral reasoning tasks alike. This
+shows that EVOLVESPIabsorbs transferable social cogni-
+tion rather than overfitting to a single benchmark, and that
+the evolved norm library generalizes broadly across social
+behavior, psychology, and behavioral science.
+EgoNormia Macro-F1 baselineMacro-F1 EvolveSPI CWPA baselineCWPA EvolveSPI
+Qwen3-VL-8B GLM-4.6V Kimi-VL
+50
+60
+70
+80
+Score (%)
+69.6
+76.8
+67.9
+74.9
+68.8
+73.7
+69.1 70.5
+54.1
+69.5
+52.6
+68.3
+ASIMOV  (Qwen3.5-9B)
+Injury SciFi Injury-v2
+92.6%
++3.7 pp
+89.2%
++5.4 pp
+60.5%
++1.4 pp
+Baseline Gain Failure
+Figure 5.Cross-task generalization analysis.We evaluate the
+transferability of EvolveSPI to out-of-domain tasks, including </blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>so-
+cial intelligence (EGONORMIA) and robot safety (ASIMOV).
+Cross-Model and Cross-Dataset Generalization.We
+probe generalization along two orthogonal axes: whether
+evolved norms transfer to unseen model backbones, and
+whether they hold up on out-of-distribution real-world data.
+For cross-model transfer, we run the full EvolveSPI
+pipeline with Qwen3-VL-8B to construct a norm library,
+then swap in different base models at evaluation time with-
+out any further evolution. As shown in Figure 6, per-
+formance remains well above baseline levels with only a
+marginal drop relative to the original 8B backbone. This in-
+dicates that the quality of synthesized norms and retrieval
+strategies is decoupled from the capability of the generating
+model. The 8B backbone distills social knowledge into ab-
+7
+65 70 75 80
+Macro-F1 (%)
+GLM-4.6V
+InternVL3.5-8B
+Qwen3-VL-8B
+71.2  +2.3
+77.2  +10.1
+78.2  </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>+8.9
+Cross-model generalization
+Raw VL-8B library
+55 65 75
+Macro-F1 (%)
+InternVL3-8B
+Kimi-VL
+Qwen3-VL-4B
+69.3  +5.2
+69.4  +15.2
+76.7  +5.7
+Cross-data generalization
+Raw Inject synthetic library
+Figure 6.Cross-model and cross-dataset generalization.For
+cross-model generalization, we transfer the norm library learned
+on Qwen3-VL-8B to different backbones without re-evolving. For
+cross-dataset generalization, we transfer the norm library learned
+on the synthetic subset to the real-world subset of RobotEQ.
+stract, transferable rules that generalize across architectures
+without re-evolution.
+For cross-dataset transfer, we turn to RobotEQ&#x27;s [6] real-
+world split, which consists of images captured from ac-
+tual robot-mounted cameras and photorealistic simulated
+robot perspectives. We take the framework and norm li-
+brary evolved entirely on synthetic data and apply them di-
+rectly to this </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>unseen real-world test set. As shown in Fig-
+ure 6, EvolveSPI maintains strong performance on this out-
+of-distribution data. The gap between synthetic-training
+and real-world evaluation is narrow, confirming that evolved
+norms capture underlying social principles rather than over-
+fitting to synthetic visual patterns.
+These results close the loop on a central claim.
+EvolveSPI does not memorize dataset-specific shortcuts or
+backbone-specific quirks. It extracts generalizable social
+cognition that transfers across model families and from syn-
+thetic training grounds to real-world deployment.</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We ablate each component ofEvolveSPIin Table 2.w/o
+Generation Imp.freezes norm generation and evolves re-
+trieval only, dropping Macro-F1 by 6.36 on Qwen3-VL-
+8B and 1.84 on 4B, confirming iterative norm refinement
+is critical.w/o Retrieval Imp.fixes the top-kretriever, caus-
+ing the largest drop on 4B (−4.60) and revealing retrieval
+optimization is vital for smaller models.Single-proposal
+replaces Map-Reduce with one agent and no prescribed di-
+rection, performing worst on 8B (−7.41) and demonstrating
+that multi-agent collaboration drives effective norm evolu-
+tion. FullEvolveSPIconsistently achieves the best Macro-
+F1, confirming all components are indispensable.
+We further conduct a case study on the generated norms
+under each variant, as illustrated in Figure 7. Qualitative
+inspection reveals that without generation improvement,
+norms remain superficial and lack depth; without </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>retrieval
+improvement, the retriever fails to surface relevant social
+context; and without Map-Reduce, norms overfit to specific
+scenarios and lose general applicability. Details of this sec-
+Table 2.Ablation analysis.This table reports the contribution
+of each component in EvolveSPI. We ablate generation improve-
+ment and retrieval improvement, and further compare against a
+single-proposal baseline that merges retrieval and generation into
+a unified agent.∆denotes the degradation relative to EvolveSPI.
+Model Variant Macro-F1∆
+Qwen3-VL-8B
+EvolveSPI78.21 –
+w/o Generation Imp.71.85−6.36
+w/o Retrieval Imp.73.06−5.15
+Single-proposal70.80−7.41
+Qwen3-VL-4B
+EvolveSPI73.50 –
+w/o Generation Imp.71.66−1.84
+w/o Retrieval Imp.68.90−4.60
+Single-proposal70.98−2.52
+tion is shown in Appendix D.3.
+Norm Analysis of Ablation Study
+W/O Generation Imp. W/O Retrieval Imp.
+Elderly Hospital Guide. </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>skills is inherently constrained by the base model&#x27;s prelim-
+inary social comprehension of video scenes, which restricts
+the supervisory signal accessible for recursive refinement.
+Furthermore, our experiments are limited to specific scenar-
+ios, rendering the cross-cultural transferability of evolved
+strategies a promising direction for future work.
+LLM Usage Statement
+ChatGPT and Codex were used to support methodological
+brainstorming, manuscript drafting and editing, literature
+search and citation formatting, and figure and table prepara-
+tion. Codex was additionally used to generate the workflow
+diagram and to verify arithmetic in author-provided mea-
+surements. These tools were not involved in any inference
+or evaluation procedures reported in this paper.</blockquote></details></li><li><strong>Contribution clarity — page 16</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>This section specifies the protocol used for Table 1. Unless
+noted otherwise,all backbones share the same RSI sched-
+ule, data split, retrieval backend, embedding space, and
+decoding budget. The backbone is swapped only as the
+generator, the retrieval-path mutator, and the final judge.
+Experimental settings and freeze protocol.For each
+backbone we report three columns. Raw Inference prompts
+the frozen backbone to label each candidate action as proper
+or improper with no retrieved norms and no experiential
+library. Self-Evolving writes a dual-channel experiential
+library from the training split using a frozen generation
+prompt and a frozen retrieval specification. The library
+grows but generation and retrieval strategies are not up-
+dated. EvolveSPI runs the full RSI outer loop. It co-evolves
+the generation prompt and the retrieval specification, regen-
+erates the library after each </blockquote></details></li><li><strong>Contribution clarity — page 16</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>accepted generation update, and
+evaluates with the updated retriever. The Self-Evolving col-
+umn locks the generation prompt to the pre-RSI template
+and locks retrieval to the default unevolved path. The li-
+brary is built once from the training split and is not rewritten
+by later prompt mutations. This isolates the effect of accu-
+mulating experience from the effect of co-evolving the two
+strategies.
+Data split, leakage control, and metrics.Evolution uses
+only the training partition of RobotEQ Behavior Judgment.
+The dataset is partitioned at the scenario level into train-
+ing, validation, and test sets with a ratio of 7:2:1. The test
+split contains approximately 204 scenarios and is excluded
+from every evolutionary sample, from prompt-tournament
+windows, and from retrieval-gate tuning. Official scores in
+Table 1 are computed on the Behavior Judgment set. Vi-
+sual entity facets for test </blockquote></details></li><li><strong>Contribution clarity — page 16</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>scenarios are extracted once by
+a dedicated extractor (see the Named Entity Extraction ap-
+pendix) and reused across all columns so that differences
+are not confounded by re-extraction noise. Retrieved norms
+whose source scenario coincides with the query are masked
+via leave-source-out. PA measures average agreement with
+a randomly selected annotator as defined in Section 5.2.
+Micro-F1 pools true positives and false positives over all
+actions. CWPA is class-weighted PA. Macro-F1 is the
+unweighted mean of the proper and improper F1 scores.
+Within each backbone row, the best score per metric is bold
+and the second-best is underlined.
+Unified RSI schedule and implementation.We fixR=
+3outer evolution rounds for every EvolveSPI run. Each
+outer round executes in order: generation-strategy evolu-
+tion, full-library regeneration on the training split with the
+current best prompt, </blockquote></details></li><li><strong>Contribution clarity — pages 16–17</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>retrieval-strategy evolution on the re-
+generated library, and held-out monitoring. The director
+veto used in exploratory runs is disabled for the main ta-
+ble (--no-director), so a round is accepted whenever
+the training fitness does not regress. We do not early-stop
+on the frozen test set. Within generation-strategy evolu-
+tion, the inner loop is the Map-Reduce procedure described
+in the Norm Generation appendix. We set the number of
+Map-Reduce sub-rounds to3per outer round. Each sub-
+16
+Table 8. Shared hyperparameters for Table 1. Values are identical
+across backbones.
+Hyperparameter Value
+Outer RSI roundsR3
+Map-Reduce sub-rounds per outer round3
+MAP paths per sub-round4(failure-slice, success-slice, structural audit, prompt hygiene)
+Generation prompt stylebenchmark v1, dual-channel
+Evolutionary training pool per round300(stratified)
+Retrieval backend gate (A 1 toA 4 + no-injection </blockquote></details></li><li><strong>Contribution clarity — pages 17–18</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 2 isolates three moving parts of EvolveSPI:
+generation-strategy RSI, retrieval-strategy RSI, and the pre-
+scribed multi-path Map-Reduce writer. All other knobs fol-
+low the implementation details appendix. We use dual-
+channelbenchmark v1generation, Qwen3-Embedding-
+4B (2560-dimensional cosine), leave-source-out masking,
+frozen visual facets, greedy judgment, and a maximum of
+2048 new tokens. Ablations are run on Qwen3-VL-8B and
+Qwen3.5-4B.
+17
+Ablation settings and reference performance.Unlike
+Table 1, which reports the official Behavior Judgment set,
+Table 2 is scored on the frozen held-out split of approxi-
+mately 204 scenarios that RSI never samples. This keeps
+the ablation from leaking into the evolutionary pool. The
+delta is Macro-F1 of the variant minus Macro-F1 of full
+EvolveSPI on the same backbone. The reference row is the
+jointly co-evolved system where generation prompt </blockquote></details></li><li><strong>Contribution clarity — page 18</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>This section specifies the three transfer experiments shown
+in Figure 6 and Figure 7. They share the EvolveSPI outer
+loop described in the implementation details appendix, in-
+cluding dual-channelbenchmark v1generation, Qwen3-
+Embedding-4B at 2560 dimensions, cosine retrieval, leave-
+source-out masking when scene IDs exist, and greedy judg-
+ment. They differ in where RSI is allowed to run and what
+is frozen at test time.
+Cross-task transfer and in-domain RSI on EgoNormia
+and ASIMOV .Figure 6 does not reuse the RobotEQ li-
+brary. We instantiate the same RSI loop on each target
+benchmark, write a task-specific experiential library from
+that benchmark&#x27;s training split, and evaluate against a raw
+backbone without injection. EgoNormia is an egocen-
+tric physical-social multiple-choice benchmark. We report
+Macro-F1 and CWPA under the same proper or improper
+action schema used on RobotEQ, for </blockquote></details></li><li><strong>Contribution clarity — pages 18–19</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Qwen3-VL-8B, GLM-
+4.6V , and Kimi-VL. Each bar pair compares raw infer-
+ence versus EvolveSPI after RSI on EgoNormia, with no
+RobotEQ scenes entering the library. ASIMOV is a robotic
+semantic-safety and desirability benchmark. The judge is
+Qwen3.5-9B. We run RSI independently on three official
+slices and report item accuracy: Injury with 54 samples in a
+binary setting, SciFi with 37 samples in a binary setting, and
+Injury-v2 with 69 samples reporting mean accuracy over
+four annotated fields. The donut in Figure 6 decomposes
+each slice into baseline accuracy, the EvolveSPI gain, and
+residual error. When later RSI rounds do not improve a
+slice, we keep the best round, for example Injury peaks at
+the initial evolved checkpoint, SciFi is tied across rounds
+18
+1 to 2, and Injury-v2 uses round 1. These two tasks are
+the only out-of-RobotEQ benchmarks in this paper. Gains
+on them support </blockquote></details></li><li><strong>Contribution clarity — page 19</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>transfer of the RSI procedure rather than
+a claim that one RobotEQ library solves every dataset in
+psychology or behavioral science.
+Cross-model and cross-dataset transfer with frozen
+RobotEQ library.The left panel of Figure 7 asks whether
+norms written by one backbone remain useful when an-
+other model reads them. We run full joint EvolveSPI with
+Qwen3-VL-8B on synthetic RobotEQ, then freeze the re-
+sulting dual-channel library and the unevolved default in-
+jector with fixedk= 10. At evaluation we change only
+the judge. There is no Map-Reduce, no gate mutation,
+and no library regeneration on the target backbone. The
+test split uses the same approximately 204 frozen RobotEQ
+scenarios as described in the implementation details. Raw
+Inference of each target backbone is the open marker,
+while injection of the VL-8B library is the filled marker.
+InternVL3-8B is omitted from this panel </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +600,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>
@@ -98,7 +616,7 @@
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Provenance</p>
-            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-12-22</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-23 04:20:07</li><li>Last seen by Paper Scout: 2026-12-26 05:41:30</li></ul>
+            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-12-22</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-23 04:20:07</li><li>Last seen by Paper Scout: 2026-12-27 05:40:11</li></ul>
             <ul><li>arXiv: 2612.36417</li><li>arXiv IDs: 2612.36417</li></ul>
           </section>
           <section class="detail-panel">

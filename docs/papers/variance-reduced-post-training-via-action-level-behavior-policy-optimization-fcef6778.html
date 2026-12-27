@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>Variance-Reduced Post-Training via Action-Level Behavior Policy Optimization</h1>
           <p class="hero-copy">Jingkai Huang, Berkin Cilingiroglu, Tommaso Dreossi, Qinxun Bai, Zhengyuan Zhou</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,385 @@
             <p>Policy gradient methods may suffer from high variance, which limits their sample efficiency. Existing variance-reduction techniques largely focus on estimator design under a fixed sampling policy. In contrast, we ask whether the action-sampling distribution itself, often left at the on-policy default, can be optimiz...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The manuscript presents a conceptually sound and theoretically well-supported contribution to reinforcement learning sample efficiency, backed by detailed mathematical derivations and empirical demonstrations across standard RL environments and a domain-specific LLM post-training task.</p>
+      <p>The work openly addresses requirements for resettable simulators/forward models and local critic queries, and explicitly documents expressiveness gaps under parametric behavior families.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-27T06:10:03.300291+00:00.</p>
+        <p>Coverage: 87002 of 87002 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Policy gradient methods may suffer from high variance, which limits their sample efficiency.
+Existing variance-reduction techniques largely focus on estimator design under a fixed sampling
+policy. In contrast, we ask whether the action-sampling distribution itself, often left at the
+on-policy default, can be optimized to reduce policy gradient variance. We show that this default
+is in fact not variance-optimal even when the state distribution is held on-policy. To exploit
+this, we introduceAction-Level Behavior Policy Optimization(AL-BPO), a framework that
+treats the behavior policy as an action-level proposal distribution at each on-policy state, while
+keeping the state distribution itself on-policy. For a one-step importance-sampled policy gradient
+estimator, we sharply decompose its variance into an irreducible state term and a controllable
+action term, and show that the latter can </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>be minimized in closed form via AL-BPO. Under exact
+critic and sampling oracles, this yields a strictly tighter nonconvex SGD bound than on-policy
+sampling whenever the score-weighted critic is action-dependent. We then extend the analysis
+to approximate critics and parametrized behavior policies updated by a single stochastic step,
+and verify the resulting sample-efficiency gains empirically. These results identify AL-BPO as
+a principled mechanism for improving the sample efficiency of policy gradient methods. We
+also apply AL-BPO to post-train Qwen3-4B-Instruct for one-shot radio-frequency (RF) antenna
+design using Arena Physica&#x27;s EM foundation model as a physics reward verifier.</blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>variance and sample-efficiency gains over standard on-policy PG baselines.
+ContributionsOur contributions form a three-step arc: strictly improved action-level variance,
+leading to a tighter convergence bound than default on-policy PG, delivered by a practical single-step
+algorithm with theoretical guarantees and empirical validation. We also apply AL-BPO to post-train
+Qwen3-4B-Instruct for one-shot radio-frequency (RF) antenna design using Arena Physica&#x27;s EM
+foundation model as a physics reward verifier.1
+(1) Closed-form AL-BPO.For every state s, the conditional second moment of the one-step
+importance-sampled PG estimator is minimized byµ⋆(a|s ) ∝π θ(a|s )√︁ψ(s, a)with ψ(s, a) :=
+∥∇θ logπ θ(a|s )∥2Qπθ (s, a)2 (Lemma 1). The per-state gap against on-policy sampling makes precise
+bothwhen AL-BPO helps and how much: the gain over on-policy sampling grows with the dispersion
+of
+√︁
+ψ(s, </blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>objectiveFor any states, define the conditional second moment
+Vµ(s) := 1(1−γ) 2
+∫︂ πθ(a|s) 2
+µ(a|s) ·ψ(s, a) da, ψ(s, a) :=∥∇logπ θ(a|s)∥ 2Qπθ (s, a)2.
+4
+Let h(θ, s) := Ea∼µ[ˆg(s, a) |s ]. Since Var(ˆg(s, a) |s ) = Vµ(s)−∥h(θ, s)∥2 and h(θ, s)does not depend
+on µ, minimizing the action-level variance isequivalent tominimizingVµ(s). The following lemma
+provides the closed-form of the optimal behavior policy based on the Cauchy-Schwarz inequality
+according to standard importance sampling literature.
+Lemma 1(Optimal behavior policy).Under (A1), for each states the optimal behavior policyµ⋆
+minimizingV µ(s)is
+µ⋆(a|s) = πθ(a|s)
+√︁
+ψ(s, a)
+Z(s) , Z(s) :=
+∫︂
+A
+πθ(a|s)
+√︁
+ψ(s, a) da.
+Equivalently, µ⋆(a|s ) ∝π θ(a|s ) · ∥∇θ logπ θ(a|s )∥ · |Qπθ (s, a)|. The per-state variance reduction
+against on-policy is
+Vπθ (s)− Vµ⋆(s) = 1(1−γ) 2 Vara∼πθ [︁√︁ψ(s, a)]︁ ≥0.(4)
+with strict inequality </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>wheneverψ(s,·)is non-constant on its support.
+The optimal behavior policy reweighs actions according to their contribution to the gradient
+variance, as captured byψ(s, a) = ∥∇θ logπ θ(a|s )∥2Qπθ (s, a)2, thereby prioritizing actions that
+bothstrongly influence the policy(large score norm) and havelarge value magnitude. This highlights
+that policy gradient variance depends jointly on thestate-action valueandpolicy sensitivity.</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>oracle(O3).
+(2) Computeµ ⋆i (a|˜si)∝π θi(a|˜si)√︁ψi(˜si, a)via the exact behavior oracle(O4).
+(3) Samplea pgi ∼µ ⋆i (· |˜si).
+4:Phase 3 (Gradient estimate and update):
+ˆgi(˜si, apgi ) = 11−γ · πθi(apgi |˜si)µ⋆i (apgi |˜si) · ∇θ logπ θi(apgi |˜si)·Q πθi (˜si, apgi ).
+5:Update
+θi+1 =θ i +η·ˆg i(˜si, apgi ).
+6:end for
+7:returnθ N+1
+Theorem 3(Convergence under exact oracles).Suppose(O1)–(O4)hold. Under(A1)–(A3),
+assume¯σ2N (µ⋆)&lt;∞. Ifη≤1/(2 ˜︁L), then Algorithm 1 satisfies
+1
+N
+N∑︂
+i=1
+E∥∇θJ(θ i)∥2 ≤ 2(J ⋆ −J(θ 1))ηN + ˜︁L η¯σ2N (µ⋆).(5)
+Corollary 4(Improvement over on-policy sampling).Let π := {πθi}Ni=1 denote the on-policy
+behavior sequence. Then
+¯σ2N (π)−¯σ2N (µ⋆) = 1(1−γ) 2N N∑︂i=1 Es∼dπθiρ [︂Vara∼πθi (·|s) √︁ψi(s, a)]︂ ≥0.
+Hence the variance term in Theorem 3 is always no greater than the on-policy policy gradient.
+In the exact-oracle benchmark, AL-BPO is therefore not merely a </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>E[∥ˆgi(˜si, apgi ) −m i∥2 |θ i, βi = β]. Since mi does not depend onβ, Fi(β) = ˆσ2i (β) + ∥mi∥2,
+soε track,N is exactly the average excess action-level variance from usingβi instead ofβ ⋆i.
+Actor and behavior updatesAt iteration i, the actor uses the currently deployed behavior
+policy¯µβi,θi to sample the actionapgi ∼¯µβi,θi(· |˜si)for policy gradient estimator and forms
+ˆgi(˜si, apgi ) = 11−γ πθi(apgi |˜si)¯µβi,θi(apgi |˜si) ∇θ logπ θi(apgi |˜si) ˆQi(˜si, apgi ),(9)
+followed by the actor updateθi+1 = θi + η·ˆgi(˜si, apgi )with step size η. In the meantime, the behavior
+policy takes a single stochastic gradient step onFi following the same(˜s, apgi ). We calculate ˆdi(˜s, apgi )
+as in(7), and update the behavior with step sizeηβ via (8). Thus, the algorithm with approximate
+oracles is given as follows in Algorithm 2.
+Theorem 5(Convergence under approximate oracles).Suppose(O1)–(O2),(O3 </blockquote></details></li><li><strong>Contribution clarity — pages 8–9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>′), and(O4 ′)
+hold, and under(A1)–(A3). Let B := Gξ1−γ. For β⋆ := {β⋆i }Ni=1, define the average action-level
+variance under the stage-wise optimal behavior policyβ⋆i by ¯ˆσ2N (β⋆) := 1N ∑︁Ni=1 E[︁ˆσ2i (β⋆i )]︁. If the
+actor step size satisfiesη≤1/(2 ˜︁L)and ¯ˆσ2N (β⋆)&lt;∞, then Algorithm 2 satisfies
+1
+N
+N∑︂
+i=1
+E∥∇θJ(θ i)∥2 ≤ 2(J ⋆ −J(θ 1))ηN + ˜︁L η¯ˆσ2N (β⋆) + ˜︁L η εtrack,N +B 2.(10)
+8
+Algorithm 2Policy Gradient with AL-BPO (approximate oracles)
+Require: Initial( θ1, β1); actor step sizeη; behavior step sizeηβ; iterations N; initial distributionρ.
+1:fori= 1,2,· · ·, Ndo
+2: Phase 1 (State sampling):Draw ˜si ∼d
+πθi
+ρ by the geometric-stopping rollout using
+(O1)–(O2)as that in Algorithm 1 Phase 1.
+3:Phase 2 (AL-BPO action sampling):At state˜s i, sample actionapgi ∼¯µβi,θi(· |˜si).
+4: Phase 3 (Gradient estimate and update):Compute the actor&#x27;s gradient estimator
+ˆgi(˜si, apgi )by (9), and </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>regularity conditions on the stage-wise behavior objectiveFi(β). The next proposition
+shows that the tracking error is controllable whenever the behavior-side optimization problem is
+well-conditioned.
+Proposition 6(Tracking-error bound).Suppose conditions(B1)–(B4)(stated in Appendix B)
+hold for the behavior-side optimization, and the actor and behavior step sizes satisfyη≤ 1/(2˜︁L)and
+ηβ ≤1/(2L β). Then
+εtrack,N ≲ E∥β1 −β ⋆1∥22ηβ N +η β + η2η2β ,(11)
+where≲hides the numerical constants related with(B1)–(B4)(see Appendix B for details).
+Each term in(11) has a clear interpretation: the first decays as1/(ηβN )from geometric forgetting
+of the behavior initialization; the second scales linearly withηβ and is the steady-state noise floor
+of constant stepsize SGD onFi (with the gradient-noise variance ofˆdi absorbed into ≲); the third
+η2/η2β captures the drift of the moving targetβ⋆i induced </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>by the actor update. This drift term reveals
+an inherenttwo-timescalestructure, and making it vanish requiresη≪η β, so that the actor evolves
+slowly enough for the behavior parameter to track its stage-wise optimum. The behavior step sizeηβ
+here plays the same fast-timescale role as the critic step size in standard two-timescale actor-critic
+analyses: behavior and critic updates run on the fast timescale at comparable order, both faster than
+the actor on the slow timescale. Combining Proposition 6 with Theorem 5, choosingη = Θ(N −1/2)
+together withηβ = Θ(N −1/3)optimally balances the latter two contributions ofεtrack,N atΘ( N −1/3),
+so η εtrack,N = O(N −5/6)is dominated by theΘ( N −1/2)actor-side terms in (10). The algorithm
+therefore attains the standard nonconvex-SGD stationarity rateO(N −1/2)up to the constant critic
+bias floor B2. AL-BPO&#x27;s benefit lies in the variance constant¯ˆσ2N </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>EnvironmentsWe consider (i) a continuous-action contextual bandit (γ = 0) with state s∼
+N (0, Id)for d = 4; action a∈R and rewardr(s, a) = −(a−w ⊤s)4/4, where w∈R d is a fixed weight
+vector drawn fromN (0, Id/d). The optimal action at states is thus w⊤s. Setting γ = 0collapses
+dπθρ to ρ = N (0, Id)and the critic ˆQi = r (thus ξ = 0and the B2 term in (10) vanishes); and
+(ii) a continuous-action MDP withγ = 0.9with the same per-step reward and action-independent
+linear-Gaussian dynamics st+1 = Ast + εt, where A∈R d×d has spectral radius0 .9to make the
+system dynamics stable yet non-trivially correlated, andεt ∼ N(0, σ2ε Id)with σε = 0.5. The critic ˆV
+is a linear function on quadratic state features, fit by ridge regression (see Appendix D for details).
+We vary the reward tor(s, a) = −(a−w ⊤s)p/p with p∈ {2, 4, 6} to study the effect of reward tail
+heaviness and shows AL-BPO&#x27;s advantage </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>over on-policy grows monotonically withp (Appendix D).
+AlgorithmsThe actor policy is πθ(· |s) = N (θ⊤s, 1). We compare four choices of the behavior:B1
+(On-policy) µβ = πθ;B2 (Fixed Uniform Behavior)µβ ≡Unif [−10, 10];B3 (Fixed Gaussian
+Behavior) µβ ≡ N(0, 25);B4 (Our AL-BPO under Algorithm 2)µβ(· |s) = N (θ⊤s, σ2β)with
+a single learned scalarσβ (initialized to1) updated following the behavior gradient (7).
+All the above algorithms use the same actor update and apply the same mixture following (6)
+with εmix = 0.1. Each run usesN = 10000iterations for γ = 0and N = 20000for γ = 0.9, repeated
+over20random seeds. Actor and behavior step sizes per environment are listed in Appendix Table 2.
+The results are presented in Figure 1. We additionally ablateεmix ∈ {0, 0.05, 0.1, 0.2, 0.5} and find
+AL-BPO robust forεmix ∈[0,0.2], degrading only asε mix →0.5(Appendix D).
+Figure 1 confirms the </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>advantage of AL-BPO illustrated before. Panel (a) visualizes the variance
+constant entering Theorem 5:B4attains the smallest empirical second moment∥ˆgi∥2; Panel (b)
+shows the variance ordering carries over to the gradient norm∥∇J(θi)∥2:B4reaches the lowest
+level; Panel (c) translates this into sample complexity, whereB4requires the minimum iterations.
+Robustness to on-policy observation modelThe experiments above sample ˜s∼d πθρ via
+geometric stopping. To verify that AL-BPO&#x27;s benefit survives a more practical setup, we replace the
+geometric rollout with the standard online on-policy observation model: at each iteration, sample one
+step under πθ to obtain a single transition, use 1-step TD bootstrapping to update the linear critic
+ˆV. Keeping all other components of Environment (ii) unchanged, we compare a vanilla A2C-style
+on-policy actor-critic (with batch size 1) against the same </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>ϵ=15
+target threshold ϵ
+0
+2500
+5000
+7500
+10000
+12500
+15000
+17500
+20000iterations to reach‖∇J‖2≤ ϵ
+never reached → N
+(c) Sample complexity
+Figure 1: Top for contextual bandit; bottom for MDP withγ = 0.9(bands cover 25–75 percentiles in
+panels (a)-(b), see Appendix D).(a)Second moment ∥ˆgi∥2 of the policy gradient estimator (9).(b)
+Squared gradient norm∥∇J(θ i)∥2 versus iteration.(c)Iterations needed to reach∥∇J(θ i)∥2 ≤ϵ.
+0 2500 5000 7500 10000 12500 15000 17500 20000
+iteration i
+105
+106
+107
+‖ˆg‖2
+(a) Per-step estimator second moment
+A2C with 1-step TD
+BPO (ours)
+0 2500 5000 7500 10000 12500 15000 17500 20000
+iteration i
+102
+103
+104
+‖∇J(θi)‖2
+(b) Optimality gap
+A2C with 1-step TD
+BPO (ours)
+0 2500 5000 7500 10000 12500 15000 17500 20000
+iteration i
+−70
+−60
+−50
+−40
+−30
+J(θi)
+(c) Policy value
+A2C with 1-step TD
+BPO (ours)
+Figure 2: Comparison under the standard online on-policy observation </blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the actor in equal proportions, with all other tokens sampled from the actor. A single importance
+weight, bounded by2, corrects the group objective, and the behavior temperature is updated using
+the squared group-gradient norm. Appendix C.2 provides an illustration of the algorithm.
+We evaluate with full-wave Palace simulations on the470of501held-out prompts with simulation
+evidence for all three policies. Invalid designs receive zero reward. Success requires the requested RF
+criteria, with total efficiency allowed up to15percentage points below the target. Appendix E gives
+the full protocol and example designs.
+Table 1 compares Base, SFT, and SFT + AL-BPO, where the last denotes GRPO post-training
+with AL-BPO. Relative to SFT, mean Palace reward rises from0.256to0 .305(19 .1%), success
+increases by4.9percentage points, and the fraction with reward above0.5rises from28 .5%to35 </blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>.1%.
+Invalid designs fall from5.1%to3 .8%. These gains, measured with a full-wave simulator separate
+from the training reward model, demonstrate the use of AL-BPO within GRPO post-training and
+the improvement of the combined procedure over SFT.
+Table 1: RF design results for Qwen3-4B-Instruct on470held-out prompts, evaluated with Palace.
+Brackets give95%prompt-bootstrap intervals. Reward &gt; 0.5reports the fraction scoring above0.5.
+Training Mean reward Success (%) Reward&gt;0.5(%) Invalid (%)
+Base 0.017 0.0 0.6 61.1
+[0.010, 0.025] [0.0, 0.0] [0.0, 1.5] [56.6, 65.3]
+SFT 0.256 17.9 28.5 5.1
+[0.227, 0.285] [14.9, 21.1] [25.1, 32.1] [3.2, 7.0]
+SFT + AL-BPO 0.305 22.8 35.1 3.8
+[0.276, 0.335] [19.4, 26.2] [31.5, 38.9] [2.1, 5.7]</blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Our theoretical guarantees assume access to a resettable simulator that can be advanced under
+πθ, together with a critic oracle that can be queried for any action at each sampled state. These
+assumptions go beyond access to purely logged data. How AL-BPO performs under standard
+off-policy data collection remains an open direction. A further direction is to integrate AL-BPO into
+natural policy gradient, TRPO, and PPO, and investigate whether it improves sample efficiency in
+theory and practice.
+2More details on the task, the physics reward, and the resulting antenna designs at https://www.arenaphysica.
+com/publications/one-shot-antenna-design
+12</blockquote></details></li><li><strong>Contribution clarity — page 16</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>A Related Work
+Our setting synthesizes four lines of related work, each of which supplies one ingredient but none of
+which, on its own, addresses the action-level behavior policy optimization problem we study.
+Off-policy policy gradientREINFORCE [ 27], the PG theorem [26], and early importance-
+sampled off-policy estimators [23] established the structural form of PG estimators and the validity
+of IS correction. Degris et al.[5] made this incremental and online, and Liu et al.[17] clarified that
+correcting only for action ratios is, in general, insufficient. In all of these the behavior policy isgiven;
+our contribution is tooptimizeit.
+Variance reduction for policy gradientA long line of work reduces PG variance under fixed
+on-policy sampling via state-dependent baselines [9], advantage estimation [19, 24], and action-
+dependent control variates [16]. These techniques modify the </blockquote></details></li><li><strong>Contribution clarity — page 17</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Proof of Lemma 1.By Cauchy-Schwarz inequality and under Assumption (A1) (which makes the
+integrals well-defined), we have
+∫︂
+A
+π2θ (a|s)·ψ(s, a)/µ(a|s) da·
+∫︂
+A
+µ(a|s) da≥
+(︃∫︂
+A
+πθ(a|s)
+√︁
+ψ(s, a) da
+)︃2
+=Z(s) 2,
+with equality holds iffµ(a|s)∝π θ(a|s)
+√︁
+ψ(s, a).
+For (4), Vπθ (s) = Eπθ [ψ(s, a)]/(1 −γ )2 and Vµ⋆(s) = ( Eπθ [√︁ψ(s, a)])2/(1 −γ )2, and their
+difference is exactlyVarπθ [
+√︁
+ψ(s, a)]/(1−γ)2.
+Proof of Proposition 2.Fix iteration i and condition on θi, by Assumption(A1)we have the
+importance ratioπ θi/µ⋆i is well-defined on the support ofπθi(· |˜si)for every visited˜si.
+Unbiasedness.For any˜s∈ Sand anyµsatisfying(A1),
+Ea∼µ
+[︁
+ˆgi(˜s, a)
+⃓⃓ ˜s, θi]︁ = 11−γ ∫︂A µ(a|˜s)· πθi(a|˜s)µ(a|˜s) · ∇θ logπ θi(a|˜s)·Q πθi (˜s, a) da
+= 11−γ ∫︂A πθi(a|˜s)∇θ logπ θi(a|˜s)Q πθi (˜s, a) da,
+where the second equality uses(A1)to cancel the importance ratio. Taking the expectation </blockquote></details></li><li><strong>Contribution clarity — pages 19–20</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>cancel out. Using E[J(θN+1 )] ≤J ⋆, the definitions of 1N ∑︁Ni=1 E[ˆσ2i (β⋆i )] = ¯ˆσ2N (β⋆)and
+1
+N
+∑︁N
+i=1 E[Fi(βi)−F i(β⋆i )] =ε track,N, we have
+η
+2
+N∑︂
+i=1
+E∥∇θJ(θ i)∥2 ≤J ⋆ −J(θ 1) + ηN B22 + ˜︁Lη2N2 ¯ˆσ2N (β⋆) + ˜︁Lη2N2 εtrack,N .
+Dividing both sides byηN/2yields
+1
+N
+N∑︂
+i=1
+E∥∇θJ(θ i)∥2 ≤ 2(J ⋆ −J(θ 1))ηN +B 2 + ˜︁Lη ¯ˆσ2N (β⋆) + ˜︁Lη εtrack,N ,
+which is our desired result (10).
+19
+Proof of Proposition 6.We first state the regularity conditions on the behavior-side optimization.
+For each iterationiand allβ, β′ ∈ B, the stage-wise objectiveFi(β)satisfies:
+(B1) Convexity and smoothness: Fi is convex inβ and Lβ-smooth, i.e., ∥∇βFi(β) − ∇βFi(β′)∥ ≤
+Lβ∥β−β ′∥.
+(B2)Quadratic growth:F i(β)−F i(β⋆i )≥ mβ2 ∥β−β ⋆i ∥2 for allβand somem β ≤L β.
+(B3) Bounded gradient noise: ˆdi in(7)is unbiased,E[ ˆdi |θ i, βi] = ∇βFi(βi), andE[∥ ˆdi−∇βFi(βi)∥2 |
+θi, βi]≤σ 2β.
+(B4) Lipschitzness of optimal </blockquote></details></li><li><strong>Contribution clarity — pages 21–22</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We note that Assumptions(B1)–(B4)are sufficient for the explicit tracking rate in Proposition 6;
+they are not required for the closed-form optimal behavior policy or Theorem 5, which leaves the
+tracking error explicit. Here we discuss how restrictive these assumptions are below:
+21
+(B1) Convexity and smoothness.Smoothness ofFi(β)holds whenever ¯µβ,θi is twice continuously
+differentiable in β with bounded first- and second-order log-density derivatives. SinceFi is a compo-
+sition of these with the bounded importance ratioπ/¯µ≤ 1/εmix (from the coverage mixture(6))
+and the bounded plug-inˆψi (from(A2),(O3 ′), and bounded reward), smoothness is satisfied by
+standard parametric families (e.g., Gaussian, softmax). Convexity is more restrictive. For a Gaussian
+behavior µβ(· |s) = N (θ⊤i s, σ2β)withoutthe coverage mixture,1 /µβ(a; σβ)is pointwise convex in
+σβ, so Fi is convex inσβ. With the </blockquote></details></li><li><strong>Contribution clarity — page 28</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Contextual bandit (γ = 0).State s∼ N (0, Id)with d = 4, action a∈R , and reward
+r(s, a) = − 14 (a−w ⊤s)4 with w∼ N(0, Id/d)drawn at the beginning of the experiment and held
+fixed across all random seeds. The optimal policy isθ⋆ = (0, w)with J ⋆ = − 34.3 Under the Gaussian
+policy πθ(a|s ) = N (θ0 + θ⊤1 s, 1), u := a−w ⊤s is Gaussian with meanθ0 and variance∥θ1 −w∥ 2 + 1,
+giving
+J(θ) =− 14 (µ4u + 6µ2uνu + 3ν2u), µ u =θ 0, νu =∥θ 1 −w∥ 2 + 1,
+and a closed-form∇J can be calculated exactly by the chain rule. We use this exact gradient to
+evaluate the optimality gap∥∇J(θi)∥2 for every 50 iterations.
+Multi-step MDP (γ &gt;0).State st ∈R d with d = 4, s0 ∼ N(0, Id), linear-Gaussian dynamics
+st+1 = Ast + εt with A∈R d×d a randomly sampled matrix of spectral radius0.9and εt ∼ N(0, σ2ε Id)
+with σε = 0.5. The per-step reward is the same quarticr(s, a) = − 14 (a−w ⊤s)4, and the horizon is
+infinite.
+For </blockquote></details></li><li><strong>Contribution clarity — page 30</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Scope and rates.SVRPG [ 21] and SRVR-PG [29] reduce estimation error across updates, whereas
+AL-BPO optimizes action sampling within an update. For an averaged expected squared gradient
+norm at mostδ, our exact-oracle bound givesO(δ−2)occupancy samples; SRVR-PG givesO(δ−3/2)
+trajectories under its assumptions. AL-BPO improves the variance constant, not this worst-case
+exponent. A trajectory costs multiple transitions, while our estimator also requires a local critic
+query. Different horizons, oracle assumptions, and hidden constants preclude an end-to-end efficiency
+ranking from these rates alone.
+Controlled comparison.We use the quartic, action-independent MDP of Environment (ii), with
+d = 4, γ = 0.9, and the same local critic for all methods, evaluated from the linear-Gaussian model
+with a200-step future sum. Unlike the fitted-critic experiment in Section 6.1, this comparison
+isolates </blockquote></details></li><li><strong>Contribution clarity — page 31</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>∼¯µt(· |sj).
+Both terms use the current sampling denominator. This is a controlled combination for action-
+independent transitions, not a general-MDP convergence result.
+Table 3: Controlled comparison. Each entry is the median across seeds. Direction error is the
+squared error of the unclipped update estimator relative to the analytic gradient.
+Method∥∇J∥ 2 J ⋆ −JDirection error
+On-policy 30.20 0.4905 7458.2
+AL-BPO 11.96 0.1950 3293.1
+SVRPG 34.67 0.5646 508.5
+SRVR-PG 37.70 0.6155 395.4
+AL-BPO + SRVR-PG 11.70 0.2059 168.5
+Relative to SRVR-PG, the combined method has paired median ratios of0.415[0 .391, 0.478] for
+direction error and0.336[0 .266, 0.495] for return gap (95%percentile intervals from20000paired-seed
+bootstrap resamples). These support complementarity in this setting. Its return-gap ratio relative
+to AL-BPO alone is1.077[0 .768, 1.321], so a further optimization improvement </blockquote></details></li><li><strong>Contribution clarity — page 32</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Intervals use100000percentile bootstrap resamples of seed statistics. Table 5 reports
+final returns. AL-BPO improves return over the A2C-style baseline by120.3[61 .7, 185.3], while
+the paired difference from OnPolicy-Q is5.2[ −23.8, 38.8]. At common states with the same actor
+and critic, the conditional second-moment ratio of AL-BPO to on-policy action sampling is0.747
+[0.720, 0.776], a25.3%reduction. Thus the experiment supports action-level second-moment reduction
+with neural networks.
+Table 5: Pendulum-v1 results over ten seeds. Returns are means with95%seed-bootstrap intervals.
+All methods use100000online training transitions and1563actor updates.
+Method Final return [95% CI]
+A2C-style−1091.2 [−1122.1,−1060.9]
+OnPolicy-Q−976.1 [−1021.2,−933.4]
+AL-BPO−970.9 [−1028.1,−913.4]
+32</blockquote></details></li><li><strong>Contribution clarity — page 33</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>E Experiment Details for LLM Post-Training
+Task and data.We study one-shot antenna design: a prompt specifies the frequency band,
+impedance match, and board requirements, and the model returns a complete printed circuit board
+(PCB) geometry. The prompts cover monopole, patch, MIFA, and meander-line antennas with target
+frequencies from1to20GHz. Each prompt is derived from a reference design, with RF criteria
+reviewed by RF engineers. We use6185training examples and500validation examples for SFT, and
+4560training examples and501validation examples for RL. No reference design is shared across
+these four splits.
+Training reward.Heaviside predicts electromagnetic performance from the generated geometry [2].
+A design receives zero reward if the PCB is invalid, does not match the requested board, or has
+no resonance reaching−10dB within5%of the target frequency. Otherwise, the reward </blockquote></details></li><li><strong>Contribution clarity — pages 33–34</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>weight to the group objective and take one
+behavior-parameter update per batch using the squared group-gradient norm, as in Algorithm 4.
+33
+Evaluation.We compare the base model, the SFT model, and SFT + AL-BPO (the SFT model
+after GRPO post-training with AL-BPO). Of the501held-out RL validation prompts,470have
+simulation evidence for all three policies; every reported metric uses this common subset. Palace
+full-wave simulations provide the electromagnetic quantities used to compute validation rewards.
+Invalid designs receive zero reward. A design counts as successful if it meets the requested RF
+criteria, except that total efficiency may be up to15percentage points below the requested target.
+We also report the fraction of designs with reward above0.5. The95%intervals in Table 1 are
+obtained by bootstrapping validation prompts which describe uncertainty across prompts. The
+zero-width </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +451,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>
@@ -98,7 +467,7 @@
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Provenance</p>
-            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-12-23</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-26 05:40:47</li><li>Last seen by Paper Scout: 2026-12-26 05:40:47</li></ul>
+            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-12-23</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-26 05:40:47</li><li>Last seen by Paper Scout: 2026-12-27 05:39:46</li></ul>
             <ul><li>arXiv: 2612.40903</li><li>arXiv IDs: 2612.40903</li></ul>
           </section>
           <section class="detail-panel">

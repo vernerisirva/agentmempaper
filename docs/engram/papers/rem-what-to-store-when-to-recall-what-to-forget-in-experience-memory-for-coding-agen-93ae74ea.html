@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../../index.html">Research feed</a> <a href="../../most-cited.html">Most cited</a> <a href="../../trending.html">Trending AI &amp; LLM</a> <a href="../../leaderboard.html">Popularity leaderboard</a> <a href="../../coverage.html">Coverage</a> <a href="../../archive.html">Archive</a> <a href="../../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment · <a href="../../papers/rem-what-to-store-when-to-recall-what-to-forget-in-experience-memory-for-coding-agen-93ae74ea.html">Current research card and receipt</a></p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>REM: What to Store, When to Recall, What to Forget in Experience Memory for Coding Agents</h1>
           <p class="hero-copy">Xinyi Lisa Chen, Pedro Herrero-Vidal, Xiaohan Chen, Xiaojing Yu, Cris Liu, Bingqing Song, Bin Xu, Suleiman A. Khan, You-Lin Chen</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,284 @@
             <p>Large language model (LLM) agents now autonomously complete long-horizon tasks, such as repository-level coding, through hundreds of think-act steps, yet the experience each run produces is rarely reused on the next. Prior memory systems concentrate on retrieval, finding the most relevant past trajectory. Retrieval...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The study offers clear negative and positive empirical findings, comprehensive ablations, transparent discussion of non-significant end-task resolution differences, and strong execution on an established benchmark without circular evaluation.</p>
+      <p>The authors clearly acknowledge limitations, including single-pass evaluation from a fixed pool without dynamic compounding, single-observable struggle heuristic, single-replicate runs for secondary models, and the lack of validation across second domains.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-27T06:07:00.494319+00:00.</p>
+        <p>Coverage: 53137 of 53137 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Large language model (LLM) agents now autonomously complete long-horizon
+tasks, such as repository-level coding, through hundreds of think-act steps, yet
+the experience each run produces is rarely reused on the next. Prior memory
+systems concentrate on retrieval, finding the most relevant past trajectory. Retrieval
+cannot observe the running agent, so it cannot decide whether the agent needs
+an experience, at which point, or for how long. We introduce REM (Reusable
+Experience Memory), a framework that manages the memory lifecycle from inside
+the agent&#x27;s think-act loop through three explicit decisions.What to store:each
+completed trajectory is consolidated into a phase-structured document, two orders
+of magnitude smaller than the trajectory.When to recall:the document is injected
+at the start of the task; the costlier implementation record is withheld until an
+in-loop gate detects the </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>agent struggling.What to forget:the record is evicted after
+a single exposure. On repository-level bug fixing (SWE-ContextBench Lite), REM
+retrieves the related trajectory more accurately than every state-of-the-art memory
+system (68.7% vs. 55.6% match@1) and improves, in every replicate, end-task
+resolution (27.6% vs. 24.9%) at 17% lower cost. Injecting the same experience as
+a summary or raw trajectory, even when oracle-retrieved, does not. Ablating any of
+the three decisions reduces resolution. Altogether, these results demonstrate that
+the bottleneck in experience reuse is not retrieval fidelity but how experience is
+stored and governed across its lifecycle, opening a control-theoretic perspective on
+agent memory.</blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>document
+organized by the four phases shared by diagnostic work,localize,understand,fix, andverify. It is two
+orders of magnitude smaller than the trajectory and serves as both the retrieval unit and the injected
+context, so stored tokens are spent once.When to recall:the document is injected at task start, while
+the trajectory&#x27;simplementation record, far costlier and more distracting, is withheld until an in-loop
+node observes the agent struggling.What to forget:the record is evicted after a single exposure,
+while the document stays in context for the whole run. Every stage is a swappable policy slot, and
+the extraction schema, the only domain-specific artifact, is discovered automatically from example
+trajectories (§3.3).
+We evaluate on SWE-ContextBench Lite [Zhu et al., 2026], judging memory by end-task resolution
+rather than retrieval accuracy alone. This work presents the following </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>main contributions.
+• Fromwhichtowhen.The value of a recalled experience depends on the state of the receiving
+agent, which makes agent memory a control problem, not a lookup problem.
+• REM.A framework that governs the full memory lifecycle from inside the agent&#x27;s loop—phased
+consolidation, a two-tier read path, struggle-gated recall, and one-shot eviction—with an automati-
+cally discovered extraction schema, its only domain-specific artifact (§3).
+• State-of-the-art retrieval; improved resolution at lower cost.The phased document is the most
+accurate retrieval unit on SWE-ContextBench Lite by a 13-point margin, and REM improves
+resolution in every replicate while cutting cost 17%, whereas start-of-run summaries and raw
+trajectories do not improve resolution, even with an oracle (§5.2, §5.1).
+• Decision-level ablations.Isolating each lifecycle decision shows the stored form drives the </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>REM wraps the loop with one stage per decision (Figure 1, Algorithm 1 in Appendix A): the write
+path consolidates finished trajectories into phased documents, the read path retrieves the document
+most related to a new task, and the in-loop node decides when the implementation record is injected
+and removed. The pipeline is designed for any domain whose work followslocalize,understand,fix,
+andverify, such as debugging code, text-to-SQL repair, or incident response; the domain enters only
+through a swappable module of extraction fields (§3.3).
+Write path.Each stored trajectory is a transcript of 55K–170K tokens. We flatten it to text, keeping
+user text, assistant text, and tool-call inputs while dropping tool results, which shrinks it roughly
+fifteenfold with no truncation. One LLM call extracts a schema of typed fields (for coding: files,
+functions, root cause, fix approach, tests), and </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>a deterministic renderer lays them out as a four-phase
+document averaging 270 tokens, more than two orders of magnitude smaller than the transcript. In
+memory terms this is consolidation from an episodic trace into a semantic one: the solution&#x27;s structure
+survives while the exploration noise does not.
+Read path.We embed the pool and the new task&#x27;s problem statement with an off-the-shelf text-
+embedding model, pass the five nearest documents by cosine similarity to one LLM rerank call,
+and inject the selected document. The reranker never abstains; an unparseable reply falls back to
+the nearest document by cosine similarity. The stage is deliberately simple: our hypothesis is that
+structuring what is stored matters more than how it is searched.
+Recall node: two tiers, a struggle gate, eviction.The 270-token document is injected at the start
+of the run to orient the agent. </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Theimplementation record, the raw edits and verifications from the
+same trajectory capped at 12K characters, is injected only on demand, the first time the agentfails a
+validation, our simplest observable evidence that its own approach is not working (edits to test files
+are filtered so self-written tests do not count as struggle). After one exposure the record is evicted
+and does not persist in the cached prefix; the phased document, by contrast, stays in context for the
+whole run. §5.4 ablates both halves, comparing eager against gated injection and eviction against
+persistence.</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The extraction schema is the memory&#x27;s only domain-specific artifact, and a meta-loop learns it from a
+few example trajectories (nine trajectories from the experience pool, none of them an evaluation task):
+an LLM writes a candidate prompt, an LLM judge scores each extraction from 1 to 5 on coverage,
+specificity, discriminability, conciseness, and structural consistency, and weak dimensions are revised
+for up to five iterations. Porting to a new domain therefore needs example trajectories, not prompt
+engineering, and the discovered schema matches or exceeds the hand-written one (§5.2; Appendix G).
+Measurement.To test whether agents engage with what they receive, an offline probe extracts
+identifiers(file paths and CamelCase or snake_case names of at least four characters, minus a stoplist)
+from the exact injected text and records which appear in the agent&#x27;s own text or tool-call </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Benchmark and agent.SWE-ContextBench Lite [Zhu et al., 2026] supplies 99 repository-level
+bug-fixing tasks, a pool of 300 solved trajectories, and a label marking the trajectory related to each
+task, which separates retrieval quality from the effect of the retrieved trajectory. A run isresolved
+when the benchmark&#x27;s held-out tests pass on its patch. Every condition runs the same agent on all
+99 tasks, built on the Strands framework with six tools (bash, read, write, edit, grep, glob) in a
+per-task Docker container, capped at 100 turns and a wall-clock limit. Conversation history is never
+truncated, so injected-context effects are not confounded with history eviction. Claude Sonnet 4.5 is
+the agent unless stated; §5.5 varies it across five models.
+Outcome measures.Resolutionis intention-to-treat over all 99 tasks, so a run ending without an
+applicable patch counts as unresolved.Match@1is </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the fraction of tasks whose top-ranked trajectory
+is the labeled one, comparable to the benchmark&#x27;s reported top-1 rate [Zhu et al., 2026]. Treating
+the label as uniquely correct understates retrieval quality, so resolution is primary and match@1
+secondary.
+Conditions.Aconditionis one memory configuration; all share the agent and differ only in what
+enters context and when.No memorysupplies the problem statement alone. Start-of-run conditions
+inject once:Wrong summary(an unrelated summary),Free summary/Free trajectory(the agent
+browses and selects), andOracle summary/Oracle trajectory(the labeled trajectory as summary or
+raw transcript). Holding the labeled trajectory fixed,Oracle phased documentvaries its stored form,
+with the same fields as REM&#x27;s document plus cautionary guidance and test commands (∼540 tokens).
+REM injects the retrieved document (hand-written schema; the discovered </blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>schema is compared on
+retrieval in §5.2) and applies the recall policy of §3.2; its ablations inject the record eagerly, on
+struggle, or never, and evict or pin it. REM, no-memory, and the recall ablations were run three times
+on Sonnet 4.5 (pooled 297 task-runs, exact McNemar); other conditions were run once and read as
+directional. Tasks are treated as independent, which is imperfect when several share a repository.
+Per-condition accounting is in Appendix E; two tasks have no oracle run because their labeled
+trajectory is absent from the benchmark&#x27;s released pool.
+5
+Method Stored unit Candidates Match@1
+Free trajectory† raw trajectory (∼105K tok) self-selected 22.2%
+Supermemory managed chunks (∼30 tok) 15 23.2%
+Mem0 extracted facts (∼12 tok) 3 25.3%
+Free summary† trajectory summary (∼373 tok) self-selected 35.4%
+OpenViking indexed file chunks (∼246 tok) 3 38.4%
+LangMem extracted memory </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>items (∼48 tok) 10 55.6%
+REM, hand-written schema phased document (∼270 tok) 566.7%
+REM, discovered schema phased document (∼305 tok) 568.7%
+Table 1:The phase-structured document is the most accurate retrieval unit, ahead of every
+existing memory system.Match@1 over the 99 tasks, after reranking for REM. Numbers for existing
+systems from Zhu et al. [2026], under each system&#x27;s own retrieval configuration; our token counts are
+approximated as one token per four characters. †From our runs, agent searches the pool.</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>without resolving more.
+REM improves resolution and cost at once.It resolves 27.6% against 24.9% without memory
+(+2.7 points, +11% relative), with per-replicate counts of 27, 29, 26 exceeding no-memory&#x27;s 23, 26,
+25 in every replicate; against the strongest summary or trajectory condition the margin is 3.4 points.
+Of 297 paired task-runs, 20 resolve under REM that fail without memory and 12 the reverse. At 99
+tasks this paired difference is not significant (exact McNemar p= 0.22 ), so we rest the resolution
+claim on its consistency across every replicate rather than on a single contrast, and treat the robust
+wins as the retrieval margin (§5.2), which far exceeds the few-point run-to-run noise, and the cost
+reduction. Cost falls 17%, from 452K to 374K tokens per task, with six fewer turns, mean wall-clock
+time down from 11.9 to 8.8 minutes, and unappliable patches down from 7 to 4 </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>systems
+We score the phased document as a retrieval unit against the four state-of-the-art memory systems
+benchmarked on SWE-ContextBench Lite and the two agent self-search settings, by match@1
+over the same 99 problem statements. Among these existing systems, match@1 tracks neither the
+stored-unit size nor the candidate budget (Table 1): LangMem leads at 55.6% from ten candidates,
+Supermemory reaches 23.2% from fifteen, and self-search over raw trajectories is weakest at 22.2%.
+REM attains68.7%match@1, 13.1 points above the strongest existing system and at least 30 above
+every other, a margin far larger than the few-point run-to-run variation at 99 tasks. Both stages
+contribute: cosine similarity selects the labeled trajectory for 62.6% of tasks, already 7 points above
+LangMem before any rerank, and the rerank raises this to 68.7%, realizing 87% of first-stage recall
+6</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To explain REM&#x27;s advantage we test whether it comes from more complete use of the injected context,
+holding the labeled trajectory fixed and varying its stored form (Table 2). Uptake separates the forms
+sharply. The unrelated summary is nearly ignored at 3.4%, confirming the probe tracks use rather than
+coincidence. The raw trajectory is referenced least (26.7–27.2%), prose summaries reach 45.7–52.5%,
+and the phased document reaches 64.7% from an oracle and 69.1% under REM. Two comparisons
+locate the cause: REM&#x27;s phased document is smaller than the oracle summary (∼270 vs. 390 tokens)
+yet read 1.5× as completely (69.1% vs. 45.7%), soorganization, not volume, drives uptake; and the
+oracle trajectory offers 5.5 times as many identifiers as the oracle phased document at about 200
+times the tokens yet returns only 2.3 times as many referenced. Coverage also tracks success: among
+the four </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Holding the retrieved document fixed, we vary only the policy for the implementation record (Table 3;
+Figure 2).Gating beats eager injection: eager resolves 25.3% against 27.6% for REM, a 2.3-point
+gap that never reverses across replicates (the two tie in the third); the policies disagree on 19 of 297
+task-runs and gating resolves 13 of them, while injecting the record in 58% of runs rather than all
+lowers cost from 423K to 374K tokens.Eviction beats pinning, the most consistent contrast: pinning
+resolves 24.9% against 27.6% in all three replicates, and since the two policies draw near-identical
+coverage (50.3% vs. 50.5%), what eviction changes is not how much the agent reads but how long
+the record shapes later turns. The record&#x27;s net contribution is nonetheless small: never injecting
+it resolves 26.9%, within 0.7 points of REM and tied with it in the first replicate, so the gate </blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>and
+eviction mainly keep a costly second tier from doing harm, while the source of the advantage is the
+7
+Recall policy for the record Injected in Resolution (sd)∆(p)Cost tok/task
+Never, document only 0% 26.9% (1.5)−0.7(0.82) 374K
+Eager, at first source edit 100% 25.3% (1.7)−2.3(0.17) 423K
+On struggle, then pinned 56% 24.9% (1.5)−2.7(0.08)353K
+On struggle, then evicted (REM) 58%27.6%(1.5) — 374K
+Table 3:Both gating on struggle and evicting after use improve resolution over the other record
+policies.Every row injects the same retrieved document and varies only the record policy (Sonnet
+4.5). Resolution is the mean over three replicates of 99 tasks, sd across replicates in parentheses. ∆
+is the difference from REM in points, exact McNemar p over 297 paired task-runs; none reaches
+p &lt;0.05at this sample size. Per-replicate counts in Table 11.
+stored form (§5.2–5.3). The model sweep agrees: </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Repeating the comparison across five models spanning 20–53% unaided resolution, with memory
+and policy fixed, the effect&#x27;s sign depends on the recipient (Figure 3). The three models at or below
+31.3% never lose resolution from the phased document, gaining 4.0, 4.1, and 1.0 points (Sonnet 4.5:
+first replicate, like the other single runs; 2.0 points over three), whereas the two above 47% lose under
+every memory condition, by 2.0–9.1 points, with Opus 4.8 falling from 47.5% to 39.4%. Substituting
+the oracle document preserves the pattern, so the reversal is a property of the recipient, not a retrieval
+failure: content that orients a mid-capability agent displaces the reasoning of one that would have
+localized the defect unaided. Within the band, Haiku 4.5 gains 4.0 points from the document alone
+but only 1.0 with the record added, suggesting a record of another run&#x27;s edits is usable only </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Coding agents produce far more experience than they reuse, and the field&#x27;s response has been to build
+better stores and retrievers, on the assumption that reuse fails because the right run is hard to find.
+Our results point elsewhere: once an agent is running, what matters is the form its experience was
+written in, whether it needs that experience now, and how long it should stay in view. Two insights
+carry beyond REM. First, the stored form determines how much experience is used: the same run,
+at the same token cost, is read far more completely when organized by the phases of the work, and
+what separates a successful run from a failed one is how much of what it received it takes up. Second,
+more memory is not better memory: the gains from delaying and withdrawing costly context came
+from avoiding harm, and the same content that helped mid-capability agents cost the strongest </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>personal data captured in agent traces. And because the effect of memory depends on the recipient
+(§5.5), a short no-memory pilot per agent model indicates when to attach it.
+Limitations.REM sets a new state of the art for experience reuse on SWE-ContextBench Lite,
+improving both retrieval and end-task resolution while lowering cost, and it does so with deliberately
+simple components, which leaves several promising directions open. REM performssingle-pass
+reuse from a fixed pool; letting an agent&#x27;s own completed runs re-enter the store, with staleness and
+contradiction handled, is the natural path toward memory that compounds over time and, ultimately,
+toward continual learning for agents [Hu et al., 2026]. The struggle signal is a single hand-written
+observable, so a calibrated trigger drawing on richer signals, such as repeated failed edits or lack of
+progress, that spends a bounded </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>budget of disturbance on runs that would have succeeded unaided is
+a clear next step. Eviction removes the record itself, but the agent&#x27;s own response to it remains in the
+history, so a stricter variant could also prune that response. The utilization probe establishes presence
+by substring match rather than causal use, inviting richer attribution. Most conditions beyond REM
+and its ablations were run once, so several secondary contrasts are directional and invite further
+replication. Retrieval numbers for existing systems are those reported by the benchmark under each
+system&#x27;s own configuration, so a re-run through a shared embedder and reranker would further isolate
+the stored unit. Every task&#x27;s labeled trajectory comes from the same repository as the task (99 of 99),
+and we did not measure how closely its patch resembles the gold fix, nor how stored fixes age as a
+codebase evolves. </blockquote></details></li><li><strong>Contribution clarity — pages 12–13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Condition Resolved / 99 ITT Cost tok/task Turns Min PatchNA
+No memory 23, 26, 25 24.9% 452K 70.4 11.9 7.0
+Wrong summary† 23 23.2% 431K 72.0 14.4 7
+Free trajectory† 22 22.2% 637K 66.3 13.1 11
+Free summary† 24 24.2% 484K 68.6 13.8 10
+Oracle summary† 23 23.2% 378K 67.4 13.7 6
+Oracle trajectory† 24 24.2% 768K49.99.5 11
+REM27, 29, 26 27.6% 374K64.68.8 4.0
+Table 4: End-task outcomes (Sonnet 4.5). Resolved counts per replicate; ITT is their mean over all
+99 tasks. Cost, turns, minutes, and PatchNA (patch does not apply) are means over replicates. †One
+replicate; other rows three.
+12
+D Retrieval details
+Pool documents and the query are embedded with Amazon Titan Text Embeddings v2, and the five
+nearest by cosine similarity go to one LLM rerank call asking for the single candidate most likely
+related by shared root cause, area of code, or fix pattern, constrained to a candidate index. Table </blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>5
+separates the two stages for both schemas. First-stage recall bounds the rerank, and conversion reports
+the fraction realized. The discovered schema has lower first-stage recall yet higher match@1, because
+its documents rerank more reliably and none of its replies were unparseable. The discovered-schema
+pool holds 267 of the 300 documents, because 33 extractions failed on API rate limits; the 8 tasks
+whose labeled document is among them count as misses in its 68.7%.
+Extraction schema Cosine top-1 Gold in top-5 Match@1 Conversion Parse fail.
+Hand-written 65.7% 83.8% 66.7% 79.6% 5
+Discovered 62.6% 78.8%68.7% 87.2% 0
+Table 5: Retrieval by stage on the 99 tasks. Cosine top-1 is first-stage accuracy, gold in top-5 is
+first-stage recall at the rerank budget, match@1 is post-rerank accuracy, conversion is match@1 over
+gold-in-top-5, and parse failures fell back to the cosine top-1.
+E Full </blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>context_overflow 3, error 1, max_turns 3
+Oracle phased document 26/96/99 26.3% 27.1% 10.1 74.5 462,790 max_turns 1
+REM, document only 27/99/99 27.3% 27.8% 9.1 65.7 375,712 none
+REM, eager record 23/98/99 23.2% 23.5% 7.9 60.1 426,743 error 1
+REM, gate without eviction 25/98/99 25.3% 25.3% 7.3 62.6 356,285 error 1
+REM 27/96/99 27.3% 27.3% 7.7 65.1 378,583 error 1, max_turns 1, no_patch 1
+Table 7: Full run summary, Sonnet 4.5 (claude-sonnet-4-5). First replicate; three-replicate means
+for REM and its recall ablations are in Tables 4 and 3.
+Table 11 reports the same accounting for the three replicates behind every multi-replicate number,
+with the mean the body cites. The no-memory condition ranges 23–26 resolved and REM 26–29,
+which is why single contrasts are read as directional. A per-task Wilcoxon signed-rank test on resolve
+13</blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>meta-loop runs four steps per iteration: an LLM writes or revises a structuring prompt (six to
+ten named fields with types, rules requiring exact names, and a JSON template), the candidate runs
+over a validation set, an LLM judge scores each extraction from 1 to 5 on coverage, specificity,
+discriminability, conciseness, and structural consistency, and the loop stops when every dimension
+reaches a mean of 4.0 or after five iterations. Bootstrap, revision, and judging use Claude Sonnet 4,
+and trajectories are truncated to 15K characters for the meta-prompt.
+For repository-level coding the loop converged on its first iteration, with means over eight extractions
+of 4.12 (coverage), 4.00 (specificity), 4.75 (discriminability), 4.38 (conciseness), and 4.50 (structural
+consistency); the prompt is ∼1.7K characters and defines eight fields. Discriminability, scored
+highest, matters most for a </blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>store whose documents must be told apart at retrieval time, and the
+discovered schema has the higher match@1 and better rerank conversion (Appendix D). Table 14
+sets the discovered fields against the hand-written ones: three coincide, the discovered schema
+consolidates the code-structure and test fields, drops files merely read and the catch-all identifier list,
+and adds three fields describing the problem, spending fewer fields on where the fix landed and more
+on what the failure looked like.
+Running the same loop unchanged on text-to-SQL trajectories converged on the first iteration (means
+of 5.0 for coverage, specificity, discriminability, and structural consistency, 4.8 for conciseness) and
+produced a ten-field schema covering the database, schemas and tables, columns, SQL errors and
+data-quality problems, analytical approach, answer, query patterns, and business context. None </blockquote></details></li><li><strong>Contribution clarity — page 15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>375,712
+replicate 2 28/98/99 28.3% 3 10.0 65.6 373,133
+replicate 3 25/98/99 25.3% 5 10.1 65.2 372,660
+mean 26.7/98.3/99 26.9% 5.0 9.7 65.5 373,835
+REM, eager record, replicate 1 23/98/99 23.2% 7 7.9 60.1 426,743
+replicate 2 26/99/99 26.3% 4 11.0 61.3 428,311
+replicate 3 26/99/99 26.3% 6 9.2 59.7 414,308
+mean 25.0/98.7/99 25.3% 5.7 9.4 60.4 423,121
+REM, gate without eviction, replicate 1 25/98/99 25.3% 4 7.3 62.6 356,285
+replicate 2 26/99/99 26.3% 4 11.3 62.1 344,551
+replicate 3 23/97/99 23.2% 7 9.7 63.0 359,318
+mean 24.7/98.0/99 24.9% 5.0 9.4 62.6 353,385
+REM, replicate 1 27/96/99 27.3% 4 7.7 65.1 378,583
+replicate 2 29/99/99 29.3% 4 9.9 66.6 387,842
+replicate 3 26/97/99 26.3% 4 8.7 62.1 356,402
+mean 27.3/97.3/99 27.6% 4.0 8.8 64.6 374,276
+Table 11: Per-replicate accounting for the three-replicate conditions (Sonnet 4.5). Every replicate
+runs all 99 tasks. Columns: </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +350,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>EditRL: Adapting Coding Agents to Proprietary Code with Static Analysis and Execution Feedback</h1>
           <p class="hero-copy">Vijayaraghavan Murali, Shubham Ugare, Pengcheng Yin, Satish Chandra</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,291 @@
             <p>Reinforcement learning (RL) with execution feedback has improved coding agents on public benchmarks, where each task comes with a test. Such feedback could help agents adapt to languages and frameworks underrepresented in their training data. In proprietary codebases, however, most real-world editing tasks come with...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The study offers strong, sound evidence of combining static analysis and dynamically verified test synthesis for RL code editing, complemented by thorough independent benchmark evaluations (REAP) using developer-written ground truth tests.</p>
+      <p>The authors clearly state scope limitations: evaluation is concentrated in one industrial monorepo across two gradually typed languages (Hack and Flow), relies on unit-testable single-file edits, and exhibits language specialization tradeoffs.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-27T06:02:26.800374+00:00.</p>
+        <p>Coverage: 55984 of 55984 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>afterward. Our reward requires an edit to pass both a static check, the codebase&#x27;s type checker,
+and a dynamic check, the synthesized test. The two signals are complementary: the static check
+detects invalid API uses even on unexecuted paths, while the dynamic check evaluates the intended
+behavior but only on the paths it exercises. Either alone can therefore reward an incorrect edit. On
+held-out editing tasks from a large industrial monorepo,EditRL raises the share of edits that pass
+both checks from 71.7% to 85.4%, 8.9 points above Muse Spark 1.3, while using fewer tokens. The
+gains over the starting model grow with edit size, reaching 17.4 points on the largest edits. Ablations
+show that each signal alone improves primarily the check it rewards. Combining them yields roughly
+twice the pass@1 gain of static feedback alone and four times that of execution feedback </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>tests and verify through execution that they fail before the reference edit and pass
+afterward. To provide supervision on the use of unfamiliar APIs and types, we leverage the codebase&#x27;s existing
+type checker.
+The two signals are complementary. Thestatic checkdetects invalid API uses even on paths that tests
+never exercise, but cannot determine whether an edit implements the intended behavior. Thedynamic check
+evaluates the intended behavior, but only on the paths it exercises.EditRL therefore rewards an edit only
+when it passes both checks.
+Making this reward work at scale takes three components. Tasks are mined from real developer–agent sessions
+and replayed at the exact repository and type-checker state of each session. We build a test-synthesis agent
+that writes a test for each task; a test is accepted only if it is execution-verified as fail-to-pass. Finally, we use
+a set of </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>reward-integrity rules that keep infrastructure failures and reward hacks out of the training signal.
+We applyEditRL to Muse-small, a smaller, internal version of Muse Spark. On held-out editing tasks in
+Hack and Flow, EditRL raises pass@1, the share of edits that type-check and pass their test, from 71.7% to
+85.4%, outperforming Muse Spark 1.3 by 8.9 percentage points while using fewer tokens. The gains grow with
+edit size, reaching 17.4 percentage points on the largest edits. Our ablations reveal that the two signals are
+complementary not only in what they detect, but also in what they teach the agent. Training on either signal
+alone improves primarily the check it rewards. In our ablation study, combining both signals raises pass@1
+by 12.8 percentage points, compared with 6.7 points for static feedback alone and 2.9 points for execution
+feedback alone. An analysis of agent </blockquote></details></li><li><strong>Contribution clarity — pages 2–3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>trajectories reveals a change in how the agent approaches unfamiliar
+code. Although all models have access to the type checker, the starting model rarely uses it. The trained
+agent checks almost every edit and learns to resolve type errors by searching the codebase for the appropriate
+APIs. Consequently, the fraction of edits that type-check rises from 80.6% to 99.5%.
+In summary, we make three contributions:
+• We introduceEditRL, an approach to adapting coding agents to proprietary code through agentic
+RL on editing tasks mined from real developer–agent interactions. To our knowledge,EditRL is the
+2
+first approach to combine static analysis and synthesized, execution-verified fail-to-pass tests as reward
+signals for agentic RL in a proprietary industrial codebase.
+• We develop a scalable framework for constructing verifiable rewards from real-world editing tasks,
+increasing test coverage </blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Existing tests could provide execution feedback for at most 18% of our training tasks. Nearly half of the tasks
+(47%) create a new file. Among tasks that modify an existing source file, only 37% have a test that calls a
+function affected by the edit, even before requiring the test to be fail-to-pass. Restricting training to tasks
+4
+with existing tests would therefore discard the vast majority of available supervision and bias training toward
+code that is already well tested.
+Each task, however, comes with the developer&#x27;s accepted edit, which defines the behavior a test should check,
+and today&#x27;s coding agents can explore a repository, write a test and run it. This makes it feasible to synthesize
+a test on demand for each task with an LLM agent. Such tests cannot be taken at face value though: a test
+may already pass before the edit, fail for the wrong reason, be flaky, or be too closely </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>tied to the reference edit
+rather than the requested behavior. A test is therefore accepted only if an independent verifier confirms it.
+This resembles R2E&#x27;s equivalence tests (Jain et al., 2024), which compare a candidate function&#x27;s outputs with
+the original&#x27;s, and R2E-Gym&#x27;s fail-to-pass tests generated from the ground-truth patch (Jain et al., 2025);
+ours differ in being the reward the policy optimizes against, so each must pass an independent verifier. The
+test-synthesis agent runs in the same containers that grade RL rollouts, so each test is built and checked in
+the exact environment where it will be used. With synthesis, 81% of our training tasks have a verified test,
+against at most 18% with existing tests.
+Inputs and contract.The agent receives the task description, the target file, the reference edit and the
+repository at the base snapshot. Besides the policy&#x27;s tools, it can </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>apply and revert the reference edit, run its
+test, and run the type checker. The test must fail on the base revision through a real assertion, not a parse,
+type or missing-symbol error, and pass once the reference edit is applied. It must check the behavior the task
+asks for, not the reference edit&#x27;s implementation, so that a different correct implementation also passes. Each
+synthesized test has 3–4 test cases (mean 3.5) and about 9–10 assertions, which probe the requested behavior
+from several angles. The agent answersuntestable, with a reason, when a change has no behavior that
+our test contract can check: type annotations only, comments and formatting, pure renames, or timing-only
+changes.
+Independent verifier.After the agent finishes, the harness checks its claim independently. It type-checks the
+test, runs it twice on the base revision, where both runs must fail by assertion, and </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>runs it twice more with
+the reference edit applied, where both runs must pass. The repeated runs reject tests that are flaky during
+verification. A test for code that the edit introduces must therefore reach it through entry points that exist at
+both revisions, such as a registry lookup or a guarded dynamic import, so that a missing implementation
+surfaces as an assertion failure rather than a crash.
+Tests tied to the reference edit.A fail-to-pass test can still check the reference edit&#x27;s text rather than
+the requested behavior. Manually auditing synthesized tests, we found tests that parsed the target file&#x27;s
+syntax tree, searched its source for specific API calls, or string-matched the expected change. Such tests
+pass verification but reject other correct implementations. We addressed this from two directions: (1) the
+test-synthesis agent&#x27;s instructions explain that the test defines </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>functional correctness for the task and must
+not be tied to the reference edit; and (2) the verifier statically rejects tests that read or parse the target file&#x27;s
+source, and an LLM judge, given the banned practices, reviews each test&#x27;s code as part of verification.
+Guardrails and coverage.The containers can reach production services, so the harness refuses to execute
+code that calls a write path, such as graph mutations or SQL writes; the verifier rejects tests that exercise
+such paths. Tasks whose target file is itself a test are not given a synthesized test, because their reference edit
+changes no production behavior. Tasks with test file targets, along with otheruntestabletasks, constituted
+19% of training tasks, and are graded by rubrics.</blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Each rollout&#x27;s final editeis graded by two checks:
+• Type check (tc).The edit is type-checked with the codebase&#x27;s type checker. The grader counts new
+type-checker errors, including errors in parsing and in resolving names and class members, which mark
+invalid API use. Only errors introduced by the edit count, and edits that add error-suppression comments
+are penalized (Section 3.4).
+5
+• Test (test).The task&#x27;s verified test is run on the edit. For training tasks without a verified test,
+such as those for which the test-synthesis agent answersuntestable(Section 3.2), an LLM judge&#x27;s
+verdict (Zheng et al., 2023) on rubrics written for the task (rubric) takes its place.
+The two checks combine into the base reward
+r0(e) =
+{︄
++1iftc(e)∧v(e),
+−1otherwise, (1)
+v(e) =
+{︄
+test(e)if the task has a verified test,
+rubric(e)otherwise (untestabletask).
+The scalar reward adds tor0 the integrity penalties </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Static and dynamic rewards are only as trustworthy as the tools that compute them. Running real type
+checkers and tests at scale produces failures that are not the model&#x27;s fault, and a policy optimizing the reward
+finds any gap between what the reward pays for and what the task asks. None of the problems below was
+visible in the aggregate reward curve; we found each of them by inspecting individual rollouts and grader logs.
+Separating environment failures from model failures.Type-checker crashes, test-harness timeouts and
+container failures are scored asundetermined: they are dropped from training and never counted as a pass or
+as a model failure. Transient failures are retried in a fresh container. Early on, infrastructure failures made
+about 40% of rollouts unusable. Root-causing them, for example missing target files, tool-version skew, and
+parse errors misclassified as crashes, </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>turned most of these rollouts into usable training signal. Failures we
+cannot resolve are dropped rather than scored: penalizing the model for an infrastructure failure provides no
+useful signal, and rewarding it reinforces the wrong behavior.
+Reward hacks.Each of the following let the policy earn reward without doing the task, a form of reward
+hacking (Amodei et al., 2016).
+• No-edit rollouts.An untouched file already type-checks, so rollouts that made no edit received ahigher
+average reward than those that did. We therefore scored no-edit rollouts−1.
+• Invalid tool calls.Undetermined rollouts carry no reward, while an edit that is checked and fails earns−1.
+Ending in an undetermined state was therefore preferable to submitting a wrong edit, and the policy
+exploited this by calling tools that are not in its toolset. After we penalized such calls, the share of
+affected rollouts fell </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>from about 40% to about 1%.
+• Error suppression.A comment that suppresses a type error makes the check pass without fixing the
+error. Edits that add suppressions are penalized.
+• Pre-existing errors.Some snapshots already contain type errors. Penalizing the policy for them adds
+noise, so only errors introduced by the edit count.
+The invalid-tool-call hack illustrates a general pattern: whenever some outcomes are excluded from the reward,
+the policy can learn to steer toward them. Rates of undetermined outcomes should therefore be monitored
+during training, not only at setup.</blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We train with a variant of group relative policy optimization (GRPO) (Shao et al., 2024). At each step, the
+trainer takes a batch of tasks, samples a group of agent rollouts per task from the current policy, grades
+6
+each rollout in its own container, and updates the policy using group-relative advantages. Rewards come
+from executing the type checker and tests on each rollout&#x27;s edit, as described in Section 3.3. Rollouts use
+a 64K-token context and run in containers leased on demand from a shared container platform, scaled to
+thousands of concurrent containers. The final model,Muse-small-EditRL, is the result of tail-patch RL:
+EditRL is applied to the post-trainedMuse-small on our task set as an additional, final training stage. The
+final run converges within 60 steps.</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Models and training data.We applyEditRLtoMuse-small, a post-trained LLM and a smaller, internal version
+of Muse Spark. We train on approximately 2,000 tasks mined from developer–agent sessions (Section 3.1)
+and denote the resulting model byMuse-small-EditRL. We compare against two baselines:Muse-small, the
+starting checkpoint, to measure the gains fromEditRL, and Muse Spark 1.3, a publicly available frontier
+model run with maximum reasoning effort.
+Held-out evaluation set.The evaluation set consists of 150 tasks (120 Hack, 30 Flow). To evaluate general-
+ization beyond the training projects, we ensure that the training and evaluation sets share no tasks, files, or
+projects. Every evaluation task has a verified synthesized test, so the success criterion istc∧ test, without
+the rubric fallback used during training.
+We stratify tasks by reference-patch size into three buckets: 500–1k, </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>1k–2k, and 2k+ characters. To examine
+how the benefits ofEditRL vary with edit size, we report both aggregate results and results on larger edits of
+at least 1k characters (≥1k).
+Protocol and metrics.Each model attempts each task three times with the same tools as in training: code
+search, file editing and a shell from which it can run the type checker and existing tests. As in training,
+the synthesized test is hidden from the agent. We report three metrics:tc@1, the share of rollouts whose
+edit type-checks;test@1, the share whose edit passes the synthesized test, regardless of the type check (in
+evaluation, the test is run even when the type check fails); and the headline,pass@1(tc∧ test), the share
+whose edit does both. Each metric is averaged per task and then over tasks.
+Task coverage and intervals.Rollouts whose test produced no verdict because of an infrastructure failure
+are </blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We investigate three research questions:
+• RQ1 (Effectiveness):How effectively does EditRL adapt coding agents to proprietary code, and how
+does its effectiveness vary with edit size?
+• RQ2 (Reward complementarity):What does each reward signal teach the agent, and how does combining
+static and dynamic feedback affect performance?
+• RQ3 (Generalization):Do the gains from EditRL transfer to other benchmarks and evaluation methods?
+7
+Table 1RQ1: results on the 139 held-out tasks graded for every model (≥1k: the 103 of them with reference patches of
+at least 1k characters). pass@1 istc∧ test.∆: lead of Muse-small-EditRL in pass@1 over each baseline, with a 95%
+CI from a paired task-level bootstrap. Tokens and tool calls are means per rollout.
+All (139)≥1k (103)
+Model
+pass@1
+(tc∧test)tc@1test@1
+pass@1
+(tc∧test)tc@1test@1 Tokens
+Tool
+calls
+∆
+(95% CI)
+Muse Spark 1.3 76.5 80.186.569.9 </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>74.882.028.0k14.0+8.9[+3.6,+14.4]
+Muse-small (base) 71.7 80.6 84.2 66.0 77.7 79.6 32.6k 15.0+13.7[+8.0,+19.5]
+Muse-small-EditRL85.4 99.585.980.6 99.481.223.3k14.4 –</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 1 shows the main results.EditRL raises the pass@1 ofMuse-small from 71.7% to 85.4%, a paired gain
+of 13.7 points (95% CI [8.0, 19.5]).Muse-small-EditRL also overtakes Muse Spark 1.3 by 8.9 points (CI [3.6,
+14.4]). On the ≥1k tasks the margins grow, to 14.6 points overMuse-small (CI [7.6, 22.0]) and 10.7 points
+over Muse Spark 1.3 (CI [3.6, 17.8]).
+Where do the gains come from?The largest improvement is in type correctness.Muse-small-EditRL produces
+edits that type-check 99.5% of the time, compared with 80.6% forMuse-small and 80.1% for Muse Spark</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>having access to the same type checker.
+Importantly, this improvement does not come at the expense of behavioral correctness.test@1 increases
+from 84.2% to 85.9%, approaching that of Muse Spark 1.3 (86.5%). The fraction of edits that pass their test
+despite failing the type check drops from 12.5% to just 0.5%. As we show in Section 6, training changes how
+the agent uses the type checker to identify and correct its own mistakes.
+Efficiency.The performance gains do not require longer rollouts. Muse-small-EditRL uses 23.3k tokens
+per rollout, 29% fewer thanMuse-small (32.6k) and 17% fewer than Muse Spark 1.3 (28.0k), with a similar
+number of tool calls.
+Larger gains on larger edits.The benefits ofEditRL grow with reference-patch size. The pass@1 improvement
+over Muse-small increases from 11.1 percentage points on 500–1k-character patches to 12.4 points on 1k–2k
+patches and 17.4 points on </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>patches of at least 2k characters. The difference is particularly pronounced in type
+correctness: on the largest patches, only 67.8% ofMuse-small&#x27;s edits type-check, compared with 100% for
+Muse-small-EditRL.
+These results suggest that adaptation is particularly beneficial for larger edits, where the starting model is
+more likely to introduce type errors.
+Table 2RQ2: Muse-small trained withEditRL on the static reward only (type check), the dynamic reward only (test),
+or both, on the 121 held-out tasks graded for every arm. All arms start fromMuse-small and use the same training
+tasks.∆: pass@1 gain over Muse-small, with a 95% CI from a paired task-level bootstrap.
+Reward pass@1tc@1test@1∆(95% CI)
+None
+(Muse-small) 69.3 78.5 83.6 –
+Static 76.0 88.0 84.4+6.7[+2.5,+11.3]
+Dynamic 72.2 78.287.3+2.9[−1.4,+7.3]
+Both
+(Muse-small-EditRL) 82.1 95.386.8+12.8[+7.0,+18.9]
+8</blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 3RQ3: pass@1 on two other internal benchmarks, by the language of each task&#x27;s reference patch. Graded by
+developer-written tests: REAP Jha et al. (2026) (53 tasks); rubric-graded: an internal benchmark (95 tasks). All
+models ran with a 128K-token context.
+Hack and Flow Other
+Model
+All
+(42)
+REAP
+(tests)
+Internal
+(rubrics)
+All
+(106) Tokens
+Tool
+calls
+Muse Spark 1.3 47.6 63.2 34.865.346.2k 32.8
+Muse-small (base) 42.9 63.2 26.1 62.1 48.7k 32.5
+Muse-small + EditRL† 57.1 73.7 43.549.025.9k 22.2
+† EditRL from a checkpoint mid-trained on internal code instead of the post-trained checkpoint of Tables 1
+and 2 (see Section 5.3).</blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Each signal alone can be satisfied by a wrong edit (Section 2). RQ2 asks whether this matters for training.
+We trainMuse-small with EditRL on each signal alone, the static reward (type check) and the dynamic
+reward (test), from the same starting checkpoint and on the same training tasks. The single-signal arms were
+trained for 35 steps. For a fair comparison, we compare them with theEditRL checkpoint at 30 steps rather
+than with the final 60-step model of Table 1. Because tasks can lose their verdict to grader or infrastructure
+failures, Table 2 reports on the common 121 held-out tasks graded for every arm.
+Limited transfer between reward signals.Optimizing either signal alone primarily improves the check it
+rewards. Training with the static reward increasestc@1 by 9.5 points but changestest@1 by only 0.8 points
+(95% CI [−3.7,+5 .1]). Conversely, training with the dynamic reward </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>increasestest@1 by 3.7 points but
+leavestc@1 virtually unchanged (−0.3points). Despite improving test performance, execution feedback alone
+yields a pass@1 gain of only 2.9 points (95% CI [−1.4,+7.3]).
+Combining rewards improves both capabilities.The combined reward improvestest@1 by 3.2 points,
+comparable to the dynamic reward alone. More surprisingly, it improvestc@1 by 16.8 points, exceeding the
+improvement from directly optimizing the static reward alone by 7.3 points (95% CI [+3.7,+11.3]).
+Overall, the combined reward improves pass@1 by 12.8 points (95% CI [+7.0,+18 .9]), compared with
+6.7 points for static feedback alone and 2.9 points for dynamic feedback alone. The two signals are thus
+complementary not only in the errors they detect, but also in the behavior they encourage during training.</blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>A potential concern is that training and evaluating with tests produced by the same synthesis pipeline may
+favor solutions that exploit systematic biases in the generated tests. To investigate whether the gains extend
+beyond our task distribution and grading methodology, we evaluate on two independently constructed internal
+benchmarks.
+The first is REAP (Jha et al., 2026), which is curated from production coding-agent sessions, is graded by
+hidden tests written by developers rather than by our test-synthesis agent, and contains tasks that led to
+landed changes (53 tasks). The second is graded by rubrics and contains mid-session requests (95 tasks).
+Both span many languages: 42 of the 148 tasks are in Hack or Flow. To focus on code editing, we rewrite
+each original request into an edit specification in the style of our tasks, audited for test leakage.
+Table 3 presents the results on both </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>&lt;1%
+Muse-small-EditRL
+(ours)
+Figure 3How each held-out rollout unfolds, forMuse-small (top) andMuse-small-EditRL (bottom). Each model is
+shown on all of its tasks with a test verdict; each task counts once, split evenly across its graded rollouts. Bands are
+colored by the final graded outcome.Muse-small rarely type-checks its edit, and its failures come mostly from rollouts
+that never checked.Muse-small-EditRL checks almost every edit; its first check still finds errors in about a third of
+tasks, which it then fixes.
+Generalization across benchmarks.On the 42 Hack and Flow tasks across the two benchmarks, theEditRL-
+trained model outperformsMuse-small by 14.2 points and Muse Spark 1.3 by 9.5 points. The advantage holds
+within each benchmark, despite differences in task construction and evaluation methodology. In particular, the
+model outperforms Muse Spark 1.3 on REAP, where correctness </blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The oracle.Synthesized tests check behavior on the paths they exercise. They can miss incorrect behavior
+elsewhere, and a test written against one reference edit may be stricter or looser than the developer&#x27;s intent.
+The verifier&#x27;s fail-to-pass and repetition checks reduce, but cannot eliminate, this risk. Nor does the conjunction
+certify correctness: a call that type-checks but is semantically wrong, on a path the test does not exercise,
+passes both checks. A related concern is thatMuse-small-EditRL is trained and evaluated with tests from the
+same test-synthesis agent, so it could learn to satisfy that agent&#x27;s tests rather than the task. Three factors
+limit this risk. First, the synthesized test is kept outside the agent&#x27;s container, in training and in evaluation,
+and tests tied to the reference edit are rejected during verification. Second, the evaluation set shares no tasks,
+files </blockquote></details></li><li><strong>Contribution clarity — pages 12–13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>or projects with the training data. Third, half of the reward, the type check, does not depend on the
+test-synthesis agent at all. On REAP, whose hidden tests were written by developers, theEditRL model also
+leads Muse Spark 1.3 (Section 5.3). Rubric-graded training tasks give a weaker signal but do not affect the
+evaluation, where every task has a test.
+12
+Scope.We study one company&#x27;s monorepo, two languages and edits with a known target file. Both are
+gradually typed, so the type check and the test catch different errors; we have not measured EditRL&#x27;s gains
+in fully statically checked languages (Section 2). The evaluation set contains only tasks for which a test could
+be synthesized and verified, which may favor more testable code. Results on multi-file, long-horizon tasks may
+differ. With 150 evaluation tasks, we report paired confidence intervals for the headline and treat </blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>smaller
+differences, including per-bucket results (36 to 58 tasks each), as directional.</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -94,7 +369,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>
@@ -110,7 +385,7 @@
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Provenance</p>
-            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-12-23</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-24 05:47:12</li><li>Last seen by Paper Scout: 2026-12-26 05:40:46</li></ul>
+            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-12-23</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-24 05:47:12</li><li>Last seen by Paper Scout: 2026-12-27 05:39:44</li></ul>
             <ul><li>arXiv: 2612.39703</li><li>arXiv IDs: 2612.39703</li></ul>
           </section>
           <section class="detail-panel">

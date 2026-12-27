@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>Same Rankings, Different Learning Outcomes: Evaluating Visual Rewards for Robot Learning</h1>
           <p class="hero-copy">Junnan Nie, Linbo Zhai, Zitian Fan, Yixue Zhang, Chenghao Liu, Junyi Lao, Yuchen Xue, Xiaoyang Lu, Songfang Huang</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,554 @@
             <p>Visual reward and value models aim to support policy learning, yet their quality is often assessed through offline temporal correlation and trajectory-quality ranking. Strong performance on these metrics has been interpreted as evidence that their predictions provide useful rewards for learning. We test this interpr...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The study provides thorough, well-controlled experimental and analytical evidence resolving a major validity question in robotic reward modeling, supported by exhaustive supplementary ablations and statistical testing.</p>
+      <p>The authors explicitly bound their conclusions to potential-based reward shaping, noting that alternative uses (such as advantage weighting or offline dataset filtering) and task-specific shaping weight tuning might behave differently.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-27T06:19:13.740447+00:00.</p>
+        <p>Coverage: 159191 of 159191 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Visual reward and value models aim to support policy learn-
+ing, yet their quality is often assessed through offline tempo-
+ral correlation and trajectory-quality ranking. Strong per-
+formance on these metrics has been interpreted as evidence
+that their predictions provide useful rewards for learning.
+We test this interpretation through reinforcement learning
+experiments in simulation and on real robots. High of-
+fline scores do not consistently translate into learning gains,
+and adding highly scored rewards can even hinder learning.
+Controlled transformations reveal substantial differences in
+learning outcomes despite identical ranking scores, while
+stronger temporal correlation can favor less effective re-
+wards. Selecting reward models by offline scores likewise
+shows no clear advantage over uniform random selection.
+These findings show that improvements in the evaluated of-
+fline </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>RoboMeter [15], Robo-Dopamine [28], and RynnValue [8]
+with sparse rewards under matched training conditions
+and interaction budgets. Despite their high VOC scores,
+RoboMeter and Robo-Dopamine improve learning on some
+tasks but hinder it on others. RynnValue has the lowest
+mean VOC among the three models, yet achieves the high-
+est mean NAUC and final success rate. In complementary
+PPO experiments on RoboTwin [2], mean final success with
+visual reward shaping is nearly identical to that with sparse
+rewards across three paired training runs per task and con-
+dition. These results show that high VOC scores alone do
+not establish that visual rewards improve policy learning.
+We next test whether offline metrics capture reward dif-
+ferences that matter for policy learning. We transform vi-
+sual predictions to preserve their ordering while chang-
+ing the differences between consecutive </blockquote></details></li><li><strong>Contribution clarity — pages 1–2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>predictions used
+to construct shaping rewards. VOC and trajectory-quality
+ranking scores remain unchanged, yet the resulting rewards
+lead to substantially different learning outcomes. Tempo-
+ral Pearson correlation distinguishes the transformed pre-
+dictions, but assigns higher scores to rewards that produce
+worse learning outcomes in our comparisons. These results
+show that rewards with different learning outcomes can re-
+ceive identical offline scores, while less effective rewards
+1
+arXiv:2612.36350v1  [cs.RO]  22 Dec 2026
+may even score higher.
+Finally, we examine whether offline scores help select
+more effective visual reward models. Across four candidate
+models on LIBERO-Object, choosing the highest-scoring
+model for each task using VOC, temporal Pearson corre-
+lation, or trajectory-quality ranking offers no clear learn-
+ing advantage over uniform random selection. </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We use visual predictions to construct potentials for shaping
+sparse environment rewards. RoboMeter, Robo-Dopamine,
+and Event2Reward provide progress scores in[0,1], while
+RynnValue predicts remaining completion time in seconds.
+Following RynnValue&#x27;s reinforcement-learning setup [8],
+we use the negative of its time prediction as the shaping
+score and set the shaping weight toλ= 0.1. The other
+three models useλ= 1.0. Letq m(z)denote the resulting
+score for modelm, wherezcontains its visual observations
+and task context. We setΦ(z) =q m(z)and, for consec-
+utive queries atz t andz t+1, construct the training reward
+as
+˜︁Rt =R env,t +λ[γΦ(z t+1)−Φ(z t)],(1)
+whereR env,t is the discounted environment reward between
+queries andγis the corresponding discount factor. With
+λ= 1, Eq. (1) has the same form as the policy-invariant
+shaping reward that Robo-Dopamine uses for policy learn-
+ing [28]. </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We evaluate learning utility through policy performance
+over a fixed training budget and the final task success rate.
+We measure success in separate evaluation episodes at reg-
+ular policy checkpoints. Within each task and experiment,
+reward conditions share the same base policy, learner con-
+figuration, and training budget.
+For LIBERO, our primary measure of learning utility is
+the normalized area under the evaluation success-rate curve
+(NAUC),
+UB = 100B ∫︂ B0 p(e) de,(5)
+whereB= 300Kenvironment steps andp(e)∈[0,1]is the
+evaluation success rate at stepe. NAUC measures average
+policy performance over the interaction budget, accounting
+for the learning trajectory rather than only its endpoint. We
+also report the final task success rate at 300K environment
+steps. For RoboTwin, we report final success after 500 PPO
+iterations, averaged over three paired training runs per task
+and </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We test whether high VOC scores indicate that visual
+reward shaping will accelerate policy learning or im-
+prove final success rates. We evaluate RoboMeter, Robo-
+Dopamine, and RynnValue on 30 LIBERO tasks, with ten
+tasks each from the Spatial, Object, and Goal suites. We
+measure VOC on the same 20 successful demonstrations
+per task, following the protocol in Section 3.2, with data and
+scoring details provided in Appendix B. Averaged equally
+across tasks, VOC is 0.9249 for RoboMeter, 0.9885 for
+Robo-Dopamine, and 0.8081 for RynnValue. We then
+compare potential-based shaping from each model against
+Sparse on these same tasks to assess the learning benefits
+associated with these scores (Table 1).
+High VOC does not consistently translate into learning
+gains over Sparse. On Task 3, for example, VOC is approx-
+imately 0.99 for Robo-Dopamine, yet adding its rewards re-
+duces final success </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>averaged across 30 tasks. Learning outcomes are
+averaged over five training seeds per task and then across tasks.
+NAUC and success rate are percentages, with success evaluated at
+300K environment steps. Bold indicates column maxima. Evalua-
+tion details and complete results are in Appendix B.
+Reward VOC↑NAUC↑Success↑
+Sparse — 39.68 60.63
+RoboMeter 0.9249 36.01 63.83
+Robo-Dopamine0.988538.06 63.24
+RynnValue 0.808144.67 77.28
+≥0.98on 26 of the 30 evaluated tasks. Adding its rewards
+improves mean NAUC over Sparse on 15 of these tasks.
+On the remaining 11, however, mean NAUC falls below the
+sparse-reward baseline, indicating that the additional shap-
+ing rewards hinder rather than improve learning over the
+training budget despite their high VOC scores. Across all
+30 tasks, RoboMeter and Robo-Dopamine achieve slightly
+higher mean final success rates than Sparse, but their lower
+mean NAUC </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>indicates worse average performance over the
+training budget (Table 1). RynnValue has the lowest mean
+VOC of the three models, yet it achieves the highest mean
+NAUC and final success, and is the only model whose mean
+NAUC exceeds Sparse.
+We further evaluate learning utility on ten
+RoboTwin2.0 [2] tasks by fine-tuning OpenVLA-OFT [11]
+policies with PPO [25]. We compare Sparse with shaping
+rewards from Robo-Dopamine, whose authors report high
+VOC on this benchmark [28]. We perform three paired
+Table 2.Success rates on ten RoboTwin tasks (%).Results
+average three paired training runs per task and condition at PPO
+iteration 500.∆is Robo-Dopamine minus Sparse in percentage
+points before rounding. Curves, per-run results, standard devia-
+tions, and paired confidence intervals are in Appendix B.
+Task Sparse Robo-Dopamine∆
+Stack blocks two 79.95 77.08−2.86
+Place a2b right 41.67 </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We next test whether offline metrics capture reward differ-
+ences that affect policy learning. Applying a strictly in-
+creasing transformationfto model predictions preserves
+their order and ties, leaving Spearman VOC and endpoint-
+based trajectory-qualityτ a unchanged. However, for a non-
+terminal transition between consecutive queries, the shap-
+ing term before multiplication byλdepends on the predic-
+tion values,
+Ff (u, v) =γf(v)−f(u),(6)
+whereuandvare consecutive predictions andγis the
+query-transition discount from Section 3.1. Preserving
+rankings therefore does not guarantee unchanged shaping
+feedback. We test whether these differences, undetected by
+the ranking metrics, affect policy learning. Full proofs are
+provided in Appendix C.
+On ten LIBERO-Object tasks, we hold each reward
+model fixed and compare potentialsΦ p(z) =q m(z)p, us-
+ingp∈ { 12 ,1,2,4}for RoboMeter andp∈ </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>{1,4}for
+Robo-Dopamine. We compare the resulting rewards under
+the same learning conditions and training budget defined in
+Section 3.3.
+Identical VOC andτ a scores correspond to substantially
+different learning outcomes within each model (Figure 2).
+For RoboMeter,q 4 achieves higher mean NAUC than the
+originalq, and exceeds √qby 13.73 percentage points. For
+Robo-Dopamine,q 4 improves mean NAUC over the orig-
+inalqon all ten tasks, with an average gain of 12.93 per-
+centage points. Paired comparisons and their 95% bootstrap
+confidence intervals are reported in Appendix C. Both mod-
+els also achieve higher mean final success withq4 than with
+their original rewards (Table 3). For RoboMeter, match-
+ing the overall magnitudes of the shaping rewards on fixed
+reference transitions leaves theq 4 versus √qlearning gap
+nearly unchanged (Appendix C). Equal scores on these
+Table 3.Reward </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>transformations on LIBERO-Object.Of-
+fline scores are averaged across ten tasks. Learning outcomes are
+averaged over five training seeds per task and then across tasks.
+NAUC and success rate are percentages, with success evaluated at
+300K environment steps. RM denotes RoboMeter and RD denotes
+Robo-Dopamine. Bold highlights the best Pearson and learning
+outcomes per model. RoboMeter&#x27;sqresults are from Section 4.1.
+Offline trajectories and Robo-Dopamine training runs differ from
+Table 4. Data sources, paired differences, and confidence intervals
+are in Appendix C.
+Model Potential VOC↑Pearson↑NAUC↑Success↑
+RM √q0.9722 0.9457 32.91 63.52
+q0.97220.960135.73 69.68
+q2 0.9722 0.9530 41.83 76.36
+q4 0.9722 0.891246.64 79.48
+RDq0.99570.991337.62 72.20
+q4 0.9957 0.826650.55 81.84
+ranking metrics therefore do not imply equal learning util-
+ity.
+Pearson distinguishes these reward variants, but </blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>favors
+rewards that are less effective for policy learning. For both
+models, the originalqreceives the highest Pearson score,
+whileq 4 receives the lowest. Yetq 4 achieves the highest
+mean NAUC and final success among the evaluated variants
+(Table 3). Higher temporal linear correlation therefore does
+not imply greater learning utility.
+Pearson can also remain unchanged when final success
+differs. In a separate four-task RoboMeter experiment,
+shifting the predicted scores fromqtoq−1preserves Pear-
+son and ranking scores, yet increases mean final success
+from 59.17% to 80.17%. Full results and uncertainty anal-
+yses are provided in Appendix C.
+RoboMeter [15] interprets higher trajectory-quality
+5
+Table 4.Reward model comparison and selection.Offline
+scores are averaged across ten LIBERO-Object tasks. Learning
+outcomes are averaged over five training seeds per task and then
+across tasks. </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Success is evaluated at 300K environment steps.
+Sparse is excluded from selection. Uniform random averages the
+four candidates&#x27; outcomes equally per task. Bold indicates column
+maxima within each block. Evaluation details are in Appendix D.
+Offline scores Learning outcomes (%)
+Model VOC↑τ a ↑NAUC↑Success↑
+Sparse — — 34.40 61.48
+RoboMeter 0.93900.807935.73 69.68
+Robo-Dopamine0.99350.3417 41.00 75.20
+Event2Reward 0.6394 0.643346.02 83.84
+RynnValue 0.7773 0.6508 45.94 82.64
+Selection rule NAUC↑Success↑
+Select by VOC / Pearson 40.87 75.24
+Select byτ a 42.6976.21
+Uniform random 42.1777.84
+ranking accuracy as evidence that a model can provide ap-
+propriate reward signals for policy learning. Our results
+show that neither trajectory-quality ranking nor temporal
+correlation alone establishes the learning utility of a reward.
+Claims that a reward model better supports reinforcement
+learning </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We test whether offline scores help choose reward mod-
+els that improve policy learning. We compare four pub-
+licly available reward models on ten LIBERO-Object tasks,
+namely RoboMeter, Robo-Dopamine, Event2Reward [21],
+and RynnValue [8]. For each task, we score all four models
+on the same offline data and separately select the highest-
+scoring model under VOC, Pearson, orτ a. We compare
+these selections with four fixed choices, each using one of
+the models for all ten tasks. We also compare with choos-
+ing among the four models with equal probability on each
+task. All choices are assessed using policy-learning results
+obtained under the settings of Section 4.1.
+RoboMeter and Robo-Dopamine have higher mean VOC
+scores than Event2Reward and RynnValue, but lower mean
+NAUC and final success (Table 4). RoboMeter has the high-
+est meanτ a but the lowest mean NAUC and final success.
+VOC and </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Pearson make identical model choices across
+all ten tasks, yielding lower mean NAUC and final success
+than uniform random selection. Selection byτ a achieves
+slightly higher mean NAUC but lower final success (Ta-
+ble 4). Paired comparisons show no clear advantage over
+random selection for either selection rule in either measure,
+0 150K 300K
+0
+50
+100Training success (%)
+(a) T ask 6
+0 150K 300K
+(b) T ask 8
+Sparse
+Event2Reward
+RoboMeter
+RynnValue
+Robo-Dopamine
+Figure 3.Training success on two LIBERO-Object tasks.Suc-
+cess rates are computed for each consecutive interval of 10K en-
+vironment steps, with curves showing the average over five seeds.
+Shaded regions indicate pointwise 95% bootstrap intervals.
+with confidence intervals reported in Appendix D.
+On the chocolate pudding task (Object 8), VOC and
+Pearson select Robo-Dopamine, whose reward yields a
+mean NAUC of 22.41% (Figure 3b). Theτ </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We further evaluate the learning utility of visual rewards
+on three Franka manipulation tasks, Stack Bowls, Press
+Buttons, and Plate Vegetables (Figure 5). We compare
+Sparse with shaping rewards from RoboMeter and Robo-
+Dopamine, using StarVLA-GR00T [27] as the base policy.
+For each task, all reward conditions start from the same
+checkpoint, trained on 50 trajectories for 30,000 steps with
+a batch size of 32.
+Online learning uses DSRL [30] to control the base pol-
+icy&#x27;s latent noise while the base policy and reward models
+remain frozen. In our asynchronous actor–learner system,
+the learner updates during episode execution and pauses be-
+tween episodes. Rewards are computed during resets, be-
+fore interaction and learning resume. Each run receives one
+hour of online training, including interaction, resets, and re-
+ward computation. We perform three independent runs per
+task and reward </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>condition, evaluate each one-hour check-
+point over 40 autonomous episodes, and report the mean
+success rate.
+For each task, we measure VOC and temporal Pearson
+correlation on ten successful trajectories, uniformly sam-
+pling 40 observations from each trajectory. We evaluate
+trajectory-quality ranking using Kendall&#x27;sτb on ten success-
+ful, ten suboptimal, and ten failed trajectories.
+Both visual rewards improve mean success over Sparse
+on all three tasks, but higher offline scores do not consis-
+tently correspond to better learning outcomes (Table 5). On
+Press Buttons, Robo-Dopamine has higher VOC and tem-
+poral Pearson scores, yet achieves 52.5% mean success,
+compared with 60.0% for RoboMeter. Kendall&#x27;sτ b favors
+RoboMeter on all three tasks, although Robo-Dopamine
+achieves higher mean success on Stack Bowls, at 77.5%
+versus 65.0%.</blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Our results show that the evaluated offline metrics alone
+do not establish whether a visual reward improves policy
+learning. Optimizing models solely for these scores may
+improve offline performance without learning gains.
+Offline evaluation should examine model predictions to-
+gether with the shaping feedback received by the learner
+(Section 4.2). Evaluation data should include losses and
+recoveries of task progress, as well as periods without
+7
+Stack
+bowls
+Press
+buttons
+Plate
+vegetables
+Figure 5.Real-robot manipulation tasks.From top to bottom, the tasks are Stack Bowls, Press Buttons, and Plate Vegetables. Each row
+shows the task progressing from left to right.
+Table 5.Offline scores and learning outcomes on real robots.
+Each run is evaluated over 40 episodes after one hour of training.
+Success rate (%) is averaged over three independent training runs.
+Bold indicates column maxima </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>policy-learning setup and train-
+ing budget. Both performance over training and final suc-
+cess should be reported across tasks, since higher final suc-
+cess can coexist with worse performance during learning.
+Claims about individual design components should likewise
+be tested through ablations that measure their effects on pol-
+icy learning.
+We evaluate visual predictions as potential-based shap-
+ing rewards. Model-specific tuning of shaping functions
+and weights [26] may change the relative performance re-
+ported here. Whether the same offline metrics reflect the
+utility of visual predictions for advantage weighting or data
+filtering remains to be tested.</blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 7 compares fixed-task seed uncertainty with sensitiv-
+ity to task composition. The latter resamples 30 task blocks,
+retaining each task&#x27;s five-seed mean. Both use 50,000
+paired percentile bootstrap draws (random seed 20261106).
+For RoboMeter and Robo-Dopamine versus Sparse, all
+four task-resampling intervals include zero. With tasks
+fixed, only RoboMeter&#x27;s NAUC interval excludes zero, on
+the negative side. Resampling ten tasks per suite or resam-
+pling both tasks and paired seeds gives intervals spanning
+zero for all four contrasts.
+RynnValue exceeds Sparse by 4.99 points in NAUC
+and 16.65 in final success. Both fixed-task intervals
+([2.82,7.19],[12.56,20.76]) and task-resampling intervals
+([0.57,9.49],[8.75,25.27]) favor RynnValue on these tasks.</blockquote></details></li><li><strong>Contribution clarity — page 19</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Potentials used in the controlled comparisons.Letq i =
+qm(zi)∈[0,1]be predictions on a fixed set of queries and
+define
+Φp(zi) =q pi , p∈ { 12 ,1,2,4}.(15)
+These potentials retain the shaping construction above. The
+following propositions concern their offline orderings and
+numerical reward differences, whose learning effects are
+evaluated empirically.
+Proposition 1. Invariance of ordinal evaluation.For
+any strictly increasing functionfon the score domain,
+transforming eachq i tof(q i)preserves every pairwise or-
+dering and tie. Consequently, any metric depending only on
+these orderings and fixed evaluation targets is unchanged.
+This includes VOC computed with average ranks, the eval-
+uated Kendall statistics, and binary success–failure AUC,
+whenever the corresponding statistic is defined. In particu-
+lar, the claim holds forf(q) =q p with anyp &gt;0on[0,1].
+Proof.Strict increase givesq i &lt; </blockquote></details></li><li><strong>Contribution clarity — page 21</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>increments differ. This is an algebraic example, not
+an assertion that this particular transition occurs in the col-
+lected data. It shows that ordinal evaluation leaves aspects
+of the numerical feedback unspecified.
+Proposition 3. Endpoint scores do not determine local
+feedback.Consider a fixed collection of trajectories with
+predictionsq t ∈[0,1]at chunk boundariest= 0, . . . , T,
+whereT≥1may differ between trajectories. Assume
+0&lt; γ env ≤1and positive integer chunk lengthsk t. Let
+ˆ︁qt =q t +e t ∈[0,1], withe T = 0on every trajectory, and
+require equal model inputs to receive equal modified pre-
+dictions. Defined t =γ ktenvbt, whereb t = 1before the final
+transition andb T−1 = 0. Every endpoint score, and hence
+every statistic depending only on these scores and fixed out-
+come labels, is unchanged. The unscaled shaping difference
+is
+∆Ft = ˆ︁Ft −F t =d tet+1 −e t.(17)
+If|e t| </blockquote></details></li><li><strong>Contribution clarity — pages 22–23</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>success or
+NAUC on the fractional scale[0,1]. LetM(Φ)be an offline
+22
+metric, or a vector of metrics that the construction simulta-
+neously preserves. Suppose two candidates satisfy
+M(Φ a) =M(Φ b) =m,
+δ=
+⃓⃓UL,B(Φa)−U L,B(Φb)⃓⃓ &gt;0. (23)
+For every deterministic predictorhwhose only candidate-
+specific input isM(Φ),
+max
+i∈{a,b}
+⃓⃓h(m)−U L,B(Φi)⃓⃓ ≥ δ2 .(24)
+Proof.Writeu a =U L,B(Φa)andu b =U L,B(Φb). The
+predictor receives the same inputmfor both candidates.
+The triangle inequality gives
+δ=|u a −u b| ≤ |ua −h(m)|+|h(m)−u b|
+≤2 max
+i∈{a,b}
+|h(m)−u i|.
+Dividing by two proves the bound. For these two values
+the bound is sharp, sinceh(m) = (u a +u b)/2attains it.
+In particular, no function ofMalone can reproduce both
+utilities exactly. Because the utility here lies in[0,1], its
+pairwise gap is at most one.
+Connection to the empirical claims.The algebra estab-
+lishes the equal-metric premise for </blockquote></details></li><li><strong>Contribution clarity — page 24</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>identity-qreference achieves 35.73%
+NAUC and 69.68% final success. Those 50 runs belong to
+the 30-task LIBERO evaluation and are already included in
+Section 4.1. They are not an additional same-campaign arm
+of the family comparison.
+In the uncalibrated family, the mean NAUC gains over√qare 8.92 pp [4.34, 13.57] forq 2 and 13.73 pp [9.68,
+17.60] forq 4. Theq 4 −q 2 NAUC difference is 4.81 pp
+[1.54, 8.20], despite lower Pearson correlation forq 4. The
+reference-RMSq 4 − √qdifference is 13.87 pp [10.39,
+17.45], and theq 4 −q 2 difference is 8.72 pp [5.47, 12.03].
+These are descriptive, fixed-task paired-seed bootstrap in-
+tervals under Section A.4. Figure 11a shows the calibrated
+curves. Calibration uses fixed reference transitions rather
+than states visited during each learning run. The tables
+report realized learner-update counts at 300K environment
+steps.</blockquote></details></li><li><strong>Contribution clarity — pages 24–25</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 18 reports task means and every paired seed dif-
+ference for the matchedq/q 4 comparisons. For Robo-
+Dopamine, all ten task means favorq 4, with a mean NAUC
+gain of 12.93 pp [8.95, 16.67]. Across the 50 matched task–
+seed pairs,q 4 has higher NAUC in 41 and lower NAUC
+in the other nine. Its aggregate final success changes from
+72.20% to 81.84%. RoboMeter&#x27;s changes from 59.17% to
+90.83%. These secondary endpoint outcomes are distinct
+from the NAUC contrasts in the main text.
+Figure 2a,b shows training success. Figure 11 gives
+the calibrated ten-task and matched four-task comparisons.
+Curve bands use 20,000 paired seed resamples within fixed
+tasks. Scalar contrasts use the campaign-specific draw
+counts above.
+24
+0 150K 300K
+0.0
+0.5
+1.0Success rate
+(a) Reference RMS
+0 150K 300K
+(b) Development tasks
+Environment steps
+√ q q2 q4 q q4
+Figure 11.Supplementary RoboMeter learning </blockquote></details></li><li><strong>Contribution clarity — page 26</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>give the aggre-
+gate results and paired intervals. Table 21 includes all ten
+tasks.
+Learning differences at identical ranking scores.For
+RoboMeter, identical ranking scores still accompany a sub-
+stantial NAUC difference under the fixed update schedule.
+The potentialsqandq 4 have the same VOC and trajectory-
+qualityτ a, while Pearson favorsq(0.9601 versus 0.8912),
+using the fixed offline predictions in Table 3. Nevertheless,
+q4 increases mean NAUC by 11.62 percentage points, with
+interval[7.09,16.00]. All ten task means and 36 of the 50
+paired runs favorq 4. The final-success difference is+7.16
+points, with interval[−0.52,14.76].
+For Robo-Dopamine, the fixed-update comparison sup-
+ports a final-success gain fromq 4. The difference is+9.16
+points, with interval[1.64,16.84]. Its NAUC difference is
++4.81points, with interval[−0.31,10.13], and is positive
+on eight task means and 31 paired </blockquote></details></li><li><strong>Contribution clarity — page 26</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>runs. Here too, rank-
+ing scores are identical and Pearson favorsq(0.9913 versus
+0.8266). The NAUC interval includes zero, so the evidence
+over the training budget remains less conclusive.
+Cross-model comparison.The cross-model NAUC point
+estimates also change order with the potential. Robo-
+Dopamine has higher VOC than RoboMeter (0.9957 versus
+0.9722), yet its mean NAUC is 4.51 points higher withqand
+2.29 points lower withq 4. Both NAUC contrast intervals
+contain zero (Table 20), leaving the cross-model ordering
+uncertain under either potential.
+Comparison with the earlier campaigns.The observed
+transformation effects vary across learning protocols.
+RoboMeter&#x27;s NAUC gap is similar in size to the earlier ten-
+task comparison in Table 3, at 11.62 versus 10.91 points.
+The earlierqandq 4 results came from separate campaigns,
+whereas the current comparison trains both in the same
+campaign. </blockquote></details></li><li><strong>Contribution clarity — page 29</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>unchanged Pearson and ordinal evalua-
+tions do not determine the feedback sequence. For a com-
+plete episode under the conventions of Section A.2, the dis-
+counted difference for this translation is exactlyλ, since the
+initial potential decreases by one. This action-independent
+return offset preserves policy ordering while allowing a dif-
+ferent allocation of feedback across transitions. The algebra
+alone does not identify the cause or direction of a finite-
+budget learning difference.
+The primary NAUC differences are+6.49pp [−1.24,
+14.38] for(q−1)−qand+2.13pp [−4.80, 8.38] for
+(q4 −1)−q 4. Both intervals span zero. Final success
+forq−1, however, exceeds that forqby 21.00 pp [9.67,
+32.83] under fixed-task seed resampling. Its task-and-seed
+sensitivity interval is [−2.67, 54.00], showing substantial
+task uncertainty. For(q 4 −1)−q 4, final success differs by
+−1.83pp [−7.67, 3.33]. The </blockquote></details></li><li><strong>Contribution clarity — page 32</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The three potentials use ten tasks and seeds 7–11 (150 runs)
+with the LIBERO training and evaluation budgets in Ap-
+pendix A. The initial evaluation uses the initialized full
+residual policy. Evaluation noise is keyed by task, seed,
+checkpoint, initial state, and decision index, independently
+of training randomness. Paired comparisons use only runs
+from this campaign.
+Mean NAUC is 34.00%, 36.09%, and 31.73% forq,
+q+ 0.25g, andq−0.25g, respectively (Table 29). The
++versus−difference is+4.36pp [−0.79, 9.37]. Rela-
+tive toq, the differences are+2.10pp [−2.18, 6.38] and
+−2.27pp [−5.52, 1.16]. Final success is 73.20%, 69.00%,
+and 64.60%, respectively. Tables 30 and 31, together with
+Figure 16, retain all planned comparisons and tasks.
+Before outcomes, the three arms were assigned to ex-
+ecution slots and order within each task–seed block using
+a frozen randomized queue. The prespecified test </blockquote></details></li><li><strong>Contribution clarity — page 32</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>family
+contains a three-arm task-profile omnibus and all three pair-
+wise suite-mean NAUC contrasts. The omnibus statistic av-
+erages, over tasks, the summed squared deviations of arm
+means from each task&#x27;s three-arm mean. We use 99,999
+within-block label permutations for the omnibus and paired
+label swaps for each contrast, with a Monte Carlo plus-one
+correction. Holm correction controls the four-test family
+at 0.05. No test rejects after correction. This does not es-
+tablish equivalence, and the prespecified five-point practical
+reporting threshold is not a power guarantee.
+Descriptive intervals use 20,000 paired seed resamples
+within the ten fixed tasks. Leaving out one task at a time
+gives+versus−differences of 3.09–5.04 points. Hard-
+ware variation, infrastructure retries, and runtime changes
+limit the exchangeability assumption underlying permuta-
+tion inference. The analysis </blockquote></details></li><li><strong>Contribution clarity — pages 41–42</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>With indexed extraction, mean Pearson is 0.9525 for the
+fixed ramp and 0.9117 for RoboMeter. With last-element
+extraction, it is 0.8803 for RoboMeter and undefined for
+both controls. Because the rule also changes the target ele-
+ments, the two modes need not evaluate against identical
+targets. Under indexed extraction, a high Pearson score
+alone does not establish recognition of visual progress.
+41
+Table 44.NAUC for all selection rules.Differences (pp) include descriptive 95% intervals from paired seed resampling within fixed tasks;
+offline choices are held fixed.
+Rule RM/RD tasks NAUC (%)↑∆vs. fixed RM∆vs. fixed RD
+Fixed Sparse — 39.68+3.67 [0.99,6.34] +1.62 [−1.12,4.37]
+Fixed RoboMeter 30/0 36.01 —−2.05 [−4.81,0.76]
+Fixed Robo-Dopamine 0/30 38.06+2.05 [−0.76,4.81]—
+VOC 0/30 38.06+2.05 [−0.76,4.81] 0.00
+Time MAE 0/30 38.06+2.05 [−0.76,4.81] 0.00
+τa 22/8 36.82+0.81 [−0.50,2.12]−1.24 </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +620,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>
@@ -98,7 +636,7 @@
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Provenance</p>
-            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-12-22</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-23 04:20:09</li><li>Last seen by Paper Scout: 2026-12-26 05:41:30</li></ul>
+            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-12-22</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-23 04:20:09</li><li>Last seen by Paper Scout: 2026-12-27 05:40:11</li></ul>
             <ul><li>arXiv: 2612.36350</li><li>arXiv IDs: 2612.36350</li></ul>
           </section>
           <section class="detail-panel">

@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>Edit-Path Cache Repair for Long-Context Editing</h1>
           <p class="hero-copy">Hanling Tian, Xuehao Cui, Kaishen Wang, Xiaolin Huang, Heng Huang</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,690 @@
             <p>Long-context inference reuses a prefetched key-value (KV) cache, yet the context is often edited after the cache is built. We study edited-cache repair, which updates the cache after an in-place edit so that generation matches full recomputation. Position repair realigns the reused states with their new positions, b...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The manuscript identifies a clear and well-defined efficiency failure in existing KV cache editing methods, provides sound theoretical grounding, and conducts extensive empirical benchmarking and ablation testing with open-source models and datasets.</p>
+      <p>The authors clearly state that the approach is restricted to full-attention transformer decoders with per-token KV caches, leaving recurrent architectures like Mamba or linear attention models to future work.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-27T06:07:15.976095+00:00.</p>
+        <p>Coverage: 76310 of 76310 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Long-context inference reuses a prefetched
+key–value (KV) cache, yet the context is of-
+ten edited after the cache is built. We study
+edited-cache repair, which updates the cache
+after an in-place edit so that generation matches
+full recomputation. Position repair realigns the
+reused states with their new positions, but they
+still encode the pre-edit prefix. We call this fail-
+ureresidual causal staleness. When the edited
+fact is consumed far downstream, generation
+returns the pre-edit answer. The staleness trav-
+els along anedit pathfrom the entry right after
+the edit, through the states that consume the
+edited fact, to the question that reads them. We
+show that it enters a state through attention to
+the edited text and reaches generation through
+the attention paid to that state. We propose
+Edit-Path Cache Repair(EPCR), a training-
+free method that replays the entry and then </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the
+downstream windows that the edit reaches and
+generation reads, in causal order. On two public
+multi-hop editing benchmarks, EPCR outper-
+forms position repair and selective recompu-
+tation for insertion, deletion, and replacement,
+averaging 94% agreement with full recomputa-
+tion on MQuAKE. It holds at 31k tokens, is the
+only method strong for both near and far depen-
+dencies, and updates the cache 4.4–6.6× faster
+than full recomputation. Our code is available
+athttps://github.com/BlueBlood6/EPCR.</blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>In-
+sertions and deletions shift suffix tokens, so RoPE
+keys must be aligned with their new positions (Su
+et al., 2024). PIE (He et al., 2025) repairs this posi-
+tional inconsistency. Yet a cached state is also com-
+puted from its preceding context. A reused suffix
+state may occupy the correct edited position while
+still encoding the old prefix, as illustrated in Fig. 1.
+We call this remaining failureresidual causal stal-
+eness. When the edit matters downstream, position
+repair alone matches full recomputation on only
+23–51% of multi-hop prompts (Tab. 1), with most
+errors reverting to the pre-edit answer. We study
+this setting as a task of its own,edited-cache repair,
+where a prefetched cache must be updated after an
+in-place edit. This raises the central question of
+this paper:
+Q:Which few cache states must be replayed
+after an edit so that generation matches </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>recomputation of the suffix.
+It first replays the entry so that later repairs read
+an updated prefix. It then scores each downstream
+window by reach and read. Reach, the embedding
+similarity of the window to the edited text, marks
+where the content of the edit arrives, such as a
+record that repeats an edited entity. Read, the atten-
+tion that the final prompt token pays to the window
+on the entry-repaired cache, marks what generation
+uses. Their product keeps the windows that both
+carry the edited content and are read by generation.
+EPCR replays the highest-scoring windows from
+left to right. It is training-free and handles all three
+edit types, using new text for insertion/replacement
+and removed text for deletion.
+On MQuAKE (Zhong et al., 2023) and RippleEd-
+its (Cohen et al., 2024), two public multi-hop edit-
+ing benchmarks, EPCR reproduces full recompu-
+tation far more often than </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>position repair and se-
+lective recomputation for all three operations, on
+90–97% of MQuAKE prompts with both Qwen2.5-
+7B and Llama-3.1-8B. It holds up to 31k tokens
+and wherever the consuming states lie, and it is
+the only method strong for dependencies both near
+and far from the edit. Ablations show that repair
+must follow the edit path. A stale entry lets the
+removed fact reach the answer, and out-of-order
+replay sharply lowers fidelity. EPCR updates the
+cache 4.4–6.6× faster than full recomputation. Our
+main contributions can be summarized as follows:
+• We formulateedited-cache repairas a distinct
+task, where a single in-place edit makes a con-
+tiguous prefetched cache stale and full recompu-
+tation defines the target.
+• We identifyresidual causal stalenessand char-
+acterize theedit paththrough which it reaches
+generation. We show that staleness enters a state
+through attention to </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the edited text, affects gen-
+eration through the attention paid to that state,
+and must be repaired in causal order.
+• We propose EPCR, a training-free method that
+repairs the entry first, selects downstream win-
+dows the editreachesand generationreads, and
+replays them in causal order with a single proce-
+dure for insertion, deletion, and replacement.
+• On two public editing benchmarks, EPCR con-
+sistently outperforms position repair and pub-
+lished selective-recomputation methods and up-
+dates the cache 4.4–6.6× faster than full recom-
+putation. Ablations show that both entry repair
+and causal-order replay are necessary.
+2</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Let X= (x 1, . . . , xn) be a prompt whose KV
+cache C(X) has already been prefetched. An edit
+is represented as e= (τ, l, r, Xold, Xnew), where
+τ∈ {insert,delete,replace} removes the span
+Xold =X l:r and puts Xnew in its place. We write
+the original prompt as
+X=P◦X old ◦S,(1)
+where P is the unchanged prefix and S is the un-
+changed suffix. After the edit, the prompt becomes
+X ′ =P◦X new ◦S.(2)
+Insertions have Xold =∅ , deletions have Xnew =
+∅, and replacements have both spans nonempty.
+The repair receives C(X) , the edit e, and X ′, and
+returns a cache for X ′ from which the model gener-
+ates. Its reference is C⋆, the cache that full recom-
+putation builds onX ′.
+The old cache splits into three parts. The pre-
+fix states depend only on P and are reused un-
+changed. The states of Xold are removed and Xnew
+is encoded under the prefix. The suffix states keep
+their tokens but were computed </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>under the pre-edit
+prefix P◦X old, and they shift position whenever
+|Xnew| ̸=|Xold|. Position repair (He et al., 2025)
+rotates the shifted keys to their new positions, and
+the resulting cache C0 has the right layout, but its
+suffix states still encode the pre-edit prefix.
+Repair aims to make C0 generate like C⋆ while
+recomputing only a small part of X ′, which keeps
+most of the savings of cache reuse. Let R↑(C,I)
+recompute the intervals I from left to right on C,
+with R for a single interval. With a budget of B
+replayed tokens, edited-cache repair seeks
+min
+I:|I|≤B
+D
+(︁
+G(R↑(C0,I)), G(C⋆))︁,(3)
+where D compares outputs generated from the two
+caches. The question is which few states suffice.</blockquote></details></li><li><strong>Contribution clarity — pages 3–4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Each cached state is a function of its prefix, so an
+edit can change only the states after it. For a suffix
+3
+positioni, the residual
+∆i =C ⋆i −(C 0)i (4)
+is residual causal staleness. Generation does not
+depend on every∆ i equally. The effect of the edit
+reaches the output through three segments. The
+first is theentry, the reused span right after the
+edit, which every later state reads. The second
+is the set of states thatconsumethe edited fact
+downstream, and the third is thequestionat the
+end of the prompt, which reads them and produces
+the answer. We call the positions through which
+∆ travels from the edit to generation theedit path,
+which is shown in Fig. 1.
+Repairing this path faces two difficulties. The
+consuming states can lie far downstream, and a
+state replayed before its prefix is repaired reads
+the old fact back in. Repair must therefore choose
+where to replay and replay in </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>causal order. Propo-
+sitions 1–3 show where staleness enters a state,
+which stale states reach generation, and why the
+order matters.
+Where Staleness Enters?
+We analyze one attention head. A position j with
+query qj attends to the positions u≤j with
+weights Aj→u ∝exp(q ⊤j ku/√d), where keys
+carry their rotary position encoding, and outputs
+oj = ∑︁u Aj→uvu.
+For a suffix positionj, let o0j and o⋆j be its outputs
+in the original prefill and under full recomputation.
+In these computations, j puts attention mass βj
+on Xold and αj on Xnew, with attention-weighted
+value means ¯voldj and ¯vnewj over these spans and ¯v0j
+and¯v⋆j over the other positions up toj.
+Proposition 1(Decomposition of staleness).For
+every layer, head, and suffix positionj,
+o⋆j −o 0j =α j(︁¯vnewj −¯v⋆j )︁ −β j(︁¯voldj −¯v0j )︁
++
+(︁
+¯v⋆j −¯v0j )︁. (5)
+In the first layer, the last term depends on the edit
+only through the </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>length change |Xnew| − |Xold|
+and vanishes when the edit preserves length.
+The proof in App. A.1 splits the attention of j
+into the edited span and the remaining positions.
+Since the next-layer keys and values of j depend
+on these outputs, Eq. 5 shows how ∆j arises layer
+by layer. The first two terms are the edit entering j
+directly, in proportion to the attention j now pays
+to the new text and paid to the removed text. The
+last term is inherited from the states j reads and,
+in the first layer, reduces to the positional shift.
+Staleness thus originates where attention reaches
+the edited text and spreads through attention. After
+a deletion or replacement, every suffix state keeps
+the removed content with weight βj, and when
+the entry stays stale this residue carries the pre-
+edit answer to generation (Sec. 4.3). On MQuAKE,
+attention to the edited text concentrates on the entry
+in the </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>first layers and on the consuming records
+higher in the network, as shown in App. A.2.
+What Reaches Generation?
+A stale state matters only through the states that
+read it. In one head, let ∥∆u∥=∥k ⋆u −k u∥+∥v ⋆u −
+vu∥ measure how far the key and value cached at u
+are from those of full recomputation.
+Proposition 2(Read-weighted staleness).For a
+query q, let A⋆u and o⋆ be its attention and output
+over the fully recomputed keys and values and o its
+output over the cached ones. Then
+∥o⋆ −o∥ ≤κ∑︂
+u
+A⋆u∥∆u∥,(6)
+where κ depends on q, the spread of the values, and
+the size of the key staleness.
+The proof in App. A.1 bounds the change of the
+softmax weights and givesκexplicitly.
+Corollary 1(Edit-path score).Replaying a set T
+of positions leaves the states outside T unchanged,
+so their contribution to Eq. 6 is κ ∑︁u /∈TA⋆u∥∆u∥.
+Among all sets of B positions, this sum is smallest
+for </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>theBpositions with the largestA ⋆u∥∆u∥.
+By Proposition 1, ∥∆u∥ arises where attention
+reaches the edited text, directly or through the states
+u reads, so A⋆u∥∆u∥ is the weight of the edit path
+through u. EPCR estimates A⋆u by read, which
+ranks positions nearly as A⋆u does, as shown in
+App. A.3. The positions in T are recomputed, and
+what they retain depends on the prefix they are
+recomputed from.
+Why Order Matters?
+For cache C and position i, let Fi(C) be the state of
+irecomputed from the states ofCbefore it.
+Proposition 3(Ordered replay).Let T=I 1 ∪
+· · · ∪Ik with I1 &lt;· · ·&lt; Ik, and let ˆ︁C be the cache
+after replaying these intervals in increasing order.
+(i) Every replayed state is consistent with its final
+prefix,
+ˆ︁Ci =F i( ˆ︁C)for alli∈T,(7)
+so replaying any Ia again leaves ˆ︁C unchanged. (ii)
+Every other order recomputes some i∈T from
+4</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>EPCR turns this analysis into a repair that fol-
+lows the edit path forward. It cleans the entry,
+spends the remaining budget where the path weight
+is largest, and replays the selected states in causal
+order (Fig. 2, Alg. 1).
+Entry Repair (Prop. 1)
+Every later state reads the entry, which still encodes
+the pre-edit prefix. EPCR therefore repairs it first,
+so that everything recomputed afterwards reads a
+repaired entry. With f the first reused position after
+the edit, it replays[f, f+w)and obtains
+C1 =R(C 0,[f, f+w)).(8)
+The entry spans w=ρB tokens, a fixed share ρ
+of the replay, and the remaining tokens go to the
+downstream path.
+Reach–Read Selection (Prop. 1, 2, Cor. 1)
+Reach finds where edit enters downstream states,
+and read estimates A⋆ which ranks the path weight.
+Reach scores how closely position i shares the
+content of the edited text Xe, from the similarity of
+their input </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>embeddingsψ, normalized per token,
+reach(i) =
+[︁
+sim
+(︁
+ψ(X ′i), ¯ψ(Xe))︁]︁+,(9)
+where ¯ψ(Xe) is the normalized mean of ψ over Xe
+and sim is cosine similarity. Proposition 1 shows
+that the edit enters a state through its attention to
+the edited text. Beyond the entry, this attention
+falls on the states that share the edited content, as
+App. A.2 shows, and reach locates them without
+reading stale states.
+Read measures how strongly generation reads
+position i through the attention of the final prompt
+token n on the entry-repaired cache, averaged over
+theHheads of the lastLlayersL,
+read(i) = 1|L|H ∑︂ℓ∈L ∑︂h Aℓ,hn→i(C1).(10)
+Replaying position i recomputes the window [i−
+c, i+c] , so both signals are averaged over this
+window. Each is then scaled by its maximum, and
+their product is the score
+s(i) = reach(i)maxj reach(j) · read(i)maxj read(j) .(11)
+EPCR takes positions in decreasing s(i) </blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>and adds
+each window whose merge with the chosen win-
+dows still fits in the remainingB−wtokens.
+At a tight budget each signal alone falls short.
+Reach alone favors positions that resemble the edit
+whether or not generation reads them, and read
+alone spreads replay over positions the question
+attends to, including states the edit left unchanged.
+The product keeps a position only when both hold.
+Ordered Replay (Prop. 3)
+EPCR replays selected windowsIleft to right,
+ˆ︁C=R ↑(C1,I),(12)
+so each window reads the repaired entry and every
+5
+Algorithm 1Edit-Path Cache Repair
+Require:X, X ′, edite, cacheC(X), budgetB
+1:C 0 ←PositionRepair(C(X), X′)
+2:w←ρB;C 1 ←R(C 0,[f, f+w))
+3:X e ←X new ifX new ̸=∅, elseX old
+4:s(i)←Reach-Read(i;X e,C 1)for alli≥f
+5:I ← ∅
+6:foriin decreasings(i)do
+7:I ′ ←merge(I ∪ {[i−c, i+c]})
+8:if|I ′| ≤B−wthenI ← I′
+9:end for
+10:returnR ↑(C1,I)
+repaired window before it. One </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Data.Served from a prefetched cache, an in-
+context knowledge edit (Zheng et al., 2023) be-
+comes a cache edit, so multi-hop editing bench-
+marks test whether the repaired cache propagates
+the edit as full recomputation does. We use two
+public ones, MQuAKE (Zhong et al., 2023) (663
+single-edit cases) and RippleEdits (Cohen et al.,
+2024) (861 compositional cases), and place each
+edited fact and its consuming facts among other
+facts in a prompt of about 5.8k tokens that ends
+with the question. As in PIE (He et al., 2025),
+generation continues from the end of the edited
+prompt. The details and setup of both datasets are
+in App. B.1.
+Models and metric.We use Qwen2.5-7B-
+Instruct (Qwen et al., 2025) and Llama-3.1-8B-
+Instruct (Llama Team, 2024), and Qwen2.5-Coder-
+7B (Hui et al., 2024) on the position-controlled data
+of Sec. 4.4 and the code edits of Sec. 4.6. Since
+repair aims to make the </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>cache generate like full re-
+computation, the metric ismatch-full, the fraction
+of prompts on which the repaired cache generates
+the same output as full recomputation. App. B.2
+gives its exact definition and the decoding setup.
+Baselines.All methods start from the same
+position-repaired cache, encode the edited tokens,
+and replay in causal order.PIE(He et al., 2025)
+performs position repair only.Entryreplays the 32
+tokens after the edit, andTailthe last B tokens
+of the prompt.CacheBlend(Yao et al., 2025)
+selects the tokens whose keys and values devi-
+ate most from those of the edited prompt, and
+ProphetKV(Wang et al., 2026) those that receive
+the most attention from the question. Both replay
+windows around the selected tokens and share the
+replay budget B. App. B.3 and B.4 give the details
+of the baselines and of EPCR.</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>As shown in Tab. 1, EPCR reproduces full re-
+computation far more often than any baseline. At
+4.8% budget for main experiments, it averages .97
+on Qwen2.5-7B and .92 on Llama-3.1-8B over
+the three operations, 27 and 33 points above the
+strongest baseline. The lead is largest on replace-
+ment, where the pre-edit fact is both removed
+and contradicted. The gap widens where the edit
+changes the answer of full recomputation. On these
+prompts EPCR stays at .91–.98, while position re-
+pair falls to .18 on average. App. C.4 shows the
+same on the more recent Qwen3-8B (Yang et al.,
+2025a) and the larger Qwen2.5-14B, where EPCR
+reaches .93–.97 and leads every baseline.
+Qwen Llama
+Method Ins. Del. Rep. Ins. Del. Rep.
+All prompts
+PIE .407 .507 .348 .282 .484 .231
+Entry .404 .513 .351 .281 .505 .229
+Tail .460 .504 .370 .428 .528 .303
+CacheBlend .424 .537 .424 .554 .664 .371
+ProphetKV .569 .891 .617 </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>.371 .777 .424
+EPCR.961 .974 .964 .900 .943 .908
+Edit adopted
+PIE .158 .288 .047 .153 .387 .053
+Entry .158 .290 .047 .151 .407 .053
+Tail .214 .274 .078 .296 .446 .134
+CacheBlend .184 .330 .165 .486 .617 .232
+ProphetKV .395 .868 .452 .229 .749 .297
+EPCR.979 .981 .965 .908 .965 .910
+Table 1: Match-full on MQuAKE at a 4.8% budget.
+The upper block covers all 663 prompts per column,
+and the lower block keeps the prompts on which full
+recomputation produces the edited answer (425 / 424 /
+425 on Qwen, 490 / 491 / 491 on Llama).
+On RippleEdits, EPCR is again first on every
+operation in Tab. 2, 27 and 23 points above the
+strongest baseline on insertion and replacement,
+and App. C.6 shows that it keeps a 23-point lead
+on replacement at a 2% budget.
+Replay budget.Tab. 3 shows that a small budget
+suffices, because EPCR spends its replay on the
+edit path. On Qwen replacement it reaches .964
+with </blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>4.8% replay, above every baseline given 20%,
+6
+Method Ins. Del. Rep.
+PIE .340 .850 .367
+Entry .341 .906 .369
+Tail .455 .840 .433
+CacheBlend .475 .911 .595
+ProphetKV .652 .951 .633
+EPCR.919 .981 .859
+Table 2: Match-full on RippleEdits with Qwen2.5-7B
+at a 4.8% budget.
+Replay budget 1% 2% 4.8% 8% 20%
+CacheBlend .367 .392 .424 .471 .523
+ProphetKV .395 .486 .617 .741 .864
+EPCR.633 .870 .964 .970 .964
+Table 3: Match-full on Qwen replacement across replay
+budgets. PIE is .348 at every budget. EPCR at 8% and
+20% differs on only 4 of 663 prompts.
+and still .870 at 2%, where it leads on all six model–
+operation settings, see Tab. 16.
+Update time.The repair keeps most of the sav-
+ings of cache reuse. In Tab. 4, EPCR updates the
+cache 4.4× faster than full recomputation at 5.8k
+tokens and 6.6× faster at 31k, as fast as ProphetKV
+and faster than CacheBlend, whose deviation probe
+runs over the whole </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>EPCR 190 444 977
+speed-up over full4.4×6.3×6.6×
+Table 4: Cache-update time on one RTX A6000 GPU
+(Qwen2.5-7B, MQuAKE replacement, 4.8% budget).
+Selective methods replay all windows in one pass.
+Beyond the context length, the position of the
+edit also affects the speed-up. To test whether late
+edits erase it, we re-time EPCR with the edit at dif-
+ferent positions. On 31k-token prompts, it remains
+1.7–6.4× faster for edits at 25–90% of the prompt
+while keeping its fidelity, as shown in Tab. 5.</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Tab. 6 shows why EPCR works. Repairing only the
+entry or only the question stays within 15 points of
+PIE, the consuming states and the question together
+Edit position 25% 50% 75% 90%
+Speed-up 6.4×5.5×3.7×1.7×
+Match-full .925 .950 .925 .950
+Table 5: Speed-up of EPCR over full recomputation and
+its match-full at 31k tokens as the edit moves through the
+prompt, with 4.8% of the suffix replayed (RTX A6000,
+Qwen2.5-7B, MQuAKE replacement).
+recover most prompts, and the full path recovers the
+rest. Replaying the entry, the consuming records
+at their known positions, and the question reaches
+.86–.94 with about 2.2% replay, which shows how
+directly these three segments determine the output.
+EPCR finds them on its own, exceeds this refer-
+ence on Qwen, and covers all three on 95–100%
+of prompts, while ProphetKV covers the entry on
+58–65% and CacheBlend the consuming records
+on 33% of Qwen </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>prompts, with the full breakdown
+in App. C.1.
+Repaired Qwen
+Policy E C Q Ins. Del. Rep.
+PIE .407 .507 .348
+Entry✓.404 .513 .351
+Tail✓.460 .504 .370
+Known positions† ✓ ✓.430 .808 .623
++ question✓ ✓ ✓.861 .920 .872
+EPCR w/o entry repair✓ ✓.953 .819 .858
+EPCR✓ ✓ ✓.961 .974 .964
+Same selection, different replay order
+right to left fromC 0, entry last .744 .668 .664
+entry first, windows separately .762 .858 .780
+entry first, left to right .967 .965 .964
+Table 6: Match-full on Qwen2.5-7B at a 4.8% budget
+(Llama-3.1-8B in App. C.1). The top block marks the
+segments each policy repairs, the entry (E), the consum-
+ing states (C), and the question (Q). The bottom block
+replays the windows EPCR selects in three orders (sep-
+arate run). †Uses the annotated record positions.
+The entry carries the removed fact.Entry re-
+pair matters most after a deletion or replacement,
+because the entry still </blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>encodes the removed fact.
+Without it, EPCR loses 11–19 points on these op-
+erations in Tab. 6. Tab. 7 shows that 76–79% of
+the Qwen failures (56–65% on Llama) return the
+pre-edit answer, well above the 29% and 17% at
+which full recomputation itself does. Entry repair
+removes most of these failures. After an insertion
+the original prompt holds no removed fact, and en-
+try repair changes the result by at most one point.
+Order.The bottom of Tab. 6 keeps the selected
+windows fixed and changes only the order. Replay-
+7
+Failures (share pre-edit) Full
+w/o entry EPCR pre-edit
+Qwen
+Ins. 31 (29%) 26 (27%) 29%
+Del. 120 (76%) 17 (29%) 29%
+Rep. 94 (79%) 24 (38%) 29%
+Llama
+Ins. 60 (30%) 66 (35%) 17%
+Del. 116 (56%) 38 (50%) 17%
+Rep. 184 (65%) 61 (46%) 17%
+Table 7: Prompts on which the repair disagrees with
+full recomputation, with the share returning the pre-edit
+answer (663 prompts per row, 4.8% </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Position of the dependency.EPCR holds wher-
+ever the consuming states sit, as Tab. 8 shows. As
+the consuming records of MQuAKE move from
+65% to 92% of the prompt, it stays at .86–.99 and
+leads the strongest baseline in all 18 cells, by up
+to 50 points. On our position-controlled data, with
+a single consuming record anywhere from 50% to
+99% of the prompt, position repair and entry replay
+recover no prompt, while EPCR restores every
+prompt on Qwen2.5-Coder-7B and Qwen2.5-7B
+and leads on Llama-3.1-8B, see Tab. 9. App. B.1
+details how this data is built, and App. C.8 breaks
+the results down by position.
+Position of the consuming records
+65% 80% 92%
+Qwen
+Ins. .968 / .529 .946 / .543 .968 / .652
+Del. .991 / .869 .955 / .891 .977 / .914
+Rep. .986 / .588 .946 / .561 .959 / .701
+Llama
+Ins. .860 / .633 .910 / .480 .932 / .548
+Del. .941 / .756 .937 / .756 .950 / .819
+Rep. .891 / .394 .891 / .394 </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>or within one prompt of first
+in every column. On the code edits of Sec. 4.6,
+where position repair alone already recovers most
+completions, it matches the strongest baseline.
+LongBench (local) MQuAKE (far)
+Budget 1% 2% 4.8% 1% 2% 4.8%
+Entry .897.913.915 .345 .350 .351
+CacheBlend .909 .911 .915 .367 .392 .424
+ProphetKV .799 .888 .917 .395 .486 .617
+EPCR.921.911 .925 .633 .870 .964
+Table 10: Match-full on Qwen2.5-7B with the edited
+fact read at the edit (LongBench) or far downstream
+(MQuAKE replacement). PIE is .507 and .348.
+Longer contexts and repeated edits.Across 5.8k,
+16k, and 31k tokens, Tab. 11 shows that EPCR
+stays at .90–.97 and leads the strongest baseline in
+all 18 cells. On the multi-session conversations of
+LoCoMo (Maharana et al., 2024), 11k–21k tokens
+long with one evidence turn edited, EPCR is first
+in every setting and 6–18 points above the strongest
+baseline, see App. </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>EPCR is designed for full-attention decoders,
+where each token has a separate key–value cache
+entry. State-space models such as Mamba (Gu and
+Dao, 2024) and models with linear-attention layers
+instead maintain recurrent states that summarize
+the preceding context. Hybrid models combine
+these states with attention caches. Extending edit-
+path repair to these architectures is a promising
+direction for future work, particularly in identify-
+ing how edits propagate through recurrent states
+and developing efficient ways to update them with-
+out recomputing the entire suffix.
+Ethical Considerations
+All experiments build on public benchmarks and in-
+volve no personal data. EPCR reproduces the out-
+put of full recomputation and introduces no model
+behavior of its own.</blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The edit moves a suffix position and
+j by the same amount and moves j away from
+a prefix position by m=|X new| − |Xold|. The
+attention over Uj renormalized to Uj, and with it
+¯v⋆j , therefore depends on the edit only through m.
+For m= 0 the scores and values over Uj coincide,
+so¯v⋆j = ¯v0j .
+Proof of Proposition 2.We prove Eq. 6
+with κ= max
+(︁
+e2ε,2φ(ε)∥q∥V /√d)︁, where
+ε=∥q∥max u ∥k⋆u −k u∥/√d, φ is as in
+Lemma 2, and V= max u ∥v⋆u −o ⋆∥. The
+bound holds for staleness of any size, and κ tends
+to max(1,2∥q∥V /
+√
+d) as the staleness vanishes.
+Write s⋆u =q ⊤k⋆u/√d, su =q ⊤ku/√d, A⋆ =
+softmax(s⋆), A= softmax(s) , and δu =s u −s ⋆u,
+so that|δ u| ≤ ∥q∥ ∥k⋆u −k u∥/√d≤ε. Then
+o⋆ −o= ∑︂
+u
+Au
+(︁
+v⋆u −v u)︁ + ∑︂
+u
+(︁
+A⋆u −A u)︁v⋆u.
+By Lemma 2(i), the first sum has norm at most∑︁
+u Au∥v⋆u −v u∥ ≤e2ε ∑︁u A⋆u∥v⋆u −v u∥. Since∑︁
+u(A⋆u −A u) = 0 , the second sum equals∑︁
+u(A⋆u −A u)(v⋆u −o ⋆), and by </blockquote></details></li><li><strong>Contribution clarity — pages 12–13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Lemma 2(ii) its
+12
+norm is at most
+∥A⋆ −A∥ 1 V≤2φ(ε)V ∑︂
+u
+A⋆u|δu|
+≤ 2φ(ε)∥q∥V√
+d
+∑︂
+u
+A⋆u∥k⋆u −k u∥.
+Adding the two bounds gives Eq. 6.
+Proposition 4(Across layers).In a model with Λ
+layers, let n be the final prompt token, which gener-
+ation recomputes over the cached positions u &lt; n,
+and eℓ =∥h ⋆,ℓn −h ℓn∥ the difference of its hidden
+states after layer ℓ between full recomputation and
+generation from the repaired cache, with e0 = 0.
+Assume that N is λ-Lipschitz on the hidden states
+that occur andMLP ℓ isµ ℓ-Lipschitz. Then
+eΛ ≤
+Λ∑︂
+ℓ=1
+Cℓ
+∑︂
+h
+∑︂
+u&lt;n
+A⋆,ℓ,hn→u ∥∆ℓ,hu ∥,
+where A⋆,ℓ,hn→u is the attention of n under full recom-
+putation and the constants Cℓ, given in the proof,
+depend on the weight norms, λ, µℓ, and the quanti-
+ties of Proposition 2.
+Proof. Fix a layer ℓ and a head, and let q⋆, qbe
+the queries of n in the two computations. Then
+∥q⋆ −q∥ ≤ ∥WQ∥λeℓ−1, and the key and value </blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>T at their positions in one forward pass over the
+cache, and let each token i∈T attend at every
+layer to the cached states of the positions u &lt; i
+outside T and to the in-pass states of the positions
+u≤i in T . The pass computes exactly the states
+of replay in increasing order.
+Proof. By induction over layers. The inputs of
+the first layer are the token embeddings and agree.
+Suppose that the layer-(ℓ−1) states of all i∈T
+agree with those of increasing-order replay. At
+layer ℓ, the query, key, and value of eachi∈T are
+computed from its layer-(ℓ−1) state at the same
+position and agree. Under increasing-order replay,
+when i is recomputed, the positions u &lt; ioutside
+T hold their cached states and the positions u≤i
+in T hold the states computed in earlier intervals or
+earlier in the same interval, and the mask exposes
+exactly these states to i in the pass, with the same
+keys and values by the </blockquote></details></li><li><strong>Contribution clarity — page 15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Match-full.Edited-cache repair asks the repaired
+cache to generate what full recomputation gener-
+ates, and match-full measures exactly this. For a
+prompt s and a method m, let ys,m be the answer
+extracted from the generation of m, the first answer
+line on MQuAKE, and ys,full that of full recompu-
+tation on the same edited prompt, both with leading
+and trailing whitespace removed. The primary met-
+ric is exact agreement,
+MatchFull(s, m) =1
+[︁
+ys,m =y s,full
+]︁
+,(13)
+averaged over prompts. It is 1 for full recompu-
+tation by definition. Because the reference is the
+model&#x27;s own output on the edited prompt, match-
+full charges a method only for errors of the repair,
+not for errors the model also makes with a fully re-
+computed cache. Both generations decode greedily
+in bfloat16, in the same process and on the same
+edited prompt.
+Edit-adopted subset.Some prompts are answered
+with the </blockquote></details></li><li><strong>Contribution clarity — page 15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>pre-edit fact even by full recomputation.
+The lower blocks of Tab. 1 and Tab. 16 keep the
+prompts on which full recomputation produces the
+edited answer, where the edit changes the output
+and repair is necessary.
+Answer accuracy.Match-full is the primary met-
+ric. Tab. 15 also counts a generation as correct
+when it gives the edited answer under any name that
+MQuAKE lists for it. On all MQuAKE prompts at
+a 4.8% budget, EPCR answers .62–.73 correctly,
+close to the .64–.74 of full recomputation, and out-
+performs every baseline in every setting.
+Qwen Llama
+Method Ins. Del. Rep. Ins. Del. Rep.
+Full recomputation .641 .640 .641 .739 .741 .741
+PIE .103 .186 .030 .118 .293 .041
+Entry .103 .187 .030 .116 .309 .041
+Tail .140 .175 .050 .220 .336 .101
+CacheBlend .121 .213 .107 .363 .463 .173
+ProphetKV .258 .563 .293 .169 .564 .222
+EPCR.638 .632 .620 .680 .725 .680
+Table 15: Answer accuracy on </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +756,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>
@@ -98,7 +772,7 @@
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Provenance</p>
-            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-12-23</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-26 05:40:53</li><li>Last seen by Paper Scout: 2026-12-26 05:40:53</li></ul>
+            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-12-23</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-26 05:40:53</li><li>Last seen by Paper Scout: 2026-12-27 05:39:49</li></ul>
             <ul><li>arXiv: 2612.38268</li><li>arXiv IDs: 2612.38268</li></ul>
           </section>
           <section class="detail-panel">

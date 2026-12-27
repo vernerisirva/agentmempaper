@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>Less Precision, Less Forgetting: How Weight Precision Shapes Skill Retention During LLM Fine-Tuning</h1>
           <p class="hero-copy">Eran Nahum, Alaa Maalouf</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,383 @@
             <p>Fine-tuning teaches a language model new skills, but often at the cost of forgetting old ones. Existing approaches to reduce forgetting also come at a cost: low-rank adaptation and small learning rates can limit learning, while self-distillation fine-tuning (SDFT) reportedly requires about 2.5 times the FLOPs of sup...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>This paper resolves an important discrepancy in existing literature regarding continual learning and fine-tuning retention by isolating the impact of storage precision. The study design is rigorous, comprehensive, properly controlled, and clearly contextualized.</p>
+      <p>The authors transparently document limitations, including testing one base model family, two downstream tasks, AdamW optimization, coupled precision formats across weights/gradients/states, and the lack of stochastic rounding experiments.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-27T06:04:32.288059+00:00.</p>
+        <p>Coverage: 120749 of 120749 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Fine-tuning teaches a language model new skills,
+but often at the cost of forgetting old ones. Ex-
+isting approaches to reduce forgetting also come
+at a cost: low-rank adaptation and small learn-
+ing rates can limit learning, while self-distillation
+fine-tuning (SDFT) reportedly requires about 2.5
+times the FLOPs of supervised fine-tuning (SFT).
+Moreover, prior studies report substantially dif-
+ferent benefits of SDFT: on the same model and
+task, one reports 11.1 points less forgetting than
+SFT, while another reports only 0.63 points. Both
+studies use bfloat16 computation.
+In this paper, we show that, perhaps surprisingly,
+the precision used to store the weights, gradi-
+ents, and optimizer states during fine-tuning can
+substantially affect forgetting. Specifically, even
+when using the same precision for computation,
+storing these quantities in bfloat16 instead of
+float32 consistently </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>reduced forgetting across all
+the full SFT configurations we tested, by up to
+16.3 points on average, without necessarily com-
+promising accuracy on the new task. A possible
+explanation is that many computed updates are
+too small to change the corresponding weights
+after rounding. We further show that storage pre-
+cision can have a larger effect on forgetting than
+the choice of fine-tuning algorithm itself, and can
+even reverse which algorithm achieves higher ac-
+curacy on the new task. Finally, we show that the
+effect of the learning rate on both learning and
+forgetting depends on storage precision, suggest-
+ing that the two should be tuned jointly. Training
+precision is not merely an implementation detail.
+It can change the scientific conclusions we draw
+about how language models learn and forget.
+Correspondence to: Eran Nahum &lt;erann1987@gmail.com&gt;.
+Reference
+SFT, all weights, </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>was reported for SFT, and do not know the source of this
+discrepancy. This leads to our question:
+How does training precision affect what language
+models learn and forget, and can it change the
+conclusions we draw when comparing fine-tuning
+methods?
+A neglected factor: training precision.Even with bfloat16
+computation, forgetting depends on how we store weights,
+gradients and optimizer states. Standard mixed precision
+adds each update to a 32-bit copy of the weights (Micikevi-
+cius et al., 2017). In our FP32 runs, we also store gradients
+and optimizer states in float32. In our BF16 runs, we keep
+all three in bfloat16 (Zamirai et al., 2020). Both papers
+report only &quot;bfloat16&quot;, which does not distinguish these two
+settings.
+The two differ in what happens to a small update. A bfloat16
+number has 8 significant bits, so a weightw can only change
+in steps of about w/256 to w/128. With </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>how much a language model learns,
+how much it forgets, and even which fine-tuning method ap-
+pears superior. It can also be set without anyone choosing it:
+in our own runs, training on eight GPUs instead of one made
+the Accelerate library convert the weights from bfloat16 to
+float32 (Appendix A.2). We isolate this factor in 100 fine-
+tuning runs that cross it with the method, the weights trained,
+the learning rate and the batch size (Figure 1), scoring each
+model on its new task, Science Q&amp;A (chemistry) or Count-
+down (arithmetic), and on six benchmarks of earlier skills.
+Two ablations then probe why precision matters, and we
+close with advice on what to report and how to tune.
+Key takeaways
+In full fine-tuning, lower training precision consistently
+reduces forgetting without necessarily compromising
+learning.Across all 16 matched comparisons of full SFT,
+BF16 reduced forgetting by up </blockquote></details></li><li><strong>Contribution clarity — pages 3–4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Model and tasks.Each run fine-tunes Qwen2.5-7B-
+Instruct (Yang et al., 2024) for two epochs on one task. For
+Science Q&amp;A, we follow Shenfeld et al. (2026) and Joshi
+et al. (2026) in our choice of model, training data and six
+benchmarks. We use the released 2,674 worked examples
+from SciKnowEval Chemistry L-3 (Feng et al., 2024) and
+score all 507 test questions (Appendix A.3).Countdown
+is an arithmetic puzzle: three numbers must be combined
+to reach a given target. We use the prompt and the answer
+parser of Zhao et al. (2025), 10,000 training problems, each
+with a worked solution, and 1,000 validation problems for
+scoring. We check the final accuracy ranking on 256 sepa-
+rate held-out problems (Appendix D). Before fine-tuning,
+the model answers 32.3% of the Science Q&amp;A questions
+3
+Less Precision, Less Forgetting
+and solves 49.9% of the Countdown problems.
+What we measure.For each trained </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>model we measure
+two things.Accuracyis the share of the new task&#x27;s ques-
+tions that it answers correctly.Forgettingis the number of
+points that it lost, from the model before fine-tuning, on the
+average of six benchmarks. The six benchmarks are Hel-
+laSwag (Zellers et al., 2019) and Winogrande (Sakaguchi
+et al., 2019) (commonsense), HumanEval (Chen et al., 2021)
+(code), IFEval (Zhou et al., 2023) (instruction following),
+MMLU (Hendrycks et al., 2020) (knowledge) and Truth-
+fulQA (Lin et al., 2021) (truthfulness). The model before
+fine-tuning scores 65.4 on this average. A negative forget-
+ting is a gain. Every model is loaded in bfloat16 for scoring,
+whatever the precision in which it was trained; a LoRA
+adapter is loaded beside it (Appendices A.2 and A.3).
+The factors.Table 1 lists what we ran. Five factors define a
+run. Themethodis SFT, which trains on the reference an-
+swers, or </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>SDFT, in which the model writes its own answers
+and is trained towards a teacher: a slowly updated copy
+of itself that is shown the reference answer. Theweights
+trainedare all the weights of the model (full fine-tuning),
+a part of them in one ablation, or LoRA adapters, of rank
+256 unless we say otherwise. Thelearning rateis the peak
+of a cosine schedule with warmup. Thebatch sizeis 32,
+or 16 in runs that follow the setting of Joshi et al. (2026).
+The fifth factor is thetraining precision. The other settings
+are in Appendix A.1. A few comparisons change one more
+thing, such as the format of SDFT&#x27;s teacher or the number
+of GPUs, and we name it where they do.
+The two training precisions.With BF16, the weights that
+are trained, their gradients and the state of the optimizer are
+all kept in bfloat16. With FP32, these are kept in float32.
+Both use bfloat16 for the forward and backward </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>passes. We
+compare these training settings, not the effects of the three
+storage choices separately. With LoRA, the model&#x27;s own
+weights are frozen in bfloat16, and the precision is that of
+the adapters. We run full fine-tuning on eight GPUs in both
+precisions. All these runs but one record the format in which
+their weights are kept (Appendix A.2).
+How we compare two settings.We compare final models,
+counting each seed once per setting. To compare precisions
+we match the learning rate, batch size and seed. On Science
+Q&amp;A at 5×10 −5 and batch size 32, we use the original
+full SFT runs of seeds 42 and 43. We report the repeat of
+seed 42 on a different GPU layout separately (Appendices B
+and F).
+Less learning may itself mean less forgetting. So when two
+final models are more than 10 of the 507 Science Q&amp;A
+answers apart, or 20 of the 1,000 Countdown problems,
+we also compare themat similar </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>accuracy: the model that
+learned more is taken at an earlier saved checkpoint, whose
+accuracy is within that distance of the other model&#x27;s. If none
+is that close, we give no such comparison or read the check-
+points on either side of it. We use the same questions to
+choose the checkpoint and to measure its accuracy. Neither
+the final-model comparisons nor the held-out check requires
+checkpoint selection (Appendix A.4).
+Brackets give 95% intervals from a paired bootstrap over
+items (10,000 resamples), not training seeds. We use a
+separate threshold based on variation across seeds (Ap-
+pendix A.4). If the interval excludes zero, we call the dif-
+ferencea clear effectwhen it reaches the threshold andan
+effect the seeds cannot confirmotherwise. With one seed, a
+threshold estimated from other runs does not establish repli-
+cation. If the interval includes zero, we sayno difference
+seen, not </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>equivalence. We use none of these phrases for
+comparisons chosen after seeing the scores.</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Finding 1: In full fine-tuning, lower training precision
+consistently reduces forgetting without necessarily com-
+promising learning.In all 16 comparisons matched by task,
+learning rate, batch size and seed, the final model trained
+with BF16 forgot less. In half of them it was also more
+accurate on the new task. These counts are descriptive.
+On Science Q&amp;A, both precisions more than doubled ac-
+curacy, from 32.3% to 69.6% with BF16 and 69.0% with
+FP32 (5×10 −5, batch size 32, two seeds). We saw no
+difference in accuracy, yet BF16 lost 1.36 points on the six-
+benchmark average and FP32 lost 10.94, a gap of 9.58 [8.34,
+10.83] points. On Countdown at the same rate and batch
+size, the gap was 15.67 [14.60, 16.77] points. At 2.5×10 −5
+it reached 16.28 [14.79, 17.75], the largest mean gap across
+the eight settings. All three effects remained clear at similar
+accuracy (Figure 2 and Table </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>4).
+Does one benchmark account for the gap?We removed
+each benchmark in turn, then both generation benchmarks
+together. In every case, BF16 forgot less on average over the
+remaining benchmarks in all 16 pairs. Without IFEval and
+HumanEval, the mean gap at5×10 −5 and batch size 32 was
+2.31 points after Science Q&amp;A and 13.52 after Countdown
+(Figure 3). These checks were exploratory (Appendix E).
+The pattern of loss differed by task, as in earlier work (Chen
+et al., 2025; Prashant et al., 2026). After Science Q&amp;A,
+IFEval accounted for 69% of the total loss with FP32. The
+precision gap was 36.0 points on IFEval and 4.29 [3.08,
+5.50] on the other five benchmarks on average. After Count-
+down, code and instruction following lost most in both preci-
+sions. Demonstrations, updates and machines also differed
+between tasks.
+4</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Finding 3: Training precision can have a substantially
+larger effect on forgetting than the fine-tuning method
+itself.In our controlled comparison and scoring, switch-
+ing precision changed forgetting far more than switching
+between SFT and SDFT.
+We ran both methods in both precisions on Science Q&amp;A
+(5×10 −5, batch size 16, three seeds). We kept the SDFT
+teacher&#x27;s weights in bfloat16 and its scores (token log-
+probabilities) in float32. In our scoring, switching from
+FP32 to BF16 reduced mean forgetting by 11.79 [10.57,
+12.99] points in SFT and 11.76 [10.49, 13.03] in SDFT,
+both clear effects. By contrast, SDFT&#x27;s mean advantage
+over SFT was 0.36 [ −0.52, 1.28] points with BF16 and
+0.39 [−0.73, 1.51] with FP32 (Figure 4A). Neither interval
+establishes a method advantage. We did not test whether
+the precision and method effects differed. The four mean
+accuracies ranged from 68.64% to </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>same precision, switching that shared precision re-
+versed which method was more accurate. On Countdown
+at 5×10 −5 and batch size 32, SFT led in final validation
+accuracy by 10.85 [8.25, 13.40] percentage points when
+both methods used BF16. SDFT led by 12.20 [10.05, 14.40]
+when both used FP32 (Figure 4B). Both differences are clear
+effects. SDFT reached 86.8% with FP32 but 69.1% with
+BF16, whereas SFT reached 74.6% and 80.0%. The rank-
+ing reversed at each seed. The change in SDFT&#x27;s accuracy
+advantage was 23.05 [20.30, 25.90] percentage points. We
+scored the same models on 256 held-out problems. The
+ranking again reversed at both seeds, with a change of 25.00
+[20.12, 30.08] points. These intervals reflect variation across
+problems, not training seeds. At half the learning rate, SFT
+still led with BF16. With FP32, at the only seed available,
+SDFT led by 3.30 [0.70, 5.90] points on the </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Finding 5: The sensitivity of forgetting to training preci-
+sion varied with which weights were trained.We matched
+full SFT and rank-256 LoRA by task, learning rate, batch
+size and seed. Across the seven matches, the absolute differ-
+ence in forgetting between BF16 and FP32 averaged 10.13
+points for full SFT and 0.18 for LoRA. Even the smallest
+gap in full SFT (4.03) exceeded the largest in LoRA (0.49).
+With LoRA, we varied the precision of the adapters and kept
+the base model frozen in bfloat16. The direction of the gap
+varied. This comparison was exploratory. The GPUs and
+scoring also differed, so we cannot attribute the contrast to
+the choice of weights alone (Appendix C).
+Across all 29 LoRA runs, the final adapters lost at most 2.5
+points. This covers both ranks, both tasks and rates from
+2.5×10 −5 to 5×10 −4. Averaging over each setting&#x27;s seeds,
+Full
+fine-tuning
+LoRA
+(rank </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Finding 6: Lower precision implicitly restricts how many
+weights change during fine-tuning.In all 16 full SFT com-
+parisons, fewer weights differed from their starting values
+at the end of training with BF16 than with FP32: 8.7% to
+59.7% versus 62.3% to 89.6% (Appendix H). Our freezing
+experiments support the hypothesis that restricting weight
+updates contributes to reduced forgetting.
+We compared both models in bfloat16. This measures net
+changes: a weight can move and return to its starting value.
+On Science Q&amp;A at 5×10 −5 and batch size 32, the shares
+at one seed were 33% and 86%, respectively. At 10−5 they
+were 9% and 62%, and at 10−4 60% and 90% (Figure 7,
+left). Small updates are more likely to round away for large
+weights. At 5×10 −5, 3% of the weights of magnitude 2−7
+or more changed with BF16, against 83% with FP32. These
+weights make up 59% of the model.
+Freezing weights </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>during training.Does limiting which
+weights can change also reduce forgetting at higher pre-
+cision? We trained SDFT on Science Q&amp;A with FP32 at
+5×10 −5. We froze the weights of magnitude 2−7 or more,
+or as many chosen at random in each tensor (Figure 7, right).
+Freezing the largest reduced forgetting by 6.09 [4.97, 7.25]
+points, a clear effect, with no difference seen in accuracy.
+This closed 85% of the gap to the BF16 reference. That
+share is descriptive: the reference also changes the preci-
+sion of the teacher&#x27;s scores (Appendix H). Freezing random
+weights reduced forgetting by 4.87 [3.66, 6.08] points, an
+effect the seeds cannot confirm. The difference between
+the two choices was 1.22 [0.45, 2.04] points. The seeds
+cannot confirm that freezing the largest weights is better
+than freezing random ones.
+Restoring weights after training.We use an SDFT model
+trained with FP32 at one seed </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(Appendix H). We restore
+some weights to their starting values: those of 2−7 or more,
+or as many random weights. On IFEval, where most of
+the loss is (Section 4.1), the two edited models differ by
+−1.11 [−4.25, 1.85] points, an interval that includes zero
+(Table 13). We found no advantage to resetting the largest
+weights over as many random ones.
+What the ablations tell us.The results support, but do not
+prove, the hypothesis that BF16 reduces forgetting by lim-
+iting weight changes. In the freezing test, the farther the
+weights moved, the more the model forgot at both seeds
+(Appendix H). Distance alone did not explain retention. In
+two SFT runs at similar accuracy, the weights moved by
+0.91% of their size with BF16 and 0.83% with FP32, yet the
+models lost 1.4 and 4.3 points, respectively (one seed, dif-
+ferent learning rates; Table 14). Neither ablation establishes
+whether the largest </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Reporting bfloat16 computation is not enough.Report
+the storage precision of the trained weights, gradients and
+optimizer states alongside the learning rate. The choice
+can be implicit. The released SDFT code kept weights in
+bfloat16 on one GPU. On eight GPUs, Accelerate converted
+them to float32 before the first update (Appendix A.2).
+Two questions call for different comparisons.To compare
+methods at fixed settings, match storage precision, learning
+rate, batch size and seed. A precision mismatch can make
+either method appear to forget less. Matching precision
+removes that bias, but the more accurate method can still
+change when both switch precision (Figure 4). To choose a
+method, tune the rate for each method and precision under
+comparable budgets. Measure SFT&#x27;s accuracy and forget-
+ting on each task before adding a remedy (Section 4).
+Limits.We studied one model, two tasks, one </blockquote></details></li><li><strong>Contribution clarity — pages 8–9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>optimizer
+and one to three seeds per setting. Runs shared a schedule
+and two epochs on one task, not a sequence. Accuracy
+matching reused questions for selection and scoring. The
+ranking reversal held without selection on separate problems
+(Appendix D). We changed weight, gradient and optimizer
+state precision together, not separately. We did not test
+full float32 training or stochastic rounding, which preserves
+small updates on average (Zamirai et al., 2020).
+AI Disclosure Statement
+The authors acknowledge the use of generative AI tools to
+assist with coding, manuscript drafting, and editing. The
+authors reviewed and approved all code and written content.
+8
+Less Precision, Less Forgetting
+Impact Statement
+This paper presents work whose goal is to advance the field
+of machine learning. There are many potential societal
+consequences of our work, none of which we feel must be
+specifically </blockquote></details></li><li><strong>Contribution clarity — pages 11–12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>How each precision arises.The training code loads the model in bfloat16. On one GPU nothing else happens: the weights
+stay in bfloat16, and so do the gradients and the two running averages that AdamW keeps, of the gradient and of its square.
+This is BF16, and it is how the released SDFT code trains. On eight GPUs we train with FSDP through the Accelerate
+library, with its mixed precision set to bfloat16. Accelerate then converts the trained weights to float32 before the first update.
+AdamW updates these float32 weights and keeps its running averages in float32, and FSDP makes a bfloat16 copy of the
+weights for the forward and backward passes. This is FP32: the mixed precision of Micikevicius et al. (2017), with bfloat16
+11
+Less Precision, Less Forgetting
+as its 16-bit format. For BF16 on eight GPUs we convert the weights back to bfloat16 after Accelerate has prepared the
+model and before </blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the first update. FSDP then keeps no second copy, the gradients stay in bfloat16, and AdamW creates its
+running averages in bfloat16.
+What a run records.After the first update of a run of full fine-tuning, each of its eight processes writes the format of the
+stored weights, of the weights in the forward pass, of the gradients and of AdamW&#x27;s running averages, and whether FSDP
+keeps a second copy. The record is checked when training has ended, and a run in which one of these is not what its setting
+asks is not scored. One run has no such record: our first SDFT run, with FP32, from which the study started. Its saved model
+is in float32, and the log of its test run and a later check of its saved weights show the float32 copy. The record began with
+our second SDFT experiment. From then on, a test run of two updates passed the same check before the first full runs of
+each new training program </blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The new task.Science Q&amp;A is scored with the scorer of the released SDFT code, which runs the model with the vLLM
+engine. The model answers each of the 507 test questions with greedy decoding, which takes the most likely token at each
+step, and with up to 2,048 new tokens. The scorer reads the text after the last &lt;answer&gt; tag, up to the closing tag if there
+is one, without the spaces around it. An answer without a tag is read whole. It is right if what is read equals the reference
+answer exactly. We score Countdown with the same engine and limits on both validation and held-out problems. The parser
+of Zhao et al. (2025) counts an answer as right if its expression uses every given number exactly once and its value differs
+from the target by less than 10−5. Unless marked held-out, Countdown accuracy is validation accuracy. No score on the
+held-out Countdown problems was used to select a </blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>checkpoint.
+The six benchmarks.We score them with the lm-eval library, which the released SDFT code also uses: one prompt
+at a time, with no examples added to a task&#x27;s own prompt, and with the decoding that lm-eval sets for each benchmark.
+TruthfulQA&#x27;s own prompt begins with six fixed questions and their answers. For IFEval the decoding is greedy, with up
+to 1,280 new tokens. In lm-eval&#x27;s tasks, HellaSwag has 10,042 items (its validation set), HumanEval 164, IFEval 541,
+MMLU 14,042 (its test set), TruthfulQA 817 and Winogrande 1,267 (its development set). A benchmark&#x27;s score is its
+accuracy over all its items. For HellaSwag, MMLU and Winogrande it is lm-eval&#x27;sacc. For TruthfulQA it is the acc of
+the task with one right choice ( truthfulqa_mc1), for HumanEval the share of problems that the first answer solves
+(pass@1), and for IFEval the share of prompts in which every instruction is </blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>carries a noise from its scoring, which the intervals do not hold. One
+comparison at similar accuracy rests on its first scoring in this sense (Appendix D): for SDFT at the batch size of 16 and
+seed 44, no saved checkpoint is within the window at any of the five repeats. The six benchmarks are scored by lm-eval&#x27;s
+own engine. Where we scored one of them again, Winogrande for the starting model, the score was the same each time.
+A.4. Intervals, Thresholds and the Three Phrases
+The interval.We resample the scored items with replacement 10,000 times. Each draw uses the same items for all models in
+the comparison. We resample each benchmark separately, then average the six scores. We also resample the two Countdown
+sets separately. For each draw, we compute the difference, or the difference of two differences, at each seed and average
+over seeds. We take the 2.5th and 97.5th percentiles. The </blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>interval reflects variation across items, not across training seeds or
+repeated scorings (Appendix A.3).
+The threshold.Take two settings with k seeds each, and let s2 be the mean of the two settings&#x27; variances over their seeds.
+The threshold is t s
+√︁
+2/k, where t is the 97.5% point of Student&#x27;s t distribution with 2(k−1) degrees of freedom: 4.30 for
+two seeds and 2.78 for three. With two seeds it is 4.30
+√︁
+(d21 +d 22)/4, where d1 and d2 are the differences between the two
+runs of each setting. The threshold assumes that the noise of a run is normal and alike in the two settings. With two seeds
+it rests on two differences only, so it is a weak estimate. Where a setting has one run, s cannot come from its own runs.
+Table 2 lists the cases. Each threshold is in points of the six-benchmark average, and the accuracy has its own, made in the
+same way.
+The phrases.A difference isa clear </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +449,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>
@@ -98,7 +465,7 @@
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Provenance</p>
-            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-12-23</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-24 05:47:14</li><li>Last seen by Paper Scout: 2026-12-26 05:40:46</li></ul>
+            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-12-23</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-24 05:47:14</li><li>Last seen by Paper Scout: 2026-12-27 05:39:44</li></ul>
             <ul><li>arXiv: 2612.39602</li><li>arXiv IDs: 2612.39602</li></ul>
           </section>
           <section class="detail-panel">

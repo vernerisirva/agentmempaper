@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>How Much Teacher Signal Does Reasoning Distillation Need? From 1-Bit Feedback to Zero-CoT Logit Prefill</h1>
           <p class="hero-copy">Adriel Domingues de Souza Andrade</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,378 @@
             <p>We ask how much teacher signal reasoning distillation actually needs, from 1-bit verification feedback to discrete diagnostics to a single teacher prefill pass with zero teacher chain-of-thought (CoT). The paper states seven propositions, reports controlled modular-arithmetic and small-model experiments, documents w...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>This work demonstrates exceptionally rigorous scientific reporting: theoretical claims are supported by formal proofs, experimental setups feature strict blind protocol adherence, negative and null results are analyzed in depth, and compute trade-offs are meticulously logged.</p>
+      <p>The study openly articulates key limitations, including the reliance on a single primary tokenizer pair for VOPD, synthetic benchmark constraints, the 40-item scope of the non-regression suite, hardware interruptions during blind evaluations, and the lack of native 1-bit pretraining at scale [E93b42752c94eae34-B0072, E93b42752c94eae34-B0073].</p>
       <p>Publication: repository only. Zenodo deposit; no external journal/conference publication evidence in supplied metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-27T05:56:05.851473+00:00.</p>
+        <p>Coverage: 82648 of 82648 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Reasoning distillation normally treats the teacher&#x27;s chain of thought (CoT) as the payload, paying
+autoregressive decode cost and pulling the student toward the teacher&#x27;s surface habits. We ask how
+much teacher signal reasoning distillation actually needs, mapping the information-rate frontier from
+1-bit feedback to discrete diagnostics to a single zero-CoT teacher prefill pass under strict zero prompt
+privilege (∆privt ≡ 0). Findings, each labelled with its scope. (1) Theory: across seven propositions, a pure
+verification channel has zero conditional style-channel capacity, preserves within-level-set student priors,
+factors credit via an exact telescopic identity that cuts query complexity from exponential to linear in depth,
+and localizes causal bottlenecks where outcome-only and on-policy heuristics vanish. (2) Controlled and
+small-model evidence: on Z97 modular chains, </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>counterfactual continuation invariance distillation (CCID)
+reaches 99.7% ID / 99.5% OOD in FP32 (−75.8% teacher tokens), 97.5 ±10.2% ID under native 1.58-bit
+training (3 seeds; one seed dipped to 92.8% under ternary dead-zone quantization), and 99.1 ± 0.3%
+ID under native 1-bit Bonsai training; cross-tokenizer (SmolLM2-135M ← Qwen2.5-0.5B, with 124
+step checks graded by an exact arithmetic DAG continuation verifier and token/call counts calibrated
+on Qwen2.5-0.5B), CCID reaches 56.0% ID (95% CI [42, 70], n = 50), numerically above SeqKD
+(46.0%, [32, 60]) with overlapping 95% confidence intervals while clearly exceeding Base (12.0%),
+OPSD (4.0%), and OPCD (10.0%) ( −86.9% output tokens, stylometric AUC 0.289 vs. Base 0.445).
+(3) Boundaries: on GSM8K (Qwen2.5-0.5B ← Qwen2.5-7B), CCID hits 42.0%—showing no statistically
+significant difference from SeqKD and OPSD (43.3%, SE ≈ 4.0 at n = </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>150) at −96.8% teacher output
+tokens—whereas blind SmolLM2-360M stalls at 9.3% versus Base 10.7%, naive post-training 1-bit and
+1.58-bit quantization collapses perplexity, and a CPU MoE pilot (Qwen3-30B-A3B) yields null 4/20
+accuracy across all arms. (4) Verifiable ladder: on PySymBench (540 Python and SymPy problems;
+V_exec 130/130 audit), Base, 1-bit refinement, a 3-slot constrained oracle with FK-SMC (losing to blind
+search, 31.7% vs. 38.3%), multi-turn GRPO (null gain), and VOPD-resid all trail SeqKD on devp@1 (and
+VOPD-resid trails plain VOPD on every dev metric, even though its 45.0% devp@4 exceeds SeqKD&#x27;s
+43.3%), motivating zero-CoT logit prefill (VOPD). (5) Frozen 3-seed blind test (N = 300, Qwen2.5-1.5B
+← Qwen2.5-7B): with zero teacher CoT output tokens, VOPD achieves 26.2 ± 2.0% p@1, 41.4 ± 0.7%
+p@4, and 27.7 ±2.6% p@1→2, showing no statistically significant difference from </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>SeqKD (27.2 ±1.6%
+/ 40.6 ± 1.4% / 31.2 ± 2.5%; p@1 p = 0.585, p@4 p = 0.561) above Base (17.3% / 27.7% / 25.3%);
+SeqKD leads ID p@1→2 by 6.1 pp, and neither beats Base on OOD greedy p@1. (6) Reliability, dialect,
+and cost: VOPD preserves Base&#x27;s SC@4 calibration (ECE 0.076 vs. Base 0.078, avoiding SeqKD&#x27;s
+degradation to 0.106) while lowering E-AURC relative to both (0.119 vs. Base 0.147 and SeqKD 0.132),
+and yields 89.2% visible_gated precision at 23.8% coverage and 64.2% general non-regression versus
+SeqKD 57.5%, but induces+36.3% verbosity—a third dialect (lc_auc 0.818)—and costs 4,750 s (2.89×)
+end-to-end on 2×T4 GPUs versus SeqKD 1,643 s, including 3,018 s of rollout harvest. The results are
+bounded to one primary model pair and 180 training tasks; the robust objects are the orderings, boundaries,
+and compute trade-offs, not the absolute magnitudes.
+1</blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>in one monograph: exact modular
+arithmetic with native FP32, 1.58-bit, and 1-bit students; cross-tokenizer and GSM8K small-model pilots
+that expose capacity, quantization, and noisy-judge boundaries; and a frozen, three-seed blind evaluation on
+PySymBench , a 540-problem executable Python and SymPy benchmark graded deterministically by V_exec .
+Every rung asks the same practical question: does a leaner channel close the gap to SeqKD on blind accuracy,
+calibration, non-regression, and style separability, and at what end-to-end GPU price? Throughout, we
+avoid single-metric winners: greedy p@1 is paired with p@4 headroom, Turn-2 repair, self-consistency
+calibration, length-controlled style audits, and full rollout-inclusive wall-clock cost, while negative results
+and null separations stay in the main line alongside the gains.</blockquote></details></li><li><strong>Contribution clarity — pages 2–3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Consider a K-step reasoning problem x ∈ X with latent semantic states s⋆1:K, terminal answer a⋆(x), and
+emitted steps zt = (st,wt) ∈ S × W separating logical state st from surface style wt. Our starting constraint
+removes both visible teacher CoT and auxiliary privileged context κt from student proposals. Formalizing
+prompt privilege divergence alongside the 1-bit continuation-invariance oracle defines the zero-leakage
+channel:
+∆privt ≜ sup
+x,z&lt;t
+DKL
 
-        <ul></ul>
+pprop(· |x, κt,z&lt;t)
+
+
+ pθ0(· |x,z&lt;t) = 0, ΦT (x,z≤t) ≜ I fT (x | z≤t) =fT (x), (1)
+2
+where pθ0 is the frozen base student and fT returns only the teacher&#x27;s final answer. Setting κt = / 0enforces
+∆privt ≡ 0; by contrast, a single-step synthetic illustration (vocabulary size 16, Dirichlet perturbation) yields
+positive divergence (KL = 0.119 nats, not an empirical measurement of milestone-hinted proposals or a
+supremum), and OPSD [11] or </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>diagnose
+why a program fails, and noisy LLM judges erode Proposition 6&#x27;s signal-to-noise ratio Λt. We therefore
+evaluate verifiable on-policy distillation (VOPD), keeping∆privt ≡ 0, student provenance, and zero teacher
+CoT output while widening supervision to a single offline sparse prefill (top-16 plus tail logits [ 16]) with
+outcome-guided divergence [17], scheduled failure prefixes [13], verifiable group projection [18], and optional
+cross-fitted residualization [15] (VOPD-resid).</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We begin where the channel is easiest to isolate: a controlled modular arithmetic task whose semantic states
+and orthogonal style tokens are separable by construction, followed by a small cross-tokenizer language
+model pair. Both test the same minimal protocol (CCID): zero teacher CoT, zero prompt privilege, and a
+1-bit counterfactual continuation-invariance oracle paired with step-contrastive DPO [7] and a frozen-base
+KL anchor. Baselines are sequence-level distillation (SeqKD [3]) and hidden-CoT adaptations of OPSD [11]
+and OPCD [12].
+Controlled modular arithmetic ( Z97). The synthetic benchmark evaluates affine chain composition
+st = (atst−1 + bt) mod 97, trained at depth K = 5 (ID) and tested for length generalization at K = 7 (OOD).
+Each step emits a semantic state alongside an orthogonal style token, so a classifier can measure teacher
+imitation directly via ROC AUC against the </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>untrained student prior (0.50 is chance). Base students reach
+46.5% single-step accuracy yet only 2.7% ID chain accuracy—squarely in the cold-start regime.
+Table 1 reports five-seed full-precision results and three-seed native quantization-aware training (QAT)
+runs at group size g = 128. In full precision (770.4 KiB), SeqKD reaches 99.96% ID and 100.0% OOD but
+spends 60,000 teacher output tokens and clones the teacher style completely (AUC 1.000). Both hidden-CoT
+baselines collapse: OPSD stalls at 2.4% ID / 1.6% OOD, while OPCD falls to 1.0% ID / 1.1% OOD yet
+absorbs the teacher&#x27;s signature (AUC 1.000). CCID reaches 99.7% ID ( 99.68 ± 0.65%) and 99.5% OOD
+(99.52 ± 1.08%) across all five seeds (98.8–100.0% ID; 98.0–100.0% OOD) using 14,500 teacher output
+tokens (−75.8% vs. SeqKD), with base-indistinguishable style (AUC 0.495).
+We also test native ultra-low-bit QAT using group-wise </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>absmean quantization with straight-through-
+estimator (STE) gradients on all 18 weight matrices (196,480 quantized weights, 739 FP32 scalars). Native
+1.58-bit ternary BitNet QAT [9] compresses the student to 43.9 KiB under information-theoretic log2 3 trit
+packing (17.5×, 1.82 effective bpw overall; 44.3 KiB with 5-trits/byte packing, 53.9 KiB at 2-bit storage)
+and averages 97.5 ± 10.2% ID / 96.3 ± 15.3% OOD (3-seed t0.975,2 = 4.303 CIs) at style AUC 0.514—high
+in expectation, yet accompanied by wide uncertainty because one seed dropped substantially under dead-
+zone quantization. Native 1-bit binary Bonsai QAT ( Q1_0/g128 , a zero-free sign-and-scale codebook in
+{−1, +1} per 128-weight group) compresses further to 29.9 KiB (25.8×, 1.24 effective bpw) and achieves
+99.1 ± 0.3% ID / 99.3 ± 0.6% OOD at AUC 0.520, with overlapping 95% CIs against SeqKD (99.3 ± 1.0%
+ID, 98.3 ± 1.0% OOD) on </blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the same −75.8% token budget (we do not assert formal equivalence at three
+seeds). In both regimes, OPSD stays below 2% ID and OPCD collapses near 1% ID with AUC 1.000.
+4
+Native low-bit QAT avoids the sudden rounding cliff examined in Section 4 because STE training lets
+latent weights and group scales co-adapt with the discrete grid from initialization. The variance gap between
+ternary and binary reflects dead-zone sensitivity: ternary quantization maps [−0.5sg, +0.5sg] to zero, trapping
+roughly a third of weights (34.1% exact zeros on the weakest seed&#x27;s base checkpoint), so two of three seeds
+hit 99.8–100.0% while one seed dipped to 92.8% ID / 89.2% OOD, leaving wide 3-seed t(df = 2) intervals
+(±10.2 pp ID, ±15.3 pp OOD). Binary Q1_0/g128 carries zero dead-zone weights and clusters narrowly
+across all three seeds (99.0–99.2% ID, 99.1 ± 0.29%; 99.0–99.4% OOD, 99.3 ± 0.57%).
+Small </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>real-LLM distillation (SmolLM2-135M ← Qwen2.5-0.5B ). We next distill across distinct families
+and BPE tokenizers—black-box Qwen2.5-0.5B-Instruct into SmolLM2-135M-Instruct (LoRA [5] r =
+8, α = 16)—on 64 training, 50 ID (3-step arithmetic), and 40 OOD (4-step shifted arithmetic) items. On
+ID, CCID rises from 12.0% (base) to 56.0% (95% CI [42, 70], n = 50), numerically above SeqKD (46.0%,
+[32, 60]) with overlapping 95% confidence intervals while clearly exceeding Base (12.0%), OPSD (4.0%),
+and OPCD (10.0%). Output cost falls from 7,116 tokens (87 calls) to 933 tokens across 24 packed calls
+(−86.9% tokens, 3.6× fewer calls; cf. [4]). Explicit teacher markers remain 0.0% (vs. 100.0% for SeqKD),
+and &lt;NUM&gt; -masked stylometric AUC falls to 0.289 (vs. 1.000 for SeqKD and 0.445 for base); values below
+0.50 indicate predicted P(Teacher) below Base (0.115 vs. 0.167), reflecting divergence away </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>from teacher
+style rather than exact prior preservation.
+Two caveats bound that result. First, OOD stays low at 5.0% ([0, 12.5])—highest among all arms
+(SeqKD and base 2.5%, OPSD/OPCD 0.0%), yet 4-step generalization remains largely unsolved at 135M
+scale with 64 training examples. Second, because a 0.5B instruct model solves only 1.6% (1/64) on the
+packed whole-problem final-answer benchmark (not individual step checks), the 124 step-invariance checks
+used an exact arithmetic DAG continuation verifier rather than querying Qwen2.5-0.5B-Instruct directly,
+while teacher output cost (5.125 tokens/query) and call counts were calibrated on live packed batches from
+Qwen2.5-0.5B-Instruct . That substitution anticipates the judge-noise boundary examined next.</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Those early results show a 1-bit channel can transfer reasoning without surface imitation. Four targeted
+probes establish where it stops (Table 2).
+GSM8K at 0.5B scale and DPO length collapse. Distilling 4-bit NF4 [6] Qwen2.5-7B-Instruct (76.7%
+ceiling) into Qwen2.5-0.5B-Instruct (36.0% base) on GSM8K (160 train,test[:150] ; FP16 base student
+with FP32 LoRA r = 16, α = 32—only the 7B teacher was loaded in 4-bit NF4) exposes an immediate
+optimization trap. Sum-reduced step-contrastive DPO dropped accuracy below base to 35.3%, shortening
+mean outputs from 183.8 to 166.9 tokens—textbook length collapse from unnormalized log-probability sums
+penalizing longer rejected traces. Replacing the sum with length-normalized DPO ( .mean() ), a stronger
+KL anchor (λKL = 0.15, matching Proposition 7 notation), and higher DPO inverse temperature (β = 2.0,
+raised from 0.25, alongside learning-rate, </blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>weighting, and truncation adjustments) recovered 42.0% (174.8
+tokens, style AUC 0.454 vs. base 0.423). We read this as no statistically significant difference detected, not
+a win: both SeqKD (43.3%, AUC 0.933) and OPSD (43.3%, AUC 0.538) sit 1.3 points higher ( SE ≈ 4.0
+at n = 150), and OPCD scores 38.7% (AUC 0.499). CCID emits 1,115 teacher output tokens (−96.8% vs.
+SeqKD&#x27;s 34,932), but at a hidden cost: 337 oracle calls (20 packed answer calls plus 317 step checks) versus
+160 prompts for SeqKD and 20 for OPSD/OPCD.
+Blind SmolLM2-360M evaluation. Freezing that length-normalized recipe and evaluating blind on GSM8K
+test[150:300] (n = 150, 160 train) with SmolLM2-360M-Instruct ← 4-bit Qwen2.5-7B-Instruct
+5
+Table 1: Controlled Z97 arithmetic (FP32: 5 seeds, t0.975,4 = 2.776; native QAT at g = 128: 3 seeds,
+t0.975,2 = 4.303; mean ± unclipped symmetric 95% CI half-width) and cross-tokenizer </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>SmolLM2-135M
+← Qwen2.5-0.5B arithmetic (nid = 50, nood = 40). Compression is relative to the 770.4 KiB FP32 Z97
+student. Style AUC measures separability against the base student (1.00: cloned teacher style; ≈ 0.50:
+indistinguishable from Base; &lt; 0.50: P(Teacher) below Base, diverging away from teacher style rather than
+matching the base prior).†
+Regime Method ID (%) OOD (%) Teacher Tok. Style AUC
+Z97 FP32 Base 2.7 ± 0.8 1.4 ± 1.1 0 0.492
+(770.4 KiB, 1.0×) SeqKD 99.96 ± 0.1 100.0 ± 0.0 60,000 1.000
+OPSD 2.4 ± 0.7 1.6 ± 0.1 6,000 0.498
+OPCD 1.0 ± 0.8 1.1 ± 0.6 6,000 1.000
+CCID 99.7 ± 0.6 99.5 ± 1.1 14,500 0.495
+Z97 1.58-bit SeqKD 98.5 ± 0.8 98.5 ± 0.6 60,000 1.000
+(43.9 KiB, 17.5×) OPSD 1.9 ± 2.1 1.1 ± 1.4 6,000 0.512
+OPCD 1.3 ± 1.5 1.3 ± 0.6 6,000 1.000
+CCID 97.5 ± 10.2 96.3 ± 15.3 14,500 0.514
+Z97 1-bit Q1_0/g128 SeqKD 99.3 ± 1.0 98.3 ± 1.0 60,000 1.000
+(29.9 KiB, 25.8×) OPSD 1.9 ± 1.1 </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>1.1 ± 0.8 6,000 0.540
+OPCD 0.8 ± 1.3 0.9 ± 0.6 6,000 1.000
+CCID 99.1 ± 0.3 99.3 ± 0.6 14,500 0.520
+SmolLM2-135M Base 12.0 2.5 0 0.445
+(← Qwen2.5-0.5B ) SeqKD 46.0 2.5 7,116 1.000
+OPSD 4.0 0.0 297 0.335
+OPCD 10.0 0.0 297 0.334
+CCID 56.0 5.0 933 0.289
+†For 1.58-bit Z97, 43.9 KiB assumes information-theoretic log2 3 trit packing (44.3 KiB with 5-trits/byte packing; 53.9 KiB at 2-bit
+storage). For SmolLM2-135M , CCID&#x27;s 124 step checks used an exact arithmetic DAG continuation verifier rather than querying
+Qwen2.5-0.5B-Instruct directly (token and call counts were calibrated against live packed Qwen2.5-0.5B-Instruct batches);
+ID 95% CIs overlap between CCID ([42, 70]) and SeqKD ([32, 60]) at nid = 50.
+(73.3% ceiling) yields no separation: CCID scores 9.3% ([5.6, 15.1], 1,297 output tokens, AUC 0.548)
+versus base 10.7%, OPSD 10.0%, OPCD 10.7%, and SeqKD 13.3% ([8.8, 19.7]). Cold-start </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>starvation
+dominates: only 45 of 160 training items produced valid trajectories (22 easy, 23 bridges, 86 preference pairs)
+despite 412 step-1 and 87 step-2 queries. A 1-bit gate cannot amplify trajectories the student rarely reaches.
+All per-problem completions, oracle pools, and stylometric audits for both GSM8K runs ( test[:150]
+and blind test[150:300] ) were verified directly against the archived raw outputs. The length-normalized
+.mean() DPO reduction (implemented inside _sum_completion_logprobs despite its name), truncation
+lengths (384 /320 tokens for trajectories and DPO continuations), and all six stabilized hyperparameters
+(lr_ccid =10−4, λKL = 0.15, β = 2.0, λdpo = 0.25, and easy/bridge weights 0.5/1.5) are verified directly
+in the archived executed notebook and raw export of the blind SmolLM2-360M run; transparently, the 0.5B
+stabilized run did not record its own separate </blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>configuration block (its summary export retained initial defaults,
+corroborated by the companion blind-run notebook and non-collapsing training logs).
+Post-training quantization vs. native low-bit training. Applying the same g = 128 absmean rounding post
+hoc to pretrained FP32 SmolLM2-135M-Instruct (210/210 linear layers, 78.9% of parameters, zero FP16
+scale underflows) shrinks size from 513.1 MiB (FP32; 256.6 MiB in FP16) to 68.3 MiB (binary,7.5× vs. FP32
+/ 3.76× vs. FP16) or 75.7 MiB (ternary, 6.8× vs. FP32 / 3.39× vs. FP16), with non-quantized embeddings
+6
+Table 2: Four scaling, quantization, and oracle boundaries of the 1-bit regime. GSM8K splits evaluate
+n = 150 items; PTQ perplexity uses 16 matched arithmetic traces; the MoE pilot evaluates 20 ID / 12 OOD
+items.
+Boundary Setup Outcome / Failure Mode Cost / Footprint
+GSM8K 0.5B 0.5B ← 7B Sum DPO 35.3% (length collapse);
+stabilized </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>DPO† (λKL=0.15, β =2.0)
+42.0% vs. Base 36.0%, SeqKD/OPSD
+43.3%, OPCD 38.7% (AUC 0.454)
+FP16+FP32 LoRA (7B NF4);
+1,115 out. tok. (−96.8%); 337
+calls vs. 160
+Blind 360M 360M ← 7B 9.3% vs. Base 10.7%, SeqKD 13.3%,
+OPSD 10.0%, OPCD 10.7% (45/160
+valid trajs; cold-start)
+1,297 out. tok. (3.7%); AUC
+0.548
+PTQ cliff 135M (210 lin.) PPL 1.22 → 5.65×104 (1-bit) /
+3.62×108 (1.58-bit); +emb. 2.68×105 /
+5.96×106; cf. [1]
+68.3 / 75.7 MiB (7.5×/6.8×
+vs. FP32; 3.76×/3.39× vs.
+FP16)
+CPU MoE 360M ← 30B-A3B Live judge 81.8% agr., T 20/20 ID; all
+arms 4/20 ID, 0/12 OOD (∼18% noise,
+7 trajs)</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>live + 156 cal.; 47 calls)
+†All six stabilized hyperparameters, the .mean() DPO reduction (inside _sum_completion_logprobs ), and the 384 /320
+trajectory and DPO continuation truncations are verified directly in the archived executed notebook and raw export of the blind
+SmolLM2-360M run; the 0.5B stabilized run did not record its own separate configuration block (its summary export retained initial
+defaults, corroborated by the companion blind-run notebook and non-collapsing training logs).
+and norms stored in FP16. However, it collapses perplexity on 16 arithmetic traces from 1.22 to 5.65 × 104
+(binary) and 3.62 ×108 (ternary); quantizing embeddings too worsens binary PTQ (5.65 ×104 → 2.68 ×105)
+while leaving ternary collapsed ( 5.96 × 106, 60.8× lower than linear-only 3.62 × 108 yet still orders of
+magnitude above FP32 1.22). Zeroing 31.7% of the quantized linear weights (210 linear </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>layers) in the
+ternary dead-zone severs pathways the model never learned to bypass. This echoes our companion study of
+post-training ternary quantization [1], where two-plane ternarization collapses small-model reasoning while
+single-plane 1.6 bpw becomes unrecoverable even under LoRA distillation. Full-weight CPU STE QAT is
+likewise impractical (48.6 s/step contended, ≈ 21 s uncontended), so low-bit real-LLM students need native
+low-bit pretraining or GPU QAT.
+CPU mixture-of-experts oracle pilot. Finally, running Qwen3-30B-A3B (Q2_K , mmap , non-thinking mode;
+30.5B total / 3.3B active parameters) as a live teacher for SmolLM2-360M-Instruct (24 train, 20 ID, 12
+OOD) proves viable on CPU: 11.1 GiB llama-server inference peak VmHWM (whereas epoch-1 SeqKD
+training peaked at 15.1 GiB RSS in the training cache), 20/20 ID and 8/12 OOD teacher accuracy, and 44
+live 1-bit queries (88 live </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>output tokens) in 158 s at 81.8% ground-truth agreement (244 total output tokens
+including 156 calibrated Tier-1 estimates vs. 2,580 for SeqKD, and 47 calls vs. 24). Downstream transfer,
+however, is completely null: base, SeqKD, OPSD, and CCID all finish at 4/20 (20.0%) ID and 0/12 OOD.
+With only 7 accepted trajectories and 18 preference pairs, ∼18% judge error overwhelms the learning signal.
+Together, these boundaries isolate two bottlenecks that no tuning of a 1-bit loop solves: non-thinking
+LLM judges introduce enough noise to wash out scarce signal, and a single bit per step inflates oracle call
+counts once tasks grow past toy arithmetic. The rest of this paper removes both constraints without restoring
+teacher chain-of-thought generation—replacing LLM-only judges with deterministic executable and symbolic
+verification, and widening the channel to a single sparse, zero-CoT teacher </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>prefill pass.
+7</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Evaluating whether small models can acquire multi-step reasoning without imitating teacher CoT text requires
+an uncontaminated, executable task suite where lucky answer extraction cannot masquerade as understanding.
+We build PySymBench and a deterministic verifier, V_exec , to compare zero-CoT logit-prefill distillation
+against discrete-feedback, search, and outcome-RL baselines under a single accounting ledger.
+Benchmark and executable verifier. PySymBench contains 540 procedurally generated problems split into
+four disjoint partitions: 180 train, 60 dev, 180 blind in-distribution (ID) test, and 120 blind out-of-distribution
+(OOD) test items. Both blind splits remained sealed throughout method design and model selection. Six
+balanced families span executable code, symbolic math, and their intersection: code_algo , code_debug ,
+code_num , hybrid_pysym , sym_calc , and sym_linalg (30, </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>10, 30, and 20 problems per family across
+train, dev, blind ID, and blind OOD, respectively), with OOD items increasing composition depth. Checks
+confirm zero fingerprint collisions, 540/540 passing reference solutions, and 90/90 failing buggy starters in
+code_debug .
+Every candidate output is graded deterministically by V_exec , combining isolated Python execution
+(visible and hidden unit tests) with SymPy equivalence checking. Each rollout maps to one of nine statuses:
+pass , wrong_visible , wrong_hidden , runtime_traceback , symbolic_mismatch , parse_error ,
+cheat_detected , syntax , or timeout . Separating visible from hidden failures flags overfitting and
+hardcoding; separating parse_error from symbolic_mismatch isolates formatting drift. On a 130-case
+adversarial audit (39 positive, 91 negative) covering hardcoded cheats, sandbox escapes, memory abuse,
+timeouts, syntax and parsing </blockquote></details></li><li><strong>Contribution clarity — pages 8–9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>student-provenance
+trajectories: 109 clean passes and 351 failures (168,928 completion tokens; 82 mixed-outcome problems, 83
+with a pass, 179 with a failure). One offline fp16 teacher forward pass per sequence (chunked language-model
+head, zero decoding) extracts the exact 17-bucket sparse target pT [16]: top-16 token log-probabilities plus
+an fp32 residual tail log pT (tail) =logmax
+
+10−12,1 − ∑16k=1 pT (k). After unloading the teacher, a matching
+frozen fp16 base-student pass extracts reference logits pref over the same 17 buckets.
+For each trajectory (yi,Vi) with Vi ∈ {0,1}, let Di = meant clip(log pT (yi,t) − log pref(yi,t), −5,5) be its
+8
+length-normalized implicit reward. Following [ 18], we weight each problem group x by its verifiable
+correlation slope cx = clip
+
+cov(V,D)/(var(D) +10−6), 0,2, falling back to 0.5 on zero-variance groups
+and suppressing negatively correlated </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(&quot;wrong-teacher&quot;) groups to 0. Across the 180 training problems, cx
+averages 0.92 (median 0.50): 64 positive-correlation groups (50 clipped to 2.0), 98 zero-variance fallbacks,
+and 18 suppressed to zero.
+We pair outcome-guided divergence routing [17]—forward KL on verified passes, reverse KL on failures—
+with a linear failing-trace prefix schedule [ 13] (Le ∈ {256,512,1024} tokens over epochs e = 1,2,3), the
+verifiable projection term, and a clamped Schulman k3 anchor toward pref. Writing qθ for the 17-bucket
+student distribution, δb = clip(log pT (b) −log pref(b), −5,5), and ut = clip(log pref(yi,t) −log πθ (yi,t), −5,5),
+the per-trajectory loss is
+L (θ ) =I[Vi=1]D17KL(pT ∥qθ ) +I[Vi=0]D17KL,[:Le](qθ ∥ pT ) − λ cx Et
+&quot;
+17
+∑
+b=1
+qθ (b) δb
+#
++ β Et
+
+eut −ut −1, (2)
+averaged over active completion tokens (up toLe on failures). We set λ = 0.25 and β = 0.02 and optimize
+with AdamW </blockquote></details></li><li><strong>Contribution clarity — pages 10–11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>All design choices were frozen before unsealing theN = 300 PySymBench blind suite—n = 180 in-distribution
+(ID; 30 per family) and n = 120 out-of-distribution (OOD; 20 per family, with deeper composition). We
+run three independent training and evaluation seeds (20261221, 20261222, 20261223) sharing one frozen
+Base student ( Qwen2.5-1.5B-Instruct , trained with 4-bit NF4 QLoRA and evaluated in fp16), one
+10
+Table 4: Frozen three-seed blind results on PySymBench (mean ± SD over seeds 20261221–20261223; Base
+and Teacher deterministic). Accuracies and T2 rescue rates are percentages; bold marks the highest student
+point estimate per split/metric.
+Split Model Teach. tok p@1 p@4 p@1 →2 T1 tok T2 rescue
+Combined Teacher (7B) — 54.7 — — 426.2 —
+(N = 300) Base 0 17.3 27.7 25.3 383.5 9.7
+SeqKD 69,357 27.2±1.6 40.6±1.4 31.2±2.5 404.0±4.2 5.5 ±1.7
+VOPD 0 26.2 ±2.0 41.4±0.7 27.7±2.6 522.7 ±5.1 2.0 </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>±1.2
+ID Teacher (7B) — 62.2 — — 393.4 —
+(n = 180) Base 0 20.6 35.0 30.6 356.8 12.6
+SeqKD 69,357 36.1±1.5 48.5±2.9 41.3±2.0 368.9±6.5 8.1 ±1.4
+VOPD 0 33.7 ±1.2 50.7±1.8 35.2±1.6 487.0 ±11.8 2.2 ±1.7
+OOD Teacher (7B) — 43.3 — — 475.3 —
+(n = 120) Base 0 12.5 16.7 17.5 423.6 5.7
+SeqKD 69,357 13.9 ±2.6 28.6±1.0 16.1±4.2 456.8 ±8.0 2.6 ±2.3
+VOPD 0 15.0±3.6 27.5±1.7 16.4 ±4.1 576.1 ±11.1 1.7 ±0.6
+Qwen2.5-7B-Instruct Teacher (fp16 across 2×T4), one SeqKD [3] pool (110/180 passing fp16 teacher
+CoTs; 69,357 teacher output tokens), and one VOPD [18] student-provenance pool (460 trajectories from
+1,608 Blind-12 rollouts on the 180 training items; 0 teacher output tokens, 265,826 prefill tokens). Zero
+Turn-2 or oracle leaks occurred.1
+To avoid pseudo-replication across seeds, we average each problem&#x27;s binary outcome over the three seeds
+and test at the problem level (N = 300, n = 180, n = 120) via </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>paired t-tests, Wilcoxon signed-rank tests, and
+10,000-sample paired bootstrap 95% CIs, alongside per-seed exact McNemar p-values. Deterministic Base
+and Teacher references are single-valued; trained arms report mean ± SD.
+Table 4 yields four verdicts—two positive, two negative. First, both methods strongly beat Base on
+combined single-turn accuracy: on p@1, VOPD gains +8.9 pp (CI [+4.0, +13.9], t = +3.58, p = 4.0 ×10−4,
+Wilcoxon p = 0.0061, McNemar p ≤ 0.029) and SeqKD +9.9 pp ([+5.2, +14.7], p = 7.1 × 10−5, Wilcoxon
+p = 0.0014, McNemar p ≤ 0.0022); on p@4, they gain +13.8 pp (p = 4.6 × 10−7 Wilcoxon) and +12.9 pp
+(p = 6.8 × 10−6). Even so, combined greedy p@1 closes only 23.8% (VOPD) and 26.5% (SeqKD) of the
+Base–Teacher gap. Second, we detect no statistically significant difference between VOPD and full-CoT
+SeqKD despite zero teacher output tokens (0 vs. 69,357): combined VOPD minus </blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>separable from Teacher.
+Metric / Cost component Base SeqKD VOPD
+Calibration and abstention
+SC@4 ECE/Brier (↓) 0.078/ 0.122 0.106±0.009/0.150±0.005 0.076±0.006/0.136±0.011
+SC@4 AURC/E-AURC (↓) 0.671/0.147 0.507/0.132 ±0.005 0.507/ 0.119±0.011
+SC@4 τ = 0.7 Acc @ Cov 84.6% @ 4.3% 71.5 ±4.4% @ 17.8% 75.2 ±3.6% @ 15.4%
+visible_gated Prec @ Cov (n = 200) 97.1% @ 17.0% 85.4 ±0.5% @ 26.3% 89.2 ±6.6% @ 23.8%
+visible_gated hidden leak (↓) 2.9% 14.6 ±0.5% 10.8 ±6.6%
+General non-regression (n= 40; Teacher 7B: 80.0%)
+Overall accuracy (%) 55.0 57.5 ±4.3 64.2±5.2
+arith /cs /instr /logic 70/40/50/60 100/57/30/43 87/77/30/63
+Style separability and mean completion length
+Full AUC / lc_auc (↑) 0.824 / 0.670 0.751 / 0.691 0.880 / 0.818
+T1 / T2 length (tok) 383.5 / 433.8 404.0 / 350.8 522.7 / 522.1
+End-to-end 2×T4 ledger (fp16 compute / teacher, per seed)
+Teacher output tokens 0 69,357 0
+Blind-12 harvest </blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>1,643 s (1.05×) before harvesting. Adding the sequential
+3,018 s Blind-12 rollout harvest (63.5% of full runtime) raises per-seed cost to 4,750 s (2.89×). Sharing one
+harvest and prefill cache across three seeds still favors SeqKD (7,454 s vs. 2,358 s, 3.16×; actual executed
+total 7,854 s, 3.33×; unamortized sum 14,251 s, 6.04× vs. amortized 3-seed SeqKD 2,358 s, and 2.89× vs.
+unamortized SeqKD 4,929 s), because per-seed training alone exceeds SeqKD by 1,001 s. ForS seeds sharing
+one harvest (3,018 s) and mean prefill cache (373 s), the total GPU ratio (3,392 + 1,359S)/(1,286 + 357S)
+increases from 2.89× (S = 1) to 3.17× (S = 3; 7,467 s vs. 2,358 s, or 3.16× / 7,454 s using Table 6&#x27;s single
+360 s cache shared by seeds 2–3) and approaches 3.80× as S → ∞, because per-seed sparse-KL QLoRA
+training (1,359 s) is itself 3.80× slower than SeqKD training (357 s). The 1.05× ratio (1,732 s vs. </blockquote></details></li><li><strong>Contribution clarity — page 15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Our main benchmark uses one same-tokenizer pair (Qwen2.5-1.5B-Instruct ← Qwen2.5-7B-Instruct );
+cross-tokenizer prefill remains unimplemented, leaving discrete verification as our only cross-tokenizer path.
+PySymBench is synthetic and modest (180 train, 300 blind test, 3 seeds; dev ablations and GSM8K/MoE pilots
+are single-seed or small-n), and non-regression uses a 40-item probe—leaving broad transfer unmeasured,
+though both distilled models drop 20 pp on instruction (50% → 30%) without replay. We also lack native
+low-bit pretraining at 1.5B+ scale: naive PTQ collapsesSmolLM2-135M perplexity (1.22 → 5.65 ×104 binary,
+3.62 × 108 ternary), and our 1.5B runs adapt NF4 QLoRA [6] rather than deployed 1-bit weights [9, 1]. Two
+operational caveats apply. First, seed 20261221 hit a dual-GPU thread-lock crash and resumed only after
+patching the model-loading code (threading.Lock around </blockquote></details></li><li><strong>Contribution clarity — pages 15–16</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>load_merged_student_fp16 and checkpoint-
+directory restoration), with training and evaluation hyperparameters unchanged; consequently, the seed-1
+15
+blind splits were evaluated across two executions (Base and Teacher in run 1; SeqKD and VOPD in run 2)
+rather than the planned single pass, yielding complete 180 ID and 120 OOD rows, and seeds 20261222 and
+20261223 each ran in a single clean pass with sequential loading, re-evaluating the same held-out blind
+sets already opened in seed 1. Second, SymPy symbolic_mismatch emitted identical Turn-2 ref= probes
+across arms (0–2 rescues per split, zero effect onp@1/p@4), and residual cheat_detected flags—including
+isolated math.* rejections—hit 0.21% overall (5/2,400 greedy outputs: 1 Teacher, 0 Base, 1 SeqKD, and 3
+VOPD across three seeds, or 0.1–0.3% per trained arm). As in [1], the durable findings are the orderings and
+mechanisms, not the </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +444,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>
@@ -98,7 +460,7 @@
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Provenance</p>
-            <ul><li>Metadata sources: openalex</li><li>Latest revision / source update: 2026-12-25</li><li>Publication date source: openalex</li><li>Publication date precision: day</li><li>Publication date confidence: medium</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-26 05:42:42</li><li>Last seen by Paper Scout: 2026-12-26 05:42:42</li></ul>
+            <ul><li>Metadata sources: openalex</li><li>Latest revision / source update: 2026-12-25</li><li>Publication date source: openalex</li><li>Publication date precision: day</li><li>Publication date confidence: medium</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-26 05:42:42</li><li>Last seen by Paper Scout: 2026-12-27 05:41:11</li></ul>
             <ul><li>DOI: 10.5281/zenodo.25570037</li><li>OpenAlex: W7254191509</li><li>OpenAlex IDs: W7254191509</li></ul>
           </section>
           <section class="detail-panel">

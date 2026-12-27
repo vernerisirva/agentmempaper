@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>Learning Agentic Vision-Language Game Agents from Trajectory-Derived Supervision</h1>
           <p class="hero-copy">Jiahao Wu, Zhengcheng Wang, Xianliang Wang, Wei Qiu, Wentao Zhou, Zhe Ni, Hanlin Yang, Liwen Zhu, Weiming Liu, Shuai Li, Haobo Fu</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,287 @@
             <p>Vision-language game agents are typically trained to predict the next action from gameplay demonstrations in a supervised fine-tuning (SFT) manner. While effective for learning short-horizon behavior, this training view underuses the process structure already present in trajectories, including how plans persist acro...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The manuscript presents a scoped and well-executed contribution to agentic decision-making in vision-language models with adequate ablations, cross-architecture generalization, and clear empirical controls.</p>
+      <p>The authors explicitly disclose dependence on symbolic state solvers and hand-designed rules for automated trajectory segmentation, and note lack of evaluation on human demonstrations, complex modern open-ended 3D games, or corrective feedback mechanisms.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-27T05:56:25.098932+00:00.</p>
+        <p>Coverage: 79173 of 79173 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Vision-language game agents are typically trained to predict the next action from
+gameplay demonstrations in a supervised fine-tuning (SFT) manner. While effec-
+tive for learning short-horizon behavior, this training view underuses the process
+structure already present in trajectories, including how plans persist across multiple
+steps, how actions are carried out under a plan, and how execution outcomes signal
+when a new plan is needed. Gameplay trajectories contain richer supervision than
+action labels alone. When organized into plan-conditioned segments, they naturally
+specify how an agent should form a plan, act under that plan over time, and track
+whether execution is still aligned with it. In this paper, we propose a trajectory-
+to-process supervision framework for learning plan-act-verify vision-language
+game agents from gameplay trajectories. Unlike conventional </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>gameplay tra-
+jectories into plan-conditioned segments. Each segment links a local plan to the actions executed
+under it and execution-status labels indicating whether to continue or replan. Joint supervision
+trains a single vision-language policy to generate plans, execute them across multiple steps, and
+predict when they should be replaced. Our contribution is to make these relationships explicitly
+trainable from trajectories, extending supervision beyond isolated action labels or per-step reasoning
+prefixes. Experiments on Tetris, Sokoban, and MiniGrid show improved task performance over direct
+action prediction, step-wise plan-as-CoT, and open-loop plan-chunk baselines, together with stronger
+alignment between generated plans and realized behavior.</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>In this section, we introduce our trajectory-to-process supervision framework for training agentic
+vision-language game agents from gameplay trajectories. The central idea is to preserve the temporal
+structure of gameplay trajectories by representing them as plan-conditioned segments, and to use
+these segments to construct process-level supervision for planning, acting, and verification. During
+online evaluation, the trained agent maintains an active plan, generates actions conditioned on both
+the plan and the current observation, and predicts the execution status to decide whether the plan
+should continue or be replaced. Figure 1 illustrates the overall pipeline.</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We first convert each gameplay trajectory into a sequence of local segments and assign supervision
+labels to each segment. Each segment is associated with a segment-level plan, and each step within
+the segment is paired with a verification label that describes the execution status of the active plan.
+The segmentation is based on environment-specific task structure: a segment boundary is placed
+when the current local objective has been completed or when the trajectory naturally transitions to a
+new objective. These segments serve as the basic units for constructing planning, action-generation,
+and verification supervision. Consider a gameplay trajectory
+τ= (o 1, a1, o2, a2, . . . , oT , aT , oT+1 ),(1)
+where ot ∈ Ois a visual observation and at ∈ Ais the action taken at time step t. Instead of treating
+τ as a collection of independent observation-action pairs, we organize it into an </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(supervision targets)
+Supervision tuples for each step 𝑗 ∈ {𝑖, … , 𝑛}
+Environment
+Figure 1: Overview of the proposed trajectory-to-process supervision framework.Left:trajectories
+are segmented into plan-conditioned segments, where the terminal state of a segment defines a
+segment-level plan that is assigned to all steps in the segment.Right:during online evaluation, the
+agent acts under an active plan and uses the predicted verification state to decide whether to continue
+or replan.
+Within each segment, every step is paired with a verification state that describes the execution status
+of the active plan. We write the step-wise execution under planp k as
+Ek ={(o t, at, vt)}ekt=bk ,(3)
+where vt ∈ V={in-progress,succeeded,failed,incompatible} . The four states
+form a compact, control-oriented representation of execution progress. in-progress indicates
+that, after the proposed action, the </blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>step,
+sj+1 is the predicted next-state description after executing the action, and vj is the predicted status of
+the active plan.
+4
+Preprint
+Algorithm 1Plan-act-verify Online Decision Loop
+Require:initial observationo 1, trained plannerPlan, trained actor-verifierAct
+1:t←1
+2:o plan ←o 1
+3:p←Plan(o plan)
+4:whilethe episode has not terminateddo
+5:[s t, at, st+1, vt]←Act(o plan, p, ot)
+6:ifv t =incompatiblethen
+7:o plan ←o t
+8:p←Plan(o plan)
+9:continue
+10:end if
+11:Executea t and receive the next observationo t+1
+12:ifv t ∈ {succeeded,failed}then
+13:o plan ←o t+1
+14:p←Plan(o plan)
+15:end if
+16:t←t+ 1
+17:end while
+Algorithm 1 summarizes how the predicted execution status controls plan persistence and replanning
+during online interaction.</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We next describe how segmented trajectories are converted into basic supervised training samples
+for planner learning and actor-verifier learning. Let G denote the set of segments extracted from
+gameplay trajectories, and let Gopt ⊂ Gdenote the subset of optimal-plan segments. Each segment
+provides supervision for planning, plan-conditioned action generation, and verification.
+For an optimal-plan segment γ∈ Gopt spanning action steps i through n, we derive its plan label pγ
+from the terminal observationo n+1 and construct planner supervision:
+oj →p γ, j∈[i, n].(6)
+Assigning the same plan label to multiple observations within a segment exposes the planner to
+different intermediate states that remain consistent with the same local objective.
+For action and verification, any segment γ∈ Gspanning action steps i through n provides step-wise
+supervision:
+(oi, pγ, oj)→(s j, aj, sj+1, vj), </blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The basic samples above cover plan generation, normal execution, and successful segment termination.
+However, successful trajectories alone provide limited supervision for how actions should change
+under different plans, how failed execution should be recognized, and how stale plans should be
+handled. We further construct augmented training samples.
+Alternative-plan supervision.To make action generation depend explicitly on the active plan, we
+construct alternative-plan samples. For a step j in an optimal segment, we replace the original plan
+5
+Preprint
+pγ with an alternative feasible plan˜pγj and derive the corresponding execution tuple:
+(oi,˜pγj , oj)→(s j,˜aγj ,˜sγj+1,˜vγj ),(8)
+where ˜vγj =in-progress . These samples expose the model to cases where the visual observation
+is unchanged but the active plan differs, requiring the action to change accordingly.
+Alternative-action </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>supervision.To provide supervision for failed execution, we construct samples
+by replacing the original action with an alternative action¯aj under the same plan:
+(oi, pγ, oj)→(s j,¯aj,¯sj+1,¯vj).(9)
+We assign ¯vj =failed when the alternative action makes the current plan no longer achievable as
+intended, or drives the trajectory into an unrecoverable state without replanning. If the alternative
+action is still recoverable under the active plan, we assign ¯vj =in-progress . These samples
+provide explicit supervision for the execution-status label failed, which is not available from
+successful segments alone.
+Incompatible-plan supervision.To provide supervision for stale or mismatched plans, we pair a
+current observation with a plan inherited from a previous segment:
+(oq, pγ− , oi)→(s i, ai, si+1, vinci ),(10)
+where vinci =incompatible . Here, γ− denotes an earlier segment, pγ− is its </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>associated plan, and
+oq is the planning observation from which that stale plan was generated. These samples represent
+cases in which the active plan no longer matches the current observation. They provide supervision
+for recognizing that execution should not continue under the outdated plan and that replanning should
+be triggered from the current state.</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The constructed data define two learning problems: planning in Eq. 4, and plan-conditioned action
+generation with verification in Eq. 5. We train a single vision-language model to handle both problems
+using different prompts and a shared parameterization.
+Training proceeds in two stages. In the first stage, the model is trained only on planner samples:
+Lplan =−
+∑︂
+(o,p)∈Dplan
+logP θ(p|o).(11)
+This stage initializes the model for segment-level plan generation.
+In the second stage, planner samples are retained while action-verification samples are introduced.
+Let Dav denote the union of standard action-verification samples and augmented process-supervision
+samples. Following prior work on selective loss masking for structured supervision (Han et al., 2026;
+Altinisik et al., 2026), we use a token-level mask for action-verification data. For an input-output pair
+(x, y)∈ Dav, the objective </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>is:
+Lav =−
+∑︂
+(x,y)∈Dav
+∑︂
+ℓ
+Mℓ(y) logP θ(yℓ |x, y&lt;ℓ),(12)
+where Mℓ(y) is a token-level loss mask. The mask prevents non-target actions in augmented samples
+from directly supervising the policy action output. For standard execution samples and alternative-
+plan samples, all output tokens are supervised. For alternative-action samples and incompatible-plan
+samples, the loss on action tokens is masked, while the losses on state descriptions and verification
+states remain active. This allows the model to learn failure and incompatibility signals from augmented
+data without treating the constructed or mismatched actions as desired policy actions.</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We use Qwen3-VL-8B (Bai et al., 2025) as the primary backbone family, initialized from the public
+Qwen3-VL-8B-Instruct checkpoint. Unless otherwise stated, all compared methods use the same
+training trajectories, train/test split, backbone, and inference setting. Full details on data statistics,
+training hyperparameters, inference settings, and prompt templates are provided in Appendix A.
+We compare against three representative training paradigms for vision-language game agents.Direct
+Actionpredicts the next action directly from the current visual input, following the standard direct
+action-prediction paradigm used in models such as OpenVLA (Kim et al., 2025), VPT (Baker et al.,
+2022), and STEVE-1 (Lifshitz et al., 2023).Plan-as-CoTgenerates an intermediate plan before
+each action step and replans at every step, representing reasoning-before-action formulations such
+as CoT-VLA (Zhao et </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We first evaluate game performance across the three environments. For task performance, Tetris is
+reported by the average number of cleared lines over 100 episodes, while Sokoban and MiniGrid
+are reported by success rate over 50 and 100 test maps, respectively. Table 1 reports the results on
+Qwen3-VL-8B, including both task performance and plan following. Our method achieves the best
+task performance on all three environments, reaching 62.42 cleared lines in Tetris, 86% success
+on Sokoban, and 98% success on MiniGrid. Compared with Direct Action, the gains indicate that
+trajectory-derived process supervision provides useful information beyond local action imitation.
+Compared with Plan-as-CoT and Plan-Chunk, the results suggest that plans are more effective when
+their execution and verification are explicitly supervised over time.
+The comparison with Plan-Chunk further highlights the </blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To better understand how different formulations use plans during execution, we evaluate plan
+following under environment-specific criteria. For our method and Plan-Chunk, a plan is intended to
+7
+Preprint
+Table 1: Game performance and plan following on Qwen3-VL-8B. For game performance, Tetris
+reports average cleared lines, while Sokoban and MiniGrid report success rate (%). Plan following is
+reported as accuracy (%). Higher is better for all metrics. Direct Action has no explicit plan and is
+therefore not evaluated for plan following.
+Method Game Performance Plan Following
+Tetris Sokoban MiniGrid Tetris Sokoban MiniGrid
+Direct Action 17.81 64 76 – – –
+Plan-as-CoT 47.98 54 80 96.76 63.66 30.62
+Plan-Chunk 16.19 20 91 92.16 29.67 45.45
+Ours62.42 86 98 99.45 98.37 100.00
+Table 2: Confusion matrix of execution-status prediction for our method on Tetris.
+Pred.\GT In-progress Succeeded Failed </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We further evaluate whether the learned verification states can support plan transitions. Table 2 reports
+the confusion matrix of execution-status prediction on Tetris. The dominant states, in-progress
+and succeeded, are predicted almost perfectly, indicating that the model can identify when the
+current plan should continue and when it has been completed. The rarer transition-related states,
+failed and incompatible, are also recognized with high recall, although a small number
+of failed cases are confused with incompatible. Overall, these results show that the learned
+verification signal can support closed-loop decisions about continuing, terminating, or replacing the
+active plan.</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To test whether the proposed training formulation is specific to one model family, we further evaluate
+InternVL3-8B and Gemma3-12B. As shown in Table 3, our method consistently improves over Direct
+Action on both backbones across all three environments. These results suggest that the benefit of
+trajectory-to-process supervision transfers across different vision-language backbones.</blockquote></details></li><li><strong>Contribution clarity — pages 8–9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 4 reports ablation results on Qwen3-VL-8B. Removing selective loss masking causes clear
+performance drops, especially on Sokoban and MiniGrid. This indicates that augmented samples
+are useful only when their non-target actions are prevented from directly entering the policy target.
+Removing suboptimal-plan and alternative-plan supervision weakens the training signal that ties
+action selection to the active plan, making it harder for the model to distinguish how execution should
+vary under different plans. Removing alternative-action and incompatible-plan supervision weakens
+the model&#x27;s ability to recognize failed execution and stale plans, both of which are important for
+triggering replanning.
+8
+Preprint
+Table 3: Generalization across vision-language backbones. Tetris is reported as average cleared lines,
+while Sokoban and MiniGrid are reported as success rate (%). Higher is </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>better.
+Backbone Method Tetris Sokoban MiniGrid
+InternVL3-8B Direct Action 17.04 50 85Ours47.26 80 100
+Gemma3-12B Direct Action 3.94 54 48Ours6.17 86 99
+Table 4: Ablation studies on Qwen3-VL-8B. Tetris is reported as average cleared lines, while Sokoban
+and MiniGrid are reported as success rate (%). Higher is better. SP: suboptimal-plan supervision; AP:
+alternative-plan supervision; AA: alternative-action supervision; IP: incompatible-plan supervision.
+Method Tetris Sokoban MiniGrid
+Ours62.42 86 98
+w/o selective masking 55.58 32 53
+w/o SP &amp; AP supervision 52.90 48 96
+w/o AA &amp; IP supervision 53.44 56 97
+Table 5: Inference-time replanning interventions on Tetris using the same trained checkpoint. The
+fixed-period strategy replans every 5 environment steps. Performance is measured by average cleared
+lines.
+Replanning strategy Cleared lines
+Learned verifier-controlled replanning </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>62.42
+Replan at every step 55.56
+Replan every 5 steps (fixed period) 5.13
+To isolate the inference-time contribution of the predicted status, we keep the trained checkpoint fixed
+and compare three replanning strategies on Tetris: the learned verifier-controlled policy, replanning at
+every environment step, and fixed-period replanning every 5 environment steps. In the two alternative
+strategies, replanning is scheduled by the prescribed interval rather than by the predicted verification
+state. Table 5 reports the results. Using the learned status to control plan transitions obtains 62.42
+cleared lines, compared with 55.56 when replanning at every step and 5.13 when replanning every 5
+steps. This intervention evaluates the operational value of using the predicted status to control plan
+persistence.</blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Annotation-noise tolerance.To examine sensitivity to imperfect process annotations, we replace
+10%, 30%, and 50% of the Tetris training data with samples containing random plans/actions. As
+shown in Table 6, the resulting scores are 66.61, 65.95, and 54.66 cleared lines, compared with 62.42
+using the original data. Under the tested corruption procedure, the scores remain comparable at
+10–30% corruption and decrease at 50%. These results support tolerance to the annotation noise.
+Segmentation sensitivity.We also evaluate alternative trajectory segmentations on MiniGrid. In
+addition to the original task-structured segmentation, we train variants using fixed-length and random
+segmentation. Both variants achieve 100% success, compared with 98% for the original segmentation
+(Table 7). These results indicate that the formulation does not depend on one exact hand-designed
+boundary rule in the </blockquote></details></li><li><strong>Contribution clarity — pages 9–10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We introduced a trajectory-to-process supervision framework that jointly trains planning, plan-
+conditioned action generation, and execution-status prediction within a single vision-language policy.
+9
+Preprint
+Table 6: Sensitivity to synthetic training-data corruption on Tetris.
+Corruption rate 0% 10% 30% 50%
+Cleared lines 62.42 66.61 65.95 54.66
+Table 7: Sensitivity to trajectory segmentation on MiniGrid.
+Segmentation Success rate (%)
+Original task-structured 98
+Fixed-length 100
+Random 100
+Experiments on Tetris, Sokoban, and MiniGrid show improved task performance and plan following
+over direct action prediction, plan-as-CoT, and plan-chunk baselines. Ablations further support the
+roles of plan-conditioned supervision, verification-controlled replanning, and selective loss masking
+in learning closed-loop gameplay.
+Limitations and Future Work.Our current data construction relies on </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>environment-specific
+solvers, symbolic states, and hand-designed rules. Although the framework can accommodate other
+sources of process annotations, obtaining reliable labels without these resources remains a challenge.
+We have not established generalization to human gameplay demonstrations, modern open-ended
+games, or real-world visual-agent tasks. Richer reasoning-based plans and explicit reflection also
+remain unevaluated. Future work will explore weaker annotation sources and mechanisms that
+generate corrective feedback to revise deficient plans or actions.</blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We collect trajectories separately for Tetris, Sokoban, and MiniGrid. In all environments, trajectories
+are generated by environment-specific solvers and are used to construct planner samples, action-
+verification samples, and augmented supervision. We use disjoint random seeds for training and
+evaluation so that the generated game instances do not overlap. Each trajectory contains both visual
+observations and symbolic game states. Symbolic states are used only for automatic data construction
+and label generation, including segment boundaries, plan labels, state descriptions, alternative-plan
+action labels, and verification labels. During model training and evaluation, the policy receives visual
+observations and textual prompts as inputs.
+These environment-specific resources provide a low-cost offline annotation route rather than an archi-
+tectural requirement of the plan-act-verify </blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>correct if the agent reaches the planned relative
+destination with the planned orientation and executes the intended task action.
+Training samples and matched-data control.The original Tetris baselines use 100,000 image-
+action samples obtained from 1,774 trajectories. Our method uses 100,000 planner samples and
+40,392 actor-verifier samples. Although augmentation can produce additional actor-verifier examples,
+40,392 is the number actually used in the reported training run.
+To examine whether the improvement can be explained by sample count or planner multi-task training
+alone, we construct a matched multi-task baseline. It retains the same 100,000 planner samples and
+replaces the 40,392 actor-verifier samples with 40,392 ordinary image-action samples. Table 9 reports
+the resulting performance.
+1https://github.com/lmgame-org/GamingAgent
+14</blockquote></details></li><li><strong>Contribution clarity — page 15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>17.81
+Planner + ordinary action 100,000 40,392 24.28
+Ours 100,000 40,392 62.42
+The matched multi-task baseline improves over the original Direct Action baseline but remains below
+our method. Thus, matching the numbers of planner and execution examples does not remove the
+performance gap, supporting the value of plan-conditioned execution and verification supervision
+beyond planner multi-task training alone.</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +353,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>
@@ -98,7 +369,7 @@
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Provenance</p>
-            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-12-23</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-26 05:40:57</li><li>Last seen by Paper Scout: 2026-12-26 05:40:57</li></ul>
+            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-12-23</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-26 05:40:57</li><li>Last seen by Paper Scout: 2026-12-27 05:39:51</li></ul>
             <ul><li>arXiv: 2612.38157</li><li>arXiv IDs: 2612.38157</li></ul>
           </section>
           <section class="detail-panel">

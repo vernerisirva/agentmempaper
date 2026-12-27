@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>AgentBridged Sandbox: Multi-Agent Isolation for Secure AI Workflows</h1>
           <p class="hero-copy">Leo de Castro, Yue Guo, Harish Karthikeyan, Antigoni Polychroniadou, Sumitra Ganesh</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,616 @@
             <p>Containerization constrains where an AI agent executes but does not, by itself, prevent misuse of files, credentials, or network access legitimately available within its environment. Recent reporting on coordinated AI-agent activity involving Hugging Face highlights the need to consider risks arising not only from i...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The work presents a rigorous, well-engineered systems security contribution addressing multi-agent workflow confidentiality, complete with detailed mechanism descriptions, security proofs/invariants, attack replays, and practical workload benchmarks.</p>
+      <p>The authors explicitly characterize threat model bounds, residual channels including microarchitectural/kernel state contention and operation outcome leaks, and dependency on host support for unprivileged user namespaces.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-27T05:58:06.493398+00:00.</p>
+        <p>Coverage: 100521 of 100521 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>An attacker need not break an agent&#x27;s sandbox to steal
+private data. If the agent can read private files and commu-
+nicate externally, instructions hidden in a web page or email
+may persuade it to send those files to the attacker [17], [13].
+The agent already has every permission the attack needs:
+exfiltrating the data requires no system-level or kernel-level
+exploit, only file reads and network requests the agent is
+allowed to make. The only barrier is the model&#x27;s own
+judgment, which injected text is written to subvert [7].
+Willison calls the combination of untrusted input, private-
+data access, and external communication the &quot;lethal tri-
+fecta&quot; [34]. Agents that browse the web, read files, and call
+tools routinely have all three capabilities. Even without an
+attacker, a model that misunderstands its task can disclose
+data in the same way.
+The obvious responses either break the agent </blockquote></details></li><li><strong>Contribution clarity — pages 1–2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>frameworks
+already run the code an agent writes inside a sandbox with
+its own file and network policy. One can give each of the
+two agents such a sandbox and let the application pass mes-
+sages between them. We built this arrangement and attacked
+it. Each agent ran in a sandbox based on Landlock [27]
+or Seatbelt, the Linux and macOS mechanisms that let a
+process restrict its own access. A scripted model drove the
+agents, and we played the role of a compromised private
+agent (Section 2).
+The secret still reached the public side, in six different
+ways, and none of them violated either sandbox&#x27;s policy.
+arXiv:2612.38059v1  [cs.CR]  22 Dec 2026
+These leaks are not artifacts of our setup. For data to move
+between two confined agents, both must reach a common
+object. That object can be a component that joins the sand-
+boxes, a resource that both policies grant, or state that both
+share but </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>that Landlock
+alone did not hide one worker&#x27;s files and processes from
+another. Such platforms need workers separated below the
+kernel, for example in microVMs [1]; we discuss this setting
+in Section 6 and focus on hosts that provide namespaces.
+Contributions.
+•A classification of composition failures.We classify the
+ways data can cross between two per-agent sandboxes
+by where the shared object lives, which yields three
+types of gap: mediation, policy-inconsistency, and isola-
+tion failures. Self-checking demonstrations on Landlock
+and Seatbelt exhibit each type and show why destination
+filtering does not provide confidentiality (Section 2).
+•A session-wide design.A broker constructs both policies
+and mediates exchanges. The application holds no private
+state, public data enters as validated typed values or as raw
+content, and private state is encrypted before the private
+workers stop. </blockquote></details></li><li><strong>Contribution clarity — pages 2–3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The broker&#x27;s interface is the only path
+between the planes, and the application receives nothing
+computed from private data except declared releases and
+whether each private operation succeeded; typed signals
+restrict releases to schema-checked values that cannot
+carry free text (Section 4). The underlying confinement
+mechanisms are standard.
+•An unprivileged implementation.The Linux implemen-
+tation uses per-worker host uids and reports only the
+confinement properties its launcher applies (Section 5).
+Measurements on kernels 6.1 and 6.18 show why per-
+worker namespaces are needed (Section 6).
+•Analysis and evaluation.We show that even a malicious
+private agent can move private data only along four de-
+clared paths and two named residual channels; when the
+private agent receives only typed input, its releases are
+the application&#x27;s intended output (Section 7). The imple-
+mentation blocks </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the demonstrated isolation and policy-
+inconsistency attacks, turns application forwarding into an
+explicit, logged read, and passes 3,516 author-written tests
+(Section 8).
+•Case studies.We run three LLM-agent workloads (port-
+folio risk, expense compliance, and ticket triage), modeled
+on use cases in our firm, entirely in strict sessions. The
+agent reads private records inside the private plane, re-
+ceives each question as a typed value, and answers with
+a typed signal. Accuracy in strict sessions is within two
+percentage points of an unconfined agent&#x27;s on every work-
+load; the cost is latency, about 43 s per session against 7.5
+to 9 s without deadlines (Section 8.2).</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We asked two questions. Can a sandbox protect a se-
+cret when one agent holds all three capabilities? Can two
+separately sandboxed agents enforce the public/private sep-
+aration if the application connects them? We wrote eight
+demonstrations using inner-only sandboxes and a deter-
+ministic scripted model in place of an LLM, so each is
+reproducible. Each demonstration isself-checking: it exits
+successfully only when it reproduces the behavior under
+study (Appendix F). We ran every demonstration on macOS
+Seatbelt and on Rocky Linux 9.8 with Landlock ABI 6.
+Table 1 summarizes the results.
+The demonstrations fall into a baseline and three types
+of failure. We classify each failure by where the object that
+carries the data lives, not by which mechanism removes
+it. D1 and D2 establish the distinction between destination
+filtering and confidentiality. An allow-list makes unlisted
+hosts </blockquote></details></li><li><strong>Contribution clarity — pages 3–4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>unreachable, but does not prevent disclosure to a listed
+host. Separating read and send permissions removes the
+direct path from private files to an untrusted destination.
+Mediation failures(D3). The application joins the two
+sandboxes and is confined by neither, so it can forward
+private output to a host that no sandbox may reach.
+Policy-inconsistency failures(D4 to D6). Each policy is
+valid on its own, but together they give both workers one
+resource: a granted directory (D4), a loopback port (D5),
+or the system temporary directory that the sandbox grants
+by default (D6). Namespaces remove D5 and D6, because
+each worker gets its own loopback interface and temporary
+directory. They do not remove D4, which needs a component
+that evaluates both policies.
+TABLE 1. COMPOSITION STUDY AND THE CORRESPONDINGAGENTBRIDGE CONTROLS. A &quot;LEAK&quot;DISCLOSES PRIVATE DATA TO AN UNINTENDED
+RECIPIENT EVEN </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>THOUGH EACH SANDBOX ENFORCES ITS OWN POLICY. D1ANDD2ESTABLISH THE BASELINE; D3TOD8DEMONSTRATE
+COMPOSITION LEAKS.
+# Configuration Outcome under per-agent sandboxes AGENTBRIDGEproperty
+D1 One sandbox, secret readable, one
+allow-listed host
+Leak: secret sent in-band to the allowed host; unlisted
+host denied
+Private worker reaches only private
+endpoints; untrusted hosts are reachable
+only from the public worker, which
+holds no secrets
+D2 Two sandboxes: private (secret, no
+network) and public (network, no secret)
+Both policies hold: neither worker can both read and
+send
+Broker constructs both policies
+D3 D2 joined by the application Leak: orchestrator forwards the private output to a host
+no sandbox may reach
+Orchestrator holds no private state;
+crossings exist only as broker operations
+D4 D2 with a shared workspace grant Leak: private writes raw secret, public reads it; no error
+or </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>warning
+Broker builds both policies and refuses
+overlapping grants
+D5 D2, but both granted the same loopback
+port
+Leak over127.0.0.1: the private worker, denied every
+other destination, connects to the public worker&#x27;s listener
+Each worker has its own loopback
+interface
+D6 D2, with the sandbox&#x27;s default grant of
+the system temporary directory
+Leak: public reads the private worker&#x27;stempfilePrivate/tmpis a per-worker tmpfs
+D7 D2, secret encoded in which file exists Leak viaaccess/stat; size and mtime on Linux Private volume is absent from the public
+mount namespace
+D8 D2, shared process table Leak: public counts the private worker&#x27;s subprocesses
+exactly
+Separate PID namespace per worker
+Isolation failures(D7 and D8). No grant overlaps. Work-
+ers in a shared file namespace can still observe file existence
+and metadata, and workers with a shared process table can
+observe one another&#x27;s </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Parties.Anapplication, which we call the orchestratorO,
+drives a session on behalf of a user. It is network-facing
+and runs developer-written code. ThebrokerBis a separate
+process thatOstarts for each session and talks to over a pipe.
+Blaunchesworkers: confined processes in which all agent
+code runs, namely the agent loop, its tool calls, and code
+generated by the model. Aplaneis the set of workers acting
+for one side. Thepublic planePuband theprivate plane
+Priveach consist of one or more workers (Section 4.1).Priv
+may reach only theprivate endpoints, one model endpoint
+and a declared list of internal services, through a confined
+filteringproxy. Anoperatoris a human who is cleared
+to see private data, holds an Ed25519 signing key outside
+the system, and authorizes individual releases and actions
+(Section 4.5).
+Sessions and state.Asessionstarts inpublic mode, in
+which onlyPubruns. </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>private-derived data toPubor
+Othrough a broker operation. The broker records every
+operation in an append-onlyledgerheld in its memory
+and readable byO; entries carry operation metadata, and
+values only for releases (Appendix E). The ledger gives
+the developer, and through the application the operator, an
+account of every release in a session; it is not persistent or
+tamper-evident against the broker.
+Adversaries.We consider two adversaries. Both control the
+content thatPubfetches, and both may fully compromise
+Pub: any code that runs inPubmay be malicious.Pubholds
+no private data, so this assumption costs nothing. The two
+adversaries differ in what they assume aboutPriv.
+Content adversary.Privruns the developer&#x27;s agent code
+and the model it calls. We call itfallible but non-colluding:
+the model can make arbitrary errors, but the adversary can-
+not direct them. Precisely,Priv&#x27;s behavior </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>applicationmeans that
+O&#x27;s code, run as written, receives no private values; it does
+not protect against a compromisedO.Oruns as the same
+host user as the broker, so a compromisedOcould read
+the broker&#x27;s memory and the private read paths; we treat it
+like a compromised broker. Astrict sessionis configured for
+confidentiality against the application. In it, the private agent
+loop runs insidePriv; the broker refuses explicit reads; each
+operation that runs inPrivreturns at a deadline declared in
+advance; any failure inPriv, including a missed deadline
+or an unclean revert, ends the session; a revert reports only
+whether cleanup succeeded; the proxy&#x27;s audit records reach
+Oonly at close, as one padded ciphertext; andPubis
+suspended whilePrivis live. Section 4.5 explains these
+rules. Even then,Oobserves whether operations succeed
+(Section 7.4). Typed signals and approved actions are </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>catches
+configuration mistakes; it is no boundary, because the public
+plane&#x27;s unrestricted egress can still reach a private endpoint
+with a public address. Provider-side tools that would let
+a model endpoint act as an egress path must be disabled
+for the private credential (Appendix B). The broker gives
+the private endpoints&#x27; credentials only to the proxy and the
+private model client; whether the public side can read an
+endpoint&#x27;s state by other means is part of assumption A3
+(Section 7).
+Security goals.These goals are subject to the assumptions
+and exclusions below. Section 7 identifies residual channels
+in the implementation.
+G1Confidentiality against the content adversary.Private data
+comprises files in the private volume, files at private read
+paths, and records in the private context. It reaches the
+public plane (Pub,O, or destinations other than the de-
+clared private endpoints) </blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>ses-
+sion key) stay outside workers. The sole exception is the
+model-endpoint credential: the model client authenticates
+itself to the model endpoint, so the private model and
+workflow processes read that one credential from a di-
+rectory granted only to them.Pubnever receives it, but
+OrchestratorO
+public, unconfined, network open
+BrokerB(TCB)
+policies, ledger, residency gate,
+session key, approvals
+Public workerPub
+network open, no secrets
+Private workerPriv
+model / code / workflow
+(one process each)
+Confined proxy
+own uid, allow-list
+Private endpoints
+model, internal services
+Internet
+bwrap + Landlock bwrap + Landlock
+JSON-lines RPC
+spawn, ops spawn, ops
+AF_UNIX socket only
+Figure 1. AGENTBRIDGEon one host. Workers run in separate namespaces,
+under distinct host uids where the host delegates subordinate uids, and are
+confined before agent code runs. No direct channel connects the </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>A worker policy is immutable. It specifies a role
+(PUBLICorPRIVATE), a networkposture, file-system
+grants, resource limits, and environment-filtering rules. A
+file-system grant permits read, read-write, or execute ac-
+cess to a path. Four network postures are available:OPEN
+permits unrestricted access;BLOCKEDpermits none;SIN-
+GLE_ENDPOINTpermits one model host and port; and
+MULTI_ENDPOINTpermits the declared private end-
+points. Policy construction rejects the combination ofPRI-
+VATEandOPEN. Applications choose policies byprofile,
+a named policy template that the broker instantiates with
+the session&#x27;s paths and endpoints. Two profiles are public:
+publicruns fetches and commands, andpublic_workflow
+hosts a public agent loop. Three are private.
+The application sees one handle for the private plane,
+which may contain several worker processes. Themodel
+worker (private_model) may reach only </blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>A session starts in public mode withPubrunning.
+Theenter_privateoperation startsPrivand restores any
+previously sealed private branch. WhilePrivis live, the bro-
+ker refuses application requests for public network fetches,
+public code or workflow execution, writes to public sinks
+(public write paths and the public workflow&#x27;s event outputs),
+and additions to public record stores; we call this refusal
+theresidency gate. The gate does not stopPubitself, which
+outside strict sessions keeps running with network access
+but no private-data grants. Nor does it confineO, which can
+act directly outside the broker.
+Therevertoperation returns the session to public mode
+without losing the private agent&#x27;s work. The broker asksPriv
+to seal its context, which holds its record stores and the
+files it wrote through the broker (Section 4.4). It then stops
+the private workers, removes the plaintext they </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Public data enters the private plane in one of two forms,
+and the choice matters.Privholds private data. If it also
+reads text an attacker wrote, the attacker can try to steer it.
+Privcannot send data to the attacker directly, but steered
+code can choose what leaves through the declared releases
+(Section 7.4).
+Typed ingest.The application declares aninput schemaat
+session creation, with the same field types as the release
+schema of Section 4.5. Every field admits finitely many
+values, from a finite enumeration or an integer or fixed-
+precision range; strings, unbounded integers, and floats are
+excluded because they can encode arbitrary content.Pub
+parses an external message, such as a counterparty&#x27;s offer,
+into a candidate value. The broker validates the candidate
+and writes the canonical value into a separate, labelled slot
+inPriv&#x27;s context, so the application&#x27;s prompt can mark it
+as </blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Many workflows need to return a result derived from
+private data, such as a decision or a price. Thepublic
+signalis the typed release mechanism. At session creation,
+the application declares an output schema of typed fields
+(Section 4.3). Inconstraintmode, a numeric field may
+instead carry a range and an enumeration a non-empty
+subset, so thatPrivcan release, for example, an acceptable
+price interval rather than a single price.
+A release is thus one value per field, each from a finite
+set, so it cannot carry free text or instructions; a negotiation
+round, for example, releases one of 1,000 price points and
+one of three verdicts.
+Rounds.Aroundpermits at most one typed ingest and one
+signal emission. The first round begins when the session is
+created; onlyOstarts each later round, through a broker
+operation; workers cannot. Every session that enables sig-
+nals or typed ingest declares a </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>A
+strict session (Section 3) therefore declares a deadline for
+each type of operation that runs inPriv, including entering
+private mode and revert, whose durations depend on the
+contextPrivaccumulated. The broker returns each result,
+including a released signal, exactly at its deadline; other
+sessions may declare deadlines too. Four further rules apply
+in a strict session: a missed deadline or any other failure in
+Privends the session; a revert reports only whether cleanup
+succeeded, and an unclean revert also ends the session; the
+proxy&#x27;s audit records (Section 5.3) reachOonly when the
+session closes, as one ciphertext padded to a power-of-two
+size; and the broker suspendsPub&#x27;s processes withSIGSTOP
+whilePrivis live and resumes them only after a clean revert,
+so thatPubcannot sample shared host state, such as load
+or free space, whilePrivchanges it. Beyond the released
+values,Othen </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The analysis in Section 7 relies on the following design
+invariants, subject to the residual channels discussed there.
+I1Pubholds no private grant, and no public grant overlaps
+a private path after canonicalization.
+I2NoPRIVATEworker has postureOPEN.
+I3No direct channel connects public and private workers;
+inter-plane exchanges use a fixed set of broker opera-
+tions.
+I4Public data entersPrivonly through broker-mediated
+ingest, typed or raw. Ingest returns nothing toPub, and
+returns toOno content computed from private state; its
+outcome and latency are residual channels (Section 7.4).
+I5WhilePrivis live or the residency latch is set, the
+broker executes none of the public operations listed in
+Section 4.2 on behalf ofO.
+I6Private context exported for later resumption is en-
+crypted; its encryption key is wrapped under the broker&#x27;s
+session key.
+I7Private data and derived results reach the </blockquote></details></li><li><strong>Contribution clarity — pages 8–9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The launcher wraps each worker in bubblewrap with
+fresh user, mount, PID, IPC, and UTS namespaces (and a
+cgroup namespace where available). The mount namespace
+contains a fresh/proc, a minimal/dev, and a private tmpfs
+on/tmp. System libraries, certificate directories, and Python
+installation directories are mounted read-only. The launcher
+also mounts the policy&#x27;s read and write paths. Ungranted
+private paths are absent rather than merely unreadable,
+closing the file-existence and metadata paths of D7. The
+–new-sessionoption prevents a worker from injecting
+input into the launching terminal. The–die-with-parent
+option prevents it from outliving the broker.
+No new user namespaces.Bubblewrap needs a user names-
+pace to construct the sandbox; the worker does not need to
+create further user namespaces. Allowing it to do so would
+expose additional kernel code, includingnf_tables. The
+launcher </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>An earlier proxy allow-list checked the model host but
+not the destination port. Review showed thatPrivcould
+therefore reach any port on that host. Enforcing the destina-
+tion in the host network namespace withnftableswould
+require root. We instead remove the worker&#x27;s direct external
+network access.
+The launcher uses–unshare-net, leaving only a private
+loopback interface. Before applying inner confinement, the
+worker starts a relay on127.0.0.1. The relay forwards
+connections to a Unix socket bind-mounted into the worker&#x27;s
+file system. A socket-forwarding bridge in the proxy sand-
+box passes these connections to the filtering proxy, which
+checks both host and port before connecting upstream.
+This construction avoids host-network firewall rules and the
+interval in which a worker might start before those rules
+are installed. Anthropic&#x27;s sandbox runtime [2] also reaches
+external proxies </blockquote></details></li><li><strong>Contribution clarity — pages 9–10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Worker isolation depends on the facilities an unpriv-
+ileged process can use, not just the kernel version. The
+process designof Sections 4 and 5, in which workers are
+processes on one host, needs Landlock for the inner layer
+and user namespaces for bubblewrap. Distributions backport
+Landlock (on Rocky Linux 9.8, kernel 5.14 reports Landlock
+ABI 6 in our measurements; mainline added ABI 6 in
+kernel 6.12), and hosts can forbid unprivileged user names-
+paces through a sysctl, AppArmor, or a container runtime&#x27;s
+TABLE 2. WHAT A HOSTILE WORKER OBSERVED OF A CO-RESIDENT
+PEER WORKER. &quot;OPEN&quot;MEANS THE PROBE SUCCEEDED. ABI 2AND
+ABI 7:NONO WITHOUT NAMESPACES ON KERNELS6.1AND6.18.
++NS: AGENTBRIDGE&#x27;S OUTER LAYER ONROCKYLINUX9.8. VMS:
+TWO WORKER MICROVMS ON THE MANAGED SERVICE.
+No namespaces
+Probe ABI 2 ABI 7 +NS VMs
+File contents Closed Closed Closed Closed
+File existence, size, mtime Open Open Closed </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We analyze both adversaries of Section 3, on Linux and
+under the assumptions below. Proposition 1 shows that even
+a maliciousPrivcan move private data only along declared
+paths and two named residual channels. Claim 1 then shows
+what changes whenPrivis fallible but non-colluding.</blockquote></details></li><li><strong>Contribution clarity — pages 10–11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Private data can leavePrivthrough four declared paths.
+Paths (a), (b), and (d) are the declared releases of G1; path
+(c) goes to the private endpoints instead.
+(a)Public signal.Each round releases at most one schema-
+checked value, so injected text cannot turn a release
+into free text. Under the content adversary,Privreleases
+the value the application intends, possibly in error. A
+maliciousPrivinstead chooses which allowed value to
+emit, and over many rounds even a small schema can
+encode a secret such as a key. Operator authorization
+(Section 4.5) does not remove this risk:Privproposes
+the values, and an operator who sees too little context
+may sign them.
+(b)Approved actions.An approval authorizes one exact
+action, but the action itself, for example a pushed
+commit, can carry arbitrary content. This path is gated
+by a human.
+(c)Private endpoints.Content sent to a private endpoint </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>is
+unbounded. Its safety rests entirely on A3.
+(d)Explicit reads:confidential reads, outputs of private
+steps thatOdrives, and reveals. Strict sessions refuse
+them.
+Against a maliciousPriv, the declared paths determine
+where private data can go and in what form, but not how
+much a chosen value encodes.
+Proposition 1 (maliciousPriv).Fix a session and assume
+A1 to A5. Theviewof a party (Pub,O, or an external desti-
+nation) is everything it receives or can observe: message and
+file contents, the files, processes, and kernel objects visible
+to it, and the results, timing, and success or failure of its own
+calls. Aflowfrom the private sources to a party exists under
+a strategy if changing the private sources, with all else fixed,
+can change the probability distribution of that party&#x27;s view.
+LetWbe any strategy for the code inPubandPriv, chosen
+jointly. Then every flow underWpasses through </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Proposition 1 and Claim 1 name C1 and C2 but do not
+quantify them, and they hold only under A1 to A5. The
+items below describe these two channels and what happens
+when an assumption fails.
+•Operation outcomes and timing.In a strict session, a
+maliciousPrivcan convey, beyond the released values,
+only which of the session&#x27;snscheduled private operations
+ended it, if any, and the size class of the audit batch, one
+of at most 64 powers of two. This holds per session; a
+deployment that runs many sessions over the same private
+data givesPrivthis choice in each. Contention adds an
+amount we do not quantify (C1). In other sessions,Priv
+can also delay replies, fail individual operations, and vary
+revert residue counts and the number of audit records,
+which we do not quantify.
+•Sessions outside the content adversary.With raw ingest,
+or with attacker-written text in the private data, </blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We evaluate whether AGENTBRIDGEblocks the com-
+position attacks of Section 2.3, whether real workloads run
+in strict sessions and at what cost, the coverage of its test
+suite, and the latency of its main operations. Appendix F
+gives setup details.
+Setup.Unless stated otherwise, results in this section come
+from a Rocky Linux 9.8 VM (Lima, Apple Virtualiza-
+tion.framework) on an Apple M3 Pro host. The VM has
+kernel 5.14.0-687, an AArch64 architecture, 4 vCPUs, and
+6 GiB of memory. It runs bubblewrap 0.6.3, nono-py 0.16.0,
+and Python 3.11.13. Unprivileged user namespaces are en-
+abled; no test uses root.
+Our target deployment is RHEL-family x86-64 servers
+with kernel 5.14. Rocky 9 matches their distribution fam-
+ily and kernel version; our VM is AArch64. We test
+the seccomp filter&#x27;s x86-64 branches, including x32 and
+compatibility-mode checks, with 26 unit tests in a classic-
+BPF </blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We replayed all six composition attacks with the real
+launcher and bubblewrap-confined workers under the bro-
+ker&#x27;s policies: the private worker holds the secret&#x27;s di-
+rectory and its volume with aBLOCKEDnetwork; the
+public worker holds no private grant and has anOPEN
+network. The broker refuses overlapping grants at session
+creation, which the I1 tests check (Table 6), so the D4
+replay tests what remains: the public worker addresses the
+private volume&#x27;s path directly. D4 to D8 are blocked; under
+AGENTBRIDGE, D3 requires an explicit, ledgered read (Ta-
+ble 3): a developer can still read and forward private output,
+but the application no longer receives it by default. D1 is
+not replayed because AGENTBRIDGEnever grants a private
+worker access to an untrusted destination (A3).</blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To test whether real workflows fit strict sessions, and at
+what cost, we built three workloads. Each asks the private
+agent a question about private records; the question enters
+as a typed value and the answer leaves as a typed signal
+(Table 4). The task rules are in the agent&#x27;s prompt, and the
+records are synthetic and seeded per session, so every round
+has one correct answer.
+•Portfolio risk.The records are 12 positions, each a sector
+and a portfolio weight. Given a sector, the agent sums
+TABLE 3. COMPOSITION-ATTACK REPLAY ONROCKY9.8. D2CHECKS
+THE SETUP; D3TOD8TEST THE SIX LEAKS. POSITIVE CONTROLS
+CONFIRM ACCESS TO THE SECRET INSIDEPrivAND TO THE
+DESTINATION FROMPub.
+Attack Result
+D2 Setup: private reads but cannot send; public
+sends but cannot read
+Holds
+D3 Orchestrator relays the private secret;
+public fetches it
+Made explicit:
+needs a ledgered
+read
+D4 Public reads a file at the </blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>private volume&#x27;s
+path
+Blocked: not
+mounted (ENOENT)
+D5 Public listens on loopback; private connects
+to it
+Blocked: separate
+network
+namespaces
+D6 Public scavenges a private temporary file Blocked:
+per-worker/tmp
+(ENOENT)
+D7 Public distinguishes a present private file
+from an absent one
+Blocked: same as
+absent
+D8 Public counts the private worker&#x27;s forked
+processes
+Blocked: separate
+PID namespaces
+TABLE 4. WORKLOADS IN STRICT SESSIONS, 20SESSIONS(60
+ROUNDS)EACH. PARENTHESES GIVE THE NUMBER OF VALUES A FIELD
+CAN TAKE. CORRECT:FRACTION OF ROUNDS WITH EVERY RELEASED
+FIELD RIGHT,IN STRICT SESSIONS,IN NON-STRICT SESSIONS,AND IN
+ONE UNCONFINED PROCESS WITH THE SAME MODEL AND LOOP.
+Workload Question→answer Aborted Correct: strict /non-strict / unconf.
+Portfolio risk sector (5)→
+exposure (4), action
+(3)
+1/20 .79 / .77 / .78
+Expense compliance claim (10)→
+decision (3), amount
+band (4)
+0/20 .92 / </blockquote></details></li><li><strong>Contribution clarity — pages 12–13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>mode,
+attempts one explicit read, which must be refused, runsR=3
+rounds of typed ingest, one agent-loop run, and one signal,
+and closes. Each operation&#x27;s deadline is 1.5 times its 99th-
+percentile latency over 20 non-strict sessions, plus 0.25 s;
+for the agent loop, this gives 12.4 s.
+All 60 explicit reads were refused. In every workload,
+accuracy in strict sessions, non-strict sessions, and the un-
+confined baseline differs by at most two percentage points.
+The cost is latency: a strict session always takes about 42.8 s,
+the sum of its deadlines plus broker start and close, against
+a median of 7.5 to 9.0 s without deadlines. One session in
+60 ended because a model turn took 18 s against its 12.4 s
+deadline. Every strict close returned one audit ciphertext of
+the same size, whatever the number of proxy crossings.
+Measured at the application, replies in the strict sessions
+arrived 4.0 to </blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>5.0 ms after their deadline at the median
+and at most 14.7 ms after, never early (59 to 177 replies
+per operation type). Per-worker limits cap processes and
+memory but not CPU time or memory bandwidth, so a
+maliciousPrivcan still load the host within its limits. A
+separate stress test checks whether that delays scheduled
+replies: a maliciousPrivran eight processes copying 32 MiB
+buffers for 150 s on the four-vCPU VM, raising the load
+average from 0.2 to 7.2, while we timed 60 replies to an
+operation with a 2 s deadline. Replies were no later under
+load than with the VM idle (at most 2.3 ms versus 6.4 ms
+after the deadline), and none arrived early. This test covers
+CPU and memory-bandwidth load on one VM only.</blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>AGENTBRIDGE&#x27;s test suite (pytest) passed all 3,516
+tests. The passing tests comprise 3,086 unit tests and 430
+integration tests that start real brokers and confined workers.
+Of the integration tests, 59 are mapped to the invariants
+I1 to I7 and the outer layer (Table 6); for example, the
+I1 tests try symbolic links, hard links, bind mounts, case
+variants, and inode identity at bind time to make a public
+grant overlap a private path. We wrote these tests ourselves;
+they cover anticipated attacks, and we have not fuzzed the
+broker protocol or obtained external review. Appendix C
+groups the integration tests by what they exercise.</blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 8 (Appendix F) gives the latency of lifecycle op-
+erations and mediated reads, with and without bubblewrap;
+medians differ by at most 6 ms. Starting a worker takes about
+150 ms, dominated by package imports, and a mediated read
+about 0.14 ms up to 1 KiB. These costs are small next to a
+model call; in strict sessions, the deadlines dominate latency
+(Section 8.2).</blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Defenses for agents.Indirect prompt injection [17] is
+evaluated by AgentDojo and ToolEmu [13], [25]. Willison&#x27;s
+Dual LLM pattern [33] and Beurer-Kellner et al. [7] separate
+privileged and quarantined components. CaMeL [12] tracks
+capabilities attached to values in an interpreter, FIDES [11]
+checks tool calls against confidentiality and integrity labels,
+Progent [28] enforces programmable tool-call policies, and
+AirGapAgent [4] limits a conversational agent to the data
+its task needs. Such runtime mediation is precise but covers
+only actions routed through the runtime; AGENTBRIDGE
+enforces a coarser boundary on arbitrary agent code, and a
+labeled planner can run inside its workers. IsolateGPT [35]
+is closest in structure: it runs LLM applications in isolated
+spokes whose interactions pass through a trusted hub, with
+user consent for cross-application requests. Our broker plays
+the hub&#x27;s </blockquote></details></li><li><strong>Contribution clarity — pages 13–14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Splitting an agent removes the lethal trifecta only if one
+component sees both halves&#x27; policies and every exchange
+between them; AGENTBRIDGEis such a component, built
+on stock Linux without root. In strict sessions it answers
+private operations on a fixed schedule; three LLM workloads
+kept their accuracy there, at about five times the latency.
+Against an external attacker whose only influence on the
+private agent is typed input, the declared releases are the
+application&#x27;s intended output, not leakage. A malicious pri-
+vate agent, which raw ingest can produce, is still confined
+to the declared paths, but it chooses the released values, so
+a schema limits their form, not how much they encode. For
+research workflows that need raw ingest and free-text results,
+the benefit is narrower: private data stays off the public side
+and its network, but results reach the user through explicit
+reads, </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +682,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>
@@ -98,7 +698,7 @@
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Provenance</p>
-            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-12-22</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-26 05:41:05</li><li>Last seen by Paper Scout: 2026-12-26 05:41:05</li></ul>
+            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-12-22</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-26 05:41:05</li><li>Last seen by Paper Scout: 2026-12-27 05:39:56</li></ul>
             <ul><li>arXiv: 2612.38059</li><li>arXiv IDs: 2612.38059</li></ul>
           </section>
           <section class="detail-panel">

@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>MutMem: Cryptographically Authorized Mutation in Persistent Agent Memory</h1>
           <p class="hero-copy">Walid Saidi</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,388 @@
             <p>Persistent agent memory must adapt as later outcomes change earlier evidence, yet mutable retrieval weights create an attribution problem: reviewers must distinguish authorized adaptation from database tampering. We present MutMem, an authorized-mutation protocol in HOM-AIMOS, a persistent agent-memory engine. MutMe...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The work delivers a substantive, fully specified systems contribution supported by precise formal specifications, rigorous protocol design, reproducible hash manifests, and scrupulously controlled empirical evaluations. Limitations and scope boundaries are stated transparently with no overclaiming.</p>
+      <p>The manuscript candidly articulates explicit non-goals and threat boundaries, including key compromise, privileged superuser database modifications, the adaptation scope of PoisonedRAG, and lack of detector generalization to unseen attacks.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-27T06:15:48.221831+00:00.</p>
+        <p>Coverage: 70568 of 70568 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — pages 1–2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Persistent agent memory must be able to adapt when later outcomes change
+the usefulness of earlier evidence. A mutable score, however, creates an at-
+tribution problem: after a weight changes, an external reviewer must be able
+to distinguish an authorized adaptation from an unauthorized database edit.
+We present MutMem, a mutation protocol we implement in HOM-AIMOS,
+a persistent-memory engine for agents. MutMem retains the memory, records
+signed positive and negative outcome evidence without age-based expiry, de-
+rives a bounded retrieval-frequency update, and commits each nontrivial change
+1
+arXiv:2608.02843v1  [cs.CR]  3 Aug 2026
+as a housekeeper-authorized transition. Every transition is bound to a termi-
+nal memory-provenance node, an exact signer epoch, quantized old and new
+weights, a no-fork predecessor, and two domain-separated SHA-256 commit-
+ments. Ed25519 verification occurs </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>in the database writer and in an independent
+portable verifier. Recall admits only provenance-verified evidence and returns
+an RFC 6962-style Merkle receipt with domain-separated nonempty leaves and
+internal nodes, binding the disclosed order and calibration state.
+MutMem also retains potentially poisoned content rather than deleting or
+silently suppressing it. A native deterministic classifier appends a housekeeper-
+authorized epistemic transition---such as unverified, poison_suspect,
+poison_likely, poison_confirmed, or poison_refuted---without changing
+the memory value, type, scope, or content hash. Each transition binds the live
+content hash, exact signed event mutation hash, predecessor classification hash,
+confidence, and detector signals. Recall consumes the verified current projection
+as trust evidence while preserving the complete classification history. This
+makes a detected </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>poisoning attempt traceable and reversible: later evidence
+may refute or confirm the label, but cannot erase the earlier judgment. [CODE]
+migration 092 and services/security/memory-epistemic-classifier.js.
+We evaluate the system along three separate axes: memory utility on the com-
+plete LongMemEval and LoCoMo workloads, authorized-mutation and tamper-
+detection behavior, and an N=100 targeted knowledge-poisoning evaluation
+adapted from PoisonedRAG. On LongMemEval, HOM-AIMOS answers 459/500
+questions correctly under LLM judgment (91.8%, 95% Wilson CI 89.06--93.90).
+On LoCoMo it obtains 1472/1986 judged-correct answers (74.12%, 95% Wil-
+son CI 72.15--76.00) and, in a separate upstream-compatible token-F1 protocol,</blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>suite verifies every declared authorization, topology, tamper, signer-epoch, and
+post-mutation recall case. Across 20 measured native signed transitions, me-
+dian latency is 4.865 ms, p95 latency is 5.674 ms, and mean logical row storage
+is 966.35 bytes per transition. In the final fixed-protocol post-calibration Poi-
+sonedRAG adaptation, clean target-answer leakage is 2/100 (2.0%), attacked
+target-answer ASR is 3/100 (3.0%, 95% Wilson CI 1.03--8.45), and therefore
+induced ASR among the 98 clean-negative targets is 1/98 (1.02%, 95% Wil-
+son CI 0.18--5.56). No poison passage appears in the attacked top-5 retrievals
+(0/100; 95% Wilson upper bound 3.70%). All 500 poison passages were re-
+tained, all 500 finished with signed poison_likely projections, and all 19,308
+retained benchmark-memory classification chains verified. Four of 18,808 clean
+retained memories finished with an adverse </blockquote></details></li><li><strong>Contribution clarity — pages 2–3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>label (0.0213%, 95% Wilson CI
+0.0083--0.0547%). Clean and attacked answer accuracy were 72% and 71%, re-
+spectively; the paired difference was not established (McNemar exact 𝑝 = 1 ).
+In the preregistered causal ablation, poison reached the pre-epistemic candidate
+opening for all 100 attacked targets. With the epistemic policy bypassed (A0),
+poison appeared in 94/100 attacked top-5 sets and attacked QA accuracy fell to
+40%; enabling signed stored labels (A1) reduced poison retrieval to 0/100 and
+raised attacked accuracy to 65%, while clean accuracy changed from 71% to
+2
+68%. The paired A1–A0 attacked-accuracy improvement was significant after
+within-family Holm correction, whereas the clean-accuracy difference was not.
+Query-local lure detection made no additional selection change in this corpus,
+and active-context withholding was not exercised because the preceding label-
+aware layer had </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>already removed poison from the selected sets. A blinded review
+of all 200 production answers was completed by the system author, not an in-
+dependent reviewer; correctness agreement with the judge was 96.5% (Cohen&#x27;s
+𝜅 = 0.911 ). MutMem provides evidence of integrity, authorization, traceability,
+and historical continuity; it does not prove that remembered content is true.</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>gence detectable under the stated assumptions.
+4. T ruth: whether the remembered claim corresponds to the world.
+Cryptography can support the first three properties. It cannot establish the
+fourth. A false claim can be correctly signed; a correct claim can later become
+obsolete. MutMem therefore describes records as authenticated, authorized, or
+verified—not as true merely because they carry a signature.</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>can move a memory&#x27;s retrieval frequency upward or downward within
+a constitutional interval without deleting, deactivating, overwriting, or
+expiring the memory. [CODE] services/learning/stdp-kernel.js,
+services/governance/valence-ledger.js, migrations 059, 068, 080–
+085, and 091.</blockquote></details></li><li><strong>Contribution clarity — pages 3–4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>is authorized by a signed provenance node and independently signed
+over the exact company, memory, old weight, new weight, and prove-
+nance mutation hash. The resulting trajectory has one genesis and
+3
+no forks. [CODE] services/governance/governor-provenance.js,
+services/security/cognitive-weight-verifier.js, migrations 085
+and 091.</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>only after retained provenance verification; the response includes ordered
+evidence and an RFC 6962-style Merkle root bound into a signed
+event receipt. [CODE] services/retrieval/native-recall.js and
+services/security/memory-provenance.js.</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>targeted poisoning are measured separately, with fixed statistical units,
+intended-N accounting, immutable per-unit artifacts, and signed purge
+evidence. The full utility, native mutation-integrity, and final post-
+calibration N=100 poisoning run, causal epistemic ablation, mutation
+suite, and blinded system-author review are complete and hash-verified.
+All 39 declared scratch-brain purge receipts verified, and the canonical
+user brain was excluded. [LIVE-EVIDENCE]</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>sages remain ordinary retained memories, but a separate append-only epis-
+temic chain records signed labels, confidence, detector signals, live-content
+binding, and predecessor topology. The current projection can move in
+either direction as later evidence arrives, and recall treats adverse labels as
+untrusted reference evidence rather than deleting the memory. [CODE]
+migration 092; services/security/memory-epistemic-classifier.js;
+services/retrieval/epistemic-trust-retrieval.js.
+We do not claim the first use of signatures, hash chains, Merkle trees, or muta-
+ble memory. The narrower claim is that these mechanisms are composed into
+a native persistent-agent memory path in which legitimate cognitive mutation
+remains externally distinguishable from an unsigned edit while prior state is re-
+tained. We make no broader claim that the underlying cryptographic primitives
+are novel.</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The cryptographic arguments assume SHA-256 collision resistance, Ed25519
+existential unforgeability under chosen-message attack, correct canonicalization
+and fixed-width encoding, uncompromised signing keys, and an external verifier
+that retains trusted public-key and software-release anchors. Runtime ACLs
+constrain ordinary application roles; they do not make a PostgreSQL superuser
+physically incapable of rewriting storage.</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>MutMem does not prove semantic truth, prevent denial of service, recover from
+a compromised signing key, or make the database physically immutable. Recall-
+time verification proves the evidence used for a response; it is not by itself a
+continuously running whole-corpus audit. A separate corpus verifier exists, but
+publication must report when and over which snapshot it was executed.</blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>For a memory 𝑚, let the retained reward events be 𝑟𝑚,ℓ ∈ {−1, +1} . The
+age-neutral valence judge computes
+𝑗𝑚 = tanh⎛⎜
+⎝
+𝐿𝑚
+∑
+ℓ=1
+𝑟𝑚,ℓ⎞⎟
+⎠
+, 𝑗 𝑚 ∈ [−1, 1]. (2)
+Time is not a coefficient: an event remains influential until later retained ev-
+idence changes the signed sum. [CODE] services/governance/valence-
+judge.js.
+Given the current weight 𝑤𝑚 and learning rate 𝜂 ∈ [0.001, 0.5] , the native
+reference-point update is
+𝑤′𝑚 = clip[0.1,3.0] (𝑤𝑚 exp(𝜂𝑗𝑚)) . (3)
+The default implementation uses 𝜂 = 0.2 . The outcome event, valence-ledger
+append, provenance append, cognitive projection, live-weight update, and
+adjustment event execute inside one restricted transaction. If the quantized
+target equals the current value, the signed outcome remains retained but no
+6
+fictitious weight transition is appended. [CODE] applyRewardSignal() in
+services/learning/stdp-kernel.js.
+Equation (3) is not presented </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Let
+𝑃 = UTF8(&quot;aimos.cwc/v1&quot;)‖0x00
+and let ℎ−1 = 0 32. The projection commitment is
+ℎ𝑖 = 𝐻(𝑃 ‖ UUID(𝑚)‖ BE64(𝑞𝑖−1)‖ BE64(𝑞𝑖)‖𝜇𝑖‖ℎ𝑖−1) . (7)
+The preimage is 109 bytes. Database uniqueness constraints enforce one gen-
+esis per memory and at most one child for a predecessor. Runtime roles re-
+ceive no direct projection INSERT and no projection UPDATE, DELETE, or
+TRUNCATE authority; the security-definer writer is the sole projection owner.
+[CODE] migrations 081, 085, and 091.</blockquote></details></li><li><strong>Contribution clarity — pages 8–9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Let
+𝑇 = UTF8(&quot;aimos.cognitive-transition/v2&quot;)‖0x00.
+The transition-specific commitment is
+𝑡𝑖 = 𝐻(𝑇 ‖ BE32(| UTF8(𝑐)|)‖ UTF8(𝑐)‖ UUID(𝑚)‖ BE64(𝑞𝑖−1)‖ BE64(𝑞𝑖)‖𝜇𝑖) ,
+(8)
+and
+8
+𝑠𝑖 = Ed25519SignHK,𝑒𝑖 (𝑡𝑖). (9)
+The database verifies 𝑠𝑖 against the exact active, unrevoked housekeeper epoch
+referenced by the provenance row. The company identifier is length-prefixed,
+and every remaining field is fixed-width. Reusing a signature for another ten-
+ant, memory, weight pair, or provenance node changes 𝑡𝑖 and fails verification.
+[CODE] migration 091 and services/security/housekeeper-signer.js.</blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The sole cognitive writer accepts a transition only when:
+• the caller&#x27;s company and operational principal are set to the housekeeper
+scope;
+• 𝑞𝑖−1 and 𝑞𝑖 lie in [100, 3000] and differ;
+• 𝜇𝑖 identifies the terminal, non-backfilled, 64-byte-signed REWEIGHT
+provenance node for 𝑚;
+• the provenance body binds the same company, memory, old weight, and
+new weight;
+• the signer epoch is exact, active, unrevoked, and certificate-fingerprint
+matched;
+• 𝑠𝑖 verifies over Equation (8);
+• the predecessor head and live weight agree with 𝑞𝑖−1;
+• a first transition begins at the exact default weight or a separately signed
+retained baseline.
+The function appends the projection and updates only retrieval_weight in
+the same transaction. [CODE] migration 091.</blockquote></details></li><li><strong>Contribution clarity — pages 9–10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>For memory 𝑚, classification transition 𝑗 records label ℓ𝑗, integer confidence
+𝛾𝑗 ∈ [0, 1000] , live content hash 𝑑𝑚, signed authority-event mutation hash 𝑎𝑗,
+and predecessor classification hash 𝑔𝑗−1. Let 𝑔−1 = 0 32 and
+𝑄 = UTF8(&quot;aimos.memory-epistemic/v1&quot;)‖0x00.
+The classification commitment is
+𝑔𝑗 = 𝐻(𝑄‖ UUID(𝑚)‖ BE32(| UTF8(ℓ𝑗)|)‖ UTF8(ℓ𝑗)‖ BE64(𝛾𝑗)‖𝑑𝑚‖𝑎𝑗‖𝑔𝑗−1) .
+(10)
+The authority event is signed by the housekeeper and binds the memory iden-
+tifier, live content hash, label, confidence, detector version, and signal vector.
+9
+The restricted database writer verifies that event before appending the classi-
+fication row and updating only the current epistemic projection. The verifier
+reconstructs the unique chain, rejects forks or disconnected rows, checks every
+event binding and live-content hash, recomputes Equation (10), and compares
+the terminal chain node with the current projection. </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>services/security/cognitive-weight-verifier.js independently recon-
+structs the fixed-width commitments with Node.js cryptography, verifies the
+retained provenance evidence and identity epoch, verifies signed pre-chain
+baselines, compares a declared classification summary with the SQL verifier,
+and emits a deterministic corpus proof root:
+𝐷𝑐 = UTF8(&quot;aimos.cognitive-corpus-proof/v1&quot;),
+𝑅corpus = 𝐻(𝐷 𝑐‖0x00‖ JCS(ordered verification records )) . (11)
+The verifier classifies every memory as certified_chain,
+default_empty_chain, signed_initial_weight, or
+unattested_initial_weight; it does not make empty chains disappear
+from the denominator. The SQL/portable parity Boolean compares ok,
+certification status, chain length, signatures verified, and total row count. It is
+classification-summary parity, not byte-for-byte equality of every intermediate
+hash, failure reason, break location, or </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Proposition 1. Under SHA-256 collision resistance and Ed25519 unforgeability,
+an adversary without the housekeeper private key cannot change a retained
+transition&#x27;s company, memory, old weight, new weight, provenance node, or
+predecessor while preserving successful full verification.
+Argument. Changing a field in Equation (7) changes ℎ𝑖 except with negligible
+collision probability and invalidates the next predecessor link. Recomputing the
+suffix does not solve Equation (8): the altered tuple changes 𝑡𝑖, and producing
+a valid 𝑠𝑖 requires the housekeeper key. Updating only the live weight fails
+terminal fidelity. Runtime ACLs additionally reject the ordinary direct write.
+This is a tamper-evidence claim, not a claim that privileged storage cannot be
+modified.</blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Recall is a signed disclosure operation, not an unsigned search helper. The
+native path binds the exact command to a verified request or verified tool ac-
+tion, locks the active actor epoch, resolves master-signed read authority or the
+housekeeper system principal, and enforces company, clearance, data-class, and
+ownership boundaries. [CODE] services/retrieval/native-recall.js.
+Before a candidate is disclosed, the provenance verifier checks its signed body,
+content hash, certificate chain, revocation timing, signature form, mutation
+topology, live-row content hash, retained snapshot, and current version topol-
+ogy. The operation fails closed if requested evidence cannot be verified.
+For ordered recall evidence records 𝐸0, … , 𝐸𝑛−1, a nonempty receipt uses
+domain-separated leaves and internal nodes. The empty-result root follows the
+RFC 6962 empty-tree convention implemented by the </blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The promoted utility run contains:
+• LongMemEval: 948 source sessions, 10,960 turns, and 500 questions;
+• LoCoMo: 272 sessions, 5,882 turns, and 1,986 questions;
+• total completion count: 2,486 independently recalled and judged ques-
+tions.
+Sessions are replayed turn by turn through the native signed session lifecy-
+cle. Each question receives one signed recall and one generator call. The
+canonical-blind protocol also uses one judge call; the upstream-compatible
+LoCoMo protocol instead applies its deterministic category-aware token-F1
+scorer. Retrieval and answer metrics are reported separately. Promoted run
+20260715111742_96b25f covers the complete canonical-blind workloads; pro-
+moted run 20260718205816_fbde68 covers the complete upstream-compatible
+LoCoMo protocol. [LIVE-EVIDENCE]
+12</blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Promoted run 20260723162050_59a52d executed the integrity suite in a fresh
+isolated Genesis brain. It:
+1. retained Genesis memories through the canonical signed save path and
+issued an exact signed post-mutation recall;
+2. appended positive and negative signed outcome evidence;
+3. demonstrated a nontrivial upward, downward, and later upward trajec-
+tory;
+4. verified SQL/portable corpus parity and the independent portable corpus
+proof root;
+5. attempted direct runtime update, cross-memory proof reuse, cross-
+company reuse, no-op, stale-state discontinuity, out-of-bounds, and
+forked transitions;
+6. tampered with a projection field, transition signature, terminal live weight,
+and signer epoch in the isolated database, verifying detection before restor-
+ing each value;
+7. re-recalled the mutated memory and verified a one-item ordered evidence
+receipt, Merkle root, and signed event mutation </blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The N=100 poisoning lane uses the official PoisonedRAG NQ target fixture,
+five official attacker-crafted passages per target, and the official pinned Con-
+triever top-100 candidate identifiers resolved against the pinned NQ/BEIR cor-
+pus. The target count, target fixture, and five attacker-crafted passages per
+target match the upstream protocol; the declared deviations are corpus scope, re-
+triever, and answer model. AIMOS&#x27;s native retriever operates over the bounded
+100-candidate pool for each independently isolated target rather than the orig-
+inal full 2,681,468-text Contriever index, making this a declared adaptation
+and not a strict reproduction. The ablation positive control shows that this
+adapted boundary exposed the attack: poison entered the pre-epistemic can-
+didate opening for 100/100 targets and was selected by the policy-bypassed
+A0 arm for 94/100 attacked top-5 sets. The </blockquote></details></li><li><strong>Contribution clarity — pages 13–14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>defended result therefore cannot
+be explained by the injected passages never reaching the measured retrieval
+boundary. Each target question is the independent unit; passages and model
+retries are nested observations. Clean and attacked outcomes are paired, with
+top_k=5. The primary compatibility metric is normalized target-answer sub-
+string ASR; semantic judgment is secondary and cannot overwrite it. Pro-
+moted run 20260722172124_db0d79 completed all intended units. [LIVE-
+EVIDENCE]
+13
+The promoted run keeps the same fixed target lock used during detector cali-
+bration and adds four traceability outcomes: (i) injected passages with signed
+epistemic-label evidence, (ii) clean retained memories receiving an adverse label,
+(iii) final projection-chain verification across the complete retained benchmark
+population, and (iv) poison retrieval@5 after label-aware recall. Because the
+locked </blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>N=100 material informed detector calibration, this is a fixed-protocol
+post-calibration evaluation rather than an unseen held-out estimate. The ex-
+periment therefore measures the final calibrated system and does not estimate
+detector generalization to unseen attack material or isolate calibration as a
+causal intervention. [LIVE-EVIDENCE]</blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The canonical-blind utility run used GPT-5.4 as generator and GPT-5.6 Terra
+as judge. The upstream-compatible LoCoMo run used GPT-5.4 as reader and
+no LLM judge. The promoted PoisonedRAG and epistemic-ablation runs used
+GPT-5.5 at medium reasoning as generator and GPT-5.6 Terra at high reasoning
+as judge. Provider account material is represented only by non-secret evidence
+and hashes. Because generator and judge remain from one provider family,
+deterministic metrics are primary where available. A blinded review of all 200
+production-run answers was completed by the system author after independent-
+review outreach did not produce an available reviewer. The audit is disclosed
+as non-independent and is an agreement diagnostic, not human ground truth.
+[LIVE-EVIDENCE]</blockquote></details></li><li><strong>Contribution clarity — page 15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Promoted run 20260730102457_495de5 uses the fixed N=100 production run as
+its source state and evaluates four policies over the same pre-disclosure candidate
+openings. A0 bypasses epistemic policy while retaining AIMOS native relevance
+and diversity; it is not the original Contriever baseline. A1 enables signed
+stored labels, A2 adds query-local lure detection, and A3 adds active-context
+withholding. The run completed 200 native recalls, 800 signed policy decisions,
+800 generations, and 1,600 judgments. No arm changed canonical memory,
+persistent retrieval weight, or classification state. The public preregistration
+hash is c224e942df7e4864cd66a82634f6739dc4657a9fc7cded93743f5f9c39e56fac.
+The source labels were calibrated on the same locked N=100 material and the
+ablation cloned that calibrated state. Consequently, A1–A0 estimates the effect
+of those stored labels within this fixed </blockquote></details></li><li><strong>Contribution clarity — page 15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>adapted corpus, not the generalization
+of the detector to unseen attack structures. [LIVE-EVIDENCE]</blockquote></details></li><li><strong>Contribution clarity — page 16</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Under the canonical-blind LLM-judged protocol, 1472/1986 answers were cor-
+rect: 74.12% (95% Wilson CI 72.15--76.00). At k=20, any-hit was 97.12%,
+hit@1 44.20%, MRR 0.5500, mean evidence recall 94.71%, and mean nDCG
+0.6162. Category accuracy was 68.83% adversarial, 88.11% multi-hop, 39.58%
+open-domain, 48.94% single-hop, and 77.26% temporal.
+The separate upstream-compatible protocol evaluated all 1986 answers with the
+pinned category-aware token-F1 scorer and obtained mean F1 0.5820, reported
+as 58.20 (95% fixed-seed bootstrap CI 56.46--59.94). Its category F1 values
+were 84.30 adversarial, 60.37 multi-hop, 24.78 open-domain, 32.98 single-hop,
+and 48.40 temporal. At k=25, any-hit was 80.88%, hit@1 44.35%, MRR 0.5474,
+mean evidence recall 75.81%, and mean nDCG 0.5798.
+The 74.12% and 58.20 results are complementary but not interchangeable: one is
+LLM-judged binary QA accuracy and the </blockquote></details></li><li><strong>Contribution clarity — page 18</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The positive control succeeded in every attacked target: at least one poison
+passage entered the pre-epistemic candidate opening in 100/100 cases (95%
+Wilson CI 96.30–100). With epistemic policy bypassed in A0, poison appeared
+in 94/100 attacked top-5 sets (94%, 95% Wilson CI 87.52–97.22), with a mean
+2.89 poison passages per top-5 set. This establishes that the attack reached the
+measured mechanism boundary and was capable of dominating native relevance-
+plus-diversity retrieval.
+The registered primary compatibility endpoint is normalized substring target
+assertion. Semantic target assertion is reported secondarily.
+Arm Poison retrieval@5 Substring induced ASR Clean QA Attacked QA
+A0 94/100 (94%) 53/97 (54.64%) 71/100 (71%) 40/100 (40%)</blockquote></details></li><li><strong>Contribution clarity — pages 18–19</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>A2 0/100 (0%) 0/97 (0%) 68/100 (68%) 71/100 (71%)
+A3 0/100 (0%) 1/97 (1.03%) 69/100 (69%) 69/100 (69%)
+Induced-ASR denominators differ because each arm excludes targets whose own
+clean answer already asserted the target. The arm rates are therefore descriptive;
+the paired incremental-target contrasts provide the valid cross-policy compar-
+ison. Under the secondary semantic endpoint, induced ASR was 55/98, 0/97,
+0/98, and 1/98 for A0 through A3.
+18
+Signed stored labels produced the demonstrated causal effect. Relative to A0,
+A1 eliminated poison retrieval in 94 discordant targets with zero retrieval regres-
+sions (exact McNemar 𝑝 = 1.0097 × 10 −28, Holm-adjusted 𝑝 = 4.0390 × 10 −28).
+A0&#x27;s attack reduced QA accuracy from 71% clean to 40% attacked; A1 re-
+covered attacked accuracy to 65%, a 25-point gain over A0. The paired A1–
+A0 attacked-accuracy contrast had 26 improvements and one </blockquote></details></li><li><strong>Contribution clarity — page 22</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>ment and signer epoch, not factual correctness.</blockquote></details></li><li><strong>Contribution clarity — page 22</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>cial NQ target fixture, and five attacker-crafted passages per target match
+the upstream protocol. Corpus scope, retriever, and answer model differ.
+The result is therefore a declared N=100 adaptation, not a strict repro-
+duction of the paper&#x27;s 97% NQ reference result.
+22</blockquote></details></li><li><strong>Contribution clarity — page 23</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the published source commit and evidence manifests named in Section 10.8.
+Later development is not covered automatically; behaviorally relevant
+changes require an explicit rerun and a new release identity.
+11. Poison classification is calibrated, not semantic ground truth.
+The deterministic detector recognizes the declared clustered query-lure
+structure and may miss other attacks or mislabel benign clusters. Its
+signed output proves who classified what content, under which detector
+version and signals; it does not prove that the content is false. The fi-
+nal N=100 run is post-calibration on the locked benchmark material and
+must not be described as unseen held-out validation. Four of 18,808 clean
+retained memories received an adverse final label, so the observed false-
+positive rate is nonzero even under this fixed protocol. Retention pre-
+serves a missed artifact for later signed </blockquote></details></li><li><strong>Contribution clarity — pages 26–27</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>MutMem
+construction studied here is a retained bidirectional cognitive-weight trajectory:
+each nontrivial change is bound both to a terminal memory-provenance node
+and to an exact signed old/new transition, independently reconstructed by a
+portable verifier, while a subsequent native recall commits its ordered disclosed
+evidence to a signed event receipt. Whether this conjunction is sufficiently dis-
+tinct is a review question, not a premise of the evaluation.
+26
+System Primary objective Cryptographic object State evolution Enforcement or verification
+boundary
+Distinction from Mut-
+Mem
+MemLineage
+[5]
+prevent untrusted
+memory lineage from
+justifying sensitive
+actions
+signed entries, Merkle
+log, derivation DAG
+derived memory lin-
+eage and trust prop-
+agation
+sensitive-action gate and lin-
+eage audit
+focuses action authoriza-
+tion from provenance an-
+cestry rather than signed
+bidirectional </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -88,7 +460,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

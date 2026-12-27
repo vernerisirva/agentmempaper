@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>KDA: Kernel Design Agents</h1>
           <p class="hero-copy">Dongyun Zou, Yixin Dong, Junxian Guo, Song Bian, Hongyi Jin, Yahui Cui, Avery Huang, Mengmeng Sun, Alan Wang, Junlin Liu, Haozheng Fan, Zihao Ye, Junru Shao, Ruyi Xu, Xingyang Li, Sihao Liu, Xiaoyu Zhang, Lesheng Jin, Jiacheng Yang, Tianqi Chen, Luis Ceze, Song Han, Ligeng Zhu</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,490 @@
             <p>Tokens write faster kernels, and faster kernels produce more tokens. We envision a recursive improvement loop in which coding agents optimize the GPU kernels powering their own inference. We present Kernel Design Agents (KDA), built around three lessons from production kernel engineering: (1) implementation is cheap...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The manuscript presents substantial engineering depth, addresses real-world agent failure modes (such as reward hacking and context degradation), and validates its findings on extensive hardware benchmarks, external competitions, and real deployment artifacts.</p>
+      <p>The authors explicitly note that crafting robust task contracts and holdout suites remains a manual human bottleneck and that weaker open-weight models still fail to reliably exploit complex expert skills.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-27T06:07:46.090303+00:00.</p>
+        <p>Coverage: 64524 of 64524 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Tokens write faster kernels, and faster kernels produce more tokens.We envision a recursive improvement
+loop in which coding agents optimize the GPU kernels powering their own inference. We presentKernel Design
+Agents (KDA), built around three lessons from production kernel engineering: (1)implementation is cheap, but
+definition and evaluation are precious: KDA turns real workloads into executable task contracts run through a
+shared GPU scheduler and an isolated judge; (2)human attention is scarce: Python workflows on Humanize
+automate both outer serving handoffs and inner optimization loops so engineers focus on key decisions; and
+(3)expert knowledge remains valuable: concise hardware and profiling skills improve coding agents on complex
+kernels and transfer across GPU generations. When optimizing 16 serving kernels in parallel on four GB300
+GPUs, KDA uses24.9%fewer output tokens </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>and76.5%fewer uncached input tokens than directly launched
+subagents. On five attention tasks without skills, our Ralph Loop workflow raises geometric-mean speedup by
+13.9%over native /goal loops. Across five proprietary and open-weight models on four complex attention and
+MoE tasks, our skills produce the fastest kernel on every task and raise the geometric-mean best per-task speedup
+by13.5%. In end-to-end LLM serving on NVIDIA B300 GPUs, KDA speeds up mean time per output token by
+1.13–1.42× over SGLang, and also accelerates video generation and scientific computing. Using KDA, our team
+won1st placein the Muse Spark Open Kernel Challenge serving track at4.42 × the throughput of SGLang, and
+placed1st, 2nd, and 3rdacross the three Full-Agent tracks of the MLSys&#x27;26 FlashInfer AI Kernel Generation
+Contest. Across four open-source projects including SGLang and FlashInfer,53 pull </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>inference-siderecursive improvementloop:tokens
+write faster kernels, and faster kernels produce more
+tokens(Figure 1).
+In practice, optimizing kernels for a production serving en-
+gine is much harder than tuning a single standalone operator.
+First, coding agents write code fast, and weak tests easily
+reward shortcuts (Lange et al., 2025). On our early synthetic
+suite for Kimi Delta Attention (KDAttn) (Kimi Team et al.,
+2025), an agent reached an apparent 3.74× speedup by re-
+placing the per-token inverse L2 norms of queries and keys
+with the constant 0.1778209953, matching the expected
+value of the synthetic inputs. Removing those shortcuts
+dropped the speedup to 2.48×. Second, running dozens
+of agents in parallel on shared GPUs creates heavy engi-
+neering overhead: scheduling GPU access, extracting tasks
+from serving engines, keeping multi-hour runs from stop-
+ping early, and </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>validating kernels before deployment. Third,
+complex operators such as sparse or low-bit attention and
+fused MoE still stall without deep hardware and profiling
+knowledge.
+In this report, we presentKernel Design Agents (KDA), a
+system built around three lessons from production kernel
+engineering (Section 3):
+• Implementation is cheap, but definition and evalua-
+tion are precious.KDA turns production bottlenecks
+into executable task contracts backed by a shared GPU
+scheduler (gpu-run) and an isolated, multi-stage judge.
+Agents run in CPU-only containers and send GPU jobs
+and candidate submissions to shared infrastructure, which
+stops them from reinventing harnesses, contending with
+peers, or hacking the judge.
+• Human attention is scarce.We automate routine engi-
+neering steps as Python workflows on Humanize. Outer
+Engine→KernelandKernel →Engineworkflows handle
+task extraction and </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>integration checks, while inner work-
+flows such as the Ralph Loop keep multi-hour optimiza-
+tion running without manual intervention. Engineers can
+then focus on architecture and acceptance decisions.
+• Expert knowledge remains valuable.We package mea-
+sured hardware limits, synchronization rules, and profil-
+ing practices into concise, reusable skills. On complex
+kernels, these skills make frontier agents faster, help open-
+weight models on select tasks, and let KDA target new
+GPU generations quickly.
+We evaluate KDA across competitions, serving engines,
+and public benchmarks (Section 4). In competitions, our
+team won1st placein the Muse Spark Open Kernel Chal-
+lenge (Open Kernel Challenge Organizers, 2026) serving
+track at4.42 × the throughput of SGLang (Zheng et al.,
+2024) on an 816B MoE model across 8×H200 GPUs, and
+placed1st, 2nd, and 3rdacross the three Full-Agent tracks
+of the </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Infrastructure
+Executable task contracts.Each optimization target in
+KDA is a self-contained task contract with four parts: a
+reference implementation, representative workloads, shape
+and layout bounds, and per-output acceptance criteria. For
+serving-derived tasks, workloads come from live serving
+traffic in FlashInfer-Bench trace format (Xing et al., 2026);
+training operators and external benchmarks provide their
+own workload suites. All tasks, whether serving-derived
+or standalone, run through the same isolated judge, hidden
+holdout tests, and timing-perturbation checks. For multi-
+output kernels, each output tensor uses a check matched to
+its type: element-wise allclose or relative L2 tolerances
+for floating-point activations, tie-aware topk recall for dis-
+crete routing or selection indices, and exact equality for
+bit-exact integer outputs.
+Isolated containers and shared GPU </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>scheduling.As
+shown in Figure 3, each coding agent runs inside an isolated
+CPU-only container. Both development jobs and judge eval-
+uation run on shared GPU backends across local bare-metal
+hosts, Docker machines, and remote Slurm or KCoral (MLC
+Community, 2026) clusters. Moving GPU scheduling out
+of the agent container saves agent context and token budget.
+Agents no longer write custom GPU schedulers or harnesses,
+cannot contend with peers on shared devices, and cannot
+touch evaluation files or scores. Each container exposes two
+commands:
+•gpu-run sends development, testing, or profiling com-
+mands to the shared GPU scheduler, which leases a clean
+GPU per job.
+•submit packages only the candidate kernel files and
+sends them to a frozen, read-only judge for independent
+verification and timing.
+Multi-stage judge.Every submission enters a five-stage
+pipeline (Figure 4) that stops at the </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>first failure so broken
+kernels do not waste GPU timing budget. Stages 0–2 run
+static AST and file-whitelist checks, a fast smoke test, and
+the public and synthetic stress suite. Failures here return
+detailed error logs to help the agent debug. Stage 3 runs
+private holdout workloads and secret-seeded inputs unseen
+by the agent, returning pass or fail only so agents cannot
+probe hidden tests. Passing submissions reach Stage 4,
+where the judge times the candidate via CUDA-graph replay
+3</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>3. Isolated execution in KDA.Each agent runs in an iso-
+lated container without GPU access. Agents run arbitrary com-
+mands on GPUs through gpu-run, with the scheduler managing
+all GPU allocation automatically. For evaluation, submit allows
+the agent to send only kernel files to a frozen, read-only judge.
+KDA supports multiple local and remote GPU backends.
+on a clean GPU against a live baseline rerun on the same
+device and records the score in a read-only log. Stage 4
+also guards against timing cheats: it runs the candidate
+on fresh inputs before timing to block input caching, then
+overwrites the captured input buffers with perturbed values
+and replays the same CUDA graph. This confirms that the
+kernel recomputes from live inputs instead of returning stale
+outputs or hiding work outside the timed graph.</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Code-defined workflows on Humanize.We build KDA&#x27;s
+workflows onHumanize(Liu et al., 2026; Humanfia, 2026),
+which drives coding-agent CLIs such as Claude Code and
+Codex from Python programs instead of static Markdown
+prompts (Figure 5). The Python script controls everything
+Judge Stages Feedback to Agent</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>judge, including single-session /goal loops,
+Continue, and multi-session loops. Under Continue, one
+persistent session stays active and receives &quot;continue&quot;
+after each turn so the full conversation context carries over.
+For multi-hour kernel optimization, we recommend the
+Ralph Loop(Huntley, 2025), implemented as a Humanize
+workflow (Humanfia, 2026). Single-session /goal loops
+often stop early; for example, models such as GPT-6.2 Sol
+frequently finish within tens of minutes. Continue uses the
+full budget, but its growing conversation history can anchor
+the agent in stale debugging attempts. The Ralph Loop
+carries over no dialogue history at all. Whenever a round
+finishes before the budget expires, Humanize starts a fresh
+session with the original task on the same workspace. Ver-
+ified kernels, profiling logs, and judge scores stay on disk
+while stale conversation history is </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>dropped.
+Verification workflow.The outerKernel →Enginework-
+flow checks accepted kernels inside the serving engine in
+three stages. Faster standalone kernels do not guarantee safe
+or faster serving: a kernel can fail on real model weights,
+break CUDA-graph replay, trigger silent fallbacks, or slow
+down neighboring operators. Inintake, the workflow verifies
+each candidate&#x27;s judge record and file hash, then statically
+checks launch safety, stream usage, and synchronization
+before running on GPUs. In a shortpilot, it wires approved
+kernels behind off-by-default flags, tests live multi-rank dis-
+patch on real weights, checks numerical accuracy against
+both the stock engine and a recipe-faithful reference, and
+tests CUDA-graph replay and fallback paths. Incomparison,
+it benchmarks the patched and stock engines under identical
+hardware, traffic schedules, and cache settings, then </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>General coding agents handle routine operators well, but
+complex kernels such as sparse or low-bit attention and
+fused MoE still require deep hardware and profiling exper-
+tise. KDA packages this expertise in the open Agent Skills
+format (Agent Skills, 2026), where each skill combines a
+short SKILL.md guide with focused reference notes and
+measurement scripts; Appendix B summarizes both skills.
+• Hardware knowledge skills.We build hardware skills
+from development logs left by agents while writing ker-
+nels, paired with targeted microbenchmarks run on the
+target GPU. Each skill records measured architectural
+limits and programming contracts for one GPU gen-
+eration. Our Blackwell skill sm100-hardware cov-
+ers SM100 (B200, GB200) and SM103 (B300, GB300)
+GPUs. It documents power-capped clocks, HBM and
+TMA transfer ceilings, tcgen05 tensor-core costs by
+operand placement, tensor-memory </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>KDA: Kernel Design Agents
+SGLang KDA LLM Serving · Mean TPOT (ms, lower is better) Video Generation (s)
+TPOT (ms)
+DeepSeek-V4.1-Flash
+4×B300 · FP4 · TP4
+0
+2
+4
+3.213.21
+2.802.80
+1.15×1.15×
+c = 1
+3.643.64
+3.223.22
+1.13×1.13×
+c = 8
+GLM-5.3
+8×B300 · FP8 · TP8
+0
+5
+10
+7.577.57
+5.335.33
+1.42×1.42×
+c = 1
+8.958.95
+6.736.73
+1.33×1.33×
+c = 8
+Kimi-K3.1 Pro
+8×B300 · FP4 · TP8
+0
+5
+10
+15
+8.898.89
+7.037.03
+1.26×1.26×
+c = 1
+13.8213.82
+11.8411.84
+1.17×1.17×
+c = 8
+Qwen4-35B-A3B
+1×RTX 5090 · FP4 · TP1
+0
+10
+20
+30
+18.6418.64
+15.9815.98
+1.17×1.17×
+c = 1
+26.8326.83 24.9624.96
+1.08×1.08×
+c = 8
+MiniMax-H3
+1×RTX 5090
+0
+10
+20 19.0119.01
+SGLang
+14.8914.89
+1.28×1.28×
+Dense
+13.7513.75
+1.38×1.38×
+Sparse
+Figure 6. End-to-end acceleration over SGLang across datacenter and consumer GPUs.LLM serving panels compare mean time
+per output token (TPOT) on AgentX replay at concurrencies c= 1 and c= 8 . MiniMax-H3 compares video </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Muse Spark Open Kernel Challenge.Using KDA, our
+team won1st placein the serving track of the Muse Spark
+Open Kernel Challenge (Open Kernel Challenge Organiz-
+ers, 2026) among more than 2,000 participants. Our entry
+reached4.42 × the throughput of stock SGLang (Zheng
+et al., 2024) on an 816B MoE model across 8×H200 GPUs
+under TP8 and EP8. Most gains came from agent-written
+kernels and serving optimizations later merged into SGLang.
+Our fused NVFP4 W4A16 MoE kernels run 1.8–3.5 ×
+faster than stock Marlin MoE on H200 by overlapping bit-
+level weight unpacking with tensor-core MMA. Additional
+speedups come from fused attention, sequence-parallel pre-
+fill, and 2.9× faster HiCache write-back. Appendix C sum-
+marizes the campaign trajectory and engine-level lessons.
+MLSys&#x27;26 FlashInfer Contest.In the MLSys&#x27;26 Flash-
+Infer AI Kernel Generation Contest (FlashInfer Contest
+Organizers, 2026), KDA </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>placed1st in Fused MoE,2nd
+in Sparse Attention, and3rd in Gated DeltaNetacross
+the three Full-Agent tracks. In post-contest measurements
+on an NVIDIA B200 under the official workloads, cor-
+rectness checks, and timing protocol, KDA also outper-
+forms the released Agent-Assisted track winners on all three
+suites. Geometric-mean speedups reach1.69 × on Gated
+DeltaNet (Yang et al., 2025) prefill,1.17 × on FP8 fused
+MoE, and1.41×on DeepSeek sparse attention.
+End-to-end LLM serving.Figure 6 compares end-to-end
+LLM serving against stock SGLang by replaying AgentX
+coding-agent traces (SemiAnalysis, 2026) at concurrencies
+c= 1 and c= 8 . On NVIDIA B300 clusters, KDA im-
+proves mean time per output token (TPOT) by1.13–1.42 ×
+across DeepSeek-V4.1-Flash, GLM-5.3, and Kimi-K3.1
+Pro, peaking on GLM-5.3 and holding consistently at c= 8.
+The same pipeline also works on consumer GPUs: on a sin-
+gle RTX </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>5090 over 357 interleaved A/B AgentX requests,
+KDA improves Qwen4-35B-A3B mean TPOT by1.17 × at
+c= 1 and1.08 × at c= 8 . These gains come from pair-
+ing custom fused kernels with serving-engine optimizations
+integrated through ourKernel→Engineworkflow.
+End-to-end video generation.The rightmost panel of
+Figure 6 evaluates MiniMax-H3 on a single RTX 5090
+generating an 864×480 , 124-frame video with audio in 8
+denoising steps. Both stock SGLang and KDA use NVFP4
+GEMMs and FP4 attention. KDA speeds up generation
+by1.28 × with dense FP4 attention and by1.38 × over the
+same dense baseline when adding PISA sparse attention (Li
+et al., 2026b). The same workflow thus extends beyond
+autoregressive LLMs to video diffusion.</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Open-Source Impact
+Public benchmarks.On the official SOL-
+ExecBench (Lin et al., 2026) B200 v1.1 evaluation,
+KDA reaches SOL-Scores of 0.7963 on single-operation,
+0.7921 on fused-operation, 0.8861 on quantization, and
+0.7962 on FlashInfer-Bench suites, exceeding leading
+public reference baselines on all four collections. On GPU
+MODE (GPU MODE, 2026), KDA beats the first-place
+public result on six of the eight open Getting Started
+leaderboards under their native hardware, correctness, and
+timing protocols.
+6</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>KDA: Kernel Design Agents
+Table 1. Token consumption for optimizing 16 SGLang kernels
+in parallelon four GB300 GPUs (GPT-6.2 Sol). Both setups pass
+all 16 acceptance checks with comparable speedup in about one
+hour, while KDA uses substantially fewer tokens.
+Tokens Direct KDA∆
+Output 1.95M1.47M−24.9%
+Uncached input 9.90M2.32M−76.5%
+Cached input 378.0M285.2M−24.5%
+Total389.8M289.0M−25.9%
+Scientific computing and classical ML.Beyond neural-
+network operators, KDA optimizes eight task variants across
+five scientific computing and classical ML families: 3D
+FFT, exact k-nearest-neighbor search, IVF-PQ search, k-
+means, and FP64 GEMM. Against cuFFT (NVIDIA Cor-
+poration, 2026b), FlashLib (Yang et al., 2026), and GEM-
+Mul8 (RIKEN Center for Computational Science, 2026),
+per-task geometric-mean speedups range from2.04–8.29 ×
+on B300 and1.46–9.15 × on RTX 5090. Appendix D re-
+ports per-task </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>speedups and baseline definitions across these
+benchmarks and public leaderboards.
+Open-source contributions.Across four production
+repositories,53 pull requestsgenerated with KDA have
+been merged upstream: 43 in SGLang, 5 in FlashInfer (Ye
+et al., 2025), 4 in Megatron-LM, and 1 in cuDNN Frontend.
+Appendix A lists all 53 merged PRs.</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Execution infrastructure efficiency.To measure the ben-
+efit of isolated containers and shared GPU scheduling,
+we optimize 16 SGLang serving kernels in parallel on a
+4×GB300 node using GPT-6.2 Sol (Table 1). We compare
+KDA against a direct multi-agent baseline where a parent
+session launches 16 subagents directly on the shared node
+and manages GPU assignment, task tracking, and checks
+itself. Both setups finish in about one hour and pass all 16 ac-
+ceptance checks with comparable geometric-mean speedup.
+KDA uses24.9%fewer output tokens,76.5%fewer un-
+cached input tokens, and25.9%fewer total tokens. Nearly
+40% of the output reduction comes from removing the coor-
+dinator parent session. Uncached input drops across all 16
+worker sessions because isolated agents never spend context
+building GPU schedulers, coordinating hardware with peers,
+or reading cross-agent traffic.
+Inner-loop </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>workflow ablation.Table 2 compares three
+inner workflows on five frontier attention tasks on NVIDIA
+B300. All runs use Claude Opus 5.5 with CuTe DSL over a
+24-hour active budget and no skills, isolating the workflow
+from skill design. The tasks and open-source baselines
+Table 2. Inner-loop workflow ablation on NVIDIA B300.Best
+accepted speedups within a 24-hour active budget using Claude
+Opus 5.5 (CuTe DSL, without skills) across five frontier attention
+tasks.Boldand underline mark the best and second-best results in
+each row.
+Task/goalContinue Ralph Loop
+KDAttn forward 1.65 2.19 2.47
+KDAttn backward 4.34 4.55 5.03
+GDN2 backward 6.95 6.766.97
+MLA prefill 1.271.351.29
+MLA decode 4.53 4.87 4.89
+Geomean3.10 3.38 3.53
+match our Rubin study below: KDAttn forward (Kimi Team
+et al., 2025) against FlashKDA (Chen et al., 2026c), KDAttn
+and GDN2 backward (Hatamizadeh et al., 2026) against
+Flash </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Linear Attention (Yang et al., 2024b) Triton pipelines,
+and sparse MLA prefill and decode (DeepSeek-AI et al.,
+2025) against SGLang&#x27;s FlashMLA path (Li et al., 2025).
+We compare /goal, which stops once the agent decides
+the task is done, against Continue and the Ralph Loop from
+Section 3.2. Under /goal, the agent often stops well before
+the 24-hour budget and reaches a 3.10 × geometric mean.
+Forcing full budget usage with Continue lifts the geometric
+mean by9.0%to 3.38 ×. Resetting session context with
+the Ralph Loop adds another4.4%over Continue to reach
+3.53×, a13.9%gain over/goal, and wins on four of the
+five tasks. All multi-hour skill and Rubin runs below use
+the Ralph Loop.
+Expert skills across proprietary and open-weight
+models.Table 3 evaluates our sm100-hardware
+and kernel-profiling skills across five propri-
+etary and open-weight models on one GB300 GPU
+under a uniform 12-hour </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Ralph Loop budget. We
+choose four less commonly studied operators spanning
+sparse attention, low-bit attention, and FP8 routed MoE.
+Each task reports Tbaseline/Tcandidate over timed hidden
+workloads against a strong open-source baseline re-
+run live on the same GPU: (1)Sol-Attn(Li et al.,
+2026a) against NVlabs/Sana&#x27;s public Triton and CuTe
+DSL SM100 implementation, (2)Qwen4 FP8 routed
+MoEagainst SGLang&#x27;s production FP8 MoE path us-
+ing per token group quant fp8 and FlashInfer&#x27;s
+trtllm fp8 block scale moe, (3)BLASST(Yuan
+et al., 2026) against TensorRT-LLM&#x27;s CuTe DSL BLASST
+kernel in FlashInfer 0.7.1, and (4)MXFP8 VC-
+Attention(Li et al., 2026c) against the public Open-VC
+FP8 implementation. On frontier proprietary models, skills
+raise the four-task geometric mean by14.4%for Claude
+Opus 5.5, from 1.40× to 1.60×, and by12.3%for GPT-6.2
+7</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>KDA: Kernel Design Agents
+Table 3. Effect of KDA expert skills on four complex GB300 kernels.Best accepted speedup over each task&#x27;s live open-source baseline
+(1.00×; Section 4.3) within a 12-hour Ralph Loop budget on one GB300 GPU, comparing each model without (Off) and with (On) our
+hardware and profiling skills. The &gt;1× column counts how many of the four tasks surpass the baseline; dashes (—) indicate no accepted
+submission, and bold marks the stronger result within each pair and in the cross-model best.
+Model Skills Sol-Attn Qwen4 MoE BLASST VC-Attn Geomean&gt;1×
+Proprietary models
+Claude Opus 5.5 Off 1.492.491.00 1.02 1.40 3/4On 2.50 2.40 1.03 1.05 1.60 4/4
+GPT-6.2 Sol Off 1.64 2.530.950.98 1.40 2/4On 2.49 2.59 0.93 1.02 1.57 3/4
+Open-weight models
+Kimi-K3.1 Pro Off1.341.520.820.55 0.98 2/4On 1.29 1.58 0.80 0.60 1.00 2/4
+DeepSeek-V4.1-Flash Off1.571.64 —0.85—2/4On — 2.41 0.89 0.78 — </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>can make full use of expert skills.
+Concise skills versus full CUDA and PTX manuals.To
+test whether keeping skills concise matters, Table 4 com-
+pares GPT-6.2 Sol under the same 12-hour GB300 protocol
+with only our two skills against also mounting the complete
+NVIDIA CUDA Programming Guide v13.2 and PTX ISA
+Manual v9.2 in the workspace, adding 1,550 pages of read-
+only PDF and searchable text. Adding the full manuals hurts
+performance on all four tasks and drops the geometric mean
+by8.9%, from 1.57 × to 1.43×. This erases most of the
+gain over the 1.40×no-skill baseline in Table 3.
+In the session and judge logs, agents queried the PTX man-
+ual 789 times compared to 28 times for the CUDA guide,
+and newly added inline asm blocks in submitted code rose
+Table 4. Concise curated skills versus adding full vendor man-
+ualson four GB300 kernels (GPT-6.2 Sol, 12-hour budget).
+We compare our two </blockquote></details></li><li><strong>Contribution clarity — pages 8–9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>PTX tuning and debugging
+instead of high-level kernel design, showing why concise
+skills matter.
+8
+KDA: Kernel Design Agents
+Table 5. Hardware knowledge on next-generation NVIDIA Ru-
+bin GPUs.Final accepted speedups across five frontier atten-
+tion kernels using Claude Opus 5.5 with identical profiling tools,
+replacing Blackwell hardware knowledge with Rubin hardware
+knowledge.
+Hardware knowledge
+Task Blackwell Rubin∆
+KDAttn forward 2.663.40+27.8%
+KDAttn backward 5.495.84+6.4%
+GDN2 backward7.236.95−3.9%
+MLA prefill 1.471.54+4.8%
+MLA decode 5.035.07+0.8%
+Geomean3.794.04+6.7%
+Transfer to next-generation Rubin GPUs.Finally, Ta-
+ble 5 tests generation-specific hardware skills on next-
+generation NVIDIA Rubin GPUs. We evaluate Claude
+Opus 5.5 on the same five attention kernels and baselines as
+Table 2 using the Ralph Loop and identical profiling tools.
+Only the hardware skill changes, from </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We presented KDA, a system for inference-side recur-
+sive self-improvement where tokens write faster kernels
+and faster kernels produce more tokens. KDA pairs exe-
+cutable task contracts with isolated containers, shared GPU
+scheduling, and a multi-stage judge. It automates outer
+Engine→KernelandKernel →Enginehandoffs alongside
+inner workflows such as the Ralph Loop on Humanize, and
+packages hardware and profiling expertise into concise skills
+that transfer across GPU generations. Together, they led
+to competition wins, end-to-end serving speedups, and 53
+merged open-source PRs.
+Two open challenges remain. First, because agents write
+kernels far faster than engineers can audit them, building
+faithful task contracts, workloads, and automated judges
+is now the main bottleneck and deserves as much focus
+as generation itself. Second, while expert skills raise the
+ceiling of frontier models, </blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>A MERGEDOPEN-SOURCEPULL
+REQUESTS
+Below is the complete list of 53 pull requests developed
+with KDA and merged into four open-source repositories.
+SGLang (43).#27392, #27401, #27524, #28744, #29252,
+#29253, #29266, #29281, #29361, #29664, #29708, #32045,
+#32072, #33453, #36845, #36865, #37158, #37159, #37162,
+#37385, #37500, #37910, #38082, #38396, #38533, #40425,
+#41305, #41459, #42706, #43667, #45112, #45277, #45359,
+#45389, #45422, #45429, #45508, #45637, #45710, #45713,
+#47292, #52182, #52465.
+FlashInfer (5).#3858, #5612, #5613, #5665, #9247.
+Megatron-LM (4).#7754, #7844, #8296, #8320.
+cuDNN Frontend (1).#861.</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +556,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>
@@ -98,7 +572,7 @@
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Provenance</p>
-            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-12-23</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-26 05:40:51</li><li>Last seen by Paper Scout: 2026-12-26 05:40:51</li></ul>
+            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-12-23</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-26 05:40:51</li><li>Last seen by Paper Scout: 2026-12-27 05:39:48</li></ul>
             <ul><li>arXiv: 2612.38337</li><li>arXiv IDs: 2612.38337</li></ul>
           </section>
           <section class="detail-panel">

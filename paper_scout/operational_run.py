@@ -89,14 +89,12 @@ class OperationalCandidate:
     #: A fresh Tier 1 paper that is still in the recent queue but missed its 48-hour
     #: slot. It keeps a core turn after every on-time core paper, oldest first.
     core_debt: bool = False
-    #: Set only by the order in ``interest_queue``, which is switched off.
+    #: Set only by the order in ``interest_queue``, which is switched off. The score itself stays out: these
+    #: records are committed to the public repository.
     lane: str = ""
-    lane_chance: float | None = None
-    interest: float | None = None
 
     def to_dict(self) -> dict:
-        extra = {"lane": self.lane, "lane_chance": self.lane_chance, "interest": self.interest} if self.lane else {}
-        return extra | {"canonical_id": self.canonical_id, "track": self.track, "rank": self.rank,
+        return ({"lane": self.lane} if self.lane else {}) | {"canonical_id": self.canonical_id, "track": self.track, "rank": self.rank,
                 "title": self.title, "queue": self.queue, "relevance": self.relevance, "trend": self.trend,
                 "screen_topics": list(self.topics), "fresh_priority": self.fresh_priority,
                 "fresh_core": self.fresh_core, "core_wait_seconds": self.core_wait_seconds,
@@ -560,7 +558,7 @@ def select_operational_candidates(configs: dict[str, ScoutConfig], build_time: s
     if automatic and interest_queue.enabled(now.date()):
         try:
             selected = _interest_order(eligible_by_track, track_order, components, urgent, sources["agent_memory"],
-                                       now.date(), limit, budget.prior_daily_attempts)
+                                       now.date(), limit)
         except Exception as exc:  # An order must never cost the day its reviews.
             print(f"::warning::The order by reading score failed ({type(exc).__name__}: {exc}). The current order is used.")
         else:
@@ -658,7 +656,7 @@ def select_operational_candidates(configs: dict[str, ScoutConfig], build_time: s
     return selected, summaries
 
 
-def _interest_order(eligible_by_track, track_order, components, urgent, scores_path, day, limit, start):
+def _interest_order(eligible_by_track, track_order, components, urgent, scores_path, day, limit):
     """The same eligible papers in the order of ``interest_queue``, each manuscript once, ``limit`` per track."""
     def component(c):
         return components.get(c.identities[0], c.identities) if c.identities else (c.canonical_id,)
@@ -685,7 +683,7 @@ def _interest_order(eligible_by_track, track_order, components, urgent, scores_p
              for c in _priority_order([c for c in once if early(c)])]
     result, count = [], Counter()
     for c in interest_queue.arrange(first, [c for c in once if not early(c)], interest_queue.totals(scores_path),
-                                    waited, day, start):
+                                    waited, day, interest_queue.turns_done(scores_path, day)):
         if count[c.track] < limit:
             count[c.track] += 1
             result.append(c)

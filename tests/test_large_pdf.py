@@ -138,6 +138,10 @@ class Reading(unittest.TestCase):
             pdf_worker._limit()
         self.assertEqual({c.args[0]: c.args[1][1] for c in limit.call_args_list},
                          {resource.RLIMIT_CPU: 120, resource.RLIMIT_AS: 2 * 1024 ** 3})
+        # The child sets them before it touches the file.
+        with (patch.object(pdf_worker, "_limit", side_effect=KeyboardInterrupt), patch("sys.argv", ["", URL, "80", "9"]),
+              patch("sys.stdin", None), self.assertRaises(KeyboardInterrupt)):
+            pdf_worker.main()
 
 
 class OneNewAttempt(unittest.TestCase):

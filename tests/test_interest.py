@@ -1,5 +1,6 @@
 """Score arithmetic and the explanation checks that need no model."""
 from datetime import date
+from hashlib import sha256
 import json
 import unittest
 
@@ -48,6 +49,30 @@ class ScoreTests(unittest.TestCase):
     def test_standing_against_a_fixed_reference(self):
         counts = I.make_reference([item(relevance=v) for v in (10, 20, 20, 30)])["relevance"]
         self.assertEqual([I.standing(counts, v) for v in (0, 10, 20, 30, 100)], [0, 12.5, 50, 87.5, 100])
+
+    def test_three_topics_move_from_the_high_band_to_the_very_high_band(self):
+        self.assertEqual(I.RAISED, ("Agent evaluation", "Silent failure detection", "Epistemic calibration"))
+        for topic in I.RAISED:
+            values = [I.raised(item(topic=topic, relevance=v)) for v in range(101)]
+            self.assertEqual([values[v] for v in (0, 44, 45, 55, 65, 75, 85, 100)], [0, 44, 45, 62, 80, 90, 100, 100])
+            self.assertEqual(values, sorted(values))
+            self.assertEqual(len(set(values[:86])), 86)   # Two papers of a topic never become equal below the top.
+            self.assertTrue(I.outside(item(topic=topic, relevance=44)))
+            self.assertFalse(I.outside(item(topic=topic, relevance=45)))
+        for topic in set(I.TOPICS) - set(I.RAISED):
+            self.assertEqual([I.raised(item(topic=topic, relevance=v)) for v in range(101)], list(range(101)))
+
+    def test_only_relevance_moves_and_the_reference_stays_as_the_prompt_gave_it(self):
+        plain, up = item(topic="World models", relevance=70), item(topic="Agent evaluation", relevance=70)
+        self.assertEqual(I.scales(up), I.scales(plain) | dict(relevance=85))
+        self.assertEqual(I.make_reference([up]), I.make_reference([plain]))
+
+    def test_the_scoring_prompt_is_the_one_behind_the_stored_scores(self):
+        """A changed prompt or topic list makes old and new scores two different things.
+
+        It then needs a new VERSION, a reference file made with it, and a decision on the stored scores.
+        """
+        self.assertEqual((I.VERSION, sha256("\n".join([I.SCORE, *I.TOPICS]).encode()).hexdigest()[:16]), ("interest-v1", "48b7eeb5e7a97fa3"))
 
     def test_the_second_pass_reorders_within_the_same_spread(self):
         first = {p: dict.fromkeys(I.SCALES, v) for p, v in (("a", 60), ("b", 80), ("c", 100))}

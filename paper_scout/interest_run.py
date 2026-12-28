@@ -627,7 +627,9 @@ def ordered(pool):
         if "compare" in paper["steps"]:
             days.setdefault(paper["steps"]["compare"]["day"], []).append(paper)
     for group in days.values():
-        ranks = interest.blend({p["paper"]: p["ranks"] for p in group}, {p["paper"]: p["steps"]["compare"] for p in group})
+        # The second pass returns no topic, and ``interest.raised`` needs the one from the first.
+        second = {p["paper"]: p["steps"]["compare"] | dict(topic=p["item"]["topic"]) for p in group}
+        ranks = interest.blend({p["paper"]: p["ranks"] for p in group}, second)
         for paper in group:
             paper["ranks"] = ranks[paper["paper"]]
     return pool

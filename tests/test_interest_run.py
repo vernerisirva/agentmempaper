@@ -494,6 +494,16 @@ class RunTests(FeedCase):
         self.assertEqual(result["scored"], self.rows("SELECT COUNT(*) FROM interest_scores_v1 WHERE step='score'")[0][0])
         self.assertTrue(result["listed"])
 
+    def test_the_second_pass_counts_the_raised_topics_too(self):
+        def paper(name, topic):
+            given = dict(relevance=70, novelty=50, transfer=50, connection=50, opportunity=50, credibility=50)
+            return dict(paper=name, item=dict(topic=topic), ranks=dict.fromkeys(interest.SCALES, 50),
+                        steps=dict(compare=given | dict(n=1, day="2026-12-29")))
+        pool = {n: paper(n, t) for n, t in (("a", "World models"), ("b", "Agent evaluation"))}
+        pool["a"]["ranks"], pool["b"]["ranks"] = ({**pool[n]["ranks"], "relevance": v} for n, v in (("a", 40), ("b", 60)))
+        run.ordered(pool)
+        self.assertEqual([pool[n]["ranks"]["relevance"] for n in "ab"], [40, 60])
+
     def test_without_the_comparison_the_first_ranks_make_the_list(self):
         self.intake(*(paper(n) for n in range(60)))
         with redirect_stderr(io.StringIO()):

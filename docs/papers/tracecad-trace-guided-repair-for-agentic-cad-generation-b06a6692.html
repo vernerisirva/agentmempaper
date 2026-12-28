@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Assessment inconclusive</p>
           <h1>TraceCAD: Trace-Guided Repair for Agentic CAD Generation</h1>
           <p class="hero-copy">Fengxiao Fan, Jingzhe Ni, Fan Sang, Xiaolong Yin, Yu Liu, Ruofeng Tong, Min Tang, Peng Du</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,346 @@
             <p>LLM-based CAD agents produce executable parametric programs, but their correction loops may lose evidence about satisfied requirements, faulty operations, and prior repairs. We introduce TraceCAD, a recovery layer that links requested features, modeling steps, failure evidence, and candidate outcomes as persistent s...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Assessment inconclusive</h2>
+      <p>The paper presents a clearly formulated and scoped contribution addressing CAD code repair. The experimental methodology is rigorous, featuring controlled baselines, multi-backend validation, detailed ablations, and objective geometric evaluations.</p>
+      <p>The authors explicitly discuss key limitations, including reliance on meaningful code structure for step attribution, sensitivity of cold-start skill acquisition to task scheduling, and the semantic nature of model-based visual verification.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-28T06:50:18.469809+00:00.</p>
+        <p>Coverage: 65736 of 65736 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>LLM-based CAD agents produce executable parametric pro-
+grams, but their correction loops may lose evidence about
+satisfied requirements, faulty operations, and prior repairs.
+We introduce TraceCAD, a recovery layer that links re-
+questedfeatures,modelingsteps,failureevidence,andcandi-
+date outcomes as persistent state. TraceCAD diagnoses likely
+faulty operations, searches for bounded edits in their depen-
+dency regions, validates candidates through execution and
+preservation checks, and retains successful and failed repair
+outcomes in reusable skill memory. On DeepCAD-derived
+benchmarks with 200-model ablations and a 1K-model com-
+parison,TraceCADachievescompetitivegeometricqualityin
+terms of IoU, Chamfer distance, and Hausdorff distance. Re-
+movingpersistentstatenearlyhalvesrecoveryscore;removing
+localized search more than doubles geometric regression and
+doubles code-agent </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>with
+preservationchecks;andconvertspromotedtrajectoriesinto
+repair skills whose successful and failed reuse outcomes in-
+form later search. TraceCAD complements rather than re-
+places the underlying generator.
+Figure 1 illustrates the range of executable CAD models
+producedbyTraceCAD,fromindividualmechanicalpartsto
+morecomplexmulti-componentmechanisms.Ourcontribu-
+tions are:
+•We formulate persistent recovery state for CAD agents,
+keepingrequirements,modelingsteps,failures,andrepair
+outcomes inspectable across the correction loop.
+•WeintroducelocalizedrepairsearchforexecutableCAD
+programs, combining step-level diagnosis, bounded edit
+regions, and execute-and-check promotion.
+•We integrate repair-skill memory into the recovery loop
+and evaluate both final CAD quality and repair behav-
+ior, including recovery score, geometric regression, edit
+locality, and skill reuse.</blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>TraceCAD wraps an executable CAD agent with the recov-
+ery loop in Figure 2. It instruments generated code, records
+executionandvisualevidence,diagnosesalikelyfaultymod-
+eling step, evaluates local patches, and converts promoted
+repairs into reusable experience. The key abstraction is a
+persistent link between requested features, modeling steps,
+failure evidence, and candidate outcomes.
+Repair is represented as a local, evidence-backed edit
+rather than another generation attempt. Persistent records
+capture what must be preserved, which operation is sus-
+pected, which candidates were tested, and why a patch
+was promoted. Later decisions can therefore target the sus-
+pected operation without reconstructing correct geometry
+from prompt history.
+Problem Formulation
+Letqbe a CAD requirement,pa generated program, and
+F={(f j, zj)}the persistent feature state, wherezj records
+the current </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>storeK
+supplies prior repairs, andβlimits search. The operatorB
+restrictsCto promotable candidates within the diagnosed
+region and available budget.Sranks the remaining can-
+didates by execution, exported artifacts, absence of failed
+steps,editlocality,andvisualscore.Executionismandatory,
+whileavailablevisualevidenceisusedtoassesstheintended
+change and potential damage to unrelated geometry. If no
+candidatepasses,norepairisselected;thesystemretainsthe
+currentprogramandretrieswithinbudgetbeforereturninga
+failure report.
+Persistent Recovery State
+The recovery record has two anchors. Feature stateFrepre-
+sents obligations such as bodies, patterns, edge treatments,
+andexports;eachfeaturestoresitslifecyclestate,supporting
+evidence,relatedmodelingscopes,andopenquestions.Step
+state aligns code with CAD intent by instrumenting feature-
+level regions:
+with cad_step(&quot;mounting_holes&quot;,
+intent=&quot;cut </blockquote></details></li><li><strong>Contribution clarity — pages 3–4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>vision
+modelusingfeaturenames,spatialdescriptions,andrecorded
+intents.Thediagnosisrecordsitsevidenceandarepairfamily
+(e.g., API misuse, invalid parameter, missing feature, opera-
+tion order, topology, export, or visual mismatch).
+Because geometry flows across operations, TraceCAD
+builds a dependency graph from variables defined and used
+by each step. An edge connects a step that produces a value
+to a later step that uses it. For suspected steps, the initial
+repair region is
+Rh(s) ={s} ∪Upstream(s, h),(2)
+Figure 3: Repair-skill lifecycle. A failure trajectory is di-
+agnosed through bounded candidate evaluation; an eligible
+promoted trajectory may induce a repair skill, whose later
+reuse outcomes update its statistics.
+wherehis a small hop budget. Downstream consumers are
+checked after patching rather than automatically included,
+which prevents a shared base shape from making every </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>final task completion requires
+valid exports.
+Repair Skill Memory
+Each promoted trajectory records the failed program, diag-
+nosis, attempted candidates, accepted patch, and promotion
+evidence.Aneligiblepromotedtrajectorymaytheninducea
+reusable skill:
+k= (σ, d, π, τ, ϵ, u).(3)
+The fields separate when a skill applies from what it rec-
+ommends and how its reliability is assessed. Specifically,σ
+servesastheretrievalkeybydescribingthecircumstancesof
+a failure, including its error terms, implicated step type, re-
+pairfamily,visualsymptom,andlocalcontext.dabstractsthe
+case-specific diagnosis into a transferable failure cause. Pol-
+icyπspecifieshowacandidateshouldberepairedandwhich
+constraintsitmustrespect,whiletemplateτinstantiatesthat
+policy as a minimal reusable patch pattern. Evidenceϵbun-
+dles the execution, artifact, visual, and shape-delta checks
+that justified promotion. </blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>output.
+Progressive API Grounding
+SimpleCADAPI is a specialized modeling interface, so the
+agent receives explicit API documentation to ground gener-
+ation and repair. CADDesigner retrieves this documentation
+throughRAGFlowandinjectstheretrievedpassagesintothe
+agent context (Fan et al. 2026); TraceCAD instead exposes
+thesameAPIknowledgethroughacompactlocalskill.Com-
+mon operations and usage constraints form its entry point,
+Algorithm 1TraceCAD repair loop after initial code generation
+Require:Requirementq, generated programp, skill storeK, budgetβ
+1:Initialize or update feature stateFfromqin main-agent context
+2:Run API preflight and executepwith CAD step instrumentation to obtaine, T, a
+3:Run visual checks when artifacts are renderable to obtain feedbackv; updateF
+4:ifesucceeds, expected artifacts are exported, and visual verification passes when enabledthen
+5:returnp
+6:end </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Setup
+TraceCAD is implemented in Python 3.12 and evaluated
+on a 16-core Intel workstation. All variants share the Sim-
+pleCADAPI backend, executor, renderer, documentation,
+retry budget, and metric scripts. The main and code agents
+usegemini-3.1-pro-preview;visualfeedback,candidatescor-
+ing, and shape-delta inspection use gemini-3-flash-preview.
+Themainagentusestemperature0.1,whilecode-andvision-
+model calls use task-specific temperatures from 0.0 to 0.2.
+The active context retains the four most recent interaction
+blocks, each comprising an assistant response and its as-
+sociated tool results, and compacts older tool output. Each
+bounded repair region evaluates at most three candidates
+spanning at most two target steps; the region starts at one
+upstream hop and may expand once to two hops. Skill re-
+trieval returns at most five matches based on signature, step
+context, and prior reuse </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Geometry Repair Task and Efficiency
+Variant IoU↑CD↓HD↓Rec.↑Reg.↓Scope↓Reuse↑AVG Re↓Tokens (K)↓Latency (s)↓
+w/o persistent recovery state 0.3328 15.77 0.2146 0.4872 0.5299 0.6725 20.6% 2.3 137.9 384.6
+w/o localized repair search 0.3452 17.00 0.2175 0.4865 0.7296 – – 3.0 137.1 393.7
+w/o visual feedback 0.3170 18.98 0.2204 0.7843 – 0.4824 9.8% 1.4 78.2 209.2
+w/o skill store 0.3533 15.26 0.2193 0.4583 0.4795 0.4776 – 1.9 104.6 278.9
+TraceCAD full (cold-start)0.363910.92 0.20020.9167 0.34560.3027 31.7% 1.5 103.6 240.8
+TraceCAD full (warm-up) 0.362710.19 0.18720.8438 0.34600.2707 42.9% 1.2 70.3 177.7
+Table 2: Ablation results on the 200-model subset, covering final geometry, repair behavior, and inference efficiency. A dash
+indicates that the required evidence is absent for that ablation, such as no promoted local candidate, no skill retrieval, or no
+post-export repair transition.
+a </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>stratified 200-model subset for ablations and a randomly
+sampled 1K-model subset for comparison. Each has a fixed-
+view rendering, from which we generate a shape-only text
+descriptionwithGPT-5.5toavoidmismatchesintheoriginal
+text annotations. Test cases are for evaluation only and are
+disjoint from training models used to seed the skill store.
+Metrics
+We evaluate three complementary aspects of each method:
+final geometry, repair behavior, and task-level efficiency.
+For geometric fidelity, we report Intersection over Union
+(IoU), Chamfer Distance (CD), and Hausdorff Distance
+(HD). IoU measures volumetric overlap, and HD captures
+theworst-casepoint-setdiscrepancy.CDvaluesinthetables
+aremultipliedby10 3forreadability.Allmeshesandsampled
+point clouds are normalized to fit within the canonical cube
+[−0.5,0.5] 3. For pairwise comparison, the generated </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>same eval-
+uation run. The state ablation removes structured feature
+and step evidence; the search ablation removes bounded lo-
+cal candidate search and execute-and-promote selection; the
+skill ablation disables retrieval and induction. The visual-
+feedbackablationremovesrenderedsemanticevidencefrom
+diagnosis and repair validation, isolating the contribution
+of visual agreement beyond executable CAD feedback. A
+warm-up variant initializes the store on 1K disjoint training
+models before evaluation. All variants use text-only input.
+Table 2 shows that the components play distinct roles.
+Warm-up primarily improves efficiency, while its higher
+Reuse and lower Scope suggest that transferred experience
+guides repairs toward smaller, more applicable edits. Persis-
+tent state and localized search are central to reliable recov-
+ery: removing either nearly halves Rec., and removing local
+search </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Method IoU↑CD↓HD↓SUC↑
+Text2CAD 0.1141 51.46 0.3414 99.4%
+CADCodeVerify 0.3136 23.74 0.2341 95.3%
+CADDesigner 0.3610 19.55 0.1966100.0%
+TraceCAD full (cold-start)0.3837 14.43 0.1872 100.0%
+Table 4: Comparison on the 1K-model test subset.
+Figure 4: Qualitative results under identical prompts for a
+gear, vase, impeller, and screw.
+tended features and functions, while the image constrains
+their spatial arrangement. The multimodal gain comes with
+additional recovery overhead, increasing AVG Re from 1.5
+to2.2,whichsuggeststhatstricterorambiguousvisualfeed-
+back can trigger extra repair attempts.
+Comparison with Existing Methods
+We compare TraceCAD with three representative text-
+conditionedCADgenerationmethodsonthe1K-modelsub-
+setusingthesameevaluationscripts.Text2CAD(Khanetal.
+2024) is a learning-based model that maps text to sequential
+CAD programs. CADCodeVerify (Alrashedy et al. 2025) </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>is
+anagenticbaselinethatiterativelyvalidatesandrevisesgen-
+erated CAD code using vision-language feedback. CADDe-
+signer(Fanetal.2026)isageneral-purposeReActagentthat
+combines requirement refinement, retrieval-grounded code
+generation,execution,andvisualfeedback.Wereproduceall
+baselinesunderthesamebenchmarkprotocol;thetwoagen-
+tic baselines use the same backend model configuration as
+TraceCAD for a controlled comparison.
+Table 4 shows that TraceCAD full (cold-start) achieves
+the strongest overall geometric fidelity among the compared
+methods. Text2CAD remains highly executable but is less
+faithfulinthisabstracttext-conditionedsetting,whileCAD-
+CodeVerifyimprovesonText2CADbutstilltrailsTraceCAD
+geometrically. CADDesigner is the strongest baseline; both
+CADDesignerandTraceCADsuccessfullycompletealleval-
+uated cases, while TraceCAD achieves higher geometric fi-
+delity. Sharing the </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>with its higher overall
+geometric fidelity.
+Discussion and Limitations
+TraceCAD targets residual failures after initial generation,
+using persistent state, localized search, and skill memory to
+addressAPIerrors,kernelfailures,missingfeatures,ordering
+problems, and edit regressions.
+Thisframingexposesbehaviorhiddenbyfinal-shapemet-
+rics. Recovery records distinguish fixing the intended defect
+from finding another executable program. The distinction
+matters in CAD because syntactically valid outputs can re-
+main semantically incomplete or lose editable construction
+history.
+Several limitations remain. Diagnosis depends on mean-
+ingfulprogramstructure,sopoorlydecomposedcodemakes
+step attribution ambiguous. Rendered feedback and shape-
+delta judgments are model-based semantic evidence rather
+than formal geometric proof. Sparse promoted trajectories
+can make skills overly specific. Moreover, </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We provide formal definitions for all metrics reported in the main paper. LetNdenote the number of evaluated cases. For case
+i,G i andS i denote the generated and reference BRep solids, andXi andY i denote point clouds uniformly sampled from their
+surfaces. Before comparison, each shape is centered and isotropically scaled to fit within[−0.5,0.5]3. The generated shape is
+then rigidly aligned to the reference using Iterative Closest Point (ICP). After alignment, the generated shape is centered and
+isotropically rescaled once more to fit the same canonical cube before metric evaluation. Unless stated otherwise, each dataset-
+level result is the arithmetic mean of the corresponding per-case metric over cases with the required evidence. Throughout this
+section,| · |denotes the cardinality of a finite </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>BRep Intersection over Union (IoU).We compute IoU from the volumes of the aligned BRep solids, whereVol(·)denotes
+enclosed volume:
+IoUi = Vol(Gi ∩S i)Vol(Gi ∪S i) = Vol(Gi ∩S i)Vol(Gi) + Vol(Si)−Vol(G i ∩S i) .(4)
+TheCADkernelcomputestheBRepintersectionandevaluatesitsenclosedvolume.LetV IoU denotethesetofvalidBReppairs
+andN IoU =|V IoU|. We reportN−1IoU ∑︁i∈VIoU IoUi.
+Chamfer Distance (CD).For surface point setsXi andY i, the symmetric squared Chamfer distance is
+CDi(Xi, Yi) = 1|Xi| ∑︂x∈Xi miny∈Yi∥x−y∥ 22 + 1|Yi| ∑︂y∈Yi minx∈Xi∥y−x∥ 22.(5)
+We sample 2048 points uniformly from each surface. Reported CD values are multiplied by103 for readability.
+Hausdorff Distance (HD).HD captures the largest bidirectional nearest-neighbor discrepancy:
+HDi(Xi, Yi) = max
+{︃
+max
+x∈Xi
+min
+y∈Yi
+∥x−y∥ 2,maxy∈Yi minx∈Xi∥y−x∥ 2
+}︃
+.(6)
+CD measures average surface agreement, whereas HD exposes the most severe </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>LetFdenotethecaseswhoseinitialgenerationfails.Fori∈ F,leta i ≥1bethenumberofsubsequentcode-agentinvocations,
+and letzi ∈ {0,1}indicate whether the case ultimately exports valid STEP and STL artifacts.
+RecoveryScore(Rec.).Rec.discountssuccessfulrecoverybythenumberofrepairattemptsandassignszerotoanunrecovered
+case:
+Rec = 1|F |∑︂i∈F ziai .(7)
+A recovery completed by the first subsequent code-agent invocation therefore contributes1, one completed by the second
+contributes1/2, and an unrecovered failure contributes0.
+Geometric Regression (Reg.).Reg. measures whether repair removes reference-consistent geometry or introduces new
+reference-inconsistent geometry. LetBi,A i, andRi denote the occupied voxel sets of the pre-repair baseline, repaired output,
+and reference, respectively. We use the first successfully exported STEP model as the baseline when available; otherwise, we
+use the </blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We construct both evaluation subsets from the held-out DeepCAD test split. Deduplication follows the SkexGen preprocessing
+pipeline:eachconstructionhistoryisnormalized,itssketchandextrusionsequencesarequantizedwithsix-bitprecision,andthe
+concatenated sequence is hashed with SHA-256. Histories with the same sketch–extrusion hash form a duplicate group, from
+which only the lexicographically smallest model identifier is retained. Models without a valid converted construction history
+are also excluded from the sampling pool.
+We measure model complexity by the number of sketch primitives plus extrusion operations. The fixed stratified 200-model
+subset contains 40 successfully converted models from each of five command-count intervals: 1–10, 11–20, 21–30, 31–40, and
+41 or more. Within each stratum, cases are selected from a pseudorandom candidate ordering generated with seed 20260705.
+The 1K </blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>All experiments use Python 3.12 and SimpleCADAPI 2.0.0b3. Unless an ablation explicitly changes a component, the imple-
+mentation settings in Table 5 are held fixed. We useretry budgetas an umbrella term for these agent-level termination and
+repairlimits.Datasetsamplingandreplacementorderusethefixedseed20260705.ThehostedLLMendpointsdonotprovidea
+consistently enforceable sampling seed, so generation remains stochastic under the fixed model and temperature settings. Each
+configuration is executed once per selected case, and the reported aggregates are computed across cases.
+Setting Value
+CAD environment Python 3.12; SimpleCADAPI 2.0.0b3.
+Agent step limits At most 30 main-agent tool steps and 20 internal Code Agent steps per invocation.
+Repair limits Bounded search evaluates at most three candidates over at most two target steps; its dependency
+region starts at one upstream hop and may </blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>WeevaluatethesensitivityofTraceCADtotheunderlyingLLMbysubstitutingthebackendusedforthemain-agent,code-agent,
+and vision-model roles while keeping the benchmark, SimpleCADAPI environment, retry budget, and metric implementation
+fixed.Eachbackendisevaluatedonthesame200casesusedforthemainablations.Thethreebackendsarecomparablycapable
+general-purpose LLMs from different model families. Gemini-3.1-Pro-Preview is used for the main-agent and code-agent roles
+in the main-paper results, with Gemini-3-Flash-Preview for vision. GPT-5.4 and Claude-Sonnet-4.6 serve all three roles to test
+whether the findings transfer to other model families at a similar capability level.
+LLM Backend IoU↑CD↓HD↓SUC↑AVG Re↓Tokens (K)↓Latency (s)↓
+GPT-5.4 0.3605 11.30 0.1882100.0% 1.3 82.0 223.6
+Claude-Sonnet-4.6 0.3596 12.090.1826 100.0%1.7 100.6 297.7
+Gemini-3.1-Pro-Preview0.3639 10.920.2002100.0%1.5 103.6 </blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We complement the reported geometry means with two-sided paired Wilcoxon signed-rank tests on the 1K subset, matching
+cases by identifier and retaining finite paired measurements for each metric. Paired differences are oriented so that positive
+values favor TraceCAD: for IoU they are computed as TraceCAD minus the baseline, whereas for distance metrics they are
+computed as the baseline minus TraceCAD. We report Holm-adjustedp-values together with matched-pairs rank-biserial effect
+sizesr rb. Holm correction is applied across all nine geometry comparisons.
+Baseline IoU CD HD
+CADDesigner0.001263(0.124)7.42×10 −29 (0.411)0.001263(0.125)
+CADCodeVerify1.60×10 −32 (0.454)1.84×10 −60 (0.617)2.15×10 −37 (0.483)
+Text2CAD4.10×10 −119 (0.876)2.53×10 −124 (0.882)3.64×10 −112 (0.837)
+Table 8: Paired geometry comparisons. Each entry reports the Holm-adjustedp-value followed byrrb in parentheses; </blockquote></details></li><li><strong>Contribution clarity — pages 14–15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Thelocalized-searchablationinthemainpaperremovesboundedcandidatesearchandexecute-and-promoteselectiontogether.
+We add two controls to examine how the choice of repair targets and the preservation check contribute to final geometry.
+Without dependency-region localization, candidate search can target any modeling step.Without the preservation check,
+weomitshape-deltainspectionforunintendedgeometricchangesandretainordinaryvisualfeedback.Wealsoincludeageneric
+repairbaseline that uses only execution errors and ordinary visual feedback to guide repairs. The full cold-start system and the
+localized-search ablation serve as references.
+TraceCAD full
+(cold-start)
+w/o localized
+search
+w/o dependency-
+region localization
+w/o preservation
+check
+Generic
+repair
+0.0
+0.2
+0.4
+0.6
+0.8
+1.0Normalized metric value
+0.3639 0.3452 0.3419 0.3378
+0.2968
+10.92
+17.00
+18.87
+16.37
+22.47
+0.2002
+0.2175 0.2236 </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +412,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

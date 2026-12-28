@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../../index.html">Research feed</a> <a href="../../most-cited.html">Most cited</a> <a href="../../trending.html">Trending AI &amp; LLM</a> <a href="../../leaderboard.html">Popularity leaderboard</a> <a href="../../coverage.html">Coverage</a> <a href="../../archive.html">Archive</a> <a href="../../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment · <a href="../../papers/quantum-memory-beyond-classical-bounds-for-long-context-language-models-c20565e7.html">Current research card and receipt</a></p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>Quantum Memory beyond Classical Bounds for Long-Context Language Models</h1>
           <p class="hero-copy">Maida Wang, Xiao Xue, Minh Chung, Tobias Guggemos, Peter V. Coveney</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,299 @@
             <p>How language models retain an ever growing context within limited memory is a major challenge in long-context tasks. This paper explores the potential of quantum memory as a contextual resource for language models, specifically by encoding relational information from history into quantum states, with the retrieval m...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The paper provides a substantive, novel, and rigorous bridge between quantum communication complexity (Hidden Matching) and long-context language model memory bottlenecks. The mathematical derivation of classical memory limits is solid, and the hardware implementation on a trapped-ion QPU provides verifiable empirical support.</p>
+      <p>The hardware advantage is demonstrated on a structured relational matching task and relies on low two-qubit gate errors; scaling to larger contexts requires fault-tolerant error correction.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-28T06:55:13.782836+00:00.</p>
+        <p>Coverage: 39452 of 39452 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Quantum Memory beyond Classical Bounds for Long-Context Language Models
+Maida Wang,1 Xiao Xue, 1 Minh Chung, 2 Tobias Guggemos,2 and Peter V. Coveney 1, 3,∗
+1Centre for Computational Science, University College London, London, UK
+2Leibniz Supercomputing Centre of the Bavarian Academy of Sciences
+and Humanities, Boltzmannstrasse 1, 85748 Garching, Germany
+3Centre for Advanced Research Computing, University College London, UK
+How language models retain an ever growing context within limited memory is a major challenge in
+long-context tasks. This paper explores the potential of quantum memory as a contextual resource
+for language models, specifically by encoding relational information from history into quantum
+states, with the retrieval method determined by subsequent queries. In a controlled long-context
+relational task, we rigorously establish an upper bound on accuracy achievable by any </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>classical
+memory given a fixed capacity and surpass this limit on the Quantinuum System Model H2 trapped-
+ion processor. When storing relationships among 64 and 128 people, the single shot accuracy was
+0.965 and 0.882, respectively, higher than that of any classical memory of the same scale. Frozen
+language models can turn this quantum readout directly into natural language answers. Scaling
+further to 12 qubits, we stored context comprising over 100,000 tokens. With error correction, a
+history of a few million tokens would fit in a few dozen logical qubits. This demonstration provides
+verifiable experimental evidence for context specific quantum memory and offers a new starting point
+for future memory architectures in language models that integrate quantum and classical systems.</blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>they
+must decide what to keep before a query arrives, and both
+theory and experiment show that any fixed-size classical
+state must fail on certain recall tasks [19–22].
+Quantum memory can relieve both pressures at once
+for language models. Writing the history into the rela-
+tive phases of a quantum state stores only the relations
+between entities, and each possible query corresponds to
+a different measurement basis on the same state. Be-
+cause these bases do not commute, a classical record as
+small as the quantum register cannot hold the answers
+to all of them, whereas the quantum state can answer
+whichever one is asked: interference at readout brings
+out exactly the relation the query requests. A classical
+memory must therefore decide at the moment of writing
+which relations to keep, while a quantum memory lets
+the query decide. For the relational task studied here,
+exact answers </blockquote></details></li><li><strong>Contribution clarity — pages 1–2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>require at least about
+√
+2nclassical bits,
+but only log2 nqubits. In what follows we make this con-
+crete on a trapped-ion processor, from text to quantum
+state to a language-model answer.
+arXiv:2612.16703v3  [quant-ph]  17 Dec 2026
+2
+FIG. 1. Quantum memory for a language model. (a) Hybrid loop. Facts extracted from the history on a GPU cluster are
+written intoq= log 2 nqubits on Quantinuum H2-2 (1) and stored for a timeτ(2). A later querysselects the readout,
+which returns a pair (i, i⊕s) and whether its members share a team (3). A frozen language model then phrases the answer
+(4). (b) Circuit. Hadamard gates and the diagonal layerD x write|ψ x⟩, andU s rotates the pair basis of masksonto the
+computational basis. (c) Forn= 16, five classical bits can hold the relations among six people (filled dots), and only one
+queried pair falls inside that set. The quantum memory stores every </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>relation as a phase.
+II. T ASK AND QUANTUM MEMOR Y
+A. T ask and memory
+We study how a language model can answer questions
+about a long history that it no longer holds in full. A
+history mentionsn= 2 q people; personicarries aq-bit
+badgeiand belongs to one of two teams,x i ∈ {0,1}.
+As in long conversations, where a model cannot keep ev-
+erything it has read, the history is compressed into a
+memory of fixed size before any question is known, and
+the text is then discarded. A query then asks about rela-
+tions between people: a nonzeroq-bit strings, the query
+mask, pairs each personiwith the person whose badge
+differs fromiin the digits marked bys, namelyi⊕s,
+and a correct answer names any one such pair and states
+whether its two members are on the same team. Ques-
+tions of this kind compare facts that may lie far apart in
+the text, and because the pairing is revealed only by the
+query, the </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>memory cannot know in advance which com-
+parisons will be needed. In communication complexity
+this is a variant of the Hidden Matching problem, one of
+the clearest cases in which quantum memory is exponen-
+tially more economical than classical memory [23–25].
+The quantum memory we use is designed to store such
+relations compactly and to let the query decide which of
+them is read. It is theq-qubit state
+|ψx⟩= 1√n ∑︂
+i∈Fq2
+(−1)xi |i⟩,(1)
+prepared by Hadamard gates and a diagonal phase layer
+Dx (Fig. 1b). Each person is a basis state and the team
+enters only as a sign; reversing every team changes the
+state only by a global sign, so the register stores relations
+between people, not the team of any individual. When
+the query arrives, at mostq−1 CNOT gates and one
+Hadamard gate rotate the pair states (|i⟩ ± |i⊕s⟩)/
+√
+2
+onto the computational basis. A single measurement
+then returns a random </blockquote></details></li><li><strong>Contribution clarity — pages 2–3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>pair of the matching together with
+the relative sign of its two amplitudes, which is exactly
+whether the two people are on the same team. We write
+the probability of a correct answer asp= (1 +V)/2,
+3
+FIG. 2. Quantum memory on Quantinuum H2-2. (a) Single-shot success for 64, 128 and 256 people stored in 6, 7 and 8
+qubits. Shaded bars show the success reachable by any classical memory with the same number of bits, Eq. (2), and dashed
+lines the same bound for eight bits. The hatched bar atn= 256 assumes the extremal graph. Open circles mark the best
+classical strategies found. (b) Success atn= 64 after a hold timeτ, with classical bounds and the best known six-bit strategy.
+(c) Success atn= 64 versus the number|s|of digits marked by the query mask, without hold and after 0.3 s. The curve shows
+Vs ∝f |s| withf= 0.85. Error bars are 95% bootstrap intervals over circuits in (a) and (b) and 95% </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Wilson intervals over
+shots in (c).
+where the visibilityVis one for an ideal memory and
+zero for guessing. Different queries correspond to non-
+commuting measurements, so each copy of the memory
+answers one query, whichever is asked, whereas a clas-
+sical memory must hold answers to all queries at once.
+This is the memory cost of quantum contextuality [26],
+which we now quantify.
+B. Hybrid pipeline
+The language-model part of the system runs on
+Wolpertinger, a cluster of graphics processing units
+(GPUs) within the BEAST testbed of the Leibniz Su-
+percomputing Centre [27], whose nodes each carry one
+NVIDIA A100 GPU with 80 GB of memory. Each his-
+tory is a story of 2368 to 10 392 tokens forn= 64 to
+256. A frozen Qwen2.5-1.5B-Instruct model [28] reads
+the story one sentence at a time, and a small trained
+output layer records, for each sentence, which person it
+mentions and that person&#x27;s </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>team, without error on 512
+held-out stories. These team bits set the phase layer
+Dx on H2-2, a Quantinuum System Model H2 trapped-
+ion processor [29]. When a question arrives, the mea-
+surement outcome is written as one line of text, and a
+frozen language model turns it into an answer; we use
+Qwen2.5-7B-Instruct, gpt-oss-20b and DeepSeek-LLM-
+7B-chat [28, 30, 31]. The system thus extracts facts,
+stores them in quantum memory and answers from that
+memory (Fig. 1a). All language models are used as re-
+leased, without fine-tuning. They are widely used open-
+weight decoder-only Transformers from three developers,
+the architecture of current LLMs [9]. The extractor reads
+hidden states and therefore uses open weights, whereas
+the answering model receives the memory as one line
+of text, so any instruction-following model can take its
+place, as the three models in Sec. V show.
+III. CLASSICAL </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>LIMIT
+To judge the quantum memory fairly, we compare it
+with every classical memory of the same size: any pro-
+cedure that compresses the history intobbitsm, pos-
+sibly with shared randomness. The historyxis drawn
+uniformly, and the query masksuniformly from the
+nonzero masks, independently ofx. For a given stored
+message, the answers to theN=n−1 queries pick out
+one pair of people per query. Drawing each pair as a
+link gives a graphG m withNlinks, and an answer is
+correct when the sign it announces,g m,s =±1, matches
+the teams of the two linked people. Writing the teams
+as spinsy i = (−1) xi , the number of correct answers is
+[N+S m(y)]/2, whereS m = ∑︁s gm,s yiyj, with{i, j}
+the pair named fors, is the energy of an Ising model on
+Gm. A union bound over the 2 b messages and a high-
+temperature expansion, derived in Sec. III A, give
+Vcl ≤infλ&gt;0
+bln 2 + ΨN (λ)
+N λ ,(2)
+where Ψ N (λ) = </blockquote></details></li><li><strong>Contribution clarity — pages 3–4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>max |E(G)|=N lnZ G(λ), the maximum
+taken over all graphsGwithNlinks, andZ G(λ) =
+Ey exp(λ ∑︁{i,j}∈G yiyj) is the zero-field ferromagnetic
+Ising partition function onGat inverse temperatureλ. In
+words, ab-bit message lowers the entropy of the history
+by at mostbln 2, and Eq. (2) limits the correct answers
+4
+this can buy through the Ising model onNlinks that
+orders most easily.
+The most easily ordered model can be found exactly
+(Sec. III B): it is a group of about
+√
+2npeople all linked
+to one another. Evaluated on this graph with rigorous
+rounding, Eq. (2) shows that a classical memory as large
+as the quantum register answers correctly with probabil-
+ity at most 0.852 atn= 64 and 0.799 atn= 128. The
+best strategies we found by computer search reach only
+0.640 atn= 128, because they spread their links over
+many people. If every query must be answered correctly,
+Eq. (2) requires </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>126 and 510 bits.
+The picture also explains why the best strategies found
+by computer search stay well below the bound. Memo-
+ries whose decoding graphs contain no closed loops are
+limited toV≤
+√︁
+2bln 2/N. Atn= 128 with seven bits,
+this givesV≤0.276, orp≤0.638. The best strat-
+egy found reaches 0.640, close to this value: its decoding
+graphs spread their links over about 96 of the 128 people,
+whereas the extremal graph places them among 17 [32].
+IV. HARDW ARE
+All hardware experiments were run on the Quantin-
+uum H2-2 trapped-ion processor (protocol in Sec. IV B).
+For histories of 64 and 128 people, the quantum memory
+answers a query correctly in a single shot with probability
+0.965 and 0.882, against at most 0.852 and 0.799 for any
+classical memory of the same size, with the lower ends of
+the 95% intervals also above these bounds (Fig. 2a). At
+these two sizes the quantum memory </blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>therefore outper-
+forms every classical encoding of the history of the same
+size. Atn= 256 the memory exceeds the best classical
+strategy we found by 15 points and lies at the level of the
+5
+FIG. 3. Answers of different language models from the same memories. Correct answers of gpt-oss-20b, DeepSeek-LLM-7B-
+chat and Qwen2.5-7B-Instruct reading the quantum memory (filled circles) and the best classical memory found with the same
+number of bits (open circles), at (a)n= 128 and (b)n= 256 on H2-2 and (c)n= 4096 in noiseless simulation. The shaded
+region lies below the bound of Eq. (2) for any classical memory of the same size, read by any language model; dashed lines
+assume the extremal graph. Dotted lines show the success of the quantum readout itself. Error bars are 95% bootstrap intervals
+over circuits in (a) and (b) and over stories in (c).
+bound.
+The size at which this benefit holds is </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>set by the noise
+per gate. Modeled as depolarization of the register after
+each two-qubit gate, the effective loss per gate,ϵ, rises
+from 0.12% atn= 64 to 0.26% atn= 256, above the
+native two-qubit error of 0.083% reported for H2-2 at
+the time of the runs [32], most likely from idling and ion
+transport during the longer writes. Since the classical
+bound decreases asq/ √nand the quantum visibility as
+e−ϵn, the benefit holds up to a size that grows as 1/ϵ. At
+n= 256 it holds forϵ &lt;0.27%, close to the measured
+value, which is why this point lies at the bound.
+A. Storage
+We designed the memory so that the stored relations
+are carried by multi-qubit coherence, and the measured
+decay confirms this. Holding the written state for 0.1 s at
+n= 64 before the query leaves the probability of a correct
+answer unchanged and above the classical bound, and
+after 0.3 s it is 0.788, still above the best </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>circuit was run for 40 shots; the
+n= 64 run of ten circuits used ground-truth labels,
+which coincide with the extractor&#x27;s output. To com-
+pare with the classical bound, which concerns a single
+answer, each shot is scored as an independent answer,
+without majority voting. The single-shot success prob-
+abilities are 0.965 [0.948,0.983], 0.882 [0.858,0.904] and
+0.758 [0.730,0.784], with 95% bootstrap intervals over cir-
+cuits. The hold was a sleep instruction on every qubit
+after writing; atn= 64 it gives 0.963 [0.940,0.985] after
+0.1 s and 0.788 [0.713,0.863] after 0.3 s.</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>A language model can turn the measured relation di-
+rectly into an answer, and this holds across models.
+Three frozen models from different developers read the
+same hardware outcomes, and each is compared with the
+best classical memory found with the same number of
+bits, read by the same model (Fig. 3). Atn= 128, gpt-
+oss-20b and DeepSeek-LLM-7B-chat answer correctly in
+87.8% and 86.1% of cases, above the bound of 0.799
+for any classical memory of the same size. This bound
+holds for the whole pipeline, because a classical memory
+read by any language model is still a classical memory of
+the same size. Qwen2.5-7B-Instruct answers correctly in
+77.3% of cases, and every model answers correctly more
+often from the quantum memory than from the classical
+one, here as atn= 4096 (Fig. 3c), with the 95% interval
+of the difference above zero for each model [32]. Fig-</blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Qwen2.5-7B-Instruct next to
+the answer obtained from the classical memory.
+A. Scaling
+For longer histories the separation grows further. To
+answer every query exactly, the classical requirement
+grows exponentially with the number of qubits: 12 qubits
+correspond to at least 90 classical bits and 16 qubits to at
+least 362 (Fig. 4b). In noiseless simulation, a context of
+106 496 tokens about 4096 people is stored in 12 qubits;
+the ideal readout answers all 512 test queries, the best
+12-bit classical strategy we found answers 53.7%, close to
+chance, and the language models answer correctly from
+the quantum readout in up to 99.4% of cases (Fig. 3c).
+7
+B. Standard benchmark
+A quantum memory can also help a frozen language
+model on a standard task outside the theory. On the of-
+ficial BABILong qa2 split [15], a learned 12-qubit mem-
+ory read with 64 shots per story raises the </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>exact-match
+accuracy of a frozen Qwen2.5-1.5B-Instruct model at 2k
+tokens from 16.8% with a GRU memory [41] to 22.5%
+(Fig. 4a).
+The learned memory writes the story into 12 qubits
+chunk by chunk, and its measurement statistics enter the
+frozen language model as soft prompts; it was simulated
+without noise, with 64 shots per story [32]. Each answer
+is one of six locations, so guessing gives 1/6. On the 999
+official BABILong qa2 stories, split into chunks of 256
+tokens, the quantum memory answers 225, 192 and 190
+correctly at 2k, 4k and 8k tokens, against 168, 177 and
+165 for the GRU memory and 118, 137 and 148 without
+memory. McNemar tests against the GRU givep= 9.2×
+10−4, 0.41 and 0.15.
+VI. DISCUSSION
+For deferred relational queries, a quantum register ad-
+dresses both pressures on long-context models described
+at the outset. First, it is small: its size grows as log 2 n,
+while any </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +365,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

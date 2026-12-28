@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Assessment unavailable · Retry deferred during cooldown</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>BM25 beats the embeddings, and everything beats the haystack: a pre-registered, sealed, token-matched shootout for agent-memory retrieval</h1>
           <p class="hero-copy">Nikolas Sapalidis</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,207 @@
             <p>We run a pre-registered, sealed, token-matched comparison of retrieval mechanisms for long-horizon agent memory on LongMemEval-S (500 questions, ~128K-token haystacks). Five arms shared one answer model, judge, and 4,000-token retrieval budget: last-4K control, keyword grep over a flat markdown store, SQLite FTS5 (B...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Assessment unavailable</h2>
-      <p>Manuscript unavailable; no scientific decision.</p>
-      <p>No promotion; review candidates may remain pending indefinitely.</p>
+      <h2>Passed AI screen</h2>
+      <p>The work presents a transparent, reproducible, and methodologically sound empirical study that highlights critical methodological vulnerabilities in agent-memory benchmarking while rigorously testing its core hypotheses.</p>
+      <p>The manuscript candidly acknowledges key limitations: reliance on a single primary answerer model and benchmark, use of a lightweight 137M parameter embedding model, procedural rather than cryptographic sealing, quota dropouts during cross-model replication, and lack of cross-family judge agreement.</p>
       <p>Publication: repository only. Zenodo deposit; no external journal/conference publication evidence in supplied metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: title_and_abstract.</p>
-        <p>Assessor: deterministic. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
-        <p>Assessed: 2026-12-27T05:55:09.848290+00:00.</p>
-        <p>Coverage: unknown of unknown eligible manuscript characters; omitted body: unknown. Extraction complete: False.</p>
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-28T06:50:06.332007+00:00.</p>
+        <p>Coverage: 17785 of 17785 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The agent-memory market sells increasingly elaborate retrieval machinery, against a folk alternative that costs
+nothing: keep the conversation in markdown files and search them with a 1994 ranking function. Nobody had
+compared these under the conditions that decide a build decision — an equal token budget, a judge validated from
+both sides, and end-to-end cost accounting — so we ran that comparison on LongMemEval-S (500 questions,
+~128K-token haystacks) with a sealed, hash-locked 200-question final split, a pre-registered design, and a frozen
+judge (leniency 1% on planted wrong answers, strictness 96.5% on planted correct ones, both adversarially
+audited). At a matched 4,000-token budget with the same answer model, judge, and price: BM25 over the
+markdown store scored 52.5%, plain keyword matching 42.5%, the whole 128K-token haystack pasted into
+the model 32.0%, and chunked embedding </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>retrieval 26.0% — the vector arm (the mechanism class inside
+every commercial memory layer) significantly underperformed the lexical arms (grep vs vec +17.0 points, Holm p
+= 0.010), and the 32-year-old ranking function significantly beat keyword matching (+10.0 points, Holm p =
+0.013). A no-context control scored 15.0% — quantifying benchmark leakage and showing that a recent-turns
+baseline adds nothing beyond parametric memory. Just as important are the instrument findings we caught and
+publish: a single packing-policy choice moved arms by up to 24 points, a one-sentence judge-prompt change
+moved an arm by 10 points, and our own v1 headline (vectors win) was an artifact of a packing bug we fixed and
+report. None of the arms exceed 53%: at this scale the honest summary is that the machinery debate is mostly a
+debate about instrument choices, and the cheap, auditable thing is competitive </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>LongMemEval-S: 500 questions over ~128K-token conversation haystacks, spanning multi-session (133),
+temporal-reasoning (133), knowledge-update (78), single-session-user (70), single-session-assistant (56), and
+single-session-preference (30) types. Question ids sorted by sha256(&quot;dumb-memory-v1&quot; + question_id): first
+100 = open dev split; next 200 = final split, locked in sealed/final_lock.json before any final run; remaining
+200 unused. The seal is procedural (lock committed before final runs; contents untouched per git history), not
+cryptographic — a limitation we state rather than overclaim.</blockquote></details></li><li><strong>Contribution clarity — pages 2–3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>All arms share the answer model, identical prompts, and — except the reference arm — a 4,000-token retrieval
+budget packed in rank order (the scorer&#x27;s ranking, not chronology; see §4.3 for why this matters):
+ arm
+mechanism
+n (final)
+blind
+contamination probe: no context at all
+60
+lastk
+trivial control: final 4K tokens
+200
+grep
+flat markdown store (one file per session);
+whole-word term scoring; ±1 neighbor
+turns, rank-packed
+200
+fts5
+SQLite FTS5 (BM25) over the same turns,
+same packing
+200
+vec
+400-token chunks, nomic-embed-text
+(local, free), cosine top-chunks,
+rank-packed
+100
+fullctx
+reference arm, uncapped: the entire
+~128K-token haystack
+50
+BM25 BEATS THE EMBEDDINGS — dumb-memory study DUMB-MEMORY-V1
+3
+vec and fullctx subsamples are the first 100/50 final qids in hash order, pre-declared before sealing (Amendment
+A).</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>One judge (claude-haiku-4-5, fact-equivalence prompt) grades every arm of every model. Its validation on dev,
+by plant class:
+ audit
+instrument
+result
+gate
+leniency
+100 typed wrong plants
+(numbers scaled, cross-question
+transplants)
+1% accepted
+≤20% ✓
+leniency
+100 model-generated near-miss
+wrong answers (realistic errors)
+1% accepted
+≤35% ✓
+strictness
+100 verbatim golds + 100
+fact-preserving paraphrases
+96.5% accepted
+≥85% ✓
+Reaching this instrument took three iterations we report in full (§4.3): the v1 judge was validated only against
+wrong answers — a prompt that rejects everything passes that test — and the two-sided audit exposed a 27%
+false-rejection rate, plus a broken paraphraser in our own audit tooling that our first fix silently failed to patch. The
+frozen v2 judge is the instrument for every number below.</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Two-sided exact paired sign tests on per-question judge correctness; 95% percentile bootstrap CIs (2,000
+resamples, seed 11) over questions; Holm correction across the four-arm comparison family is primary. Power
+(precomputed): n=200 detects an 8-point delta, n=100 a 12-point delta (α=0.05, two-sided, power≈0.8); n=50
+detects ≈20 points. No peeking: one seal, one unseal per study version.</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>BM25 BEATS THE EMBEDDINGS — dumb-memory study DUMB-MEMORY-V1
+4
+ Frontier
+arm
+n
+accuracy
+tokens/question
+$/question
+p50 / p95 latency
+fts5 (BM25)
+200
+0.525
+3,839
+$0.0043
+1.1 / 1.8 s
+grep
+200
+0.425
+3,694
+$0.0041
+1.6 / 3.0 s
+fullctx
+50
+0.320
+125,354
+$0.1260
+2.6 / 4.6 s
+vec
+100
+0.260
+3,730
+$0.0041
+0.9 / 1.9 s
+lastk
+200
+0.155
+3,820
+$0.0041
+0.6 / 1.2 s
+blind
+60
+0.150
+84
+$0.0004
+0.7 / 1.0 s</blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Forest
+BM25 BEATS THE EMBEDDINGS — dumb-memory study DUMB-MEMORY-V1
+5
+comparison
+delta
+bootstrap 95% CI
+raw p
+Holm p
+verdict
+fts5 vs grep
++0.100
+[+0.03, +0.17]
+0.0066
+0.0132
+significant
+vec vs grep
+−0.170
+[−0.28, −0.06]
+0.0033
+0.0100
+significant
+lastk vs grep
+−0.270
+[−0.34, −0.20]
+&lt;0.0001
+&lt;0.0001
+significant
+fullctx vs grep
+−0.040
+[−0.16, +0.08]
+0.754
+0.754
+indistinguishable
+(n=50, MDE≈20
+pts)</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>I1 — One packing decision moved arms by up to 24 points. Study v1 packed retrieved items chronologically,
+silently discarding each scorer&#x27;s ranking. Fixing this — rank-order packing, one line of code — moved the sealed</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>win (p=0.043)&quot; to &quot;vectors lose (Holm p=0.010)&quot;. Both packings are defensible; the v1 result and the v2 result
+cannot both be the mechanism&#x27;s voice. The gap between published memory systems (typically &lt;15 points) is
+smaller than the gap between two reasonable harness choices (up to 24 points here).
+I2 — The judge prompt is worth 10 points. Re-grading identical answers with the fair prompt moved lastk
+25.5%→15.5% (22/200 verdicts changed). A one-sentence judge-prompt change outweighs most published
+system gaps in this genre.
+I3 — The benchmark leaks 15 points. The blind arm (no context) scores 15.0% — the answer model carries
+parametric knowledge of benchmark keys. lastk (15.5%) is indistinguishable from blind: the recent-turns
+baseline adds nothing beyond leakage. Absolute numbers are inflated ~15 points; arm comparisons share the leak.
+I4 — Two-sided validation is not optional. Our v1 </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>judge had 1% leniency and ~73% strictness — it passed the
+one-sided gate while rejecting a quarter of correct answers. Any memory-paper judge validated only against
+wrong answers should be presumed unvalidated.</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>gemini-2.5-flash (free tier) as answerer with the same frozen judge and harness: the grep arm completed 141 of
+200 questions (persistent 429 quota exhaustion; near-random dropout, disclosed) and scored 19.1% on the
+completed subset against claude&#x27;s 42.5% on the same questions; the fts5 arm completed 110 questions and scored
+23.6%. On the 80 common questions, fts5 vs grep is +1.3 points (95% CI [−0.06, +0.10], sign p = 1.0) —
+directionally consistent with the haiku result, not independently significant at this n. An exploratory qwen3:0.6b
+slice (0.6B parameters, local, free; n=50, grep and fts5, same frozen judge) scored 16.0% and 18.0% — at the
+floor: a 0.6B model gains almost nothing from better retrieval. Honest summary of the replication effort: model
+choice moves absolute accuracy by ~23 points between claude and gemini; the BM25-over-grep ordering is
+directionally consistent across </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>One primary model (haiku-4.5), one benchmark, one budget (4K), one embedder (137M params — vendors ship
+larger embedders plus reranking; our vec result is a lower bound on the class only in effort, not in guarantee). The
+judge and answerer share a model family; cross-judge agreement was attempted and abandoned on quota (gemini
+429s). The blind probe bounds leakage at 15% but cannot partition it by arm. Per-type cells are underpowered. The
+seal is procedural, not cryptographic. gemini replication is partial (141/200, dropout from 429s). qwen slice is
+exploratory. And study v1&#x27;s opposite headline is preserved in git history as a warning: we found the &quot;vectors win&quot;
+result, published it in draft, and retracted it upon instrument audit — the field needs more of that loop, faster.</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The pre-registration (committed before sealing) fixed: split salt and sizes, arm definitions, budget, judge gates,
+metrics, statistics. Amendments, all in the committed ledger results/DEVIATIONS.md: A (pre-seal) vec/fullctx
+subsamples; B rank-packing fix + fullctx uncapped (post-review; the defect a hostile reviewer caught); C judge
+frozen v2 after two-sided audit; D blind contamination probe; E partial gemini replication + qwen slice; F Holm
+correction primary. v1 artifacts preserved alongside v2. An independent statistical verifier (subagent) recomputed
+every number from raw artifacts and found no discrepancies beyond rounding; its report is committed at
+results/stats_verification.md, and an independent hostile review at the same path shaped §4.3.</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -94,7 +285,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>
@@ -110,7 +301,7 @@
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Provenance</p>
-            <ul><li>Metadata sources: openalex</li><li>Latest revision / source update: 2026-12-27</li><li>Publication date source: openalex</li><li>Publication date precision: day</li><li>Publication date confidence: medium</li><li>Relevance source: deterministic screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-27 05:43:14</li><li>Last seen by Paper Scout: 2026-12-27 12:20:40</li></ul>
+            <ul><li>Metadata sources: openalex</li><li>Latest revision / source update: 2026-12-27</li><li>Publication date source: openalex</li><li>Publication date precision: day</li><li>Publication date confidence: medium</li><li>Relevance source: deterministic screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-27 05:43:14</li><li>Last seen by Paper Scout: 2026-12-28 06:40:23</li></ul>
             <ul><li>DOI: 10.5281/zenodo.25613333</li><li>OpenAlex: W7254659686</li><li>OpenAlex IDs: W7254659686</li></ul>
           </section>
           <section class="detail-panel">

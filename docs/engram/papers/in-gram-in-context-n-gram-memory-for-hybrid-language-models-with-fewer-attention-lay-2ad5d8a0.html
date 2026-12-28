@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../../index.html">Research feed</a> <a href="../../most-cited.html">Most cited</a> <a href="../../trending.html">Trending AI &amp; LLM</a> <a href="../../leaderboard.html">Popularity leaderboard</a> <a href="../../coverage.html">Coverage</a> <a href="../../archive.html">Archive</a> <a href="../../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>In-gram: In-Context N-gram Memory for Hybrid Language Models with Fewer Attention Layers</h1>
           <p class="hero-copy">Keston Aquino-Michaels</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,423 @@
             <p>Recent open hybrid language models mix linear-attention and softmax-attention layers at ratios up to 7:1, and the softmax-attention cache grows with the context. One role of softmax attention is to recall earlier text verbatim. In software-agent trajectories, copying what followed the longest earlier match predicts...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The study demonstrates high empirical rigor with committed pre-registered hypotheses, comprehensive ablation controls, appropriate statistical significance tests with multiple-testing corrections, and clearly scoped conclusions.</p>
+      <p>The author transparently discusses constraints including evaluation limited to 16k-token contexts, relatively small model scale (up to 115M parameters and 1.31B training tokens), and degraded performance relative to attention on older-value tokens.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-28T07:03:02.185511+00:00.</p>
+        <p>Coverage: 75749 of 75749 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Recent open hybrid language models mix linear-attention and softmax-attention layers at
+ratios up to 7:1, and the softmax-attention cache grows with the context. One role of softmax
+attention is to recall earlier text verbatim. In software-agent trajectories, copying what followed
+the longest earlier match predicts 78.8% of next tokens. We introduce In-Context N-gram
+Memory (In-gram), in which each occurrence of anN-gram writes a note into a slot addressed by
+the N-gram&#x27;s hash, and later occurrences read that slot at a constant cost per token. At equal
+training steps on 16k-token agentic contexts,In-gram lets a hybrid reach lower loss with fewer
+softmax-attention layers than a 3:1 hybrid without it. After 164M training tokens, anIn-gram
+model with no softmax-attention layers is 0.102 nats per token below a parameter-matched 3:1
+hybrid. With eight times more training (1.31B tokens), a </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>7:1 hybrid withIn-gram is 0.06 nats
+below both a 3:1 and a 7:1 hybrid without it.In-gram&#x27;s state in our models is 2.8 times smaller
+than the cache of a single softmax-attention layer after 16k tokens of a session, and 6.0 times
+smaller after 131k.</blockquote></details></li><li><strong>Contribution clarity — pages 2–3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>earlier positions
+through an attention mask. We insert it once, after the first block of a Gated DeltaNet model or
+hybrid.
+We evaluateIn-gram in Gated DeltaNet models and hybrids of 55.9M to 115.3M parameters and
+compare them with hybrids of 30.4M to 88.4M parameters that lack it, all trained on SWE-rebench
+2
+agent trajectories with a context of 16,384 tokens. We compare models at equal training steps on
+eight seeds and commit each test to the repository before the runs that it adds (Section 3). After
+164M training tokens, a model withIn-gram and no softmax attention reaches a loss 0.102 nats
+per token lower than a parameter-matched 3:1 hybrid (Figure 3). A difference remains when the
+hybrid is given the same hashed table without writes (0.137 nats) and when the n-gram cache is
+interpolated into both models (0.023 nats). After 1.31B training tokens, a 7:1 hybrid withIn-gram
+reaches 0.448 </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>nats per token, compared with 0.510 for the 3:1 hybrid and 0.508 for the 7:1 hybrid
+without In-gram (Figure 4). In a session of 131,072 tokens,In-gram&#x27;s state in our models is 6.0
+times smaller than the cache of one softmax-attention layer (Figure 7). Section 5 estimates the
+consequence for serving: if a model shaped like Qwen3.8-Flash-Next maintains its loss with half of
+its softmax-attention layers andIn-gram, the largest context that fits on a laptop with 128 GB of
+memory increases from 434k to 744k tokens.</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Let w1,...,w L be the token ids of a context, and letxt∈R d be the hidden state at position
+t where the layer is inserted. For a cue lengthN, the cue at positiont≥N is the N-gram
+c= (w t−N+1,...,w t)that ends there. A polynomial hash maps it to a 61-bit address,
+aN(c) =
+(︂N−1∑︂
+i=0
+(wt−i + 1)piN mod (261−1))︂⊕sN,(1)
+with a primepN and a constantsN for each cue length. We use six cue lengths,N∈{ 1, 2, 4, 8, 16, 32},
+and each has its own memory.
+A cue addresses two vectors of widthdm = 64, a slot and a table row. TheslotSc belongs to
+the current context: it is created at zero when the context first writes toc and is keyed by the
+full address, and two different cues therefore share a slot only if their 61-bit addresses collide. The
+table row Rc is a parameter that all contexts share, one row of a learned table with216 rows per
+cue length, selected by a second hash of the address (the </blockquote></details></li><li><strong>Contribution clarity — pages 3–4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>At every positionp and for each cue length, the layer writes to the slot of the cuec that ends at
+p−1. The notev p and the write strengthβp are computed from the hidden state atp:
+vp =W vxp, β p =σ(u⊤xp +b), S c←S c +βp (vp−Sc).(2)
+Wv∈R dm×d, u∈R d and b are learned for each cue length. The note describes the token that
+followed the cue, and the slot is a weighted sum of the notes written under the cue: its weights sum
+to less than one because the slot starts at zero, and of two notes with equal write strength the later
+one has the larger weight.
+3
+At positiont and for each cue length, the layer reads the slot and the table row of the cuec
+that ends att:
+rNt =R c +Sc.(3)
+Here Sc contains the writes of all positions beforet. If the context has not yet written toc, Sc is
+zero and a flageNt is set to 1. A positiont&lt;N has no cue of lengthN; its read is zero with the
+flag set. Letmt be the </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>concatenation ofrNt andeNt over the six cue lengths. The layer adds a gated
+projection ofmt to the hidden state:
+αt =σ
+(︃⟨norm(xt),norm(W Kmt)⟩√
+d
+)︃
+, x t←x t +αtWOmt,(4)
+where norm is RMS normalization with a learned gain andWK,WO∈R d×6(dm+1). The gateαt is a
+scalar that compares the read with the hidden state, and the model can use it to attenuate a read
+that does not fit the current context.
+When the cue that ends att also ended at an earlier positiont′, its slot contains a note computed
+from xt′+1, the hidden state at the token that followed. The read therefore supplies positiont,
+which predictswt+1, with a representation of the earlier continuations of its lastN tokens, for six
+values ofN at once. The table row is trained over the whole corpus, and it is the entire read for a
+cue that the context has not written. The example of Figure 1b shows the two roles: in the first
+16,384 </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Because the addresses depend on token ids alone, the positions that write to each slot, and the
+state that each read receives, are known before the forward pass. For every batch we compute
+this schedule on the CPU: the writes are sorted by slot and position, and each read receives a
+pointer to the last write that precedes it. The write of Equation 2 is an affine map of the slot,
+S↦→ (1−β )S +βv, and a composition of affine maps is affine. A parallel prefix scan within each
+slot [13] thus yields the state after every write, at a depth logarithmic in the largest number of
+writes to one slot. The scan computes the same states as sequential execution of the writes, and
+gradients reach the notes, the write strengths, the gate and the table rows.
+During decoding, each new token hashes one cue per cue length, reads one slot and one table
+row, and writes one slot, at a cost that is independent </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We train and evaluate on SWE-rebench agent trajectories that were recorded with OpenHands
+[2, 22, 27]. Each trajectory is rendered as text in message order: the message text, each tool call as
+JSON of its name and arguments, and each tool output verbatim. The system prompt, which is the
+same in every trajectory, is omitted. We tokenize with the GPT-2 byte-pair vocabulary and use the
+first 16,384 trajectories of the dataset. A hash of the repository name assigns each repository to
+training or evaluation, and no repository therefore occurs in both: 15,680 trajectories (1.65B tokens)
+form the training set and 704 trajectories (69.8M tokens) are held out. A training example is a
+window of 16,384 consecutive tokens from one trajectory. Trajectories are drawn with probability
+proportional to their length, and the start of the window is uniform.
+Every model is a stack of blocks, each of which </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>G).
+We evaluate every model on the same 32 held-out windows of 16,384 tokens.Lossis the mean
+negative log-likelihood per token on these windows, in nats. We selected learning rates and cue
+lengths on seeds 0 and 1 (Tables 13 and 12). Confirmatory comparisons use seeds 20–27, which
+were not used for selection:n = 8runs per arm, paired by seed. A seed sets the initialization and
+the order of the training windows: stepk of seeds draws its window from a generator seeded with
+1000s +k, two seeds that differ by one therefore train on the same windows at an offset of 1,000
+steps, and both models of a pair train on the same windows. For each comparison we committed
+the arms, the metric and the test to the repository before the runs of its new arms started; in rows
+1 to 4 and 7 of Figure 3, one of the two arms consists of runs from an earlier comparison. The
+test is a one-sided Wilcoxon </blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>signed-rank test on the paired differences, with a Holm correction
+inside each pre-registered family of two to four tests. Withn = 8the smallest attainable p is
+1/256 = 0.0039; the Holm-adjusted values0.008,0 .012and0 .016in our tables therefore all indicate
+that the eight differences share one sign. We write∆for the loss of the model withIn-gram minus
+5
+the loss of the reference, and report its mean with a 95% percentile-bootstrap interval over seeds
+(10,000 resamples). Results on seeds 0 and 1 are exploratory and are labelled as such. The code
+that produced these results, the configuration, log and per-token losses of every run, a reference
+implementation ofIn-gram and the pre-registration files with their commit times are available at
+https://github.com/no-way-labs/in-gram.</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>In the 32 evaluation windows, theN-gram that precedes a token has already occurred in the same
+window for 94.6% of tokens atN = 1, 77.0% atN = 4and 65.5% at N = 8. A lookup with no
+parameters, which finds the longest earlier match (N = 8down to1) and copies the token that
+followed its most recent occurrence, predicts 78.8% of next tokens. These windows are cut from
+longer sessions: the held-out trajectories have a median of 96k tokens, and repeats become more
+frequent and longer with depth (Figure 2). The preceding 8-gram has occurred earlier for 53.2% of
+tokens at positions 8k to 16k and for 90.2% beyond 128k, and the lookup predicts 73.5% and 91.6%
+of tokens at these depths. The contexts of 16,384 tokens that we train and evaluate on therefore
+contain fewer of the repeats that In-gram reads than a full session does.
+Because a lookup predicts this share of tokens, we include a baseline </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>that operates at inference
+time, the n-gram cache. At each position it finds the longestN≤ 8whose N-gram occurred earlier
+and predicts from the counts of its earlier continuations. We mix it with a model using one weight
+per matchedN, fit the weights on 16 windows and score the other 16, in both directions. On seeds
+0 and 1 the cache lowers the loss of GDN from 1.002 to 0.683 and the loss of the 3:1 hybrid from
+0.722 to 0.621. We therefore report each∆twice: between the two models, and between the two
+models with the cache mixed into both.
+1k 4k 16k 64k 256k
+0
+25
+50
+75
+100 N= 1
+N= 8
+N= 32
+Position in the session (tokens)
+Share of tokens (%)
+(a) PrecedingN-gram occurred earlier
+1k 4k 16k 64k 256k
+0
+25
+50
+75
+100
+lookup right
+far 8-gram match
+older value
+Position in the session (tokens)
+Share of tokens (%)
+(b) Lookup accuracy and token kinds
+Figure 2:Repeat statistics of the 704 held-out </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>parameter-matched
+vs. 3:1 hybrid (55.8M) with a staticN-gram table
+vs. 3:1 hybrid (54.2M), both models12×384(ours 80.3M)
+vs. 3:1 hybrid (88.4M), both16×512(ours 115.3M), 328M tokens
+vs. 3:1 hybrid (30.4M), both trained for 328M tokens
+vs. 3:1 hybrid (30.4M) trained twice as long, 328M tokens
+Our model: 7:1 hybrid + In-gram
+8×256, 55.9M parameters, 1.31B training tokens
+vs. 3:1 hybrid (30.4M)
+vs. 7:1 hybrid (30.4M)
+←lower loss for our model alone cache
+−0.142
+−0.102
+−0.137
+−0.127
+−0.058
+−0.072
+−0.015
+−0.063
+−0.060
+−0.046
+−0.023
+−0.042
+−0.044
+−0.021
+−0.024
++0.026
+−0.036
+−0.034
+Loss of our model minus loss of the reference model (nats per token)
+models alone (small dots: seeds) n-gram cache in both models
+Figure 3:The pre-registered comparisons. Each bold heading names our model, and each row below it
+compares that model with one reference model that has noIn-gram. The horizontal axis is </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Figure 3 shows every pre-registered comparison, and Table 2 in the appendix gives the losses and
+tests in the same order. At equal training steps, a GDN withIn-gram and no attention reaches a
+lower loss than each 3:1 hybrid we trained. Against the 3:1 hybrid of the same depth and width
+(30.4M parameters), the loss is 0.607 against 0.749, and∆ =−0.142nats (95% CI[−0.166,− 0.127];
+8 of 8 seeds; Holmp = 0.012). One hybrid run is an outlier (seed 20, loss 0.835); the median
+difference is−0.134.
+The model withIn-gram has 56.0M parameters, of which 25.2M are rows of the hashed table;
+the 30.4M hybrid is therefore the smaller model. The second and third rows of Figure 3 are controls
+for that difference. A 3:1 hybrid with 12 blocks of width 384 has 54.2M parameters and reaches
+0.709, and∆ =−0.102([−0.113,− 0.092]; 8 of 8; Holmp = 0.008). A 3:1 hybrid that includes the
+same hashed table with its </blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>writes disabled, a staticN-gram table, has 55.8M parameters (0.1M
+of them are write projections that it does not use) and reaches 0.745, against 0.749 for the hybrid
+without the table, and∆ =−0.137([−0.179,− 0.104]; 8 of 8; Holmp = 0.016). Table parameters
+without the writes therefore do not account for the difference. The difference also holds at two
+larger sizes (fourth and fifth rows):−0.127with 12 blocks of width 384 and−0.058with 16 blocks
+of width 512, the latter on four seeds.
+The open squares of Figure 3 interpolate the n-gram cache into both models. In these five
+rows, each∆retains its sign and decreases in magnitude to between−0.046and −0.021. The
+7
+0 0.5 1
+0.4
+0.6
+0.8
+1.0
+1.2
+Training tokens (billions)
+Loss (nats per token)
+(a) Loss during the 1.31B-token runs
+7:1 hybrid
+3:1 hybrid
+7:1 hybrid + In-gram
+33 100 328 1000
+0.05
+0.1
+0.2
+0.5
+1
+Training tokens (millions)
+3:1 hybrid </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>loss minus ours (nats)
+(b) Advantage over the 3:1 hybrid within each run
+GDN + In-gram, 164M tokens
+GDN + In-gram, 328M tokens
+7:1 + In-gram, 1.31B tokens
+Figure 4:(a) Held-out loss during the 1.31B-token runs of the 7:1 hybrid withIn-gram, the 3:1 hybrid and
+the 7:1 hybrid; lines are means over seeds 20–27 and bands span the lowest and highest seed. The final losses
+are 0.448, 0.510 and 0.508 (last two rows of Figure 3). (b) Loss of the 3:1 hybrid minus loss of the model with
+In-gram, at the evaluations within each group of runs (the legend gives our model and the training tokens of
+the group), on logarithmic axes. Every run follows a cosine schedule over its own length; only the last point
+of each curve is a finished run.
+cache recovers 0.123 nats for the 30.4M hybrid (0.749 to 0.627) and 0.027 nats for the model with
+In-gram (0.607 to 0.580). Against the parameter-matched hybrid the </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The difference from the 3:1 hybrid decreases when both models are trained for longer (sixth row of
+Figure 3). With both at 20,000 steps (328M tokens),∆ =−0.072([−0.085,− 0.061]; 8 of 8; Holm
+p = 0.016), half of the−0.142at 164M tokens. A further pre-registered test allows the hybrid
+twice the steps of our model (seventh row). It bounds a comparison at equal wall-clock, because
+our training steps withIn-gram were 1.07 to 1.19 times slower (Appendix A.3). The model with
+In-gram retains the lower loss (∆ =−0.015,[−0.028,− 0.003]; 6 of 8 seeds; Holmp = 0.039). With
+the n-gram cache on both sides the hybrid has the lower loss (+0.026,[+0.020, +0.032]; 0 of 8 seeds).
+The longest runs test a hybrid that retains one of the two attention layers (Figure 4a). We
+trained three models for 80,000 steps (1.31B tokens, less than one pass over the 1.65B tokens of the
+training set): a 7:1 hybrid </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>withIn-gram, the 3:1 hybrid and the 7:1 hybrid, all with the learning
+rates of the 164M-token runs (Section 3). The 7:1 hybrid withIn-gram reaches 0.448, which is below
+the 3:1 hybrid at 0.510, the primary test (∆ =−0.063,[−0.071,− 0.054]; 8 of 8; Holmp = 0.008),
+and below the 7:1 hybrid at 0.508 (∆ =−0.060,[−0.067,− 0.055]; 8 of 8; Holmp = 0.008). With
+the n-gram cache on both sides the differences are−0.036and−0.034, each on 8 of 8 seeds.
+Without In-gram, the two hybrids end at the same loss: the 3:1 hybrid minus the 7:1 hybrid is
++0.002(95% CI[−0.011, +0.014]; n = 8; post hoc). At 1.31B tokens the 7:1 hybrid withIn-gram
+is therefore 0.06 nats below a hybrid without it at either attention count. Within these runs, its
+advantage over the 3:1 hybrid decreases from 0.280 nats at 8,000 steps to 0.063 at 80,000, and by
+0.006 over the last 8,000 steps, when the cosine schedule is near its </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We trained every combination ofA∈{ 0, 1, 2, 4} attention layers andP∈{ 0, 1, 2, 4} placements
+(Figure 5). Each cell has two seeds and trains for 164M tokens; the grid is exploratory, with its
+analyses fixed before it ran. WithoutIn-gram, the loss depends on the attention layers: 1.002 with
+none, 0.995 with one, 0.722 with two and 0.742 with four. With one placement, all four cells lie
+between 0.594 and 0.609, and the largest difference between two attention counts is 0.015 nats.
+Further placements lower the loss at everyA, to between 0.575 and 0.584 atP = 4. One placement
+without any attention layer is already 0.113 nats below the 3:1 hybrid without In-gram.
+On the same grid, we decompose the cost of removing both attention layers,C(P ) =L(A=0,P )−
+L(A=2,P ), by token type (Figure 6). WithoutIn-gram it is 0.280 nats per token ([0.215, 0.344]).
+Among the types with at least 1% of tokens, </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>it is largest on far exact repeats, the tokens that
+continue a match of at least 8 tokens whose previous occurrence lies more than 512 tokens back
+(+0.646), and on cues whose earlier continuations all agree (+0.465). With one placement the cost
+over all tokens is 0.015 ([0.010,0.020]) and the cost on far exact repeats is 0.000 ([−0.003,0.003]).
+The remaining cost atP = 1is concentrated on three types, with 2.1%, 5.4% and 4.7% of tokens.
+These are older-value tokens, where the matched cue had several earlier continuations and the most
+recent one is wrong (+0.053,[0 .036, 0.073]); tokens with no earlier match (+0.053,[0 .026, 0.099]);
+and format tokens (+0.041,[0 .013, 0.102]). In the confirmatory runs (Table 5; post hoc), far exact
+repeats are 16.4% of tokens and likewise account for 60%, 76% and 57% of the difference from the 3:1
+hybrid at 164M, 328M and 1.31B tokens. Without attention, </blockquote></details></li><li><strong>Contribution clarity — pages 10–11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>slot store grows with the context, because a session adds a slot each time it encounters a
+new cue, at most six per token. On held-out trajectories read from their first token, the measured
+rate is below this bound and decreases with depth (Figure 7a). A session has written 2.89 slots
+per token after 16,384 tokens, 1.96 after 65,536 tokens and 1.34 after 131,072 tokens, and between
+65,536 and 131,072 tokens a new token adds 0.67 slots. After 131,072 tokens the store therefore
+holds 1.34 vectors of width 64 per token of context, against a key and a value of width 256 in one
+10
+1k 4k 16k 128k
+0
+2
+4
+6
+Context length (tokens)
+Slots per token
+(a) Slots written per token of context
+1k 4k 16k 64k 128k
+1
+10
+100
+1000
+3:1 hybrid
+7:1 + In-gram
+GDN + In-gram
+Context length (tokens)
+State (MB)
+(b) State per session
+Figure 7:(a) Slots that In-gram has written per token of context, for held-out </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>trajectories read from their
+first token: 704 trajectories up to 16,384 tokens, 566 at 65,536 tokens and 134 at 131,072 tokens. The bound
+is six. (b) State per session of our three models with 8 blocks of width 256, in fp32, computed from these slot
+counts with the accounting of Table 3. At 131,072 tokens it is 537 MB for the 3:1 hybrid, 314 MB for the 7:1
+hybrid withIn-gram and 46 MB for GDN withIn-gram. The dashed line marks 16,384 tokens, the context
+at which the models were trained and evaluated.
+attention layer, a factor of 6.0; after 16,384 tokens the factor is 2.8. With the state of the GDN
+blocks included, a session of 16,384 tokens occupies 12.7 MB for GDN withIn-gram, 46.2 MB for
+the 7:1 hybrid withIn-gram and 67.5 MB for the 3:1 hybrid in fp32 (Appendix A.3), and a session
+of 131,072 tokens 46 MB, 314 MB and 537 MB (Figure 7b). Slot vectors and table rows quantize to
+4 bits </blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Softmax attention andIn-gram perform the same kind of operation, in that each adds to the hidden
+state at a position a vector retrieved from earlier positions of the context; they differ in the key
+used for the retrieval. Attention computes its query and keys from hidden states and stores a key
+and a value for every token, whereas the key ofIn-gram is the identity of the lastN tokens, which
+is known before the forward pass, andIn-gram stores one vector for every distinct cue. Our results
+indicate how much of the retrieval in agentic contexts a key of this kind covers. With one placement,
+the cost of removing both attention layers of a 3:1 hybrid decreases from 0.280 to 0.015 nats per
+token (Figure 6), and a model with no attention layer reaches a lower loss than the 3:1 hybrid at
+equal training steps (Figure 3). The remaining cost falls on tokens whose continuation an exact
+match of </blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>token ids does not determine: cues with several earlier continuations of which the most
+recent is wrong, tokens with no earlier match, and format tokens.
+We conjecture that the attention layers of a hybrid learn a lookup of this kind during training,
+and thatIn-gram provides it from the first step. Two observations are consistent with this conjecture:
+the difference between GDN withIn-gram and the 3:1 hybrid decreases by half between 164M and
+328M training tokens, with far exact repeats accounting for more than half of it (Section 4.4), and
+with In-gram present the attention layers place less of their far attention on the positions that follow
+an earlier occurrence of the current bigram (Appendix A.4). The conjecture does not extend to
+older-value tokens, on which the model without attention is worse than the hybrid. Our runs also
+13</blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>leave open whether the difference vanishes with further training: at 1.31B tokens it is 0.063 nats for
+the 7:1 hybrid with In-gram, and it decreased by 0.006 over the last 8,000 steps.
+The first open question is retrieval at long context: our models are trained and evaluated at
+16,384 tokens, and long-context retrieval is the capability that the 1:1 hybrids of the GLM-5 ablation
+lose [10]; benchmarks of it would test whether a hybrid with fewer attention layers andIn-gram
+retains it. The second is scale: our largest model has 115.3M parameters and our longest run
+1.31B training tokens. The third is the comparison with other in-context memories, specifically
+N-gram heads, memories with learned addresses such as Sparse Delta Memory and latest exact
+match attention, and a trained copy head at the output [11]. For devices with a fixed memory
+budget, we also plan to evaluate a bounded slot </blockquote></details></li><li><strong>Contribution clarity — page 17</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Training Loss
+Ours Reference tokens ours ref.∆ ∆&lt;0p Holm ∆, cache
+GDN with In-gram and no softmax attention, against 3:1 hybrids
+8×256(56.0M)8×256(30.4M) 164M0.607 0.749−0.1428/80.012−0.046
+[−0.166,−0.127] [−0.054,−0.042]
+8×256(56.0M)12×384(54.2M) 164M0.607 0.709−0.1028/80.008−0.023
+[−0.113,−0.092] [−0.028,−0.018]
+8×256(56.0M)8×256+ table (55.8M) 164M0.607 0.745−0.1378/80.016−0.042
+[−0.179,−0.104] [−0.056,−0.030]
+12×384(80.3M)12×384(54.2M) 164M0.582 0.709−0.1278/80.016−0.044
+[−0.137,−0.118] [−0.049,−0.040]
+16×512(115.3M)16×512(88.4M) 328M0.503 0.561−0.0584/4 n/a−0.021
+[−0.080,−0.040] [−0.033,−0.012]
+8×256(56.0M)8×256(30.4M) 328M0.550 0.622−0.0728/80.016−0.024
+[−0.085,−0.061] [−0.031,−0.018]
+8×256(56.0M)8×256(30.4M) 164M/328M0.607 0.622−0.0156/80.039 +0.026
+[−0.028,−0.003] [+0.020,+0.032]
+7:1 hybrid with In-gram, against hybrids without it
+8×256(55.9M) 3:1,8×256(30.4M) 1.31B0.448 </blockquote></details></li><li><strong>Contribution clarity — page 17</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>0.510−0.0638/80.008−0.036
+[−0.071,−0.054] [−0.042,−0.031]
+8×256(55.9M) 7:1,8×256(30.4M) 1.31B0.448 0.508−0.0608/80.008−0.034
+[−0.067,−0.055] [−0.039,−0.031]
+T able 2:Losses and tests for the comparisons of Figure 3, in the same order, at 16k context on seeds 20–27
+(n = 8, paired;n = 4at16 × 512). Models are given as blocks× width with their parameter count; in the first
+group every reference is a 3:1 hybrid, and &quot;+ table&quot; marks the one with a staticN-gram table. Loss is the
+mean over seeds;∆is ours minus reference, with its 95% bootstrap interval over seeds below it.pHolm is the
+one-sided Wilcoxonp after Holm correction within the pre-registered family. In the row marked 164M/328M
+our model trains for 164M tokens and the reference for 328M (Section 4.3). The with-cache difference was
+tested in the first two rows (same adjustedp) and is reported without a test in the others. Per-seed </blockquote></details></li><li><strong>Contribution clarity — page 17</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>losses are
+in Tables 8 and 9.
+Table 2 lists the losses and tests behind Figure 3. Across the 32 evaluation windows, the share
+of tokens that the lookup of Section 4.1 predicts ranges from 63.4% to 98.4%, and from 8k tokens
+of depth on, tokens for which an older continuation is the right one stay between 5.3% and 7.9%
+(Figure 2b). In the first row, the mean difference without the outlier seed is−0.131. The hybrid of
+the parameter-matched control has 54.2M parameters, of which 15.6M lie outside the embedding
+and output layers, against 5.1M for our model outside embedding, output and table. With 12 blocks
+of width 384, GDN withIn-gram has 80.3M parameters against 54.2M for the 3:1 hybrid, and with
+16 blocks of width 512, trained for 20,000 steps on four seeds per arm, 115.3M against 88.4M.</blockquote></details></li><li><strong>Contribution clarity — pages 17–18</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Between 164M and 328M training tokens the hybrid improves by 0.127 nats and the model with
+In-gram by 0.057. On seeds 0 and 1 at 164M tokens, the 7:1 hybrid reaches 0.995 withoutIn-gram
+and 0.607 with it, against 0.722 for the 3:1 hybrid (Figure 5); the 1.31B-token runs test whether
+this ordering persists with eight times more training. WithoutIn-gram, the benefit of the second
+attention layer decreases with training length (post hoc). It is 0.27 nats at 164M tokens on seeds 0
+17
+and 1, and 0.075 nats at 8,000 steps of the long runs. From 56,000 steps on, the two means differ by
+at most 0.003 (Figure 4a), and at the end 3 of 8 seeds have the 3:1 hybrid below the 7:1 hybrid.
+The model withIn-gram also varies less across seeds at the end of training: the standard deviation
+over seeds is 0.002, against 0.013 for the 3:1 hybrid and 0.010 for the 7:1 hybrid.</blockquote></details></li><li><strong>Contribution clarity — page 18</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Seconds per step Peak GPU State at 16k
+Model Steps Parameters median range memory (GB) tokens (MB)
+3:1 hybrid,8×25610k 30.4M 0.122 0.101–0.125 4.3 67.5
+GDN + In-gram,8×25610k 56.0M 0.130 0.116–0.198 5.8 12.7
+3:1 hybrid + static table,8×25610k 55.8M 0.138 0.123–0.148 5.7 67.5
+3:1 hybrid,12×38410k 54.2M 0.156 0.150–0.175 6.6 151.9
+GDN + In-gram,12×38410k 80.3M 0.167 0.161–0.185 8.2 13.3
+3:1 hybrid,8×25680k 30.4M 0.122 0.099–0.135 4.3 67.5
+7:1 hybrid,8×25680k 30.4M 0.122 0.093–0.127 4.4 34.0
+7:1 hybrid + In-gram,8×25680k 55.9M 0.131 0.118–0.160 5.8 46.2
+Table 3:Cost of the models in Table 2. Seconds per step are wall-clock time per training step, including
+data loading and the periodic evaluations, over seeds 20–27; at each evaluation a model withIn-gram runs
+three additional passes with its reads ablated, which are included. Each run used one rented RTX 4090, and
+hosts differ between </blockquote></details></li><li><strong>Contribution clarity — pages 18–19</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>In the grid of Figure 5, four attention layers reach 0.732 at their better learning rate, and a model
+of eight attention layers with no GDN reaches 0.766 at its better learning rate (Table 13). On these
+two seeds the 3:1 hybrid is therefore the best model withoutIn-gram. With two placements the
+four cells lie between 0.584 and 0.590.
+The summary we fixed in advance is the iso-loss attentionA∗(P ): the number of attention layers
+that a model withP placements needs in order to match the 3:1 hybrid withoutIn-gram (0.722),
+found by linear interpolation overA. ForP = 1,2and4, the cell with no attention is already below
+that loss on both seeds, by 0.113, 0.131 and 0.138 nats in the seed mean, and henceA∗(P )≤ 0for
+everyPwe ran.
+18
+With four placements the cost of removing both attention layers is 0.001 over all tokens
+([−0.001, 0.003]), and the intervals for older-value tokens (+0.016,[0 .003, </blockquote></details></li><li><strong>Contribution clarity — page 19</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>0.029]) and for tokens with
+no match (+0.013,[0 .005, 0.021]) still exclude zero (Table 6).In-gram also covers near-duplicate
+lines, which we had expected to depend on attention: their cost decreases from+0.261at P = 0
+to+0 .011at P = 1. Tokens with no match change least (+0.048and+0 .053). On seeds 20–27
+without attention, the model withIn-gram is also worse than the 3:1 hybrid on format tokens
+(+0.012,[0 .005, 0.020]at 328M tokens); with one attention layer, at 1.31B tokens, it is not (−0.007,
+[−0.013,−0.004]).
+To measure where the attention layers attend, we define the induction share of far attention
+as the fraction of the attention mass on keys more than 512 tokens back that falls on positions
+directly after an earlier occurrence of the current bigram, averaged over heads and layers (Table 7).
+In the 3:1 cells it is 0.233 withoutIn-gram and 0.136, 0.181 and 0.174 atP = 1,2and4; </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -88,7 +495,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

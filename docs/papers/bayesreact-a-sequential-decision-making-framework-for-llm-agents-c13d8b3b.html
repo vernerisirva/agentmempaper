@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>BayesReAct: A Sequential Decision-Making Framework for LLM Agents</h1>
           <p class="hero-copy">Haoting Zhang, Shekhar Jain</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,428 @@
             <p>In many applications, LLM agents make sequences of decisions while evidence accumulates and the relevant task state remains uncertain. ReAct grounds these decisions in observations, but leaves the organization of accumulated evidence and the comparison of candidate actions to free-form reasoning. Motivated by large-...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The manuscript meets rigorous scientific standards, presenting a substantive and well-scoped extension to LLM agent planning with strong empirical validation across diverse domains, sound statistical methodology, and honest reporting of limitations.</p>
+      <p>The authors transparently report higher runtime and token costs compared to standard ReAct, the lack of statistically resolved marginal gains from the action assessment component alone, and failure cases when handling intentionally deceptive feedback.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-28T07:05:45.335409+00:00.</p>
+        <p>Coverage: 77590 of 77590 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>In many applications, LLM agents make se-
+quences of decisions while evidence accumu-
+lates and the relevant task state remains uncer-
+tain. ReAct grounds these decisions in obser-
+vations, but leaves the organization of accumu-
+lated evidence and the comparison of candi-
+date actions to free-form reasoning. Motivated
+by large-scale operational analytics for supply
+chains in e-commerce, we propose BayesRe-
+Act, an implicit Bayesian framework for LLM
+agents. BayesReAct maintains a persistent,
+evidence-linked qualitative belief state, updates
+it after each observation, and uses the updated
+belief to assess proposed actions before selec-
+tion. Rather than compute calibrated posterior
+probabilities or numerical utilities, BayesRe-
+Act uses structured qualitative proxies for be-
+lief update and action assessment. We evaluate
+BayesReAct in both industrial applications and
+on public </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>should change
+the agent&#x27;s current explanation or next step.
+To address these challenges, we propose
+BayesReAct, an implicit Bayesian sequential
+decision-making framework for LLM agents.
+Drawing on Bayesian belief-state control and the
+decision-theoretic value of information and compu-
+tation (Kaelbling et al., 1998; Howard, 1966; Rus-
+sell and Wefald, 1991), BayesReAct maintains an
+evidence-linked qualitative belief state that records
+objectives, competing hypotheses, findings, and
+unresolved uncertainty. Each observation updates
+this state before the next action is selected. Condi-
+tioned on the updated belief, BayesReAct qualita-
+tively compares proposed actions in terms of likely
+objective progress, decision relevance, remaining
+completion obligations, and resource cost. This
+comparison covers information gathering, direct
+execution, termination, and compatible composite
+actions; </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>ReAct interleaves reasoning with actions in an ex-
+ternal environment (Yao et al., 2023). Let g denote
+the visible task instruction and Ht the reasoning–
+action–observation history available at interaction
+cycle t. Let rt denote the possibly empty reasoning
+trace produced before the next environment inter-
+action. At each interaction cycle, a ReAct policy
+producesr t and the next external actiona t:
+(rt, at)∼π ReAct(· |g, Ht).
+The environment then returns an observation, and
+the interaction history is extended:
+ot+1 ∼P E (· |Ht, at),
+Ht+1 =H t ⊕(r t, at, ot+1). (1)
+Here, PE abstracts a potentially stateful environ-
+ment, so its response may depend on the prior in-
+teraction history rather than on at alone. This in-
+terleaving grounds reasoning in observations while
+allowing the agent to revise its plan.
+Yet the ReAct loop leaves evidence organization
+and action comparison to the model&#x27;s </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the action. A terminating action ends the
+control loop and produces no further environment
+observation. A feasible action portfolio, possibly
+ordered or contingent, may likewise be treated as a
+composite element ofA t.
+3.2 Implicit Belief Update, Action Assessment,
+and Selection
+BayesReAct preserves these normative roles
+through three qualitative operators. UPDATEBE-
+LIEFmaps new evidence to an updated information
+state, ASSESSACTIONScompares feasible actions
+under that state, and SELECTACTIONchooses the
+next action based on the comparison.
+Qualitative belief update.The ideal belief bt is
+represented by a persistent, structured text record
+˜︁bt containing supported and competing explana-
+tions, material uncertainty, objective progress, and
+evidence provenance. Its entries are maintained
+by the LLM, and the current record is supplied
+as context for subsequent action assessment </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>rather
+than interpreted as a calibrated posterior (Kaelbling
+et al., 1998; Kim et al., 2024). On receiving ot+1,
+UPDATEBELIEFrecords the new evidence and its
+provenance. The LLM assesses whether it strength-
+ens or weakens existing explanations and updates
+the relevant entries, including uncertainty and ob-
+jective progress, while retaining unaffected infor-
+mation. The instruction, reasoning, and selected
+action provide context but are not new external
+evidence; null results and failed actions are obser-
+vations.
+Belief-conditioned action assessment and selec-
+tion.Conditioned on ˜︁bt, ASSESSACTIONSpro-
+duces a natural-language assessment rt that com-
+pares feasible actions according to likely objective
+progress, the decision relevance of possible obser-
+vations, remaining task requirements, and execu-
+Algorithm 1Implicit BayesReAct
+Require:task instructiong, environmentE
+1:t←0,H 0 ← </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>∅
+2: ˜︁b0 ←INITIALIZEBELIEF(g, H 0)
+3:loop
+4:r t ←ASSESSACTIONS(g, H t, ˜︁bt)
+5:a t ←SELECTACTION(g, H t, ˜︁bt, rt)
+6:ifa t terminates the taskthen
+7:returnSYNTHESIZE(g, H t, ˜︁bt)
+8:end if
+9:o t+1 ∼P E (· |Ht, at)
+10:H t+1 ←H t ⊕(r t, at, ot+1)
+11: ˜︁bt+1 ←UPDATEBELIEF( ˜︁bt, at, ot+1)
+12:t←t+ 1
+13:end loop
+tion cost. The assessment explains which action
+is preferred and why, linking anticipated outcomes
+to the current evidence. The comparison applies
+explicit qualitative criteria, similar to rubric-based
+LLM assessment, rather than assigning scalar util-
+ities (Zheng et al., 2023; Hashemi et al., 2024).
+SELECTACTIONthen chooses an action consistent
+with the ordering recorded in rt. Termination is
+assessed alongside the other actions. If selected,
+the agent synthesizes a response from the current
+belief without another environment interaction.
+Algorithm 1 summarizes the resulting </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Opus 4.8 judge Sonnet 5 judge
+Method or comparison Insights↑Summary↑Insights↑Summary↑
+Method performance: mean [95% CI]
+AgentPoirot4.92 [4.47,5.37] 4.79 [4.28,5.30] 4.37 [3.93,4.82] 3.63 [3.19,4.08]
+Open Deep Research6.11 [5.76,6.45] 5.62 [5.17,6.07] 5.38 [5.04,5.73] 4.64 [4.18,5.11]
+ReAct5.14 [4.71,5.57] 5.27 [4.79,5.75] 4.53 [4.11,4.96] 4.37 [3.93,4.81]
+BayesReAct6.29[5.94,6.63]6.40[5.96,6.83]5.60[5.23,5.96]5.29[4.82,5.76]
+Paired differences: BayesReAct minus comparison system [95% CI]
+−AgentPoirot+1.362 [0.970,1.775] +1.610 [1.150,2.080] +1.226 [0.824,1.648] +1.660 [1.240,2.090]
+−Open Deep Research+0.179 [−0.073,0.431] +0.780 [0.460,1.110] +0.217 [−0.032,0.471] +0.650 [0.320,0.980]
+−ReAct+1.146 [0.817,1.496] +1.130 [0.700,1.580] +1.067 [0.736,1.416] +0.920 [0.510,1.360]
+Table 1: InsightBench results on 100 tasks with Claude Opus 4.8 generation. The upper panel reports means under
+two </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Experimental setup.InsightBench evaluates
+end-to-end analysis of tabular business data from
+a high-level goal rather than the answer to a pre-
+defined question (Sahu et al., 2025). Its 100 tasks
+require a set of distinct insights and an integrated
+summary from the supplied context and tables. We
+compare BayesReAct with a ReAct controller in-
+stantiated through ReCoMa1, the benchmark-native
+AgentPoirot, and Open Deep Research (ODR)2, a
+strong open-source research agent. All conditions
+use Claude Opus 4.8 for generation; Appendix B.1
+documents the setup.
+Metrics.We follow InsightBench&#x27;s semantic
+evaluation protocol (Sahu et al., 2025). For insight-
+level evaluation, each reference insight is compared
+with every predicted insight, its highest-scoring
+1ReCoMa repository.
+2Open Deep Research repository.
+match is retained, and these best-match scores are
+averaged across reference insights. </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The generated
+summary is scored directly against its reference.
+Every frozen output is evaluated independently by
+Opus 4.8 and Sonnet 5, and the two judges are
+reported separately. We use task-level percentile-
+bootstrap 95% confidence intervals for method
+means and paired differences. Appendix B.1 de-
+tails matching and resampling.
+Results.Table 1 reports method means and
+paired differences over matched task identifiers.
+BayesReAct attains the highest insight and sum-
+mary scores under both judges. Its advantage over
+AgentPoirot and ReAct is separated from zero on
+both metrics. Against ODR, only the summary
+advantage is resolved.
+Table 2 isolates the two BayesReAct mecha-
+nisms by removing either the persistent belief up-
+date or the explicit action assessment from the oth-
+erwise shared scaffold. Persistent belief update has
+the clearer effect, particularly on summary quality
+under </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Method or comparison Knowledge↑Procedural↑Completion (%)↑Steps↓
+Method performance: mean [95% CI]
+ReAct0.6736 [0.6125,0.7333] 0.8553 [0.8189,0.8853] 71.7 [65.8,77.5] 371.0 [321.7,427.2]
+Hypothesizer0.6528 [0.5868,0.7153] 0.9018 [0.8583,0.9343] 72.5 [64.2,80.0] 329.2 [278.6,388.1]
+BayesReAct0.7667[0.7000,0.8236]0.9145[0.8838,0.9392]83.3[77.5,88.3]78.1[68.9,87.5]
+Paired differences: BayesReAct minus baseline [95% CI]
+BayesReAct−ReAct+0.0931 [0.0292,0.1563] +0.0592 [0.0364,0.0814] +11.7 [6.7,16.7]−292.9 [−348.0,−244.4]
+BayesReAct−Hypothesizer+0.1139 [0.0542,0.1708] +0.0127 [−0.0059,0.0331] +10.8 [5.8,15.8]−251.1 [−308.5,−201.5]
+Table 4: DiscoveryWorld Normal results over 120 episodes per method. The upper panel reports means; the lower
+panel reports paired differences with theme-stratified cluster-bootstrap 95% confidence intervals. Completion
+differences are percentage points, and fewer </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Experimental setup.We use the text-only Nor-
+mal setting of DiscoveryWorld (Jansen et al., 2024)
+and compare BayesReAct with the benchmark&#x27;s
+ReAct and Hypothesizer agents over 120 episodes
+per method. All three use Claude Opus 4.8 for gen-
+eration. Appendix C details the task composition,
+limits, and baseline integration.
+Metrics.We report the official knowledge, proce-
+dural, and completion measures, together with en-
+vironment steps. Knowledge evaluates the agent&#x27;s
+explanatory account; procedural score records task-
+relevant actions and milestones; completion is the
+terminal task outcome. We estimate paired dif-
+ferences with a theme-stratified cluster bootstrap.
+Appendix C details metric scaling and resampling.
+Results.Table 4 shows that BayesReAct attains
+the highest point estimate on all three official out-
+come measures while using substantially fewer en-
+vironment steps than </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>either baseline. Relative to
+ReAct, the paired intervals exclude zero for knowl-
+edge, procedural score, and completion. Relative to
+Hypothesizer, the intervals exclude zero for knowl-
+edge and completion, while the smaller procedu-
+ral difference remains uncertain. The step reduc-
+tion is separated from zero against both baselines.
+BayesReAct also uses fewer steps on the matched
+subset of episodes completed by all three methods.
+Together with InsightBench (Section 4.1), these
+results indicate that BayesReAct&#x27;s gains are not
+confined to open-ended analysis over structured
+data, but extend to long-horizon, state-changing
+interaction. Theme-level and sensitivity analyses,
+along with representative trajectories, appear in
+Appendix C.
+As an additional stress test, we use AR-Bench to
+probe the limits of this transfer across three active-
+reasoning tasks (Zhou et al., 2025). In </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Guessing
+Numbers, the agent identifies a hidden four-digit
+sequence from feedback on correct digits and posi-
+tions; in Situation Puzzles, it asks yes-or-no ques-
+tions to reconstruct a hidden causal explanation;
+and in Detective Cases, it interrogates suspects to
+identify a murderer from potentially conflicting,
+source-dependent testimony. BayesReAct achieves
+perfect accuracy with the fewest interaction rounds
+on Guessing Numbers and the highest character-
+level F1 on Situation Puzzles, although its word-
+level F1 ranks third. On Detective Cases, however,
+it underperforms Tree of Thoughts. BayesReAct
+frequently selects a decoy instructed to appear sus-
+picious, suggesting difficulty distinguishing evi-
+dence of guilt from deliberately suspicious behav-
+ior. Full results, paired analyses, and contrasting
+trajectories appear in Appendix D.</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The InsightBench ablations (Table 2) provide
+clearer support for persistent belief update, par-
+ticularly in summary quality, than for explicit ac-
+tion assessment, whose incremental benefit re-
+mains uncertain. BayesReAct is also vulnerable
+to strategically misleading evidence: in AR-Bench
+Detective Cases, it frequently treats behavior in-
+tended to arouse suspicion as evidence of guilt
+(Appendix D.1). On InsightBench, the full sys-
+tem takes longer and costs more than the simpler
+ReAct baseline (Table 3). This trade-off suits the
+high-value, non-real-time tasks studied here; low-
+latency use requires further evaluation.
+Future work will study how confidence estimates
+for verifiable sub-tasks can guide additional checks
+or human review. Agents often fail to act on un-
+expected but useful observations (Engländer et al.,
+2026). We will test whether these checks help
+agents correct </blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>ReAct is instantiated through the pinned ReCoMa
+implementation. AgentPoirot uses the benchmark-
+native implementation, and ODR uses the released
+open-source research workflow. Each system re-
+tains its native control loop. The harness provides
+AWS Bedrock access, benchmark isolation, and
+artifact conversion; ODR&#x27;s web search is disabled
+so that it can use only the supplied tables. These
+are therefore system-level benchmark comparisons
+rather than runtime-matched interventions.
+The two ablations preserve the task, generation
+model, data interface, and output and evaluation
+contracts. Thew/o belief updatecondition removes
+the persistent belief ledger and its update operation
+while retaining explicit qualitative action compari-
+son. Thew/o action assessmentcondition retains
+the ledger and observation-conditioned updates but
+removes explicit candidate-action assessment. All
+six conditions </blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>use Claude Opus 4.8 through AWS
+Bedrock and cover the full 100-task set. Gold in-
+sights and evaluator instructions are unavailable
+during generation, evaluation consumes only sealed
+predictions, and generation failures are retained as
+deterministic zeros.
+The G-Eval-style evaluator assigns ratings from
+1 to 10. For the insight metric, each reference
+insight is compared with every prediction and only
+its highest-scoring match is retained; these scores
+are averaged over reference insights. The summary
+is rated directly against its reference. Opus 4.8
+and Sonnet 5 evaluate the same frozen artifacts
+with the same prompt and matching rule, and their
+scores are not ensembled. Thus, the two judges
+test evaluator sensitivity within the Claude model
+family rather than provide independent replicates.
+For paired comparisons, we compute full-minus-
+comparator differences on matched task </blockquote></details></li><li><strong>Contribution clarity — page 16</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The text-only Normal setting contains eight discov-
+ery themes and five parametric seeds per theme.
+Each of the resulting 40 (theme,seed) instances is
+run three times, yielding 120 episodes per method.
+BayesReAct, ReAct, and Hypothesizer use Claude
+Opus 4.8 through AWS Bedrock for generation,
+the same model for knowledge evaluation, and a
+nominal limit of 1,000 environment steps.3 Each
+method retains its native control loop and runtime.
+Knowledge and procedural scores are scaled
+to [0,1] , completion is reported as a percentage,
+and steps count environment interactions. We es-
+timate uncertainty with a paired, theme-stratified
+cluster percentile bootstrap. The 40 (theme,seed)
+instances are the sampling units; all three repeats
+within an instance remain together, and the same
+sampled instances are used for each method. Each
+of one million bootstrap replicates samples five
+instances </blockquote></details></li><li><strong>Contribution clarity — page 19</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>D AR-Bench Active-Reasoning Results
+AR-Bench evaluates whether an agent can actively
+acquire missing information before answering, us-
+ing three task families with different observation
+structures: Detective Cases, Situation Puzzles, and
+Guessing Numbers (Zhou et al., 2025). Table 13
+reports all 100 official test items from each family.
+Every method used AWS Bedrock Claude Sonnet
+4.6, the official task environments, and the official
+deterministic evaluators. Because the task families
+use different metrics, we report each metric sepa-
+rately and do not construct a cross-task average.
+Deterministic hypothesis elimination.In Guess-
+ing Numbers, each guess returns exact feedback
+that can eliminate candidate numbers. BayesReAct
+combines perfect accuracy with fewer rounds, out-
+performing Proactive-CoT on most matched items.
+Its advantage over UoT varies more across tasks
+(Figure 6), but </blockquote></details></li><li><strong>Contribution clarity — page 19</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>there-
+fore depends on the evaluation granularity. Both
+metrics measure lexical overlap rather than directly
+checking whether the causal explanation is correct.
+Strategic and source-dependent evidence.De-
+tective Cases requires identifying a culprit from sus-
+pect interrogations. To examine BayesReAct&#x27;s er-
+rors, we match all 700 final suspect choices across
+the seven methods to the official hidden roles, used
+here only for post-hoc analysis. One role is in-
+structed to appear suspicious despite having no
+prior knowledge of the crime. BayesReAct selects
+this decoy in 61 of 100 cases, compared to twelve
+for Tree of Thoughts. Moreover, in 26 of the 32
+cases solved only by Tree of Thoughts, BayesRe-
+Act chooses the decoy. The paired accuracy dif-
+ference against Tree of Thoughts is −0.22 (95%
+CI: [−0.34,−0.10] ). Most errors involve a source
+deliberately trying to arouse suspicion. </blockquote></details></li><li><strong>Contribution clarity — page 21</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>agents, Claude Code and
+Kiro. All three use the same underlying model,
+Claude Opus 4.6, and receive the same input con-
+text, including the user request, task-relevant data,
+and knowledge resources.
+We evaluate the resulting outputs using two com-
+plementary protocols: objective task-level metrics
+and blinded human ratings of the final investigation
+reports. For the objective evaluation, ground-truth
+values are computed independently of all three
+agents through deterministic analysis of the same
+underlying data, and each output is scored by its
+agreement with these values. We report this agree-
+ment as a bound on the maximum absolute error in
+basis points (bps); for example, ≤0.05 means that
+no evaluated value differs from its independently
+computed ground truth by more than 0.05 basis
+points. For the human evaluation, domain experts
+blinded to the generating system rate each report
+on </blockquote></details></li><li><strong>Contribution clarity — page 21</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>a five-point scale along three dimensions: cover-
+age of the relevant data and analytical dimensions,
+investigation depth, and overall report quality. The
+reported results aggregate approximately 30 report-
+level evaluations across multiple weekly investi-
+gation cases, with the set of participating experts
+varying by week. Because comparable token-level
+cost estimates were unavailable across the three
+systems in the internal environment, we report end-
+to-end runtime as the common efficiency measure.
+Table 14 shows that all three systems achieve
+high numerical accuracy, with BayesReAct pro-
+ducing the smallest maximum error. Error analy-
+sis indicates that BayesReAct&#x27;s residual deviations
+primarily arise from rounding intermediate quan-
+tities as evidence is carried across successive in-
+vestigation steps. The occasional errors made by
+Claude Code and Kiro, by contrast, more often
+21</blockquote></details></li><li><strong>Contribution clarity — page 22</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Evaluation Metric BayesReAct Claude Code Kiro
+Ground-truth numerical evaluation Maximum absolute error (bps)↓ ≤0.05≤0.20≤0.10
+Blinded expert review Data and dimension coverage↑3.7 2.8 3.2
+Investigation depth↑4.4 3.6 2.1
+Overall report quality↑4.1 3.3 2.3
+Efficiency End-to-end runtime (min)↓37.8±15.4 23.2±5.7 16.8±7.8
+Table 14: Aggregate results from the internal application study. Human ratings are means on a 1–5 scale. Runtime
+is reported as mean±standard deviation (SD) in minutes; bps denotes basis points.
+stem from context-management failures. As an
+investigation moves across metrics and levels of
+aggregation, these agents sometimes fail to retain
+or consistently apply the relevant metric definitions
+and previously computed results, leading, for ex-
+ample, to denominator-scope mismatches in con-
+tribution calculations. This advantage should be
+interpreted as an end-to-end system </blockquote></details></li><li><strong>Contribution clarity — page 22</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>result rather
+than attributed entirely to the BayesReAct frame-
+work: our agent uses a purpose-built harness to
+manage the provided context and accumulated evi-
+dence, whereas Claude Code and Kiro operate in
+their native internal configurations. The compari-
+son therefore reflects the combined behavior of the
+BayesReAct-based agent and its supporting harness
+under matched inputs, not a controlled estimate of
+the framework&#x27;s isolated effect.
+Beyond numerical accuracy, the BayesReAct-
+based agent receives the highest expert ratings
+across all three qualitative dimensions, albeit at
+substantially higher computational cost. Its advan-
+tage is especially pronounced in investigation depth.
+We attribute this depth advantage to BayesReAct&#x27;s
+persistent belief state and belief-conditioned ac-
+tion assessment and selection, which keep compet-
+ing hypotheses explicit and encourage </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +494,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>
@@ -98,7 +510,7 @@
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Provenance</p>
-            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-12-23</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-24 05:47:30</li><li>Last seen by Paper Scout: 2026-12-27 12:08:49</li></ul>
+            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-12-23</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-24 05:47:30</li><li>Last seen by Paper Scout: 2026-12-28 06:38:39</li></ul>
             <ul><li>arXiv: 2612.38526</li><li>arXiv IDs: 2612.38526</li></ul>
           </section>
           <section class="detail-panel">

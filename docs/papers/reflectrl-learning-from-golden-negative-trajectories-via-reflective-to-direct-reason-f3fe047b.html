@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>ReflectRL: Learning from Golden Negative Trajectories via Reflective-to-Direct Reasoning</h1>
           <p class="hero-copy">Jinhe Bi, Aniri, Zengjie Jin, Chennan Zhou, Shuo Lu, Wenke Huang, Hu Cao, Xun Xiao, Zhihong Zhu, Volker Tresp, Fei Shen, Yunpu Ma, Tat-Seng Chua</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,463 @@
             <p>On-policy training has emerged as a powerful post-training paradigm for improving the reasoning capabilities of large language models, and is often enhanced by golden trajectories from stronger expert models. However, when the expert fails on harder problems, existing trajectory-guided methods lose their main source...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The manuscript presents an original, well-motivated, and thoroughly validated post-training framework. It addresses a recognized bottleneck in on-policy RL and distillation without altering standard loss objectives or introducing heavy compute overhead.</p>
+      <p>The approach relies on an initial supply of high-capacity expert failure trajectories possessing valid reasoning prefixes, which may not translate as cleanly to domains lacking verifiable outcome checks.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-28T06:56:42.581207+00:00.</p>
+        <p>Coverage: 42349 of 42349 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>On-policy training has emerged as a powerful post-training
+paradigm for improving the reasoning capabilities of large
+language models, and is often enhanced by golden trajecto-
+ries from stronger expert models. However, when the expert
+fails on harder problems, existing trajectory-guided methods
+lose their main source of supervision, and these failed trajec-
+tories are typically discarded as negative samples. We argue
+thatsuchfailures,whichwecallGoldenNegativeTrajectories,
+canstillprovidevaluablereasoningsignalswhentreatednotas
+demonstrations to imitate, but as flawed trajectories to reflect
+upon.WeidentifyaReflectionAdvantage:forhardproblems,
+reflectingonaflawedtrajectorycanbeeasierandmoreeffec-
+tivethansolvingtheproblemdirectlyfromscratch.Motivated
+by this, we propose ReflectRL, a lightweight </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>plug-and-play
+frameworkthatlearnsfromGoldenNegativeTrajectoriesdur-
+ingon-policytraining.ReflectRLfirstusesthesetrajectoriesto
+elicit Reflective Reasoning, then applies Reflective-to-Direct
+Policy Transition to transfer the acquired reasoning behavior
+backtoDirectReasoning.Experimentsacross9benchmarks,
+4 LLM backbones, and 4 on-policy training methods show
+that ReflectRL consistently improves reasoning performance
+with minimal overhead.</blockquote></details></li><li><strong>Contribution clarity — pages 2–3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>struc-
+tured,high-qualityexpertfailuresfromthemodel&#x27;sownlow-
+quality self-failures, preventing these negative trajectories
+from being leveraged to drive policy updates. Alternatively,
+whenexternaltrajectoriesareusedasprivilegedinformation
+in OPD paradigms, they are typically designed as positive
+demonstrationstobeimitated,whichdirectlycontradictsthe
+flawed nature of negative trajectories.
+To address this gap, we first conduct an empirical analy-
+sis to locate where usable learning signals reside in expert-
+generated negative trajectories and investigate how the tar-
+get model can leverage them. As shown in Figure 1(a), we
+identifyadistinctbehavioralpattern:comparedtodirectrea-
+soning on hard questions without any external context—the
+default mode in on-policy training, the model achieves a
+substantialreasoningaccuracyimprovement(whichweterm
+Reflection Gain) when it is hinted with a </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>negative trajectory
+and forced to reflect on the errors. We define this pattern as
+theReflection Advantage. Importantly, we find that negative
+trajectories generated by expert models (which we refer to
+asGoldenNegativeTrajectories-GNTs)yieldafarmorepro-
+nounced Reflection Advantage than failure trajectories from
+the target model itself or a weaker model as shown in Fig-
+ure1(a).TounderstandwhyGNTsareuniquelybeneficial,we
+utilize a Process Reward Model (PRM) (Zhang et al. 2025;
+Anirietal.2026b)toprofilethestep-levelqualityofdifferent
+negative trajectory sources. As shown in Figure 1(b), GNTs
+maintain higher process rewards and longer valid reasoning
+prefixes before encountering localized errors. To isolate this
+signal,weperformcausalinterventionsonGNTcomponents
+(Figure1(c)),demonstratingthatboththevalidprefixandthe
+localizederrorregionjointlydrivetheReflectionAdvantage.
+This suggests </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>that the model not only benefits from contin-
+uing reasoning along a high-quality prefix but also learns to
+actively reflect on and recover from specific errors.
+Leveraging this Reflection Advantage, as shown in Fig-
+ure 2, we proposeReflectRL, a lightweight framework for
+learning from GNTs during on-policy training. ReflectRL
+keeps the base training objective unchanged and only modi-
+fieshowtrainingrolloutsareconstructed.ForRLVR,Reflec-
+tRL samples both Reflective Reasoning rollouts and Direct
+Reasoning rollouts, evaluates them with the same verifier,
+and applies the standard policy update. For OPD, ReflectRL
+incorporatesGNTsasprivilegedcontextontheteacher-side,
+while keeping the student aligned with Direct Reasoning.
+This unified design allows ReflectRL to be easily integrated
+into various on-policy training paradigms.
+Reflective Reasoning enables the model to learn from
+GNTs during </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>training, while Direct Reasoning remains the
+desiredbehavioratinferencetime.ReflectRLconnectsthese
+two reasoning modes throughReflective-to-Direct Policy
+Transition. During training, the rollout distribution is grad-
+ually shifted from Reflective Reasoning toward Direct Rea-
+soning.This transitionencourages themodel topreservethe
+reasoning behavior learned from GNTs while reducing its
+dependence on expert models.
+We evaluate ReflectRL in representative on-policy train-
+ing settings covering 9 benchmarks, 4 LLM backbones, and
+4 training methods, including both RLVR and OPD. The re-
+sults show that ReflectRL consistently improves reasoning
+performance with minimal overhead. Further analysis sup-
+portstheReflectionAdvantageandshowsthatReflective-to-
+Direct Policy Transition helps transfer the benefit of Golden
+Negative Trajectories back to Direct Reasoning.
+Our contributions are summarized </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>as follows:
+•We introduceGolden Negative Trajectoriesas a use-
+ful source of reasoning signal for on-policy training, and
+releaseOpenR1-GNT-69k, a dataset consisting of 69k
+expert failure trajectories.
+•WeidentifytheReflectionAdvantage,showingthathard
+problemscanbeeasierandmoreeffectivetosolvethrough
+Reflective Reasoning than through Direct Reasoning.
+•We proposeReflectRL, a lightweight framework that
+integrates Golden Negative Trajectories into on-policy
+trainingthroughReflective-to-DirectPolicyTransition.
+•We demonstrate consistent improvements across repre-
+sentative on-policy training settings covering RLVR and
+OPD, with minimal additional overhead.</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>This section presents ReflectRL, a lightweight framework
+designed to leverage Golden Negative Trajectories (GNTs)
+during on-policy training, as overviewed in Figure 2. Cru-
+cially,ReflectRLintroducesnoauxiliarylossterms,requires
+no changes to the outcome reward or inference-time inter-
+faces, and preserves the original RLVR/OPD objectives.
+Direct &amp; Reflective Reasoning Interfaces
+To enable the policy to learn from expert failures, we de-
+fine two reasoning interfaces based on distinct prompt tem-
+plates. Specifically, Chat_TempD and Chat_TempR denote
+the prompt templates designed to activate Direct Reasoning
+and Reflective Reasoning, respectively.
+Direct Reasoning.The direct reasoning interface applies
+the direct prompt template Chat_TempD to the queryq:
+xD(q) =Chat_Temp D(q).(4)
+This interface provides only the original query and </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>prompts
+thepolicytosolvetheproblemdirectly,withoutaccesstoany
+external trajectory. It corresponds to the default reasoning
+mode in standard on-policy training.
+Reflective Reasoning.The reflective reasoning interface
+applies the reflective prompt template Chat_TempR to the
+queryqandapre-generatedGoldenNegativeTrajectoryo −:
+xR(q, o−) =Chat_Temp R(q, o−).(5)
+This template presents the GNT as contextual information
+and prompts the policy to identify its errors, repair the rea-
+soning process, and derive a corrected solution. The code
+repository documents both prompt templates.
+Reflection Advantage.Using these interfaces, we formal-
+ize the Reflection Advantage that motivates our framework.
+Letr(q, o)∈ {0,1}represent the binary outcome reward
+indicating the correctness of rolloutofor queryq. We de-
+fine theReflection Gain∆ ref of a policyπθ given queryq
+andGNTo − </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>astheexpectedcorrectnessdifferencebetween
+reflective and direct reasoning:
+∆ref (θ;q, o−) =E o∼πθ(·|xR(q,o−))[r(q, o)]
+−E o∼πθ(·|xD(q))[r(q, o)]. (6)
+TheReflection Advantagedescribes the empirical behavior
+wherethepolicyachievesapositiveReflectionGain(∆ ref &gt;
+0).Underthiscondition,identifyingandcorrectingerrorsin
+a structured expert failure is easier than generating a correct
+path from scratch.
+Reflective-to-Direct Policy Transition
+To internalize the reflective reasoning capabilities (elicited
+by GNTs) into the model&#x27;s direct reasoning pathway for ac-
+tual inference, we design a Reflective-to-Direct Policy Tran-
+sition mechanism. Without this transition, a model trained
+exclusively on reflective inputs would suffer from exposure
+bias, becoming dependent on external expert failure trajec-
+tories that are unavailable during inference. Conversely, </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>a
+smoothtransitionencouragesthemodeltocompiletheerror-
+correction and reasoning behaviors learned from GNTs into
+itsownparameters,effectivelytransferringthereflectionad-
+vantage back to the direct interface.
+Specifically,attrainingstept,wedefineatransitionkernel
+g(t)togovernthetargetproportionofReflectiveReasoning.
+We default to cosine decay:
+g(t) =p l + ph −p l2 [1 + cos(πτ(t))],(7)
+wherep h andp l are the initial and terminal proportions,
+andτ(t)∈[0,1]is the normalized transition progress af-
+ter warm-up. Figure 6 gives the schedules. The number of
+reflective rollouts isKt = round(N g(t)), with the remain-
+ingN−K t rollouts using Direct Reasoning. In our RLVR
+setting,theterminalallocationroundstozero,yieldingfully
+direct rollout groups.
+ReflectRL in RLVR
+WeinstantiateReflectRLintheRLVRparadigmbyoptimiz-
+ing a joint group-relative objective. For each training query,
+we generate a mixed </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>group ofNrolloutso (i) ∼π θold (· |
+x(i)t ), where the prompt contextx(i)t is determined by the
+transition scheduleKt:
+x(i)t =
+{︃Chat_TempR(q, o−), i≤K t,
+Chat_TempD(q), i &gt; K t. (8)
+Rather than separating the direct and reflective reasoning
+modes, we jointly optimize the policy by maximizing the
+objectiveL ReflectRL(θ):
+E
+[︂ 1
+N
+Kt∑︂
+i=1
+|o(i)|∑︂
+s=1
+min
+(︂
+wi,s(θ) ˆAi,clip(w i,s(θ)) ˆAi
+)︂
++ 1N
+N∑︂
+i=Kt+1
+|o(i)|∑︂
+s=1
+min
+(︂
+wi,s(θ) ˆAi,clip(w i,s(θ)) ˆAi
+)︂ ]︂
+.
+(9)
+Here, the advantage ˆAi is computed jointly over the mixed
+group according to Equation 2, with rewards evaluated
+byr(q, o(i)) = MathVerify(a, o(i)). The likelihood ratio
+wi,s(θ)is defined as:
+wi,s(θ) =
+πθ
+(︂
+o(i)s |x (i)t , o(i)&lt;s
+)︂
+πθold
+(︂
+o(i)s |x (i)t , o(i)&lt;s
+)︂ .(10)
+Thisjointformulationcomparesdirectandreflectiverollouts
+within the same group. With binary rewards, group normal-
+ization changes only advantage </blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>magnitude: in every non-
+degenerategroup,correctrolloutsretainpositiveadvantages
+and incorrect rollouts retain negative advantages regardless
+of interface, so Direct Reasoning is not disadvantaged.
+ReflectRL in OPD
+InOn-PolicyDistillation(OPD),ReflectRLutilizestheGNT
+asteacher-sideprivilegedinformationtoguidestudenttrain-
+ing. OPD generates one rollout per query, so we applyg(t)
+Model / Method In-Distribution Performance Out-of-Distribution Performance
+AIME24AIME25AMCMATH-500MinervaOlympiad Avg. ARC-cGPQA∗MMLU-Pro Avg.
+Qwen2.5-Math-7B 11.4 4.9 31.3 43.6 7.4 15.6 19.0 18.2 11.1 16.9 15.4
+Qwen2.5-Math-7B-Instruct 12.9 10.2 48.5 80.4 32.7 41.0 37.6 70.3 24.7 34.1 43.0
+Previous Zero RLVR Methods
+PRIME-Zero [TMLR&#x27;25] 17.0 12.8 54.0 81.4 39.0 40.3 40.7 73.3 18.2 32.7 41.4
+SimpleRL-Zero [CoLM&#x27;25] 27.0 6.8 54.9 76.0 25.0 34.7 37.4 30.2 23.2 34.5 29.3
+OpenReasoner [NeurIPS&#x27;25] 16.5 15.0 52.1 82.4 </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>33.1 47.1 41.0 66.2 29.8 58.7 51.6
+Supervised Learning Methods
+SFT 17.2 15.1 49.8 72.1 31.2 33.2 36.4 35.1 16.9 29.5 27.2
+SFT-KL 11.4 11.2 36.1 52.9 21.4 27.5 26.8 30.1 15.2 21.1 22.1
+RLVR with ReflectRL
+GRPO [Nature&#x27;25] 22.2 10.5 54.3 77.2 19.1 38.5 37.0 22.5 15.2 25.0 20.9
+↪→+ EchoRL [ICML&#x27;26] 23.4 11.1 55.2 77.1 24.6 39.8 38.5 33.8 15.8 27.9 25.8
+↪→+ReflectRL 25.5 12.8 58.7 77.2 37.5 43.0 42.4(+5.4) 65.4 17.7 36.7 40.0(+19.1)
+DAPO [NeurIPS&#x27;25] 22.9 11.8 56.5 76.4 22.4 40.2 38.4 30.8 16.2 28.8 25.3
+↪→+ EchoRL [ICML&#x27;26] 25.3 11.8 57.3 77.6 26.2 40.4 39.8 37.2 15.9 31.3 28.1
+↪→+ReflectRL 31.0 12.1 59.8 80.6 36.8 41.3 43.5(+5.1) 57.414.739.1 37.0(+11.7)
+On-Policy Distillation with ReflectRL (Student: Qwen2.5-3B-Instruct)
+OPD 6.2 2.8 34.0 62.8 24.8 29.8 26.7 22.5 0.8 41.6 21.6
+↪→+ReflectRL 8.1 4.5 36.5 64.6 27.9 30.5 29.0(+2.3) 77.6 1.538.139.1(+17.5)
+Table 1: Overall in-distribution (ID) </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>and out-of-distribution (OOD) performance comparison on Qwen2.5-Math-7B. ReflectRL
+consistentlyboostsexistingon-policypost-trainingbaselines(GRPO,DAPO,andOPD)inbothIDandOODscenarios,achieving
+competitive performance compared to previous zero-RL paradigms under a lightweight training recipe.
+0 250 500
+Training Step
+10
+20
+30
+Update Time (s)
+Reflective-to-Direct
+Transition
+(a)
+0 250 500
+Training Step
+400
+700
+1000
+Response Length
+(b)
+0 125 250
+Training Step
+0
+0.05
+0.2
+0.8
+1.6
+Entropy
+(c)
+GRPO +ReflectRL
+Figure 3: Training dynamics comparison on Qwen2.5-Math-7B. (a) ReflectRL shifts computation from expensive search to
+cheap context processing, achieving higher update efficiency than GRPO. (b) ReflectRL achieves higher performance with
+moreconcisereasoninglengths.(c)ComparedtoGRPO,ReflectRLmaintainsactivepolicyexplorationandpreventspremature
+entropy collapse.
+acrossabatchofBqueriesandsetK </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>batcht = round(Bg(t)).
+For sampleb, the student generateso(b) ∼π θ(· |xD(q(b))).
+Theteachercontext˜x (b)t isreflectiveforK batcht samplesand
+direct otherwise. Letpstudentb,s =π θ(· |xD(q(b)), o(b)&lt;s)and
+pteacherb,s =π teacher(· |˜x(b)t , o(b)&lt;s). Then
+LReflectRLOPD (θ) =E
+[︄
+1
+B
+B∑︂
+b=1
+|o(b)|∑︂
+s=1
+DKL
+(︁
+pstudentb,s ∥p teacherb,s )︁
+]︄
+,
+(11)
+where the reflective context isxR(q(b), o−(b))and the di-
+rect context isxD(q(b)). The GNTo−(b) is provided strictly
+as teacher-side privileged context. This formulation ensures
+that the student model never observes the GNT, retaining
+the direct reasoning interfacex D(q)throughout training.
+The teacher policyπ teacher, guided by the GNT, provides
+a higher-quality target distributionpteacherb,s by actively </blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>re-
+flectingontheerrorprefix.Bymatchingthisdistribution,the
+studentdistillstheunderlyingerror-avoidanceandcorrection
+capabilitiesintoitsdirectreasoningpathway,eliminatingany
+GNT dependence during inference.
+AIME24AIME25
+AMC
+MATH-500
+MinervaOlympiad
+0
+15
+30
+45
+60Accuracy (%)
+(a) Qwen2.5 · 1.5B
+5.15
+6.66
+14.76</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>OOD AVG
+AIME24AIME25
+AMC
+MATH-500
+MinervaOlympiad
+0
+15
+30
+45
+60
+75
+(b) Qwen2.5 · 3B
+14.24
+14.43
+20.86
 
-        <ul></ul>
+OOD AVG
+AIME24AIME25
+AMC
+MATH-500
+MinervaOlympiad
+0
+8
+16
+24
+32
+(c) Llama-3.1 · 8B
+7.10
+8.02
+8.95
+
+OOD AVG
+Baseline GRPO +ReflectRL (ours)
+Figure 4: Performance comparison of Baseline, GRPO, and ReflectRL (+ReflectRL) across Llama-3.1-8B-Instruct, Qwen2.5-
+1.5B-Instruct, and Qwen2.5-3B-Instruct on 9 ID and OOD benchmarks. ReflectRL consistently outperforms standard GRPO
+across various model sizes and families, showing strong generalization capabilities.
+0
+15
+30Accuracy (%)
+(a)Collapse
+0 100 200 300 400 500
+Training Step
+0.00
+0.04
+0.08KL Divergence
+(b)
+Policy drift
++ReflectRL (GNT) GT Guidance GRPO
+Figure 5: Ablation analysis on Qwen2.5-Math-7B. (a) Ac-
+curacydynamicsunderdifferentguidancesource.(b)Policy
+drift measured by KL divergence. Highlighted region (steps
+70–130) demonstrates the </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>clear causal link between severe
+policy drift and catastrophic collapse under +GT Guidance,
+whereas ReflectRL (GNT) stabilizes policy updates.
+Computational Overhead
+ReflectRL is highly computationally efficient because GNTs
+arepre-generatedoffline,requiringnoonlineexpertqueries.
+It retains the original rollout and verifier budgets, maintain-
+ing the same policy update rate as baseline training. The
+onlyextraoverheadisprefillingGNTtokensinthereflective
+prompt, which accounts for a negligible fraction of training
+time and decreases to zero asg(t)decays.</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>f(t) = pl + (ph − pl)
+/(1 + exp(k(t − tm)))
+Figure 6: Comparison of different policy transition kernels
+onQwen2.5-Math-7B.(Left)Validationaccuracyovertrain-
+ing steps. (Right) Corresponding generalized mathematical
+equations color-coded to match the curves.
+Experiment Setup
+Datasets and Benchmarks.We construct OpenR1-GNT-
+69k from a subset of OpenR1-Math-220k. The prompts are
+drawn from NuminaMath 1.5, and the candidate trajecto-
+ries are generated by DeepSeek-R1. We retain trajectories
+that are verified as incorrect by Math-Verify, yielding 69k
+Golden Negative Trajectories for training. To evaluate both
+in-domainlearningandtransfer,weuse9widelyusedreason-
+ing benchmarks. Six benchmarks are in-distribution mathe-
+matical reasoning tasks: AIME 2024/2025, AMC, MATH-
+500 (Hendrycks et al. 2021), Minerva (Lewkowycz et al.
+2022), and OlympiadBench (He et al. 2024). Three bench-
+marks </blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>evaluate out-of-distribution generalization: ARC-c
+(Clark et al. 2018), GPQA-Diamond (Rein et al. 2024), and
+MMLU-Pro (Wang et al. 2024). For AIME 2024, AIME
+2025, and AMC, we report avg@32 because the test sets are
+small; for the remaining benchmarks, we report pass@1.
+Baselines.We evaluate ReflectRL by integrating it into
+four representative on-policy training methods: GRPO
+(DeepSeek-AI et al. 2025), DAPO (Yu et al. 2025), EchoRL
+(Bi et al. 2026), and OPD (Lu and Lab 2025). EchoRL re-
+covers learning signals from advantage-degenerated rollout
+groups by extracting entropy-selected clips from verified-
+success rollouts and feeding them back as auxiliary super-
+vision. We also report results from prior work, including:
+(1) SFT on an equivalent amount of verified correct trajec-
+tories extracted from OpenR1 for fair comparison; (2) </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>SFT
+withaKL-divergenceconstraintincorporatedintotheobjec-
+tive (SFT-KL); and three RL baselines: (3) SimpleRL-Zero
+(Zeng et al. 2025), which applies GRPO to approximately
+24k mathematical samples from GSM8K and MATH; (4)
+OpenReasoner-Zero (Hu et al. 2025), a PPO-based method
+trainedon129kmulti-sourcesamples,includingAIME;and
+(5) PRIME-Zero (Cui et al. 2026), which performs policy
+rolloutson150kNuminaMathqueriesusingimplicitprocess
+rewards and outcome labels.
+Models.Weconsider4representativeLLMsrangingfrom
+1.5Bto8BparametersfromtheQwen2.5(Qwenetal.2025)
+and LLaMA-3.1 (Team 2024) families, and train them on
+OpenR1-GNT-69k. For OPD, we use Qwen2.5-3B-Instruct
+as the student model and Qwen2.5-7B-Instruct as the expert
+model.
+Parameter Configurations.We implement ReflectRL in
+verl1. We use a rollout batch size of 128 and an update
+batch size of 64. During rollout generation, we sample </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>8
+responses for each on-policy question. We shuffle multiple-
+choice options to reduce contamination risk. For evaluation,
+we set the temperature to 0.6. For OPD, we use reverse KL
+and a rollout batch size of 1024. All experiments are run on</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>evaluation scripts.
+RQ1: Overall Effectiveness
+We integrate ReflectRL into various on-policy baselines to
+evaluate its impact on reasoning performance and general-
+ization across different model scales and domains.
+Takeaway 1: ReflectRL delivers consistent improve-
+mentsovervariousbaselinesacrossdiversearchitectures
+anddomains.Table1andFigure4showthatReflectRLcon-
+sistentlyimprovesGRPO,DAPO,andOPDacrossQwenand
+LLaMAmodelsfrom1.5Bto8Bparameters.Thesubstantial
+OODgainreflectstransferbeyondthemathematicaltraining
+distribution: its causal and logical consistency checks and
+distractor rejection align with the reflect–repair–solve pro-
+cess induced by GNTs, indicating that ReflectRL acquires
+domain-general reasoning capabilities.
+Takeaway 2: ReflectRL elicits more concise reasoning
+throughReflective-to-DirectPolicyTransition.Reasoning
+length can serve as a behavioral indicator of reasoning </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +529,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

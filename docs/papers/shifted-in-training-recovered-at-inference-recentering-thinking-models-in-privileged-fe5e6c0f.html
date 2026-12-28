@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>Shifted in Training, Recovered at Inference: Recentering Thinking Models in Privileged On-Policy Self-Distillation</h1>
           <p class="hero-copy">Ruijie Wang, Bowen Fan, Tarcisio Mendes de Farias, Ana-Claudia Sima, Michael Krauthammer</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,467 @@
             <p>On-policy self-distillation (OPSD) has recently emerged as a popular post-training method for large language models (LLMs). However, when applied directly to thinking models with long chain-of-thought reasoning, it exhibits several critical issues, particularly performance degradation, reference hallucination, and s...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The study provides clear mechanistic insight into internal representation shifts during reasoning model distillation, introduces a lightweight and practical inference-time intervention, and validates the claims through comprehensive empirical evaluations, ablations, and baseline comparisons.</p>
+      <p>The authors clearly acknowledge key limitations, notably that testing is restricted to English verifiable math problems, behavioral issues are substantially mitigated but not fully eradicated, and internal residual stream access is mandatory.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-28T06:54:40.072711+00:00.</p>
+        <p>Coverage: 40243 of 40243 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>On-policy self-distillation (OPSD) has recently
+emerged as a popular post-training method
+for large language models (LLMs). However,
+when applied directly to thinking models with
+long chain-of-thought reasoning, it exhibits sev-
+eral critical issues, particularly performance
+degradation, reference hallucination, and sup-
+pressed reconsideration. We identify anactiva-
+tion offsetin the OPSD-trained student whose
+removal mitigates these issues, and show how
+to measure it: when the student and its original
+base model are run on a small set of sharedpre-
+fixes, each consisting of a held-out question fol-
+lowed by a pre-written answer, their averaged
+residual streams over a fixed token span differ
+mainly by one common offset vector per layer
+that is independent of the question. We propose
+recentering, a simple training-free correction
+that subtracts this offset at inference, </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>which
+effectively reverses the performance degrada-
+tion and curbs reference hallucination and sup-
+pressed reconsideration. In experiments on
+Qwen3 (1.7B, 4B, 8B) and OLMo 3 (7B), re-
+centering recovered the accuracy lost at the full
+generation budget and retained 58% to 95% of
+OPSD&#x27;s accuracy gain at a short budget. Also,
+on the Qwen3 models, it reduced reference hal-
+lucination by 56% to 75% and restored 35% to
+63% of the suppressed reconsideration.</blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>held-out question followed by an answer written
+in advance by a base model, their residual streams
+differ mainly by one mean vector per layer, which
+we call the student&#x27;sactivation offset(Figure 2,
+middle). Note that the answers in the prefixes
+may come from different models in the same fam-
+ily: the 4B base model served all the three sizes
+of the Qwen3 models in our experiments. The
+same prefixes are given as input to both the student
+and its base model, so the difference reflects the
+models and not the text that they process. Further-
+more, the offset has three notable properties: for a
+given student, nearly every prefix is shifted along
+it; separate training runs of the same setting exhibit
+nearly the same offset; and it grows with depth,
+being largest in the upper layers. We observe the
+offset in LoRA-trained students of Qwen3 (1.7B,
+4B, 8B) and OLMo 3 (7B), and in Qwen3-4B and
+OLMo </blockquote></details></li><li><strong>Contribution clarity — pages 2–3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>3 students trained with all parameters. This
+finding suggests a simple, training-free correction,
+which we callrecentering(Figure 2, right): given
+an OPSD-trained student, we measure its offset
+once on a small set of prefixes and subtract it from
+the student&#x27;s residual stream at inference on new
+questions.
+2
+We evaluate recentering on the four thinking
+models, i.e., Qwen3 (1.7B, 4B, 8B) and OLMo 3
+(7B), on competition-level math questions. Our ex-
+periments demonstrate that recentering effectively
+reverses the performance degradation and curbs
+reference hallucination and suppressed reconsider-
+ation. At the full budget, it recovers the accuracy
+that OPSD loses, and at the short budget the recen-
+tered students retain 58% to 95% of OPSD&#x27;s gain.
+On the Qwen3 students, it reduces reference hallu-
+cination by 56% to 75% and restores 35% to 63%
+of the suppressed reconsideration. Beyond </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We consider students trained with standard OPSD
+(Zhao et al., 2026a): The teacher is a frozen copy
+of the student&#x27;s base model. The teacher&#x27;s prompt
+contains reference solutions after input questions.
+The student sees only the input questions and is
+trained to match the teacher&#x27;s next-token distribu-
+tions on answers that it samples itself. Note that we
+keep the thinking mode, i.e., long chain-of-thought
+reasoning, enabled for both the student and teacher
+during training. Our recentering is applied after
+the OPSD training has finished. We only require
+the base model and the trained student without any
+further training.
+Specifically, we denote the base model as B
+and the OPSD-trained student as S. Both mod-
+els consist of N transformer layers. For a model
+M∈ {B,S}, when given an input token sequence
+x, we denote its residual stream at layer L and
+position j as hML (x, j). Note that hML </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(x, j)is the
+output of layer L including its skip connection, i.e.,
+the residual stream of layer L−1 plus the update
+of layer L. The offset is measured on a set P of
+prefixes: each prefix x consists of the student&#x27;s
+prompt for a held-out question, without a reference
+solution, followed by an answer that a base model
+of the same family has written in advance. Both
+models read the same tokens of each prefix, and no
+new text is generated. We average the difference
+between their residual streams over the positions
+Tx of a fixed window of answer tokens, counted
+from the first token of the answer:
+δL(x) = 1|Tx| Xj∈Tx(hSL(x, j)−hBL(x, j)).(1)
+Theactivation offsetof the student at layer L is the
+mean of these differences over all prefixes:
+oL = 1|P| Xx∈P δL(x).(2)
+Section 4.5 shows that the δL(x) of different pre-
+fixes point nearly the same way. Their mean is
+an inherent characteristic of the </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>At inference, recentering subtracts a bias bL from
+the residual stream of the student after every second
+layer, L∈ L={2,4, . . . , Lmax} with Lmax &lt; N.
+Since a bias subtracted after layer L stays removed
+at all higher layers, bL only has to cover the part
+of the offset that arises between layers L−2 and
+L. The biases are the same for every input and
+are subtracted at every position of the prompt and
+of the generated text, not only in the window on
+which the offset is measured.
+bL =α(o L −o L−2)forL∈ L,(3)
+with the convention o0 = 0. The strength α scales
+the edit, and we setα= 1unless stated otherwise.</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Training and evaluation.We trained four base
+models, i.e., Qwen3-1.7B, -4B and -8B (Qwen
+Team, 2025) and OLMo 3 7B Think (Ettinger et al.,
+2025), with LoRA adapters of rank 64 (Hu et al.,
+2022) and, for Qwen3-4B and OLMo 3, also with
+all parameters. The training uses the questions and
+reference solutions of OpenThoughts-Math-30K
+(Guha et al., 2026), with 32 questions per update
+and each question used at most once. Each stu-
+dent&#x27;s results are averaged over two training runs
+with different random seeds. The test set consists
+of 120 competition-math questions, 30 each from
+AIME 2024, 2025 and 2026 1 and HMMT Febru-
+ary 20252. All answers at test are generated with
+thinking enabled, at temperature 1.0, top- p 0.95
+and top-k 20, with up to 38,912 tokens (the full
+budget). An answer is deemed correct if it finishes
+within the pre-specified budget and its final an-
+swer matches the reference </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>answer. Unless stated
+otherwise, in evaluation, each model generates 24
+answers per question, with three sampling seeds for
+a base model and two sampling seeds for each of
+the two training runs of a student. Token-level loss
+clipping (Zhao et al., 2026a) is a technique that
+can be used in training to alleviate performance
+degradation for OPSD students. To compare with
+stronger baseline students, the full-budget accu-
+racies in Tables 1, 3, and 4 use students trained
+with it, with the exception of OLMo 3 LoRA and
+Purified OPSD (Section 4.4), as it degrades these
+students. All other results in this paper use students
+trained without it by default.
+Recentering.For the Qwen3-1.7B, -4B and -
+8B students, we use the one-pass estimate on one
+shared set of 256 prefixes. Specifically, we gener-
+ate two answers with the Qwen3-4B base model </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>for
+1https://maa.org/maa-invitational-competitions/
+2https://www.hmmt.org/www/archive/282
+−5
+0
+5
+10
+(a) Qwen3-1.7B
+ (b) Qwen3-4B
+4k 8k 12k 16k 20k
+−5
+0
+5
+10
+(c) Qwen3-8B
+4k 8k 12k 16k 20k
+(d) OLMo 3 7B Think
+ΔAccuracy, points from base
+generation budget, tokens
+OPSD student recentered student
+Figure 4: Accuracy within short generation budgets,
+from 4k (4,096) to 20k (20,480) tokens. The y-axis
+is the student&#x27;s accuracy minus the base model&#x27;s, in
+percentage points.
+each of 128 held-out questions of OpenThoughts-
+Math-30K, which are used neither in training nor
+in testing. The window of answer tokens in Eq. 1
+covers positions 32 to 255. We set Lmax to 32 for
+the 4B and 8B models (36 layers) and to 24 for the
+1.7B model (28 layers). These settings were fixed
+before the recentered students were evaluated on
+the test set. We found that OLMo 3 (32 layers) is
+sensitive to the one-pass </blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 1 reports the accuracy of the base models,
+their OPSD students and the recentered students at
+the full budget and within 8,192 tokens (the short
+budget).
+Recentering recovers full-budget accuracy.In
+the full-budget panel, the OPSD students end −4.7
+to −0.8 percentage points (points) from their base
+models in five of the six settings; the exception
+is Qwen3-4B trained with all parameters ( +0.5
+points). This degradation is in line with recent
+studies (Li et al., 2026; Zhang et al., 2026; Kaur
+et al., 2026). Recentering raises the accuracy of
+these five students by +1.2 to +7.0 points (2%
+to 22% relative to the OPSD students) and brings
+5
+Full budget (38,912 tokens) Short budget (8,192 tokens)
+AIME HMMT All 120 questions AIME HMMT All 120 questions
+Model 2024 2025 2026 2025 Acc.∆Acc. 2024 2025 2026 2025 Acc.∆Acc.
+LoRA adapter
+Qwen3-1.7B 46.5 35.039.623.3 36.1 15.8 16.4 12.2 9.0 </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>13.4
+OPSD student 40.6 31.8 32.9 20.3 31.421.418.922.18.317.7
++ Recentering52.4 37.438.325.6 38.4
+−4.7
++7.0 +2.3
+20.321.518.89.617.5
++4.3
+−0.2 +4.1
+Qwen3-4B74.264.3 66.143.362.0 25.8 18.2 17.5 8.5 17.5
+OPSD student 70.6 63.1 61.0 41.8 59.1 34.330.4 35.1 12.6 28.1
++ Recentering 74.068.1 67.642.863.1
+−2.9
++4.0 +1.1
+34.626.8 32.8 11.9 26.5
++10.6
+−1.6 +9.0
+Qwen3-8B 76.369.666.1 44.7 64.2 22.8 16.8 17.4 8.1 16.3
+OPSD student 72.2 66.0 65.6 40.1 61.037.9 28.9 31.9 11.8 27.6
++ Recentering76.469.267.6 45.0 64.5
+−3.2
++3.5 +0.3
+34.2 25.4 31.1 10.4 25.3
++11.3
+−2.3 +9.0
+OLMo 3 (7B) 72.865.7 69.645.1 63.3 18.1 17.2 12.6 8.2 14.0
+OPSD student 72.5 64.9 69.2 42.5 62.324.3 17.4 17.48.616.9
++ Recentering73.565.6 69.345.7 63.5
+−1.0
++1.2 +0.2
+21.5 17.1 15.49.916.0
++2.9
+−0.9 +2.0
+All parameters trained
+Qwen3-4B 74.2 64.3 66.1 43.3 62.0 25.8 18.2 17.5 8.5 17.5
+OPSD student 72.9 64.766.2 46.262.535.1 27.6 </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>31.1 12.2 26.5
++ Recentering74.6 67.264.3 45.162.8
++0.5
++0.3 +0.8
+34.4 22.4 26.0 11.2 23.5
++9.0
+−3.0 +6.0
+OLMo 3 (7B)72.865.7 69.6 45.1 63.3 18.117.212.6 8.2 14.0
+OPSD student 71.8 65.4 67.145.862.522.416.516.0 8.9 15.9
++ Recentering 72.567.5 71.845.064.2
+−0.8
++1.7 +0.9
+20.3 16.8 14.48.915.1
++1.9
+−0.8 +1.1
+Table 1: Accuracy (%) by benchmark and on all 120 questions for each base model, its OPSD student, and the same
+student with recentering (ours), at the full budget and within 8,192 tokens. ∆Acc. indicates the accuracy difference
+between two rows that an arc spans in the table, in percentage points (green: gain, red: drop). Bold: in each column,
+the best of a model&#x27;s three rows.
+them back to or slightly above their base models
+(+0.2 to +2.3 points). For the Qwen3-4B student
+trained with all parameters, it changes the accuracy
+little (+0.3points).
+Recentering maintains most short-budget </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>gains.
+A strength of OPSD is its gain at short generation
+budgets (Kaur et al., 2026). Table 1 shows that
+the OPSD students are above their base models
+in all six settings with short budget, by +1.9 to
++11.3 points (14% to 69% relative). Recentering
+retains 58% to 95% of this gain, so the recentered
+students stay +1.1 to +9.0 points (8% to 55% rel-
+ative) above their base models. Figure 4 extends
+this comparison to budgets from 4k to 20k tokens
+for the LoRA students. From 4k to 12k tokens, the
+OPSD students show clear gains over their base
+models (except Qwen3-1.7B at 12k), and the recen-
+tered students stay close to them. From 12k to 20k
+tokens, the gains of the OPSD students shrink or
+turn into losses, while the recentered students are
+clearly above the OPSD students in several cases,
+for example by+5.7points for Qwen3-4B and by
++1.9points for OLMo 3 at 16k.</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Suppressed Reconsideration
+Table 2 reports the issues of reference hallucination
+and suppressed reconsideration in OPSD trained
+Qwen3 students and shows the effectiveness of our
+recentering method.
+Recentering removes most of the reference hal-
+lucination.As shown in Table 2, more than 90%
+of the OPSD students&#x27; answersmentiona halluci-
+nated reference solution, and 60.0% to 79.2%defer
+to it, i.e., take its values or claims as true. Men-
+tions and deference are judged by GPT-6.1 Sol 3
+on 240 answers per model. Furthermore, to verify
+the judgment, one of the authors manually labeled
+a stratified random sample of 100 judged answers
+without knowing the model or the judge&#x27;s labels.
+GPT-6.1 Sol agrees with these labels on 94% of
+the answers. Recentering reduces OPSD students&#x27;
+hallucination mentions by 51.7 to 67.9 percentage
+points (56% to 75% relatively) and reduces their
+deference by 46.7 </blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>to 60.9 points (66% to 78% rela-
+tively).
+3https://openai.com/index/
+introducing-gpt-6-1-sol/
+6
+Model Base OPSD student + Recentering
+Mentions of a reference solution (%)
+Qwen3-1.7B 0.0 -+90.8 90.8 -−67.9 22.9
+Qwen3-4B 0.0 -+92.5 92.5 -−51.7 40.8
+Qwen3-8B 0.0 -+91.7 91.7 -−62.1 29.6
+Deference to a reference solution (%)
+Qwen3-1.7B 0.0 -+79.2 79.2 -−60.9 18.3
+Qwen3-4B 0.0 -+73.8 73.8 -−48.4 25.4
+Qwen3-8B 0.0 -+60.0 60.0 -−46.7 13.3
+Verification words per answer
+Qwen3-1.7B 22.2 -−8.9 13.3 -+5.6 18.9
+Qwen3-4B 26.1 -−12.6 13.5 -+4.4 17.9
+Qwen3-8B 28.4 -−11.8 16.6 -+6.8 23.4
+Verification words per 1,000 tokens
+Qwen3-1.7B 1.42 -−0.26 1.16 -+0.12 1.28
+Qwen3-4B 1.76 -−0.57 1.19 -+0.18 1.37
+Qwen3-8B 1.89 -−0.44 1.45 -+0.27 1.72
+Table 2: Reference hallucination (mentions and def-
+erence) and suppressed reconsideration (verification
+words) issues of the Qwen3 LoRA students. Each ar-
+row carries the </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>change from left to right, in percentage
+points for mentions and deference (red: away from the
+base model; green: back toward it).
+Qwen3-4B Full budget Short budget
+Base 62.0 17.5
+OPSD student 59.1−2.928.1+10.6
++ Recentering (ours)63.1+1.126.5 +9.0
+Purified OPSD 62.8 +0.8 15.3−2.2
+Answer-only OPSD 62.7+0.7 24.8+7.3
+AD-OPSD 61.9−0.1 27.0+9.5
+Table 3: Recentering and other mitigation methods on
+the Qwen3-4B LoRA students, in accuracy (%) with
+∆Acc. from the base model. Training-based methods
+are shaded. Bold and underline mark the best and the
+second-best method per column.
+Recentering restores part of the lost verification.
+The OPSD students also exhibit suppressed recon-
+sideration (Kaur et al., 2026; Zhang et al., 2026):
+they use 8.9 to 12.6 fewerverification wordsper
+answer than their base models, and fewer per 1,000
+tokens as well. We count a set of phrases such as
+&quot;verify&quot; and </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To further assess the effectiveness of recentering,
+we compare it in Table 3 with recent variants of
+OPSD that address these issues during training.
+Answer-only OPSD follows the final-answer-only
+condition of Kaur et al. (2026), in which the teacher
+0.6
+0.8
+1.0
+(a) Share along the offset
+0.92
+0.96
+1.00
+(b) Cosine with test answers
+8 16 24 32
+0.92
+0.96
+1.00
+(c) Cosine between two runs
+8 16 24 32
+0.0
+0.5
+1.0
+(d) Norm, relative to maximum
+layer
+Qwen3-1.7B Qwen3-4B Qwen3-8B
+Figure 5: Properties of the activation offset across layers.
+(a) Mean share of ∥δL(x)∥2 (Eq. 1) that lies along oL
+(Eq. 2). (b) Cosine between oL and the offset measured
+on test answers. (c) Cosine between the offsets of two
+training runs. (d) Norm of oL relative to its maximum.
+The vertical line marks layer 16.
+is provided with the final answer instead of the full
+reference solution. Purified OPSD (Shen et al.,
+2026b) </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>removes from the teacher&#x27;s signal the part
+that corresponds to the reference solution alone.
+AD-OPSD (Peng et al., 2026) adaptively mixes the
+teacher&#x27;s distribution with that of the base model
+on the tokens where the student is most uncertain.
+As shown in Table 3, recentering is competi-
+tive with these methods without any new training.
+The recentered students end +1.1 and +9.0 per-
+centage points from the base model at the two
+budgets, compared with +0.7 and +7.3 points for
+Answer-only OPSD and −0.1 and +9.5 points for
+AD-OPSD. Purified OPSD keeps the full-budget ac-
+curacy (+0.8 points), but it loses the short-budget
+gain (−2.2points).</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Figure 5 shows three properties of the activation
+offset.
+The offset is shared across inputs.The differ-
+ences δL(x) of the individual prefixes point nearly
+the same way as their mean oL. As shown in Fig-
+ure 5(a), on average at least 0.80 of ∥δL(x)∥2 lies
+along oL in layers 16 and above. In these layers,
+at least 98.4% of the prefixes also have a positive
+projection on oL. Also, as shown in Figure 5(b) for
+Qwen3-4B, the offset measured instead on answers
+to the test questions has a cosine of at least 0.967
+witho L at every edited layer.
+The offset is reproducible across training runs.
+As shown in Figure 5(c), the cosine between the
+offsets of two training runs is at least 0.967 in layers
+16 and above.
+7</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 4 compares major variants of our method.
+Random directions change neither accuracy nor
+mentions.When random directions of the same
+norm are subtracted instead of the offset, the accu-
+racy at both budgets and the share of mentions stay
+close to those of the OPSD student.
+Stronger or wider edits cost accuracy.Subtract-
+ing 1.5 times the offset or also editing layers 34
+and 36 leaves mentions in only 12.5% and 5.8%
+of the answers. However, both variants lower the
+full-budget accuracy by about 3 percentage points,
+and the stronger edit also lowers the short-budget
+accuracy.
+The one-pass estimate fails only on OLMo 3.
+For Qwen3-4B, the layer-by-layer estimate brings
+no gain over the one-pass estimate. It reaches
+63.0% and 26.2% at the two budgets against 63.1%
+and 26.5%, and it leaves more mentions (60.8%
+against 40.8%). For the OLMo 3 LoRA students
+trained with loss clipping, </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>In this paper, we found that OPSD students of think-
+ing models, trained with thinking enabled, differ
+from their base models by an approximately con-
+sistent activation offset, which is one mean vector
+per layer that nearly every prefix shares. Removing
+this offset mitigates performance degradation, refer-
+ence hallucination, and suppressed reconsideration.
+Our recentering method measures the offset with
+forward passes over a small set of prefixes and sub-
+tracts it at inference, without training. On Qwen3
+(1.7B, 4B, 8B) and OLMo 3 (7B), our method ef-
+fectively recovers the accuracy that OPSD loses at
+the full budget and retains 58% to 95% of OPSD&#x27;s
+gain at the short budget. On Qwen3, it reduces ref-
+erence hallucination by 56% to 75% and restores
+35% to 63% of the suppressed reconsideration.</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Our work has three main limitations. First, our
+evidence comes from mathematical questions in
+English with verifiable answers. Recentering itself
+does not need answer verification or labels, but its
+benefits on other tasks, particularly those with un-
+structured or hard-to-verify answers and those in
+other domains or languages, remain to be tested.
+Second, recentering effectively recovers the accu-
+racy that the OPSD students lose at the full budget,
+but it reduces the behavioral issues without fully
+removing them. The recentered students still show
+more reference hallucination and less reconsider-
+ation than their base models. Third, recentering
+requires access to the residual streams of the stu-
+dent and its base model. This access may not be
+available for closed-source models.</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +533,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

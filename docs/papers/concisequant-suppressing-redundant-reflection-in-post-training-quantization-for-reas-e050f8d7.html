@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>ConciseQuant: Suppressing Redundant Reflection in Post-Training Quantization for Reasoning Models</h1>
           <p class="hero-copy">Tong Shi</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,459 @@
             <p>Low-bit quantization can cause reasoning models to overthink. A model computes the right answer internally yet exhausts its generation budget before emitting the thinking delimiter and delivering a final response. We propose ConciseQuant, a post-training quantization (PTQ) framework that suppresses redundant reflect...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The work presents a well-scoped offline quantization solution supported by clear mathematical formulation, mechanistic diagnostics, and rigorous evaluation showing significant accuracy and efficiency gains on standard mathematical reasoning benchmarks.</p>
+      <p>The manuscript explicitly addresses its empirical scope, which is restricted to W4A4 quantization on Qwen3.5-9B on MATH-500 with a single generation seed and fixed budget, noting the need for multi-model, multi-precision, and wall-clock benchmarks.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-28T06:51:31.987174+00:00.</p>
+        <p>Coverage: 42114 of 42114 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Low-bit quantization can cause reasoning mod-
+els to overthink: a model computes the right
+answer internally yet exhausts its generation
+budget before emitting the thinking delim-
+iter and delivering a final response. We pro-
+pose ConciseQuant, a post-training quantiza-
+tion (PTQ) framework that suppresses redun-
+dant reflection entirely offline, leaving the in-
+ference graph, bit allocation, and decoding
+policy unchanged. Rather than penalizing all
+reconsideration—which risks suppressing le-
+gitimate self-correction—ConciseQuant uses
+the full-precision model at matched prefixes
+as a local reference and penalizes onlyexcess
+positive shiftalong a reflection direction in
+the residual stream. We integrate this one-
+sided signal into two standard PTQ stages:
+(1) redundancy-suppressing orthogonal rotation
+learning and (2) rank-one residual target correc-
+tion prior to GPTQ weight </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>quantization. Evalu-
+ated on Qwen3.5-9B (W4A4) on MATH-500
+under a 10,000-token budget, ConciseQuant im-
+proves strict final-answer accuracy from 48.2%
+to 56.4% (+8.2 percentage points), raises per-
+missive accuracy from 64.8% to 69.6% (+4.8
+points), reduces mean output length by 407 to-
+kens (5.4%), and cuts total tokens per solved
+problem by 19.1%, with consistent gains across
+all five difficulty levels. Paired analysis con-
+firms that 78% of the net strict gains come
+from converting truncated, unfinished traces
+into completed correct answers.</blockquote></details></li><li><strong>Contribution clarity — pages 1–2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>quantization itself?
+Our key insight is that routine execution, reflec-
+tion, and strategy transitions occupy distinguish-
+able directions in the residual stream (Chen et al.,
+2025), and that the full-precision model provides
+1
+arXiv:2612.24291v1  [cs.AI]  15 Dec 2026
+an exact local reference at every prefix. By com-
+paring quantized and full-precision hidden states
+at the same reasoning boundary along a reflection
+direction, we isolatequantization-induced excess
+reflection: a large reflection projection shared by
+both models incurs zero penalty, whereas positive
+drift introduced by quantization incurs a quadratic
+cost.
+We instantiate this principle in ConciseQuant, a
+two-stage offline PTQ framework applicable across
+low-bit quantization pipelines. First, the one-sided
+reflection loss supplies an auxiliary gradient when
+learning the shared orthogonal activation rotation
+in SpinQuant (Liu </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>et al., 2025c). Second, because
+subsequent weight quantization reintroduces resid-
+ual reflection drift, we measure the post-export
+shift and fit a closed-form rank-one adjustment to
+a single feed-forward projection target before reap-
+plying GPTQ (Frantar et al., 2023). Both stages are
+entirely offline: the deployed model preserves the
+exact inference graph, bit allocation, and decoding
+policy of the baseline with zero runtime overhead.
+Figure 1 summarizes our headline results on
+Qwen3.5-9B (W4A4) evaluated on MATH-500.
+Our main findings and contributions are:
+• Quantization induces measurable reflection
+drift.Comparing quantized and full-precision
+states at matched reasoning boundaries re-
+veals a systematic positive shift toward reflec-
+tion ( +1.097 mean shift under SpinQuant),
+explaining why quantized models burn their
+budget before closing&lt;/think&gt;.
+• Zero-overhead, </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>redundancy-suppressing
+PTQ.ConciseQuant integrates a reference-
+anchored, one-sided reflection penalty into
+both rotation learning and GPTQ weight quan-
+tization, requiring no runtime adapters, token
+penalties, or architectural changes.
+• Simultaneous gains in accuracy and effi-
+ciency.On MATH-500, ConciseQuant raises
+strict accuracy by+8.2 pp(48.2% → 56.4%),
+raises permissive accuracy by+4.8 pp(64.8%
+→ 69.6%), shortens mean generations by 407
+tokens (5.4%), and cuts total tokens per solved
+problem by19.1%, outperforming SpinQuant
+at every difficulty level.
+• Mechanistic confirmation.Stage 2 reduces
+positive reflection shift in exported weights
+by72.9%at a negligible0.4%increase in
+layer reconstruction error, lowers observable
+reflection cues by17.6%, and derives78%of
+its net strict gains (32 of 41 problems) from
+rescuing previously truncated traces into de-
+livered correct answers.</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>A squared reconstruction loss treats equal pertur-
+bations in opposite directions identically. Recon-
+sideration suggests a reason to test an asymmetric
+alternative. A model should be free to revisit a step
+that its full-precision counterpart already revisits.
+Extra movement toward the same behavior might
+consume a limited budget.
+On 173 calibration boundaries from 16 traces,
+the SpinQuant rotation with simulated 4-bit activa-
+tions exhibits a mean signed shift of +1.097 and
+a positive mean square of 2.359 along the reflec-
+tion direction, confirming a systematic bias toward
+reconsideration. This observation directly moti-
+vates our asymmetric loss: by anchoring each pre-
+fix to the full-precision model, we penalize only
+quantization-induced excess along v while leaving
+legitimate verification intact.</blockquote></details></li><li><strong>Contribution clarity — pages 3–4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Following the thought categories of Chen et al.
+(2025), we use 1,000 full-precision reasoning traces
+on MATH training problems (Hendrycks et al.,
+2021). At a paragraph boundary we assign a weak
+label from the following segment. Reflection in-
+cludes verification cues such aslet me check. Tran-
+sition includes a change of strategy such asanother
+approach. The remaining segments form the ex-
+ecution class. Appendix A gives the annotation
+rules.
+Let ht ∈R 4096 be the column vector entering
+decoder block 20 at boundary t, with blocks in-
+dexed from zero. We pool reflection and transition
+3
+Extract the reflection direction Compare the same prefix at block 20
+BF16 traces
+v
+Execution
+Reflection + transition
+v  μ∝ RT − μE
+δ &gt; 0
+BF16 Quantized
+v Projection shift
+δ = vT(hq − hfp)</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Penalty
+0 δ
+Lref = mean [δ]+2
+NLL + λ Lref
+Cap the auxiliary gradient
+Update R only Fuse R and run GPTQ</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Recompute δ on W4A4 Fit t to [δ]+
+− =
+W u tT W′
+Block 19 down projection Rerun GPTQ
+W4A4 inference Same SpinQuant graph No online steering
+Figure 2: ConciseQuant. At a shared prefix, we measure displacement along the unit direction v from execution
+toward reflection and transition. Stage 1 penalizes only positive shifts while learning R. After rotation fusion and
+GPTQ, stage 2 measures the remaining shift in the rotated basis u=R ⊤v. We fit a rank-one adjustment to the
+floating-point target of one projection and quantize it again. All interventions occur offline.
+0 2 4 6 8 10
+Output length threshold (thousands)
+0
+15
+30
+45
+60Solved by threshold (%)
+SpinQuant
+Rotation
+Both stages
+Figure 3: Fraction of all 500 problems answered cor-
+rectly with total recorded length at most the threshold.
+Rotation uses α= 0.75 . Each curve summarizes one
+run at a 10,000-token cap. We did not decode again </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>For row-batched activations A and a linear map
+with stored weightW, the identity
+AW ⊤ = (AR)(W R)⊤, R ⊤R=I(3)
+allows a change of basis before rounding. Quanti-
+zation breaks this invariance. We freeze the model
+and learn one shared residual rotation R with BF16
+weights and simulated low-bit (4-bit in our experi-
+ments) activations.
+Let P contain the selected boundaries of a cali-
+bration trace. With[z] + = max(0, z), we use
+Lref = 1|P| ∑︂t∈P[δt]2+.(4)
+All boundary classes contribute. A shift from a ref-
+erence projection of 3 to 5 contributes 4, whereas
+shifts to 3 or 1 contribute zero. This one-sided de-
+sign preserves valid self-correction whenever the
+full-precision model itself reflects, while suppress-
+ing quantization-induced excess.
+We compute the language-model gradient gm
+from token negative log likelihood on an UltraChat
+example (Ding et al., 2023) and the direction gradi-
+ent </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Activation-only training leaves a measurable shift
+after weight quantization. We first export the quan-
+tized model (W4A4 in our experiments) and mea-
+sure Eq. 2 again. The shift now includes accumu-
+lated activation and weight errors, which we use as
+a local correction signal.
+The down projection of block 19 writes directly
+into the residual stream measured at block 20. Let
+W∈R 4096×12288 be its rotated BF16 weight.
+Stack its quantized inputs at n= 1,434 calibra-
+tion nodes into X∈R n×12288. Consider adjusting
+the target by
+W ′ =W−ut ⊤.(7)
+At a fixed input xi, the change along u before
+rounding is −u⊤u t⊤xi =−t ⊤xi. This identity
+turns a vector-valued output correction into scalar
+regression. The outer product resembles the rank-
+one feed-forward updates in ROME (Meng et al.,
+2022). Here the output direction is fixed across ex-
+amples, and we fit the input factor to residual </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>quan-
+tization shifts at many boundaries. After rounding,
+the identity only approximates the realized change.
+We fit t to bi = [δi]+, so the desired change is
+zero at nodes with nonpositive shifts. Let H be the
+empirical input second moment on UltraChat and
+Gits damped GPTQ version. We solve
+min
+t
+∥Xt−b∥ 22 +ρ t⊤Gt.(8)
+Since ∥u∥2 = 1, the undamped part of the penalty
+is the average squared change to the layer output
+on the general calibration inputs. It discourages
+a correction that would strongly perturb common
+activations.
+Writing K=XG −1X ⊤, our implementation
+uses
+ρ= tr(K)/n,(9)
+t=G −1X ⊤(K+ρI) −1b.(10)
+We reuse the inverse factors required by GPTQ
+and solve the smaller n-dimensional system. Fi-
+nally, we run ordinary sequential GPTQ onW ′ and
+replace only this projection&#x27;s packed weights and
+scales. The rank-one form describes the change
+to the floating-point target. Requantization </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We evaluate the text backbone of Qwen3.5-9B
+(Qwen Team, 2026) on the 500 problems in MATH-
+500 (HuggingFaceH4, 2024). Each method re-
+ceives identical tokenized prompts, a matched sam-
+pling seed per batch, and a budget of 10,000 gen-
+erated tokens per problem. We draw one sample
+per problem with vLLM (Kwon et al., 2023). All
+comparisons use the same decoding parameters.
+Baseline and stages.We adapt SpinQuant to a
+hybrid of full attention and gated delta networks
+(Yang et al., 2024; Qwen Team, 2026). All vari-
+ants learn a shared residual rotation, use fixed
+blockwise Hadamard transforms at feed-forward
+down projections, and retain high-precision caches
+and recurrent states. We evaluate the Spin-
+Quant baseline, five auxiliary gradient caps α∈
+{0.25,0.50,0.75,1.00,1.50} for Stage 1, and
+our full two-stage ConciseQuant applying Stage</blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 1 shows that ConciseQuant simultaneously
+improves accuracy, answer completion, and token
+efficiency. Under strict scoring, the full two-stage
+model solves 282 of 500 problems (56.4%), com-
+pared with 241 (48.2%) for SpinQuant—a gain
+of+8.2 percentage points(+41 solved problems).
+5
+Method Strict (%) Permissive (%) Mean tokens Capped Open Tokens / solve
+SpinQuant 48.2 64.8 7,557.5 258 239 15,680
+Rotation,α= 0.2549.8 64.2 7,583.8 251 244 15,229
+Rotation,α= 0.5050.2 60.2 7,346.4 249 240 14,634
+Rotation,α= 0.7554.6 64.4 7,224.7 223 211 13,232
+Rotation,α= 1.0046.6 61.4 7,712.1 268 257 16,550
+Rotation,α= 1.5054.4 66.2 7,195.0 228 217 13,226
+ConciseQuant (both stages)56.4 69.6 7,150.2 216 204 12,678
+Table 1: Qwen3.5-9B W4A4 on MATH-500. Every row includes all 500 problems. Open counts outputs without
+the thinking delimiter. Tokens per solve divides total output tokens by the number of </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>permissive accuracy by 0.4 points. Adding
+Stage 2 weight correction yields the strongest
+model oneverymetric: it adds nine more strict
+successes (+1.8 points) and 17 additional answers
+under permissive scoring, lifting permissive accu-
+racy to 69.6% (+4.8 points over SpinQuant and
++5.2 points over Stage 1 alone).
+Where do the gains come from?Figure 4 con-
+firms that our gains stem primarily from resolving
+truncated reasoning. Of 239 open baseline traces,
+ConciseQuant converts 46 into completed correct
+answers and eight into closed wrong answers, while
+only 14 correct baseline responses become open.
+Among problems where both models close, 14 flip
+from wrong to correct versus five in the opposite
+direction. Overall,78% of the net strict gain(32
+of 41 problems) comes from converting unfinished
+traces into delivered correct answers.
+Statistical significance.Paired bootstrap resam-
+pling </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>across the 500 problems (20,000 replicates;
+details in Appendix B) confirms that the gains
+over SpinQuant are statistically significant: the
+95% confidence interval is [+4.8,+11.6] percent-
+age points for strict accuracy, [+1.0,+8.6] points
+for permissive accuracy, and [−570,−245] tokens
+for mean output length.</blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>variance on 500
+problems, Stage 2&#x27;s substantial permissive accu-
+racy boost and representation-level error reduction
+demonstrate clear complementary value.
+6
+Configuration MeanE + E−
+BF16 weights, simulated A4
+SpinQuant 1.097 2.359 —
+Rotation, 0.75 0.255 0.887 —
+Exported W4A4
+Rotation, 0.75 0.833 2.083 0.518
+Both stages−0.0730.564 1.000
+Table 2: Directional shifts at 173 matched boundaries in
+16 diagnostic traces. E± averages [±δ]2+. Dashes mark
+unlogged negative moments. We measure exported
+weights by reading them back and running the quan-
+tized forward pass.
+What changed in the residual stream?Table 2
+explains why a two-stage design is essential. Stage
+1 rotation lowers the positive directional moment
+E+ from 2.359 to 0.887 under simulated activa-
+tion quantization, but subsequent weight quantiza-
+tion causes E+ to rebound to 2.083 (mean shift
++0.833). Stage 2 directly removes this </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>post-export
+rebound, slashing E+ by72.9%(from 2.083 to
+0.564) and centering the mean shift near zero
+(−0.073). Crucially, this large directional correc-
+tion comes at a negligible0.4%increase in the
+layer&#x27;s input-weighted reconstruction error (from
+1.503 to 1.509), demonstrating that reflection drift
+can be suppressed without disrupting general acti-
+vation fidelity.
+Observable reflection cues.The representation-
+level reduction translates directly into generated
+reasoning text. Applying the calibration cue rules
+to MATH-500 outputs yields 4.67 reflection seg-
+ments per response for SpinQuant versus 3.85
+for ConciseQuant (-17.6%). Normalized by pre-
+delimiter length, reflection cue density falls by
+12.1%(from 0.644 to 0.566 segments per thou-
+sand tokens), while strategy transitions remain rare
+(0.072 vs. 0.090). Paired with the +8.2 pp accuracy
+improvement, these reductions confirm </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>ConciseQuant outperforms SpinQuant in both strict
+accuracy and mean output length atevery single
+official MATH difficulty level(Figure 5). The
+largest absolute gain occurs at Level 4, where strict
+successes jump from 47 to 62 out of 128 prob-
+lems (+11.7 pp). Even on the hardest problems
+(Level 5), ConciseQuant improves strict accuracy
+and trims mean length by 149 tokens, though 99 of
+134 traces remain budget-capped under the 10,000-
+token limit.</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Our current empirical evaluation focuses on W4A4
+quantization of Qwen3.5-9B on MATH-500 under
+a single 10,000-token budget and single sampling
+seed, with the Stage 2 starting point ( α= 0.75 )
+chosen from the Stage 1 sweep. Because Concise-
+Quant relies only on residual-stream projections
+and standard PTQ primitives, extending evaluation
+to additional bit-widths (e.g., W4A8, W3A16, and
+FP4), model architectures, reasoning benchmarks,
+and multi-seed runs is straightforward and a prior-
+ity for ongoing work.
+Methodologically, our reflection direction is ex-
+tracted via lexical boundary cues, and future abla-
+tions should compare against alternative calibration
+objectives (such as symmetric penalties or random-
+direction controls) and matched full-precision
+generation baselines. Finally, while Concise-
+Quant leaves the inference graph unchanged—so
+fewer generated tokens directly reduce </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We use greedy full-precision trajectories for 1,000
+MATH training questions, with no exact problem-
+text overlap with the 500 evaluation questions.
+Within the thinking span, tokens whose vocabulary
+representation contains two consecutive newline
+markers define boundaries. We label the text after
+each boundary up to the next boundary or the end
+of the span. A label uses the following text only
+during offline calibration. Hidden states are taken
+at the preceding boundary.
+After lowercasing and stripping spaces and new-
+lines, the reflection rule matches a segment starting
+withwaitor containing one ofverify,make sure,
+hold on,think again,&#x27;s correct,&#x27;s incorrect,let me
+check, orseems right. The transition rule matches
+a segment starting withalternatively, containing
+think differenly(the spelling in the implementation),
+or containinganotherfollowed byway,approach,
+method,solution,strategy, </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>ortechnique. Reflection
+takes priority. We obtain 33,200 execution, 3,392
+reflection, and 107 transition nodes.
+We aggregate hidden states in FP32 and cast
+the class means to BF16 before differencing. The
+unnormalized vector has norm 7.758. We sample
+116 traces with seed 42 from those with at least
+four boundary positions below 2,048 in the con-
+catenated prompt and completion. We use 100
+traces for optimization and reserve 16 for diagnos-
+tics. The second-stage regression uses the same
+100 traces as the rotation loss.</blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Replaying the original GPTQ procedure for the
+selected down projection reproduces every dequan-
+tized coefficient. After target correction, 9,061,187
+of 50,331,648 integer codes change. The recon-
+struction diagnostic uses
+tr
+(︁
+(ˆ︂W−W)H( ˆ︂W−W) ⊤)︁ (11)
+relative to the same uncorrected floating-point
+weight in both cases. We keep all other quantized
+tensors fixed, including later layers whose input
+distributions may change.
+B Scoring and paired comparisons
+We use vLLM 0.30.0 with temperature 1.0, top-p
+0.95, top-k 20, presence penalty 1.5, and evalua-
+tion seed 1234. We process groups of eight prompts
+with identical request seeds across methods. Out-
+put length includes reasoning and the final response.
+For cue density we count tokens before the first
+closing delimiter, or the entire generated sequence
+if the delimiter is absent.
+For each of 20,000 bootstrap replicates (seed
+20261215), </blockquote></details></li><li><strong>Contribution clarity — pages 10–11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>we draw 500 problem indices with re-
+10
+0 20 40 60 80 100
+Rotation update
+1.3
+1.4
+1.5T oken NLL
+0 20 40 60 80 100
+Rotation update
+1.0
+1.5
+2.0Positive mean square
+α = 0.25 α = 0.75 α = 1.00
+Figure 6: Rotation training for three gradient caps. Left, token negative log likelihood on 4,088 validation predictions.
+Right, mean squared positive projection shift over 173 diagnostic nodes with simulated A4. Hollow markers indicate
+the checkpoints chosen by language-model loss. Lines connect measurements every ten updates within each run.
+placement and average the paired differences. We
+report the 2.5th and 97.5th percentiles. The permis-
+sive difference between both stages and SpinQuant
+is +4.8 points with interval [1.0,8.6] . For rota-
+tion alone versus SpinQuant the strict gain is +6.4
+points with interval [3.0,9.8] . No interval adjusts
+for testing several configurations. Because each
+model </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>generates a single trace per question, these
+estimates describe the available benchmark runs
+only.
+C Checkpoint selection and sensitivity
+Figure 6 follows the validation and direction mea-
+surements during optimization. The two diagnos-
+tics use different data. The former measures next-
+token fit on general dialogue and the latter mea-
+sures a particular representation error on math pre-
+fixes. Across runs, the smallest validation loss oc-
+curs at α= 0.25, whereas the smallest positive mo-
+ment at a selected checkpoint occurs at α= 1.00.
+Neither criterion selects the highest observed strict
+score.
+αUpdate NLLE + Strict (%)
+0.25 90 1.217 1.070 49.8
+0.50 100 1.238 0.949 50.2
+0.75 80 1.257 0.887 54.6
+1.00 90 1.296 0.795 46.6
+1.50 40 1.322 1.176 54.4
+Table 3: Within-run checkpoint selection. NLL and E+
+are measured before GPTQ. Strict scores come from the
+corresponding exported W4A4 </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +525,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

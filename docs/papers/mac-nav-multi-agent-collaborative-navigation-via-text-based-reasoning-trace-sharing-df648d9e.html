@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Assessment inconclusive</p>
           <h1>MAC-Nav: Multi-Agent Collaborative Navigation via Text-Based Reasoning Trace Sharing</h1>
           <p class="hero-copy">Li Wang, Yi Gao, Yasin Yazicioglu</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,115 @@
             <p>Embodied navigation requires autonomous agents to perceive, reason, and act within unseen 3D environments, yet existing approaches either rely on pre-built maps without semantic understanding or operate as single-agent VLM systems with no mechanism for inter-agent collaboration. We present MAC-Nav, a training-free m...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Assessment inconclusive</h2>
+      <p>Scientific uncertainty remains high due to the tiny evaluation sample size (30 episodes), lack of ground-truth target verification in the simulator, document defects (Table I is a copy-paste error from an OS textbook exercise), and the failure of inter-agent communication to improve navigation performance over independent uncoordinated agents.</p>
+      <p>The authors acknowledge that target detection relies on noisy CoT text matching rather than simulator ground-truth distance checks, the evaluation is limited to 30 episodes on 13 scenes with one small model (Qwen2-VL-2B), and simulation uses alternating single-instance state swapping.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-28T07:00:10.314844+00:00.</p>
+        <p>Coverage: 33287 of 33287 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>TABLE I
+OSTEP CPU-INTROQ8 RESULTS: WORKLOAD-L3:50,3:50
+Seed -I IO_RUN_IMMEDIATE -I IO_RUN_LATER -S SWITCH_ON_IO -S SWITCH_ON_END
+1 15 ticks, 53.33% CPU 15 ticks, 53.33% CPU 15 ticks, 53.33% CPU 18 ticks, 44.44% CPU
+2 16 ticks, 62.50% CPU 16 ticks, 62.50% CPU 16 ticks, 62.50% CPU 30 ticks, 33.33% CPU
+3 17 ticks, 52.94% CPU 18 ticks, 50.00% CPU 18 ticks, 50.00% CPU 24 ticks, 37.50% CPU
+Fig. 2. Qwen2-VL-2B workflow. Image inputs are encoded by a ViT with
+2D-RoPE, compressed by an MLP Merger, and interleaved with text tokens
+via M-RoPE before the Qwen2 LM Decoder generates text output [4].
+it into the partner agent&#x27;s prompt, the two agents should be
+able to coordinate without needing shared maps, joint training,
+or any model modifications. This leads to our central question:
+Can CoT reasoning traces serve as an effective inter-
+agent communication channel for collaborative </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Qwen2-VL-2B-Instruct is loaded in half-precision (FP16)
+and serves as the navigation backbone for both agents. As
+shown in Fig. 2, the model processes image inputs through a
+Vision Transformer (ViT) encoder with 2D-RoPE positional
+encoding, compresses visual patches via an MLP Merger into
+vision tokens, and interleaves them with text tokens using
+Multimodal RoPE (M-RoPE) before feeding into the Qwen2
+language model decoder for autoregressive generation.←
+NEW SENTENCE At each step, the prompt is constructed by
+concatenating three components in order: (1) the[Partner
+Update]block (if available), (2) the navigation instruction
+(e.g., &quot;Find the sofa.&quot;), and (3) the current egocentric RGB
+image. The VLM processes this multimodal prompt and gener-
+ates a free-form text response containing both a CoT reasoning
+trace and a discrete action keyword. VLM inference averages
+1.4 seconds per step.</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Each episode runs for up to 200 steps with 30 episodes per
+condition using seed 42 for reproducibility. Agents start at ran-
+domized navigable positions within the scene, with a minimum
+separation of 2m for dual-agent conditions to ensure distinct
+starting perspectives. The experiment runner manages three
+conditions(i.e. single-agent, dual-independent, and dual-
+collaborative) under identical scene assignments and target
+objects to ensure fair comparison. Two ablation studies further
+vary the sync frequency (N∈ {3,5,10,∞}) and message
+richness (minimal, standard, rich) under C3 to isolate the effect
+of each communication parameter on navigation performance.</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To prevent false positives from VLM hallucinations, we
+implement strict target detection requiring three consecutive
+positive CoT confirmations after a minimum of 10 navigation
+steps. The detector matches against high-confidence phrases
+(e.g., &quot;I can see the sofa&quot;) while filtering negation patterns
+(e.g., &quot;looking for&quot;, &quot;need to find&quot;, &quot;no sofa&quot;). This multi-
+confirmation approach reduces the risk of premature termina-
+tion caused by the VLM incorrectly claiming to see the target
+object.</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>TABLE II
+MAIN EXPERIMENT RESULTS(30EPISODES, 13SCENES).
+Metric C1: Single C2: Indep. C3: Collab.
+Success Rate 0.733 0.9000.900
+SPL0.7330.294 0.282
+Steps to Success 29.319.033.8
+Expl. Overlap — 6.67%4.12%
+Successful / Total 22/30 27/30 27/30
+Fig. 6. Main experiment results across four metrics. Communication (C3)
+matches independent agents (C2) on success rate while reducing exploration
+overlap by 38.3%.
+C1 achieves the highest SPL (0.733) because it only counts
+paths from a single agent, while dual conditions distribute
+search across two agents with longer combined paths, yielding
+substantially lower SPL values (C2: 0.294, C3: 0.282). For
+STS, C2 is the fastest at 19.0 steps, followed by C1 at 29.3
+steps, while C3 is the slowest at 33.8 steps; we attribute
+C3&#x27;s slower pace to the communication overhead causing the
+VLM to be more deliberate in its exploration when processing
+partner </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>information. Notably, while C3 does not improve SR
+over C2 (both achieve 90.0% with 27/30 successful episodes),
+its primary benefit lies in reducing exploration overlap from
+6.67% to 4.12%, indicating that CoT-based communication en-
+ables agents to search more efficiently by avoiding redundant
+coverage of the same areas.</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>MetricN=3N=5N=10N=∞
+SR 0.5670.9000.633 0.900
+SPL 0.175 0.282 0.2010.294
+STS 48.5 33.8 38.819.0
+EO 5.56%4.12%6.38% 6.67%
+Fig. 7. Success rate and exploration overlap as a function of sync frequency.
+N=5achieves the optimal trade-off between communication benefit and
+prompt overhead.
+2) Ablation 2: Message Richness
+Table IV and Fig. 8 show the effect of message richness.
+Minimal messages achieve the highest SR (93.3%) and best
+SPL (0.350) with an STS of 28.0 steps and EO of 5.83%.
+Standard messages achieve 90.0% SR with SPL of 0.282 and
+STS of 33.8 steps, but yield the lowest EO (4.12%), indicating
+the best spatial coordination. Rich messages degrade SR to
+63.3% with the lowest SPL (0.243) and highest EO (5.56%),
+suggesting that verbose context overwhelms the VLM&#x27;s pri-
+mary navigation reasoning. This indicates that VLMs perform</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Future work will address the limitations of this study and
+extend MAC-Nav&#x27;s capabilities. We plan to scale evaluations
+to the full HM3D dataset (1000 scenes) with more episodes per
+condition for stronger statistical conclusions, and to evaluate
+navigation-specialized or larger VLMs to determine whether
+our findings generalize beyond Qwen2-VL-2B. Ground-truth
+distance-based target verification would replace CoT text anal-
+ysis to eliminate detection noise, and true parallel simulation
+with separate Habitat-Sim instances would better reflect real-
+world multi-robot operation. We also plan to extend MAC-Nav
+to more than two agents, investigate adaptive sync frequency
+based on agent confidence, and explore transfer to outdoor
+environments and vision-and-language navigation tasks.</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +181,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>
@@ -98,7 +197,7 @@
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Provenance</p>
-            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-12-24</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-25 05:40:57</li><li>Last seen by Paper Scout: 2026-12-27 12:20:37</li></ul>
+            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-12-24</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-25 05:40:57</li><li>Last seen by Paper Scout: 2026-12-28 06:40:20</li></ul>
             <ul><li>arXiv: 2612.40565</li><li>arXiv IDs: 2612.40565</li></ul>
           </section>
           <section class="detail-panel">

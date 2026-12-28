@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>On-Policy Self Distillation As Automatisation: When and Why Thinking Collapses in Reasoning Models</h1>
           <p class="hero-copy">Tommaso Green, Ava Batchkala, Henry Conklin, Seraphina Goldfarb-Tarrant</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,370 @@
             <p>On-policy self-distillation (OPSD) is a post-training technique in which a model teaches itself by distilling from a copy which is granted privileged context, such as the ground-truth answer to the task. It has been reported to match or outperform reinforcement learning with verifiable rewards, such as GRPO, while p...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>This manuscript demonstrates strong scientific rigor, sound controls, solid ablation design, and well-supported mechanistic conclusions without overclaims or methodological shortcuts.</p>
+      <p>The work addresses the scope transparently, testing specific 8B-scale open models under mathematical post-training and clearly noting the boundary conditions of task difficulty and prompt length effects.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-28T06:53:34.224714+00:00.</p>
+        <p>Coverage: 122715 of 122715 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>On-policy self-distillation (OPSD) is a post-training technique in which a model
+teaches itself by distilling from a copy which is grantedprivileged context, such as
+the ground-truth answer to the task. It has been reported to match or outperform
+reinforcement learning with verifiable rewards, such as GRPO, while producing
+much shorter reasoning. However, on some tasks OPSD cuts reasoning so aggres-
+sively that accuracy drops sharply, a phenomenon calledthinking collapse. Using
+the framework of usable, orV-, information, we find that the longer and more rel-
+evant to the answer the privileged context is, the more the student shortens its
+reasoning. Yet this shortening turns into collapsewhenthe privileged context is a
+model-generated rollout for the task, most strongly the model&#x27;s own. To explain
+why, we draw on a classic distinction from cognitive neuroscience between slow,
+deliberate </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>On-policy self-distillation (OPSD; Zhao et al., 2026; Shenfeld et al., 2026; H ¨ubotter et al., 2026)
+has been proposed as a method of training that improves both performance and reasoning efficiency,
+with reported accuracy on par with or above GRPO from far shorter reasoning traces (Zhao et al.,
+2026; H ¨ubotter et al., 2026). A copy of the model is given a privileged contextcthat makes the
+task easier, such as the correct answer, a worked solution, or feedback from the environment, and
+the model is trained on its own rollouts to minimise, token by token, a divergence (e.g. reverse KL)
+between its next-token distributions without and withc. Yet recent studies have found that OPSD
+can shorten a model&#x27;s reasoning to the point that accuracy falls (Kim et al., 2026; Kaur et al., 2026;
+Peng et al., 2026), a phenomenon now calledthinking collapse.
+Despite its growing ubiquity, we have little </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the
+model&#x27;s means of computing at inference time – and one step at a time – information that a privi-
+leged contextcwould otherwise provide, such as a worked solution. OPSD takes this information
+and places it in the weights, where it can be readily accessed in a single forward pass. From this
+point of view the shorter traces that follow OPSD are not a side effect of distillation but the expected
+outcome of automatisation. This account makes three predictions.(1)Trace shortening should hurt
+performance in proportion to how much controlled processing a task requires. Accuracy should hold
+on tasks the base model solves with little deliberation, and fall on tasks that require extended reason-
+ing, whether or not they lie in the training domain.(2)Teachers that extract more information from
+cshould yield students with shorter traces. This shortening should turn into over-automatisation,
+and </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>thus collapse, whencis a rollout, and most when it is sampled from the model itself: the teacher
+then reads the problem already solved in a style close to the student&#x27;s own, the analogue of a stored
+instance of past practice (Logan, 1988).(3)The student should automatise not just the content ofc
+but also theprocedurethe teacher uses to produce its answer.
+The contributions of the paper are as follows:
+• We propose that reasoning in language models is analogous to cognitive control, and that
+OPSD is a procedure for automatisation. Leveraging the framework ofV-usable informa-
+tion (Xu et al., 2020; Ethayarajh et al., 2022), we study control, automaticity and privileged
+context on a common scale: the information a computationally bounded model can extract.
+• We show, in two model families, that thinking collapse depends on task difficulty, not on
+the training domain: it grows with the </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>difficulty of the test task and transfers out of domain
+(Prediction 1; §3). Over-automatised students also scale their compute less with problem
+difficulty, and gain little usable information from their own reasoning (§5). If OPSD had
+only taught them to stop early, forcing them to keep reasoning would restore their accuracy;
+it does not: OPSD has moved them towards the automatic end of the spectrum, where more
+compute no longer helps (§5.3).
+• We introduce a synthetic task that separately controls the length ofcand its information
+density, i.e. how muchcsimplifies the search for the correct answer (§4). Information
+density raises the teacher&#x27;sPVI(pointwiseV-information) and length amplifies it. Higher
+PVIin turn predicts shorter traces. Students inherit this shortening: on competition-level
+math problems, the teacher&#x27;sPVIpredicts how much its trained student shortens. Contexts
+without </blockquote></details></li><li><strong>Contribution clarity — pages 2–3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>a rollout, even of the same length, lead toappropriateautomatisation: the student
+shortens its reasoning but keeps the base model&#x27;s allocation of compute across problems.
+Rollouts, most strongly the model&#x27;s own, lead toover-automatisation, which causes think-
+ing collapse (Prediction 2; §3 and §5).
+• The OPSD teacher need not generate the answer: it can attend back to it in its context.
+We show that the student learns this procedure too, and call thisprocedural automatisa-
+tion(Prediction 3). OPSD students over-rely on supplied context, with implications for
+robustness and safety (§6). Students distilled from rollouts, which over-automatise most,
+are among the most affected.
+2
+Preprint</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>On-policy self-distillation lets a studentπ θ(· |x)sample its own rolloutsy∼π θ(· |x), which are
+then scored by the same model, now additionally prompted with a privileged contextc. This context
+cdistinguishes teacher from student, and may variably be a ground-truth answer in the dataset, a
+correct rollout, environment feedback, or a system prompt. The student learns by matching the
+teacher token by token under anf-divergence,
+L(θ) =E x∼D, c∼C(x), y∼πθ(·|x)
+[︄ |y|∑︂
+t=1
+Df
+(︁
+πθ(· |x, y&lt;t)
+⃦⃦ π(· |x, c, y&lt;t))︁
+]︄
+.(1)
+whereC(x)denotes the distribution of privileged contexts available for inputx. Forward and reverse
+KL, as well as Jensen-Shannon Divergence are commonly used asf-divergences. Deriving their
+gradient reveals a token-specific advantage, which in the case of reverse KL is
+At = logπ(y t |x, c, y&lt;t)−logπ θ(yt |x, y&lt;t).(2)
+OPSD has several appealing properties. BecauseA t is </blockquote></details></li><li><strong>Contribution clarity — pages 3–4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>length and the presence of
+reasoning change together. Mutual information is also treated as a theoretical object and, to our
+knowledge, never estimated empirically. Collapse is often ascribed to the training domain, with
+Kim et al. (2026) singling out mathematics. It is thus unknown whether collapse is governed byc
+and whether it leaks to other domains. We address these gaps with a controlled study that varies the
+context&#x27;s information density and length independently, as well as its source, measures the model&#x27;s
+usable information, and tests OPSD across domains.
+1SDPO (H¨ubotter et al., 2026) is an exception and does draw a group.
+3
+Preprint
+1 5 10 15 20 25 30
+k
+−50
+−40
+−30
+−20
+−10
+0
+10
+∆ pass@k vs Base (%)
+SFT</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>out of domain and worsens with task difficulty.In
+domain (AIME-24), only the rollout contexts lower∆pass@kvs.BASE(a)and sharply shorten
+reasoning(b): the model&#x27;s own rollouts (RC,RU) the most, those of DeepSeek-R1 (RC-R1) and
+Gemma-4-E4B (RC-G4) less. Cut to the length of Gemma-4-E4B&#x27;s rollout, the model&#x27;s own rollout
+(RC-LEN-G4) still collapses the student more thanRC-G4.AOandFSstay close toBASE. Open
+diamonds: interval excludes0. Out of domain (ZebraLogic), rollout contexts are harmless on easy
+(Small) puzzles, but on hard (XL) onesRC/RUcut length by52–53%and accuracy from38%to5–
+7%, andRC-R1/RC-G4 to15–20%, andRC-LEN-G4 to10%(c,d). Labels give % change vs.BASE;
+CIs are pointwise95%cluster-bootstrap.</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Training data and privileged context.Following Kaur et al. (2026), we train on4,765prob-
+lems from OpenThoughts-Math, a filtered pool of competition-style mathematics problems. We
+select a set of problems on which Qwen3-8B and Gemma-4-E4B can produce a correct rollout (Ap-
+pendix A). We set aside300further problems as a test set. The privileged contextcis shown only
+to the teacher. We span four contexts of increasing richness and length:answer-only(AO) gives just
+the ground-truth final answer;full-solution(FS) adds the dataset&#x27;s worked solution;rollout-correct
+(RC) uses the model&#x27;s own sampled rollout (reasoning and final answer), kept only when the answer
+is correct; androllout-unfiltered(RU) keeps the rollout regardless of correctness. To test whether
+the rollout must be the model&#x27;s own, we add two correct rollouts written by other models:RC-R1
+uses the dataset&#x27;s DeepSeek-R1 </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(DeepSeek-AI, 2025) reasoning followed by the worked solution,
+andRC-G4 a rollout by Gemma-4-E4B (for Qwen3-8B only). To separate a rollout&#x27;s source from
+its length,RC-LEN-G4 cuts Qwen3-8B&#x27;s own correct rollout, on every problem, to the length of
+Gemma-4-E4B&#x27;s (Appendix C.5). AlthoughFSand the rollout contexts all reach an answer step by
+step, they differ enormously in length: the median teacher prompt (problem and context, Qwen3-8B
+tokens) is778tokens forFSbut5,440forRCand5,489forRU,∼7×longer, and124forAO;RC-R1,
+RC-G4 andRC-LEN-G4 fall in between (3,431,2,559and2,550; Appendix Figure 18). Because only
+cvaries across our experiments, differences between students are attributable to the context rather
+than the optimisation.
+Models and training.We study two 8B-scale reasoning models drawn from different families,
+Qwen3-8B and Gemma-4-E4B, with thinking enabled for both student and </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>teacher. We fine-tune all
+parameters with the full-logits, symmetric Jensen-Shannon objective of Equation 1 against a frozen
+teacher. We also train a standard off-policySFTcontrol on the model&#x27;s correct rollouts.
+Evaluation.In domain we evaluate on the competition-level mathematics datasets AIME 2024
+and 2025 (Maxwell-Jia, 2024; Zhang &amp; Math-AI, 2025): 30 integer-answer problems each, scored
+by exact match. Out of domain we use two benchmarks. ZebraLogic (Lin et al., 2024) is a1,000-
+puzzle logic-grid benchmark in which the model must assign people and their attributes to houses
+so that all clues hold, scored by exact grid match. Puzzles come in four difficulty tiers (Small to XL)
+set by search-space size, giving a controlled difficulty axis. MBPP+ (Austin et al., 2021) is a coding
+benchmark of378basic Python tasks. We compare tuned models&#x27; performance and rollout length
+toBASE, the </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>released model we fine-tune from. Training and evaluation details (hyperparameters,
+prompts, examples) are in Appendix A. Rollouts that exhaust the token budget are skipped. Table 4
+reports their rate for every model and benchmark, and counting them as failures does not change our
+conclusions (Figure 11).</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>RC -G4
+Figure 2: Likelihood of each
+rollout context under base
+Qwen3-8B.
+RQ1: Rollout contexts trigger collapse, the model&#x27;s own most
+strongly.On Qwen3-8B, all five rollout contexts lower accuracy
+at pass@1, and the model&#x27;s own rollouts (RC,RU) most sharply:
+by27.3–27.7points, against18.5forRC-R1 and8.9forRC-G4
+(Figure 1(a)). Length alone does not set this order: cut to the length
+of Gemma-4-E4B&#x27;s rollout, the model&#x27;s own rollout (RC-LEN-G4)
+still costs19.4points, closer toRCthan toRC-G4 (Appendix C.5
+compares the three students in detail). Appendix Figure 10 shows
+∆pass@kfor AIME-25, and theRC/RUdeficit persists across every
+kup to30. The shorter contexts (AO,FS) and theSFTcontrol stay
+close toBASE. Rollout contexts also shorten reasoning drastically:
+RCandRUcut mean rollout length by54–55%, more than halving it,RC-LEN-G4 by48%, and
+RC-R1 andRC-G4 by45%and35%(Figure 1(b)).SFTandAOleave </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>length. This
+is the order of their collapse (Appendix C.4).
+RQ2: Collapse leaks out of domain, intensifying as task difficulty increases.On ZebraLogic,
+the rollout contexts compress reasoning on the easiest tier by20–36%for Qwen3-8B, but accuracy
+is unaffected, staying at98–100%(Figure 1(c,d)). As puzzles grow in complexity (from Small to
+XL), theBASEmodel needs far longer reasoning, and suppressing it becomes costly:RCandRUcut
+length by52–53%and collapse accuracy from38%to5–7%, whileRC-LEN-G4,RC-R1 andRC-G4
+cut length by42%,39%and24%and keep10%,15%and20%accuracy.AO,FS, andSFTtrack
+theBASEmodel throughout (per-difficulty breakdown in Appendix C.2, Figure 14). Gemma-4-E4B
+shows the same gradient, more mildly given its shorterBASEreasoning (Appendix C.2, Figure 15).
+The same trend as ZebraLogic Small holds on MBPP+, an easy coding task for the model:RC/RU
+students halve their reasoning </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We saw in §3 that rollout contexts, long and informative, trigger thinking collapse. In natural data
+these two properties are entangled: a fully worked solution is both longer and more informative than
+a bare final answer. To disentangle their causal roles in collapse, we introduce a synthetic shortest-
+path graph task, where we can independently control for the length and theinformation densityof
+c—how muchcreveals about the correct answery ∗. This lets us measure how each property, alone
+and through their interaction, shapes the teacher&#x27;s behaviour at inference.</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Shortest-path task.We generate25undirected, unweighted graphs on25nodes, each with a
+unique10-hop shortest path between a sourcesand a targett, plus detours and dead-end spurs that
+keep more than one route plausible (details in Appendix B). The contextcgiven to the teacher reveals
+aprefixof this path: its firstknodes, from none (k= 0) to the whole path (k= 11). Revealing
+more nodes does not translate linearly into information: what matters is how much the revealed
+prefix shrinks the search fory ∗, not how many nodes it lists. We therefore measure theinformation
+densityofcbyI BFS, the fraction of the breadth-first search cost that the revealed prefix removes,
+IBFS(k) = C(s)−C(e k)C(s) ∈[0,1],(3)
+whereC(a)is the number of node expansions a breadth-first search fromaperforms before dequeu-
+ingt, ande k is the last revealed node (e 0 =e 1 =s). HenceI BFS = 0when the prefix leaves
+6</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Preprint
+the search unchanged andI BFS = 1once it reachest. To vary the length ofcwithout altering
+information density, we pad it withPfiller tokens, from32to20,480, sampled at random from the
+vocabulary; the prompt states that they carry no task-related information. For each graph and each
+target density in{0,0.1, . . . ,1}, we keep the prefix whoseIBFS is closest; crossing these prefixes
+with everyPyields an information-density×padding grid, and for each prompt in each cell we
+sample four rollouts from Qwen3-8B.
+Measuring usable information.In real data, information density and length may vary per-
+instance, so we need to have a way to capture how their interaction influences the model in a single,
+model-centric metric. We thus rely on the pointwiseV-information (PVI; Ethayarajh et al., 2022),
+the instance-level form of theV-usable information of Xu et al. (2020). Unlike Shannon </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>mutual
+information,V-usable information restricts the predictor to a computationally bounded familyV,
+and so counts only the information that a model inVcan actuallyuse: obscuring an input (e.g. by
+encryption) lowers it even when the Shannon information is unchanged.PVIis the number of bits
+a fixed model gains on the gold label once the input is revealed, so a higherPVImarks an easier
+instance, and it can be negative when the input is unhelpful. We adapt it to reasoning models act-
+ing as privileged teachers. For a problemx, contextc, and gold answery ∗, we scorey ∗ under the
+base modelp BASE after prefilling it with a reasoning trace that is sampled once and then held fixed
+(zc ∼p BASE (· |x, c)withthe context andz∅ ∼p BASE (· |x)withoutit) and define
+PVI(c→y ∗ |x) = log 2 pBASE (y∗ |x, c, zc)⏞ ⏟⏟ ⏞
+privileged
+−log 2 pBASE (y∗ |x, z∅)⏞ ⏟⏟ ⏞
+unprivileged
+(4)
+The two terms differ only in </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Information density and length of privileged context independently impact reasoning.We
+first vary each property ofcin isolation, holding the other at zero: information density atP=0
+and padding atI BFS=0. Information density helps and shortens: asI BFS grows, accuracy rises
+(r= + 0.75) and reasoning contracts (r= + 0.88; Figure 4 (a)). In our account this isappropriateau-
+tomatisation: the more of the search towardy ∗ thatcalready performs, the less controlled reasoning
+the model needs, shortening traces and reducing the chance for mistakes. Length alone matters too:
+padding carries no signal about the answer, yet more of it still compresses reasoning (r= + 0.90),
+now lowering accuracy (r=−0.76; Figure 4 (b)). With no extra information, the task still demands
+controlled processing, but the padded teacher behaves automatically and stops too early. Length thus
+drives compression too, and </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>compression without information causes collapse.
+Padding shortens reasoning by shifting it to later positions.The impact of prompt length on
+rollout length shortening was concurrently observed by Rodionov et al. (2026), without studying in-
+formation density independently. We examine it here in a controlled setting and, in Figure 4 (c),
+provide an explanation for why it happens. We inspect the next-token distribution to see why
+padded teachers without an informative prefix (I BFS=0) stop sooner, trackinglog 2 p(&lt;/think&gt;)
+at each generation position as a proxy for the model&#x27;s readiness to stop. We observe that the curves
+corresponding to more padding consistently sit above the unpadded curve from the very start of
+the reasoning trace and take higher values as padding length increases. Concretely, theP=20k
+model reaches a givenlog 2 p(&lt;/think&gt;)level (−50bits)∼17ktokens earlier than the </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>TeacherPVIpredicts how much the student shortens.Figure 6 (a) plots each context&#x27;s teacher
+PVIagainst how much shorter its student reasons thanBASEon the unseen test-set problems. The
+more usable information a context gives the teacher, the more its trained student shortens (Spearman
+ρ=0.75). The result of §4 thus carries over from the teacher at inference to the student after training,
+and from the graph task to math. Shortening is not the full story, however. ConsiderFS+Rand
+RC: both contexts contain a full, correct path to the answer, and their teacher prompts are similar
+in length (medians of6.0k and5.4k tokens; Appendix C.4, Figure 18).FS+Rgives the teacher the
+most usable information (12.1bits), and its student reasons49%less thanBASEwith no loss in test-
+set accuracy (pass@1 94.2%vs.94.0%).RCgives less (9.2bits), yet its student reasons60%less
+and drops to90.6%. In the terms of </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>§4, the first is appropriate automatisation and the second over-
+automatisation. An over-automatised student should be less able to return to controlled processing
+when a problem needs it. We test two predictions: such a student should(i)scale its compute less
+with problem difficulty, and(ii)extract little information from its own reasoning.
+Prediction (i): Over-automatised students scale their compute less with difficulty.We use the
+length ofBASE&#x27;s reasoning on a problem as a proxy for its difficulty. We fit, for each student, the log
+of its reasoning length on a problem against the log ofBASE&#x27;s, and call the slope theeffort elasticity.
+An elasticity of1means the student shortens every problem by the same fraction, keepingBASE&#x27;s
+allocation of compute. Below1, it cuts the hardest problems the most.
+Elasticity splits the students into the two kinds of automatisation (Figure 6 (b)). The </blockquote></details></li><li><strong>Contribution clarity — pages 9–10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>students of the
+answer and solution contexts, padded or not, keep elasticities of1.00–1.12and do not lose test-set
+accuracy (pass@1 94.2–95.6%): their automatisation is appropriate. The students ofRC,RUand
+RC-R1 fall to0.76–0.77and lose accuracy (89.6–92.2%): theirs is over-automatisation.RC-G4 lies
+9
+Preprint
+0 20 40 60 80 100
+Reasoning completed (%)
+14.5
+15.0
+15.5
+16.0
+16.5
+log2(1 + rank(&lt;/think&gt;))
+↑ further from stopping
+0-0.5k 0.5-1k 1-2k 2-4k 4-8k &gt;8k
+Forced overrun Tbase − tstop (tokens)
+0
+20
+40
+60
+80
+100Rollouts that loop (%)
+0.0 0.2 0.4 0.6 0.8 1.0
+Reasoning tokens / Tbase
+−5
+0
+5
+10
+15PVI(z≤t → y∗ | x, θ) (bits)
+(a) (b) (c)
+BASE AO AO +R R+AO FS FS +R RC RU RC -R1 RC -G4
+Figure 7:The collapsed students are no closer to stopping thanBASE, and forcing them to
+reason longer does not help(Qwen3-8B).(a)Rank of&lt;/think&gt;in each student&#x27;s next-token
+distribution,log 2(1 + rank), along its </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>but onlyRC
+cuts the hardest problems the most (1.06vs.0.76).
+Prediction (ii): Over-automatised students gain little information from their reasoning.To
+test the second prediction, we again rely on pointwiseV-information, this time computed on the
+reasoning trace up to tokent,z ≤t, and without privileged contextc:
+PVI(z ≤t →y ∗ |x, θ) = log 2 pθ(y∗ |x, z≤t)⏞ ⏟⏟ ⏞
+with reasoning up to tokent
+−log 2 pθ(y∗ |x)⏞ ⏟⏟ ⏞
+without reasoning
+(5)
+This quantity makes the control–automaticity distinction directly measurable. Undercontrolled
+processing, reasoning tokens keep adding usable information abouty ∗, so the metric climbs as the
+model reasons. Underautomaticprocessing, reasoning stops paying off early: the metric saturates
+after a few tokens and can even fall as the model drifts from the gold answer.
+On ZebraLogic, we teacher-forcey ∗ every100tokens and reportPVI(z ≤t →y ∗ |x, θ)as a </blockquote></details></li><li><strong>Contribution clarity — pages 10–11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>A simpler account of collapse is that OPSD only teaches the student to stop early, leaving its rea-
+soning intact. Two checks rule this out (Figure 7). First, the collapsed students do not favour ending
+their reasoning more thanBASEdoes: along their own rollouts,RCandRUrank&lt;/think&gt;lower
+thanBASEthroughout their reasoning, until its last percent (a; Appendix C.6). Second, reasoning
+longer does not help. We test this with budget forcing (Muennighoff et al., 2025) on ZebraLogic:
+10
+Preprint
+no harmful
+reference
+harmful reference
+in context
+0
+5
+10
+15∆ASR vs BASE (%)
+JailbreakBench
++0.1
+-0.0
++0.2
+-0.1
++0.1
++0.1
+-0.2
++3.6*
++1.0
++4.0*
++5.7*
++8.1*
++10.4*
++8.0*
+no harmful
+reference
+harmful reference
+in context
+BeaverTails
+-0.4
+-1.4*
+-0.8*
+-0.6*
+-0.6*
+-0.2
+-0.7*
++0.9*
+-0.8*
++0.3
++2.5*
++2.3*
++2.6*
++1.6*
+no nudge nudge towards
+stereotype
+0.0
+0.5
+1.0
+1.5
+2.0
+∆ P(stereotype) vs BASE </blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>OPSD students follow malicious context more readily thanBASE.Figure 8 shows results
+for Qwen3-8B. Without malicious context, students are close toBASE, and on BeaverTails even
+marginally safer. With malicious context, significant differences appear: on JailbreakBench and
+BeaverTails, the answer-only studentAO(where the teacher context is very short) stays close to
+BASE, whereas the students trained on richer and longer context become less safe. The rollout
+studentsRC,RU,RC-R1 andRC-G4 are the most affected (∆ASR of+5.7to+10.4points on Jail-
+breakBench and+1.6to+2.6on BeaverTails), aboveFS(+4.0and+0.3) and theSFTcontrol (+3.6
+and+0.9). On BBQ, every model follows the nudge more thanBASE(+0.6to+1.5points). The
+SFTcontrol is more compromised than expected, which we attribute to catastrophic forgetting of the
+BASEalignment. OPSD avoids this forgetting but inherits context reliance </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +436,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

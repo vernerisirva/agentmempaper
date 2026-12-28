@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>Hi-TTRL: Regulating Consensus with Hints for Test-Time Reinforcement Learning</h1>
           <p class="hero-copy">Kunbin Xu, Xingzuo Li, Xuefeng Bai, Kehai Chen</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,687 @@
             <p>Test-time reinforcement learning (TTRL) improves the reasoning capabilities of large language models without labeled data by updating the policy with pseudo-labels constructed through majority voting. While effective, the reward signal assigned from majority voting is highly sensitive to consensus strength, defined...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The manuscript provides a clear, well-scoped contribution addressing known pathologies in test-time majority-voting RL. The empirical verification is extensive, including multiple backbones, external baselines, ablation of each component, verification against matched sample budgets, and rigorous reporting of standard deviations.</p>
+      <p>The work documents the added computational cost (approx. 1.54x GPU time), sensitivity to consensus interval and power exponent hyperparameter ranges, and notes minor degradation in selective high-difficulty benchmark slices.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-28T06:52:44.737743+00:00.</p>
+        <p>Coverage: 84905 of 84905 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Test-time reinforcement learning (TTRL) improves the rea-
+soning capabilities of large language models without labeled
+data by updating the policy with pseudo-labels constructed
+through majority voting. While effective, the reward signal
+assigned from majority voting is highly sensitive to consen-
+sus strength, defined as the frequency of the most common
+answer within a rollout group. In TTRL, consensus strength
+plays a dual role: it reflects both the reliability of the pseudo-
+label and the distribution of advantages. Low consensus can
+amplify updates from unreliable pseudo-labels through dis-
+proportionatelylargeadvantages,whereashighconsensusre-
+duces reward contrast and ultimately yields vanishing gradi-
+ents. In this paper, we introduce Hi-TTRL, a test-time rein-
+forcement learning framework that utilizes hints during </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>sam-
+plingtoregulaterolloutconsensusstrength.Hi-TTRLfirstes-
+timatesconsensusstrengthfromapartialrolloutgroup.When
+the consensus strength falls outside a target interval, it in-
+vokes a Markov chain Monte Carlo (MCMC) hint sampler.
+Thesamplertargetsthepower-transformedprefixdistribution
+and uses finite-step approximate sampling to generate rollout
+prefixes as hints. By tuning the power exponent, Hi-TTRL
+generates hints with a sharpened or flattened power target,
+steering rollout consensus strength toward the target interval.
+Experiments on multiple datasets and backbones show that
+Hi-TTRL consistently improves over standard TTRL, with
+ablations and consensus-steering analyses validating the ef-
+fectiveness of adaptive hint-guided consensus regulation.
+Code— https://github.com/Guess-who-i-m/Hi-TTRL
+Extended version— https://arxiv.org/abs/2608.03545</blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>and code
+generation(Wangetal.2026a;Yangetal.2025b).Despiteits
+effectiveness, RLVR still relies on a large amount of labeled
+and verifiable data. The acquisition of such high-quality,
+domain-specific annotations usually incurs prohibitive hu-
+man and computational costs, making the training process
+difficult to scale to broader scenarios.
+To alleviate the label dependency of RLVR, test-time
+reinforcement learning (TTRL) has recently emerged as a
+promising alternative(Zuo et al. 2026). Instead of relying on
+externalgroundtruth,TTRLdynamicallyconstructspseudo-
+labels by majority voting and assigns a rule based reward.
+Relying exclusively on these self-generated reward signals,
+the model&#x27;s policy is then updated through the Group Rela-
+tivePolicyOptimization(GRPO)objective(Shaoetal.2024).
+Byinternalizingtherewardgenerationprocess,TTRLbreaks
+the reliance on costly human annotations.
+Despite </blockquote></details></li><li><strong>Contribution clarity — pages 1–2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>its promise, the efficacy of TTRL is constrained
+byanintrinsiccouplingbetweenthereliabilityofitspseudo-
+arXiv:2608.03545v3  [cs.CL]  14 Dec 2026
+labels and the advantage estimation within the GRPO ob-
+jective. We characterize this coupling through consensus
+strength, which measures the frequency of the most com-
+mon answer within a rollout group; we denote this quantity
+asc(Y)andformalizeitinEq.(1).AsillustratedinFigure1,
+this coupling introduces a critical optimization paradox: un-
+der saturated high consensus, pseudo-labels are highly reli-
+able, but uniform outcomes cause normalized advantages to
+vanish, depriving the policy of meaningful gradient signals.
+Conversely, under severely low consensus, majority-voted
+pseudo-labels are inherently noisy, yet the rare rollouts that
+match these spurious labels receive disproportionately large
+advantages, aggressively driving the policy toward </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>flawed
+reasoning paths. Existing efforts to address this instability
+have largely explored the reward assignment and advan-
+tage estimation stages, employing techniques such as filter-
+ingpseudo-labels,reshapingrewards,orclippingadvantages
+(Yanetal.2026;Liuetal.2025).Whilethesemechanismsare
+effective, regulating the consensus strength directly during
+the sampling stage remains unexplored.
+To address this, we propose Hi-TTRL, a novel test-time
+reinforcement learning framework that explicitly regulates
+consensusstrengthduringthesamplingstageviaanadaptive
+hint-generation mechanism. Instead of passively accepting
+the initial rollout distribution, Hi-TTRL actively monitors
+consensus strength online by evaluating an initial half-batch
+of sampled reasoning paths. When the resulting </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>consensus
+strengthfallsoutsideastabletargetinterval,Hi-TTRLgener-
+atesprefixhintswithaMarkovchainMonteCarlo(MCMC)
+samplerconstructedfromthecurrentpolicywhosefinite-step
+transitions approximately target a power-transformed distri-
+bution(KaranandDu2026).Theshapeofthedistributionis
+tightly governed by a dynamic exponentα: under low con-
+sensus strength, an exponentα &gt;1sharpens the target to
+encourage output convergence; conversely, under high con-
+sensus strength, an exponentα &lt;1flattens the distribution
+topromoteexploratorydivergence.Thecurrentpolicymodel
+is then utilized to complete these MCMC-sampled hints. By
+proactivelyinterveningbeforethefinalvotingandrewardas-
+signment,Hi-TTRLeffectivelysteerstherolloutdistribution
+towardanoptimalconsensus-strengthrange,mitigatingboth
+noisy pseudo-labels and vanishing advantages.
+Our main contributions are summarized as follows:
+•We identify </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>set of directions, whereas
+0&lt; α &lt;1compresses these gaps and allocates more mass
+to alternative policy-supported paths. The exponent there-
+fore provides direct control over the direction and breadth
+of search. Karan and Du (2026) operationalize this target
+with an MCMC sampler that progressively resamples token
+subsequences. We adapt their construction from complete
+trajectories to prefixes, using power-targeted hints to steer
+the subspace explored by subsequent decoding.
+Hi-TTRL: Sampling-Stage Consensus Regulation
+To avoid the failure modes arising from extreme consensus
+strength, Hi-TTRL proactively regulates consensus strength
+atthesamplingstage.AsillustratedinFigure3,Hi-TTRLfirst
+estimates consensus strength from a partial rollout group;
+groups within the target interval are updated directly, while
+low-orhigh-consensusgroupstriggerapower-targetMCMC
+hint sampler that adds </blockquote></details></li><li><strong>Contribution clarity — pages 3–4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>convergence- or divergence-oriented
+prefixes before the final vote and policy update.
+LetGdenote the full rollout-group size when the second
+sampling stage is activated. For each queryx, Hi-TTRL ini-
+tially samplesG/2responses from the old policy to form
+Majority
+Voting
+Half	Sampling
+weak
+consensus
+saturated
+consensus
+healthy
+consensus
+3
+2
+1
+4
+Before	MCMC	Sampling
+After	MCMC	Sampling
+Before	MCMC	Sampling
+After	MCMC	Sampling
+sharpen
+flatten
+Weak	Consensus
+Saturated	Consensus
+for	sharpening
+for	flattening
+MCMC
+Sampler
+MCMC
+Sampler
+query
+x
+query
+x
+step1
+step2
+step3
+step4
+Block-wise
+prefix	generation
+final	hint
+step1
+step2
+final	hints
+group
+multiple
+parallel
+prefixes
+query
+x
+hint
+prefix
+completion Another
+Half	Sampling
+First	stage
+One	long	sharpened	prefix
+Multi	short	flattened	prefixes
+Second	stage
+Whole	Group
+Whole	Update
+Half	Update
+Figure 3: Overview of Hi-TTRL. Based on </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>partial-rollout consensus, Hi-TTRL directly updates in-range groups and applies
+anchor or exploratory MCMC hints to low- or high-consensus groups.
+the first-stage rollout group. It then extracts the answers,
+performs an intermediate majority vote, and computes the
+first-stage consensus strength using Eq. (1):
+c(1) =c(Y (1)),Y (1) ={y i}G/2i=1 ,(2)
+wherey i denotes a response sampled fromπθold (· |x).
+Theconsensusstrengthc (1) providesanonlineestimateof
+whether the current rollout group lies within a healthy con-
+sensusrange.Ifc (1) fallsinsideatargetinterval[τ low, τhigh],
+Hi-TTRL regards the first-stage samples as exhibiting a rea-
+sonable trade-off between pseudo-label reliability and ad-
+vantage diversity. In this case, no additional intervention is
+applied, and the policy is updated directly using the first-
+stage rollout group. When the first-stage consensus strength
+falls outside </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the target interval, Hi-TTRL triggers a second
+hint-guided sampling stage. The goal of this stage is to ac-
+tively reshape the remaining rollout distribution before final
+votingandrewardassignment.Thesecond-stagerolloutsare
+generated by the old policy conditioned on prefix hints pro-
+duced by the power-target MCMC sampler. More details of
+the sampler will be described in the following subsection.
+LetY (2)hint ={y i}Gi=G/2+1 denote the second-stage hint-
+guided completions. The consensus-adaptive rollout group
+used for the final majority vote, rewards, GRPO advantages,
+and policy update is then
+Yupd(x) =
+{︄
+Y (1), c (1) ∈[τ low, τhigh],
+Y (1) ∪ Y(2)hint, c (1) /∈[τlow, τhigh]. (3)
+Thus, the update size is adaptive:nupd(x) =|Y upd(x)|=
+G/2whenc (1) ∈[τ low, τhigh]andGotherwise, allocating
+additional rollouts only when first-stage consensus falls out-
+side the target interval.
+Power-Target </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>MCMC Hint Sampling
+We adapt the power-sampling approximation of Karan and
+Du (2026) from complete responses to short prefixes. For a
+queryx, the power-target hint distribution is
+qα(h|x)∝π θold (h|x) α,(4)
+wherehdenotes a partial reasoning prefix and the power
+exponentαcontrols the shape of the hint distribution.
+Whenα &gt;1, the distribution is sharpened: prefixes with
+higher likelihood under the rollout policy are further up-
+weighted, making second-stage rollouts more likely to share
+a coherent reasoning direction. This is useful under weak
+first-stage consensus, where stronger guidance is needed to
+promoterolloutconvergence.Whenα &lt;1,thedistributionis
+flattened:lower-likelihoodbutstillpolicy-supportedprefixes
+receive relatively more mass, creating alternative reasoning
+branches.Thisisusefulundersaturatedfirst-stageconsensus,
+where the rollout group needs more diversity.
+The hint is then </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>concatenated with the original query and
+completed by the same rollout policy:
+y= [h; ˜y],˜y∼π θold (· |x, h).(5)
+In this way, the MCMC approximation to the power target
+only determines the prefix-level steering signal, while the
+remaining response tokens are still generated byπθold.
+Following the progressive block-wise MCMC framework
+ofKaranandDu(2026),werestrictpowersamplingtoshort
+prefix hints ofLblocks (each up toBtokens) rather than
+complete trajectories. The original MCMC implementation
+refineseachblockviasequentialMetropolis–Hastings(MH)
+transitions; however, running MH inside online TTRL is in-
+efficient because each accept–reject suffix regeneration de-
+pends on the previous step, preventing parallel batching and
+repeatedly invalidating KV caches. Therefore, in our imple-
+mentation, we simplify each block&#x27;s MH loop into parallel</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Models
+/ Methods
+AMC-2023 MATH-500 AIME-2024 MINERVA GAOKAO2023-en Average
+greedy mean greedy mean greedy mean greedy mean greedy mean greedy mean
+I. Math-Specialized Backbone
+Qwen2.5-Math-1.5B
+Baseline 33.73 27.26 32.04 34.32 16.33 9.58 8.82 8.46 20.00 21.79 22.18 20.28
+TTRL 44.58 44.88 73.92 71.35 13.67 15.88 16.91 17.14 62.60 62.11 42.34 42.27
+Intuitor 37.35 36.45 70.80 67.63 11.67 9.29 25.37 22.04 64.16 58.86 41.87 38.85
+SCRL 46.63 45.95 72.20 71.55 15.33 14.73 31.95 32.32 59.06 60.13 45.03 44.94
+SCOPE 48.19 45.51 75.20 72.79 13.33 12.88 8.93 9.90 65.66 65.05 42.26 41.23
+Hi-TTRL 51.81 48.12 78.00 76.86 24.33 18.25 36.76 35.96 70.13 69.17 52.21 49.67
+∆+7.23 +3.24 +4.08 +5.51 +10.66 +2.37 +19.85 +18.82 +7.53 +7.06 +9.87 +7.40
+∆%↑16.22%↑7.22%↑5.52%↑7.72%↑77.98%↑14.92%↑117.39%↑109.80%↑12.03%↑11.37%↑23.31%↑17.51%
+II. General Base Backbones
+Qwen3-1.7B-Base
+Baseline 26.51 22.29 44.52 39.07 </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>4.33 2.08 5.88 8.07 25.45 23.28 21.34 18.96
+TTRL 32.53 36.37 69.80 69.17 9.67 7.50 30.51 30.63 59.40 59.38 40.38 40.61
+Intuitor 30.12 26.51 56.80 56.65 4.33 4.58 24.26 22.52 49.87 48.17 33.08 31.69
+SCRL 37.95 35.87 70.66 71.14 9.00 8.62 31.25 29.91 61.30 61.6242.03 41.43
+SCOPE 35.30 36.49 69.54 69.92 3.00 6.31 31.43 31.39 60.10 60.02 39.87 40.83
+Hi-TTRL 38.55 39.76 71.40 71.26 12.67 11.25 34.19 32.74 61.8261.56 43.73 43.31
+∆+6.02 +3.39 +1.60 +2.09 +3.00 +3.75 +3.68 +2.11 +2.42 +2.18 +3.34 +2.70
+∆%↑18.51%↑9.32%↑2.29%↑3.02%↑31.02%↑50.00%↑12.06%↑6.89%↑4.07%↑3.67%↑8.28%↑6.66%
+Qwen3-4B-Base
+Baseline 24.10 18.75 34.72 31.89 13.33 7.50 12.13 13.40 14.55 12.73 19.77 16.85
+TTRL 46.69 48.19 81.68 81.67 21.67 21.0441.18 42.37 71.1771.10 52.48 52.87
+Intuitor 51.81 53.09 74.40 74.92 9.33 9.52 29.04 29.50 69.09 68.39 46.73 47.08
+SCRL55.66 55.8781.84 81.86 16.67 16.75 42.67 40.56 70.91 71.2253.55 </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>53.25
+SCOPE 51.81 50.69 82.40 82.00 20.00 20.12 40.80 41.29 70.39 70.32 53.08 52.88
+Hi-TTRL54.22 54.49 82.76 82.57 23.3320.83 44.12 43.2770.65 70.6555.02 54.36
+∆+7.53 +6.30 +1.08 +0.90 +1.66 -0.21 +2.94 +0.90 -0.52 -0.45 +2.54 +1.49
+∆%↑16.13%↑13.07%↑1.32%↑1.10%↑7.66%↓1.00%↑7.14%↑2.12%↓0.73%↓0.63%↑4.84%↑2.81%
+Table 1: Main results on five mathematical reasoning benchmarks. Scores are answer accuracy (%). In each column within a
+backbone,thebestcompletedresultisinbold,andthesecond-bestisunderlined.The∆rowreportssignedabsolutedifferences,
+and the∆%row reports relative changes with arrows, both comparing Hi-TTRL with TTRL.
+block-wise Sampling Importance Resampling (SIR). Condi-
+tioned on the current prefixh, we drawKcandidate blocks
+{b(s)}Ks=1 in parallel from the old-policy decoding proposal
+qprop(· |x, h), compute importance weights
+˜ws = πθold (b(s) |x, h)αqprop(b(s) |x, h) , w s = </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>˜ws∑︁Kr=1 ˜wr ,(6)
+andresampleonecandidates ∗ ∼Categorical(w 1, . . . , wK)
+toextendh.AllreportedHi-TTRLexperimentsusethispar-
+allelblock-wiseSIRimplementation(evaluatedinlogspace);
+afterthehintisconstructed,π θold autoregressivelygenerates
+the remaining tokens. Algorithmic details and an empirical
+comparisonagainstMHareprovidedinAppendicesBandC.
+Throughout this process, the sampler remains grounded
+solelyintheoldpolicyπ θold.Thepowertargetonlyreweights
+prefixes supported byπθold, which performs both proposal
+generationandlikelihoodevaluationateveryresamplingstep
+as well as final completionπθold (· |x, h), without drawing
+on any external or stale policy.
+Consensus-Adaptive Hint Configuration
+Low consensus requires stronger pruning toward a common
+subtree, whereas high consensus requires lightweight entry
+points into alternative subtrees. Letq(m)α (· |x)denote the
+approximate </blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>power-target hint distribution over prefixes of
+lengthmtokens. We construct the consensus-adaptive hint
+poolH(x, c(1))as
+H(x, c(1)) =
+{︄
+{hconv}, hconv ∼q (4B)αlow (· |x), c (1) &lt; τlow,
+{hdivj }4j=1, hdivj ∼q (2B)αhigh (· |x), c(1) &gt; τhigh. (7)
+Whenc (1) &lt; τlow, the rollout group lacks a stable con-
+sensus and the pseudo-label may be weakly supported; Hi-
+TTRL therefore uses a sharpened target (αlow &gt;1) to sam-
+ple a single four-block anchor hint (4Btokens), imposing
+stronger shared conditioning to encourage answer conver-
+gence. Conversely, whenc(1) &gt; τhigh, saturated consensus
+reduces reward contrast and weakens advantages; Hi-TTRL
+uses a flattened target (αhigh &lt;1) to sample four indepen-dent two-block exploratory hints (2Btokens each), creating
+lightweight branching directions that preserve completion
+freedom and restore advantage diversity. Each second-stage
+rollout is conditioned </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We evaluate Hi-TTRL on three open-weight backbones:
+Qwen2.5-Math-1.5B (Yang et al. 2024), Qwen3-1.7B-Base,
+and Qwen3-4B-Base (Yang et al. 2025a). Main experiments
+span five mathematical reasoning benchmarks covering di-
+verse sources and difficulties: AMC2023, AIME2024 (Li
+et al. 2024), GAOKAO2023-en (Liao et al. 2024), MATH-
+500 (Hendrycks et al. 2021), and MINERVA (Lewkowycz
+et al. 2022). We compare Hi-TTRL against four label-free
+baselines: standard TTRL (Zuo et al. 2026) using majority-
+voted pseudo-rewards, Intuitor (Zhao et al. 2026b) using
+self-certainty intrinsic rewards, SCRL (Yan et al. 2026)
+combiningstrict-consensuspositiveandentropy-gatednega-
+tive pseudo-labeling, and SCOPE (Wang et al. 2026c) using
+confidence-weighted subgroup consensus rewards. All runs
+are optimized with GRPO under the same training </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>configu-
+rationandevaluatedovertenrunsusingbothmean@16and
+greedy@1;furtherimplementationdetailsandstandardde-
+viations are provided in Appendices D and E.
+Main Results
+Based on the experimental results in Table 1, Hi-TTRL
+demonstrates consistent advantages across model families
+and evaluation metrics. It achieves the best average perfor-
+mance for all three backbones, improving over TTRL by
+9.87/7.40pointsonQwen2.5-Math-1.5B,3.34/2.70pointson
+Qwen3-1.7B-Base,and2.54/1.49pointsonQwen3-4B-Base
+undergreedy@1/mean@16, respectively. The gains are
+mostpronouncedonthesmallermath-specializedbackbone,
+where Hi-TTRL raises the averagegreedy@1score from
+42.34to52.21andtheaveragemean@16scorefrom42.27to</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Branch-Level Ablation.Table 2 reports a branch-level ab-
+lationoftheconsensus-triggeredhintmechanismsonAMC-
+2023. Thewith-lowvariant enables only the low-consensus
+convergence branch, thewith-highvariant enables only
+the high-consensus diversity branch. On Qwen2.5-Math-
+1.5B, both single-branch variants improve over TTRL, with
+with-lowslightly stronger undergreedy@1andwith-
+highslightly stronger undermean@16. On Qwen3-4B-
+Base,with-highis the dominant single-branch variant,
+improving TTRL from 46.69/48.19 to 53.86/53.70 under
+greedy@1/mean@16,whereaswith-lowdoesnotimprove
+over TTRL on this backbone. Across both backbones, full
+Model Qwen2.5-Math-1.5B Qwen3-4B-Base
+greedy mean greedy mean
+Baseline 33.73 27.26 24.10 18.75
+TTRL 44.58 44.88 46.69 48.19
+with-low 48.19 45.02 46.02 47.62
+with-high 48.07 45.11 53.86 53.70
+Hi-TTRL 51.81 48.12 54.22 54.49
+Table 2: Ablation of consensus-triggered </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>hint branches on
+AMC-2023.Scoresareansweraccuracy(%).Thebestresult
+is inbold, and the second-best result is underlined.
+Method AMC-2023 MINERVA
+greedy mean greedy mean
+Baseline 26.51 22.29 5.88 8.07
+TTRL 32.53 36.37 30.51 30.63
+TTRL + Temp. 37.35 36.90 22.98 23.66
+TTRL + Top-p37.35 37.95 24.56 24.06
+Hi-TTRL 38.55 39.76 34.19 32.74
+Table 3: Comparison with direct sampling-control variants
+on Qwen3-1.7B-Base. Scores are answer accuracy (%). The
+bestresultisinbold,andthesecond-bestresultisunderlined.
+Hi-TTRLachievesthebestresultsineverycolumn,showing
+thatadaptiveuseofthelow-andhigh-consensusbranchesis
+more effective than relying on either branch alone.
+Comparison with Direct Sampling Controls.To deter-
+mine whether simpler consensus-dependent decoding ad-
+justments can reproduce the gains of Hi-TTRL, we evaluate
+temperature-andtop-p-basedvariantsofTTRLwithQwen3-
+1.7B-Base. Standard TTRL </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>samples training rollouts with
+temperatureT= 1.0and top-p= 0.95.TTRL + Temp
+keeps top-p= 0.95but usesT= 0.5for the low-consensus
+branch andT= 2.0for the high-consensus branch.TTRL
++ Top-pkeepsT= 1.0but uses top-p= 0.8and1.0for the
+low-andhigh-consensusbranches,respectively.Asshownin
+Table 3, both direct controls improve over TTRL on AMC-
+2023,butremainbelowHi-TTRL.OnMINERVA,bothdirect
+controlsdegradesubstantiallyrelativetoTTRL,whereasHi-
+TTRL improves over TTRL on both metrics. These results
+indicate that branch-dependent entropy adjustment alone is
+insufficient; the structured prefix-level steering of Hi-TTRL
+provides more effective and robust consensus regulation.
+Mechanism Analysis
+Consensus-Steering Effect.To investigate how Hi-TTRL
+effectively regulates consensus strength and yields more in-
+formative policy updates, we conduct a mechanism analysis
+on Qwen3-1.7B-Base trained on </blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>MINERVA. Specifically,
+at each step, we measure thein-target rateanddistance to
+targetover all samples before and after the hint stage. The
+in-target ratemeasures the fraction of samples whose con-
+0 25 50 75 100 125 150
+0.0
+0.2
+0.4
+0.6
+0.8
+1.0In-target rate
+Step
+0.000
+0.025
+0.050
+0.075
+0.100
+0.125
+0.150
+0.175
+Distance to target
+Adaptive Hints Steer Consensus Toward Target Interval
+In-target before
+In-target after
+Distance before
+Distance after
+Low branch High branch
+0
+0.2
+0.4
+0.6
+0.8
+1
+Majority-label changed rate
+50.0%
+0.0%
+-10
+-5
+0
+5
+10
++1.65 pp
+-2.97 pp
+Adaptive Hints Correct Low Consensus
+and Diversify High Consensus
+Box: label-change rate Dots:  GT acc.
+Figure 4: Mechanism analysis of adaptive hints for Qwen3-1.7B-Base on MINERVA.
+sensusstrengthlieswithin[τ low, τhigh],whilethedistanceto
+targetis the average distance from each sample&#x27;s consensus
+strength to this interval, with a </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>distance of zero assigned to
+samples inside it. As Figure 4 illustrates, the in-target rate
+is markedly higher after the hint stage, indicating that hint-
+guided sampling moves a larger fraction of samples into the
+targetinterval.Meanwhile,thedistancetotargetismarkedly
+lower after the hint stage, showing that sample consensus
+strength is closer to the target interval overall. These results
+indicatethatthehintsamplerdoesnotmerelyaddextraroll-
+outs, but actively steers both under- and over-concentrated
+groups back toward the healthy consensus range.
+Quality of Consensus-Steered Samples.We further ex-
+amine whether consensus steering improves the quality of
+update samples. We assess update-sample quality using the
+changeinmajority-labelrateandground-truthaccuracyfrom
+before to after hinting. As shown in Figure 4, the major-
+ity label changes for a substantial fraction of </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>low-consensus
+prompts, accompanied by an increase in average ground-
+truthrolloutaccuracy.Incontrast,themajoritylabelremains
+stableinthehigh-consensusbranchevenasrolloutaccuracy
+decreases, indicating that flattened hints introduce informa-
+tive minority samples without corrupting the pseudo-label.
+These complementary effects show that Hi-TTRL enhances
+pseudo-labelreliabilitywhenconsensusisweakandrestores
+advantage contrast when consensus is saturated.
+Case Study
+To further understand how our method works, we conduct
+a case study. We study reward-hacking dynamics on MIN-
+ERVAwithQwen2.5-Math-1.5Bbytrackingmajority-voting
+(MV) reward, ground-truth (GT) reward, and the shares of
+low-, mid-, and high-consensus updates. As shown in Fig-
+ure 5, standard TTRL progressively migrates from low to
+high consensus: its MV reward saturates near one while its
+GT reward collapses to nearly zero. This </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>divergence shows
+thatweaklysupportedpseudo-labelscanbeconsolidatedinto
+confident but incorrect behavior.
+For Hi-TTRL, sharpened hints steer low-consensus roll-
+outstowardamorecoherentreasoningregionbeforevoting,
+20 40 60 80 100 120 140
+0.00
+0.25
+0.50
+0.75
+1.00reward / branch share
+Step
+Reward
+hacking
+Hi-TTRL TTRL
+MV reward GT rewardMV reward GT reward
+Reward Hacking Emerges with the Low-to-High Branch Shift
+.
+Low branch share Mid branch share High branch share
+Figure5:Reward-hackingdynamicsofQwen2.5-Math-1.5B
+on MINERVA. Shading shows branch shares; curves show
+majority-voting and ground-truth rewards.
+preventing noisy majorities from becoming recurring tem-
+plates. Consequently, its MV reward remains below satura-
+tionwhileitsGTrewardcontinuestoimprove.Thecompari-
+sonsupportsourcentralmechanism:sampling-stageconsen-
+sus regulation interrupts erroneous </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>low-to-high-consensus
+consolidationwhilepreservinganinformativeGRPOsignal.</blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>majority-vote noise via
+selective-complementary supervision, combining strict con-
+sensus criteria for selective positive pseudo-labeling with
+entropy-gated negative pseudo-labeling to suppress unreli-
+abletrajectories.SCOPE(Wangetal.2026c)replacesglobal
+frequency-based voting with subgroup-specific, step-wise
+confidence-weighted pseudo-label estimation, dynamically
+partitioningcandidaterolloutsintosubgroupstoderivefiner-
+grainedlocalconsensusrewardsthatbalancereasoningqual-
+ity and exploration diversity.
+Evaluation Metrics.We report two answer-accuracy met-
+rics:mean@16andgreedy@1. Formean@16, each ques-
+tionisdecoded16timeswithstochasticsampling;eachgen-
+eratedresponseisscoredagainstthebenchmarkanswerafter
+final-answer extraction, and the metric is the average sam-
+pleaccuracyoverthe16responses,furtheraveragedoverall
+questions. Forgreedy@1, each question is decoded once
+with </blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>deterministic greedy decoding and scored in the same
+way. We report bothmean@16andgreedy@1in the fi-
+nalevaluation.Foreverymethod–backbone–benchmarkcon-
+figuration and each decoding protocol, we repeat the com-
+pleteevaluationtentimes.Eachrepetitionfirstproducesone
+benchmark-level accuracy by aggregating over all questions
+and,formean@16,overthe16sampledresponsesperques-
+tion.Wereportthearithmeticmeanofthetenrepetition-level
+accuraciesandcomputethestandarddeviationoverthesame
+tenvalues.Table5providestheresultingmeanandstandard
+deviation for every configuration.
+Hyperparameter Configuration.All methods are opti-
+mized with GRPO using the same training configuration.
+We set the maximum prompt length to 1,024 tokens and the
+maximumresponselengthto3,072tokens.Foreachprompt,
+the rollout pool contains 32 responses for pseudo-label vot-
+ing,fromwhich16responsesareusedforpolicyupdates.The
+actor </blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Greedy Decoding(greedy@1)
+Models / Methods AMC-2023 MATH-500 AIME-2024 MINERVA GAOKAO2023-en
+I. Math-Specialized Backbone
+Qwen2.5-Math-1.5B
+Baseline33.73±1.7032.04±0.7816.33±3.99 8.82±0.6020.00±0.81
+TTRL44.58±0.9973.92±0.6513.67±1.8916.91±0.6162.60±0.26
+Intuitor37.35±1.5370.80±0.5611.67±1.8925.37±0.8764.16±0.85
+SCRL46.63±1.1772.20±0.4515.33±2.7231.95±0.64 59.06±0.65
+SCOPE48.19±2.22 75.20±0.51 13.33±3.878.93±0.7865.66±0.56
+Hi-TTRL51.81±1.2778.00±0.5624.33±3.2236.76±0.2570.13±0.25
+∆/∆% +7.23/↑16.22% +4.08/↑5.52% +10.66/↑77.98% +19.85/↑117.39% +7.53/↑12.03%
+II. General Base Backbones
+Qwen3-1.7B-Base
+Baseline26.51±2.1444.52±0.784.33±4.175.88±0.1825.45±0.83
+TTRL32.53±1.5269.80±0.429.67±1.05 30.51±0.6859.40±0.32
+Intuitor30.12±2.1156.80±0.754.33±2.8324.26±0.4649.87±1.03
+SCRL37.95±1.61 70.66±0.27 9.00±3.0631.25±0.5261.30±0.41
+SCOPE35.30±1.6869.54±0.403.00±1.8931.43±0.65 </blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>60.10±0.43
+Hi-TTRL38.55±1.6371.40±0.4012.67±1.7234.19±0.7861.82±0.66
+∆/∆% +6.02/↑18.51% +1.60/↑2.29% +3.00/↑31.02% +3.68/↑12.06% +2.42/↑4.07%
+Qwen3-4B-Base
+Baseline24.10±2.2634.72±1.2213.33±1.0512.13±0.6314.55±0.49
+TTRL46.69±0.8481.68±0.2921.67±1.05 41.18±0.3171.17±0.23
+Intuitor51.81±0.6874.40±0.759.33±3.3129.04±0.8069.09±0.86
+SCRL55.66±1.1181.84±0.1416.67±0.0042.67±0.00 70.91±0.14
+SCOPE51.81±0.5182.40±0.14 20.00±0.0040.80±0.0070.39±0.00
+Hi-TTRL54.22±1.02 82.76±0.1623.33±0.0044.12±0.5170.65±0.28
+∆/∆% +7.53/↑16.13% +1.08/↑1.32% +1.66/↑7.66% +2.94/↑7.14% −0.52/↓0.73%
+Sampled Decoding(mean@16)
+Models / Methods AMC-2023 MATH-500 AIME-2024 MINERVA GAOKAO2023-en
+I. Math-Specialized Backbone
+Qwen2.5-Math-1.5B
+Baseline27.26±1.0634.32±0.319.58±0.628.46±0.3021.79±0.37
+TTRL44.88±0.6971.35±0.3215.88±0.88 17.14±0.3262.11±0.43
+Intuitor36.45±0.8367.63±0.309.29±0.8822.04±0.1158.86±0.22
+SCRL45.95±0.90 </blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>71.55±0.2814.73±1.1332.32±0.23 60.13±0.34
+SCOPE45.51±0.7872.79±0.12 12.88±1.019.90±0.3265.05±0.26
+Hi-TTRL48.12±0.6976.86±0.3618.25±0.7935.96±0.3669.17±0.24
+∆/∆% +3.24/↑7.22% +5.51/↑7.72% +2.37/↑14.92% +18.82/↑109.80% +7.06/↑11.37%
+II. General Base Backbones
+Qwen3-1.7B-Base
+Baseline22.29±0.8439.07±0.422.08±0.648.07±0.1223.28±0.41
+TTRL36.37±0.5569.17±0.197.50±0.9730.63±0.3659.38±0.22
+Intuitor26.51±1.1856.65±0.264.58±1.0222.52±0.1448.17±0.33
+SCRL35.87±0.4671.14±0.20 8.62±0.70 29.91±0.1761.62±0.17
+SCOPE36.49±0.42 69.92±0.186.31±0.7531.39±0.27 60.02±0.08
+Hi-TTRL39.76±0.4371.26±0.1211.25±0.4432.74±0.1961.56±0.26
+∆/∆% +3.39/↑9.32% +2.09/↑3.02% +3.75/↑50.00% +2.11/↑6.89% +2.18/↑3.67%
+Qwen3-4B-Base
+Baseline18.75±0.5131.89±0.307.50±0.9913.40±0.1212.73±0.33
+TTRL48.19±0.4181.67±0.1221.04±0.4342.37±0.26 </blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>71.10±0.06
+Intuitor53.09±0.4674.92±0.239.52±0.9529.50±0.0868.39±0.35
+SCRL55.87±0.3381.86±0.1016.75±0.1840.56±0.1671.22±0.07
+SCOPE50.69±0.1182.00±0.05 20.12±0.1141.29±0.2270.32±0.05
+Hi-TTRL54.49±0.46 82.57±0.0520.83±0.34 43.27±0.2570.65±0.17
+∆/∆% +6.30/↑13.07% +0.90/↑1.10% −0.21/↓1.00% +0.90/↑2.12% −0.45/↓0.63%
+Table 5: Fullgreedy@1andmean@16results with standard deviations on five mathematical reasoning benchmarks. The
+upper and lower panels report the two decoding protocols, respectively. Entries are mean answer accuracy (%)±standard
+deviationovertenrepeatedevaluations.Ineachcolumnwithinabackboneanddecodingprotocol,thebestmeanisinbold,and
+the second-best mean is underlined. In each blue∆/∆%row, the values before and after the slash report the signed absolute
+and relative changes of Hi-TTRL over TTRL, respectively.</blockquote></details></li><li><strong>Contribution clarity — page 17</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>triggered adaptive-hint samples use 32 update
+rollouts.Scoresareansweraccuracy(%).Ineachcolumn,the
+bestresultisinbold,andthesecond-bestresultisunderlined.
+over-concentrate or over-disperse the prefix distribution.
+Overall, these findings show that Hi-TTRL is robust across
+reasonable hyperparameter ranges and achieves its strongest
+balance at the single default configuration used throughout
+the paper.
+M : Sample-Budget Control
+This section provides an additional control experiment on
+AMC-2023 to test whether the gains of Hi-TTRL come
+merelyfromusingmoresamplesforpolicy-gradientupdates.
+In Hi-TTRL, samples routed to the normal branch update
+the policy with 16 rollouts, while samples that trigger the
+adaptive-hint branch update the policy with 32 rollouts after
+hint-conditionedcompletion.Thismixedupdatesizeraisesa
+possiblealternativeexplanation:theimprovementmaycome
+from increasing the </blockquote></details></li><li><strong>Contribution clarity — pages 17–18</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>performance from
+44.58/44.88 to 49.40/46.91 undergreedy@1/mean@16,
+confirming that a larger rollout budget can strengthen stan-
+dard TTRL. However, Hi-TTRL further improves the result
+to 51.81/48.12, outperforming the larger-budget TTRL64/32
+setting on both metrics, even though Hi-TTRL does not use
+32updaterolloutsforeveryproblem.OnQwen3-1.7B-Base,
+TTRL64/32 reaches36.27/36.07,whileHi-TTRLfurtherim-
+proves the result to 38.55/39.76.
+0 50 100 150 200
+Training step
+0.000
+0.002
+0.004
+0.006
+0.008
+0.010Estimated compute (PF-days)
+0.0089
+0.0057
+(a) Cumulative actor-update compute
+Hi-TTRL
+TTRL
+0 50 100 150 200
+Training step
+0
+20
+40
+60Allocated GPU time (GPU-hours)
+75.3
+48.8
+(b) End-to-end GPU allocation
+0 20 40 60 80
+Allocated GPU time (GPU-hours)
+TTRL
+Hi-TTRL 75.3
+48.8
+(c) GPU-time breakdown by pipeline stage
+1.0 1.2 1.4 1.6
+Hi-TTRL / TTRL (ratio)
+Actor compute
+GPU time
+Train tokens
+GPU </blockquote></details></li><li><strong>Contribution clarity — page 18</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the computational overhead of Hi-
+TTRL relative to standard TTRL on AIME-2024 with
+Qwen2.5-Math-1.5B. Because Hi-TTRL invokes power-
+target hint generation and second-stage completion only
+whenfirst-stageconsensusfallsoutsidethetargetinterval,its
+overhead depends on the trigger rate rather than uniformly
+doubling the pipeline. As shown in Figure 7, Hi-TTRL uses
+75.3 GPU-hours compared with 48.8 GPU-hours for TTRL,
+a1.54×increase in end-to-end allocated GPU time.
+Panel(a)isolatesactor-updatecompute:Hi-TTRLreaches
+0.0089 PF-days versus 0.0057 PF-days for TTRL, corre-
+sponding to1.57×. This ratio closely tracks the1.58×in-
+crease in training tokens, and both curves grow approxi-
+mately linearly. Panel (b) includes the full training and eval-
+uationpipeline.Itssimilar1.54×ratioindicatesthattheaddi-
+tionalcostprimarilyreflectscomputationonhint-augmented
+rollouts rather than idle time or </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +753,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

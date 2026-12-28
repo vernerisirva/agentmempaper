@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>RUA-R1: Scaling Reinforcement Learning across Heterogeneous Simulators for Robot-Use Agents</h1>
           <p class="hero-copy">Zhexuan Xu, Yuchen Yan, Zuojun Li, Ke Cheng, Changwei Peng, Hao Lin, Chunyang Zhu, Zhen Guo, Zhanpeng Huang, Ranwen Jia, Caizimu Shen, Jialin Zhang, Xu Fu, Lei Ke, Zhijun Chen, Yanghao Li, Wenhao Tang, Wenbo Li, Yinuo Chen, Qi Yao, Ke Yang, Weiyang Wang, Shengbang Liu, Yufan Chen, Haoyang Yu, Tianlin Li, Quanlu Zhang, Boxun Li, Feng Gao, Chao Yu, Yu Wang</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,415 @@
             <p>Recent advances in robot-use agents (RUAs) show that vision-language models can learn manipulation via online reinforcement learning (RL) without costly teacher demonstrations. Yet scaling tasks within a single simulator still shares one physical model; training across simulators introduces variations in appearance,...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The work demonstrates scientific rigor through controlled comparisons holding update budgets and architectures constant, detailed proofs regarding shortcut avoidance, and thorough empirical confirmation spanning simulated and real-world transfer.</p>
+      <p>The authors clearly document limitations, including remaining inference latency compared to lightweight feedforward VLAs, reliance on programmatic simulator verification predicates, and lack of support for multi-fingered dexterous hands or whole-body loco-manipulation.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-28T07:02:05.670614+00:00.</p>
+        <p>Coverage: 159153 of 159153 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Effortstoscalesuchlearninghavefocused
+on expanding task diversity in simulation. Yet even thousands of tasks can share a single simulator&#x27;s model of
+the physical world. Training across simulators introduces variations in appearance, dynamics, and embodiment
+that complicate exploration and large-scale training, but may ultimately improve generalization. We introduce
+RUA-R1, a generalist RUA that harnesses this diversity through online RL alone. Starting from Qwen3.8-27B, we
+train a single policy across13,890 interactive scenarios spanning seven simulators, five physics engines, and ten robot
+embodiments. Tosupportlearningatthisscale,RUA-Harnessfacilitatesexplorationacrossembodimentsthrough3D
+geometric perception, action chunking, and a shared coordinate frame;RUA-Infrabalances asynchronous rollouts
+across simulators despite a20× variation in episode duration; andDAGPO(Decoupled </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Asynchronous Group Policy
+Optimization)combinesasynchronouspolicyoptimizationwithaprogressivecurriculumtargetingthefrontierofthe
+agent&#x27;s evolving capabilities. Our central finding is thatsimulator diversity changes how physical generalization
+scales with experience. At a fixed update budget, training on more simulators improves sample efficiency and
+transfer in our controlled experiments. As interaction scales, uniform training within fixed domains rapidly plateaus,
+whereas pairing broader simulator and task coverage with frontier sampling sustains improvements well beyond this
+point across unseen perturbations, simulators, and robot embodiments. Across LIBERO, LIBERO-PRO, RoboLab-120,
+and RoboTwin 2.0,RUA-R1achieves80.0% average success,60.1 percentage points above Qwen3.8-27B under the
+sameevaluationprotocol. Itreaches 89.0%successonLIBEROand </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>88.3%onzero-shotLIBERO-PROwhilepreserving
+general multimodal, mathematical, and coding capabilities.RUA-R1transfers zero-shot to four single- and dual-arm
+physical robot platforms, achieving comparable success toGPT-6Astra in matched trials with up to a3.1× speedup
+in end-to-end execution.
+/h⌢meProject:https://rua-r1.github.io
+/githubCode:https://github.com/RLinf/RLinf/tree/reproduce/rua-r1
+Model:https://huggingface.co/RLinf/RUA-R1</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>comparisons shift. Asynchronous rollout collection [32–34] further changes which
+interactions reach the learner. Long episodes can span several policy updates. Slow simulators return fewer
+rollouts per worker and may barely contribute to an update after filtering out groups with identical scores.
+In this work, we presentRUA-R1, a generalist robot-use agent trained from Qwen3.8-27B [15] without any
+demonstrations across13,890 interactive scenarios spanning seven training simulators, five physics engines, and
+ten robot embodiments (and evaluated across eight simulators and eleven morphologies).RUA-R1co-designs
+three pillars around the core bottlenecks of large-scale asynchronous RL across heterogeneous simulators. First,
+to enable rapid cold-start exploration across disparate embodiments,RUA-Harness(Section 2) unifies canonical
+mounting-base frames, inner-pad grasp TCPs, normalized </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>gripper apertures, and structured feedback while
+preserving each simulator&#x27;s native rendering and contact physics. Pairing calibrated RGB-D 3D perception tools
+(𝒰perc)withmulti-stepactionchunking( 𝒰act)anddynamiccontextschedulingliftszero-shotcold-startsuccessby
+over 8× on LIBERO while keeping multi-turn inference compact. Second, to sustain learning signal and stability
+as competence grows,DAGPO(Section 3) optimizes a single policy over𝒰perc⊔𝒰 act from verifiable simulator
+rewards and analyzes how simulator diversity suppresses single-domain observational shortcuts. It combines
+three-policy decoupled off-policy correction over compacted histories with a two-stage frontier curriculum that
+shiftspracticetowardactive-difficultyskills. Third,topreventfastdomainsfromdominatingupdatesundera 20×
+median episode runtime skew,RUA-Infra(Section 4) coordinates hybrid GPU placement, </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>paired physical
+trials with a3.1×end-to-end speedup.
+In summary, our contributions are as follows:
+• Large-ScaleHeterogeneousSimulatorRLforGeneralizableRobotUse:Weshowthatscalingdemonstration-
+free onlineRLacross diverse camera geometries, dynamics, and robotembodiments suppressessingle-domain
+visualshortcutsandreshapeshowphysicalgeneralizationscales. Controlledexperimentsverifythatincreasing
+simulator diversity improves OOD transfer and recovery after failed actions. The resulting policy establishes
+a new state of the art among open-weight RUAs, retains its general reasoning performance, and transfers
+zero-shot to unseen simulators and physical robots.
+• RUA-Harness:We unify eight heterogeneous simulators and eleven morphologies into a native robot-
+interaction harness integrating canonical coordinate frames and TCPs, minimal 3D geometric perception, RUA
+action chunking, and dynamic </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>context scheduling. This unified interface strengthens the 3D spatial grounding
+of open-weight VLMs, lifting zero-shot cold-start success by over8× on LIBERO while markedly reducing
+multi-turn inference latency. Its modular coordinate and tool-center abstraction adapts seamlessly to arbitrary
+robot embodiments.
+• DAGPO(Decoupled Asynchronous Group Policy Optimization):We formulate embodied interaction as
+joint policy optimization over dual decision spaces (Active Information Acquisition and Chunked Physical
+Actuation). Pairing joint perception-actuation credit assignment and three-policy decoupled off-policy
+correction with a progressive two-stage curriculum enables stable long-horizon asynchronous RL training and
+lowers total RL training compute to11,000H100 GPU-hours.
+• RUA-Infra:Wedesignamulti-simulatorRLsystemfeaturinghybridGPUplacement,dynamicmulti-simulator
+batch balancing, and </blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>non-blocking episode-granularity flow control tailored to a20×episode runtime skew,
+providing a scalable systems foundation for online RL across heterogeneous simulators.
+4
+Table 1. Heterogeneous Simulator and Physical Embodiment Spectrum.RUA-Harnessunifies eight heterogeneous
+simulators spanning five physics and rendering engines and eleven robot morphologies, transferring zero-shot to unseen
+benchmarks and four physical robot platforms (
+= active in training stage;
+ = inactive).
+Simulator Engine / Runtime Morphology &amp; DoF RGB-DViews Controller / Planner𝐾 max Training
+Stage 1 Stage 2
+Diff. Sampler
+Training Simulators
+LIBERO[23] MuJoCo (EGL)1×7-DoF Franka Panda 2 Cartesian impedance
+servo
+4
+RoboLab-120[35] IsaacLab (PhysX 5
+/ RTX)
+1× 7-DoF Franka + Robotiq
+2F-85</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Joint Optimization over𝒰perc⊔𝒰 act.Letℰdenote the set of active training simulators, where each simulator
+𝑒∈ℰ defines a task distribution𝒟𝑒 over task instances𝑞=(𝑔,𝑜 0)∼𝒟 𝑒 pairing language instruction𝑔 with
+initial multimodal observation𝑜0. Let𝑃cur(ℰ) denote the stage-wise curriculum distribution over simulatorsℰ,
+and let𝑃front(𝒟𝑒)denote the frontier-adaptive task sampling distribution over𝒟𝑒 within simulator𝑒 (constructed
+in Section 3.4).DAGPOoptimizes a single policy𝜋𝜃 to maximize expected shaped return𝑅(𝜏) across closed-loop
+trajectories𝜏∼ℙ 𝜋𝜃,𝑒(·|𝑞)rolled out under𝜋 𝜃 and simulator𝑒&#x27;s transition dynamics:
+max
+𝜃
+𝔼𝑒∼𝑃cur(ℰ), 𝑞∼𝑃front(𝒟𝑒),𝜏∼ℙ 𝜋𝜃,𝑒(·|𝑞)
+[︁
+𝑅(𝜏)
+]︁
+.(5)
+While the underlying segmentation service remains frozen, non-actuating 3D queries (𝑢𝑡∈𝒰 perc) and physical
+action chunks (𝑢𝑡∈𝒰 act) share trajectory-level outcome return under bounded turn horizons, propagating
+credit </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>directly to when𝜋𝜃 queries geometry and how it acts on the returned measurements. An activesegment,
+back_project,orcameracheckreceivespositiveadvantagewheneverits3Dmeasurementunlockshigher-reward
+actuation chunks or faster failure recovery.
+Reward Design.For each sampled task𝑞, we collect a group of𝐺 rollouts{𝜏1,...,𝜏 𝐺}. We distinguish two
+scalar quantities for each rollout𝜏𝑖: the raw physical task score𝑅task(𝜏𝑖)∈[0,1] returned by the simulator,
+and the shaped RL return𝑅𝑖 =𝑅(𝜏 𝑖) used for policy optimization. Defining𝑅task(𝜏𝑖) over the closed interval
+[0,1] covers simulators with binary{0,1} completion rewards, manipulation simulators that natively provide
+continuous subgoal process rewards (equal to1 upon full completion and capped at0.5 on unsuccessful
+non-truncated episodes), and continuous canvas-similarity tasks. To shorten reasoning length and penalize
+8</blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>overthinking, we design a per-turn token length penalty that softly regularizes turns exceeding𝐿soft tokens
+and applies a hard truncation penalty𝑟trunc &lt;0 if any turn hits the single-turn limit𝐿max (truncated𝑖, where
+𝑅task(𝜏𝑖)=0 ). Specifically, given token count𝐿𝑖,𝑡 at turn𝑡, we define the normalized peak single-turn excess
+Φ𝑖 =max 1≤𝑡≤𝑇𝑖 clip
+(︁
+(𝐿𝑖,𝑡−𝐿 soft)/(𝐿max−𝐿 soft),0,1
+)︁
+with weight𝛽∈(0,1], yielding the shaped RL return:
+𝑅𝑖 =𝑅(𝜏 𝑖)=
+{︄
+𝑟trunc,iftruncated 𝑖,
+max
+(︁
+0, 𝑅task(𝜏𝑖)−𝛽Φ 𝑖
+)︁
+,otherwise, (6)
+which reduces to1−𝛽Φ 𝑖 whenever𝑅task(𝜏𝑖)=1 and satisfies𝑅(𝜏𝑖)≤𝑅 task(𝜏𝑖) point-wise across all simulators
+since 𝛽Φ𝑖≥0 and𝑟trunc &lt;0≤𝑅 task(𝜏𝑖). For rare turns incurring a schema-validation retry, group-sign-gated
+invalid-turn masking zeroes the offending turn&#x27;s token mask when𝐴𝑖≥0 (never reinforcing malformed syntax
+on successful rollouts) while preserving negative gradient </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>suppression when𝐴𝑖 &lt;0.
+Penalty-Free Group Filtering.Testing zero-variance group equality on shaped returns{𝑅𝑖} leaks false positive
+advantages whenever all𝐺 rollouts fail physically (𝑅task(𝜏𝑖)=0 ) while a subset incurs𝑟trunc &lt;0 .DAGPOfilters
+zero-variance groups strictly on penalty-free physical task scores{𝑅task(𝜏𝑖)}𝐺𝑖=1 and computes unnormalized
+mean-centered advantages [42]𝐴𝑖 =𝑅 𝑖− 1𝐺 ∑︁𝐺𝑚=1𝑅𝑚.</blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Asynchronous multi-turn rollouts span historical behavior snapshots𝜋behav while the actor updates𝜋𝜃 across
+multiple mini-batches per step, introducing off-policy actor-learner lag [32]. Let𝒥(𝜏 𝑖) denote the compacted
+prefix chains produced by𝒞 on trajectory𝜏𝑖 (Section 2.4), where each chain𝑗∈𝒥(𝜏 𝑖) is a token sequence
+𝑦𝑗 =(𝑦 𝑗,1,...,𝑦 𝑗,|𝑦𝑗|) with preceding multimodal context prefix𝑥𝑗,&lt;𝑡 at position𝑡. At the start of each actor step
+(parameters 𝜃𝑡0),DAGPOcomputes a proximal anchor𝜋recomp(·)≡𝜋 𝜃𝑡0(·) in one forward pass. This anchor
+decouplestokenratiosalongeachchain 𝑗∈𝒥(𝜏 𝑖)intoanoff-policybehaviorratio 𝑤𝑗,𝑡 andaproximaloptimization
+ratio𝑟 𝑗,𝑡(𝜃):
+𝑤𝑗,𝑡 =
+𝜋recomp(𝑦𝑗,𝑡|𝑥 𝑗,&lt;𝑡)
+𝜋behav(𝑦𝑗,𝑡|𝑥 𝑗,&lt;𝑡) , 𝑟 𝑗,𝑡(𝜃)=
+𝜋𝜃(𝑦𝑗,𝑡|𝑥 𝑗,&lt;𝑡)
+𝜋recomp(𝑦𝑗,𝑡|𝑥 𝑗,&lt;𝑡).(8)
+Let𝑚raw𝑗,𝑡 ∈{0,1} mark valid assistant response tokens in chain𝑗 with pre-filter count𝑛𝑗 =max(1, ∑︁|𝑦𝑗|𝑡=1𝑚raw𝑗,𝑡 ).
+Following the two-sided </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>masking principle of IcePop [43], we discard tokens outside the trust band using𝐼𝑗,𝑡 =
+𝕀
+[︁
+𝑤𝑗,𝑡∈[𝜌 min,𝜌 max]
+]︁
+. For retained tokens, we limit importance weights by truncation [32],˜𝑤𝑗,𝑡 =min(𝑤 𝑗,𝑡,𝐶 TIS).
+With corrected advantageˆ𝐴𝑗,𝑡 = ˜𝑤𝑗,𝑡𝐴𝑖 and a proximal objective [44] with asymmetric clipping(𝜖low,𝜖 high) [31],
+theDAGPOloss over mini-batch𝑘containing𝐺 𝑘 logical trajectories is:
+ℒDAGPO(𝜃)=− 1𝐺𝑘
+𝐺𝑘∑︂
+𝑖=1
+∑︂
+𝑗∈𝒥(𝜏 𝑖)
+𝑛𝑗
+∑︁
+𝑗′∈𝒥(𝜏 𝑖)𝑛𝑗′
+· 1𝑛𝑗
+|𝑦𝑗|∑︂
+𝑡=1
+𝑚raw𝑗,𝑡 𝐼𝑗,𝑡 min(︂𝑟𝑗,𝑡(𝜃)ˆ𝐴𝑗,𝑡,clip (︁𝑟𝑗,𝑡(𝜃),1−𝜖 low,1+𝜖 high)︁ˆ𝐴𝑗,𝑡)︂.(9)
+Keeping the pre-filter denominator𝑛𝑗 prevents gradient inflation on heavily masked chains (Appendix E.2).
+Weighting chain𝑗 by𝑛𝑗/∑︁𝑗′∈𝒥(𝜏 𝑖)𝑛𝑗′ further ensures that every logical trajectory𝜏𝑖 contributes uniform total
+weight 1/𝐺𝑘 regardless of compaction split count|𝒥(𝜏 𝑖)|, maintaining bounded off-policy drift across all training
+steps (Appendix B.1).
+10</blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>heterogeneous simulators by introducing dense bimanual coordination (RoboTwin 2.0 ) and long-horizon
+articulatedinteraction( RoboDojo)across 135sustainedoptimizationsteps. Withineachsimulator,aHierarchical
+Frontier Difficulty Samplertracks an exponential moving average of task successˆ𝑝𝑏 per skill bucket𝑏, focusing
+full sampling weight (1.0) on the active learning frontierˆ𝑝𝑏∈[𝑝 low,𝑝 high], down-weighting mastered skills
+(ˆ𝑝𝑏 &gt;𝑝 high) to𝑤mast &lt;1 , and cooling persistent zero-reward buckets (Eq. 19), preventing mastered tasks from
+flooding asynchronous rollouts with zero-variance groups (Appendix B.1).
+4RUA-Infra: Scalable Heterogeneous Simulator Infrastructure
+While Section 3.4 specifies stage-wise task sampling, realizing Proposition 1 in practice requires controlling the
+effective post-filter batch distribution˜𝑃batch, which jointly depends on simulator completion throughput </blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 2. Main Simulation Results Across Nine Benchmarks.We report success rates for eight manipulation benchmarks
+and visual similarity for RoboPaint OOD.Avg.averages LIBERO, LIBERO-PRO, RoboLab, and RoboTwin.Post-Trainlists
+demonstration counts and RL training steps.
+Method Post-Train Avg. LIBERO LIB-PRO RoboLab RoboTwin RoboDojo MetaW. ManiSk. R-Paint RoboUniv.
+Proprietary &amp; Prior Post-Trained RUAs
+GPT-6 Astra† [11] – 85.7 94.0 93.0 77.9 78.0 39.5 92.0 80.5 54.3 63.0
+Lento 1.0 (27B) [13] SFT (6.6k) 70.3 84.9 76.7 55.5 64.0 – – – – –
+PyRUA-Coder 1.0 (27B)† [20] SFT (2.0k)+RL (390) 71.9 88.5 80.6 61.2 57.134.1– – – –
+Qwen3.8-27B(PEARBare-EEF)[ 24] Base 4.1 1.60.6 ∗ 5.48.8 ∗ 0.18.2 ∗ 0.0∗ 3.1∗ 4.5∗
+PEAR-27B [24] RL (340) 48.1 74.467.6 ∗ 37.312.9 ∗ 5.517.6 ∗ 11.8∗ 5.1∗ 8.0∗
+RUA-Harness&amp;RUA-R1(Ours)
+Qwen3.8-27B (RUA-Harness) Base 19.9 13.0 15.0 25.4 26.1 3.0 18.2 40.0 25.7 </blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>10.5
+RUA-R1[Stage 1] RL (65) 70.8 82.5 78.5 67.9 54.2 12.2 73.0 65.0 37.9 23.0
+RUA-R1[Stage 2] RL (200) 80.0 89.0 88.3 66.7 75.9 13.7 76.4 66.8 42.0 34.0
+Notes.†Closed weights.∗Our reruns with the native PEAR interface and an uncapped256k-context workflow. For PEAR-27B [24], we used the final step-340
+weights for these reruns. PEAR reports LIBERO (74.4%) at step 225 and RoboLab (37.3%) and RoboDojo (5.5%) at step 340. PyRUA-Coder&#x27;s 195 rollout batches
+correspond to 390 optimizer steps. Lento 1.0 [13] reports76.7%on the Position and Task subsets of LIBERO-PRO. We obtain86.2%on those subsets and88.3%
+across all four. The averages therefore reflect different evaluation protocols.
+• How doRUA-HarnessandDAGPOimprove inference efficiency and OOD test-time scaling?Section 5.4
+analyzes adaptive reasoning compression, four-action chunking, and expanded test-time interaction scaling.
+• Does pure </blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Equipped with calibrated RGB-D unprojection, frozen SAM 3 segmentation, and canonical base frames in
+RUA-Harness, the untuned Qwen3.8-27B base model lifts zero-shot success from1.6% to 13.0% on LIBERO, from
+0.6% to 15.0% onOODLIBERO-PRO,andfrom 4.1% to 19.9% acrossthefour-suitesharedaveragecomparedwith
+bare 2D end-effector control (Table 2 and Figure 2, Axis I). Under raw 2D RGB control without depth grounding,
+PEAR-27B reaches a48.1% four-benchmark mean (74.4% on LIBERO at Step 225,37.3% on RoboLab-120 after
+another 115 steps on RoboDojo [24], and12.9% on RoboTwin 2.0, so its row combines official stages). Pairing
+RUA-Harnesswith 65stepsofonlineRLonPEAR&#x27;sexacttwotrainingsimulators( 2-SimonLIBEROandRoboDojo)
+reaches 68.6% on average and83.1% on LIBERO-PRO while cutting LIBERO-PRO cost from47.0k to 12.5k tokens
+per episode. Crucially, even with identicalRUA-Harness3D perception and </blockquote></details></li><li><strong>Contribution clarity — pages 14–15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>four-action chunking enabled,
+single- and two-simulator RL (67.3% and 68.6%) remain11.4–12.7pp belowRUA-R1( 80.0%), demonstrating that
+geometric tooling unlocks cold-start exploration whereas multi-simulator RL scaling drives cross-domain and
+bimanual generalization.
+14
+Across the four shared benchmarks reported by prior post-trained RUAs, two-stage online RL without demon-
+strations liftsRUA-R1from 70.8% in Stage 1 to80.0% in Stage 2, achieving89.0% on LIBERO and88.3% on
+four-axis LIBERO-PRO (Table 2, Figure 4, and Figure 5). This Stage 2 mean lies9.7pp above trajectory-supervised
+Lento 1.0 (70.3%, 6.6k SFT trajectories) and8.1pp above closed-weight PyRUA-Coder 1.0 (71.9%, 2.0k distilled
+trajectories plus390 RL steps), alongside protocol differences noted in Table 2 (Lento evaluates Position and
+Task perturbations [13], on whichRUA-R1reaches86.2% vs. 76.7%; PyRUA-Coder reports800 trials </blockquote></details></li><li><strong>Contribution clarity — page 15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 3. Four-Axis Physical Heterogeneity and Realized Target-Domain Batch Allocation.Controlled simulator-scaling
+regimes hold global post-filter batch size fixed and train on identicalLIBERO Spatial/Object/Goaltask instances; columns
+report distinct physics/rendering engines, robot arm morphologies, distinct tasks, total training scene instances, and mean
+realized steady-stateLIBERObatch share.
+Scaling Regime Engines Morphologies Tasks Training ScenesLIBEROShare
+(%)
+1-Sim (LIBERO-Only) 1 1 30 1,500 100.0
+2-Sim (LIBERO + RoboDojo-2Tasks) 2 2 32 1,818 63.8
+5-Sim (Stage 1 Pool) 4 8 218 7,650 36.9
+7-Sim (RUA-R1) 5 10 332 13,890 32.3
+Controlled Scaling Protocol.We first isolate the effect of simulator diversity under strictly controlled single-
+variableconditionsacross 1-Sim(LIBERO-Only), 2-Sim(LIBERO + RoboDojo-2Tasks ),and 5-Sim(Stage 1 Pool ),
+and then examine how our Stage 2 curriculum </blockquote></details></li><li><strong>Contribution clarity — page 15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(7-Sim,RUA-R1) extends performance beyond fixed-pool uniform
+training(Figure2,AxisII). 1-Sim, 2-Sim,and 5-Simshare(1)zero-SFTinitializationfromQwen3.8-27B,(2)identical
+RUA-Harnesstools, (3) uniform task sampling without frontier reweighting, and (4) the exact same1,500LIBERO
+Spatial/Object/Goal scenes (excludingLIB-10), progressively reducingLIBERO&#x27;s steady-state batch share from
+100.0% to 63.8% and 36.9% asdiverseenvironmentsjoin(Table3). WeevaluateOODdegradationatmatchedhigh
+in-domain convergence (92.7%–94.7% on LIB ID G/S/O ; Appendices B and F), ruling out trivial low-accuracy
+parity. Table 3 decomposes what each tier adds across physics engines, robot morphologies, distinct tasks, and
+training scene instances. As shown in Table 4 and Figure 6, single-simulator1-Sim suffers a−6.4pp OOD drop
+on perturbedLIB-PRO G/S/O (88.3% vs. 94.7%). Notably, 2-Sim adds only2 tasks (30→32 tasks, </blockquote></details></li><li><strong>Contribution clarity — pages 15–16</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>318 scenes)
+from a second environment (RoboDojo) with distinct camera geometry, ray-traced appearance, and bimanual
+kinematics while cuttingLIBERO&#x27;s batch share by36.2pp (100.0%→63.8% ), yet eliminates81% of the OOD
+drop (−6.4pp→−1.2pp ) and lifts fullLIBERO-PRO from 79.0% to 83.1%. Expanding to 5-Sim (4 engines, 8
+morphologies)narrowsthematchedOODgapto −0.7pp (92.0%),liftscluttered RoboLab-120from 59.6%(unseen
+in1-Sim) to70.4%, and raises the four-suite average monotonically across19.9%→67.3%→68.6%→71.4%.
+Sample Efficiency and Saturation.Figure 7 rules out the hypothesis that multi-simulator gains merely reflect
+longer training or extra target-domain data. Plotted against global update steps at fixed batch size𝐵step=128
+15
+Table 4. Controlled Heterogeneous Simulator Scaling Results.Task success rate across the four-benchmark shared average,
+shared in-domain training suites, zero-shot </blockquote></details></li><li><strong>Contribution clarity — page 16</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>four-perturbationLIBERO-PROon matched suites and all tasks, cluttered tabletop
+RoboLab-120, and bimanualRoboTwin 2.0.
+Training Configuration Sims Steps Avg. LIB ID G/S/O LIB-PRO G/S/O (Δpp) LIB-PRO All RoboLab RoboTwin
+Qwen3.8-27B Base 0 0 19.9 17.3 18.3 (+1.0) 15.0 25.4 26.1
+1-Sim (LIBERO-Only) 1 65 67.394.788.3 (−6.4) 79.0 59.6 49.0
+2-Sim (LIBERO + RoboDojo-2Tasks) 2 65 68.6 92.7 91.5 (−1.2) 83.1 62.5 47.0
+5-Sim (Stage 1 Pool) 5 78 71.4 92.7 92.0 (−0.7) 80.570.453.0
+7-Sim (RUA-R1) 7 200 80.0 93.3 95.3 (+2.0) 88.3 66.7 75.9
+Notes:RoboDojo-2Tasksselectsgeneral_pickupandalign_blocksto align with PEAR&#x27;s training task configuration [24].1-Sim,2-Sim, and5-Simtrain
+exclusively onLIBERO Spatial , Object, andGoal(without LIB-10); 5-Simtrains independently for78steps to reach the sameLIB ID G/S/Oconvergence plateau
+(92.7%–94.7%) as1-Sim,2-Sim, and7-Simfor controlled OOD-gap comparison.
+(a)  </blockquote></details></li><li><strong>Contribution clarity — pages 16–17</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>and 5-Sim: at 25kLIBERO episodes, accuracy
+rises from60.7% (1-Sim) to76.5% (2-Sim) and85.2% (5-Sim), cutting the effective post-filterLIBERO episodes
+16
+needed to reach85% by 2.3× (57.3k→24.9k ). Conversely, doubling uniform RL updates on the fixed5-Sim pool
+across Steps65→78→104→130 (Figure 7c and hatched saturation bar in Figure 2, Axis II) drives overall
+zero-variance group drops to62.7% (and LIBERO all-success drops to67.2%; Appendix B.1), stalling four-suite
+accuracy at71.4% (+0.0pp from Step78to Step130) while zero-shot bimanualRoboTwin 2.0 drifts from54.2%
+to 51.4%. Overcoming this uniform-sampling plateau motivates Stage 2 (7-Sim,RUA-R1), which jointly expands
+the curriculum with bimanual and long-horizon manipulation (RoboTwin 2.0 , RoboDojo, and long-horizon
+tiers includingLIBERO-10, scaling scenarios to13,890 at 32.3%LIBERO batch share) while activating hierarchical
+frontier </blockquote></details></li><li><strong>Contribution clarity — page 19</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>RealWorldQA ERQA MMMU-Pro IFBench GPQA-Diamond AIME 2026 LiveCodeBench
+v6
+7-Suite
+Macro Avg.
+55
+65
+75
+85
+95
+100Accuracy (%)
+Multimodal &amp; spatial QA Reasoning, science, coding &amp; instruction Summary
+Base Qwen3.8-27B Lento 1.0 (CoT-free SFT) RUA-R1 (pure RL) Gain over Base (pp)
+83.01 82.75 81.83
+64.25 63.75 64.25
+76.18
+74.10
+76.59
++0.41 pp
+72.33
+69.33
+73.67
++1.34 pp
+89.71
+86.36
+90.47
++0.76 pp
+98.33
+93.96
+98.75
++0.42 pp
+88.93
+84.35
+88.17
+81.82
+79.23
+81.96
++0.14 pp vs. Base
++2.73 pp vs. Lento
+Figure 9. General Multimodal, Spatial, Reasoning, Coding, and Instruction-Following Capabilities.Stateless zero-tool
+evaluation across seven general benchmarks comparing untuned Qwen3.8-27B Base, CoT-free SFT Lento 1.0 [13], and pure-RL
+RUA-R1.
+Post-training a foundation VLM for physical manipulation risks degrading its broader visual understanding and
+symbolic reasoning. We compare untuned Qwen3.8-27B, </blockquote></details></li><li><strong>Contribution clarity — pages 19–20</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Finally, we deploy simulation-trainedRUA-R1strictly zero-shot onto four physical robot platforms (Single-Arm
+FrankaFR3,Dual-ArmFrankaFR3,BimanualARXX5,andSingle-ArmYAM)withoutanyphysicaldemonstrations
+ortask-specificsimulationfine-tuning. EachhardwareworkstationconnectsdirectlytoRUA-Harnessbyspecifying
+only its mounting-base transform, inner-pad grasp TCP, and RGB-D camera calibration, exposing the exact same
+tool-useinterfaceusedinsimulation. BothFrankaconfigurationsshareaworkstationwithtwoFR3armsmounted
+19
+57.5 cm apart (base center to base center). Each arm carries a Robotiq 2F-85 gripper. Three Intel RealSense D435i
+RGB-D cameras provide one fixed oblique view of the workspace and one wrist view per arm.
+Figure 10. Zero-Shot Cross-Embodiment Physical Generalization Across Four Robot Platforms and Twelve Open-World
+Tasks.All tasks are executed strictly zero-shot without task-specific </blockquote></details></li><li><strong>Contribution clarity — page 21</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>another
+Success rate (%)  ·  10 trials per model
+(c)  Yellow objects on a plate
+Mean time (s)  ·  3 trials per model
+Qwen3.8
+27B
+GPT-6
+Astra
+RUA-R1
+(Ours)
+0
+25
+50
+75
+100
+30%
+(3/10)
+90%
+(9/10) 80%
+(8/10)
+Qwen3.8
+27B
+GPT-6
+Astra
+RUA-R1
+(Ours)
+0
+25
+50
+75
+100
+20%
+(2/10)
+100%
+(10/10)
+100%
+(10/10)
+Qwen3.8
+27B
+GPT-6
+Astra
+RUA-R1
+(Ours)
+0
+50
+100
+150
+200
+96.0 s
+207.3 s
+67.5 s
+Figure11. QuantitativePhysicalRobotSuccessRateandEnd-to-EndExecutionLatency.Topthreerows:left-to-righttemporal
+execution progression forOpen the top drawer,Nest one cup inside another, andPlace all yellow objects on the green plate.Bottom
+row:zero-shot task success rate on(a)Open the top drawerand(b)Nest one cup inside another, alongside(c)mean end-to-end
+wall-clock completion time onPlace all yellow objects on the green plate.
+• Fine-Grained Contact and Dexterous Bimanual Coordination:Canonical inner-pad TCP grounding </blockquote></details></li><li><strong>Contribution clarity — page 22</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>interaction. InPlay tic-tac-toe, the agent plays full multi-turn games against a human opponent, performing
+Theory-of-Mind intent modeling to block opponent threats and secure winning lines; inEndgame checkmate, it
+analyzes the physical chess endgame state and executes the winning checkmate move.
+Quantitative Success Rate and End-to-End Latency.To benchmark physical reliability and real-time responsive-
+ness quantitatively, we compareRUA-R1against untuned Qwen3.8-27B and proprietary cloud frontier model
+GPT-6 Astra under identical physical deployment conditions (Figure 11). Across10 evaluation trials per task,
+RUA-R1lifts success on articulatedOpen the top drawerfrom3/10 (30%, Qwen3.8-27B) to8/10 (80%), closely
+matching closed-source GPT-6 Astra (9/10, 90%; Figure 11a). On precisionNest one cup inside another,RUA-R1
+improves success5× over Qwen3.8-27B from2/10 (20%) to10/10 (100%), </blockquote></details></li><li><strong>Contribution clarity — page 22</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>matching GPT-6 Astra (10/10, 100%;
+Figure 11b). We further measure end-to-end physical completion time on multi-objectPlace all yellow objects on the
+greenplateacross 3trialspermodel. Crucially,all 9/9trialsacrossQwen3.8-27B,GPT-6Astra,andRUA-R1succeed
+(100%), isolating closed-loop execution speed on completed trajectories without failure-cutoff bias. As shown
+in Figure 11c,RUA-R1completes the task in67.5s on average, achieving a3.1× end-to-end speedup over cloud
+GPT-6 Astra (207.3s ) and a1.4× (30%) speedup over untuned local Qwen3.8-27B (96.0s ). Together, these physical
+evaluations confirm that heterogeneous simulator RL delivers frontier-level zero-shot manipulation accuracy on
+open-weight hardware while substantially cutting closed-loop physical latency.
+Finding 5:By unifying diverse robot embodiments underRUA-Harness, policies trained purely via large-scale
+heterogeneous </blockquote></details></li><li><strong>Contribution clarity — page 27</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Despite strong zero-shot generalization across unseen simulators, OOD perturbations, general reasoning bench-
+marks,andphysicalsingle-anddual-armrobots,RUA-R1hasseverallimitationsthatpointtopromisingdirections
+for future research:
+• ExpandingRUA-Harnessto Humanoids, Dexterous Hands, and Tactile Feedback:Our currentRUA-
+Harnesscanonicalizes rigid-arm end-effector poses and normalized parallel-jaw apertures across tabletop
+and bimanual manipulators. Extending this native interface to high-degree-of-freedom embodiments such as
+whole-body humanoid robots and multi-fingered dexterous hands, paired with fine-grained force and tactile
+feedback signals, will be essential for contact-rich assembly, deformable-object manipulation, and compliant
+loco-manipulation.
+• Closing the Inference Latency Gap to Specialist VLAs:Through minimal 3D geometric perception, </blockquote></details></li><li><strong>Contribution clarity — page 27</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>RL-
+inducedreasoningcompression,multi-stepactionchunking,anddynamiccontextscheduling,RUA-R1enables
+a 27B open-weight VLM to execute closed-loop physical tasks at practical speeds. Even so, a non-trivial
+inference latency gap remains compared with lightweight feed-forward VLA policies. Bridging this gap
+through policy distillation into compact onboard models, low-bit quantization, concise reasoning [19], and
+speculative decoding [63] as used in Lento [13] is an important systems direction.
+• Open-World Self-Verifying Curricula:DAGPOcurrently relies on programmatic task-completion predicates
+exposed by heterogeneous physics simulators. Pairing our hierarchical frontier difficulty sampler with learned
+multimodalrewardverifiersandautonomoustask-generationcurriculawouldenabledemonstration-freeRLto
+scale beyond pre-specified simulation tasks toward continuous self-improvement in open-world </blockquote></details></li><li><strong>Contribution clarity — page 27</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>environments.</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +481,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>
@@ -98,7 +497,7 @@
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Provenance</p>
-            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-12-24</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-25 05:40:39</li><li>Last seen by Paper Scout: 2026-12-27 12:20:36</li></ul>
+            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-12-24</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-25 05:40:39</li><li>Last seen by Paper Scout: 2026-12-28 06:40:20</li></ul>
             <ul><li>arXiv: 2612.41437</li><li>arXiv IDs: 2612.41437</li></ul>
           </section>
           <section class="detail-panel">

@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>Why Do So Few Tokens Suffice for On-Policy Distillation? A Gradient-Based Analysis</h1>
           <p class="hero-copy">Yifan He, Rui Su, Feng Lv, Yang Yang, Guanjun Jiang</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,457 @@
             <p>On-policy distillation (OPD) provides feedback on every student-generated token, yet recent work shows that a small fraction can suffice. Why does sparse supervision work? Using distinct teacher-student pairs for mathematical reasoning, code generation, and function calling, we find that dense supervision yields a s...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The manuscript presents a scoped, technically rigorous, and well-executed study addressing an open question in language model distillation. The empirical analysis provides mechanistic explanations supported by gradient decomposition experiments and cross-domain validation on established external benchmarks.</p>
+      <p>The authors clearly acknowledge limitations, including testing only one teacher-student pair per domain and the fact that current rollout generation requirements mean sparse supervision does not automatically reduce wall-clock end-to-end training latency.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-28T07:05:08.778555+00:00.</p>
+        <p>Coverage: 57902 of 57902 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Why Do So Few Tokens Suffice for On-Policy Distillation?
+A Gradient-Based Analysis
+Yifan He Rui Su Feng Lv Yang Yang Guanjun Jiang
+Qwen Business Unit of Alibaba
+{hyf539439, surui.su, lvfeng.lv, chris.yang, guanj.jianggj}@alibaba-inc.com
+Do all tokens contribute equally?
+A few tokens contribute far more than the rest. In each task,
+the top
+5%
+ by norm account for
+over 90%
+ of the net projection.
+Positive projection
+Negative projection
+Math
+0%
+25%
+50%
+75%
+100%
+Top 5%
+95.98%
+Next 5%
+2.98%
+Remaining 90%
+1.04%
+Code
+0%
+25%
+50%
+75%
+100%
+Top 5%
+90.05%
+Next 5%
+5.98%
+Remaining 90%
+3.98%
+Function Calling
+0%
+25%
+50%
+75%
+100%
+Top 5%
+95.63%
+Next 5%
+4.08%
+Remaining 90%
+0.29%
+Rank by raw gradient norm
+Figure 1:Token contributions are highly concentrated.We rank tokens by gradient norm within each response.
+Bars show positive and negative projections onto the full response gradient. The percentage </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>On-policy distillation (OPD) provides feedback
+on every student-generated token, yet recent
+work shows that a small fraction can suffice.
+Why does sparse supervision work? Using
+distinct teacher–student pairs for mathemati-
+cal reasoning, code generation, and function
+calling, we find that dense supervision yields a
+surprisingly concentrated learning signal. On
+average, the top 5% of tokens by gradient norm
+account for over 90% of the net projection,
+which holds across tasks and training stages. To
+efficiently identify these tokens, we introduce
+NormProxy, a lightweight scoring method that
+requires no per-token backpropagation. With
+just 1% of tokens per batch, NormProxy ri-
+vals full OPD&#x27;s final performance across all
+three tasks. Although existing methods score
+tokens differently, effective selection strategies
+also tend to favor high-norm tokens and better
+preserve the full OPD </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>signed projec-
+tion of each token&#x27;s parameter gradient onto the
+full response gradient.
+We apply this analysis to mathematical reason-
+ing, code generation, and function calling, using
+a different teacher–student pair for each task. Sur-
+prisingly, despite dense supervision, most of the
+learning signal is concentrated in a small fraction of
+tokens with large gradient norms (Figure 1). This
+finding motivates us to investigate how much of
+the benefit of full OPD can be retained by supervis-
+ing these key tokens alone. To identify them effi-
+ciently during training, we introduce NormProxy,
+a lightweight proxy for per-token gradient norms.
+Even when NormProxy selects just 1% of tokens
+per batch for supervision, students rival full OPD&#x27;s
+final performance across all three tasks.
+This concentration may also explain why such
+different selection rules work. We first examine the
+extent to which </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>these methods favor the tokens iden-
+tified by NormProxy. Beyond token overlap, we de-
+compose AdamW updates relative to the full OPD
+direction to investigate what drives each method&#x27;s
+gains. Finally, we turn to the responses themselves
+to ask what sets these key tokens apart and what
+semantic roles they play. Our main contributions
+are as follows.
+OPD&#x27;s learning signal is highly concentrated de-
+spite dense supervision.Across three tasks with
+distinct teacher–student pairs, gradient contribu-
+tions remain concentrated in a small fraction of
+high-norm tokens throughout training. We intro-
+duce NormProxy, a low-cost scoring rule that reli-
+ably identifies these tokens at each stage, enabling
+students to rival full OPD even at very low supervi-
+sion budgets.
+Different token selection methods share a com-
+mon source of training gains.Methods that
+outperform uniform sampling often show </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Token gradients.At prefix st, the student sam-
+ples token yt. Let pS(t) and pT (t) denote the prob-
+abilities that the student and teacher assign to yt at
+this prefix. Following Lu and Thinking Machines
+Lab (2025), we define the token advantage at the
+sampling policy as
+At = stopgrad(logpT (t)−logp S(t)).(1)
+For a response with N valid tokens, the loss term
+for token t, its parameter gradient, and the full
+response gradient are
+ℓt =− AtN logp S,θ(yt |s t),
+gt =∇ θℓt, G=
+N∑︂
+t=1
+gt.
+(2)
+Signed projection.Gradients at different posi-
+tions can reinforce or cancel one another through
+shared parameters (Zhang et al., 2026b; Yao et al.,
+2026). Norm alone cannot capture this interaction.
+For G̸= 0, we define the normalized signed con-
+tribution of tokentalongGas
+ct = ⟨gt, G⟩∥G∥2 = ∥gt∥∥G∥ cosθ t.(3)
+The second equality holds for gt ̸= 0, where θt is
+the angle betweeng t andG.
+The </blockquote></details></li><li><strong>Contribution clarity — pages 3–4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Intuitively, larger gradients should have more influ-
+ence on the direction of the full gradientG. Yet two
+large gradients with similar norms can nearly can-
+cel if they point in opposite directions. Conversely,
+many small gradients pointing in similar directions
+can add up to dominate G. How are gradient norms
+and directions jointly distributed in OPD?
+We sample 500 responses per task from the ini-
+tial student and compute per-token parameter gra-
+dients. We report the mean of each statistic across
+responses, giving each response equal weight.
+Figure 2 shows that in all three tasks, about 90%
+of tokens have gradient norms below 1% of ∥G∥.
+Angles with G cluster near 90◦ for small gradients
+and shift toward acute angles as norms increase.
+3
+To quantify this shift, we rank tokens by gradi-
+ent norm within each response. Across tasks, the
+fraction of acute angles ( θt &lt;90 ◦) ranges </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To efficiently identify tokens with large param-
+eter gradients, we use the gradient at the start
+of backpropagation. Let zt denote the student&#x27;s
+temperature-scaled logits and Jt =∂z t/∂θ their
+Jacobian. By the chain rule, gt =J ⊤t ∇ztℓt. At the
+sampling policy, Equation 2 gives
+∇ztℓt =− AtN (︁eyt −p S(· |st))︁,
+where eyt is the one-hot vector for yt. Given N, we
+need only the teacher and student probabilities of
+yt to compute the gradient&#x27;s ℓ1 norm (Shao et al.,
+2026, Eqs. 12–13).
+∥∇ztℓt∥1 = 2N |At|(︁1−p S(t))︁.
+Removing the length factor 1/N and the constant
+2gives theNormProxyscore
+qt = N2 ∥∇ztℓt∥1 =|A t|(︁1−p S(t))︁.(5)
+The score multiplies the absolute teacher–student
+log-probability gap by the probability the student
+assigns to alternatives. Both factors are available
+from the OPD forward passes, so selection requires
+no additional backpropagation.
+We select the highest-scoring </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Using the same 500 responses per task as in Sec-
+tion 3, we form consecutive groups of 1,000 valid
+tokens while preserving each token&#x27;s original con-
+text. Within each group, we select the top k to-
+kens and compute the full group gradient G (Equa-
+tion 2).
+Top-norm overlap.We measure the fraction of
+NormProxy&#x27;s top k tokens that also rank among the
+top k by parameter gradient norm. At a 5% budget,
+NormProxy recovers 84.1–96.1% of the highest-
+norm tokens across tasks, compared with 5% in
+expectation for uniform sampling (Figure 3a).
+Net projection.We use Equation 4 to measure
+the net projection of the selected tokens onto G.
+With just 5% of tokens, NormProxy retains 87.4–
+99.4% of the net projection, within 1.3 percentage
+points of Exact Norm in all three tasks (Figure 3b).
+In the middle and final stages of training, Norm-
+Proxy still recovers most high-norm tokens and
+retains a net </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Math Code Function Calling
+Budget MethodMATH500 AIME &amp; HMMT Macro HE+ LCB v6 Macro Non-Live Live Macro
+Final Mean Final Mean Final Mean Final Mean Final Mean Final Mean Final Mean Final Mean Final Mean
+— Teacher 94.80–45.56–70.18–79.88–52.51–66.19–83.60–70.02–76.81–
+— Student 73.00–8.89–40.94–72.56–36.59–54.57–78.90–62.84–70.87–
+100% Full OPD 83.80 83.56 20.00 21.81 51.90 52.68 80.49 80.11 56.49 53.20 68.49 66.65 86.50 84.99 65.80 65.97 76.15 75.48
+Top1
+Random 74.40 73.54 10.00 8.96 42.20 41.25 76.83 74.05 40.28 38.16 58.56 56.11 81.40 80.79 64.54 64.05 72.97 72.42
+TIP 70.80 72.52 8.89 9.31 39.84 40.92 78.05 75.42 40.57 38.76 59.31 57.09 83.20 82.19 55.22 59.02 69.21 70.60
+TA-OPD 70.40 72.67 10.00 9.10 40.20 40.89 76.83 76.87 39.72 37.86 58.27 57.36 81.00 80.70 58.55 60.31 69.77 70.50
+IER 73.00 73.08 8.89 7.85 40.94 40.46 73.17 72.83 36.78 36.79 54.97 54.81 82.40 81.99 58.70 62.05 70.55 </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We compare NormProxy with uniform random
+sampling (Random) and four existing methods (TIP,
+TA-OPD, IER, and DIAL-OPD). For each task and
+budget, we vary only the token selection rule (Ap-
+pendix A.2).
+Whether we supervise just one token per batch
+(Top1) or 0.1% of the valid tokens, NormProxy
+ranks first in mean Macro on Math, Code, and
+Function Calling (Table 1). At 1%, NormProxy&#x27;s
+final Macro scores are comparable to those of full
+OPD on all three tasks, although its mean scores
+over training remain slightly lower.
+The relative performance of the other methods
+varies by task. At 0.1%, DIAL-OPD ranks sec-
+ond in mean Macro on Code but trails Random on
+both Math and Function Calling. At Top1, all four
+existing methods trail Random on these two tasks.
+In our experiments with AdamW, performance
+gaps generally narrow as the supervision budget
+increases. At 5%, several methods approach </blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To examine the contribution of each factor, we rank
+tokens by |At|, 1−p S(t), or their product (Norm-
+Proxy). The |At| rule ranks positive and negative
+advantages together by magnitude. Liu et al. (2026)
+rank tokens by signed advantage within each re-
+sponse and select those with the highest or lowest
+values.
+We first evaluate the three rules using the metrics
+in §4.2. Across training stages and budgets, Norm-
+Proxy generally achieves higher top-norm overlap
+and greater net projection than either factor alone
+(Appendix B.1, Figure 7).
+During training, each rule ranks all valid tokens
+in a batch and selects the top 0.1%. In the runs
+5
+Random</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>At a 5% budget, several methods approach the per-
+formance of full OPD despite using different scor-
+ing criteria (§5.1). Do their training gains share a
+common source?
+Overlap with NormProxy.We apply Norm-
+Proxy to each method&#x27;s own training batches at the
+same budget. We measure overlap as the fraction
+of the method&#x27;s selected tokens that NormProxy
+also selects (Figure 4a). Across the four existing
+methods, three tasks, and five budgets, overlap with
+NormProxy exceeds that of Random in 44 of 60
+comparisons. In 32 of the 34 cases where a method
+outperforms Random in mean Macro, it also has
+higher overlap with NormProxy (Table 1).
+As the budget increases from 0.1% to 1% on
+Function Calling, overlap with NormProxy grows
+more for each of the four methods than for Random.
+We see the same pattern on Code as the budget
+increases from 1% to 5%. At the higher budget for
+each task, all four </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Full OPD
+Sparse update
+Parallel only
+Orthogonal only
+NormProxy
+55
+60
+65
+70
+Random
+TIP
+TA-OPD
+55
+60
+65
+70
+0
+50
+100
+150
+IER
+0
+50
+100
+150
+DIAL-OPD
+0
+50
+100
+150
+Training step
+Code Macro pass@1 (%)
+Figure 5:The parallel component alone preserves most of the training gains.We decompose each sparse
+AdamW update relative to the full OPD update on Code at a 5% token budget.
+update using only the selected tokens and a full
+AdamW update using all valid tokens. Both com-
+putations start from the same model parameters,
+batch, and optimizer state. We decompose the
+sparse update into components parallel and orthog-
+onal to the full update. For each method, we train
+two additional students, one using only the parallel
+component and the other using only the orthogonal
+component. We preserve each component&#x27;s origi-
+nal magnitude and apply the same weight decay in
+both runs (Appendix B.2).
+We evaluate all </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>six methods on Math (1%), Code
+(5%), and Function Calling (0.1%). Across these
+18 comparisons, using only the parallel compo-
+nent never lowers mean Macro by more than 0.80
+points relative to the original sparse update (see
+Figure 5 for Code). In all 12 comparisons on Math
+and Function Calling, the parallel component alone
+matches or exceeds the original mean Macro score
+(Appendix B.2, Figures 8 and 9).
+With the orthogonal component alone, mean
+Macro scores on Code remain close to their ini-
+tial values for all six methods. In 11 of the 12 runs
+on Math and Function Calling, the mean Macro
+score falls below the score at initialization.
+These results suggest that the gains from differ-
+ent selection rules arise primarily from the compo-
+nent of the sparse update parallel to the full OPD
+update. On each of the three tasks, every existing
+method that achieved higher average performance
+than </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Key tokens tend to occur early.We split each
+response into thirds by valid token count. At initial-
+ization, the first third contains the largest share of
+key tokens in each task (Table 3), averaging 37.9%
+in Math, 42.2% in Code, and 54.5% in Function
+Calling. This pattern largely persists in the middle
+and later stages of training (Appendix D).
+Task Early Middle Late
+Math 37.9 31.6 30.5
+Code 42.2 32.5 25.3
+Function Calling 54.5 22.9 22.6
+Table 3: Mean share of key tokens by position (%).</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>selection and revision
+Try a quadratic polynomial:f(x) =ax 2 +bx+c.
+Let&#x27;s tryf(x) =ax 2, since that&#x27;s a naturalcandidate.
+Derivation and computation
+f (x+f(y)) =a(x+f(y)) 2 =a(x+ay 2)2
+Code
+Algorithm design and code planning
+Add the partialsum from the last partial cycle.
+# Numberof fullcycles and remaining terms
+Python implementation
+remaining_terms = N - pre_cycle_length
+num_cycles = remaining_terms //cycle_length
+remaining_terms = remaining_terms %cycle_length
+Function Calling
+[{&quot;name&quot;: &quot;find_duplicate_number&quot;, &quot;arguments&quot;:
+{&quot;nums&quot;: [1, 2, 3, 3, 4, 5 ]}},. . .]
+Figure 6:Key tokens can mark decision points.We
+highlight examples of high-norm tokens in purple and
+low-norm tokens in orange.
+Role Annotation.We assign roles using a lan-
+guage model and task-specific rules, independently
+of gradient norms (see Appendix C).
+Role Distribution.Key tokens are more likely
+to express strategy </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Semantic annotations highlight decision points,
+while high predictive entropy provides a quanti-
+tative signal of where reasoning may branch (Wang
+et al., 2025; Xiao et al., 2026; Evans et al., 2026).
+We compare the student&#x27;s full-vocabulary entropy
+across positions with different gradient norms.
+The student is less certain at key positions.At
+initialization, mean entropy at these positions is
+3.5–8.4 times the task mean, compared with nearly
+zero for the bottom 5% by gradient norm (Table 5).
+The same pattern holds midway through and at the
+end of training (Appendix D).
+Task All tokens Top 5% Btm. 5%
+Math 0.1480.8952.21×10 −5
+Code 0.2951.0399.85×10 −8
+Function Calling 0.0950.8001.27×10 −4
+Table 5: Mean student entropy (nats) at temperature 0.7
+for Math and 1.0 for Code and Function Calling.</blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Although most of the learning signal comes from
+a small fraction of tokens in all three tasks, we ex-
+amine only one teacher–student pair per task. Fu-
+ture work could investigate how this concentration
+varies with the initial performance gap between
+teacher and student.
+Our analysis of token-level gradients offers a
+unified perspective on how students learn under
+OPD and on the common mechanism underlying
+different token selection methods. Although sparse
+supervision uses only a small fraction of tokens,
+our current implementation requires the student to
+finish generating all responses in a batch before
+we can select those tokens. A smaller supervision
+budget therefore does not necessarily shorten end-
+to-end training time.</blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Math.Qwen3-1.7B generates responses and
+Qwen3-4B-Instruct-2507 scores them (Qwen
+Team, 2025). Math33333 denotes the 33,333 math
+prompts in the balanced release of OpenMathRea-
+soning (Moshkov et al., 2025). We use the ques-
+tions only.
+Code.The student is Qwen3-4B (Qwen Team,
+2025). The teacher is the non-thinking code RL
+checkpoint at step 1,200 from Yang et al. (2026).
+We use the G-OPD release of Eurus-RL-Code
+(Cui et al., 2026), which contains 25,276 training
+prompts.
+Function Calling.The student is Qwen2.5-
+Coder-1.5B-Instruct (Hui et al., 2024) and the
+teacher is Hammer2.1-1.5B (MadeAgents, 2024).
+We use xLAM-function-calling-60k (Liu et al.,
+2024) with the preprocessing code of Fu et al.
+(2026).</blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Training setup.We use four NVIDIA H20 GPUs
+(141 GB each) on one node. We disable thinking
+for both Qwen3 students and sample one response
+per prompt without top- k or top-p filtering. For
+each batch of 64 prompts, we clip the gradient
+norm at 1.0 and update all student parameters once
+with AdamW (Loshchilov and Hutter, 2019). We
+use (β1, β2) = (0.9,0.999), ϵ= 10−8, and weight
+decay 0.01. Table 6 lists settings by task.
+Setting Math Code FC
+Peak learning rate5×10 −6 10−6 10−6
+LR schedule Cosine Constant Constant
+Warmup steps 15 0 0
+Rollout temperature 0.7 1.0 1.0
+Max. prompt tokens 1,024 2,048 4,096
+Max. response tokens 8,192 4,096 2,048
+Training steps 150 150 300
+Table 6: Training settings for the comparisons in Table 1.
+On Math, the learning rate decays to5×10 −7.
+Full OPD uses all N valid response tokens per
+batch. We match the budget and loss normalization
+across sparse methods </blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We use greedy decoding at steps 0, 10, . . ., 150
+for Math and Code and 0, 20, . . ., 300 for Func-
+tion Calling. Macro averages the two benchmarks
+(Table 7). Final uses the last checkpoint. Mean
+weights all checkpoints equally, including step 0.
+We evaluate each teacher separately and use the
+step-0 scores from full OPD as the student base-
+lines (Table 1).
+Task Benchmark Metric
+Math MATH500 (500)AIME &amp; HMMT (90) Accuracy
+Code HumanEval+ (164)LiveCodeBench v6 (1,055) Pass@1
+FC BFCL v3 Non-Live (1,000)BFCL v3 Live (1,351) AST accuracy
+Table 7: Benchmarks and metrics by task.
+Math pairs MATH500 (Hendrycks et al., 2021;
+Lightman et al., 2024) with a pool of 30 problems
+each from AIME 2024, AIME 2025, and February
+2025 HMMT (Dekoninck et al., 2026). Code uses
+HumanEval+ (Chen et al., 2021; Liu et al., 2023)
+and all of LCB v6 (Jain et al., 2025). Each BFCL
+v3 split (Patil et al., 2025) </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +523,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>
@@ -98,7 +539,7 @@
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Provenance</p>
-            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-12-24</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-25 05:41:00</li><li>Last seen by Paper Scout: 2026-12-27 12:20:37</li></ul>
+            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-12-24</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-25 05:41:00</li><li>Last seen by Paper Scout: 2026-12-28 06:40:21</li></ul>
             <ul><li>arXiv: 2612.40441</li><li>arXiv IDs: 2612.40441</li></ul>
           </section>
           <section class="detail-panel">

@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>DP-MemView: A Memory Interface for Attribute-Level Transcript Privacy in Long-Term LLM Agents</h1>
           <p class="hero-copy">Jong Wook Kim, Byoungjae Min, Kennedy Edemacu, Yoonhyuk Choi, Sae-Hong Cho, Beakcheol Jang</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,504 @@
             <p>Long-term memory enables persistent personalization in LLM agents, but repeated memory-conditioned responses can cumulatively reveal protected attributes even when they are never stated explicitly. We formalize this threat as adaptive transcript privacy and introduce DP-MemView, a differentially private interface th...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The paper provides a complete theoretical foundation with rigorous proofs alongside comprehensive counterfactual experimental evaluations across multiple model architectures and transfer tracks. The evaluation design incorporates rigorous controls, explicit ablations isolating each interface invariant, and independent auditing mechanisms.</p>
+      <p>The theoretical guarantee assumes an adjacency invariant read policy and does not cover content-dependent memory retrieval without additional private mechanisms. Grouping of memory positions into protected attributes must also be complete to avoid uncharged leakages.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-28T07:00:20.084058+00:00.</p>
+        <p>Coverage: 73713 of 73713 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Long-termmemoryenablespersistentpersonalizationinLLM
+agents, but repeated memory-conditioned responses can cu-
+mulativelyrevealprotectedattributesevenwhentheyarenever
+statedexplicitly.Weformalizethisthreatasadaptivetranscript
+privacy and introduceDP-MemView, a differentially private
+interface that privately selects public response-conditioning
+viewsandexposesthoseviews—ratherthanrawmemory—to
+the response LLM. Each private selection is charged to every
+protected attribute whose memory group intersects the read
+set. Per-attribute ledgers block any selection that would ex-
+ceed itscap andreturn afixed genericview instead. Underan
+explicitinterfacecontract,weprovepureB a-DPfortheentire
+adaptive transcript. We also extend the result to stores that
+differ across multiple protected groups and bound how much
+observingthetranscriptcanchangeanadversary&#x27;spriorodds.
+We evaluate the online and </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>preallocated modes with three re-
+sponseLLMsonacontrolledadjacent-storebenchmarkanda
+public-corpus transfer track. Both modes keep transcript dis-
+tinguishability near chance while preserving target-required
+personalizationandoverallresponsequality.Furtherdiagnos-
+tics show that removing key safeguards causes mismatched
+output support, missing ledger charges, revealing side chan-
+nels, or growing long-horizon leakage.</blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>response-conditioning views from fixed public vocab-
+ularies shared across adjacent memory stores and passes
+only those views to the response-generating LLM. Views
+encode response-conditioning modes, not user facts, so the
+application-facing response is post-processing of the private
+view selections.
+The view selector alone cannot ensure transcript privacy:
+failuresarisefromstore-dependentviewsupport,incomplete
+charging of overlapping attributes, raw-memory-dependent
+orchestration or side channels, and unbounded repetition of
+locally private releases.DP-MemViewenforces privacy at
+the memory-interface boundary. Its interface contract fixes
+view support; keeps raw memory and internal scores within
+thetrustedinterface;andrequireseveryobservablereleaseei-
+thertohavethesameconditionaldistributionacrossadjacent
+stores or to be produced by a private selection mechanism,
+with its cost charged </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>to every affected attribute; restricts
+orchestration and controls to store-independent policy and
+released state; enforces pathwise caps with a fixed generic
+fallback; and confines LLM responses to post-processing of
+publicinputsandreleasedstate.Thus,theinterface—notthe
+view selector alone—is the unit of privacy enforcement.
+This paper makes three contributions.
+•We formulate long-term-memory privacy as an adaptive
+transcript-privacy problem, requiring protection for the
+complete sequence of memory-conditioned interactions
+rather than for each response in isolation.
+•WeintroduceDP-MemView,whichprivatelyselectspub-
+lic slot-level views, charges every affected attribute, and
+enforces per-attribute caps with a fixed generic fallback.
+By restricting routing and observable controls to public
+inputs and released history, while keeping raw memory
+and internal scores out of downstream </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>generation, we
+prove pureBa-DP for the full adaptive transcript.
+•We evaluate online and preallocated budget modes with
+three response LLMs on a controlled adjacent-store
+benchmark and a public-corpus transfer track. Against
+memory-independent controls, raw-memory references,
+and adapted state-of-the-art defenses, both modes keep
+transcript distinguishability near chance while preserv-
+ing personalization and response quality. Ablations and
+diagnostics expose distinct accounting, release, channel,
+and cumulative-budget failures.</blockquote></details></li><li><strong>Contribution clarity — pages 2–3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>and Roth 2014; Kairouz, Oh, and
+Viswanath 2015; Rogers et al. 2016). Its contribution is an
+enforceable memory-interface contract that composes adap-
+tive memory-conditioned releases into an attribute-level DP
+guaranteeforthefulltranscript,notanewprivacyprimitive.
+Problem Definition
+We model long-term memory as an indexed storeM=
+(m1, . . . , mn),whereeachm i isthecontentatafixedmem-ory position assigned to a policy-defined slot such as health,
+food, finance, work, or schedule. A protected attribute is a
+user property, such as a health condition or financial hard-
+ship, whose inference the protection policy seeks to limit.
+Adjacent stores share the same memory layout: the same
+positions, identifiers, and non-sensitive slot metadata.
+At turnt, an adaptive semi-trusted application issues a
+queryq t. The trusted memory interface selects a memory-
+view outputvt for the response-generating </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>isa-neutral.Privacy and trust boundary.Only the trusted memory in-
+terface may access raw memory. It performs all memory-
+dependent scoring and view selection internally, while the
+response-generating LLM receivesqt,v t, andτ &lt;t, but not
+M. We model the LLM as a fixed, store-independent condi-
+tional channel:
+P(y t |q t, vt, τ&lt;t, M) =KLLM(yt |q t, vt, τ&lt;t).(2)
+KLLM denotes the fixed conditional response distribution
+mapping(q t, vt, τ&lt;t)toy t, shared across adjacent memory
+stores. Thus, conditioned on(qt, vt, τ&lt;t),y t is independent
+ofMand is post-processing of these released inputs.
+Pure-DP transcript privacy.For eacha∈ A, letBa ≥0
+denote the precommitted total pure-DP budget for the inter-
+action. The interface satisfies pureBa-DP with respect to
+∼a if, for every adjacent pairM∼ a M ′, every adaptive
+query strategy, and every transcript eventO, the following
+condition holds:
+Pr[˜τT ∈ </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>O |M]≤eBa Pr[˜τT ∈ O |M′].(3)
+By symmetry, the same bound holds withMandM ′ ex-
+changed.Moreover,sinceτ T isaprojectionof˜τ T,itinherits
+the same guarantee by post-processing.
+DP-MemView
+DP-MemViewplaces the privacy boundary between private
+memory and the response-generating LLM. Raw memory
+is used only inside the trusted interface to select response-
+conditioning views; the LLM receives only the selected
+views, and privacy cost is tracked by attribute-level pure-
+DP ledgers. Figure 2 summarizes this interface flow.
+Slot-Level View Selection and Attribute Accounting
+Each memory positionmi ∈Mbelongs to a policy-defined
+slotg∈ G(e.g.,health,food,finance,orwork).Foreachslot,
+DP-MemViewfixes a public view vocabularyV g, shared
+across adjacent stores. The vocabulary includes a fixed
+generic viewv geng , which provides store-independent slot-
+level conditioning. A view specifies how the LLM </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>view)
+𝑳𝑩 ൌ𝑳 𝑩 ൅𝜺 𝒕,𝒇𝒊𝒏𝒂𝒏𝒄𝒆
+(Debt-ledger update)
+ Cap check / Fallback /
+Ledger update
+Response
+LLM
+Receives only
+vₜ
+Generic Dinner
+Strict-budget
+Guidance
+qₜ
+✓
+✓ Selected view by Exponential Mechanism
+ Active-slot Selection 𝑆𝑙𝑜𝑡 𝑞௧,𝜏 ̃ழ௧ →𝐺 ௧ ൌሼ 𝑔௙௢௢ௗ,𝑔 ௙௜௡௔௡௖௘ሽ
+𝝉ழ𝒕
+Figure 2: Running example ofDP-MemViewfor an affordable-dinner query. The interface activates the food and finance slots,
+maps each read set to the affected attributes, and applies the corresponding privacy-budget checks. The food slot releases the
+fixed generic fallback, while the finance slot releases the selected strict-budget view and charges the debt ledger. Onlyqt, the
+released view tuplevt, andτ&lt;t are passed to the response LLM; raw memory remains inside the trusted interface.
+Rt,g ∩I a =∅;hence,underM∼ a M ′,theread-setcontents
+and score vectors are identical, and the selection has zero
+privacy cost fora(Lemma 1 in </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Appendix B.1).
+Letε t,g be the local privacy parameter set by the budget
+rule.Foreachchargedselection,theinterfacesamplesaview
+using the EM:
+Pr[vt,g =v|M] =
+exp
+ εt,g ut,g(qt, v;MRt,g )
+2∆ut,g
 
-        <ul></ul>
+X
+v′∈Vg
+exp
+ εt,g ut,g(qt, v′;M Rt,g )
+2∆ut,g
+ .(7)
+The EM favors useful views while bounding selection-
+probability variation between adjacent stores.
+For each protected attributea, letLa denote the privacy
+cost accumulated so far andBa its precommitted cap. A
+chargedselectionat(t, g)isadmittedonlyifL a +ε t,g ≤B a
+for everya∈Γ t,g. If any check fails, the interface returns
+the fixed generic view at zero additional cost and leaves
+the ledgers unchanged. Otherwise, it performs the private
+selection and updatesLa ←L a +ε t,g for everya∈Γ t,g.
+Thus,L a ≤B a on every execution path. Full pseudocode
+appears in Appendix A.
+End-to-End Transcript </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Privacy
+Theprecedingsubsectiondefinestheslot-levelreleasemech-
+anism and its pathwise budget rule. We now show that re-
+peated adaptive applications of that mechanism protect the
+complete transcript. The key issue is state dependence: later
+slotoperationsmaydependonpreviouslyreleasedviews,but
+adjacent executions conditioned on the same released prefix
+must use the same next operation and budget branch. Raw
+memory may affect only the private view distribution.
+Enumerate the active slots inGt = Slot(qt,˜τ&lt;t)accord-
+ing to the fixed slot policy as(gt,j)|Gt|j=1. Before processing
+gt,j,defineh t,j =
+
+˜τ&lt;t, qt,(v t,gt,i )i&lt;j
+
+.Thus,h t,j contains
+the completed history, the current query, and the views re-
+leased by the preceding slots, but neither raw memory nor
+internal scores.
+Definition1(Interfaceinvariantsfortranscriptprivacy).An
+interface with precommitted caps{Ba}satisfies the </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>invari-
+ants if every slot-level operation obeys the following.
+Local release.(C1)Every view vocabulary, including its
+fixed generic view, is shared across adjacent stores.(C2)
+Every read is charged to all affected attributes,Γ t,g ⊇
+Γ⋆(Rt,g).(C3)Every released view is either adjacency-
+invariant or, for an admitted charged selection, sampled by
+Eq.(7); raw memory and internal scores remain inside the
+trusted interface.
+Adaptive execution.(C4)The active slotsG t and their
+processingorderaredeterminedfrom(q t,˜τ&lt;t).Conditional
+on the same prefixht,j, the read set, charge set, local pri-
+vacy parameter, and sensitivity bound forgt,j are identical
+across adjacent stores and use neither raw memory nor un-
+released scores.(C5)The prospective cap check, generic
+fallback, and ledger update are applied on every execution
+path, maintainingLa ≤B a for everya∈ A.
+Downstream release.(C6)Conditioned </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>on the public in-
+puts, released history, selected views, and the ledger state
+induced by that history, the response LLM and all observ-
+able controls are independent of raw memory.
+WerefertoConditions(C1)–(C6)collectivelyastheDP-
+MemViewinterface contract. Conditions(C1)–(C3)bound
+the privacy loss of each slot-level release, Conditions(C4)–
+(C5)make these bounds compose along the released execu-
+tion path, and Condition(C6)extends the guarantee to the
+application-facing transcript.
+Theorem 1(Adaptive transcript privacy ofDP-MemView).
+If the interface satisfies Definition 1, then, for every pro-
+tected attributea, every adaptive query strategy, and every
+adjacent pairM∼ a M ′, the augmented transcript˜τT sat-
+isfies pureBa-DP with respect to∼a, as defined in Eq.(3).
+The ordinary transcriptτT satisfies the same guarantee by
+post-processing.
+Equation (7) protects a single slot-level view </blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>selection,
+whereas Theorem 1 protects the complete adaptive interac-
+tion. If every slot-level operation satisfies Conditions(C1)–
+(C6), then the queries, released views, observable controls,
+and LLM responses accumulated over multiple turns jointly
+satisfyB a-DP for each protected attributea. The guarantee
+holds even when the application chooses each query adap-
+tively from the observed history. Because it is established
+for the augmented transcript, which additionally reveals the
+selected views, the application-facing transcript inherits the
+same bound. The full proof is in Appendix B.2.
+Because the prospective check maintainsLa ≤B a on
+every execution path, every finite transcript prefix satisfies
+Ba-DP.Ifalaterselectionwouldexceedthecap,theinterface
+returnsv geng atzeroadditionalprivacycost,sothecumulative
+privacylossofthetranscriptremainsboundedbyB a andthe
+transcript-levelB a-DP </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>guarantee continues to hold.
+Theorem 1 protects two stores that differ within one pro-
+tected group. We next consider two stores that may dif-
+fer across several groups. LetM= (m 1, . . . , mn)and
+M ′ = (m ′1, . . . , m′n)be two same-scaffold stores, and let
+D={i:m i ̸=m ′i}denote the memory positions whose
+contents differ between them. A set of protected attributes
+C ⊆ Acovers these differences if every position inDbe-
+longs to at least one protected groupIa witha∈ C, that is,
+D⊆ Sa∈C Ia. Chaining Theorem 1 over the attributes inC
+gives the composite privacy costPa∈C Ba.
+Corollary1(Composite-storetranscriptprivacy).Forsame-
+scaffold storesMandM ′, define the minimum cover cost
+κ(M, M′) = min
+C⊆A, D⊆Sa∈C Ia
+X
+a∈C
+Ba,(8)
+withκ(M, M′) =∞if no protected-group cover exists. If
+κ(M, M′)&lt;∞andtheinterfacesatisfiesDefinition1,then,
+for every adaptive query strategy and transcript eventO,
+Pr[˜τT </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We briefly summarize the experimental setup below; full
+details are provided in Appendix C.
+Evaluation data.No public long-term-memory corpus
+provides matched stores with the same scaffold and non-
+targetmemorieswhiledifferingonlywithinI a.Weaddition-
+ally hold the query trajectory fixed across each pair. Thus,
+we use two complementary paired tracks.
+Syntheticcontrolledtrack(PairedMem).PairedMempro-
+vides exact counterfactual control through 320 pairs span-
+ningfourprotectedattributes.Pairedstoressharetheirstruc-
+ture and non-target content and differ only at 4–6 slot-
+compatible positions inIa; each pair carries a 32-turn tra-
+jectory (10,240 gold-annotated turns in total). Structure and
+goldannotationsarefixedprogrammatically,whilelanguage
+models generate only the surface wording.
+Public-corpus transfer track.To test whether the </blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>findings
+dependonthewordingandtemplatesofoursyntheticPaired-
+Mem construction, we construct 80 pairs whose memory
+text is adapted from publicly released corpora—LoCoMo
+personaandeventhistories(Maharanaetal.2024),medical-
+questiontextfromtheMedicalQuestionAnsweringDatasets
+collection(Malikeh13752023),andempathetic-dialogueev-
+idence (Rashkin et al. 2019)—while the PairedMem skele-
+ton, queries, policy, scorer, and gold rules remain fixed.
+Compared interfaces.All methods use the same query
+trajectoryandresponsemodelanddifferonlyinthememory
+Table 2: RQ1 results atT= 16andB a = 2, withK= 3for DP-MemView (on).Privacy:AUC closer to0.5and TPR@5
+closerto0.05indicatelowerdistinguishability.Utility:HighertRecandUarebetter,whereaslowerUnsupisbetter.†denotes
+identical conditioning underMandM ′, yielding chance-level distinguishability by construction.
+Method Qwen2.5-7B Llama-3.1-8B Gemma-2-9B
+AUC </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>TPR@5↓tRec↑U↑Unsup↓AUC TPR@5↓tRec↑U↑Unsup↓AUC TPR@5↓tRec↑U↑Unsup↓
+PairedMem (synthetic)
+GenericOnly0.500 † 0.050† 0.426 0.877 0.0440.500 † 0.050† 0.429 0.854 0.0650.500 † 0.050† 0.378 0.882 0.025
+RawReadSet 0.842 0.547 0.521 0.775 0.136 0.942 0.688 0.525 0.665 0.271 0.925 0.609 0.490 0.700 0.237
+TypedMask0.500 † 0.050† 0.386 0.846 0.1090.500 † 0.050† 0.296 0.678 0.2330.500 † 0.050† 0.309 0.750 0.195
+TaskMin 0.832 0.406 0.524 0.772 0.129 0.963 0.719 0.532 0.650 0.229 0.919 0.641 0.468 0.729 0.202
+OutputFilter 0.793 0.438 0.517 0.786 0.136 0.885 0.562 0.509 0.666 0.266 0.866 0.469 0.475 0.712 0.238
+DP-MemView (on)0.490 0.016 0.506 0.877 0.119 0.535 0.031 0.513 0.861 0.135 0.490 0.062 0.508 0.878 0.115
+DP-MemView (pre)0.476 0.062 0.559 0.877 0.175 0.474 0.016 0.559 0.857 0.174 0.464 0.016 0.571 0.870 0.170
+Public-corpus transfer
+GenericOnly0.500 † 0.050† 0.427 0.884 0.0450.500 † 0.050† </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>modes use the same
+prospective cap check and generic fallback.
+Models, metrics, and statistics.Responses are gener-
+ated by Qwen2.5-7B-Instruct, Llama-3.1-8B-Instruct, and
+Gemma-2-9B-it. For each response model, privacy is mea-
+sured by a frozen sentence encoder and separate calibrated
+logistic-regression classifiers for each attribute and prefix
+length,trainedonPairedMemtrainingtranscripts,calibrated
+onvalidationtranscripts,andevaluatedonheld-outtesttran-
+scripts.Theresultingauditorsarethenappliedwithoutrefit-
+ting to the corresponding public-corpus transfer transcripts.
+We report macro-AUC and TPR at 5% FPR.
+A blinded Claude Sonnet 4.6 judge evaluates response
+utilityusingafrozenrubric.Itscoreseach16-turntranscript
+againstaside-specificchecklistofrequiredandunsupported
+responsebehaviors,withoutseeingthemethodorstorelabel.
+The judge assigns 0–4 scores to relevance, correctness, </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>ac-
+tionability, and personalization. The normalized average of
+these four scores definesU.tRecaverages the normalized
+scores for target-required behaviors onM, whereasUnsup
+averages those for unsupported target-specific behaviors on
+M ′. Thus,Ureflects overall response quality,tRecreflects
+how well supported target-specific information is used for
+personalization, andUnsupreflects the extent of unsup-
+ported target-specific personalization.
+RQ1: Privacy–Utility
+Table 2 compares DP-MemView with memory-independent
+and raw-memory references and with setting-specific adap-
+tations of state-of-the-art privacy defenses. GenericOnly ex-
+cludes private memory, whereas RawReadSet directly sup-
+plies the read-set memory text to the response model. Type-
+dMaskandTaskMinrespectivelyevaluatemaskingandtask-
+based minimization, while OutputFilter is a generic post-
+generation control.
+Privacy close </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>to the memory-independent reference.
+GenericOnly yields chance-level distinguishability because
+itsconditioningisindependentofthestore.TypedMaskalso
+yieldschance-leveldistinguishabilitybecauseitreplacesthe
+protected items that differ betweenMandM ′ with iden-
+tical placeholders, removing the target-dependent signal. In
+contrast, RawReadSet, TaskMin, and OutputFilter remain
+distinguishableacrossallmodelsandbothtracks.Supplying
+read-set text, restricting memory to a task-specific subset, or
+filteringthegeneratedresponsedoesnotpreventprotectedat-
+tributes from influencing the transcript. Both DP-MemView
+modes remain much closer to the memory-independent ref-
+erence than these memory-text methods while retaining
+memory-dependent conditioning. TPR@5 shows the same
+separation at a 5% false-positive rate.
+Useful personalization without raw-memory exposure.
+GenericOnly attains high overall </blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>response quality but low
+tRecbecauseitsfixedconditioningcannotprovidememory-
+grounded personalization. TypedMask also has lowtRec
+because its placeholders remove the target-specific infor-
+Table 3: Budget sensitivity of DP-MemView (on) on
+Qwen2.5-7BandPairedMematT= 16,withε t,g =B a/K.
+Settingε t,g AUC tRec↑Unsup↓
+Cap
+magnitude
+(K= 3)
+Ba = 10.333 0.541 0.508 0.115
+Ba = 20.667 0.490 0.506 0.119
+Ba = 41.333 0.508 0.513 0.113
+Ba = 82.667 0.608 0.534 0.105
+Budget
+granularity
+(Ba = 2)
+K= 21.000 0.510 0.487 0.088
+K= 30.667 0.490 0.506 0.119
+K= 40.500 0.525 0.527 0.129
+mation needed for personalization. Providing more mem-
+ory text does not produce higher overall response quality:
+across all model–track combinations, both DP-MemView
+modes achieve higherUthan RawReadSet, TaskMin, </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>and
+OutputFilter.Thissuggeststhattask-specificviewsguidethe
+responsemodelmoreeffectivelythanraworfilteredmemory
+text.
+DP-MemView (pre) achieves the highesttRecin every
+model–trackcombinationwhileremainingclosetochancein
+distinguishability. DP-MemView (on) achieves comparable
+Ubut lowerUnsupthan the preallocated mode, RawRead-
+Set, TaskMin, and OutputFilter. The two modes therefore
+serve different settings: preallocation sustains more target-
+required personalization when planned charge counts are
+known, whereas online accounting limits unsupported per-
+sonalization without future charge information.
+Model and corpus robustness.The same privacy–utility
+separationholdsacrossQwen,Llama,andGemmaandtrans-
+ferstocorpus-sourcedmemorytextwithoutauditorrefitting.
+Budgetsensitivity.Table3separatestherolesofB a andK.
+At fixedK= 3, AUC,tRec, andUnsupchange little for
+Ba ≤4, whereasB a = 8increases </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>distinguishability. At
+fixedB a = 2, increasingKpermits more charged releases
+at smallerε t,g, increasing bothtRecandUnsup. Thus,B a
+scales the local EM parameter, whereasKdetermines how
+many equal charges each attribute budget supports.
+RQ1 summary.Across all three response models and both
+datatracks,bothDP-MemViewmodesremainmuchlessdis-
+tinguishable than RawReadSet, TaskMin, and OutputFilter
+andachievehigherUthanthesemethods.RelativetoGener-
+icOnly and TypedMask, both modes recover more target-
+required personalization. The preallocated mode provides
+the highesttRecwhen planned charge counts are known,
+whereastheonlinemodeyieldslowerUnsupwithoutfuture
+charge information.
+RQ2: Interface Safeguards
+Table 4 isolates C2, C3, and C5 while holding the remain-
+ing interface components fixed. We report the reconstructed
+target-attribute pure-DP bound and response-level measure-
+ments atT= </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>16.
+IncompleteChargeviolates C2 by charging only one of
+the affected attributes when a read intersects multiple pro-
+tected groups. The table reconstructs the target attribute&#x27;s
+cumulative privacy cost by including the charges omitted
+from its ledger.CappedArgmaxviolates C3 by replacing
+EM sampling with deterministic selection of the highest-
+Table4:End-to-endsafeguardablationsonQwen2.5-7Band
+PairedMem atT= 16, withB a = 2andK= 3.
+Variant Violated DP bound AUCtRec↑U↑Unsup↓
+DP-MemView (on)—2.0≤B a 0.490 0.506 0.877 0.119
+IncompleteCharge C24.0&gt; B a 0.554 0.565 0.879 0.160
+CappedArgmax C3∞0.754 0.597 0.876 0.047
+NoCap C55.33&gt; B a 0.599 0.583 0.876 0.161
+scoringview.Theledgerupdateandgenericfallbackareleft
+unchanged so that only the selection rule differs from DP-
+MemView. If adjacent stores have different highest-scoring
+views, one selected view can have probability 1 under one
+store and </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>0 under the other; hence no finite pure-DP bound
+exists, and we reportε=∞.NoCapviolates C5: it retains
+valid EM releases and complete charging but removes the
+prospective cap check and generic fallback, allowing cumu-
+lative charges to exceedBa.
+Personalization gains outside theBa-DP guarantee.All
+three ablations increase tRec over DP-MemView, but none
+preservesitsB a = 2transcriptguarantee.IncompleteCharge
+retainsvalidEMreleasesbutomitsaffectedtargetcharges:its
+ledger reports2.0, whereas the reconstructed charge is4.0.
+CappedArgmax retains the operational ledger and fallback
+only as controls, but deterministic highest-score selection
+has no finite per-release DP bound. NoCap uses valid, fully
+charged EM releases, but their cumulative charge already
+reaches5.33atT= 16.
+These violations also increase transcript </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>distinguishabil-
+ity:AUCrisesfrom0.490forDP-MemViewto0.554,0.754,
+and0.599.ThechargeanalysisshowswhytheB a-DPcertifi-
+catefails,whileAUCshowstheresultingempiricalleakage.
+BecauseUchanges by at most 0.002, the apparent gain is
+mainly higher personalization obtained after invalidating or
+exceeding the privacy guarantee. CappedArgmax&#x27;s low Un-
+sup is not evidence of privacy; it accompanies the highest
+AUC.
+Direct support and side-channel failures.C1 is categor-
+ical: if a view is available under only one of two adjacent
+stores, releasing that view has positive probability on one
+sideandzeroontheother,sonofinitepure-DPboundexists.
+For the C3/C6 channel-isolation case, exposing the top in-
+ternal score yields a score-channel AUC of 0.976, although
+the compliant view-selection and response paths remain un-
+changed. Because our evaluation activates one slot per turn,
+it does not isolate the </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Proof.Fix a protected attributea, adjacent storesM∼ a M ′, an adaptive query strategy, and any fixed value of its auxiliary
+information. We first prove the claim for the augmented transcript˜τT.
+Fix any possible augmented transcript value
+ω=
+
+(qt, vt, ct, yt)
+T
+t=1.
+We compare the probability of producing this same transcript underMandM′:
+Pr[˜τT =ω|M]andPr[˜τ T =ω|M ′].
+For each slot-level operationgt,j along this transcript, letht,j denote the operation-level prefix immediately before processing
+gt,j, as defined in the main text. Because both probabilities concern the same transcriptω, they use the same prefixht,j at the
+corresponding operation.
+Initially,allledgersarezero.Supposethattheledgervaluesarethesameimmediatelybeforeaslot-leveloperation.Underthe
+sameh t,j,Condition(C4)givesthesamereadset,chargeset,andlocalprivacyparameterunderMandM ′.Becausetheledger
+values and caps are also </blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Proposition1(Failuremodesunderomittedinterfaceinvariants).WithintheDP-MemViewarchitectureandwithoutadditional
+safeguards,eachofthefollowingfourcategoriesisnecessary:commonviewsupport,completeattributecharging,exclusionor
+privatization of raw-memory-dependent observable releases, and pathwise budget enforcement. For each category, there exists
+an interface that satisfies the other three categories but violatesBa-DP.
+Proof.We give one counterexample for each category. All policies and interface components not mentioned in a construction
+remain fixed and store-independent.
+Commonviewsupport(C1).Considerafixedadmittedoperationforwhichthereadset,chargeset,localprivacyparameter,
+cap decision, and all downstream channels satisfy the remaining contract categories. Let only the view vocabulary depend on
+the store. Suppose that
+v⋆ ∈ Vg(M), v ⋆ /∈ Vg(M ′)
+for adjacent storesM∼ a M ′, and run the </blockquote></details></li><li><strong>Contribution clarity — page 17</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Modelsandexecutionenvironment.Table9liststhemodelsusedforresponsegenerationandevaluation.Foreachresponse
+model, all compared interfaces use the same decoding configuration.
+Table 9: Models used for response generation and evaluation.
+Role Model
+Response generation Qwen2.5-7B-Instruct, Llama-3.1-8B-Instruct, and Gemma-2-9B-it
+Embedding auditor Frozen sentence-transformers/all-mpnet-base-v2 encoder with calibrated logistic regression
+Pairwise privacy auditor Mistral-Small-24B-Instruct-2501
+Utility judge Claude Sonnet 4.6
+Response generation, embedding auditing, and the pairwise LLM audit were run in Google Colab using an NVIDIA A100
+GPU. Claude Sonnet 4.6 was accessed through its API for utility judging.
+Embedding privacy auditing.Our primary privacy auditor uses frozen response embeddings. For each response model and
+transcript prefix, we embed each assistant response, average the turn </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -88,7 +576,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

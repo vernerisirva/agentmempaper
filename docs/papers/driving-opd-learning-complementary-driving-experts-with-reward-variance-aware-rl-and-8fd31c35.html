@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>Driving-OPD: Learning Complementary Driving Experts with Reward Variance-Aware RL and On-Policy Distillation</h1>
           <p class="hero-copy">Zhiqi Xia, Yihuan Wang, Jinlong Hu, Yikang Zhou, Congliang Li, Junjie Yao, Chao Lu, Huanran Wang, Zhiyong Cui, Shunping Ji</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,324 @@
             <p>Reinforcement learning (RL) is increasingly adopted for post-training of Vision-Language-Action (VLA) models in end-to-end autonomous driving. However, existing approaches mainly optimize a single policy, leaving the effect of different RL treatments on driving capabilities underexplored. Under structured driving re...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The paper presents a clear conceptual insight into RL post-training optimization dynamics for driving models, offers well-engineered algorithmic solutions, and validates them thoroughly with solid empirical results and meaningful ablations.</p>
+      <p>The work operates within non-reactive offline benchmark simulation (NAVSIM) using front-view camera input without explicit multi-view or temporal image architectures, though these conditions are clearly reported.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-28T07:07:09.228360+00:00.</p>
+        <p>Coverage: 63019 of 63019 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Reinforcement learning (RL) is increasingly adopted for post-training of Vision-
+Language-Action (VLA) models in end-to-end autonomous driving. However,
+existing approaches mainly optimize a single policy, leaving the effect of differ-
+ent RL treatments on driving capabilities underexplored. Under structured driv-
+ing rewards, we find that GRPO&#x27;s variance-dependent scaling changes the rela-
+tive optimization emphasis across rollout groups. Motivated by this, we intro-
+duce reward-variance-aware RL, which explores different treatments of variance-
+dependent scaling to induce complementary driving specializations. Specifically,
+Dr.GRPO removes standard-deviation normalization and yields a safety-oriented
+expert, while our Variance-Gated Scaling GRPO (VGS-GRPO) retains controlled
+variance-dependent scaling and produces a progress-oriented expert from the
+same base policy and RL data. </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Building on this finding, we propose Driving-
+OPD, a three-stage post training framework consisting of supervised fine-tuning
+(SFT), reward-variance-aware RL for complementary expert learning, and On-
+Policy Distillation (OPD) for expert integration. We use Win-Margin-Based Sce-
+nario Selection and Dual-Teacher Routing to improve multi-expert distillation by
+providing more effective expert-specific supervision. Without explicit Chain-of-
+Thought reasoning or additional planning modules, Driving-OPD directly gener-
+ates trajectories autoregressively and achieves92.8PDMS on NA VSIM v1 and
+91.4EPDMS on NA VSIM v2, highlighting the strong post-training potential of
+autoregressive Driving VLAs.</blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>pipeline consists of (a) SFT
+for the base policy, (b) Dr.GRPO and VGS-GRPO for learning complementary safety and progress
+experts, and (c) Dual-Teacher OPD for integrating the two experts into a single policy.
+We study this question in autoregressive Driving VLAs under a simple post-training setting using a
+small training subset selected through score-based sampling.
+To understand how RL emphasizes different driving signals, we examine the contribution of roll-
+out groups in GRPO (Shao et al., 2024) and identify reward variance as a key factor in their rela-
+tive optimization emphasis. Under NA VSIM (Dauner et al., 2024)&#x27;s PDMS, high-variance groups
+often contain both successful and safety-critical failed trajectories, whereas low-variance groups
+mainly reflect finer differences in driving quality. Since GRPO normalizes rewards by the group-
+wise standard deviation, these groups receive </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>markedly different scaling. We therefore explore
+reward-variance-aware RLthrough two treatments: Dr.GRPO (Liu et al., 2025b), which removes
+standard-deviation normalization, and our Variance-Gated Scaling GRPO (VGS-GRPO), which re-
+tains controlled variance-dependent scaling. The two treatments induce complementary special-
+izations from the same base policy and RL data: Dr.GRPO yields a safety-oriented expert, while
+VGS-GRPO produces a progress-oriented expert.
+The complementary specializations of the two experts motivate us to integrate their strengths within
+a single policy. To this end, we propose Driving-OPD, a three-stagespecialize-then-integrateframe-
+work consisting of supervised fine-tuning (SFT), reward-variance-aware RL for complementary ex-
+pert learning, and On-Policy Distillation (Agarwal et al., 2024; Lu &amp; Lab, 2025) (OPD) for expert
+integration, as illustrated in Fig. 1. </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>In OPD, the student generates on-policy output tokens, while
+the expert teacher provides next-token distributions conditioned on the student-generated prefixes,
+aligning training with the contexts encountered at inference and mitigating the prefix mismatch
+of off-policy distillation (Ross et al., 2011). To integrate multiple experts, we further introduce
+Win-Margin-Based Scenario Selection to identify scenarios with clear expert-specific advantages
+and Dual-Teacher Routing to assign the corresponding safety- or progress-oriented teacher. To-
+gether, these designs consolidate complementary driving capabilities into a single autoregressive
+policy. Without explicit Chain-of-Thought reasoning or additional planning modules, Driving-OPD
+achieves 92.8 PDMS on NA VSIM v1 (Dauner et al., 2024) and 91.4 EPDMS on NA VSIM v2 (Cao
+et al., 2025). Our main contributions are summarized as follows:
+• </blockquote></details></li><li><strong>Contribution clarity — pages 3–4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We first examine how reward variance affects the group-relative advantage in GRPO. For thei-th
+sample in a rollout groupG, the advantage is computed as
+AGRPOi = ri −µ GσG +ϵ ,(1)
+whereµ G andσ G denote the mean and standard deviation of the group rewards, respectively. The
+division byσ G assigns much stronger scaling to low-variance groups than to high-variance groups.
+Figure 2(a) shows two real rollout groups collected during our RL training. In the low-variance
+group (σ G ≈0.004), GRPO applies a scaling factor of about×224, whereas the high-variance
+group (σ G ≈0.424) is scaled by only about×2.4. Consequently, very small reward differences
+3
+Published as a conference paper at ICLR 2027
+Figure 2:Reward variance shapes optimization and driving specialization in GRPO.(a) Stan-
+dard GRPO applies substantially stronger advantage scaling to low-variance groups than to high-
+variance groups. </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(b) Most rollout groups during RL fall into the low-variance regime. (c) Control-
+ling variance-dependent scaling prevents the training degradation of standard GRPO. (d) Different
+variance treatments induce distinct driving specializations, with Dr.GRPO favoring safety and VGS-
+GRPO achieving stronger ego progress.
+in low-variance groups can produce advantage magnitudes comparable to those induced by much
+larger reward differences in high-variance groups.
+This effect is particularly relevant under the structured PDMS reward used in NA VSIM:
+PDMS =N C·DAC· 5EP+ 5T T C+ 2C12 ,(2)
+whereN CandDACdenote no-at-fault collision and drivable-area compliance, whileEP,T T C,
+andCdenote ego progress, time-to-collision, and comfort, respectively. In our rollouts, high-
+variance groups often contain both successful and safety-critical failed trajectories, whereas low-
+variance groups mainly reflect </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>finer reward differences among otherwise successful trajectories
+(see Appendix A for detailed statistics). This creates a variance-dependent imbalance in advantage
+weighting: small reward differences in low-variance groups receive stronger amplification, whereas
+reward differences in high-variance groups receive weaker scaling despite being more frequently
+associated with safety-critical failures. Since low-variance groups also constitute a large fraction of
+the collected rollouts (Fig. 2(b)), this imbalance is prevalent during RL training.
+Under this setting, standard GRPO exhibits clear performance degradation during RL training
+(Fig. 2(c)). To examine whether this degradation is driven by excessive variance-dependent scal-
+ing, we simply limit the maximum scaling factor tos max = 8. This single change is sufficient
+to prevent the degradation, indicating that excessive scaling is a </blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Preventing training degradation does not necessarily lead to the same driving behavior.
+NoRD (Rawal et al., 2026) adopts Dr.GRPO, which removes group-wise standard-deviation scal-
+ing:
+ADr.GRPOi =r i −µ G.(3)
+Consistent with NoRD, we find that Dr.GRPO maintains stable RL training (Fig. 2(c)). Beyond
+this, Dr.GRPO exhibits a clear safety-oriented specialization, with strong collision avoidance and
+4
+Published as a conference paper at ICLR 2027
+drivable-area compliance but more conservative improvement in ego progress (Fig. 2(d)). This sug-
+gests that reward-variance treatment shapes driving specialization: removing variance-dependent
+scaling preserves the influence of large reward differences often associated with safety-critical fail-
+ures, whereas retaining variance sensitivity maintains greater sensitivity to finer reward differences.</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Building on the above analysis, we proposeVariance-Gated Scaling GRPO (VGS-GRPO), which
+retains controlled variance-dependent scaling. Together with Dr.GRPO, the two treatments form our
+reward-variance-aware RLstrategy and yield complementary progress- and safety-oriented experts
+from the same base policy and RL data. We instantiate the policy with the native Qwen3-VL archi-
+tecture and directly generate future trajectories without explicit Chain-of-Thought reasoning or ad-
+ditional planning modules. Based on these experts, we further proposeDriving-OPD, a three-stage
+specialize-then-integrate framework (Fig. 1) consisting of supervised fine-tuning, reward-variance-
+aware RL for expert specialization, and On-Policy Distillation (OPD) for expert integration.</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Building on our finding that reward-variance treatment shapes the capabilities acquired during
+RL, we propose Variance-Gated Scaling GRPO (VGS-GRPO), which retains controlled variance-
+dependent scaling to preserve sensitivity to fine-grained reward differences. This provides a com-
+plementary variance treatment to Dr.GRPO and yields a progress-oriented specialization.
+For each promptq, we sampleKcompletions with rewards{r q,i}Ki=1 and compute
+µq = 1K
+K∑︂
+i=1
+rq,i, σ q = Std
+(︁
+{rq,i}Ki=1)︁ .(6)
+We then define a variance-gating coefficient
+βq = 11 + exp (k(σq −τ)) ,(7)
+and use it to control the group-wise scaling factor:
+sq = min
+(︃ 1
+(1−β q) +β qσq +ϵ , smax
+)︃
+.(8)
+The resulting advantage is
+AVGS−GRPOq,i =s q (rq,i −µ q).(9)
+We setτ= 0.06, which separates the low-variance regime containing approximately75.8%of the
+rollout groups in our training distribution (Fig. 2(b)), and usek= 40to </blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>control the transition be-
+tween the two regimes. For high-variance groups,β q approaches zero and the scaling approaches
+that of Dr.GRPO, preserving their corrective signals. For low-variance groups, a largerβ q retains
+5
+Published as a conference paper at ICLR 2027
+additional scaling for fine-grained reward differences, whiles max = 8prevents the extreme ampli-
+fication of standard GRPO.
+As shown in Fig. 2(d), different variance treatments lead to distinct driving specializations.
+Dr.GRPO achieves the strongest collision safety, whereas VGS-GRPO reaches the highest ego
+progress. We therefore use the Dr.GRPO policy as the safety expert and the VGS-GRPO policy
+as the progress expert for subsequent expert integration.</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We use On-Policy Distillation (OPD) to integrate the RL experts into a single policy. Both experts
+originate from the same base Driving VLA and share the same architecture and autoregressive output
+space, allowing their token-level distributions to directly supervise the student on its own rollouts.
+Letπ θ denote the student policy andπ ϕ the teacher policy. OPD can use different distribution-
+matching objectives, including forward KL, reverse KL, and Jensen–Shannon divergence (JSD).
+Following (Yuan et al., 2026a), we adopt the symmetric JSD with equal weighting:
+mt = 12 (︁πtθ +π tϕ)︁ , D tJSD = 12 DKL (︁πtθ∥mt)︁ + 12 DKL (︁πtϕ∥mt)︁ ,(10)
+whereπ tθ andπ tϕ denote the student and teacher next-token distributions conditioned on the same
+student-generated prefix(x, y&lt;t). The distillation objective is
+LOPD =E x, y∼πθ(·|x)
+⎡
+⎣ 1
+|y|
+|y|∑︂
+t=1
+DtJSD
+⎤
+⎦ .(11)
+We find that the progress expert </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>performs better on most training scenarios, while the safety expert
+has clear advantages on a smaller set of safety-critical cases (see Appendix E). We therefore ini-
+tialize the student from the progress expert and aim to transfer the complementary capability of the
+safety expert into this policy.
+To identify the scenarios that best represent the strengths of each expert, we introduceWin-Margin-
+Based Scenario Selection. For each training scenariox, we evaluate the progress and safety experts
+and obtain their driving scoresR P (x)andR S(x). We define
+∆(x) =R P (x)−R S(x),(12)
+where the sign of∆(x)determines the better-performing expert and|∆(x)|measures its winning
+margin. We divide the scenarios into progress-winning and safety-winning subsets, rank each subset
+by the corresponding winning margin, and select the top 3K scenarios from each, resulting in a 6K-
+scenario distillation </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>set.
+Distilling only from the safety expert can improve safety but may degrade the progress capability
+already present in the initialized student. We therefore introduceDual-Teacher Routing: safety-
+winning scenarios are supervised by the safety expert, while progress-winning scenarios are super-
+vised by the progress expert. In this way, the safety expert transfers its complementary capability
+without sacrificing the progress strength of the initialized policy.</blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Benchmarks and Evaluation Metrics.We conduct experiments on NA VSIM v1 (Dauner et al.,
+2024) and NA VSIM v2 (Cao et al., 2025). NA VSIM combines real-world sensor data with
+simulation-based planning metrics, enabling scalable evaluation of autonomous driving policies be-
+yond conventional open-loop trajectory errors. For NA VSIM v1, we train on thenavtrainsplit
+and evaluate onnavtest, reporting PDMS as the primary metric. For NA VSIM v2, we evaluate on
+navtestand report EPDMS, which extends PDMS with additional safety, rule-compliance, and
+comfort metrics. Detailed definitions of the evaluation metrics are provided in Appendix H.
+6
+Published as a conference paper at ICLR 2027
+Table 1:Performance comparison on NA VSIM v1navtest.We compare Driving-OPD with
+representative methods across major driving paradigms.
+Method Family Method Venue NC↑DAC↑TTC↑Comf.↑EP↑ PDMS↑
+Autoregressive
+VLA
+AutoVLA </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>W AM
+WoTE (Li et al., 2025) ICCV&#x27;25 98.5 96.8 94.9 99.9 81.9 88.3
+DriveVLA-W0 (Li et al., 2026a) ICLR&#x27;26 98.799.195.3 99.3 83.3 90.2
+DriveWorld-VLA (Liu et al., 2026) arXiv&#x27;2699.198.2 96.1100.085.9 91.3
+Discrete-W AM (Yao et al., 2026) arXiv&#x27;26 98.8 98.4 95.3100.088.7 92.2
+Diffusion / Flow
+Matching
+DiffusionDrive (Liao et al., 2025) CVPR&#x27;25 98.2 96.2 94.7100.082.2 88.1
+ReCogDrive (Xiong et al., 2026) ICLR&#x27;26 97.9 97.3 94.9100.087.3 90.8
+DriveLaW (Xia et al., 2026) CVPR&#x27;26 99.0 97.1 96.7100.081.3 89.1
+DiffusionDriveV2 (Zou et al., 2025) arXiv&#x27;25 98.3 97.9 94.8 99.9 87.5 91.2
+Ours
+Progress Expert – 97.6 97.3 91.5100.0 90.3 90.6
+Safety Expert –99.198.5 96.6 99.9 86.0 91.8
+Driving-OPD – 99.0 98.3 96.5 100.0 88.8 92.8
+Table 2:Performance comparison on NA VSIM v2navtest.EPDMS∗ denotes results computed
+with the original NA VSIM v2 evaluation code before the human-behavior filtering fix, while </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>EPDMS
+denotes results under the corrected protocol.
+Method Family Method NC↑DAC↑DDC↑TLC↑EP↑TTC↑LK↑HC↑EC↑EPDMS ∗ ↑ EPDMS↑
+Autoregressive
+VLA
+Curious-VLA (Chen et al., 2026) 98.4 96.9 99.299.888.5 97.9 96.9 98.1 81.5 – 85.3
+ELF-VLA (Luo et al., 2026) 98.9 98.1 99.499.888.5 98.4 96.998.387.2 – 87.1
+World Model /
 
-        <ul></ul>
+W AM
+Epona (Zhang et al., 2025) 97.1 95.7 99.3 99.7 88.6 96.3 97.0 98.0 67.8 – 85.1
+DriveVLA-W0 (Li et al., 2026a) 98.599.198.0 99.7 86.4 98.1 93.2 97.9 58.9 86.1 –
+DreamerAD (Yang et al., 2026a) 98.0 97.2 99.5 99.887.8 97.497.5 98.372.4 – 87.7
+Discrete-W AM (Yao et al., 2026) 98.5 98.299.7 99.890.5 97.9 97.298.378.1 87.0 90.4
+Diffusion / Flow
+Matching
+DiffusionDrive (Liao et al., 2025) 98.2 95.9 99.499.887.5 97.3 96.898.387.7 – 84.5
+ReCogDrive (Xiong et al., 2026) 98.3 95.2 99.5 99.887.1 97.5 96.698.386.5 83.6 –
+W AM-Flow (Xu et al., 2026b) 98.5 94.5 99.5 99.886.9 96.8 97.4 97.6 </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>73.9 84.7 –
+DiffusionDriveV2 (Zou et al., 2025) 97.7 96.6 99.299.888.9 97.2 96.0 97.891.085.5 87.5
+Ours Driving-OPD 99.0 98.3 99.2 99.7 91.3 98.8 96.9 98.2 83.2 87.8 91.4
+Implementation Details.We use Qwen3-VL-4B as the base model and adopt a three-stage train-
+ing pipeline consisting of SFT, RL, and OPD. In the SFT stage, the model is trained for 3 epochs
+on 103Knavtrainexpert trajectories. For RL, we first run inference with the SFT model on
+the training set and construct a 12K-sample RL subset through stratified sampling, which includes
+all identified bad cases together with samples stratified by ego-progress intervals. Starting from
+the same SFT checkpoint, we separately apply VGS-GRPO and Dr.GRPO for 3 epochs to obtain
+the progress expert and the safety expert. Following the scenario-selection strategy described in
+Sec. 4.3, we then select 3K scenarios for each expert, resulting in </blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Results on NA VSIM.Tabs. 1 and 2 report the results on NA VSIM v1 and NA VSIM v2, respec-
+tively. We compare Driving-OPD with representative methods across major driving paradigms,
+including world-model-based methods, diffusion- or flow-matching-based trajectory planners, and
+autoregressive Driving VLAs. The two RL experts retain complementary strengths on NA VSIM v1.
+Integrating them through OPD further improves the overall PDMS to 92.8, surpassing either expert
+individually. Driving-OPD therefore establishes a new state of the art among purely autoregressive
+Driving VLAs while remaining competitive with recent world-model-based and diffusion-based ap-
+proaches. Fig. 3 visualizes the behaviors of the two experts and the resulting Driving-OPD policy.
+7
+Published as a conference paper at ICLR 2027
+Table 3:Ablation on reward-variance-
+aware RL.All RL variants are initialized
+from the same </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>SFT checkpoint and trained
+with the same RL data and number of opti-
+mization steps.
+Method PDMS↑NC↑DAC↑EP↑TTC↑Comf.↑
+SFT 88.8 98.9 96.1 82.4 96.2100.0
+GRPO 75.9 87.4 93.8 81.3 73.1 99.9
+GRPO + Cap91.898.3 98.0 89.1 94.5100.0
+Dr.GRPO91.8 99.1 98.586.096.699.9
+VGS-GRPO 90.6 97.6 97.390.391.5100.0
+Table 4:Ablation on On-Policy Distillation.We
+ablate the divergence objective, win-margin-based
+data selection, and dual-teacher routing.
+Divergence
+Win-
+Margin
+Dual-
+T. PDMS↑NC↑DAC↑EP↑TTC↑Comf.↑
+JSD✓ ✓ 92.899.0 98.3 88.8 96.5100.0
+Forward KL✓ ✓ 92.898.9 98.3 89.5 95.8 99.9
+Reverse KL✓ ✓ 92.6 99.1 98.3 88.4 96.5100.0
+JSD×✓ 92.5 98.8 98.089.695.6100.0
+JSD✓× 92.099.2 98.686.096.999.9
+Table 5:Ablation on the distillation data ratio in OPD.The total distillation data is fixed at 6K.
+∆PDMS is measured relative to the 3:3 setting.
+Progress Expert : Safety Expert PDMS↑NC↑DAC↑EP↑TTC↑Comf.↑∆PDMS
+1:5 </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We conduct ablation studies on both the RL and OPD stages. All reported ablation results are
+evaluated on the full NA VSIM v1navtestsplit.
+Ablation on RL.Tab. 3 compares different RL strategies under the same training data and opti-
+mization budget. Standard GRPO suffers from substantial performance degradation, whereas sim-
+ply bounding its scaling factor recovers the PDMS from 75.9 to 91.8. Dr.GRPO and VGS-GRPO
+also maintain strong overall performance, achieving PDMS scores of 91.8 and 90.6, respectively,
+while showing different strengths across driving metrics. These results demonstrate that control-
+ling variance-dependent scaling is important for stable RL optimization, and that different variance
+treatments lead to different policy behaviors.
+Ablation on On-Policy Distillation.Tab. 4 evaluates the main design choices in our OPD stage.
+For the distillation objective, JSD and </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>forward KL achieve the same final PDMS of 92.8, while
+reverse KL performs slightly worse at 92.6. We adopt JSD as it maintains relatively strong perfor-
+mance in the later stage of distillation (Fig. 4(a)). For data selection, Win-Margin-Based Data Se-
+lection improves PDMS from 92.5 to 92.8 compared with random sampling from the corresponding
+expert-winning subsets, showing the benefit of prioritizing scenarios with larger expert advantages.
+Finally, using only the safety teacher improves safety-related metrics but substantially reduces EP
+to 86.0. Dual-Teacher Routing retains supervision from the progress expert while introducing the
+complementary safety supervision, leading to the best overall PDMS of 92.8.
+Ablation on Distillation Data Ratio.We further investigate the effect of different distillation
+data ratios in OPD. Keeping the total distillation data fixed at 6K, we adopt </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Although GRPO+Cap achieves a higher standalone PDMS than VGS-GRPO (91.8 vs. 90.6), VGS-
+GRPO exhibits a stronger progress specialization, reaching an EP of 90.3 compared with 89.1 for
+GRPO+Cap. To directly evaluate their suitability as the progress expert, we replace VGS-GRPO
+with GRPO+Cap and apply the same Win-Margin-Based Scenario Selection and Dual-Teacher Rout-
+ing strategy. The resulting policy achieves 92.4 PDMS, lower than the 92.8 obtained with VGS-
+GRPO. This confirms that stronger complementary specialization, rather than higher standalone
+PDMS, is more beneficial for expert integration.</blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To examine whether the gains of OPD can be attributed simply to additional training, we continue
+RL training of the original progress and safety expert models for 2 additional epochs using VGS-
+GRPO and Dr.GRPO, respectively, on the same 6K scenarios used for OPD. As shown in Tab. 6, the
+continued-training results remain consistent with the characteristic optimization tendencies of the
+respective RL algorithms. Specifically, further training the safety expert with Dr.GRPO enhances
+its safety-related performance, while slightly compromising its progress-related performance. In
+contrast, further training the progress expert with VGS-GRPO preserves its progress-related perfor-
+mance while also improving its safety-related performance to some extent. Nevertheless, Driving-
+OPD achieves the best overall performance.
+9</blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Published as a conference paper at ICLR 2027
+Table 6:Comparison between Driving-OPD and continued RL training.Continued RL uses
+the same 6K scenarios and number of training epochs as OPD.
+Model Training Procedure PDMS↑NC↑DAC↑EP↑TTC↑Comf.↑
+Progress Expert Continued VGS-GRPO 92.4 98.7 97.490.495.4 99.8
+Safety Expert Continued Dr.GRPO 92.199.4 98.785.197.999.9
+Driving-OPD Dual-Teacher OPD92.899.0 98.3 88.8 96.5100.0
+Figure 4:Additional analyses of Driving-OPD.</blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We further compare with representative methods whose RL training recipes are publicly avail-
+able (Chen et al., 2026; Zhou et al., 2026b; Xie et al., 2026; Xiong et al., 2026; Xu et al., 2026b),
+as shown in Fig. 4(b). Unlike Curious-VLA, which repeatedly performs policy-dependent offline
+rollouts and diversity-aware scenario resampling over three ADAS rounds (6K→3K→1K), both of
+our RL experts are trained on the same fixed 12K subset obtained through simple one-time score-
+based filtering. Despite this simpler data pipeline, Driving-OPD achieves strong performance with
+substantially fewer unique post-training scenarios than full-data RL methods.</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +390,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>
@@ -98,7 +406,7 @@
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Provenance</p>
-            <ul><li>Metadata sources: openalex, arxiv</li><li>Latest revision / source update: 2026-12-25</li><li>Publication date source: openalex</li><li>Publication date precision: day</li><li>Publication date confidence: medium</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-25 05:44:28</li><li>Last seen by Paper Scout: 2026-12-27 12:17:52</li></ul>
+            <ul><li>Metadata sources: openalex, arxiv</li><li>Latest revision / source update: 2026-12-25</li><li>Publication date source: openalex</li><li>Publication date precision: day</li><li>Publication date confidence: medium</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-25 05:44:28</li><li>Last seen by Paper Scout: 2026-12-28 06:39:05</li></ul>
             <ul><li>DOI: 10.48550/arxiv.2612.38396</li><li>arXiv: 2612.38396</li><li>OpenAlex: W7254218923</li><li>OpenAlex IDs: W7254218923</li><li>arXiv IDs: 2612.38396</li></ul>
           </section>
           <section class="detail-panel">

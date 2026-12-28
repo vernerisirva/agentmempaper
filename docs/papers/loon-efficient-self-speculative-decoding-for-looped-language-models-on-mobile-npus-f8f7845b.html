@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>LOON: Efficient Self-Speculative Decoding for Looped Language Models on Mobile NPUs</h1>
           <p class="hero-copy">Zhe Dong, Guanyu Cai, Jiliang Wang</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,597 @@
             <p>Looped language models reuse weights across rounds, allowing deeper computation to improve reasoning within a fixed weight memory budget. This makes them attractive for smartphones. Sharing weights saves parameters, but generating each token still requires multiple sequential rounds of computation, slowing autoregre...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The manuscript presents a rigorous systems contribution tailored to mobile edge accelerators, featuring robust execution metrics, sound ablations, and thorough accuracy benchmarking across multiple commercial hardware platforms.</p>
+      <p>The manuscript identifies hardware dependency specifically on Qualcomm Hexagon architectures, limits evaluation primarily to 4-round CopyLoop setups, and notes cases where speculative draft revisions may fail to reduce steps when draft predictions are inaccurate.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-28T06:51:00.964141+00:00.</p>
+        <p>Coverage: 59461 of 59461 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>read more distinct histories. At the output
+head, spare matrix rows offer a way to check drafts early and
+avoid further work on an incorrect continuation. We present
+LOON, a training-free inference system that accelerates self-
+speculative decoding for looped language models on mobile
+NPUs. StepPack batches projections by step to share weights.
+Its pipeline transfers and prepares the next block while the
+NPU multiplies the current one. RoundKV groups queries
+by round and writes KV entries in the attention kernel&#x27;s
+native layout for direct reads. TileCheck uses spare rows
+in the output projection to check intermediate drafts and
+correct errors early. We evaluate all 27 combinations of three
+commercial phones, three looped models, and three bench-
+marks. Under the same speculative strategy, LOON delivers
+1.31–3.94× the decode throughput of the fastest baseline in
+each configuration, with </blockquote></details></li><li><strong>Contribution clarity — pages 1–2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>check
+1
+arXiv:2612.05572v1  [cs.AR]  3 Dec 2026
+could catch the error sooner, but it requires passing an in-
+termediate hidden state through the vocabulary projection.
+The predictions already due in a step often leave rows un-
+used in the last tile of that projection. An intermediate check
+can occupy one of those rows to catch an error before the
+decoder spends more rounds on its successors.
+We presentLOON(Looped-modelOrchestrationOn mo-
+bileNPUs), a training-free inference system that accelerates
+cross-round self-speculative decoding for looped language
+models on mobile NPUs. LOON groups tokens by step to
+share weights and by round to share attention history. Draft
+dependencies determine which predictions it checks.
+StepPackstacks the token states ready in one decoding
+step into a matrix. Rows from several rounds can then reuse
+each projection weight block that the NPU brings on chip. </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>For
+eligible small projections, StepPack also pipelines successive
+blocks. While the matrix engine multiplies the current block,
+the transfer engine fetches the next block and the vector unit
+prepares its weights.
+At attention,RoundKVgroups those same rows by round.
+It uses each token&#x27;s round and position to write its keys and
+values directly in the layout the attention kernel expects.
+Later queries in the same round can then share a loaded
+history tile without repacking it. Each query attends only to
+its own valid prefix.
+At the output head,TileCheckuses spare rows in the
+last tile of the vocabulary projection to check intermediate
+predictions. It starts with the earliest eligible draft that al-
+ready has dependent tokens in flight. On a mismatch, the
+decoder replaces the draft token and discards its dependent
+suffix before spending more rounds on it.
+We implement LOON on Qualcomm </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Hexagon and evalu-
+ate all 27 combinations of three commercial phones, three
+looped models, and three benchmarks. Under the same spec-
+ulative strategy, LOON delivers1 .31×–3.94× the decode
+throughput of the fastest competing backend in each con-
+figuration. We observe no statistically significant loss in
+task accuracy. In our energy measurements, LOON reduces
+estimated whole-phone energy per request relative to LOON-
+Base by 5.8% on Xiaomi 14 and 4.4% on OnePlus 15.</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Execution
+Each projection at layerℓ uses the same weights𝑊ℓ across
+rounds. Let𝐻𝑟 denote its input rows for𝐺𝑠,𝑟 in this step. Row
+concatenation commutes with the projection:
+concat𝑟(𝐻𝑟𝑊ℓ)=  concat𝑟𝐻𝑟𝑊ℓ.(4)
+The left side permits a separate submission for each round.
+StepPack uses the right side for each Q, K, V, output, and
+FFN projection. With𝐻=concat 𝑟𝐻𝑟 and𝑋=Norm ℓ(𝐻) the
+pre-attention RMS-normalized input,𝑊𝑄ℓ ,𝑊 𝐾ℓ ,𝑊𝑉ℓ project
+𝑋 into queries, keys, and values. Rotary position embeddings
+(RoPE) rotate the query and key at each token position. Af-
+ter attention, OutputFFNℓ applies the output projection and
+feed-forward network to the rejoined rows, including the
+layer&#x27;s normalizations and residual connections.
+Packing the rows changes how often the kernel prepares
+the same weights. Consider one output-column block𝑊ℓ,𝑗
+and a kernel that prepares it once per activation tile of 𝑢
+5</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>and Persistent State
+The grouping in Equation (4) changes at attention. At physi-
+cal layerℓ, round𝑟 has its own bank(𝐾ℓ,𝑟,𝑉ℓ,𝑟) because its
+keys and values depend on that round&#x27;s hidden states. For
+bank capacity𝑆and0≤𝑖 𝑏 &lt;𝑆, the logical write address is
+𝜌𝑏 =(𝑟 𝑏−1)𝑆+𝑖 𝑏,
+(𝑟𝑏,𝑖𝑏)=(1+⌊𝜌 𝑏/𝑆⌋, 𝜌𝑏 mod𝑆). (7)
+The layer-wide banksKℓ,Vℓ expose the round slices𝐾ℓ,𝑟,𝑉ℓ,𝑟 .
+Indexing a bank by the vector 𝜌=(𝜌 𝑏)𝑏 writes one entry
+per ready row. The addresses persist across steps, so later
+queries can revisit the same history. The runtime issues one
+indexed update for K and one for V per physical layer over
+the ready rows. The respective write kernels map each logical
+address to the FP16 layout required by HMX. Both layouts
+tile 32 token positions by 32 head dimensions, with different
+0 200 400 600 800
+Time (microseconds)
+HVX output
+HMX job
+HVX weights
+DMA polling
+DMA lifetime
+GATE/UP | Baseline
+0 </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Readout Tile
+CopyLoop can keep advancing a copied suffix after it passes
+shallow screening. If the prediction changes at a later round,
+that work is discarded. Checking an intermediate state re-
+quires a vocabulary projection. TileCheck schedules these
+checks where a readout tile has spare rows and where a
+correction can retire several dependent tokens.
+For four-round CopyLoop, the mandatory readout set is
+𝐷𝑠 =𝐺 𝑠,1∪𝐺𝑠,4, with𝑚𝑠 =|𝐷 𝑠|. TileCheck budgets rows
+using the Hexagon HMX matrix kernel&#x27;s tile height,𝑤= 32.
+R2 gives the first updated prediction after R1. We check a
+candidate when at least one more live token already depends
+on it. Counting the candidate itself gives a threshold of two
+live positions after the predicting row. Let 𝑑𝑏 count these
+positions after row𝑏 before screening. The available slots𝑢𝑠
+and eligible rows𝐸𝑠 are
+𝑢𝑠 =𝑤⌈𝑚 𝑠/𝑤⌉−𝑚 𝑠,
+𝐸𝑠 ={𝑏∈𝐺 𝑠,2 :𝑑𝑏≥2}.(9)
+Select the </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>LOON extends a llama.cpp-based runtime and its Hexagon
+backend [11]. The host maintains live candidates in position
+order. At each step it selects the readout rows, groups the
+ready states by round, and passes positions, KV indices, and
+causal bounds to a reusable execution graph. The device
+uses a combined row matrix for the projections and round-
+specific views for attention. The projection kernels use the
+backend&#x27;s asynchronous matrix path to overlap preparation
+of quantized weight blocks with HMX execution for eligible
+small matrices. The indexed KV writes produce the layouts
+consumed by subsequent attention kernels. Back on the host,
+shallow readouts screen the proposed block, selected inter-
+mediate readouts can repair a suffix, and final-round readouts
+commit tokens in order.</blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 1 lists the three evaluation phones. Xiaomi 14 runs
+Hexagon v75, while OnePlus 15 and Xiaomi 17 run Hexagon
+v81.
+7
+0
+5
+10
+15
+20
+25
+30
+35
+40
+45
+GSM8K
+Decode throughput (tokens/s)
+8.70
+1.71
+2.02
+0.39
+10.93
+19.50
+29.83
+2.73–75.84×
+Ouro-1.4B
+OnePlus 15
+7.30
+1.44
+1.71
+0.36
+9.52
+16.49
+23.09
+2.42–64.53×
+OrbitLM-1.8B
+OnePlus 15
+4.81
+1.13
+2.01
+0.50
+5.30
+10.67
+15.82
+2.99–31.55×
+Ouro-2.6B
+OnePlus 15
+7.91
+2.81
+1.36
+0.31
+6.73
+10.88
+15.85
+2.00–50.59×
+Ouro-1.4B
+Xiaomi 14
+6.53
+1.45
+1.15
+0.30
+5.91
+9.50
+13.18
+2.02–43.68×
+OrbitLM-1.8B
+Xiaomi 14
+5.94
+1.90
+1.15
+0.38
+3.43
+7.48
+8.56
+1.44–22.55×
+Ouro-2.6B
+Xiaomi 14
+9.16
+4.10
+1.95
+0.40
+12.61
+18.17
+28.00
+2.22–69.83×
+Ouro-1.4B
+Xiaomi 17
+7.56
+3.28
+1.43
+0.26
+9.70
+15.37
+22.06
+2.27–84.04×
+OrbitLM-1.8B
+Xiaomi 17
+6.34
+3.61
+1.68
+0.22
+7.66
+10.01
+14.60
+1.91–67.07×
+Ouro-2.6B
+Xiaomi 17
+0
+5
+10
+15
+20
+25
+30
+35
+40
+45
+50
+55
+60
+65
+BBH-4
+Decode throughput </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(tokens/s)
+5.27
+2.17
+2.08
+0.65
+19.93
+24.55
+39.76
+1.99–61.28×
+4.05
+1.35
+1.01
+0.26
+14.72
+19.21
+30.22
+2.05–117.51×
+3.29
+1.73
+0.86
+0.39
+8.15
+13.31
+17.06
+2.09–43.49×
+5.17
+2.57
+2.00
+0.71
+13.31
+18.76
+22.97
+1.73–32.54×
+3.07
+1.51
+1.02
+0.23
+9.72
+12.65
+16.31
+1.68–69.57×
+3.10
+1.81
+0.93
+0.32
+5.94
+11.12
+11.07
+1.86–34.17×
+13.54
+4.82
+3.59
+0.78
+23.75
+29.02
+37.69
+1.59–48.30×
+7.43
+3.44
+1.14
+0.22
+12.61
+21.60
+27.11
+2.15–124.16×
+9.41
+4.45
+1.30
+0.35
+10.05
+12.69
+13.20
+1.31–38.15×
+llama.cpp CPU llama.cpp OpenCL llama.cpp-npu MNN–Hexagon llama.cpp–Hexagon LOON-Base LOON
+Figure 6: Decode throughput across 27 device–model–workload combinations. Each range gives LOON&#x27;s speedup
+over the fastest and slowest external baselines shown in that panel. Across panels, the speedup over the fastest
+baseline ranges from1.31×to3.94×.
+Table 1: Evaluation platforms. INT8 TOPS are reported
+per SoC [24].
+Device Year SoC Memory</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>port
+llama.cpp–Hexagon.
+We build two configurations on this port.LOON-Base
+groups queries from the same round into one attention oper-
+ation, retaining the ordinary KV layout and upstream projec-
+tion kernels. The fullLOONsystem adds StepPack&#x27;s weight
+pipeline for small projections, RoundKV&#x27;s native-layout KV
+writes and reads, and TileCheck&#x27;s selective intermediate
+checks. For each configuration, we divide the full LOON
+throughput by the highest throughput among the five com-
+parison backends. LOON-Base also provides an internal ref-
+erence for measuring the incremental module gains.</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Across the 27 configurations in Figure 6, the gain over the
+fastest competing backend ranges from1.31× on Xiaomi 17
+with Ouro-2.6B and MBPP to3.94× on OnePlus 15 with Ouro-
+1.4B and BBH-4. On Ouro-1.4B GSM8K, LOON-Base reaches
+10.88 tokens/s on Xiaomi 14 and 19.50 tokens/s on OnePlus 15.
+Enabling the training-free R2 check raises throughput from
+14.13 to 15.85 tokens/s on Xiaomi 14 and from 25.55 to 29.83
+tokens/s on OnePlus 15. The fastest comparison backend
+on Xiaomi 14 is llama.cpp CPU at 7.91 tokens/s, giving a
+2.00× speedup. On OnePlus 15, the full system reaches 29.83
+tokens/s and 4.82 seconds per request, compared with 19.50
+tokens/s and 7.02 seconds for LOON-Base.</blockquote></details></li><li><strong>Contribution clarity — pages 8–9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We measure cumulative optimizations on OnePlus 15 with
+Ouro-1.4B, Q4_0 weights, and four-round greedy CopyLoop
+with a copy limit of six. The starting point is the official
+llama.cpp implementation. Enabling joint attention gives
+LOON-Base. We then add RoundKV&#x27;s native-layout KV path,
+StepPack&#x27;s projection pipeline, and finally TileCheck&#x27;s selec-
+tive R2 check.
+Grouping same-round queries raises throughput from
+10.93 to 19.50 tokens/s (Table 2). RoundKV and StepPack
+together add 31.0% over LOON-Base, and TileCheck adds
+a further 16.8%. Full LOON gains 53.0% over LOON-Base.
+8
+Table 2: Cumulative execution optimizations on One-
+Plus 15 with Ouro-1.4B. Gain is decode throughput
+relative to llama.cpp–Hexagon.
+Cumulative configuration Decode Gain Request Design
+(tok/s) (s)
+llama.cpp–Hexagon 10.931.00×11.59 –
++ Joint attention 19.501.78×7.02 LOON-Base
++ RoundKV 22.412.05×6.20 –
++ StepPack </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>25.552.34×5.49 –
++ TileCheck 29.832.73×4.82 LOON
+Against llama.cpp–Hexagon it delivers2.73× the throughput
+and cuts request latency from 11.59 to 4.82 seconds.</blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Figure 7 shows how each module affects cumulative de-
+code time and mean time per operator call on OnePlus 15.
+RoundKV reduces the combined KV-update and attention
+time from 510.8 to 368.5 ms. On the same sequence of exe-
+cution steps, StepPack reduces the combined QKV, output,
+and FFN projection time from 652.5 to 471.2 ms. Panel (b)
+LOON-Base + RoundKV + StepPack + TileCheck
+QKV projection
+KV + attention
+Output projection
+FFN projections
+Vocab. readout
+T otal decode
+168.2 162.9 123.5 116.2
+510.8 368.5 368.8 348.2
+65.6 63.6 50.3 47.1
+442.0 426.0 297.4 280.4
+69.9 69.6 69.6 66.0
+1,800.9 1,635.5 1,447.3 1,387.4
+(a)  Cumulative time (ms)
+Q/K/V fused
+K write
+V write
+Attention
+Output projection
+FFN gate/up fused
+FFN down
+212.4 205.7 155.9 156.1
+10.4 42.0 42.2 42.1
+6.2 53.8 53.6 53.8
+216.0 127.0 127.1 126.8
+82.9 80.3 63.5 63.4
+368.7 355.0 246.9 247.9
+189.4 182.9 128.7 128.9
+(b)  Mean operator </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>time (µs/call)
+−10 0 20 40
+Time saved vs. LOON-Base (%)
+Figure 7: Decode performance of Ouro-1.4B on One-
+Plus 15. Columns add one module at a time. (a) Cumu-
+lative time by operator group and for the full decode.
+(b) Mean device time per operator call. Both panels
+color each row by time saved relative to LOON-Base.
+Table 3: Task accuracy on Xiaomi 17 with greedy Copy-
+Loop. Parentheses give the difference from llama.cpp–
+Hexagon in percentage points. Brackets give its 95%
+confidence interval.
+Task llama.cpp–Hexagon LOON-Base LOON
+Ouro-1.4B
+GSM8K 75.00% 75.00% (0.00) 75.39% (+0.39)
+[−1.2,1.2] [−2.0,2.7]
+BBH-4 79.30% 79.69% (+0.39) 78.91% (−0.39)
+[0.0,1.2] [−1.2,0.0]
+MBPP 63.28% 60.94% (−2.34) 62.50% (−0.78)
+[−5.5,0.0] [−3.9,1.6]
+OrbitLM-1.8B
+GSM8K 72.66% 72.27% (−0.39) 73.44% (+0.78)
+[−2.3,1.6] [−0.8,2.3]
+BBH-4 63.28% 63.67% (+0.39) 62.89% (−0.39)
+[−1.2,2.0] [−2.0,1.2]
+MBPP 47.66% </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>46.88% (−0.78) 49.22% (+1.56)
+[−2.3,0.0] [0.0,3.9]
+Ouro-2.6B
+GSM8K 80.86% 81.64% (+0.78) 81.25% (+0.39)
+[0.0,2.0] [−1.2,2.3]
+BBH-4 82.81% 83.59% (+0.78) 82.42% (−0.39)
+[0.0,2.0] [−2.0,0.8]
+MBPP 73.44% 72.66% (−0.78) 73.44% (0.00)
+[−3.9,1.6] [−2.3,2.3]
+shows where these savings arise. RoundKV writes K and
+V directly in the HMX tile layout, so subsequent attention
+calls can read each history tile without repacking it. Over
+the same decode steps, KV writes cost an additional 62.9 ms,
+while the 2,304 attention calls save 205.2 ms in total (216.0 to
+127.0𝜇s per call), for a net saving of 142.3 ms. StepPack re-
+duces the fused FFN gate/up projection from 355.0 to 246.9𝜇s
+per call. TileCheck saves a further 1.93 ms per committed to-
+ken, bringing instrumented decode time from 58.09 ms with
+LOON-Base to 44.76 ms with full LOON.</blockquote></details></li><li><strong>Contribution clarity — pages 9–10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 3 measures the effect of LOON on task outcomes with
+CopyLoop held fixed. We score the final answer on GSM8K
+and BBH-4 and run the generated program against the MBPP
+tests. On Xiaomi 17, accuracy differences between full LOON
+and llama.cpp–Hexagon range from−0.78percentage points
+for Ouro-1.4B on MBPP to+1.56points for OrbitLM-1.8B
+on MBPP. All nine 95% confidence intervals include zero, so
+we find no statistically significant decrease in task accuracy
+with LOON in any of these comparisons. NPU batch shape
+can affect greedy decoding when two token scores are nearly
+tied. In one such OrbitLM case, replaying both runs one row
+9
+36912151821
+Mean request latency (s/request)
+0%
+10%
+20%
+30%
+40%
+50%
+60%
+70%
+80%
+90%GSM8K accuracy
+Qwen2.5-1.5B
+Qwen2.5-3B
+Qwen3-1.7B
+Llama-3.2-1B
+Llama-3.2-3B
+Ouro-1.4B Ouro-1.4B
++ LOON
+Ouro-2.6B
+Ouro-2.6B
++ LOON
+OrbitLM-1.8B OrbitLM-1.8B+ LOON
+Better
+Figure 8: </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We toggle TileCheck on Xiaomi 17 with StepPack and
+RoundKV enabled for 32 requests per benchmark. Of 716
+revisions, 591 receive a final-round prediction from the same
+parent and 491 match it (83.1%). Despite similar hit rates,
+TileCheck saves 15.0% of decode steps per token on BBH
+and 3.6% on MBPP (Table 4).</blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Algorithms
+Figure 9 shows the effect of applying the same execution
+optimizations to serial decoding, WaveFront, and CopyLoop
+on Xiaomi 14. Decode throughput improves by1.17–1.32×,
+and request speed by1.15–1.28×. WaveFront and CopyLoop
+Table 4: TileCheck on Ouro-1.4B, Xiaomi 17. Steps and
+token-rounds saved are per decoded token, relative to
+TileCheck off.
+Work saved
+Task Hit rate Steps Token-rounds
+GSM8K 83.1% 10.0% 11.0%
+BBH 84.2% 15.0% 13.4%
+MBPP 80.9% 3.6% 4.3%
+Pooled 83.1% 8.5% 9.2%
+expose different batches of ready token–round states, while
+both benefit from organizing shared-weight computation
+and recurrent state access separately. In principle, LOON can
+support other pipelined self-speculative decoding schedules
+for looped models: StepPack and RoundKV require the sched-
+uler to expose each ready token&#x27;s position, round, and visible
+history. TileCheck additionally requires a </blockquote></details></li><li><strong>Contribution clarity — pages 10–11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>line with StepPack and RoundKV enabled together. All four
+configurations use the same 32-row HMX projection width
+10
+1 2 4
+0
+4
+8
+Decode (tok/s)
+1 2 4
+0
+15
+30
+First token (s)
+1 2 4
+0
+15
+30
+Request (s)
+Input length (thousands of tokens)
+LOON-Base LOON
+Figure 10: Greedy decoding with Ouro-1.4B on Xi-
+aomi 14 at four input lengths.
+with TileCheck disabled. For sampling, we first check the
+verifier&#x27;s next-token distributions against serial four-round
+decoding on identical prefixes.
+Table 5: Effect of StepPack and RoundKV under two
+token-selection policies. Gains compare the two con-
+figurations within each policy.
+Decode throughput (tok/s)
+Policy Base Both Gain
+Greedy 15.62 19.461.25×
+Sampling 14.39 17.621.23×
+Table 5 shows that both policies benefit from the two mod-
+ules: decode throughput rises by 24.5% with greedy selection
+and 22.5% with sampling. Mean request latency falls by about
+15% </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Figure 9 evaluates CopyLoop at different target depths on
+OnePlus 15. Each pair uses the same recurrent depth for
+LOON-Base and LOON. Across two, four, and eight rounds,
+LOON improves decode throughput by1.27–1.33× and re-
+quest speed by1.21–1.28×.</blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>On Xiaomi 14, natural greedy decoding gains1.09×,1.21×,
+1.53×, and1.98× at input lengths of 446, 992, 2,016, and 4,064
+tokens, respectively. At 4,064 tokens, throughput rises from
+3.47 to 6.89 tokens/s and request latency falls from 39.58 to
+30.42 seconds. LOON-Base and LOON produce identical out-
+puts at every tested length. Figure 10 gives the corresponding
+TTFT, decode, and request measurements. Across the tested
+lengths, LOON delivers larger decode speedups at longer
+contexts.</blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Figure 11 varies batch size and the number of active rounds.
+With eight ready rows and a 2,048-token history, spreading
+the rows across four rounds instead of one leaves projec-
+tion time near 40.8 ms in the baseline but raises attention
+time from 34.9 to 133.0 ms. Rows in different rounds share
+projection weights but attend to distinct histories.
+With StepPack and RoundKV enabled, projection time
+remains near 31.5 ms, while attention takes 13.6 ms for one
+active round and 35.9 ms for four. The resulting invocation
+speedup grows from1.43×to2.17×at the same batch size.</blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Figure 12 tracks throughput, temperature, and estimated
+energy over ten minutes of decoding. LOON sustains 14.72
+tokens/s on Xiaomi 14 and 27.21 on OnePlus 15, up from
+11.11 and 20.32 with LOON-Base. Energy per request falls
+from 58.19 to 54.80 J and from 56.08 to 53.60 J, respectively.</blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We presented LOON, an inference system that accelerates
+cross-round self-speculative decoding for looped language
+models on mobile NPUs. Its training-free design batches
+projections by step, groups attention by round, and checks
+selected candidates early. Across 27 configurations spanning
+three phones, three models, and three benchmarks, LOON
+achieves1.31×–3.94× the decode throughput of the fastest
+competing baseline under the same speculative strategy. We
+observe no statistically significant loss in task accuracy, and
+estimated whole-phone energy per request falls by 4.4%–5.8%
+relative to LOON-Base in sustained decoding.</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +663,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

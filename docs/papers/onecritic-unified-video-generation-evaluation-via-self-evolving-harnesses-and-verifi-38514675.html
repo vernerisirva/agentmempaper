@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Assessment inconclusive</p>
           <h1>OneCritic: Unified Video Generation Evaluation via Self-Evolving Harnesses and Verifiable RL</h1>
           <p class="hero-copy">Hongyi Fu, Bin Wen, Kai Cheng, Haonan Fan, Changyi Liu, Zeyu Wang, Xuanyu Zheng</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,414 @@
             <p>Building a unified critic for omni-modal video generation (multi-shot clips synthesized from text, reference images, reference videos, and audio) faces a dual non-stationarity: evolving diffusion generators shift defect modes, while downstream applications change evaluation rules. Prompt-driven workflows stay bounde...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Assessment inconclusive</h2>
+      <p>OneCritic offers a substantive, practically deployed architectural contribution addressing key failure modes of MLLMs in generative video evaluation. The study exhibits methodological rigor through strict single-variable controls, double-blind annotation protocols, variance gating, and comprehensive ablations.</p>
+      <p>The authors explicitly discuss key failure boundaries including severe physical occlusions, heavy motion blur, multi-speaker audio overlaps in profile views, tool domain shifts, and the ceiling imposed by human annotator label noise and RSI selection optimism.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-28T07:00:58.845662+00:00.</p>
+        <p>Coverage: 111244 of 111244 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We present
+OneCritic, a unified evaluation harness that covers visual and audio dimensions and adapts to new criteria
+and deployment rules by editing assets (figure 1).OneCriticdecomposes evaluation into four core orthogonal
+stages plus an optional video-level scoring stage (figure 2). Agentic context extraction and routing parse
+an observable checklist from the prompt and unprimed audio/video captions from the clip, forwarding only
+pertinent context to each partition. Each partition runs global spatio-temporal recall under a concise rubric
+to localize suspect intervals, coarse boxes, and objective observations, followed by tool-augmented verification
+using crops, instruments, and deployment-specific rubrics. Cross-partition collection then merges confirmed
+records into per-criterion verdicts and optional clip ratings, keeping every conclusion traceable to spans, boxes,
+and reasons.
+Our </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>•Orthogonally Factorized Evaluation Harness (section 4):We presentOneCritic, decoupling objective
+perception from policy adjudication, global temporal screening from tool-grounded spatial verification, and
+context extraction by partition. Without training,OneCriticlifts all 21 criteria, cutting the 11-criterion
+visual F1 gap betweenGemini-4-Argon and Qwen-3.8-Flash from 5.2 to 2.3 points (while liftingQwen-
+3.8-Omni-Flash by +9.3 andGemini-4-Argon by +10.2 points across 10 audio criteria) and supporting
+automated evaluation alongside PT/CT/QT filtering via rubric swaps.
+•Dual-Sandbox Controlled RSI and Adaptive Granularity Routing (section 5):We introduce four-layer
+asset decoupling, adaptive partition merging and splitting, first-failing-step trajectory attribution, and
+Student-Rollout / Teacher-Verifier sandbox isolation under variance gating. With backbone weights frozen,
+controlled </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>RSI lifts Action Adherence F1 from .789 to .935 on the 200-clip Action Adherence development
+split while rejecting noisy edits below statistical thresholds.
+•Model–Harness Co-Evolution via Verifiable RL (section 6):We combine 150K mid-training harness trajec-
+tories, judge-matched spatio-temporal RLVR (β &gt;1), and frozen-anchor Agentic RL (β = 1) under one
+unified evidence-set reward. At the RLVR stage,Keye-Omni improves over its mid-training baseline by
++5.8 points on seven visual criteria (.823→ .881) and +8.0 points on four audio criteria (.695→ .775;
+overall .777 → .842, +6.6 points), enabling post-RL RSI to streamline pipelines and cut average token
+usage by 34% without sacrificing F1.</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Evaluation scope and 21-point benchmark.Production video-generation evaluation spans hundreds of fine-
+grained criteria. In this paper, we focus our algorithms and experiments on 21 core criteria across six categories:
+visual quality, motion quality, instruction adherence, and consistency for video (11 criteria), together with audio
+instruction adherence and audio-visual synchronization for audio (10 criteria; tables 3 and 6). Each criterion
+is evaluated on a frozen benchmark of 200 curated evaluation clips (18.5%–40% positives). Every per-criterion
+F1 reported in this paper reflects relative performance on curated evaluation distributions instead of an
+absolute difficulty order. Complexity shifts substantially with script rarity (such as minority-language text),
+clip duration and motion density (60s+ multi-move camera trajectories), multi-asset reference conditioning
+(where three-view </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>image packs make Reference-Image Consistency harder than Reference-Video Consistency),
+and whether a criterion carries explicit prompt or reference anchors (section C).
+Contamination-controlled curation and double-blind evidence labeling.Each benchmark is constructed in
+two batches: a first batch sampled uniformly from diverse synthetic generation prompts and reviewed once,
+and a second batch sampled after automated coarse screening to deliberately over-represent hard negatives
+(clips flagged as suspicious by screening yet judged clean by humans). Disputed clips are removed prior to
+sampling, and sampling runs strictly without viewing any model output. Reviewers annotate independently
+in two blind passes; disagreements route to a second independent review rather than senior adjudication,
+with the reviewed resolution serving as the evaluation ground truth while both raw pass labels are </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>preserved.
+Alongside video-level labels, visual criteria record temporal spans and key-frame bounding boxes for localization
+evaluation. Reviewer corrections to evidence items (corrected verdicts, spans, or rejection reasons) are retained
+as high-value hard negatives for trajectory diagnosis (section 5) and Agentic RL (section 6.3).
+Task formulation and grounded evidence representation.An evaluation request is formalized as a triple
+x = (V, P, R): a generated video clip V with its soundtrack, the generation instructionP, and optional
+reference assets R (images, videos, or audio). Across all dimensions,OneCriticemits one unified output
+format, a set of structured evidence records
+e=
+(︁
+ℓ,[t s, te],{b f }f∈K , o, r, s
+)︁
+,(1)
+where ℓ is a leaf label,[ts, te]is a temporal interval (∅ for clip-global defects),{bf }f∈K are bounding boxes
+over sampled key framesK (∅ for audio-only or global </blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>defects),o is a policy-neutral objective observation,r is
+a rubric-grounded reason, ands∈ {0, 1, 2, 3, 4} is severity. Onlyr and s depend on the deployment standard;
+o remains policy-independent. Criterion-level verdicts follow directly from the confirmed evidence records: a
+clip violates a criterion iff at least one confirmed record hass≥ 1, with severity taken as the maximum over
+confirmed items, ensuring frame-level traceability.
+Metrics and( θ, H)single-variable protocol.Each criterion is evaluated by three-run mean video-level
+precision, recall, and F1 (run-to-run spread within±.02), complemented by evidence-level temporal IoU
+6
+OneCritic
+(t-IoU) and spatial IoU (s-IoU). BecauseOneCriticco-evolves backbone weightsθ and harness assetsH,
+our experiments separate per-backbone convergence comparisons from strict single-variable controls. First,
+section 4.5 compares training-free </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>backbones under a shared rubric-tuned few-shotdirect baseline against
+per-backbone RSI-convergedOneCriticconfigurations (table 3), and toggles individual modules inside
+the fixed Instruction Adherence partition( θQwen, HIF)(table 4). Next, section 5.3 freezes θfrozen while
+evolving H0 →H RSI. Finally, section 6 measures RL weight gains under locked deployed harnessH ∗ ≡H midRSI
+(section 6.2) before running a controlled post-RL simplification study (section 6.4).</blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Training-free cross-backbone lift and gap compression across 21 criteria.Before any model-weight training,
+table 3 reports training-free evaluation across all 21 criteria (11 visual and 10 audio), comparing single-call
+direct prompting againstOneCriticon two backbone tiers: the mid-tier Qwen family (Qwen-3.8-Flash for
+visual criteria andQwen-3.8-Omni-Flash for audio criteria) and frontierGemini-4-Argon (uniform 24fps
+video mode). Under direct, both backbones share the exact same single-call prompt, refined against the
+official rubrics and augmented with multimodal few-shot demonstrations; under +OneCritic, each backbone
+evolves via controlled RSI (section 5) to convergence. Even against this tuned baseline,OneCriticlifts
+every single criterion. Across all 11 visual criteria, it raisesQwen-3.8-Flash by +9.3 points (.709→ .803) and
+Gemini-4-Argon by +6.5 points (.761→ .826), compressing </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the visual gap from 5.2 to 2.3 points (and from
+4.1 to 1.1 points on the seven core visual criteria). Across all 10 audio criteria, it liftsQwen-3.8-Omni-Flash
+by +9.3 points (.747→ .840, from .663 on Lip-Sync Synchronization to .910 on Active-Speaker Alignment) and
+Gemini-4-Argon by +10.2 points (.707→ .809). Zero-shot MLLMs fail on omni evaluation mainly because
+single-call prompting entangles search, tools, and policy inside one overloaded context.
+Controlled Instruction Adherence ablations.Following the single-variable( θ, H)protocol (section 3), table 4
+isolates context extraction, routing, and sequential recall–verification on the four Instruction Adherence
+criteria inside fixedQwen-3.8-Flash:
+• Agentic context extraction and routing (table 4a).Letting the visual captioner see the prompt P induces
+priming bias and drops F1 from .848 to .801 (−4.7); skipping structured checklist </blockquote></details></li><li><strong>Contribution clarity — pages 10–11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>decomposition drops
+F1 to .808 (−4.0). Merging the four prompt/reference-anchored Instruction Adherence criteria stays
+10
+OneCritic
+Table 3 Training-free cross-backbone evaluation across all 21 criteria inside ONECRITIC(section 4.5).Video-level
+violation-detection F1 (higher is better) across all 11 visual and 10 audio criteria. For the Qwen column, we evaluate
+Qwen-3.8-Flash on the 11 visual criteria andQwen-3.8-Omni-Flash on the 10 audio criteria; the Gemini column uses
+uniform 24fps video-mode Gemini-4-Argon. In the direct baseline, both backbones share the exact same prompt,
+finely tuned against official evaluation rubrics and augmented with multimodal few-shot demonstrations. In both
++OneCriticcolumns, each backbone is evolved via controlled RSI to convergence. Across all 11 visual criteria,
+OneCriticlifts F1 by +9.3 points onQwen-3.8-Flash (.709 → .803) and +6.5 points </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>onGemini-4-Argon (.761 →
+.826), compressing the visual cross-backbone gap from 5.2 to 2.3 points; across all 10 audio criteria, it lifts F1 by +9.3
+onQwen-3.8-Omni-Flash(.747→.840) and +10.2 onGemini-4-Argon(.707→.809).
+Modality Evaluation Dimension Criterion
+ Qwen-3.8-Flash/Omni-Flash
+ Gemini-4-Argon
+direct +OneCritic∆direct +OneCritic∆
+Video (11)
+Instruction Adherence
+Action Adherence .800 .923 +12.3 .848.937+8.9
+Multi-Shot Adherence .764 .885 +12.1 .808.891+8.3
+Camera-Motion Adherence .755 .862 +10.7 .802.867+6.5
+Subject Adherence .731.782+5.1 .729 .774 +4.5
+Consistency
+Cross-Shot Consistency .648 .771 +12.3 .716.803+8.7
+Reference-Video Consistency .665 .761 +9.6 .715.789+7.4
+Reference-Image Consistency .671 .741 +7.0 .724.779+5.5
+Motion Quality
+Motion Stability .675.823+14.8 .753 .821 +6.8
+Physical Plausibility .555 .641 +8.6 .655.736+8.1
+Anatomical Integrity .718 .795 +7.7 </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>.778.819+4.1
+Visual Quality Text Legibility .822 .847 +2.5 .844.868+2.4
+Video Mean (all 11) .709 .803 +9.3 .761 .826 +6.5
+Audio (10)
+Audio Instruction Adherence
+Dialogue Adherence .858 .889 +3.1 .872.900+2.8
+Music Adherence .780.879+9.9 .702 .804 +10.2
+SFX Adherence .754.816+6.2 .674 .739 +6.5
+Audio-Visual Adherence .776.851+7.5 .699 .775 +7.6
+Voice Attribute Accuracy .680.775+9.5 .636 .760 +12.4
+Language &amp; Dialect Accuracy .843 .869 +2.6 .878.907+2.9
+Speaker Attribution .815 .882 +6.7 .833.902+6.9
+Multi-Shot Audio Continuity .730.870+14.0 .666 .829 +16.3
+Audio-Visual Synchronization Active-Speaker Alignment .742.910+16.8 .642 .813 +17.1Lip-Sync Synchronization .495.663+16.8 .468 .659 +19.1
+Audio Mean (all 10) .747 .840 +9.3 .707 .809 +10.2
+Overall Mean (all 21) .727 .821 +9.3 .735 .818 +8.2
+within 1.5 points of four isolated per-criterion runs anchored to table 3 (.848 vs. .863) while </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>cutting
+calls per clip from 14.8 to 4.2.
+• Sequential recall, verification, and tools (table 4b).Stepping up from a four-criterion joint single call
+(.638 F1, .34 t-IoU, .18 s-IoU) to two-step uncropped verification at low fps (.754,+11.6), adding RoI
+crops and specialist tools (.786,+3.2; s-IoU .21 →. 42), and enabling per-criterion recall frame rates
+(.848,+6 .2) confirms that each orthogonal stage resolves a distinct localization or perceptual bottleneck.
+Error attribution on 50 Action Adherence cases.Figure 5 visualizes first-failing-step attribution over 50
+difficult Action Adherence errors made by single-call direct prompting onQwen-3.8-Flash, serving as a
+failure-mode diagnostic alongside the full 200-clip net F1 gain in table 3. Under direct prompting, 37 of the 50
+errors (74%) stem from perceptual failure (25 never proposed, 12 wrong region). Evaluating the same 50 clips
+inside </blockquote></details></li><li><strong>Contribution clarity — pages 11–12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>frozenOneCriticeliminates 32 errors overall (50→ 18, −64%) and cuts perceptual failures from 37
+down to 6 (4 missed, 2 wrong region). Because 12 of the 18 remaining errors concentrate on adjudication and
+rubric boundaries rather than missed pixels, the residual bottleneck becomes cleanly attributable to editable
+harness assets (section 5).
+11
+OneCritic
+Table 4 Controlled Instruction Adherence ablations on ONECRITIC(section 4.5).Fixed backbone ( Qwen-3.8-Flash) over
+the four Instruction Adherence criteria (200 clips/criterion).∗Baseline merges all four prompt/reference-anchored
+criteria into one partition (1× video encoding, matching figure 6b); isolated per-criterion runs anchor to the four-
+criterion Qwen-3.8-Flash +OneCriticmean (.863) in table 3. Note thatJoint single call in (b) scores all four criteria
+in one overloaded prompt while jointly predicting spans, boxes, and verdicts, </blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>making it strictly harder than the tuned
+single-criterion video-level direct baseline in table 3 (.763 mean). All F1, P, and R entries are macro-averaged across
+the four criteria (so mean F1 is not the harmonic mean of rounded mean P and R). Bold indicates column-best values;
+green shading marks the deployed merged configuration.
+Configuration F1↑P / R t-IoU↑s-IoU↑Calls / clip↓
+Full ONECRITIC(4-criteria merged partition) ∗ .848 .88 / .83 .61 .45 4.2
+(a) Agentic Context Extraction &amp; Routing (section 4.1)
+−unprimed caption (caption sees promptP) .801 .77 / .84 .57 .42 4.2
+−structured checklist (raw promptP) .808 .83 / .79 .56 .40 4.2
+vs. 4 isolated per-criterion runs (no merge).863.90 / .84.63 .4614.8
+(b) Two-Step Recall, Verify &amp; Tools (section 4.2–section 4.3, step-by-step)
+Joint single call (all 4 criteria, span + box + verdict) .638 .65 / .62 .34 .181.0
++two-step verify (raw frames, </blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>low-fps) .754 .78 / .73 .52 .21 3.8
++RoI crop &amp; tools (TransNetV2/ resample) .786 .82 / .76 .55 .42 4.2
++per-criterion fps (vs. uniform low-fps) .848 .88 / .83 .61 .45 4.2
+(a) Absolute Error Reduction Action·50 errors
+Perceptual miss Wrong region Adjudication / rubric
+0
+10
+20
+30
+40
+50
+Error Count (out of 50)
+25
+12
+13
+50 errors
+Direct Prompt
+(1 call)
+12 2 region
+4 miss
+18 errors (−64%)
++ OneCritic
+(frozen backbone)
+32 errors resolved
+(perceptual: 37→6)
+(b) F ailure Attribution F rozen</blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>First-failing-step diagnosis and falsifiable hypotheses.Each RSI round begins with trajectory-level attribu-
+tion over commit-bound runs, tracing every wrong verdict to the earliest failing component. Recurring false
+positives on exemption boundaries implicate fast-envrubric phrasing. Correctly localized spans with blurry
+crops or missing readings implicate slow-env tools, skill manuals, or local resampling. Unproposed defects
+implicate policy routing, partition overload, or recall coverage (evidence collection simply gathers verified
+records and needs no attribution). Before editing any asset,evolve logs a falsifiable five-part hypothesis
+(dominant loss locus, target asset class, causal mechanism, expected metric gain, and call/latency trade-off)
+and filters out previously falsified ideas via the Taboo List.
+Dual-sandbox isolation and cache-free A/B gating.To prevent benchmark </blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>overfitting and rubric hacking,
+we decouple evolution into two isolated sandboxes (figure 7a–b). TheStudent-Rolloutsandbox (Sandbox A)
+operates exclusively on the training split to diagnose trajectories and propose single-axis Git commits. Only
+high-confidence candidates are submitted to theTeacher-Verifiersandbox (Sandbox B), which holds the frozen
+evaluation split in isolation, disables upstream cache reuse so end-to-end gains cannot be inflated, and runs
+paired A/B evaluation under variance gating. Accepted candidates become the next parent commit, rejected
+ones enter the Taboo List, and onboarding any new criterion follows the exact same loop.</blockquote></details></li><li><strong>Contribution clarity — page 15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Add / Prune
+editpolicy
+editenv
+(b) RSI T opology §5.3
+/compressRSI Merge 1×encode
+⚓P, R 1×§4.1 Caption &amp; Checklist
+Action Subject Camera Shot
+4.2vs. 14.8 calls/clip·.848vs. .863 F1
+/expandRSI Split QT High Recall
+Motion Stability
+♂running /cube
+NoP /Ranchor
+Unanchored frame
+♂running1. Living
+Subjects
+limbs, torso, face
+/cube2. Scene
+Objects
+rigid / deformable
+⛰3. Background
+static geometry
+Figure 6 Four-layer RSI infrastructure and structural routing outcomes (sections 5.1 and 5.3).(a) Role separation across
+policy, fast/slow env, infra, and evolve, with skill→policy hardening. (b) Dynamic topology outcomes: merging
+anchor-aligned criteria for1×encoding vs. splitting unanchored Motion Stability under strict QT budgets.
+Iterative progression and noise-aware rejection.Figure 7c reports controlled RSI under( θfrozen, H0 →H RSI)
+on 200 Action Adherence development clips (107 positive, </blockquote></details></li><li><strong>Contribution clarity — page 15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>higher prevalence than the 18.5%–40% frozen
+evaluation benchmarks). Across accepted rounds, three-run mean video F1 rises from .789 to .935 (c5: .909,
+d10: .927, d12: .935). In a subsequent five-sublabel macro-F1 run requiring&gt; .04gain, a 95% confidence
+interval strictly above zero, and no precision/recall drop, the top candidate improved from .603 to .632;
+because its+ .029gain had a 95% interval of[−.029, +.093], Sandbox B rejected the edit and retained the
+parent configuration. Generalization of repeated development rounds to fresh held-out clips remains an open
+check (section 7).</blockquote></details></li><li><strong>Contribution clarity — pages 15–16</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Task formulation and strict human annotations.We formulate single-turn RLVR [ 10, 38] as structured set
+prediction and spatio-temporal grounding over the leaf-label taxonomyL (figure 9). Givenx = (V, P, R), policy
+πθ( ˆE |x)outputs pre-adjudication items ˆE = {ˆui}Ni=1, where eachu = (ℓ, I, b, o)retains the policy-independent
+fields of equation (1) (b = ∅ for audio-only or clip-global defects). Ground truthE ∗ = {u∗j }Mj=1 comes from
+15
+OneCritic
+(a) Student-Rollout Sandbox A·T rain
+Keyframet k=2.6s
+♂searchFirst-Fail Attribution
+FP boundary→rubric
+Blurry crop→tools / fps
+Missed defect→recall
+/code-branchSingle-Axis Git Diff a1b2→d4e5
+- flag any distorted background signage
++ exempt distant architectural signage
+🔒Isolation
+Barrier
+(b) Teacher-Verifier Sandbox B
+♂playEnd-to-End A/B
+F rozen held-out split
+0×cache reuse
+/check-circleVariance Gate
+3-run mean&gt;spread
+95% CI&gt;0
+/fileMetric </blockquote></details></li><li><strong>Contribution clarity — page 16</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Report
+Aggregated metrics
+(no raw held-out clips)
+/hist⌢ryCommit Ledger
+Accept→new parent
+Reject→T aboo List
+candidate commit
+metrics &amp; summary
+(c) Action Adherence RSI Progression (200 Clips, 3 Runs) W eights frozen·Assets only
+.75
+.80
+.85
+.90
+.95
+Video F1
+init c5 d10 d12
+.789
+.909 .927 .935 (+14.6pp)
++recall / checklist
++tools / fps +rubric diff
+Single run (3 runs / cfg)
+3-run mean F1
+Noise-Aware Rejection (§5.3)
+5-sublabel macro F1:.603→.632
+95% CI[−.029,+.093](crosses 0)
+→Rejected (retained parent)
+Figure 7 Dual-sandbox evolution and criterion progression (sections 5.2 and 5.3).(a–b) Sandbox A proposes single-axis
+commits from training trajectories; Sandbox B runs cache-free A/B gating on frozen clips. (c) On 200 Action Adherence
+clips, frozen-weight RSI lifts three-run mean F1 from .789 to .935 (+14.6pp).
+unified strict human annotations (two-annotator blind labeling plus </blockquote></details></li><li><strong>Contribution clarity — page 16</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>independent adjudication,∼3K positive
+clips per target dimension plus verified clean negatives).
+Semantic judge matching and unified grounding reward.To avoid penalizing valid defect paraphrases, a
+frozen VLM judgeJψ(ˆui, u∗j ) ∈ {0, 1} (Qwen-3.8-27B) gates leaf-matched candidate pairsA = {(i, j) :ˆℓi =
+ℓ∗j , Jψ(ˆui, u∗j ) = 1}, verifying that both items refer to the same subject, region, and physical defect. Each
+eligible pair receives a pair quality scoresij = w1 + w2 t-IoU( ˆIi, I∗j ) +w3 s-IoU(ˆbi, b∗j ) ∈ [0, 1]( w1+w2+w3=1;
+w3=0on audio), and maximum-weight one-to-one matching yields total matched qualityS = ∑︁(i,j)∈M∗ sij.
+Combining format gatingIfmt( ˆE)(with invalid-format penalty wfmt &gt; 0), clean-clip rewardw0 with per-item
+false-positive penalty wfp &gt; 0, and recall-weighted softFβ (substituting Psoft=S/N and Rsoft=S/M into Fβ,
+remaining zero-safe atN=0) defines our unified </blockquote></details></li><li><strong>Contribution clarity — page 16</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>reward:
+RRL VR( ˆE,E ∗;β) =I fmt( ˆE)·
+[︃
+I[M= 0] max
+(︁
+0, w0 −w fpN
+)︁
++I[M &gt;0] (1 +β2)Sβ2M+N ]︃ − (︁1−I fmt( ˆE))︁ wfmt.(2)
+During single-turn RLVR, settingβ &gt;1prioritizes perceptual recall and spatio-temporal grounding under
+strict human standards while leaving deployment leniency adjustable through the verification rubric.
+Representative RL evaluation across visual and audio criteria.Holding the deployed harness H ∗ ≡H midRSI fixed
+(section 3), table 6 reports measured leaderboard F1 across all 11 RL-trained criteria, comparingKeye-Omni
+(Mid) against Keye-Omni (RL). Relative to mid-training, RLVR lifts the seven visual criteria by +5.8 points
+(.823 → .881) and the four audio criteria by +8.0 points (.695→ .775), raising the 11-criterion overall mean
+from .777 to .842 (+6.6 points). The largest gains appear on fine-grained entity, reference-matching, and
+acoustic-synchronization </blockquote></details></li><li><strong>Contribution clarity — pages 16–17</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>criteria: Subject Adherence (+14.8), Lip-Sync Synchronization (+12.9), Reference-
+Image Consistency (+11.2), and Voice Attribute Accuracy (+9.4). On the same seven frozen visual benchmarks
+as table 3,Keye-Omni (RL) (.881) surpasses Gemini-4-Argon +OneCritic(.848) by +3.3 points (and
+Qwen-3.8-Flash +OneCriticat .838 by +4.3 points); only Camera-Motion Adherence dips slightly (−2.0,
+16
+OneCritic
+(a) Pretrain &amp; Mid §6.1
+Audio-Visual Pretraining
+Caption Retrieval Video QA
+General multimodal foundation
+Mid-Train (150K Traces) 🔥
+Online traces:e= (ℓ,I,b,o,r,s)
+Keye-Omni (Mid) initialized
+(b) Dual Post-T raining §6.2–§6.3
+Strict
+Human
+Annotations
+2 blind
++ 1 adj.
+∼3K pos/dim
+Single-Turn RLVR 🔥
+Frozen JudgeJψ→M ∗
+Fβ + t/s-IoU (Eq. 2)
+RL Ckpt: .842
+mid ckpt RLVR ckpt
+Production
+Hard Negs.
+Repaired GT
+(ℓ∗,I ∗,b ∗,r ∗)
+Agentic RL 🔥
+Anchor-State GRPO
+Masked (msum=0)
+Unified Eq. 2 (β=1)
+Auto Eval &amp; </blockquote></details></li><li><strong>Contribution clarity — pages 18–19</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>warp)
+⇒Correct Clean Verdictwithout hurting recall
+Figure 10 Semantic matching and hard-negative calibration (sections 6.2 and 6.3).(a) Frozen judge Jψ prevents false
+zero rewards on paraphrases. (b) Hard negatives teach exemption boundaries (benign bokeh vs. true text distortion).
+18
+OneCritic
+Table 6 Representative RL evaluation across visual and audio criteria (sections 3 and 6.2).Video-level violation-detection
+F1 inside the locked deployed harnessH ∗, comparing the mid-training checkpointKeye-Omni (Mid) against the
+post-trained Keye-Omni (RL) checkpoint across all 11 RL-trained criteria (7 visual and 4 audio, marked⋆; criteria not
+trained in this RL round are omitted).
+Modality Evaluation Dimension CriterionKeye-Omni (Mid) Keye-Omni (RL)∆
+Video (7)
+Instruction Adherence
+Action Adherence⋆ .918.948+3.0
+Multi-Shot Adherence⋆ .877.918+4.1
+Camera-Motion Adherence⋆ .894.874−2.0
+Subject </blockquote></details></li><li><strong>Contribution clarity — page 20</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>trajectories and reviewer-repaired hard negatives (section 3), exposing shifted bottlenecks that drive
+both the next RSI cycle and subsequent RL curation.
+Post-RL harness simplification: leaner pipelines and lower token cost.Across alternating production cycles
+of harness RSI and verifiable RL, we observe an asymmetric complexity shift (table 7, figure 12a). On the
+200-clip Motion Stability benchmark, the Mid-stage evolved harness (H midRSI) averages 40k input and 10k
+output tokens per clip (50k total, versus 8k/2k fordirect), while collapsingKeye-Omni (Mid)to direct drops
+F1 from .772 to .708. AfterKeye-Omni (RL)internalizes perceptual and decision boundaries (.842 F1 under
+H midRSI), single-calldirect improves by +3.5 points over Mid (.708→ .743) yet still trails the harness by nearly
+10 points. Re-running controlled RSI with explicit lean-pipeline prompting (HRLRSI) cuts average </blockquote></details></li><li><strong>Contribution clarity — page 21</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>and Keye-Omni (RL) with the Mid-stage evolved harness (H midRSI),
+single-call direct, and a lean-prompted post-RL RSI harness (H RLRSI) that cuts average token usage by 34% (40k/10k→
+26.4k/6.6k input/output tokens). Bold marks column-best values; green shading highlights the post-RL lean harness.
+Entries marked ∗ anchor to table 6 (H∗).
+Backbone Harness Token Usage (In / Out) Calls / Clip↓F1↑
+(a) Pre-RL baseline (Keye-Omni Mid)
+Keye-Omni (Mid)H midRSI (Cycle 1) 40k / 10k 8.4 .772 ∗
+Keye-Omni (Mid) direct8k / 2k 1.0.708
+(b) Post-RL internalized (Keye-Omni RL)
+Keye-Omni (RL)H midRSI (unchanged) 40k / 10k 8.4.842 ∗
+Keye-Omni (RL) direct8k / 2k 1.0.743
+Keye-Omni (RL) H RLRSI (lean-prompted) 26.4k / 6.6k (−34%) 5.5 .842
+(a) Post-RL Simplification: Shorter Queries &amp; Fewer Calls Co-evolution dividend (§6.4)
+Same Hard Clip
+Cycle 1:Keye-Omni (Mid)+H midRSI (heavy multi-step harness; vs. Direct </blockquote></details></li><li><strong>Contribution clarity — page 22</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>poor observability (such as rare glyphs, unseen physical sounds like billiard-ball impacts, violations of
+mechanics or optics, or complex logical instructions), neither tools nor longer rubrics recover accuracy.
+These limitations reflect base MLLM physics perception and world knowledge.</blockquote></details></li><li><strong>Contribution clarity — page 22</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>domains, suchasInsightFaceonprofilesoranime, OCRonstylizedtext, TransNetV2onflashtransitions,
+and HTDemucs under heavy reverb. Blindly trusting erroneous tool outputs creates subtle systemic
+errors; in practice, MLLM cross-verification of tool evidence (such as reviewing TransNetV2 cut
+candidates) is necessary to keep false alarms low.</blockquote></details></li><li><strong>Contribution clarity — page 22</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>bounded by human annotator disagreement, beyond which chasing marginal gains risks overfitting
+annotator preference; similarly, repeated RSI rounds on a single development split require fresh held-out
+verification to guard against selection optimism. Likewise, frozen backbones rely on long defensive rules
+and multimodal few-shots to hold decision boundaries, whereas scaffolding-free performance requires RL
+weight internalization.
+Future work: zero-shot agentic reward models for video diffusion.We have not yet integratedOneCritic
+into online post-training of video generation models, yet the path is increasingly practical. Because the RL
+stage itself concentrates on a small subset of hard, high-quality tasks, the inference latency and cost of running
+an MLLM paired with a harness are far from prohibitive, analogous to the agentic reward models used when
+training LLMs for coding. Moreover, </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -94,7 +492,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>
@@ -110,7 +508,7 @@
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Provenance</p>
-            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-12-24</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-25 05:40:48</li><li>Last seen by Paper Scout: 2026-12-27 12:20:36</li></ul>
+            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-12-24</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-25 05:40:48</li><li>Last seen by Paper Scout: 2026-12-28 06:40:20</li></ul>
             <ul><li>arXiv: 2612.40984</li><li>arXiv IDs: 2612.40984</li></ul>
           </section>
           <section class="detail-panel">

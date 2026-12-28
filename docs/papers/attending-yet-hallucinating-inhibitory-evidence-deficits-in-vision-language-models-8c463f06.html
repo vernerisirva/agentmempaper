@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>Attending Yet Hallucinating: Inhibitory Evidence Deficits in Vision-language Models</h1>
           <p class="hero-copy">Xian Li, Hongwei Zhu, Yuanhe Tian, Tianyu Li, Guoqing Wang, Yan Song</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,532 @@
             <p>Large Vision-Language Models (LVLMs) combine visual understanding with language generation, yet hallucinated responses continue to limit their reliability. Recent studies show that these errors persist even when attention concentrates on relevant visual regions. This raises a question: why does attending to the righ...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The manuscript presents an insightful mechanistic discovery backed by thorough theoretical and empirical validation, transparent experimental controls, extensive cross-model benchmarking, and sound ablation studies without circularity or unsupported claims.</p>
+      <p>The authors explicitly characterize constraints including the added decoding overhead of gradient probes relative to standard greedy decoding and the single-step scope of distributional bounds across generated sequences.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-28T06:56:58.481237+00:00.</p>
+        <p>Coverage: 129442 of 129442 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Large Vision-Language Models (LVLMs) combine visual understanding with lan-
+guage generation, yet hallucinated responses continue to limit their reliability. Re-
+cent studies show that these errors persist even when attention concentrates on rel-
+evant visual regions. This raises a question:why does attending to the right lo-
+cation still lead to an incorrect answer?We investigate how visual tokens within
+these regions affect competing answer candidates. Our analysis revealsCompeti-
+tive Evidence Imbalance: (1) Visual tokens within relevant regions provide con-
+flicting evidence, with a substantial share favoring competing answers over the
+correct one. (2) Tokens favoring the correct answer support it either directly or in-
+directly by suppressing competing answers. We call the latterInhibitory Support
+Tokens, whose average count and regional proportion are markedly lower in </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>hal-
+lucinated answers despite substantial remaining direct support. Motivated by this
+finding, we introduce Suppression-prioritized Evidence for Answer Recalibration
+(SPEAR), a training-free inference method. SPEAR proposes a relevant region
+from attention, prioritizes inhibitory support tokens while retaining direct support
+and opposing effects, and aggregates their signed responses to calibrate candidate
+probabilities under a bounded distributional change. Experiments show improved
+object hallucination mitigation, compositional discrimination, open-ended answer
+quality, and aggregate visual perception. These results highlight the value of using
+visual evidence to suppress competing answers as well as support plausible ones.</blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the
+candidate&#x27;s logit changes relative to the weighted mean logit. For two candidates,∆Γmeasures the
+resulting change in their logit margin, the difference between their prediction scores before soft-
+max. On annotated TextVQA regions, increasing attention to evidence favoring the correct candi-
+date sometimes weakens its advantage by displacing more discriminative evidence. Further analysis
+reveals competing token effects within the same region: a substantial share favors an incorrect com-
+petitor (Figure 1). Four roles distinguish direct support for the correct token, stronger suppression
+of its competitor, larger gains for the competitor when both scores rise, and other effects favoring
+the competitor. We call the second groupinhibitory support tokens. Our experiments show that
+inhibitory support tokens decline in mean count and regional proportion in incorrect answers across
+three </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>models, despite substantial direct support. Forward perturbations verify their suppressive ef-
+fect, and removing these tokens reduces complete-answer scores, supporting their role in correct
+answering. We term this conflict and diminished inhibitory supportcompetitive evidence imbal-
+ance.
+To address this imbalance, we propose Suppression-prioritized Evidence for Answer Recalibration
+(SPEAR) for training-free inference. Attention proposes a compact region for response computation.
+SPEAR prioritizes suppression alongside direct support for both candidates. Signed responses guide
+bounded probability calibration, connecting competitor suppression to answer selection. Bench-
+marks show gains in hallucination mitigation, compositional discrimination, answer quality, and
+aggregate perception. We summarize our primary contributions as follows:
+• We propose interpretable candidate-specific </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>An attention head combines token value vectors into a weighted sum, its output. To measure how
+one visual token affects the next prediction, we shift the head output toward that token&#x27;s value and
+track the change in each candidate&#x27;s score. Prior work uses attention and gradient signals to analyze
+hallucination and guide inference (Huang et al., 2024; Zhang et al., 2026c).
+At a fixed decoding step, letz c denote the logit of text tokenc, its score before softmax. TheK= 8
+tokens with the highest logits form the candidate setC(Appendix A.2). For one layer and attention
+head, letobe the original head output andv j the value of visual tokenj. We shift the output along
+o(t) =o+t(v j −o), wheret= 0gives the original logits andz c(t)denotes the logit after a shift
+of sizet. To measure a candidate&#x27;s change relative to the others, we fixCand its initial softmax
+probabilitiesπ k and define </blockquote></details></li><li><strong>Contribution clarity — pages 3–4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>thecandidate-centered score
+πc = expz c(0)∑︁
+k∈C expz k(0) (c∈ C), m c(t) =z c(t)−
+∑︂
+k∈C
+πkzk(t)(1)
+Subtracting the weighted mean removes any logit change shared by all candidates.
+Thecandidate responseΓ j(c)is the initial rate of change of this score along the shift toward token
+j. With the gradient taken with respect to the head output, this derivative is
+Γj(c) = dmc(t)dt ⃓⃓⃓⃓t=0 =⟨∇ omc,v j −o⟩(2)
+3
+Published as a conference paper at ICLR 2027
+Forc∈ C, this is the initial rate of change of its log probability withinC, so a positive response
+makescmore probable as the shift begins (Appendix F.2).
+Letgbe a token that extends the generated prefix toward a reference answer andrthe competing
+token. For correct answers,gis the generated token andra high-ranked incompatible token. For
+errors,ris the generated token andgthe highest-ranked compatible token (Appendix D.3).
+Thelogit marginz g </blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>responses predict a gain (Appendix Figure 14).
+Table 1:Diagnostic token roles.g: reference
+token;r: competing token. Neutral tolerance:
+δ= 10 −7.
+RoleΓ(g) ∆Γ(g, r)
+I: Direct support&gt; δ &gt; δ
+II: Inhibitory support≤δ &gt; δ
+III: Competitor gains more&gt; δ &lt;−δ
+IV: Competitor favored≤δ &lt;−δ
+Competitive Evidence Imbalance.For each
+visual token, we sum the signed responses over
+heads and average over layers. The signs ofΓ(g)
+and∆Γ(g, r)determine its role for the candi-
+date pair at that answer position, with tolerance
+δ= 10 −7. In 69%–80% of positions, at least 5%
+of regional tokens favor each candidate. Table
+1 distinguishes direct support forg(I), stronger
+suppression ofr(II), a larger gain forrwhen
+4
+Published as a conference paper at ICLR 2027
+Correct Incorrect
+Answer group
+0
+5
+10
+15
+20
+Regional share (%)
+14.23
+6.87
+7.36 pp gap</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>II III IV III+IV
+Masked role
+0
+10
+20
+30
+Share (%) / drop (pp)
+13.19
+6.23
+23.45
+29.68
+16.56
+1.06 2.84 3.60
+(a) Role II density (b) Regional share and masking impact
+Regional share (%) VQA drop (pp)
+Figure 4:Role II density and masking effects.Qwen3-VL-2B on TextVQA. (a) Additional val-
+idation cohort: bars show means; circles show three draws of 100 correct/100 incorrect questions.
+(b) Hatched: mean regional shares in the original correct diagnostic cohort; solid: visual question
+answering (VQA) score drops in percentage points (pp). Shares use all regional tokens as denomi-
+nator; unmasked score: 100% (Appendix A.5).
+both scores rise (III), and other effects favoringr
+(IV).|∆Γ(g, r)| ≤δmarks neutral comparisons.
+Figure 3 reveals the second feature:inhibitory support tokens(role II) decline in incorrect answers.
+In the original diagnostic cohort, mean count and regional proportion fall </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>from 4.30 and 13.19% to
+0.40 and 0.62% in Qwen, as also observed in Ministral and LLaV A (Appendix A). We average each
+role&#x27;s share of all tokens inRacross questions.
+A Role II token favorsgby suppressingrmore strongly. The centered score ofgmay fall or change
+little. Qwen errors have 59.60% direct support; role III declines in all models (Table 11).
+Validating Inhibitory Support.In an additional 32-bit floating-point (FP32) evaluation, we per-
+turb each regional token from the same first-answer state. Role II lowers the competing token&#x27;s
+probability and increases the reference token&#x27;s logit margin in 99.53% of cases, averaged equally
+across questions (Appendix Table 13). Three equal-sized draws from this cohort give mean densities
+of 14.23% for correct and 6.87% for incorrect answers (Figure 4(a)). On initially correct answers,
+blocking attention to Role II visual keys and regenerating </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>SPEAR uses signed visual evidence to address competitive evidence imbalance (Figure 5). In the
+analysis, we use visual tokens from the annotated regionRto compare the reference tokengwith
+the competing tokenr. During decoding, SPEAR uses visual tokens from an attention-selected
+regionPto compare the top prediction with each of the other top-Kcandidates. Given the image,
+question, and generated prefix, it locates this region, selects signed evidence for each candidate pair,
+and calibrates the next-token distribution. The model parameters remain fixed.</blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To reduce token-response computation, we first locate an answer-relevant region and evaluate visual-
+token responses there. Figure 2 shows that middle-to-late attention concentrates on answer-relevant
+regions. We use this attention to identify their visual tokens without region annotations, averaging
+over the heads in a selected set of consecutive layers, the layer windowL.
+5
+Published as a conference paper at ICLR 2027
+Image &amp; question tokens
+Visual tokens from correct region
+Where are they
+cooking ?
+Frozen
+Decoder
+Layer L
+Selected layer
++
++
+FFN
+WO
+Attention A
+Q
+Norm
+Layer L − 1
+A
+&quot;UUFOUJPO HVJEFESFHJPOQSPQPTBM （3FHJPO1 ）
+Visual attention Cumulative mass: 90% One four-neighbor step
+Low High attention
+Score within region P
+$BOEJEBUFFWJEFODFBOESPMFTFMFDUJPO
+D = G(a) − G(b)
++ − − + −
++ − − + −
+ − +
+Support home
+home
+Suppress cafe
+cafe
+Support cafe
+cafe
+Suppress </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Suppression-prioritized Selection.SPEAR compares the highest-scoring candidatebwith each
+other candidateainCusing visual tokens in the proposed regionP. Within each layer, we sumΓ j(c)
+over heads and take the root mean square across candidates for each visual token. To compare layers,
+we divide the head-summed responses by a shared scale based on the median of these magnitudes
+over visual tokens. Averaging over the selected layers givesG j(c), the normalized response of
+candidatecto visual tokenj(Appendix F.4). The difference between candidates is
+Dj(a, b) =Gj(a)−G j(b)(4)
+We exclude neutral tokens with|D j(a, b)| ≤δ, whereδ= 10 −7. For the remaining tokens, a
+positive difference favorsaand a negative difference favorsb.
+We checkG j(a)if the token favorsaandG j(b)if it favorsb. A response aboveδmeans direct
+support for that candidate. Otherwise, the favored response is at mostδ. The </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>competitor&#x27;s response
+is more thanδlower and therefore negative, so the token favors the candidate by suppressing its
+competitor. We rank tokens within each role by|D j(a, b)|and retain the top 5% of the tokens in
+each direct-support role and the top 10% in each suppression role (Appendix E).
+Signed Evidence Aggregation.Within each layer, we weight each selected token&#x27;s signed re-
+sponse difference by its attention share in the entire proposed region and sum the contributions.
+When layers favor different candidates, their positive and negative scores cancel to some extent.
+The more they cancel, the less weight we assign to the average evidence across layers (Appendix
+F.5). The resulting evidencee a favorsawhen positive andbwhen negative. Settinge b = 0gives all
+candidates the same reference for calibration.</blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Calibration uses the evidence vectore= (e c)c∈C when any alternative has positive evidence. Oth-
+erwise it retains the original distribution. Letq c be the original probability conditional onC, equal
+toπ c at this generation step, andq ′c its calibrated value. A nonnegative update sizeηcontrols the
+6
+Published as a conference paper at ICLR 2027
+Table 2:Comparison on POPE-COCO, POPE-GQA, and CHAIR.CHAIR: up to 256 new to-
+kens;C S/CI: percentages of captions with hallucinated objects/hallucinated object mentions (lower
+is better). Parentheses: percentage-point changes from greedy. Best:bold; second-best: underlined .</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>POPE-COCO POPE-GQA CHAIR
+Random Popular Adversarial Random Popular Adversarial
+Method Acc↑F1↑Acc↑F1↑Acc↑F1↑Acc↑F1↑Acc↑F1↑Acc↑F1↑C S ↓C I ↓
+Greedy 85.67 86.63 81.11 83.06 76.18 79.52 87.51 92.06 83.53 89.92 80.86 86.53 39.80 12.18
+Beam search 85.77 86.75 81.21 83.18 76.28 79.64 87.52 92.07 83.54 89.93 80.87 87.54 39.80 11.97
+Nucleus sampling 85.80 86.80 80.90 83.00 76.03 79.56 87.29 91.94 83.29 89.68 80.63 88.40 40.60 12.91
+VCDLeng et al. (2024)89.53 89.40 87.57 87.56 85.67 85.83 90.81 93.81 86.30 91.04 82.30 88.81 38.40 8.58
+OPERAHuang et al. (2024)89.28 88.85 87.07 86.80 85.80 85.47 90.71 93.61 85.66 90.66 81.80 88.46 34.40 6.99
+HALCChen et al. (2024)89.45 88.85 87.23 86.78 85.83 84.72 90.66 93.57 85.64 90.63 81.78 88.4322.806.80
+IMCCDLi et al. (2025a)90.73 91.2187.63 87.33 85.6786.92 92.8294.23 86.43 91.15 82.51 90.2540.80 8.87
+DeCoWang et al. (2025)89.26 89.32 86.93 86.88 85.47 85.53 </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>91.19 93.95 86.06 90.94 82.06 89.29 36.80 6.61
+LVLMs-SaliencyZhang et al. (2026c)89.65 89.36 86.97 86.61 85.97 85.55 90.04 93.15 85.18 90.30 81.34 88.17 37.20 8.52
+HulluEditLin et al. (2026)89.92 88.95 87.57 86.81 86.03 85.70 90.87 93.59 85.81 90.62 81.88 88.43 34.80 6.80
+SPEAR (Ours) 91.77(+6.10) 91.21(+4.58) 88.93(+7.82) 88.54(+5.48) 87.13(+10.95) 86.92(+7.40) 92.81(+5.30) 95.44(+3.38) 87.57(+4.04) 92.38(+2.46) 83.73(+2.87) 88.73(+2.20) 30.80(-9.00) 5.52(-6.66)
+evidence contribution:
+q′c = qc exp(ηec)∑︁
+k∈C qk exp(ηek) (5)
+Withe b = 0, the exact change in the log odds ofarelative tobislog(q ′a/q′b)−log(q a/qb) =ηe a.
+Thus positivee a increasesa&#x27;s probability relative tob. We restore the candidate set&#x27;s original prob-
+ability mass to obtain the full-vocabulary distributionp ′, preserving every noncandidate probability
+(Appendix F.7).
+To retain contextual linguistic preferences, we </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>bound distributional change usingη≤η max = 1
+and the Kullback-Leibler (KL) divergenceD KL(q′∥q)≤κ= 0.0025, whereκis the allowed
+change in the conditional candidate distribution. Bisection enforces the budget through monotonicity
+(Proposition F.11). The decoder usesp ′; attention, values, and the key-value cache stay intact.
+Tokens alter later prefixes. Appendices E and F give the algorithm and proofs.</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Base Models and Baselines.We evaluate SPEAR on seven backbones: Qwen3-VL-2B/4B,
+Ministral-3-3B/8B, LLaV A-OneVision-1.5-4B/8B, and Qwen3.5-2B (Table 3). On Qwen3-VL-2B-
+Instruct, we compare against greedy, beam search, nucleus sampling, VCD, OPERA, HALC, IM-
+CCD, DeCo, LVLMs-Saliency, and HulluEdit, using their respective decoding operations (Appendix
+B.2). Appendix Tables 20 and 14 list SPEAR&#x27;s parameters and benchmark sample counts.
+Evaluation Benchmarks and Metrics.We use Polling-based Object Probing Evaluation (POPE)
+on Common Objects in Context (COCO) and GQA images (Li et al., 2023b; Lin et al., 2014; Hudson
+&amp; Manning, 2019), Caption Hallucination Assessment with Image Relevance (CHAIR) (Rohrbach
+et al., 2018), AMBER (Wang et al., 2024), the Multimodal Large Language Model Evaluation
+(MME) benchmark (Fu et al., 2025), Attribution, Relation, and Order (ARO) evaluation </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(Yuksek-
+gonul et al., 2023), and MMHal-Bench (Sun et al., 2024). We report POPE accuracy/F1, CHAIR
+sentence/instance rates with up to 256 new tokens, and benchmark-specific capability scores (Ap-
+pendix B). MMHal-Bench responses are scored by GPT-5.6 Terra through the OpenRouter API.2</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>POPE-COCO CHAIR MME AMBER
+Model Acc↑F1↑C S ↓C I ↓Total↑Perception↑Cognition↑Score↑
+Qwen3-VL-2B 76.18 79.52 39.80 12.18 1825.18 1355.81 469.37 86.00
++ SPEAR 87.13(+10.95) 86.92(+7.40) 30.80(-9.00) 5.52(-6.66) 2034.51(+209.33) 1526.30(+170.49) 508.21(+38.84) 92.25(+6.25)
+Qwen3-VL-4B 83.93 83.45 37.20 9.02 2127.51 1551.22 576.29 87.40
++ SPEAR 89.00(+5.07) 88.50(+5.05) 29.40(-7.80) 5.42(-3.60) 2365.55(+238.04) 1715.91(+164.69) 649.64(+73.35) 93.00(+5.60)
+Ministral-3-3B 80.40 78.40 36.80 9.03 1084.17 863.33 220.84 84.40
++ SPEAR 85.37(+4.97) 83.24(+4.84) 31.40(-5.40) 6.20(-2.83) 1426.68(+342.51) 1134.54(+271.21) 292.14(+71.30) 88.50(+4.10)
+Ministral-3-8B 83.47 81.41 32.80 7.99 1397.71 1030.98 366.73 86.60
++ SPEAR 87.40(+3.93) 86.32(+4.91) 28.20(-4.60) 5.20(-2.79) 1748.46(+350.75) 1289.89(+258.91) 458.57(+91.84) 91.85(+5.25)
+LLaV A-OV-1.5-4B 83.63 83.00 32.00 7.77 1690.62 1209.66 480.96 </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>MME ARO AMBER
+Visual Genome COCO Flickr Overall Generative Discriminative
+Method Total↑Percep.↑Cogn.↑Rel.↑Attr.↑Order↑Order↑Score↑CHAIR↓Cover↑Acc.↑F1↑
+Greedy 1825.18 1355.81 469.37 71.44 79.15 85.96 87.22 86.00 12.70 77.70 81.70 84.80
+Beam search 1807.28 1342.70 464.58 73.54 80.58 86.00 87.25 86.20 12.3078.7081.60 84.70
+Nucleus sampling 1834.96 1362.53 472.43 72.86 78.79 85.90 87.18 85.90 12.30 76.40 81.10 84.30
+VCDLeng et al. (2024)1981.03 1455.31 525.72 80.11 80.14 69.24 75.52 90.15 8.70 73.20 85.50 89.00
+OPERAHuang et al. (2024)1992.57 1473.99 518.58 86.72 93.8698.55 98.1091.65 6.80 72.8087.00 90.10
+HALCChen et al. (2024)1991.46 1474.74 516.72 79.44 85.62 65.04 68.08 91.00 7.70 73.10 86.70 89.70
+IMCCDLi et al. (2025a)1958.03 1442.46 515.57 81.93 78.48 79.23 83.86 90.45 8.20 73.50 86.30 89.10
+DeCoWang et al. (2025)1976.29 1467.36 508.93 77.44 81.91 63.55 69.72 91.65 6.50 74.10 86.70 </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>CHAIR POPE CHAIR POPE
+VariantC S ↓C I ↓F1↑C S ↓C I ↓F1↑
+Greedy39.80 12.18 79.52 32.00 7.77 83.00
+Equal-rate† 32.60 7.57 85.73 27.80 5.63 87.41
+w/o suppression35.60 8.54 82.93 29.80 8.63 85.63
+Positive only34.20 7.16 84.49 28.40 6.65 86.41
+SPEAR (Ours) 30.80 5.52 86.92 26.20 5.06 87.42
+Table 6:Hyperparameter sensitivity.CHAIR-
+500 rates (%). Left: support/suppression reten-
+tionf /2f; right: KL budgetκ. Each scan varies
+one parameter; minima are shaded and bold.
+Qwen3-VL-2B
+Retention scan KL-budget scan
+Support
+f
+Suppress.
+2f C S ↓C I ↓κ C S ↓C I ↓
+0.05 0.10 30.80 5.520.0005 34.20 7.77
+0.10 0.20 33.20 6.10 0.0010 32.60 6.33
+0.15 0.30 31.40 5.70 0.0025 30.80 5.52
+0.20 0.40 34.20 7.02 0.0050 31.40 5.92
+0.30 0.60 33.60 6.38 0.0100 35.20 7.70
+0.40 0.80 35.20 8.79 0.0200 35.60 8.63
+0.50 1.00 34.60 7.81 0.0500 33.80 6.97</blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 5 tests suppression priority and signed evidence on two backbones. Equal-rate selection
+matches SPEAR&#x27;s count per candidate pair and within-role|D|ranking (Appendix E.2). SPEAR
+leads POPE F1 and CHAIR on both models. Against equal-rate selection, instance-level hallucina-
+tion falls from 7.57% to 5.52% on Qwen3-VL-2B and from 5.63% to 5.06% on LLaV A-OneVision-
+1.5-4B: prioritizing suppression improves the comparison at matched counts.
+Removing suppression raises instance-level hallucination to 8.54% and 8.63%, consistent with
+weakened competitor constraints. Positive-only selection also underperforms. It keeps only evi-
+dence favoring the alternative. Both directions let SPEAR weigh corrections against evidence for
+the original answer, supporting signed aggregation with suppression priority.
+Matched Selection Counts.Direct-support replacement retains SPEAR&#x27;s support selections </blockquote></details></li><li><strong>Contribution clarity — pages 9–10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>and
+fills suppression slots with the highest-ranked unused support tokens, subject to availability. At fixed
+settings, SPEAR lowers CHAIR-I by 3.00/3.59 points on Qwen/LLaV A (Table 7).
+Support and Suppression Balance.On Qwen CHAIR-500, reallocating 10%–50% of the quota
+from lower-ranked support to the highest-ranked unused suppression tokens raises both CHAIR rates
+and reduces object recall at fixed total count (Table 8). Retaining direct support helps preserve object
+coverage alongside suppression.
+9
+Published as a conference paper at ICLR 2027
+Table 7:Matched selection controls.
+POPE-COCO adversarial F1; CHAIR sen-
+tence/instance ratesC S/CI (%). Equal-
+rate/SPEAR reuse Table 5.
+Method F1↑C S ↓C I ↓
+Qwen3-VL-2B
+Equal-rate 85.73 32.60 7.57
+Direct-support replacement 82.90 34.80 8.52
+Full SPEAR 86.92 30.80 5.52
+LLaV A-OneVision-1.5-4B
+Equal-rate 87.41 27.80 5.63
+Direct-support </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 6 reports two seven-point scans on CHAIR-500. Retention scans support fractionfwith sup-
+pressionmin(2f,1). Rates reach a minimum atf= 0.05and fluctuate upward at larger fractions.
+Larger|D|-ranked quotas admit weaker comparisons, favoring compact selection.
+Calibration rates are lowest atκ= 0.0025. Smaller budgets limit shifts toward supported alterna-
+tives. Larger budgets amplify those shifts from the same evidence. Higher rates at both ends favor
+moderate recalibration. Retention selects responses; the budget controls probability shifts.</blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>1 14 28
+Lend
+1
+14
+28
+Lstart
+Qwen3-VL-2B
+fixed (18,21) = 49.39%
+search (19,20) = 47.23%
+0
+50
+100
+1 18 36
+Lend
+1
+18
+36
+LLaV A-OV-1.5-4B
+fixed (23,27) = 64.73%
+search (24,24) = 48.10%
+0
+50
+100
+0 500 1000
+Greedy
+VCD
+Saliency
+SPEAR
+27.0
+54.7
+694.3
+71.0
+31.4
+62.8
+959.7
+89.1
+Decode (ms/token) ↓
+0 15 30
+4.39
+4.56
+14.85
+4.40
+9.61
+9.87
+31.36
+9.62
+Peak memory (GiB) ↓
+(a) Layer-window selection (b) Inference cost
+Expanded retention (%) Qwen3-VL-2B LLaV A-OV-1.5-4B
+0 500 1000
+Greedy
+VCD
+Saliency
+SPEAR
+27.0
+54.7
+694.3
+71.0
+31.4
+62.8
+959.7
+89.1
+Decode (ms/token) ↓
+0 15 30
+4.39
+4.56
+14.85
+4.40
+9.61
+9.87
+31.36
+9.62
+Peak memory (GiB) ↓
+(b) Inference cost
+Qwen3-VL-2B LLaV A-OV-1.5-4B
+Figure 7:Layer-window selection and inference cost.(a) Development-set retention (%) by
+one-based layer windows. Slashes: below 95% reference coverage in either correctness group;
+stars/circles: fixed/search windows. (b) Mean </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>decode time and peak allocated memory for 256-token
+outputs. Saliency: full LVLMs-Saliency; solid/hatched bars: Qwen/LLaV A; shading: SPEAR. Full
+metrics: Table 17.
+Figure 7(a) minimizes token retention over contiguous windows with at least 95% reference cover-
+age in each correctness group. The narrow search windows and fixed study windows both meet
+this criterion. SPEAR costs 2.63/2.84 times greedy on Qwen/LLaV A, about one tenth of full
+LVLMs-Saliency, with memory close to greedy. Similar proposal-variant costs point to shared for-
+ward/gradient computation as the main cost; neighbor expansion retains context at little extra cost.
+Appendix B.3 gives window choices and complete measurements.</blockquote></details></li><li><strong>Contribution clarity — pages 20–21</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>interpretation in Section 2.3.
+A.4 CANDIDATEROLES, COEXISTENCE,ANDSENSITIVITY
+Table 11 gives the complete four-role proportions for Figure 3. Direct support remains frequent in
+both groups, whereas inhibitory support tokens (role II) occupy a smaller token fraction in incorrect
+events across all three models. The coexistence rates establish competing effects within individual
+events.
+20
+Published as a conference paper at ICLR 2027
+Table 9: Negative-net directions among positive-target directions, as numerator/denominator. The
+target rules use the top 20% of regional attention, an equally sized random subset, or the full uniform
+region. OV denotes OneVision.
+Model Group High attention Random Uniform
+Qwen3-VL-2B Correct 15/45 13/46 20/38
+Qwen3-VL-2B Incorrect 15/42 13/43 13/43
+Ministral-3-3B Correct 14/41 20/43 28/41
+Ministral-3-3B Incorrect 15/44 17/41 16/37
+LLaV A-OV-1.5-4B Correct 15/52 </blockquote></details></li><li><strong>Contribution clarity — page 22</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We verify the roles with Qwen3-VL-2B in FP32 on a fixed set of 1,000 TextVQA questions with
+annotated answer regions. At the first answer prediction, each probe starts from the same unmod-
+ified state, with the prefix, candidate setC, referenceg, rivalr, and baseline role labels fixed. For
+each in-region visual tokenj, we addϵ(v (ℓ)h,j −o (ℓ)h )/28to every attention-head output across all
+28 language-model layers and rerun the forward pass. We measure the logit-margin change and
+recompute conditional probabilities overC. Joint probability checks use questions withg, r∈ Cand
+a log-probability tolerance of10 −6. Match rates are computed within each question and averaged
+equally across questions. Table 13 reportsϵ= 0.01; a step-size check also usesϵ= 0.001.
+The margin moves in the predicted direction in over 99.5% of cases for every role. Role II meets
+its full response criteria in 99.53% </blockquote></details></li><li><strong>Contribution clarity — pages 22–23</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>original three-model diagnostic cohorts; these additional draws
+use the FP32 question groups.
+The complete-answer masking experiment uses initially correct Qwen3-VL-2B answers from the
+fixed 1,000-question pool. We assign roles at the first answer position of the unmasked run, set
+attention logits for selected in-region visual keys to−∞before softmax, and regenerate complete
+answers. Figure 4(b) pairs score drops from the 100% unmasked baseline with event-averaged
+regional shares from the original correct diagnostic cohort (Table 11). Removing role II lowers the
+score to 83.44%, showing its contribution to complete answers.
+22
+Published as a conference paper at ICLR 2027
+Table 13:Forward verification of visual-token roles.Qwen3-VL-2B responses at perturbation
+strengthϵ= 0.01. Full match tests the reference response and margin direction together; role II
+also requires a decrease in the </blockquote></details></li><li><strong>Contribution clarity — page 27</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>87.50
+Nucleus sampling 2.26 84.38
+VCD 3.00 59.38
+OPERA 3.08 54.17
+HALC 2.4346.88
+IMCCD 2.93 60.42
+DeCo 3.39 51.04
+LVLMs-Saliency 2.52 67.71
+HulluEdit 3.21 56.25
+SPEAR (Ours) 3.50(↑1.25) 52.08(↓33.36)
+Table 16:Layer-window recheck on TextVQA.Coverage is the percentage of reference-region
+tokens retained; retention is the percentage of all visual tokens selected. Both use the expanded
+proposal and event means. Layer indices are one-based.
+Model Window Layers Coverage (%) Retention (%)
+Qwen3-VL-2B Search choice 19–20 96.33 47.43
+Fixed study 18–21 96.91 49.08
+All layers 1–28 98.95 76.57
+LLaV A-OV-1.5-4B Search choice 24 97.53 48.22
+Fixed study 23–27 98.87 65.31
+All layers 1–36 99.61 87.53
+VCD contrasts the image with a perturbed visual condition; OPERA combines over-trust
+penalty with retrospection-allocation; HALC uses adaptive focal-contrast decoding. DeCo uses
+intermediate-layer </blockquote></details></li><li><strong>Contribution clarity — pages 27–28</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>allocated
+memory, including model weights. Latencies are averaged over rounds and images; memory re-
+27
+Published as a conference paper at ICLR 2027
+Table 17:Complete inference-cost measurements.First-token latency, decoding time per output
+token, fixed 256-token generation time, and peak allocated memory. Lower values are better for all
+four metrics. SPEAR rows use the ablation highlight color.
+Method First token Decode Generation Peak memory
+(ms) (ms/token) (s) (GiB)
+Qwen3-VL-2B
+Greedy 58.022 26.955 6.932 4.391
+VCD 116.376 54.674 14.058 4.563
+LVLMs-Saliency 645.476 694.332 177.700 14.852
+SPEAR (Ours) 136.328 70.992 18.239 4.400
+Full-image proposal 135.157 71.182 18.287 4.400
+Core-only proposal 132.801 68.987 17.724 4.400
+LLaV A-OneVision-1.5-4B
+Greedy 82.666 31.425 8.096 9.612
+VCD 163.807 62.791 16.175 9.866
+LVLMs-Saliency 844.541 959.739 245.578 31.359
+SPEAR (Ours) 171.897 89.125 </blockquote></details></li><li><strong>Contribution clarity — page 33</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>common layer scales,G, andD(Equation 4)
+9:Sete b ←0
+10:foreacha∈ C \ {b}do
+11:Classify the four mirrored support/suppression roles with thresholdδ
+12:Select the top⌈f ini⌉in each role by|D|, with(f 1, f2, f3, f4) = (0.05,0.10,0.05,0.10)
+13:FormS a and compute signede a (Equations 28 and 30)
+14:end for
+15:ifmax a̸=b ea &gt;0then
+16:Setη←η max and formq η
+17:ifD KL(qη∥q)&gt; κthen
+18:Bisect[0, η max]and retain the largest tested feasible step
+19:end if
+20:Constructp ′ using Equation 37
+21:else
+22:Setp ′ ←p
+23:end if
+24:Decodeˆ︁y t with the original decoding rule, release the graph, and extend the prefix
+Table 20:SPEAR hyperparameters and inference configuration.Qwen3-VL-2B-Instruct de-
+faults used in the reported evaluations. Retention is applied separately to each role.
+Component Symbol Value or configuration
+Probed layersL18–21, one-based; all 16 heads.
+Proposal massτ A 0.90, then one </blockquote></details></li><li><strong>Contribution clarity — page 39</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>With a common positive thresholdδ, define four disjoint roles:
+T1(a, b) ={j∈ P:Dj(a, b)&gt; δ, Gj(a)&gt; δ},
+T2(a, b) ={j∈ P:Dj(a, b)&gt; δ, Gj(a)≤δ},
+T3(a, b) ={j∈ P:Dj(a, b)&lt;−δ, Gj(b)&gt; δ},
+T4(a, b) ={j∈ P:Dj(a, b)&lt;−δ, Gj(b)≤δ}
+(32)
+These represent support fora, suppression ofb, support forb, and suppression ofa, respectively. In
+T2,G j(b) =G j(a)−D j(a, b)&lt;0; inT 4, the analogous inequality givesG j(a)&lt;0. The condition
+Gj(a)≤δincludes small positive values up toδ.
+For0&lt; f≤1, define the mirrored retention rates
+(f1, f2, f3, f4) = (f,min(2f,1), f,min(2f,1))(33)
+For each role withn r tokens, selectk r =⌈f rnr⌉ifn r &gt;0, and zero otherwise. Tokens are ordered
+by descending|D j(a, b)|, with ties resolved by a fixed ascending token identifier. The selected
+union isS ab. SPEAR usesf= 0.05, giving rates(0.05,0.10,0.05,0.10). These rates change only
+selection; the shared weightsα j and signed evidence </blockquote></details></li><li><strong>Contribution clarity — page 43</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>candidate&#x27;s evidence zero
+and positive evidence for the second.
+The constraints characterize the next-token distribution at a fixed prefix. A changed token alters later
+prefixes; extending the bound to a sequence requires conditional policies at those prefixes and the
+chain rule for divergence. Benchmark evaluation measures how these local updates affect complete
+answers.
+43</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +598,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>
@@ -98,7 +614,7 @@
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Provenance</p>
-            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-12-24</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-25 05:41:02</li><li>Last seen by Paper Scout: 2026-12-27 12:20:37</li></ul>
+            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-12-24</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-25 05:41:02</li><li>Last seen by Paper Scout: 2026-12-28 06:40:21</li></ul>
             <ul><li>arXiv: 2612.40377</li><li>arXiv IDs: 2612.40377</li></ul>
           </section>
           <section class="detail-panel">

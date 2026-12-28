@@ -259,14 +259,16 @@ class MoneyTests(TrialCase):
     def test_a_long_retry_or_repeat_waits_for_the_first_readings(self):
         self.plan["cases"] = self.plan["cases"][:2]
         self.cycle(Provider(self.context))
+        with closing(sqlite3.connect(self.path)) as db, db:
+            db.execute("UPDATE gate_trial_calls_v1 SET status='format_failure' WHERE case_id='G02' AND role='adjudicator'")
         self.plan["cases"].append(dict(self.plan["cases"][1], case="G04"))
         tomorrow = DAY + timedelta(days=1)
         self.production(tomorrow)
         self.clock(tomorrow)
-        cents = dict(G01=50, G04=10)   # G01 is only read again. It costs more, and still goes last.
+        cents = dict(G01=50, G02=40, G04=10)   # G02 is a retry and G01 a repeat. They cost more, and still go later.
         owner = trial.open_run(self.path, self.plan, lambda role, case, *_: cents[case] * USD // 100, router_usage=(0, None))
         planned = json.loads(self.rows("SELECT planned FROM gate_trial_runs_v1 WHERE owner=?", owner)[0][0])
-        self.assertEqual([p[1:3] for p in planned if p[0] == "adjudicator"], [["G04", 0], ["G01", 1]])
+        self.assertEqual([p[1:] for p in planned if p[0] == "adjudicator"], [["G04", 0, 1], ["G02", 0, 2], ["G01", 1, 1]])
 
     def test_the_largest_cost_uses_the_days_price_and_the_longer_retry(self):
         now, later = (trial.largest(self.contexts, day) for day in (date(2026, 12, 30), date(2026, 12, 31)))

@@ -26,13 +26,19 @@ SETTLED = ("passed", "disputed", "failed")
 ABSTRACT_NOTE = "AI note on the abstract"
 #: How long the page tells what changed for a paper that a list showed.
 FOLLOWED = 14
-_CODES = re.compile(r"\s*\[E[0-9a-f]{12,}-B\d+(?:,\s*E[0-9a-f]{12,}-B\d+)*\]")
+_CODE = r"E[0-9a-f]{12,}-B\d+"
+_CODES = re.compile(rf"\s*(?:\[{_CODE}(?:[,;]\s*{_CODE})*\]|\({_CODE}(?:[,;]\s*{_CODE})*\)|\b{_CODE}(?:[,;]\s*{_CODE})*)")
+
+
+def _whole(text):
+    """What a reader wrote, without the references to its evidence."""
+    return _CODES.sub("", " ".join((text or "").split()))
 
 
 def _first(text, limit=330):
-    """The first whole sentences, at least one, without the reviewer's references to its evidence."""
+    """The first whole sentences, at least one. The full text is one click away."""
     kept = []
-    for sentence in authors.split(_CODES.sub("", " ".join(text.split()))):
+    for sentence in authors.split(_whole(text)):
         if kept and len(" ".join([*kept, sentence])) > limit:
             break
         kept.append(sentence)
@@ -53,7 +59,7 @@ def _place(rank):
 
 def _voices(readers, review):
     """What each AI reader of the full text said. Only what the public review holds."""
-    return [dict(who=who, verdict="passed it" if reader == YES else "was not convinced", text=_first(review.get(key) or "", 600) or None)
+    return [dict(who=who, verdict="passed it" if reader == YES else "was not convinced", text=_whole(review.get(key)) or None)
             for (who, key), reader in zip((("First AI reader", "support"), ("Second AI reader", "concerns")), readers)
             if review and reader in (YES, NO)]
 
@@ -67,6 +73,8 @@ def describe(paper, find, created):
     if review.get("limitations"):
         limits.append(dict(source="First AI reader of the full text" if review.get("origin") in (None, "production")
                            else "Preliminary full-text note", text=_first(review["limitations"])))
+    if state["readers"] in ([YES, NO], [NO, NO]) and review.get("concerns"):   # The doubt belongs here as much as the praise.
+        limits.append(dict(source="Second AI reader, who was not convinced", text=_first(review["concerns"])))
     related = [(r["title"], find(r)) for r in paper.get("related", ())]
     before = then(paper, row, created)
     return dict(
@@ -158,8 +166,10 @@ def _p(value, kind=""):
     return f"<p{kind}>{escape(value)}</p>" if value else ""
 
 
-def _a(url, words):
-    return f'<a href="{escape(url, quote=True)}">{words}</a>'
+def _a(url, words, about=""):
+    """``about`` completes a short link for readers who hear the links alone."""
+    label = f' aria-label="{escape(words + ": " + about, quote=True)}"' if about else ""
+    return f'<a href="{escape(url, quote=True)}"{label}>{words}</a>'
 
 
 def _fold(summary, body, kind="inner"):
@@ -186,15 +196,15 @@ def _facts(paper):
 def _reported(paper):
     gone = paper["withdrawn"]
     if paper["reported"]:
-        words = "<p class=\"note\">The abstract adds elsewhere:</p>".join(f"<blockquote>{escape(x)}</blockquote>" for x in paper["reported"])
+        words = "<p class=\"note\">Elsewhere in the abstract:</p>".join(f"<blockquote>{escape(x)}</blockquote>" for x in paper["reported"])
         heading, note = "What the authors report", _p(
-            "The AI text on this card was written before 28 December 2026, when it could still restate a result. "
-            "Rely on the quoted sentences." if paper["earlier"] else "", "note")
+            "The AI text on this card was written before 28 December 2026 and may repeat a result in its own words. "
+            "Trust the quoted sentences." if paper["earlier"] else "", "note")
     else:
         words, heading = f'<blockquote>{escape(paper["abstract"])}</blockquote>', "How the authors begin"
         note = _p(f'The generated explanation was withdrawn on {_day(gone["day"])}: {gone["reason"]}' if gone else
                   "This card has no AI text, because none has passed the check against the abstract.", "note")
-    return f'<div class="reported"><h3>{heading} <span>quoted from the abstract</span></h3>{words}{note}</div>'
+    return f'<div class="reported"><h4>{heading} <span>quoted from the abstract</span></h4>{words}{note}</div>'
 
 
 def _personal(paper):
@@ -203,7 +213,7 @@ def _personal(paper):
     why = "Why it might matter to you <span>AI</span>" if fit["why"] else "Relevance to you"
     idea = f'<div><dt>Research idea to try <span>AI suggestion</span></dt><dd>{_p(fit["idea"])}</dd></div>' if fit["idea"] else ""
     return f"""<div><dt>{why}</dt><dd>{_p(fit["why"])}
-<p class="note">Topic fit {fit["fit"]} · novelty {fit["novelty"]} · reusable ideas {fit["ideas"]} · credibility from the abstract {paper["assessment"]["impression"]}</p>{terms}</dd></div>{idea}"""
+<p class="note">The score combines topic fit ({fit["fit"]}), novelty ({fit["novelty"]}), reusable ideas ({fit["ideas"]}) and a first guess at credibility from the abstract ({paper["assessment"]["impression"]}).</p>{terms}</dd></div>{idea}"""
 
 
 def _said(limits):
@@ -214,29 +224,31 @@ def _limits(paper):
     # A reader of the full text knows more than a note on the abstract. A short card keeps that note in a fold.
     full = [x for x in paper["limitations"] if x["source"] != ABSTRACT_NOTE]
     rows = _said(full if full and paper["place"] == "reviewed" else paper["limitations"])
-    rows = rows or "<p>No limitation has been confirmed yet. That does not mean there is none.</p>"
+    rows = rows or "<p>No limitation is recorded yet. That does not mean there is none.</p>"
     if paper["assessment"]["state"] == "awaiting":
-        rows += _p("The full text has not been assessed. That is missing evidence, not a finding against the paper.", "note")
-    return f'<div class="limits"><h3>Methodological limitations</h3>{rows}</div>'
+        rows += _p("No full assessment of this version exists yet. That is missing evidence, not a finding against the paper.", "note")
+    return f'<div class="limits"><h4>Methodological limitations</h4>{rows}</div>'
 
 
 def _readers(paper):
     """Where the readers agree or disagree, in their own words. Closed at first, so the page stays short on a phone."""
     known = paper["assessment"]
     said = "".join(f'<p class="said"><b>{escape(v["who"])} {escape(v["verdict"])}.</b> '
-                   f'{escape(v["text"] or "No further concern was recorded.")}</p>' for v in known["voices"])
+                   f'{escape(v["text"] or "It recorded no concern.")}</p>' for v in known["voices"])
     if not said:
         return ""
     day = f"Read in full on {_day(known['day'])}. " if known["day"] else ""
-    said += _p(day + "Both readers are AI models, and their reasons can be wrong too.", "note")
+    one = len(known["voices"]) == 1
+    said += _p(day + ("The reader is an AI model, and its reasons can be wrong too." if one else
+                      "Both readers are AI models, and their reasons can be wrong too."), "note")
     return _fold({"passed": "What the two AI readers said", "disputed": "Why the two AI readers disagreed"}.get(
-        known["state"], "Why the AI readers were not convinced"), said)
+        known["state"], "Why the first AI reader was not convinced" if one else "Why the two AI readers were not convinced"), said)
 
 
 def _links(paper):
-    links = [_a(paper["manuscript"] or paper["url"], "Manuscript")] if paper["manuscript"] or paper["url"] else []
+    links = [_a(paper["manuscript"] or paper["url"], "Manuscript", paper["title"])] if paper["manuscript"] or paper["url"] else []
     if paper["assessment"]["detail"]:
-        links.append(_a(paper["assessment"]["detail"], "Full scientific assessment"))
+        links.append(_a(paper["assessment"]["detail"], "Full scientific assessment", paper["title"]))
     related = "".join(f'<li>{_a(r["detail"], escape(r["title"]))} <span class="note">{escape(r["state"])}</span></li>' for r in paper["related"])
     return _fold(f"Related papers ({len(paper['related'])})", f"<ul>{related}</ul>" if related else "") + (
         f'<p class="links">{" ".join(links)}</p>' if links else "")
@@ -253,16 +265,16 @@ def _card(paper, *, lead=False):
               f"Its assessment then: {NAMES[back['state']].lower()}.", "back") if back else ""
     head = f"""<article class="{'lead ' if lead else ''}{'short' if old else 'full'}">
 <p class="meta">{escape(topic)} · {escape(_day(paper["published"]))}{read}</p>
-<h2>{title}</h2>
+<h3 class="title">{title}</h3>
 {_facts(paper)}{back}"""
     if old:
-        about = f'<p class="said"><b>What it is about.</b> {escape(paper["about"])}</p>' if paper["about"] else ""
+        about = f'<p class="said"><b>What it is about (AI description).</b> {escape(paper["about"])}</p>' if paper["about"] else ""
         note = _said(x for x in paper["limitations"] if x["source"] == ABSTRACT_NOTE)
         return f"""{head}{_reported(paper)}{_limits(paper)}{_readers(paper)}
-{_fold("Why it might matter to you, and an idea to try <span>AI</span>" if paper["relevance"]["why"] else "More about the relevance to you",
+{_fold("Why it might matter to you, and an idea to try <span>AI</span>" if paper["relevance"]["why"] else "More about the relevance to you <span>AI</span>",
        f'{about}<dl>{_personal(paper)}</dl>{note}')}
 {_links(paper)}</article>"""
-    about = f'<div class="about"><h3>What it is about <span>AI description</span></h3>{_p(paper["about"])}</div>' if paper["about"] else ""
+    about = f'<div class="about"><h4>What it is about <span>AI description</span></h4>{_p(paper["about"])}</div>' if paper["about"] else ""
     return f"""{head}{about}{_reported(paper)}
 <dl>{_personal(paper)}</dl>
 {_limits(paper)}{_readers(paper)}{_links(paper)}</article>"""
@@ -306,8 +318,9 @@ def render(data, navigation):
         warnings.append(f"This list is incomplete. arXiv did not return every paper submitted on {names}. "
                         "They will be considered as soon as they arrive.")
     if data["unscored"]:
-        warnings.append(f"{data['unscored']} new papers have not been scored yet." + (
-            f" {data['dropped']} of them have waited a week and will not be tried again." if data["dropped"] else ""))
+        one, gone = data["unscored"] == 1, data["dropped"]
+        warnings.append(f"{data['unscored']} new {'paper has' if one else 'papers have'} not been scored yet." + (
+            f" {gone} of them {'has' if gone == 1 else 'have'} waited a week and will not be tried again." if gone else ""))
     body = f"""<p class="warning" id="stale" data-day="{day}" hidden>This is the list for {day:%A %-d %B}. No newer list has been made yet.</p>
 <script>(function(){{var e=document.getElementById("stale"),n=new Date();n.setMinutes(n.getMinutes()-n.getTimezoneOffset());e.hidden=n.toISOString().slice(0,10)<=e.dataset.day}})()</script>"""
     body += "".join(f'<p class="warning">{escape(w)}</p>' for w in warnings)
@@ -320,7 +333,7 @@ def render(data, navigation):
     if reviewed:
         body += f"""<section id="reviewed"><h2 class="part">Reviewed papers</h2>
 <p class="intro">Two AI readers have read each of these in full. They were chosen for their relevance to you and their scientific interest, and they can be older than a week. {_summary(reviewed)}</p>
-{"".join(map(_card, reviewed))}<p><a href="radar.html?review=independent">All reviewed papers in the Research Radar</a></p></section>"""
+{"".join(map(_card, reviewed))}<p class="all"><a href="radar.html?review=independent">All reviewed papers in the Research Radar</a></p></section>"""
     if groups["wildcard"]:
         body += '<section class="wild"><h2 class="part">Outside your interests</h2>' + "".join(
             map(_card, groups["wildcard"])) + "</section>"

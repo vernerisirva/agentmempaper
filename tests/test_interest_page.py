@@ -46,7 +46,9 @@ class PageTests(FeedCase):
         self.assertEqual([p["title"] for p in papers], before)
         row = next(p for p in papers if " 44 " in p["title"])
         self.assertEqual((row["assessment"]["state"], row["assessment"]["note"]), ("disputed", "the two AI readers disagreed"))
-        self.assertEqual([x["source"] for x in row["limitations"]], ["AI note on the abstract", "First AI reader of the full text"])
+        self.assertEqual([x["source"] for x in row["limitations"]], ["AI note on the abstract", "First AI reader of the full text", "Second AI reader, who was not convinced"])
+        self.assertEqual(page._limits(row).count("<p><b>"), 3)   # A new paper shows every note, a reviewed one folds the first.
+        self.assertEqual(page._limits(row | dict(place="reviewed")).count("<p><b>"), 2)
         self.assertIn("The baseline is much weaker", self.html())
 
     def test_an_unread_paper_says_so(self):
@@ -73,7 +75,7 @@ class PageTests(FeedCase):
         self.radar(self.review(44, "inconclusive", second="r", agreement="agree"))   # A finding is not called missing evidence.
         self.data()
         self.assertIn("Did not pass", self.html())
-        self.assertNotIn("The full text has not been assessed", self.html())
+        self.assertNotIn("No full assessment of this version", self.html())
 
     def test_a_shared_title_does_not_borrow_another_papers_review(self):
         self.intake(paper(44))
@@ -89,7 +91,7 @@ class PageTests(FeedCase):
         self.score()
         self.radar(self.review(44, "screened"))
         self.data()
-        self.assertIn('<a href="papers/study-44.html">Full scientific assessment</a>', self.html())
+        self.assertIn('<a href="papers/study-44.html">Full scientific assessment</a>', re.sub(' aria-label="[^"]*"', "", self.html()))
 
     def test_a_rejected_explanation_shows_the_authors_words_and_says_so(self):
         self.intake(paper(1))
@@ -129,7 +131,7 @@ class PageTests(FeedCase):
         self.score(FakeGemini(check=check))
         row = self.data()["lists"][0]["papers"][0]
         self.assertEqual((row["reported"], row["limitations"]), ([FINDING], []))
-        self.assertIn("No limitation has been confirmed yet", self.html())
+        self.assertIn("No limitation is recorded yet", self.html())
 
     def test_control_characters_do_not_reach_the_page(self):
         self.intake(paper(1, title="Replay \x00study\x0c 1"))

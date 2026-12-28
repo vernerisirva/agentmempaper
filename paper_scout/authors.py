@@ -160,11 +160,14 @@ def quote(found, first, last, limit=0):
     return " ".join(found[first - 1:last]), " ".join(found[start - 1:end])
 
 
+_LICENCE = re.compile(r"(?:(?:copyright\s*)?(?:\(c\)|©)|copyright\s+\d{4}|licen[sc]ed under\b)", re.I)
+
+
 def opening(abstract, limit=520):
-    """The authors' first sentences, shown when nothing better may be."""
+    """The authors' first sentences, shown when nothing better may be. A copyright line is not one of them."""
     text, chosen = readable(abstract), ""
     for sentence in sentences(abstract):
-        if unreadable(sentence) and not chosen:
+        if not chosen and (unreadable(sentence) or _LICENCE.match(sentence)):
             continue
         if chosen and (unreadable(sentence) or len(chosen) + len(sentence) > limit):
             break

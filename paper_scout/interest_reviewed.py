@@ -62,7 +62,7 @@ def assessment(row):
     elif status == "inconclusive" and review:
         state, note, readers = "failed", "the first AI reader was not convinced, and no second one has read it", (NO, NONE)
     elif status == "inconclusive":
-        state, note, readers = "unclear", "an older review could not confirm the claims, its reasons are not public", (OPEN,)
+        state, note, readers = "unclear", "an older review whose reasons are not public", (OPEN,)
     elif status == "insufficient":
         state, note, readers = "failed", "the evidence was judged insufficient", (NO,)
     elif status == "queued" and review:
@@ -74,7 +74,7 @@ def assessment(row):
 
 WAITING = dict(revised="an earlier version was reviewed, the current one has not been read",
                unavailable="the last attempt could not be completed", held="on hold for a technical reason",
-               historical="an older review no longer counts", details="no current full-text review")
+               historical="an old review is no longer used", details="no current full-text review")
 
 
 def radar(root):

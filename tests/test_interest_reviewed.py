@@ -5,6 +5,7 @@ from hashlib import sha256
 import io
 import json
 import os
+import re
 import sqlite3
 import unittest
 from unittest.mock import patch
@@ -239,6 +240,32 @@ class ChoiceTests(SectionCase):
         self.add(encode=encode)
         self.assertEqual(self.numbers(), [102])
 
+    def test_one_paper_with_two_records_counts_once(self):
+        self.a_list()
+        self.older(101, topic="Agentic memory")
+        self.older(102, FAILED)
+        with closing(sqlite3.connect(self.path)) as db, db:   # the same page of the site, under a key without an arXiv number
+            for n, topic in ((101, "World models"), (102, "JEPA")):
+                db.execute("INSERT INTO papers SELECT 'other-'||canonical_key,title,abstract,source,source_id,NULL,doi,url,published_date,"
+                           "relevance_decision,first_seen_at FROM papers WHERE canonical_key=?", (f"key-2612.{n:05d}",))
+                db.execute("INSERT INTO interest_scores_v1 SELECT ?,version,step,day,reference,json_set(result,'$.topic',?) FROM interest_scores_v1 "
+                           "WHERE paper=?", (f"other-key-2612.{n:05d}", topic, f"arxiv:2612.{n:05d}"))
+        with patch.object(reviewed, "MIN_TITLE_IDENTITY_LENGTH", 5):
+            self.radar(101, PASSED | dict(manuscript="https://openreview.net/forum?id=1"), "Older study 101")
+            self.radar(102, FAILED | dict(manuscript="https://openreview.net/forum?id=2"), "Older study 102")
+            result = self.add(encode=lambda texts: np.array([[1.0, 0] if "101" in t else [.7, .714] if "102" in t else [0, 0] for t in texts]))
+            self.assertEqual((result["eligible"], [p["paper"] for p in self.section()]), (1, ["arxiv:2612.00101"]))
+            self.assertEqual([p["title"] for p in self.section()[0]["related"]], ["Older study 102"])
+
+    def test_a_paper_of_todays_list_is_not_repeated_below_it(self):
+        self.a_list()
+        with closing(sqlite3.connect(self.path)) as db, db:
+            item = json.loads(db.execute("SELECT result FROM interest_scores_v1 WHERE step='score'").fetchone()[0])
+            item.update(topic="Agentic memory", **dict.fromkeys(("relevance", "novelty", "transfer", "connection", "opportunity", "credibility"), 99))
+            db.execute("UPDATE interest_scores_v1 SET result=? WHERE step='score'", (json.dumps(item),))
+        self.radar(924, PASSED, title=self.feed()[0]["title"])
+        self.assertEqual((self.add()["eligible"], self.section()), (0, []))
+
     def test_reserved_and_held_papers_never_appear_and_the_file_names_nobody(self):
         self.a_list()
         self.older(101)
@@ -298,6 +325,21 @@ class CostTests(SectionCase):
         self.assertTrue(all(p["abstract"].startswith("We study one thing") for p in self.section()))
         self.assertLessEqual(reviewed.SHARE, interest_budget.MINIMUM)
 
+    def test_the_check_keeps_to_the_share_as_well(self):
+        self.a_list()
+        self.older(101)
+        with patch.object(reviewed, "SHARE", USD * 12 // 1000):   # enough to write a text and too little to check it
+            result = self.add()
+        self.assertEqual(([s for s, _ in self.section_model.sent], result["explained"], result["stopped"]), (["write"], 0, None))
+
+    def test_a_nearly_empty_share_is_no_provider_failure(self):
+        self.a_list()
+        self.older(101)
+        with patch.object(interest_budget.InterestLedger, "remaining", lambda self: 0), \
+                patch.object(interest_budget.InterestLedger, "_left", lambda self, db: 1):
+            result = self.add()
+        self.assertEqual((result["chosen"], result["explained"], result["stopped"]), (1, 0, None))
+
     def test_three_explanations_fit_into_the_share_after_googles_price_doubles(self):
         self.moment = self.moment.replace(year=2027, month=1, day=5)
         self.assertEqual(interest_budget.provider_budget.prices("google", interest_budget.MODEL, self.moment.date())[1], 7500)
@@ -356,7 +398,7 @@ class StateTests(unittest.TestCase):
                  (dict(status="revised") | nothing, "awaiting", "earlier version", ["none", "none"]),
                  (dict(status="unavailable") | nothing, "awaiting", "could not be completed", ["none", "none"]),
                  (dict(status="held") | nothing, "awaiting", "technical reason", ["none", "none"]),
-                 (dict(status="historical") | nothing, "awaiting", "no longer counts", ["none", "none"]),
+                 (dict(status="historical") | nothing, "awaiting", "no longer used", ["none", "none"]),
                  (dict(status="something new") | nothing, "awaiting", "not read in full yet", ["none", "none"]),
                  ({}, "awaiting", "not read in full yet", ["none", "none"])]
         for row, state, words, readers in cases:
@@ -388,11 +430,40 @@ class ShownTests(SectionCase):
                       "the two AI readers disagreed", "Why the two AI readers disagreed", "<b>First AI reader passed it.</b> The evidence supports",
                       "<b>Second AI reader was not convinced.</b> The baseline is much weaker than stated.", "Methodological limitations",
                       "<b>First AI reader of the full text:</b> Only one seed was used. A second", "Research idea to try <span>AI suggestion",
-                      'href="https://arxiv.org/pdf/2612.00101v1">Manuscript', 'href="papers/older-101.html">Full scientific assessment', "read in full 20 December<"):
+                      "<b>Second AI reader, who was not convinced:</b> The baseline",
+                      'href="https://arxiv.org/pdf/2612.00101v1" aria-label="Manuscript: Older study 101">Manuscript',
+                      'href="papers/older-101.html" aria-label="Full scientific assessment: Older study 101">Full scientific assessment', "read in full 20 December<"):
             self.assertIn(words, part)
         self.assertNotIn("-B0002", html)
         self.assertNotIn("Everything is better", html)   # a reader's own summary of the results is not shown
         self.assertNotIn("<details open", html)          # an assessment opens only when asked
+
+    def test_a_reader_is_quoted_in_full_and_without_its_references(self):
+        code = "E60c9ea251086c5ac-B0067"
+        long = f"The first concern ({code}). " + "One more sentence follows here. " * 40 + f"The last concern [{code}, {code}] by {code}; {code}."
+        self.a_list()
+        self.older(101, dict(status="inconclusive", review=DISPUTED["review"] | dict(concerns=long)))
+        self.add()
+        row, = self.data()["lists"][0]["reviewed"]
+        self.assertTrue(row["assessment"]["voices"][1]["text"].endswith("The last concern by."))
+        self.assertLess(len(row["limitations"][-1]["text"]), 340)
+        self.assertNotIn("-B0067", self.html())
+
+    def test_one_reader_is_not_called_two(self):
+        found = dict(state="failed", day=None, voices=[dict(who="First AI reader", verdict="was not convinced", text="Too few seeds.")])
+        html = page._readers(dict(assessment=found))
+        self.assertIn("Why the first AI reader was not convinced", html)
+        self.assertNotRegex(html, "(?i)both|two")
+
+    def test_the_headings_form_an_outline(self):
+        self.a_list()
+        self.older(101)
+        self.add()
+        self.tomorrow()
+        self.add()
+        levels = [int(x) for x in re.findall(r"<h(\d)", self.html())]
+        self.assertEqual((levels[0], levels.count(1)), (1, 1))
+        self.assertTrue(all(b <= a + 1 for a, b in zip(levels, levels[1:])), levels)
 
     def test_without_reviewed_papers_there_is_no_shortcut_and_no_section(self):
         self.a_list()
@@ -423,6 +494,38 @@ class ShownTests(SectionCase):
             self.add()   # a later run does not bring it back either
             self.assertIsNone(self.section()[0]["text"])
             self.assertEqual(self.section_model.sent, [])
+
+    def test_a_withdrawal_reaches_a_library_card_that_shows_only_other_words(self):
+        self.a_list()
+        self.older(101)
+        self.add()
+        with closing(sqlite3.connect(self.path)) as db, db:
+            feed = json.loads(db.execute("SELECT feed FROM interest_feeds_v1").fetchone()[0])
+            del feed["reviewed"][0]["text"]["idea"]
+            db.execute("UPDATE interest_feeds_v1 SET feed=?", (json.dumps(feed),))
+        path = self.root / "withdrawn.json"
+        path.write_text(json.dumps([dict(paper="x", title="x", withdrawn=str(TODAY), reason="It was wrong.",
+                                         statements=[interest.fingerprint(GOOD["idea"])])]))
+        with patch.object(interest, "WITHDRAWN", path):
+            self.assertIsNone(self.data()["lists"][0]["reviewed"][0]["about"])
+
+    def test_related_papers_are_linked_with_their_assessment_and_only_safe_addresses_are(self):
+        self.a_list()
+        self.older(101)
+        self.older(102, FAILED)
+        self.radar(101, PASSED | dict(manuscript="javascript:alert(1)//arxiv.org/pdf/2612.00101"))
+        self.add(encode=lambda texts: np.array([[1.0, 0] if "101" in t else [.7, .714] if "102" in t else [0, 0] for t in texts]))
+        html = self.html()
+        self.assertIn('Related papers (1)', html)
+        self.assertIn('<a href="papers/older-102.html">Older study 102</a> <span class="note">Did not pass</span>', html)
+        self.assertNotIn("javascript:", html)
+
+    def test_a_section_counts_in_words(self):
+        def cards(*states):
+            return [dict(assessment=dict(state=s)) for s in states]
+        for states, words in ((("passed",), "One has passed the full-text review."), (("passed",) * 3, "All three have passed the full-text review."),
+                              (("passed", "awaiting", "passed", "disputed"), "Two have passed the full-text review, one is disputed and one awaits assessment.")):
+            self.assertEqual(page._summary(cards(*states)), words)
 
     def test_earlier_lists_say_what_was_assessed_since(self):
         self.a_list()

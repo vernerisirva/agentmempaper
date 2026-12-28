@@ -70,6 +70,8 @@ class SentenceTests(unittest.TestCase):
         text = "First we say this. Then we say that. " + "More words follow in the middle. " * 30
         self.assertEqual(A.opening(text, 40), "First we say this. Then we say that.")
         self.assertTrue(A.opening("word " * 900))
+        self.assertEqual(A.opening("(c) 2026 A Person. Licensed under CC BY 4.0. We study one thing."), "We study one thing.")
+        self.assertEqual(A.opening("Copyright law shapes training data. We ask how."), "Copyright law shapes training data. We ask how.")
         self.assertEqual(A.opening(r"We build \method{X}. It is small. It wins. Then \foo{} comes."), "It is small. It wins.")
 
 
